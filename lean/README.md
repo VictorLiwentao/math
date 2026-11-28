@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**57 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 214 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**58 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 219 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Point deletion does not determine order polynomials after substitution](../results/algebraic-combinatorics/ur-substitution-counterexample/) | [Main theorem](SolvedProblems/URSubstitutionOrder.lean) | The marked five-element posets have equal numbers of weak maps into every finite chain, and have the same deletion core. Replacing each mark by a two-element antichain gives respectively 138 and 140 weak maps into a three-element chain. [Statement](Statements/URSubstitutionOrder.lean) | The arbitrary-size connected extension by common top vertices is separate. |
 | [A width-two ordered probability space with only null measurable chains](../results/set-theory/measurable-dilworth/) | [Main theorem](SolvedProblems/MeasurableDilworth.lean) | Conjecture 3 fails for ordered probability spaces with an ordinary product-measurable strict order. In a two-point extension of the Lebesgue unit interval the order has width exactly two, yet the complement of any countable union of completion-measurable chains has probability one. [Statement](Statements/MeasurableDilworth.lean) | The stronger countably separated, separable metric Borel example in the manuscript, and the characterization for perfect measures, are separate. |
 | [Exact dimension of the full-deck degree-weighted constraint space](../results/learning-theory/vertex-deletion-constraint-rank/) | [Main theorem](SolvedProblems/VertexDeletionRank.lean) | For every finite simple graph with more than two vertices, the real space orthogonal to all degree-weighted vertex-deletion cards has dimension exactly the number of bipartite connected components. Its vectors alternate sign on every edge. In particular there is no constrained unit vector if all components are nonbipartite. [Statement](Statements/VertexDeletionRank.lean) | The random-graph asymptotic and the supplementary reconstruction examples in the manuscript are separate. |
 | [Order-ideal size is not homomesic on the uniform eleven-segment fence](../results/algebraic-combinatorics/fence-ideal-homomesy/) | [Main theorem](SolvedProblems/FenceOrbit.lean) | Two complete orbits of rowmotion on the uniform 32-element fence have different average ideal sizes. The 237-step orbit has total 3,774; a three-step orbit has mean 16. [Statement](Statements/FenceOrbit.lean) | The separate antichain statistic in Conjecture 5.4(a) is outside these claims. |
@@ -95,7 +96,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 73 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 75 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -107,4 +108,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 72 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 74 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
