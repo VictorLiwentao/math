@@ -84,3 +84,4 @@ public import SolvedProblems.EgorovFraction
 public import SolvedProblems.DifferenceCompact
 public import SolvedProblems.RootedEnumeratorForests
 public import SolvedProblems.PaddedDictionaries
+public import SolvedProblems.CompositionSwitching

@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Substring composition and switching of integer compositions
+  description: For arbitrary positive ground sizes, equality of the polynomial weighted part counts
+    in all coarsenings is equivalent to equality of the positive-length substring-composition histograms
+    of the cut words. Two explicit compositions of 24 have equal invariant and cannot be obtained
+    from one another by switching.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A17
+  - 05E05
+sources:
+- title: Substring composition and switching of integer compositions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-composition-cuts-and-switching
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/algebraic-combinatorics/composition-cuts-and-switching
+  relationship: formalizes
+- title: José Aliste-Prieto, Jeremy L. Martin, Jennifer D. Wagner and José Zamora
+  location: https://arxiv.org/abs/2402.10333
+  relationship: background
+  note: José Aliste-Prieto, Jeremy L. Martin, Jennifer D. Wagner and José Zamora (Section 7.3, Question
+    1)
+status:
+  scope: The general characterization and the negative answer to Question 1 in Section 7.3 of Aliste-Prieto,
+    Martin, Wagner and Zamora.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The polynomial parameter is the deletion probability t, the original specialization
+    t=z/(y+z). Every boundary receives a Boolean deletion flag: compulsory ends and noncut positions
+    are deterministic, genuine cuts have weights t and 1−t. The sum over complete deletion masks is
+    proved equal to the interval marginal. Switching is the closure of composition-factor reversals
+    under composition products and successive switches. Irreducibility of the explicit first cut word
+    and its reversal gives the obstruction directly.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Substring-composition characterization
+    lean: CompositionCuts.exact_histogram
+    module: SolvedProblems.CompositionSwitching
+    status: proved
+    note: For two compositions on any positive numbers of units, equality of the weighted part counts
+      for every part size is equivalent to equality of every positive-length substring histogram by
+      number of ones.
+  - source: Question 1, equal ζ without switching
+    lean: CompositionCuts.original_question
+    module: SolvedProblems.CompositionSwitching
+    status: proved
+    note: The two exhibited cut words on 24 units have identical polynomial coefficients at every
+      part size; no sequence of composition-factor switches takes the first to the second.
+  - source: Independent-deletion interpretation
+    lean: CompositionCuts.coarsening_eq_zeta
+    module: SolvedProblems.CompositionSwitching
+    status: proved
+    note: The actual sum over all coarsenings weighted by independent decisions equals the interval
+      formula coefficientwise.
