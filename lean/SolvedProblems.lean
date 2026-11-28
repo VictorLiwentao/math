@@ -78,3 +78,5 @@ public import SolvedProblems.ColourProbePolynomial
 public import SolvedProblems.ProjectiveZFImage
 public import SolvedProblems.UniversalWadge
 public import SolvedProblems.SphericalEntropyUpper
+public import SolvedProblems.RootDestruction
+public import SolvedProblems.BouncerNoncommutation
