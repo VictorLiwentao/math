@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Egorov ideals on arbitrary finite measure spaces
+  description: For ideal-valued measurable incidence maps, a uniform bound covering at least one fixed
+    positive fraction on every probability space is equivalent to arbitrarily small exceptional measure.
+    The theorem allows every fraction strictly between zero and one and gives absolute-error bounds
+    on every finite measure space.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.FA
+  msc2020:
+  - 28A20
+  - 40A35
+sources:
+- title: Egorov ideals on arbitrary finite measure spaces
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-egorov-finite-measure-spaces
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/egorov-finite-measure-spaces
+  relationship: formalizes
+- title: Adam Kwela
+  location: https://arxiv.org/abs/2312.00205
+  relationship: background
+  note: Adam Kwela (paragraph before Theorem 3.4 and Remark 6.10).
+status:
+  scope: The fixed-fraction theorem, geometric residual estimate, and finite-measure normalization,
+    in the paper’s incidence formulation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The quantifier ranges over all probability spaces in an arbitrary universe and all
+    pointwise ideal-valued incidence maps whose coordinates are measurable. The parameter q is the
+    permitted exceptional fraction. Only the empty set and closure under binary unions are needed
+    from the ideal. The proof conditions the original measure on the measurable residual event, and
+    includes zero total mass in the finite-measure conclusion.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: One fixed fraction suffices
+    lean: EgorovFraction.fixed_fraction_iff
+    module: SolvedProblems.EgorovFraction
+    status: proved
+    note: For each q strictly between zero and one, the universal residual bound q is equivalent to
+      the ideal-incidence test with every positive absolute error on probabilities.
+  - source: Iteration on the residual space
+    lean: EgorovFraction.geometric_bound
+    module: SolvedProblems.EgorovFraction
+    status: proved
+    note: After n steps a single fixed ideal member misses probability at most q to the n.
+  - source: Finite measures
+    lean: EgorovFraction.arbitrary_finite
+    module: SolvedProblems.EgorovFraction
+    status: proved
+    note: Under the fixed-fraction probability test, incidence bounds with arbitrary positive absolute
+      error exist on every finite measure space.
