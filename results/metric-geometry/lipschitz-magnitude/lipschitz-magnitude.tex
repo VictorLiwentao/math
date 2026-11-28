@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{When magnitude is globally Lipschitz on the finite subsets of a discrete real set}\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Magnitude on the nonempty compact subsets of the unbounded set of powers of two is Lipschitz for Hausdorff distance. More generally, on a uniformly separated subset of the line we characterize this property by the number of points having a neighbor at a given scale. This disproves the necessity of boundedness in a conjecture of Kali\v{s}nik and Le\v{s}nik. The converse implication had already been disproved.
+\end{abstract}
+Conjecture 5.2 of \cite{k} asks whether for a tractable subspace of $L^1$, magnitude on nonempty compact subsets is globally Hausdorff-Lipschitz if and only if the ambient space is bounded. The authors observe failure of Lipschitz continuity on $\mathbb N$. Pendyala \cite[Corollary 5.6]{p} disproved sufficiency of boundedness by a compact-subset discontinuity in a bounded three-dimensional space. We resolve the remaining necessity implication and give a criterion for a class of unbounded spaces.
+\begin{theorem}
+Let $T\subset\mathbb R$ have separation at least $\delta>0$, so that $|x-y|\ge\delta$ for distinct points in $T$. Put
+\[
+ N_T(r)=\#\{x\in T:\ \exists y\in T,\ 0<|x-y|\le r\}.
+\]
+Magnitude on the nonempty compact subsets of $T$ is globally Lipschitz in Hausdorff distance if and only if $\sup_{r>0}N_T(r)/r<\infty$. In particular $T=\{2^k:k=0,1,\ldots\}$ is an unbounded tractable subspace of $L^1$ with this property.
+\end{theorem}
+\begin{proof}
+Every bounded subset of $T$ is finite, so compact subsets are finite and closed balls compact. The kernel $e^{-|x-y|}$ is positive definite on the line, and finite subsets have finite magnitude, proving tractability. For nonempty $A=\{a_1<\cdots<a_n\}$, the classical line formula \cite{k} reads
+\[
+ \operatorname{Mag} A=1+\sum_{i<n} h(a_{i+1}-a_i),\qquad h(s)=\tanh(s/2).
+\]
+Inserting one point strictly inside a gap of lengths $a+b$ increases magnitude by $h(a)+h(b)-h(a+b)$. This quantity is positive and increases in each argument since $h'$ decreases. The addition formula shows it is $h(a)h(b)h(a+b)$, hence at most one. Inserting outside the two extremes adds $h(a)\le1$. Thus any insertion into a nonempty set raises magnitude by an amount between $c_\delta=\min\{h(\delta),2h(\delta)-h(2\delta)\}>0$ and $1$.
+
+For nonempty finite $A,B\subset T$, put $r=d_H(A,B)$. Every point of $A\triangle B$ has a distinct point of the opposite set at distance at most $r$. Comparison through $A\cup B$ and the insertion bound imply $|\operatorname{Mag} A-\operatorname{Mag} B|\le N_T(r)$ for $r>0$, proving sufficiency.
+
+For necessity join successive points of $T$ if their gap is at most $r$. This graph has degree at most two, and its nonisolated vertices are exactly the points counted by $N_T(r)$; the neighboring witness can be chosen consecutive by local finiteness. For any finite subgraph with $k$ nonisolated vertices a maximal matching has at least $k/4$ edges: the endpoints of each matched edge and their other neighbors cover at most four vertices, and maximality covers all nonisolated vertices this way. If $N_T(r)$ is infinite take subgraphs of arbitrarily large size by choosing finitely many incident edges. From a matching of $l$ edges take $B$ to be all endpoints and $A$ to contain one endpoint of each. Then $d_H(A,B)\le r$ while $\operatorname{Mag} B-\operatorname{Mag} A\ge c_\delta l$. A global Lipschitz bound $L$ implies $N_T(r)\le4Lr/c_\delta$.
+
+For powers of two, the smallest gap is one. The count vanishes for $r<1$ and is at most $2+\lfloor\log_2 r\rfloor$ for $r\ge1$. The criterion applies to this unbounded subset of the real line, itself an $L^1$ space.
+\end{proof}
+\paragraph{Priority and scope.} The original equivalence appeared in 2025. Its failure in one direction was known. The result above concerns the implication from Lipschitz continuity to boundedness and classifies uniformly separated real sets, including arbitrarily irregular ones. Independent review and formal verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{2}
+\bibitem{k} S. Kali\v{s}nik and D. Le\v{s}nik. \href{https://arxiv.org/abs/2506.21128}{Tractable metric spaces and magnitude continuity}. \href{https://doi.org/10.1112/blms.70380}{Bull. London Math. Soc.} (2026).
+\bibitem{p} V. S. Pendyala. \href{https://arxiv.org/abs/2610.13958}{Thirteen results in magnitude theory} (2026).
+\end{thebibliography}\end{document}

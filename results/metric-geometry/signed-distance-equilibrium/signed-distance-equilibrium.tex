@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{Signed distance equilibria on closed Euclidean submanifolds}\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Every compact smooth embedded Euclidean manifold without boundary carries a unique finite signed measure of mass one whose mean chordal distance is constant on the manifold. Its density is smooth, varies continuously with the embedding in the smooth topology, and is strictly positive near a round sphere. This gives a signed existence theorem in all dimensions and a perturbation proof for positive equilibria near spheres.
+\end{abstract}
+Steinerberger \cite[Section 1.4, Questions 2--4]{s} asked about positive equilibria on boundaries in higher dimensions, an alternative existence method, and signed equilibria. He proved positive existence for sufficiently round plane curves under a curvature bound. Finch \cite{f} subsequently investigated particular ellipses and an ellipsoid by spectral discretization. We address the signed problem for smooth closed manifolds and derive a positive result for a neighborhood of the sphere. The smooth perturbation hypothesis here is stronger than control of curvature alone.
+\begin{theorem}
+Let $X:M^m\hookrightarrow\mathbb R^N$ be a smooth embedding of a nonempty compact manifold without boundary, $m\ge1$. There exists exactly one finite signed Borel measure $\nu$ of mass one on $M$ such that $x\mapsto\int |X(x)-X(y)|\,d\nu(y)$ is constant. This measure has a smooth density. It attains the maximal signed distance energy. With respect to a fixed smooth positive density on $M$, its density depends continuously, in every fixed Sobolev norm, on the embedding in the $C^\infty$ topology. In particular the equilibrium is positive for every smooth embedding sufficiently close to the standard round sphere.
+\end{theorem}
+Fix a reference density $dV$ and let $T_X f=\int |X(x)-X(y)|f(y)\,dV(y)$.
+\begin{lemma}$T_X$ is a formally self-adjoint classical elliptic pseudodifferential operator of order $-m-1$, with negative principal symbol. Its map $H^s\to H^{s+m+1}$ depends continuously on $X$ in the smooth topology.\end{lemma}
+\begin{proof}
+Off the diagonal the smooth kernel and all its derivatives depend continuously on $X$ locally in the space of embeddings. In coordinates $y=x-z$ put $z=r\theta$. Taylor's formula with integral remainder gives
+\[
+ |X(x)-X(x-r\theta)|=r\left|\int_0^1 DX(x-tr\theta)\theta\,dt\right|.
+\]
+The norm on the right is smooth down to $r=0$ as $DX(x)$ is injective, uniformly on compact coordinate patches. Incorporating the density and cutoffs gives a classical kernel expansion in integral powers $r^{1+j}$ with smooth angular coefficients and leading kernel $\rho(x)|g(x)^{1/2}z|$, $g=DX^T DX$, for $dV=\rho\,dx$. Fourier transformation of cutoff homogeneous kernels gives symbols of degrees $-m-1-j$ off the zero section. Polynomial homogeneous terms give no principal contribution away from zero frequency. More explicitly, split a Taylor remainder into annuli $|z|\asymp2^{-k}$ with a smooth dyadic partition. A remainder vanishing to order $l$ on the polar blowup gives a Fourier bound $C_L2^{-k(m+l)}(1+2^{-k}|\xi|)^{-L}$ on each annulus. Frequency derivatives insert the corresponding extra powers of $2^{-k}$, and base derivatives preserve the bounds. Summing shows the remainder is of order $-m-l$. The high-frequency transform of the leading term is
+\[
+ -c_m\rho(x)(\det g)^{-1/2}|g^{-1/2}\xi|^{-m-1},\qquad c_m>0.
+\]
+For instance this follows by writing $|z|$ as a positive constant times $\int_0^\infty(1-e^{-t|z|^2})t^{-3/2}\,dt$ and transforming the Gaussian away from zero. The symbol is elliptic. The same estimates for differences of nearby embeddings tend to zero in each fixed finite collection of symbol seminorms, giving norm continuity by Sobolev boundedness for classical operators \cite{h}. Symmetry of the kernel gives self-adjointness relative to $dV$.
+\end{proof}
+\begin{proof}[Proof of the theorem]
+Set $s_0=-(m+1)/2$. On $H^{s_0}(M)\oplus\mathbb R$ define the augmented operator to its dual by
+\[
+           (f,c)\longmapsto (T_X f+c\mathbf1,\ \langle f,1\rangle).
+\]
+It is Fredholm by ellipticity: the off-diagonal scalar terms and any operator on the scalar coordinate are finite rank. Its transpose under the distribution pairing equals itself, so its index is zero. A vector in its kernel has $f$ smooth by elliptic regularity, mass zero and $\langle f,T_X f\rangle=0$. For a real finite signed measure $\eta$ of compact support and mass zero in Euclidean space,
+\[
+ -\iint |u-v|\,d\eta(u)d\eta(v)=C_N\int_{\mathbb R^N}|\widehat\eta(\xi)|^2|\xi|^{-N-1}\,d\xi .
+\]
+This follows by integrating $1-\cos(\xi\cdot(u-v))$ against $|\xi|^{-N-1}$; the integral is absolutely permissible with finite total variation and compact support. The weight is positive, so equality forces $\eta=0$ by continuity and Fourier uniqueness. Applied to $X_*(f\,dV)$, it gives $f=0$ and then $c=0$. The Fredholm operator is therefore bijective. The solution for right-hand side $(0,1)$ is smooth by regularity and has the required potential. Uniqueness among all signed measures follows directly by applying the same strict energy identity to the difference of two solutions. Its cross energy with every mass-zero perturbation is zero, proving optimality.
+
+The augmented operator is bijective also from $H^s\oplus\mathbb R$ to $H^{s+m+1}\oplus\mathbb R$ for $s\ge s_0$, by regularity and the base-space inverse. Norm continuity and the Neumann inverse lemma give continuous dependence at each such $s$, hence also at lower exponents. Taking $s>m/2$ gives uniform convergence of densities. On the round sphere the equilibrium is normalized area by symmetry and uniqueness. Its density is bounded away from zero on the compact sphere for any fixed smooth positive reference density, proving the neighborhood assertion.
+\end{proof}
+\paragraph{Priority and limits.} Strict negative type, uniqueness and the energy criterion are classical. We use established elliptic theory; related analysis for exponential distance kernels appears in \cite{g}. The existence result concerns smooth compact embedded manifolds without boundary with ambient Euclidean distance. Positivity for an arbitrary convex hypersurface is not asserted. Independent review and formal verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{4}
+\bibitem{s} S. Steinerberger. \href{https://arxiv.org/abs/2602.19311}{Distance equilibrium measures and curvature in metric spaces} (2026).
+\bibitem{f} S. Finch. \href{https://arxiv.org/abs/2611.31045}{When positivity matters: maximal distance integrals on curves and surfaces} (2026).
+\bibitem{g} H. Gimperlein, M. Goffeng and N. Louca. \href{https://arxiv.org/abs/2201.11363}{The magnitude and spectral geometry}.
+\bibitem{h} L. H\"ormander. The Analysis of Linear Partial Differential Operators III. Springer, Chapter XVIII.
+\end{thebibliography}\end{document}

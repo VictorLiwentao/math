@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A six-point counterexample to the small-scale diversity conjecture for curvature measures}\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The graph metric on $K_{3,3}$ has a unique probability of constant distance potential. No small-scale diversity-maximizing measures approach it. For every balanced complete multipartite graph with at least three vertices per part we give the full transition law. For compact spaces of negative type which admit a probability of constant distance potential, every small-scale cluster point is such a probability.
+\end{abstract}
+Roff and Willerton \cite[Remark 5.14]{rw} conjectured that a Steinerberger curvature measure on a finite or compact metric space can be obtained as a small-scale limit of diversity-maximizing probabilities. A curvature measure $p$ has $\int d(x,y)\,dp(y)$ constant on the whole space \cite{s}. For the kernel $Z_t(x,y)=e^{-td(x,y)}$, diversity of order two is the reciprocal of $E_t(p)=\iint Z_t\,dp\,dp$. Every simultaneous diversity maximizer minimizes this energy, and the general maximum-diversity theorem supplies simultaneous maximizers \cite{lr,lm}. Thus exclusion already at order two suffices.
+\begin{theorem}
+Take the shortest-path metric on the complete $r$-partite graph with $m$ vertices per part, $r\ge2$, $m\ge3$. Its unique curvature probability is uniform. For $0<t<\log(m-1)$ the order-two maximizers are exactly the $r$ probabilities uniform on one part. At $t=\log(m-1)$ they are all mixtures of these probabilities. For $t>\log(m-1)$ the uniform probability on the entire graph is the unique maximizer. All listed measures in fact maximize every order simultaneously.
+\end{theorem}
+\begin{proof}
+Let $u_i$ denote the total probability in part $i$ and $p_x$ the mass at a vertex $x$ of that part. The distance potential there is $2(u_i-p_x)+(1-u_i)=1+u_i-2p_x$. Constancy within each part forces $p_x=u_i/m$. Across parts it forces equality of all $u_i$, since $1-2/m>0$.
+
+Set $q=e^{-t}$ and $a=q^2+(1-q^2)/m$. For fixed part masses, the self and within-part contributions are $q^2\sum_i u_i^2+(1-q^2)\sum_xp_x^2$. Strict convexity of the last sum forces uniformity within each part. Including the across-part terms gives the minimum at fixed part masses as
+\[
+ E_t=q+(a-q)\sum_i u_i^2,\qquad q-a=(1-q)((m-1)q-1)/m.
+\]
+The simplex extrema of $\sum u_i^2$ give the three cases. In each case every minimizing measure has constant $Z_tp$ on its own support: this is immediate for one part and for uniform mass on the whole graph, while at the threshold this potential is $q+(a-q)u_i=q$ on each occupied part. Its diversity is therefore the same at all orders. The maximum-diversity theorem states the maximum value is also the same for all orders, proving the assertion. At small scale the finite list of maximizers contains no curvature measure and no sequence of them tends to the uniform probability.
+\end{proof}
+\begin{theorem}
+On a compact metric space every weak limit of order-two maximizing probabilities along $t\downarrow0$ maximizes the mean distance $I(p)=\iint d\,dp\,dp$ over probabilities. If $d$ is of negative type and a curvature probability exists then each such limit is a curvature probability. If $d$ has strong negative type, the limit under the same existence hypothesis is unique and the whole family converges.
+\end{theorem}
+\begin{proof}
+Uniformly over all probabilities, $E_t(p)=1-tI(p)+O(t^2\operatorname{diam}(X)^2)$ as $t\downarrow0$. The functional $I$ is weakly continuous by compactness and continuity of $d$. Comparison with each fixed probability yields the first claim. Write $I(\eta,\nu)=\iint d\,d\eta\,d\nu$ for its bilinear extension. For signed zero-mass measures $I(\eta,\eta)\le0$ by negative type (approximate signed measures by finite atomic measures with the same masses). If $p_0$ has constant potential and $p$ is a probability, $I(p)=I(p_0)+I(p-p_0,p-p_0)$, so $p_0$ maximizes. At any other maximum write $z=p-p_0$. The negative semidefinite form on the zero-mass space has $I(z,z)=0$, hence $I(z,\delta_x-\delta_y)=0$ for all $x,y$ by polarization or Cauchy--Schwarz. Thus $z$, and hence $p$, has constant potential. Strong negative type gives $p=p_0$; compactness of the space of probabilities gives full convergence.
+\end{proof}
+\paragraph{Scope and priority.} The conjecture was added in the November 4 revision. The signed maximal-energy conjecture in Section 6 is a different question covered by Pendyala \cite{p}. The general diversity and energy principles used here are prior work. Our disproof concerns the curvature limit even when the proposed equilibrium exists, is unique and has full support. Independent review and formal verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{5}
+\bibitem{rw} E. Roff and S. Willerton. \href{https://arxiv.org/abs/2607.05349v2}{The microscopic weighting on a metric space}, v2 (2026).
+\bibitem{s} S. Steinerberger. \href{https://arxiv.org/abs/2602.19311}{Distance equilibrium measures and curvature in metric spaces} (2026).
+\bibitem{lm} T. Leinster and M. Meckes. \href{https://arxiv.org/abs/1512.06314}{Maximizing diversity in biology and beyond}. Entropy 18 (2016).
+\bibitem{lr} T. Leinster and E. Roff. \href{https://doi.org/10.1093/qmath/haab003}{The maximum entropy of a metric space}. Q. J. Math. 72 (2021).
+\bibitem{p} V. S. Pendyala. \href{https://arxiv.org/abs/2610.13958}{Thirteen results in magnitude theory} (2026).
+\end{thebibliography}\end{document}
