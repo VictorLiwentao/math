@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**48 of 199 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 191 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**49 of 199 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 194 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The fixed-fraction Egorov criterion on arbitrary finite measure spaces](../results/set-theory/egorov-finite-measure-spaces/) | [Main theorem](SolvedProblems/EgorovFraction.lean) | For ideal-valued measurable incidence maps, a uniform bound covering at least one fixed positive fraction on every probability space is equivalent to arbitrarily small exceptional measure. The theorem allows every fraction strictly between zero and one and gives absolute-error bounds on every finite measure space. [Statement](Statements/EgorovFraction.lean) | The Fubini-sum classification, the comparison with Lebesgue interval tests, and the separate translation from incidence maps to convergence of real functions are outside these targets. |
 | [Nonisomorphic rooted trees with identical destruction polynomials at every order from 39](../results/graph-theory/rooted-tree-destruction/) | [Main theorem](SolvedProblems/RootDestruction.lean) | At each order n ≥ 39, two nonisomorphic finite rooted trees have equal trivariate destruction polynomial over the integers. A 39-vertex seed pair and repeated unary extensions give the witnesses. [Statement](Statements/RootDestruction.lean) | The stochastic leaf-cutting law and the asymptotic frequency of ambiguous trees use additional published probabilistic theorems and are separate. |
 | [The best finite-class rate for spherical cross-entropy](../results/learning-theory/spherical-cross-entropy-rate/) | [Partial](SolvedProblems/SphericalEntropyUpper.lean) | Every equal-weight spherical polynomial design satisfies an explicit factorial upper bound for its exponential pair energy and tied cross-entropy. The optimal intrinsic-dimension upper rate follows from the cited exact-cardinality design existence theorem. [Statement](Statements/SphericalEntropyUpper.lean) | The design existence theorem and matching lower rate for optimal configurations are not included in this target. |
 | [Universal circle coding for Borel ideals and rank bounds on Polish groups](../results/set-theory/universal-wadge-rank/) | [Main theorem](SolvedProblems/UniversalWadge.lean) | The same continuous map reduces countably many membership tests for every proper ideal to convergence along the explicit circle characters 2^((n+2)^2). The variable-threshold theorem and its group-character specialization prove the two Borel upper bounds from the manuscript. Exact-rank completeness is proved under the Borel Wadge alternative. [Statement](Statements/UniversalWadge.lean) | The Borel Wadge alternative for every zero-dimensional Polish source space has not been derived in this formalization. Leonetti's full unconditional completeness conclusion therefore remains open in Lean. |
@@ -86,7 +87,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 64 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 65 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -98,4 +99,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 63 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 64 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
