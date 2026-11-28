@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: The exact cost of affine joins in a bank of arithmetic switches
+  description: For any finite nonempty bank of width-w switches and any simple graph of allowed double
+    openings, arbitrary positive join widths achieve correctness within a given bit budget exactly
+    when it is at least w times the ceiling of log₂(1+χ(G)). A construction with matching-modulus
+    affine checks attains the threshold.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CR
+  - cs.CC
+  msc2020:
+  - 05C15
+  - 94A60
+sources:
+- title: The exact cost of affine joins in a bank of arithmetic switches
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-affine-switch-joins
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6324f4020c8032b00a71d4f171c4e8e29354ebf0/results/cryptography/affine-switch-joins
+  relationship: formalizes
+- title: Wentao Li
+  location: https://github.com/VictorLiwentao/solved-problems/blob/73c27dd259007d7eea3bcadb257b002f4848e424/docs/research-notes/affine-switch-joins/README.md
+  relationship: background
+  note: Wentao Li formulated the question. David Heath introduced arithmetic switches and the join-width
+    cost in 2024.
+status:
+  scope: The full uniform-width optimum, including lower bounds against arbitrary mixed join widths,
+    the construction and the threshold for every bit budget.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Words use the actual cyclic additive groups ZMod (2^w). A tuple of additive column
+    maps represents an affine check on the differences between input and output ports. Correctness
+    requires a trivial kernel on each singleton and each allowed pair of coordinates. The upper construction
+    sums unscaled selected port discrepancies, while the lower argument tests the nonzero order-two
+    element and excludes short output coordinates. The parameter w+1 ranges over all positive input
+    widths.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The optimum, uniform-width case
+    lean: AffineSwitch.uniform_optimum
+    module: SolvedProblems.AffineSwitchOptimum
+    status: proved
+    note: An arbitrary mix of join widths is feasible exactly above the explicit chromatic-number
+      threshold, with equality attainable.
+  - source: Binary color columns
+    lean: AffineSwitch.feasible_iff
+    module: SolvedProblems.AffineSwitchOptimum
+    status: proved
+    note: A budget is feasible exactly when k matching-width checks fit within it and the conflict
+      graph is colorable with at most 2^k−1 colors.

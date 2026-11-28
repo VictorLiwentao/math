@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: Recognizing a tree from its orientation functions
+  description: If two nonempty finite trees have the same set of orientation functions, the undirected
+    trees are isomorphic. Even one-sided containment of the sets of their highest-ascent coefficients
+    forces an isomorphism. Both statements use actual finite-alphabet coloring polynomials.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C05
+  - 05C31
+  - 05E05
+sources:
+- title: Recognizing a tree from its orientation functions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-orientation-deck
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/orientation-deck
+  relationship: formalizes
+- title: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara
+  location: https://doi.org/10.5802/alco.273
+  relationship: background
+  note: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara (Question 5.5, numbered
+    5.1 in the first preprint)
+status:
+  scope: Aval–Djenabou–McNamara Question 5.5, the strengthening to sets of highest-ascent coefficients,
+    and the exact source-count test used for recognition.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The host is any finite Mathlib simple graph satisfying IsTree, including the one-vertex
+    tree. An orientation selects exactly one direction for each edge. The finite-alphabet function
+    sums proper colorings with an ordinary polynomial variable marking ascents and one commuting variable
+    per color. A finite-branching strict rooted presentation is built from the directed graph after
+    detecting its unique source. The reconstruction invokes the verified decorated rooted-tree theorem.
+    The standalone reference includes its proof and exceeds 1,000 lines.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Recognition from orientation functions
+    lean: OrientationDeck.full_deck
+    module: SolvedProblems.OrientationDeck
+    status: proved
+    note: Equality of sets of orientation functions on all finite ordered alphabets forces undirected
+      graph isomorphism for arbitrary nonempty finite trees.
+  - source: Recognition from distinct highest-ascent coefficients
+    lean: OrientationDeck.reconstruction
+    module: SolvedProblems.OrientationDeck
+    status: proved
+    note: Containment of the sets of all fully ascending coloring polynomials of two trees already
+      implies undirected graph isomorphism.
+  - source: Identification of the top coefficient
+    lean: OrientationDeck.highest
+    module: SolvedProblems.OrientationDeck
+    status: proved
+    note: At the number of edges the coefficient of the ascent-marking variable is exactly the generating
+      polynomial for colorings increasing on every directed arc.
+  - source: Detecting the number of sources from the smallest variable
+    lean: OrientationDeck.degree_test
+    module: SolvedProblems.OrientationDeck
+    status: proved
+    note: For a finite digraph with a strictly increasing rank, all occurring monomials have smallest-color
+      degree at most one exactly when there is at most one source.
+  - source: Interpretation of the top ascent coefficient
+    lean: OrientationDeck.top_degree
+    module: SolvedProblems.OrientationDeck
+    status: proved
+    note: For an n-vertex finite tree, the literal coefficient of t^(n−1) is the finite-alphabet enumerator
+      of colorings increasing along every arc.

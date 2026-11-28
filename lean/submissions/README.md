@@ -112,5 +112,16 @@ Each reference in this group compiles independently with a checked proof body. T
 | [measurable-dilworth](measurable-dilworth/comparator.json) | 3 | 32,346 | `f5c167004a360762e0a4c5ca0812d777cda0f668f8fa0365bdd8d1f8504a7f50` |
 | [ur-substitution-counterexample](ur-substitution-counterexample/comparator.json) | 2 | 7,182 | `388a7280028e17fc142b498d361921fe76f80a74abc5711c5624b8b91f95c073` |
 | [cyclic-circuit-propagation](cyclic-circuit-propagation/comparator.json) | 3 | 758 | `da125d5cb741dae7d4051309e14d22476f22c86173113601e5973bb322d07154` |
+| [series-parallel-indistinguishability](series-parallel-indistinguishability/comparator.json) | 3 | 6,872 | `168729325a9dc4763774bdc4bac0ed3becdd0b26b1ccbee0b0cdf117ada14e0c` |
+| [detecting-bell-colour-surplus](detecting-bell-colour-surplus/comparator.json) | 3 | 2,684 | `44be90d22c382638ac1c81eafbfa933063b1c2231681fd6d5e62b8e51cc24539` |
+| [orientation-deck](orientation-deck/comparator.json) | 5 | 21,666 | `5bf4eb24819f3a38406b0ec013eab8df1742ca4f03f7e1ab0a8863926a4f99ae` |
+| [one-bit-private-simultaneous-messages](one-bit-private-simultaneous-messages/comparator.json) | 1 | 16,230 | `11807f3ffb0cbdecfe1f92e6027d442559180c331fa0e073e221f3f1d09a86b8` |
+| [dense-presentations-frucht](dense-presentations-frucht/comparator.json) | 5 | 5,045 | `a6b90102bb904dba9a35c8f58a8afc66b1f1fb18887d2bc4663a4017adce7165` |
+| [simultaneous-cograph-saturation](simultaneous-cograph-saturation/comparator.json) | 5 | 2,984 | `f069adb30e011b31f979247f820c6f31753b1d06ff953e7a81d7204638d7e3e3` |
+| [choiceless-ramsey-arity](choiceless-ramsey-arity/comparator.json) | 2 | 6,051 | `10ea03da4f2e4ec4300f73915e0ca4ac80f85e942f4096edea7c77461b98ad8d` |
+| [ideal-own-limit-set](ideal-own-limit-set/comparator.json) | 2 | 6,914 | `6f9e80b7a52625f1b00228785e61a593f576a57cefe3d8187c62bddf6be4e7a7` |
+| [partial-lookup-width](partial-lookup-width/comparator.json) | 2 | 4,396 | `ceb70b8dba2287b2c38dd13b3d9f0f3fd09b66f90a14c2d67cfd71d5554f6712` |
+| [affine-switch-joins](affine-switch-joins/comparator.json) | 2 | 8,011 | `28e374d781657441ce41b70e902e4e858ba5ce63f641cfdc907d3ac14dddfdfc` |
+| [width-one-quotient-fibers](width-one-quotient-fibers/comparator.json) | 2 | 7,055 | `ad39e318044d16fc76d499588ba8517ce9c9378fcca8911071531f7088a7f2b8` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

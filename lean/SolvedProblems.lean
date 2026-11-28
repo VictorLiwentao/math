@@ -91,3 +91,14 @@ public import SolvedProblems.VertexDeletionRank
 public import SolvedProblems.MeasurableDilworth
 public import SolvedProblems.URSubstitutionOrder
 public import SolvedProblems.CyclicPropagation
+public import SolvedProblems.SeriesParallelLabels
+public import SolvedProblems.BellSurplus
+public import SolvedProblems.OrientationDeck
+public import SolvedProblems.OneBitPSM
+public import SolvedProblems.DenseFrucht
+public import SolvedProblems.CographHosts
+public import SolvedProblems.ArityHomogeneity
+public import SolvedProblems.OwnLimitTopology
+public import SolvedProblems.LookupAffineBreakpoint
+public import SolvedProblems.AffineSwitchOptimum
+public import SolvedProblems.WidthOneFibers
