@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**54 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 206 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**55 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 208 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Order-ideal size is not homomesic on the uniform eleven-segment fence](../results/algebraic-combinatorics/fence-ideal-homomesy/) | [Main theorem](SolvedProblems/FenceOrbit.lean) | Two complete orbits of rowmotion on the uniform 32-element fence have different average ideal sizes. The 237-step orbit has total 3,774; a three-step orbit has mean 16. [Statement](Statements/FenceOrbit.lean) | The separate antichain statistic in Conjecture 5.4(a) is outside these claims. |
 | [Zero training-loss infimum with no minimizing weights on 30 rational examples](../results/learning-theory/finite-data-relu-nonattainment/) | [Main theorem](SolvedProblems/FiniteDataRelu.lean) | On the explicit six-by-five rational grid, every biased fully connected scalar network of widths 2 → 1 → 2 → 1 has positive squared loss, while the infimum over all real weights and biases is zero. [Statement](Statements/FiniteDataRelu.lean) | The finite-data question for this architecture is settled by the example. |
 | [Equal coarsening invariants need not arise from switching](../results/algebraic-combinatorics/composition-cuts-and-switching/) | [Main theorem](SolvedProblems/CompositionSwitching.lean) | For arbitrary positive ground sizes, equality of the polynomial weighted part counts in all coarsenings is equivalent to equality of the positive-length substring-composition histograms of the cut words. Two explicit compositions of 24 have equal invariant and cannot be obtained from one another by switching. [Statement](Statements/CompositionSwitching.lean) | The scaling extension and the alternative obstruction using the coarsening polynomial L are separate. |
 | [The bounded-zero-run criterion for padded unavoidability](../results/computability/zero-padded-dictionaries/) | [Main theorem](SolvedProblems/PaddedDictionaries.lean) | For every binary dictionary and positive padding bound b, every b-padded positive word contains a dictionary factor up to reversal exactly when entries without a run of b+1 zeros, together with their reversals, hit every nonzero finite-support binary configuration on the integers. [Statement](Statements/PaddedDictionaries.lean) | The regular-language algorithm, index-set completeness classifications and minimal-transversal description are separate. |
@@ -92,7 +93,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 70 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 71 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -104,4 +105,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 69 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 70 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: Unequal rowmotion averages on a uniform fence
+  description: Two complete orbits of rowmotion on the uniform 32-element fence have different average
+    ideal sizes. The 237-step orbit has total 3,774; a three-step orbit has mean 16.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05E18
+sources:
+- title: Unequal rowmotion averages on a uniform fence
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fence-ideal-homomesy
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/algebraic-combinatorics/fence-ideal-homomesy
+  relationship: formalizes
+- title: Sergi Elizalde, Matthew Plante, Tom Roby and Bruce E. Sagan
+  location: https://arxiv.org/abs/2108.12443
+  relationship: background
+  note: Sergi Elizalde, Matthew Plante, Tom Roby and Bruce E. Sagan (Conjecture 6.4(b) in v1, later
+    Conjecture 5.4(b))
+status:
+  scope: The full counterexample to Conjecture 5.4(b) on odd uniform fences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Subsets of the 32 vertices are binary masks. The transitive order follows the directed
+    path. The kernel checks the strict principal ideals computed from that order, ideal membership,
+    distinctness, every cyclic successor, and size totals of both lists. Rowmotion takes the down-closure
+    of the minimal complement.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Counterexample to fence homomesy
+    lean: FenceOrbit.nonhomomesic
+    module: SolvedProblems.FenceOrbit
+    status: proved
+    note: There exist two full ideal rowmotion orbits on the specified uniform fence whose cardinality
+      sums divided by their periods differ.
+  - source: The manuscript’s orbit
+    lean: FenceOrbit.first_cycle
+    module: SolvedProblems.FenceOrbit
+    status: proved
+    note: The listed cycle is a full orbit of 237 distinct ideals with total cardinality 3,774.

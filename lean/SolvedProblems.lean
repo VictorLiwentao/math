@@ -86,3 +86,4 @@ public import SolvedProblems.RootedEnumeratorForests
 public import SolvedProblems.PaddedDictionaries
 public import SolvedProblems.CompositionSwitching
 public import SolvedProblems.FiniteDataRelu
+public import SolvedProblems.FenceOrbit
