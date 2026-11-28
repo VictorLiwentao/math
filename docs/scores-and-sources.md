@@ -2,7 +2,7 @@
 
 [All drafts, A–Z](../results/README.md) · [Browse by field](../README.md#browse-the-collection) · [Lean proofs](../lean/README.md)
 
-The catalogue rates 200 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
+The catalogue rates 201 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
@@ -103,6 +103,7 @@ On November 20, 2026, Anthropic mathematician Levent Alpöge announced a propose
 
 | Research draft | Score / 100 | Year | Who posed the question | Reason for the score |
 | --- | ---: | ---: | --- | --- |
+| [Measuring diversity on arbitrary dissimilarity data](../results/learning-theory/axiomatic-diversity/) | 76 | 2024 | [Mikhail Mironov and Liudmila Prokhorenkova](https://proceedings.mlr.press/v267/mironov25a.html) (ICML 2025, Appendix A.1 and conclusion) | Gives an efficient finite-precision algorithm for the full dissimilarity domain. A 2026 construction covered Euclidean inputs. Practical scaling of the semidefinite programs remains untested. |
 | [Efficient generation for deterministic context-free languages](../results/learning-theory/efficient-generation-context-free-pairs/) | 65 | 2026 | [Xiaoyu Li, Andi Han, Dai Shi, Jiaojiao Jiang and Junbin Gao](https://arxiv.org/abs/2608.05029) (§5.2, hardness for natural classes and efficient closure generation) | Gives an exact undecidability classification and a fixed-pair separation for explicit outputs. The lower bound measures running time and uses long shared strings. |
 | [EMX learning without bounded monotone compression](../results/learning-theory/emx-without-monotone-compression/) | 73 | 2017 | [Shai Ben-David, Pavel Hrubeš, Shay Moran, Amir Shpilka and Amir Yehudayoff](https://arxiv.org/abs/1711.05195v1) (§7, Question 1) | Separates two notions of learnability in a question dating to 2017 and quantifies the gap. The separate finite-VC compression question remains open here. |
 | [Can ZFC decide binary bandit learnability?](../results/learning-theory/binary-bandit-independence/) | 72 | 2023 | [Steve Hanneke and Liu Yang](https://proceedings.mlr.press/v195/hanneke23d.html) (§7, decidability of binary bandit learnability) | Answers an explicit question at the intersection of learning theory and set theory. The first example needs only ordinary relative consistency, and its class definition uses a cardinality condition. |

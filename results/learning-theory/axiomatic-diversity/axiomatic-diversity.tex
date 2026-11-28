@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{An efficiently evaluable diversity measure for arbitrary dissimilarities}
+\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Mironov and Prokhorenkova asked for a computationally feasible diversity measure satisfying strict distance monotonicity, strict gain on replacing a duplicate with a new object, and continuity. We give a deterministic measure on their full domain. It can be computed to relative accuracy $\varepsilon$ in time polynomial in the rational input length and $\log(1/\varepsilon)$. The construction integrates weighted Lov\'asz theta numbers of threshold graphs on unordered pairs. At fine scales its integrand is the sum of the distances between distinct object types.
+\end{abstract}
+\section{Problem and construction}
+For fixed $n$, the domain of \cite[Appendix A.1]{mp} consists of symmetric nonnegative dissimilarity arrays $D=(d_{ij})$ with zero diagonal such that $d_{ij}=0$ implies $d_{ik}=d_{jk}$ for every $k$. The zero relation is an equivalence relation. No triangle inequality is assumed. The measure must be invariant under reindexing and continuous in the entries. A nontrivial entrywise increase must give a strict increase. Replacing one copy of a repeated object by an object at positive distance from every remaining object must also give a strict increase, with the subarray on the remaining objects fixed. The authors asked whether any such measure could be computationally feasible. Their two examples have NP-hard evaluation. Ban et al.\ \cite{ban} gave a Euclidean construction with exact low-dimensional algorithms and randomized relative approximation in all Euclidean dimensions. We address the original domain.
+
+Use the pairs $P=\{\{i,j\}:i<j\}$ as vertices, with weight $w_{ij}=d_{ij}$. For $e=\{i,j\}$ and $f=\{a,b\}$ set
+\[
+ b(e,f)=\min\{\max(d_{ia},d_{jb}),\ \max(d_{ib},d_{ja})\}.
+\]
+For $t>0$ the conflict graph $G_t$ joins distinct pairs exactly when $b(e,f)<t$. Write $T(G,w)$ for the weighted stable-set theta relaxation:
+\[
+ \max\left\{w^Tx:\ M=\begin{pmatrix}1&x^T\\ x&X\end{pmatrix}\succeq0,\quad X_{ii}=x_i,\quad X_{ij}=0\ (ij\in E(G))\right\}.
+\]
+This is the theta body in the convention that adjacent vertices conflict \cite{gls}. Define
+\[
+                       F(D)=\int_0^1 T(G_t,w)\,dt.
+\]
+An empty vertex set contributes zero. The upper scale 1 can be replaced by any fixed positive real.
+\begin{lemma}Deleting conflict edges, increasing weights or adjoining vertices while preserving the old induced graph can only increase $T$. Zero-weight vertices may be discarded. Replacing a vertex by any positive number of adjacent twins of the same weight preserves $T$.
+\end{lemma}
+\begin{proof}
+Feasibility gives $0\le x_i\le1$ by the principal two-by-two minors. Deleting edges relaxes constraints. Extension by zero and restriction of a principal submatrix handle added and zero-weight vertices. Write a feasible $M$ as the Gram matrix of a unit vector $h$ and vectors $v_i$ with $\langle h,v_i\rangle=\|v_i\|^2=x_i$. Conflict pairs are orthogonal. To collapse a twin clique $C$ to one vertex, take $v=\sum_{i\in C}v_i$. Orthogonality gives $\langle h,v\rangle=\|v\|^2=\sum_{i\in C}x_i$. The new vector is orthogonal to all its required neighbors. Equal weights preserve the objective. Conversely use the old vector for one twin and zero for the others.
+\end{proof}
+\begin{theorem}$F$ satisfies all three axioms, is permutation invariant and assigns exactly the same value to a dataset after adding any exact duplicate.\end{theorem}
+\begin{proof}
+Adding an object leaves the old pair graph induced. For an exact clone of $i$, discard zero-weight pairs including its pair with $i$. Each remaining new pair with $j$ is an adjacent true twin of $\{i,j\}$ at every $t>0$, because the clone has the same distances to every object. Collapsing gives precisely the old positive-weight graph, even if there were pre-existing duplicates. This proves clone invariance. The definitions commute with permutations.
+
+Increasing entries can only increase weights and delete conflicts. This proves weak monotonicity at every scale. At any $t$ smaller than every positive entry of $D$, the positive-weight pairs form disjoint cliques, one for each unordered pair of distinct zero-equivalence classes. Two such pairs conflict precisely when their endpoints agree by class up to order. After collapsing these cliques the graph has no edges, and its theta equals the sum of the weights (take every $v_i=h$). Thus the integrand is
+\[
+                         S(D)=\sum_{C<C'}d(C,C').
+\]
+If $A\ge B$ then the classes of $A$ refine those of $B$. If the class partition stays the same, an entrywise strict increase gives a strict increase of $S$. If a class splits, choose one representative per old class: their between-class distances already sum to at least $S(B)$, and some pair of new classes inside a split old class contributes a further positive term. This proves strictness on a whole interval near zero. For uniqueness, first delete one duplicate, which leaves the value at each scale unchanged. Adding a new distinct object preserves the old induced graph, and at all sufficiently small scales increases $S$ by the sum of its positive distances to the old classes. Integration gives both strict inequalities.
+
+For continuity fix an array $D$ and a convergent sequence in the domain. For every $t$ outside the finite list of bottleneck values of $D$ the conflict graph is eventually constant, since min and max are continuous. For a fixed graph $|T(G,w)-T(G,w')|\le\|w-w'\|_1$. The integrands are uniformly bounded by the sums of the weights on this convergent sequence. Dominated convergence proves continuity, including at a collision of two objects.
+\end{proof}
+\section{Evaluation and scope}
+Every bottleneck is one of the original entries, so at most $1+\binom n2$ nonempty intervals are needed. For rational dissimilarities their widths and the midpoint graphs are computable exactly in polynomial time. Each program has order $m+1$ for $m=\binom n2$. For $m>0$ the feasible set has polynomially bounded radius, since its entries have magnitude at most one. A strictly feasible relative center is $x=a\mathbf1$, $X=aI$, where $a=1/(2m)$. In the free affine coordinates the center has an inverse-polynomial interior radius: its Schur complement is $aI-a^2J\succeq aI/2$, and the triangular factor in the Schur decomposition and its inverse have norm at most $1+a\sqrt m\le 2$. Hence a matrix perturbation of operator norm less than $a/8$ preserves positivity. Repeated entries in the free-coordinate parametrization change the Frobenius norm by at most a constant factor. Rational positive semidefiniteness has a polynomial-time separation oracle, so the ellipsoid weak-optimization bound \cite{gls} applies in these coordinates with logarithmic precision dependence. Given a nonzero input divide the objective weights by $W=\max w$. Selecting the heaviest pair alone is feasible in every graph, so $F(D)\ge W$. Additive error $\varepsilon$ on each normalized program gives absolute error at most $\varepsilon W$ on the weighted sum and relative error at most $\varepsilon$. The all-zero case is exact. This is a bit-complexity result for evaluation to specified precision. The proof supplies neither a symbolic exact-value algorithm nor a near-linear-time bound for large datasets.
+
+\paragraph{Priority and verification.} The original problem appeared in 2024 and at ICML in 2025. The October 2026 Euclidean result explicitly distinguishes the unrestricted problem. The present construction uses classical theta-body machinery. We found no previous application resolving this unrestricted question in the sources checked. Independent proof review and formal verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{3}
+\bibitem{mp} M. Mironov and L. Prokhorenkova. \href{https://proceedings.mlr.press/v267/mironov25a.html}{Measuring diversity: axioms and challenges}. ICML 2025. \href{https://arxiv.org/abs/2410.14556}{Preprint, October 2024}.
+\bibitem{ban} D. Ban, Y. Roh, J. Shun and V. Lakshman. \href{https://arxiv.org/abs/2610.19570}{Geometric kernel diversity: an axiomatic diversity measure in Euclidean space}. October 2026.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver. \href{https://doi.org/10.1007/978-3-642-78240-4}{Geometric Algorithms and Combinatorial Optimization}. Second edition, Springer, 1993.
+\end{thebibliography}\end{document}
