@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**58 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 219 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**59 of 200 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 219 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [A uniquely solvable cyclic XOR circuit with no finite gate delay](../results/cryptography/cyclic-circuit-propagation/) | [Main theorem](SolvedProblems/CyclicPropagation.lean) | For both settings of the primary input, the three two-input XOR gates have a unique simultaneous Boolean solution. No wire can be settled by local propagation and no finite XOR delay assignment exists. For arbitrary monotone gates, every closed reachable partial evaluation with a unique solution is total. [Statement](Statements/CyclicPropagation.lean) | The exact classifications over all unsigned and signed wiring diagrams and their recognition complexity are separate. |
 | [Point deletion does not determine order polynomials after substitution](../results/algebraic-combinatorics/ur-substitution-counterexample/) | [Main theorem](SolvedProblems/URSubstitutionOrder.lean) | The marked five-element posets have equal numbers of weak maps into every finite chain, and have the same deletion core. Replacing each mark by a two-element antichain gives respectively 138 and 140 weak maps into a three-element chain. [Statement](Statements/URSubstitutionOrder.lean) | The arbitrary-size connected extension by common top vertices is separate. |
 | [A width-two ordered probability space with only null measurable chains](../results/set-theory/measurable-dilworth/) | [Main theorem](SolvedProblems/MeasurableDilworth.lean) | Conjecture 3 fails for ordered probability spaces with an ordinary product-measurable strict order. In a two-point extension of the Lebesgue unit interval the order has width exactly two, yet the complement of any countable union of completion-measurable chains has probability one. [Statement](Statements/MeasurableDilworth.lean) | The stronger countably separated, separable metric Borel example in the manuscript, and the characterization for perfect measures, are separate. |
 | [Exact dimension of the full-deck degree-weighted constraint space](../results/learning-theory/vertex-deletion-constraint-rank/) | [Main theorem](SolvedProblems/VertexDeletionRank.lean) | For every finite simple graph with more than two vertices, the real space orthogonal to all degree-weighted vertex-deletion cards has dimension exactly the number of bipartite connected components. Its vectors alternate sign on every edge. In particular there is no constrained unit vector if all components are nonbipartite. [Statement](Statements/VertexDeletionRank.lean) | The random-graph asymptotic and the supplementary reconstruction examples in the manuscript are separate. |

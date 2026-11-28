@@ -90,3 +90,4 @@ public import SolvedProblems.FenceOrbit
 public import SolvedProblems.VertexDeletionRank
 public import SolvedProblems.MeasurableDilworth
 public import SolvedProblems.URSubstitutionOrder
+public import SolvedProblems.CyclicPropagation

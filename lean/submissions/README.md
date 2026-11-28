@@ -111,5 +111,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [vertex-deletion-constraint-rank](vertex-deletion-constraint-rank/comparator.json) | 3 | 14,580 | `9272ffb7416c965ce230662183b5f3e4227a33557df715be03a6d2b11ba12051` |
 | [measurable-dilworth](measurable-dilworth/comparator.json) | 3 | 32,346 | `f5c167004a360762e0a4c5ca0812d777cda0f668f8fa0365bdd8d1f8504a7f50` |
 | [ur-substitution-counterexample](ur-substitution-counterexample/comparator.json) | 2 | 7,182 | `388a7280028e17fc142b498d361921fe76f80a74abc5711c5624b8b91f95c073` |
+| [cyclic-circuit-propagation](cyclic-circuit-propagation/comparator.json) | 3 | 758 | `da125d5cb741dae7d4051309e14d22476f22c86173113601e5973bb322d07154` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
