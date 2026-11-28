@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: An ideal that is its own set of ideal limit points
+  description: For every dense Cantor-space sequence there is a proper ideal containing the finite
+    sets whose ideal-limit points are exactly its own elements, identified with their characteristic
+    functions. This includes every injective enumeration in the original question.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GN
+  msc2020:
+  - 40A35
+  - 54A20
+  - 03E05
+sources:
+- title: An ideal that is its own set of ideal limit points
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ideal-own-limit-set
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5d53765401c9ed1f80fbd689660949ce29089e45/results/set-theory/ideal-own-limit-set
+  relationship: formalizes
+- title: Rafał Filipów, Adam Kwela and Paolo Leonetti
+  location: https://arxiv.org/abs/2411.10866
+  relationship: background
+  note: Rafał Filipów, Adam Kwela and Paolo Leonetti (Question 10.11).
+status:
+  scope: The full self-realization theorem in ZFC, for arbitrary dense sequences with no continuum
+    hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both the index sets and the ideal live on the natural numbers. The endpoint theorem
+    uses Mathlib’s product topology on natural-indexed Boolean sequences, DenseRange, and convergence
+    along the cofinite filter restricted to a positive index set. A transfinite construction chooses
+    countable dependency layers, convergent witnesses almost disjoint from all same-layer small index
+    sets, and recursively selects precisely the final ideal members. Repetitions in the dense sequence
+    are allowed.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Self-realization for an injective dense enumeration
+    lean: OwnLimit.cantor_fixed_ideal
+    module: SolvedProblems.OwnLimitTopology
+    status: proved
+    note: For every dense sequence s there is a hereditary, finite-union-closed proper ideal containing
+      all finite sets. A subset x of the natural numbers lies in the ideal exactly if its characteristic
+      function is a limit of s along an infinite positive index set.
+  - source: Countable-layer diagonal subsequence
+    lean: OwnLimit.avoid_family
+    module: SolvedProblems.OwnLimitTopology
+    status: proved
+    note: For any countable family of index sets with finite cluster sets and any Cantor point there
+      is a convergent infinite subsequence meeting every family member in finitely many indices.

@@ -119,5 +119,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [dense-presentations-frucht](dense-presentations-frucht/comparator.json) | 5 | 5,045 | `a6b90102bb904dba9a35c8f58a8afc66b1f1fb18887d2bc4663a4017adce7165` |
 | [simultaneous-cograph-saturation](simultaneous-cograph-saturation/comparator.json) | 5 | 2,984 | `f069adb30e011b31f979247f820c6f31753b1d06ff953e7a81d7204638d7e3e3` |
 | [choiceless-ramsey-arity](choiceless-ramsey-arity/comparator.json) | 2 | 6,051 | `10ea03da4f2e4ec4300f73915e0ca4ac80f85e942f4096edea7c77461b98ad8d` |
+| [ideal-own-limit-set](ideal-own-limit-set/comparator.json) | 2 | 6,914 | `6f9e80b7a52625f1b00228785e61a593f576a57cefe3d8187c62bddf6be4e7a7` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

@@ -98,3 +98,4 @@ public import SolvedProblems.OneBitPSM
 public import SolvedProblems.DenseFrucht
 public import SolvedProblems.CographHosts
 public import SolvedProblems.ArityHomogeneity
+public import SolvedProblems.OwnLimitTopology
