@@ -106,5 +106,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [labeled-rooted-tree-reconstruction](labeled-rooted-tree-reconstruction/comparator.json) | 4 | 19,296 | `7a3864ff9da7049817a41a914dc547f0a2abaa2e69577c99b1df87b46ec5a25c` |
 | [zero-padded-dictionaries](zero-padded-dictionaries/comparator.json) | 1 | 4,148 | `3df9ae93b318c0df695f23fbec8ad0f3285cf363116182d9ce34d9f4691657ef` |
 | [composition-cuts-and-switching](composition-cuts-and-switching/comparator.json) | 3 | 8,754 | `946d0d1ad786fa9031237555ef44853e20d322f3757f72703934437dd7123510` |
+| [finite-data-relu-nonattainment](finite-data-relu-nonattainment/comparator.json) | 2 | 11,886 | `3bed591fb5d9ee762f0cfcaa2942abaeec10d2ede41eb83160ca77318af69310` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
