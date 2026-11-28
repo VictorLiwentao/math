@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Hereditary differential compactness is the Ramsey property
+  description: For every topological space, heredity of sequential compactness along difference sets
+    is equivalent to Ramsey compactness on pairs. The difference-set test permits any new infinite
+    increasing generator whose difference set is included in the original one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.GN
+  - math.CO
+  msc2020:
+  - 54A20
+  - 05D10
+sources:
+- title: Hereditary differential compactness is the Ramsey property
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-hereditary-differences
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/hereditary-differences
+  relationship: formalizes
+- title: Rafał Filipów, Krzysztof Kowitz and Adam Kwela
+  location: https://arxiv.org/abs/2307.06907
+  relationship: background
+  note: Rafał Filipów, Krzysztof Kowitz and Adam Kwela (Q10.4(2a)). Krzysztof Kowitz and Jacek Tryba
+    proved the sparse ideal comparison in 2025.
+status:
+  scope: The complete unconditional equivalence for every topology from the manuscript’s first theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Every infinite subset of the natural numbers is represented by its increasing enumeration.
+    Tail conditions delete finitely many generating vertices, and sequences for the hereditary test
+    are defined on the actual subtype of differences. The sparse powers of ten have unique differences;
+    an infinite generator with included differences has tail differences exactly those of a strictly
+    increasing subsequence of the powers. This is proved using uniqueness of sums of at most three
+    base-ten powers, including repeated exponents.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Unconditional characterization of the hereditary class
+    lean: DifferenceCompact.hereditary_iff_ramsey
+    module: SolvedProblems.DifferenceCompact
+    status: proved
+    note: For every topological space the hereditary difference compactness test for sequences on
+      every actual difference set agrees with pair Ramsey compactness.
+  - source: Rigidity of sparse difference generators
+    lean: DifferenceCompact.sparse_translation
+    module: SolvedProblems.DifferenceCompact
+    status: proved
+    note: If all differences of an increasing generator belong to the differences of powers of ten,
+      then the generator after the first vertex has exactly the indexed differences of an increasing
+      subsequence of the powers.
