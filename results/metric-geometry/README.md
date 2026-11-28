@@ -1,0 +1,10 @@
+# Metric geometry
+
+[Browse by field](../../README.md#metric-geometry) · [All drafts, A–Z](../README.md) · [Scores and original questions](../../docs/scores-and-sources.md#metric-geometry)
+
+| Draft and source | Proposed result | Score / 100 |
+| --- | --- | ---: |
+| [Ellipsoids are the equality cases in the first-variation bound for magnitude](magnitude-first-variation/README.md) · [PDF](magnitude-first-variation/magnitude-first-variation.pdf)<br>[Mark W. Meckes, 2019](https://arxiv.org/abs/1904.08923) | Meckes predicted that every Euclidean convex body has small-scale magnitude derivative equal to half its first intrinsic volume. A filled equilateral triangle disproves the conjecture. Exactly the ellipsoids satisfy the proposed equality. | 83 |
+| [Signed distance equilibria on closed Euclidean submanifolds](signed-distance-equilibrium/README.md) · [PDF](signed-distance-equilibrium/signed-distance-equilibrium.pdf)<br>[Stefan Steinerberger, 2026](https://arxiv.org/abs/2602.19311) | Every smooth closed embedded Euclidean manifold carries a unique signed measure of total mass one whose average distance is the same at every point. Its density is smooth. | 76 |
+| [Negative signed equilibrium density can lie inside the positive optimizer’s support](negative-density-active-support/README.md) · [PDF](negative-density-active-support/negative-density-active-support.pdf)<br>[Steven Finch, 2026](https://arxiv.org/abs/2611.31045) | At one of seven explicit points in Euclidean space, the optimal signed mass is below −0.008 while the optimal probability mass is above 0.0016. A negative signed density can therefore occur on the support of the optimal probability. | 62 |
+| [When magnitude is globally Lipschitz on the finite subsets of a discrete real set](lipschitz-magnitude/README.md) · [PDF](lipschitz-magnitude/lipschitz-magnitude.pdf)<br>[Sara Kališnik and Davorin Lešnik, 2025](https://arxiv.org/abs/2506.21128) | On the unbounded set of powers of two, magnitude is globally Lipschitz in Hausdorff distance. This disproves the implication from Lipschitz continuity to boundedness in Conjecture 5.2. | 64 |
