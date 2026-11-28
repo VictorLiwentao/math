@@ -13,9 +13,9 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 <!-- BEGIN GENERATED RESULTS -->
 
-**197 drafts** across **9 fields** · **50** with a main theorem in Lean · **12** with partial Lean coverage · **123** with a Python check
+**199 drafts** across **10 fields** · **50** with a main theorem in Lean · **12** with partial Lean coverage · **125** with a Python check
 
-[Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns)
+[Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory)
 
 Scores are [significance estimates out of 100](docs/scores-and-sources.md). Within each field, read down the left column, then the right. [Lean coverage](lean/README.md#checked-declarations) · ✓ Main = a main theorem · ◐ Partial = a supporting result · — = no Lean proof listed.
 
@@ -230,6 +230,19 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 | **49** · [Telescoping formulas for Foatic actions](results/permutation-patterns/foatic-telescoping/README.md)<br>[Peter Mao, 2026](https://arxiv.org/abs/2610.40882) · [PDF](results/permutation-patterns/foatic-telescoping/foatic-telescoping.pdf) · [Check](results/permutation-patterns/foatic-telescoping/verify.py) | — | **34** · Item 6 · [Catalan packing representatives](results/permutation-patterns/packing-catalan-lift/README.md)<br>[Blitvić, Kammoun and Steingrímsson, 2026](https://arxiv.org/html/2610.29846v1#S7) · [PDF](results/permutation-patterns/packing-catalan-lift/packing-catalan-lift.pdf) · [Check](results/permutation-patterns/packing-catalan-lift/verify.py) | [✓ Main](lean/SolvedProblems/PackingLift.lean) |
 
 [Read the permutation patterns result summaries](results/permutation-patterns/README.md) · [Back to the archive](#problem-archive)
+
+</details>
+
+<a name="number-theory"></a>
+
+<details open>
+<summary><strong>Number theory</strong> · 2 drafts</summary>
+
+| Problem | Lean | Problem | Lean |
+| :--- | :---: | :--- | :---: |
+| **72** · [Triangular Graham partitions beyond the last exception](results/number-theory/triangular-graham-partitions/README.md)<br>[Byungchan Kim, 2020](https://hrj.episciences.org/7434) · [PDF](results/number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf) · [Check](results/number-theory/triangular-graham-partitions/verify.py) | — | **66** · [Which polygonal numbers admit twisted Graham partitions?](results/number-theory/twisted-polygonal-partitions/README.md)<br>[Kim, Kim, Lee, Lee, Park and Park, 2023](https://doi.org/10.1515/math-2023-0134) · [PDF](results/number-theory/twisted-polygonal-partitions/twisted-polygonal-partitions.pdf) · [Check](results/number-theory/twisted-polygonal-partitions/verify.py) | — |
+
+[Read the number theory result summaries](results/number-theory/README.md) · [Back to the archive](#problem-archive)
 
 </details>
 

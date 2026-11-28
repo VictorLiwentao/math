@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\title{Triangular Graham partitions beyond the last exception}
+\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}Every integer $n\ge645$ is a sum of triangular numbers $T_k=k(k+1)/2$ for which the reciprocals of the indices sum to one. The value 644 has no such partition. This proves Conjecture 1 of Byungchan Kim. Recursively splitting eight marked indices gives overlapping intervals of admissible weights and a construction with $O(\log n)$ indices. The number of admissible partitions at weight $n$ is $\exp(\Theta(n^{1/3}))$.
+\end{abstract}
+Call a finite multiset of positive indices a partition of weight $\sum T_k$ and reciprocal mass $\sum 1/k$. Indices may repeat, as in Kim's definition \cite{kim}. Write $G_t(n)$ for the number of such multisets of weight $n$ and mass one. The distinct-index polynomial question of Graham has an additional hypothesis.
+\begin{theorem}The largest $n$ with $G_t(n)=0$ is $644$. For every $n\ge645$ a witness with $O(\log(2+n))$ indices can be constructed in polynomial time in the bit length of $n$.
+\end{theorem}
+\section*{Extending a finite interval}
+At scale $k$ let an interval $[A,B]$ of integer weights consist entirely of witnesses of a fixed mass, each with eight marked copies of $k$. Unmarked copies of any index are allowed. Replacing one $k$ by $q$ copies of $qk$ preserves mass. The weight increment is
+\[
+ D_q(k)=qT_{qk}-T_k=((q^3-1)k^2+(q^2-1)k)/2.
+\]
+Split four marked copies with $q=2$ and mark the resulting eight copies of $2k$. Of the remaining four, split any $j$ with $q=3$, where $0\le j\le4$, and leave the rest unmarked. The five translated intervals have offsets $4D_2(k)+jD_3(k)$. If $W=B-A\ge4D_2(k)$, they cover the entire next interval
+\[
+ [A+4D_2(k),\ B+4D_2(k)+4D_3(k)].
+\]
+Indeed $D_3(k)=13k^2+4k\le4D_2(k)=14k^2+6k$. The old and new intervals overlap. The new width is at least $4D_2(2k)$ since $D_2(2k)-D_2(k)=(21k^2+3k)/2\le D_3(k)$. Doubling indefinitely covers all integer weights from $A$ onward. The endpoints grow on the order of $4^j$ after $j$ steps. To construct a witness, record the intervals up to one containing the desired weight, choose a valid offset at each step backwards, then apply the splits forwards. Each level adds at most twelve indices. The initial search is a fixed finite computation; endpoint arithmetic and the written indices have polynomial bit complexity.
+\section*{Finite start and sharpness}
+The two affirmative finite computations used here are reproducible by the following exact recurrence. Use positive indices $k\ge2$ dividing $L=2520$ and with $T_k\le C$. Row $j$ is a bitset of weights at reciprocal mass $j/L$, truncated at $C$. Initialize row zero to bit zero only. For each allowed $k$, and $j=L/k,\ldots,J$ in increasing order, take the union of row $j$ and row $j-L/k$ shifted by $T_k$. The ascending order allows arbitrary multiplicity. Induction on the processed indices proves the recurrence. The outputs needed are
+\[
+\begin{array}{c|c|c|c}J&C&\text{range tested in row }J&\text{missing weights}\\\hline
+2520&6024&[645,6024]&680\\
+840&38000&[5400,38000]&\varnothing
+\end{array}
+\]
+For $680$, Kim's table gives indices $24,16,16,12,4,4,4$. Their reciprocals sum to one. Eight copies of 12 appended to witnesses in the second row give mass one and initial lower endpoint $5400+8T_{12}=6024$. The available width $32600$ exceeds $4D_2(12)=2088$. This proves the infinite positive assertion. Removing the eight copies and appending eight copies of 48 instead gives mass $1/2$ and width $32600\ge4D_2(48)=32544$. Thus every integer at least $5400+8T_{48}=14808$ has a witness of mass $1/2$.
+
+For completeness, unrestricted exhaustive enumeration confirms Kim's exclusion of $644$. Let $L'=\operatorname{lcm}(1,\dots,35)$, since $T_{36}>644$. At index $k$, remaining weight $w$, remaining scaled mass $b$, try multiplicities $0\le i\le\min(\lfloor w/T_k\rfloor,\lfloor b/(L'/k)\rfloor)$ and recurse at $(k+1,w-iT_k,b-iL'/k)$. Accept if both remainders vanish; reject if exactly one vanishes, $T_k>w$, or $kT_k b>L'w$. The last test follows from $jT_j\ge kT_k$ on the remaining indices $j\ge k$. Starting at $(1,644,L')$ returns false. The accompanying Python program carries out all three finite calculations using integers. A base witness in the constructive algorithm can be recovered by storing predecessors or rerunning the fixed recurrence.
+\section*{How many partitions exist?}
+\begin{theorem}There are constants $c,C>0$ such that $e^{c n^{1/3}}\le G_t(n)\le e^{C n^{1/3}}$ for every sufficiently large $n$.
+\end{theorem}
+\begin{proof}By Martin's dense Egyptian fraction theorem \cite{martin}, for all large $X$ some set $S\subseteq[1,X]$ with $|S|\ge c_0 X$ has reciprocal mass $1/2$. For each $j\in S$ choose independently whether to keep $j$ or split it into two copies of $2j$. The resulting multisets are distinct. At the smallest original index where two choices differ, contributions from smaller indices coincide and larger indices cannot contribute. The total weight is at most $2X T_{2X}\le6X^3$ for integral $X\ge1$. Some common weight $w$ has at least $2^{c_0X}/(6X^3+1)$ witnesses. Take $X=\lfloor(n/12)^{1/3}\rfloor$. For all sufficiently large $n$, $n-w\ge n/2\ge14808$. Append a fixed mass-$1/2$ witness of weight $n-w$ to each selection of weight $w$. Addition of a fixed multiset preserves distinctness.
+
+For the upper bound drop the mass constraint. For $t>0$ the number of triangular partitions is at most $\exp(tn)\prod_{k\ge1}(1-e^{-tT_k})^{-1}$. The log of the product is at most $\sum_{h\ge1}h^{-1}\sum_{k\ge1}\exp(-ht k^2/2)\le C_1t^{-1/2}\sum_{h\ge1}h^{-3/2}$ by the Gaussian integral. Taking $t=n^{-2/3}$ proves the result.\end{proof}
+Kim's concluding discussion also asks about growth. The theorem determines its stretched-exponential order. A leading constant for $\log G_t(n)$ is a finer question. A search found no earlier proof of Kim's Conjecture 1. Independent review and Lean verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{2}
+\bibitem{kim} B. Kim. \href{https://hrj.episciences.org/7434}{A reinforcement learning based algorithm to find a triangular Graham partition}. Hardy--Ramanujan J. 43 (2020), 91--98. Submitted in 2020, accepted in 2021. \href{https://github.com/math-bkim/tri_GP_finder/blob/master/Tri_GP_Table.csv}{Author's witness table}.
+\bibitem{martin} G. Martin. \href{https://arxiv.org/abs/math/9804045}{Dense Egyptian fractions}. Trans. Amer. Math. Soc. 351 (1999), 3641--3657.
+\end{thebibliography}\end{document}

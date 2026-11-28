@@ -2,7 +2,7 @@
 
 [Search the catalogue](search.csv) · [Browse by field](../README.md#problem-archive) · [Original questions and scores](../docs/scores-and-sources.md) · [Lean proof scope](../lean/README.md#checked-declarations)
 
-The 197 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
+The 199 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
 
 **Lean** · ✓ Main marks a checked main theorem. ◐ Partial marks a checked lemma, example or certificate. — None means no Lean proof is listed.
 
@@ -178,6 +178,7 @@ The 197 drafts are listed alphabetically by manuscript title. Each title opens t
 | [Three Boolean summands do not imply the full Hindman property in ZF](set-theory/three-summand-hindman/README.md) | [Set theory](set-theory/README.md) | [PDF](set-theory/three-summand-hindman/three-summand-hindman.pdf) | — None |
 | [Three gaps in logical limit laws for random graphs](finite-model-theory/three-gaps-in-graph-limit-laws/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/three-gaps-in-graph-limit-laws/three-gaps-in-graph-limit-laws.pdf) | — None |
 | [Total variation in representative language generation](learning-theory/total-variation-representation/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/total-variation-representation/total-variation-representation.pdf) | — None |
+| [Triangular Graham partitions beyond the last exception](number-theory/triangular-graham-partitions/README.md) | [Number theory](number-theory/README.md) | [PDF](number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf) | — None |
 | [Two local bounds for independent domination](graph-theory/local-independent-domination/README.md) | [Graph theory](graph-theory/README.md) | [PDF](graph-theory/local-independent-domination/local-independent-domination.pdf) | — None |
 | [Two matching bounds for double coverage](graph-theory/two-domination-matching/README.md) | [Graph theory](graph-theory/README.md) | [PDF](graph-theory/two-domination-matching/two-domination-matching.pdf) | — None |
 | [Two prescribed targets for rearranging relative density](set-theory/two-target-relative-density/README.md) | [Set theory](set-theory/README.md) | [PDF](set-theory/two-target-relative-density/two-target-relative-density.pdf) | — None |
@@ -203,5 +204,6 @@ The 197 drafts are listed alphabetically by manuscript title. Each title opens t
 | [Which language collections attain Pareto-optimal generation times?](learning-theory/pareto-generation-orders/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/pareto-generation-orders/pareto-generation-orders.pdf) | — None |
 | [Which languages can a private learner identify in the limit?](learning-theory/private-language-identification/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/private-language-identification/private-language-identification.pdf) | [✓ Main](../lean/SolvedProblems/PrivateIdentification.lean) |
 | [Which permutation pattern counts are homomesic under Lehmer rotation?](permutation-patterns/lehmer-rotation-patterns/README.md) | [Permutation patterns](permutation-patterns/README.md) | [PDF](permutation-patterns/lehmer-rotation-patterns/lehmer-rotation-patterns.pdf) | — None |
+| [Which polygonal numbers admit twisted Graham partitions?](number-theory/twisted-polygonal-partitions/README.md) | [Number theory](number-theory/README.md) | [PDF](number-theory/twisted-polygonal-partitions/twisted-polygonal-partitions.pdf) | — None |
 | [Which slow sequences count labelled finite models?](finite-model-theory/labelled-model-counts/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/labelled-model-counts/labelled-model-counts.pdf) | — None |
 | [Which threshold-labeled posets are quasisymmetric?](algebraic-combinatorics/threshold-poset-quasisymmetry/README.md) | [Algebraic combinatorics](algebraic-combinatorics/README.md) | [PDF](algebraic-combinatorics/threshold-poset-quasisymmetry/threshold-poset-quasisymmetry.pdf) | — None |
