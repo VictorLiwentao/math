@@ -122,5 +122,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [ideal-own-limit-set](ideal-own-limit-set/comparator.json) | 2 | 6,914 | `6f9e80b7a52625f1b00228785e61a593f576a57cefe3d8187c62bddf6be4e7a7` |
 | [partial-lookup-width](partial-lookup-width/comparator.json) | 2 | 4,396 | `ceb70b8dba2287b2c38dd13b3d9f0f3fd09b66f90a14c2d67cfd71d5554f6712` |
 | [affine-switch-joins](affine-switch-joins/comparator.json) | 2 | 8,011 | `28e374d781657441ce41b70e902e4e858ba5ce63f641cfdc907d3ac14dddfdfc` |
+| [width-one-quotient-fibers](width-one-quotient-fibers/comparator.json) | 2 | 7,055 | `ad39e318044d16fc76d499588ba8517ce9c9378fcca8911071531f7088a7f2b8` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
