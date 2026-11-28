@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**51 of 199 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 200 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**52 of 199 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 201 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The bounded-zero-run criterion for padded unavoidability](../results/computability/zero-padded-dictionaries/) | [Main theorem](SolvedProblems/PaddedDictionaries.lean) | For every binary dictionary and positive padding bound b, every b-padded positive word contains a dictionary factor up to reversal exactly when entries without a run of b+1 zeros, together with their reversals, hit every nonzero finite-support binary configuration on the integers. [Statement](Statements/PaddedDictionaries.lean) | The regular-language algorithm, index-set completeness classifications and minimal-transversal description are separate. |
 | [Reconstruction of decorated rooted trees from partition enumerators](../results/algebraic-combinatorics/labeled-rooted-tree-reconstruction/) | [Main theorem](SolvedProblems/RootedEnumeratorForests.lean) | Two finite rooted trees have equal partition enumerators exactly when there is a root-preserving isomorphism preserving every weak and strict edge. For a forest, equality identifies the components with multiplicity. [Statement](Statements/RootedEnumeratorForests.lean) | The manuscript's additional characterization of symmetric rooted-forest enumerators by hook-shaped components remains open in this formalization. |
 | [Hereditary differential compactness is Ramsey compactness](../results/set-theory/hereditary-differences/) | [Main theorem](SolvedProblems/DifferenceCompact.lean) | For every topological space, heredity of sequential compactness along difference sets is equivalent to Ramsey compactness on pairs. The difference-set test permits any new infinite increasing generator whose difference set is included in the original one. [Statement](Statements/DifferenceCompact.lean) | The consistency counterexample under CH uses the cited independent separation theorem and is separate. |
 | [The fixed-fraction Egorov criterion on arbitrary finite measure spaces](../results/set-theory/egorov-finite-measure-spaces/) | [Main theorem](SolvedProblems/EgorovFraction.lean) | For ideal-valued measurable incidence maps, a uniform bound covering at least one fixed positive fraction on every probability space is equivalent to arbitrarily small exceptional measure. The theorem allows every fraction strictly between zero and one and gives absolute-error bounds on every finite measure space. [Statement](Statements/EgorovFraction.lean) | The Fubini-sum classification, the comparison with Lebesgue interval tests, and the separate translation from incidence maps to convergence of real functions are outside these targets. |
@@ -89,7 +90,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 67 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 68 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -101,4 +102,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 66 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 67 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

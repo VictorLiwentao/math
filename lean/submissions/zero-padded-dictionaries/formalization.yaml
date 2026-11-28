@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: Which dictionaries hit all sufficiently zero-padded binary words?
+  description: For every binary dictionary and positive padding bound b, every b-padded positive word
+    contains a dictionary factor up to reversal exactly when entries without a run of b+1 zeros, together
+    with their reversals, hit every nonzero finite-support binary configuration on the integers.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.FL
+  msc2020:
+  - 68R15
+  - 03D05
+sources:
+- title: Which dictionaries hit all sufficiently zero-padded binary words?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-zero-padded-dictionaries
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5bfd57866ae89644810b0d68f0476223b4918648/results/computability/zero-padded-dictionaries
+  relationship: formalizes
+- title: Bogdan Alecu, Maria Chudnovsky, Sepehr Hajebi and Sophie Spirkl
+  location: https://arxiv.org/abs/2311.05066
+  relationship: background
+  note: Bogdan Alecu, Maria Chudnovsky, Sepehr Hajebi and Sophie Spirkl (Question 1.11 in v1, later
+    Question 8.3)
+status:
+  scope: Theorem 1, the characterization for arbitrary dictionaries at every fixed positive padding
+    length.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Finite words have an integer position set for their ones and a length. Padded words
+    are finite intervals containing all the ones of their mask with the required margins. Occurrence
+    compares every bit. The least gap beyond the first one produces the manuscript's bounded island.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem 1
+    lean: PaddedDictionaries.characterization
+    module: SolvedProblems.PaddedDictionaries
+    status: proved
+    note: The equivalence for arbitrary dictionaries, allowing reversal and any positive fixed padding
+      length.
