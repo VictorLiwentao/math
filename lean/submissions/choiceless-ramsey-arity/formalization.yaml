@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Finite Ramsey homogeneity lowers arity without choice
+  description: For every n < m, binary Ramsey homogeneity at arity m implies homogeneity for every
+    finite palette at arity n, preserving any specified family of admissible infinite witnesses. Binary
+    Ramsey at any m ≥ 2 gives an infinite family of finite sets homogeneous on its single members
+    and on all symmetric differences of distinct members.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05D10
+sources:
+- title: Finite Ramsey homogeneity lowers arity without choice
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-choiceless-ramsey-arity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/choiceless-ramsey-arity
+  relationship: formalizes
+- title: Joshua Brot, Mengyang Cao and David Fernández-Bretón
+  location: https://arxiv.org/abs/1910.11025
+  relationship: background
+  note: Joshua Brot, Mengyang Cao and David Fernández-Bretón (Q5.1(2) and (3) in the final version).
+status:
+  scope: Both the arity monotonicity and the two-summand consequence on arbitrary unordered carriers,
+    including an arbitrary family of admissible infinite witnesses in the arity theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A color is represented as a function on finite subsets, tested only at the specified
+    cardinality. Values off that level are immaterial; every nonempty finite palette permits extension
+    to all other sizes. The finite positive test is obtained by an external Ramsey argument on natural-number
+    tuples; only an ordinary finite subset of the host is returned. The resulting infinite witness
+    is the original admissible binary homogeneous witness. Thus the argument does not extract a countably
+    infinite witness inside a model without choice. This is a parametric witness theorem in Lean,
+    not a syntactic derivation from the formal axioms of ZF.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Ramsey arity monotonicity
+    lean: ArityHomogeneity.lower_arity
+    module: SolvedProblems.ArityHomogeneity
+    status: proved
+    note: Binary m-arity homogeneity with any family of admissible infinite witnesses implies finite-palette
+      n-arity homogeneity with that same family for n < m.
+  - source: Boolean Hindman finiteness for two summands
+    lean: ArityHomogeneity.two_summands
+    module: SolvedProblems.ArityHomogeneity
+    status: proved
+    note: If the host is Ramsey infinite at arity m ≥ 2, every binary coloring of its finite subsets
+      has an infinite monochromatic star including all its pairwise symmetric differences.

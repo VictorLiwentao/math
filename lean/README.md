@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**65 of 201 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 241 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**66 of 201 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 243 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Lowering arity and two Boolean summands for arbitrary Ramsey hosts](../results/set-theory/choiceless-ramsey-arity/) | [Main theorem](SolvedProblems/ArityHomogeneity.lean) | For every n < m, binary Ramsey homogeneity at arity m implies homogeneity for every finite palette at arity n, preserving any specified family of admissible infinite witnesses. Binary Ramsey at any m ≥ 2 gives an infinite family of finite sets homogeneous on its single members and on all symmetric differences of distinct members. [Statement](Statements/ArityHomogeneity.lean) | The question about varying the number of colors at fixed arity is separate in the source. |
 | [No simultaneous induced-saturation host for all connected cographs](../results/graph-theory/simultaneous-cograph-saturation/) | [Main theorem](SolvedProblems/CographHosts.lean) | Any cover of the balanced complete bipartite graphs K(2ⁿ⁺¹,2ⁿ⁺¹) by single-edit induced-saturated hosts needs an injection from the naturals into its index set. Each target is connected and contains no induced four-vertex path. Even these targets have no single common host. [Statement](Statements/CographHosts.lean) | The locally finite perturbation upper bound from the cited individual-existence theorem and the separate characterization of families containing the three-vertex path are outside these declarations. |
 | [Pinsky’s internal-automorphism conjecture fails in a dense presentation](../results/set-theory/dense-presentations-frucht/) | [Main theorem](SolvedProblems/DenseFrucht.lean) | The countably generated free group has a dense faithful action on countably many atoms whose presenting group has no nonidentity internal permutations. Frucht fails for this presentation: the internal group of functions from the atoms to the symmetric group on three letters cannot be the full internal automorphism group of a simple graph. The presentation yields exactly the basic Fraenkel hereditarily symmetric objects. [Statement](Statements/DenseFrucht.lean) | The ancillary criterion for closed presentations is separate. The Lean model uses explicit finite-support group actions and hereditarily symmetric objects in an extensional hierarchy with atoms, rather than a proof of all the axioms of ZFA. |
 | [No perfectly private one-bit simultaneous-message protocol for AND](../results/cryptography/one-bit-private-simultaneous-messages/) | [Main theorem](SolvedProblems/OneBitPSM.lean) | For every n ≥ 3 and every finite gate schedule, perfectly private simultaneous messages cannot give an almost surely correct one-bit evaluator for n-way AND. The message types and shared probability space are arbitrary. In the clear, a single running conjunction computes AND. [Statement](Statements/OneBitPSM.lean) | The full arbitrary-alphabet slice characterization, its constructive converse, and the quantum protocol are separate. |
@@ -103,7 +104,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 81 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 82 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -115,4 +116,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 80 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 81 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

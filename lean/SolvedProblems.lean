@@ -97,3 +97,4 @@ public import SolvedProblems.OrientationDeck
 public import SolvedProblems.OneBitPSM
 public import SolvedProblems.DenseFrucht
 public import SolvedProblems.CographHosts
+public import SolvedProblems.ArityHomogeneity
