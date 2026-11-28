@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: When does uniqueness force a cyclic circuit to settle?
+  description: For both settings of the primary input, the three two-input XOR gates have a unique
+    simultaneous Boolean solution. No wire can be settled by local propagation and no finite XOR delay
+    assignment exists. For arbitrary monotone gates, every closed reachable partial evaluation with
+    a unique solution is total.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - cs.DS
+  msc2020:
+  - 68Q06
+  - 94C11
+sources:
+- title: When does uniqueness force a cyclic circuit to settle?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-cyclic-circuit-propagation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c660c5260750314a6cf12d947cff9db22360a2bd/results/cryptography/cyclic-circuit-propagation
+  relationship: formalizes
+- title: Wentao Li
+  location: https://github.com/VictorLiwentao/solved-problems/blob/49975e3773b15dabf420ecebd059bbcdf12f06e9/docs/research-notes/cyclic-circuit-propagation/README.md
+  relationship: background
+  note: Wentao Li formulated the wiring question from David Heath’s 2023 cyclic-circuit model, §4,
+    Definition 4.
+status:
+  scope: The three-wire counterexample to the inference after Heath’s Definition 4, with exact local
+    constructive gate semantics. Also the monotone-network extremal fixed-point case.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Gate propagation quantifies over every Boolean completion of the partial input state
+    and permits any order of justified single-wire deductions. Solutions are fixed assignments for
+    all internal wires. The strict delay cycle uses only required inputs of the three XOR gates. Monotone
+    gates are treated without a finiteness restriction.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The three-gate counterexample to uniqueness implying finite wire delay
+    lean: CyclicPropagation.legal_unsettled
+    module: SolvedProblems.CyclicPropagation
+    status: proved
+    note: Both inputs have unique solutions, every reachable partial state leaves every feedback wire
+      unknown, and no natural-number delays satisfy the internal precedence requirements.
+  - source: Extremal completions for positive networks
+    lean: CyclicPropagation.monotone_extremes
+    module: SolvedProblems.CyclicPropagation
+    status: proved
+    note: In a closed partial evaluation of a monotone network, assigning all remaining unknowns false
+      or all true gives Boolean solutions.
+  - source: Monotone sufficiency
+    lean: CyclicPropagation.monotone_unique_settles
+    module: SolvedProblems.CyclicPropagation
+    status: proved
+    note: All wires in a closed reachable partial state of a uniquely solvable monotone Boolean network
+      have known values.
