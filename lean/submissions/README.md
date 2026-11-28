@@ -114,5 +114,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [cyclic-circuit-propagation](cyclic-circuit-propagation/comparator.json) | 3 | 758 | `da125d5cb741dae7d4051309e14d22476f22c86173113601e5973bb322d07154` |
 | [series-parallel-indistinguishability](series-parallel-indistinguishability/comparator.json) | 3 | 6,872 | `168729325a9dc4763774bdc4bac0ed3becdd0b26b1ccbee0b0cdf117ada14e0c` |
 | [detecting-bell-colour-surplus](detecting-bell-colour-surplus/comparator.json) | 3 | 2,684 | `44be90d22c382638ac1c81eafbfa933063b1c2231681fd6d5e62b8e51cc24539` |
+| [orientation-deck](orientation-deck/comparator.json) | 5 | 21,666 | `5bf4eb24819f3a38406b0ec013eab8df1742ca4f03f7e1ab0a8863926a4f99ae` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
