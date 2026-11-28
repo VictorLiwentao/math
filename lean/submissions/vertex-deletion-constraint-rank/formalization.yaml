@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: The null space of full vertex-deletion constraints in graph networks
+  description: For every finite simple graph with more than two vertices, the real space orthogonal
+    to all degree-weighted vertex-deletion cards has dimension exactly the number of bipartite connected
+    components. Its vectors alternate sign on every edge. In particular there is no constrained unit
+    vector if all components are nonbipartite.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.LG
+  msc2020:
+  - 05C50
+  - 05C15
+sources:
+- title: The null space of full vertex-deletion constraints in graph networks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-vertex-deletion-constraint-rank
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/vertex-deletion-constraint-rank
+  relationship: formalizes
+- title: Niloofar Azizi, Nils M. Kriege and Horst Bischof
+  location: https://openreview.net/pdf?id=KcRbiPwuNS
+  relationship: background
+  note: Niloofar Azizi, Nils M. Kriege and Horst Bischof (original full-deck proposal, later arXiv
+    v1 discussion)
+status:
+  scope: The exact deterministic null-space classification for arbitrary finite graphs, using the
+    actual surviving degrees after each vertex deletion, including isolated vertices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Each deleted card counts neighbors after erasing the removed vertex and sets that vertex's
+    entry to zero. Bipartiteness uses an actual proper Boolean coloring of the component. A linear
+    bijection with real coordinates indexed by the bipartite components proves the dimension; the
+    signless Laplacian formula is also proved.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Surviving dimension for degree-weighted cards
+    lean: DeckKernel.dimension
+    module: SolvedProblems.VertexDeletionRank
+    status: proved
+    note: The dimension of the common real null space equals the number of bipartite connected components
+      for n greater than two.
+  - source: Failure of the constrained unit sphere
+    lean: DeckKernel.no_unit
+    module: SolvedProblems.VertexDeletionRank
+    status: proved
+    note: When there are no bipartite components, the constraints exclude every unit vector.
+  - source: Kernel identity
+    lean: DeckKernel.kernel_signless
+    module: SolvedProblems.VertexDeletionRank
+    status: proved
+    note: Orthogonality to every deleted card is equivalent to lying in the kernel of the signless
+      Laplacian.
