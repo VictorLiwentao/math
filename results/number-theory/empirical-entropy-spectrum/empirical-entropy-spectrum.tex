@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\title{How many different empirical Shannon entropies are there?}\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}Almost every partition of $N$ into a fixed number of positive parts is uniquely determined, among partitions of that length, by its exact Shannon entropy. Across all lengths, the logarithm of the number of distinct entropies agrees with the logarithm of the cumulative prime-partition count to within $O(N^{1/3}\log N)$. We determine its leading constant and its first double-logarithmic correction. The latter rules out the additive logarithmic error in a proposed lower bound of Elgart and Rosenberg.
+\end{abstract}
+Let $\sigma(N)$ count entropy values of unordered positive counts $t_i$ summing to $N$; let $\sigma_I(N)$ impose length $I$. We work with natural logs and exact real-valued entropy. Moon and Rosenberg \cite{mr} asked for the asymptotic count. Elgart and Rosenberg \cite[Sections 4--5]{er} bounded the leading unrestricted logarithmic constant within a factor $\sqrt2$, and bounded the fixed-length count up to logarithmic powers. We determine the constant and the fixed-length asymptotic. A multiplicative equivalent for the unrestricted count remains open.
+\begin{theorem}\label{main}Let $Q(N)$ count all prime partitions of integers $0$ through $N$, including the empty partition. For $N\ge2$,
+\[
+0\le\log\sigma(N)-\log Q(N)=O(N^{1/3}\log(2N)).
+\]
+Consequently, with $L=\log N$,
+\[
+\log\sigma(N)=2\pi\sqrt{\frac{N}{3L}}\left(1-\frac{\log L}{2L}+O(1/L)\right).
+\]
+\end{theorem}
+\begin{theorem}\label{fixed}For every fixed $I\ge1$, as $N\to\infty$,
+\[
+\sigma_I(N)\sim\frac{N^{I-1}}{I!(I-1)!}.
+\]
+Under the uniform distribution on unordered partitions of length $I$, the probability of having another partition of that length with the same entropy tends to zero.
+\end{theorem}
+\section*{Encoding the unrestricted spectrum}
+Since $H=\log N-N^{-1}\log\prod_i t_i^{t_i}$, its value corresponds bijectively (at fixed $N$) to the prime exponent vector $v_p=\sum_i t_i\nu_p(t_i)$. Padding prime partitions of weight at most $N$ with ones produces distinct vectors; their prime multiplicities are $v_p/p$. This known lower bound is also recorded by Elgart and Rosenberg. To prove the reverse bound up to the stated error, set $Y=N^{1/3}$. List parts larger than $Y^2$ in sorted order padded with zeroes. There are at most $\lfloor N^{1/3}\rfloor$ such parts, hence at most $(N+1)^{\lfloor N^{1/3}\rfloor}$ lists. Remove their known contribution. For the remaining parts record every $v_p$ with $p\le Y$. Each lies between zero and $N\log_2 N$, costing another $O(N^{1/3}\log(2N))$ bits altogether. A remaining part has at most one prime divisor larger than $Y$, counting multiplicities. It contributes its own weight to that coordinate. Thus $v_p=p b_p$ for $p>Y$ and $\sum_{p>Y}p b_p\le N$. The $b_p$ specify a single prime partition of weight at most $N$. These records determine the full vector, proving the first assertion of Theorem~\ref{main}.
+\section*{Evaluating the cumulative prime count}
+We include a derivation to fix the sign and precision of the lower-order term; corrected prime-partition asymptotics are also discussed by Bartel et al.\ \cite{bartel}. For $X>1$ put $Z(X)=\prod_p(1-e^{-p/X})^{-1}$ and $K=\pi^2/6$. Under independent geometric multiplicities with $\Pr(M_p=j)=(1-e^{-p/X})e^{-jp/X}$, let $W=\sum_p pM_p$. These sums are finite almost surely. We need
+\[
+\log Z=\frac{KX}{\log X}+O\!\left(\frac{X}{\log^2 X}\right),\qquad
+\E W\asymp\frac{X^2}{\log X},\qquad \Var W=O(X^3).
+\]
+For the first, integration by parts gives $\log Z=\int_0^\infty \pi(Xu)/(e^u-1)\,du$ with $\pi(x)$ the prime-counting function. Apply the classical prime number theorem $\pi(x)=x/\log x+O(x/\log^2x)$ on $X^{-1/2}\le u\le X^{1/2}$. Replacing $1/\log(Xu)$ by $1/\log X$ costs $O((1+|\log u|)/\log^2 X)$ there. The weighted log moment against $u/(e^u-1)$ is integrable. The lower tail costs $O(\sqrt X)$ by $\pi(t)\le t$, and the upper tail is exponentially small. The integral of $u/(e^u-1)$ is $K$. For the mean sum $p/(e^{p/X}-1)$, primes in $[X,2X]$ alone give the lower bound. Primes up to $X$ contribute $O(X^2/\log X)$; those in $[jX,(j+1)X]$, $j\ge1$, contribute $O((j+1)^2 e^{-j}X^2/\log X)$ by the same prime estimate. For the variance bound sum $p^2 e^{p/X}/(e^{p/X}-1)^2$ over all integers in place of primes. There are $O(X)$ terms of size $O(X^2)$ up to $X$, and the successive length-$X$ blocks have exponentially decaying bounds.
+
+Now $Q(N)\le Z(X)e^{N/X}$ for every $X$. Taking $X=\sqrt{3NL}/\pi$ and expanding the first estimate gives the stated upper bound, including the negative correction. For the converse choose $X$ so that $\E W=N-N^{5/6}$, possible by continuity and strict increase of the mean from zero to infinity. The mean estimate gives $X\asymp\sqrt{NL}$ and hence $\log X=(L+\log L)/2+O(1)$. Chebyshev's inequality puts probability at least $1/2$ on $N-2N^{5/6}\le W\le N$ for all large $N$. As each partition of weight $w$ has probability $e^{-w/X}/Z(X)$,
+\[
+\log Q(N)\ge\log Z(X)+(N-2N^{5/6})/X-\log2.
+\]
+Bound $KX/\log X+N/X$ below by $2\sqrt{KN/\log X}$. Both $X/\log^2X$ and $N^{5/6}/X$ are $O(\sqrt{N/L}/L)$. Expanding $1/\sqrt{\log X}$ proves the matching lower bound. The encoding error in Theorem~\ref{main} is smaller still. In particular the gap below $2\pi\sqrt{N/(3L)}$ is asymptotic to $\pi\sqrt{N/(3L)}\log L/L$, larger than $O(\log N)$. The additive-error lower estimate in \cite[Proposition 3.4]{er} therefore fails; its exact prime-or-one counting inequality holds.
+\section*{Recovering almost all fixed-length partitions}
+For $I=1$ the assertion is immediate. For $I=2$ strict monotonicity of binary entropy as the smaller count increases to $N/2$ gives uniqueness. Fix $I\ge3$ and set $Y=(\log N)^2$. Call a partition good if each part has a prime divisor $p>Y$, no such prime occurs squared in any part, and no such prime divides two parts. In a good partition its distinct parts are precisely the nonzero numbers $v_p$ for $p>Y$, ignoring duplicate readings. In fact each such prime reads the value of its unique part, and all parts occur. No two parts of a good partition coincide. Thus the map to entropy is injective on good partitions.
+
+There are $\binom{N-1}{I-1}$ ordered compositions. Integers up to $N$ with all prime factors at most $Y$ number at most
+\[
+ N^{3/4}\prod_{p\le Y}(1-p^{-3/4})^{-1}\le N^{3/4}\exp(O(Y^{1/4}))=o(N).
+\]
+This follows by summing $(N/t)^{3/4}$ on smooth integers and bounding the log product by $O(\sum_{j\le Y}j^{-3/4})$. Once one part is fixed, there are $O_I(N^{I-2})$ completions. A large prime square in a specified part excludes at most $O_I(N^{I-1}\sum_{j>Y}j^{-2})$ compositions. Two specified parts divisible by the same $p>Y$ admit at most $(N/p)^2$ pairs, each with $O_I(N^{I-3})$ completions. Summing over pairs and primes gives $o(N^{I-1})$ exceptions in total. Good compositions have distinct parts and each good partition has exactly $I!$ orders. Bad unordered partitions are at most as numerous as bad compositions. Moreover each bad partition can collide with at most one good partition since the good partitions have distinct values. Both claims follow.\hfill$\square$
+
+The prime coding is related to both source papers. Searches of their titles, the OEIS sequence and later citations found no earlier proof of the matched constant or almost-everywhere fixed-length uniqueness. Finite computations can compare exact integer entropy codes. Independent review and Lean verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{3}
+\bibitem{mr} B.~K. Moon and N.~A. Rosenberg. \href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Rosenberg/rosen5.html}{Integer sequences for diversity statistics}. J. Integer Seq. 29 (2026), 26.1.5.
+\bibitem{er} S.~S. Elgart and N.~A. Rosenberg. \href{https://surim.stanford.edu/sites/g/files/sbiybj26191/files/media/file/shoshana_elgart_wr_0.pdf}{The number of possible values for the Shannon index in large populations}. Stanford SURIM, August 15, 2026.
+\bibitem{bartel} J. Bartel, R.~K. Bhaduri, M. Brack and M.~V.~N. Murthy. \href{https://arxiv.org/abs/1609.06497}{Asymptotic prime partitions of integers}. Phys. Rev. E 95 (2017), 052108.
+\end{thebibliography}\end{document}
