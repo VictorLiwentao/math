@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\title{Which polygonal numbers admit twisted Graham partitions?}\author{Wentao Li}\date{Research draft, November 2026}
+\begin{document}\maketitle
+\begin{abstract}For every odd prime $p$ and every polygon size $m\ge3$, we classify the sufficiently large integers admitting a Legendre-twisted $m$-gonal Graham partition. They form the single progression $1\pmod d$ for an explicit $d\in\{1,3,5,7,9\}$. This disproves the unrestricted eventual existence suggested by Kim, Kim, Lee, Lee, Park and Park and gives an effective constructive replacement.
+\end{abstract}
+Write $P(k)=k+(m-2)\binom k2$ and let $\chi$ denote the Legendre symbol modulo $p$, including $\chi(k)=0$ at multiples of $p$. In the authors' convention repeated indices are allowed. A multiset has weight $\sum P(k)$ and signed reciprocal sum $\sum \chi(k)/k$. An admissible partition has signed reciprocal sum one. The original paper proves positive results for $m=3,4,5$ under its stated prime restrictions and suggests eventual unrestricted existence for $m\ge6$ \cite[Section 4]{k}.
+\begin{theorem}Define $d$ by the following disjoint rules.
+\[
+\begin{array}{c|c|c}
+p&\text{condition on }m&d\\\hline
+3&m\equiv4\pmod9&9\\
+3&m\equiv1,7\pmod9&3\\
+5&m\equiv2\pmod5&5\\
+7&m\equiv4\pmod7&7\\
+\text{any odd prime}&\text{otherwise}&1
+\end{array}
+\]
+Every admissible weight is $1\pmod d$. Every $n\ge 1+16m^2p^5$ in that progression has an admissible partition. In particular, for $m=13$ and $p=3$, eight out of every nine residue classes are impossible at all sizes.
+\end{theorem}
+\section*{The additive construction}
+Put $A(x)=xP(x)$ and $a=(m-2)/2$, $b=(4-m)/2$, so $A(x)=ax^3+bx^2$ and $a+b=1$. These coefficients are interpreted in the ring in which 2 is invertible whenever reducing modulo an odd modulus. Consider a finite set $S$ of positive weights from blocks of signed reciprocal sum zero. Include $P(p),P(2p)$ (one term each). For every pair $1\le u,v\le2p$ with $\chi(u)=1$, $\chi(v)=-1$, include $A(u)+A(v)$ (use $u$ copies of $u$ and $v$ copies of $v$). Any nonnegative combination of the weights in $S$, plus the weight of one part with index 1, is admissible.
+
+Let $D=\gcd S$. Write $t=m-2$ and $h=1+t(p-1)/2$. Since $P(2p)-2P(p)=tp^2$ and $P(p)=ph$, the gcd of the two one-term weights is $p\gcd(h,tp)=p\gcd(h,p)$, using $\gcd(h,t)=1$. Thus $D$ divides $p^2$. Modulo $p$, all paired weights vanish exactly when $A(x)=\chi(x)$ for every nonzero residue. Indeed, vanishing of all cross sums forces $A$ constant on each sign class with opposite constants, and $A(1)=1$. Euler's criterion gives the equivalent identity
+\[
+ a x^3+b x^2=x^{(p-1)/2}\quad(x\in\mathbb F_p^*).
+\]
+For $p\ge11$ the nonzero difference has degree $(p-1)/2<p-1$, so the identity is impossible. For $p=7$ comparison of the coefficients gives $a=1,b=0$; for $p=5$ it gives $a=0,b=1$. For $p=3$, use $x^3=x$ on nonzero residues; comparison again gives $a=1,b=0$. These are exactly the three prime conditions in the table for which $p\mid D$.
+
+If $p=5$ and $m\equiv2\pmod5$, then $h\equiv1\pmod5$, hence $D=5$. If $p=7$ and $m\equiv4\pmod7$, subtract two paired weights using positive indices $1$ and $1+p$ with the same negative index. Their difference is $p(3a+2b)\equiv3p\pmod{p^2}$, giving $D=7$. If $p=3$ and $b\equiv0\pmod3$, use the pair $(1,2)$. Its cost is $1+8a+4b=9-4b$. It is nonzero modulo 9 unless $m\equiv4\pmod9$. In the latter case $P(k)\equiv k^2\pmod9$, so $P(3),P(6)$ vanish and $A(k)\equiv k^3\equiv\chi(k)\pmod9$ on all units (cube the residues $\pm1+3j$). All paired weights vanish modulo 9. This proves $D=d$ in every case.
+\section*{Necessity and an effective converse}
+For $d>1$, the identities just obtained give $A(k)\equiv\chi(k)\pmod d$ for every $k$ prime to $p$. Thus $P(k)\equiv\chi(k)/k\pmod d$ on the units. For multiples of $p$, $P(k)\equiv0\pmod d$, also for the modulus 9 because then $P(k)\equiv k^2\pmod9$. In reducing a signed reciprocal sum, first omit its identically zero terms at multiples of $p$. All remaining denominators are units modulo $d$. Reducing the two sums proves the claimed necessary congruence.
+
+For sufficiency divide $S$ by $d$ to obtain a set of coprime positive integers. Let $e=P(p)/d$ and $B=\max S/d$. In the directed residue graph modulo $e$ with the normalized weights as increments, each residue is reachable from 0: a submonoid of a finite group is a subgroup and the gcd of the generators is one. A shortest path in number of edges visits no residue twice and has at most $e-1$ edges. Its weight is at most $(e-1)B$. Append copies of the generator $e$ to reach any larger target in that residue. Every weight $n=1\pmod d$ with $(n-1)/d\ge(e-1)B$ is therefore admissible. Since $P(k)\le m k^2$ and $k\le2p$ in the construction, $e\le mp^2/d$ and $B\le16mp^3/d$. This gives the stated bound. The same paths construct a partition, using binary multiplicities for repeated blocks if desired. For fixed $m,p$, after the finite residue computation this takes polynomial time in $\log n$ with compressed output.
+
+The finite script checks the block gcd and congruences independently over a range of primes and polygons. The proof treats all parameters. The elementary block method has precedents in the original paper. The uniform classification and bound address its final question. A search found no earlier classification. Independent review and Lean verification are pending.
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\begin{thebibliography}{1}\bibitem{k} B. Kim, J.~Y. Kim, C.~G. Lee, S.~J. Lee, P.-S. Park and Y.~K. Park. \href{https://doi.org/10.1515/math-2023-0134}{On Graham partitions twisted by the Legendre symbol}. Open Math. 21 (2023), article 20230134.\end{thebibliography}\end{document}
