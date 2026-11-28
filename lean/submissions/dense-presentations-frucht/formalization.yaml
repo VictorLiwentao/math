@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Dense presentations of the basic Fraenkel model
+  description: 'The countably generated free group has a dense faithful action on countably many atoms
+    whose presenting group has no nonidentity internal permutations. Frucht fails for this presentation:
+    the internal group of functions from the atoms to the symmetric group on three letters cannot
+    be the full internal automorphism group of a simple graph. The presentation yields exactly the
+    basic Fraenkel hereditarily symmetric objects.'
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GR
+  msc2020:
+  - 03E25
+  - 03E35
+  - 20B22
+sources:
+- title: Dense presentations of the basic Fraenkel model
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-dense-presentations-frucht
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/set-theory/dense-presentations-frucht
+  relationship: formalizes
+- title: Brian Pinsky
+  location: https://arxiv.org/abs/2305.11382v1
+  relationship: background
+  note: Brian Pinsky (§5, Conjecture 13 in the arXiv version)
+status:
+  scope: The counterexample to Pinsky’s converse, explicit dense free action, equality of hereditary
+    finite-support models and direct proof of the Frucht obstruction for every dense presentation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Graph realization is a faithful group action onto all internally supported graph automorphisms
+    on an arbitrary smooth vertex carrier; the graph and action have a common finite support. The
+    group of all internal functions from atoms to S₃ consists exactly of the almost-constant functions.
+    An induced fresh transposition and two constant noncommuting functions force a contradiction.
+    The dense free group is constructed by finite perturbations of regular left translations, giving
+    an alternative to the manuscript’s back-and-forth enumeration. All selections in these proofs
+    occur in the external choice ground.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Pinsky’s conjecture, counterexample
+    lean: DenseFrucht.pinsky_counterexample
+    module: SolvedProblems.DenseFrucht
+    status: proved
+    note: The same dense free presentation has no nontrivial internal group elements yet fails Frucht
+      for the exhibited internal group in every finite context.
+  - source: Free dense presentation
+    lean: DenseFrucht.free_dense_presentation
+    module: SolvedProblems.DenseFrucht
+    status: proved
+    note: The countably generated free group embeds faithfully and densely in the symmetric group
+      of its countably infinite carrier, with trivial intersection with the internal atom permutations.
+  - source: Equality of the two hereditary models
+    lean: DenseFrucht.dense_basic_model
+    module: SolvedProblems.DenseFrucht
+    status: proved
+    note: An object is hereditarily symmetric for the constructed dense subgroup exactly when it is
+      hereditarily symmetric for all atom permutations.
+  - source: The function-group witness is internal
+    lean: DenseFrucht.internal_function_iff
+    module: SolvedProblems.DenseFrucht
+    status: proved
+    note: For every dense presentation, the internally existing functions from the atoms to S₃ are
+      exactly the functions constant outside a finite set.
+  - source: Direct failure of graph representation
+    lean: DenseFrucht.frucht_obstruction
+    module: SolvedProblems.DenseFrucht
+    status: proved
+    note: Every dense subgroup fails to realize this function group as the full internal automorphism
+      group of a simple graph on a smooth vertex action.
