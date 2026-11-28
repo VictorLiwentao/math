@@ -94,3 +94,4 @@ public import SolvedProblems.CyclicPropagation
 public import SolvedProblems.SeriesParallelLabels
 public import SolvedProblems.BellSurplus
 public import SolvedProblems.OrientationDeck
+public import SolvedProblems.OneBitPSM
