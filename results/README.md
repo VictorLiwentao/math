@@ -2,7 +2,7 @@
 
 [Search the catalogue](search.csv) · [Browse by field](../README.md#problem-archive) · [Original questions and scores](../docs/scores-and-sources.md) · [Lean proof scope](../lean/README.md#checked-declarations)
 
-The 196 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
+The 197 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
 
 **Lean** · ✓ Main marks a checked main theorem. ◐ Partial marks a checked lemma, example or certificate. — None means no Lean proof is listed.
 
@@ -64,6 +64,7 @@ The 196 drafts are listed alphabetically by manuscript title. Each title opens t
 | [Different trees with the same joint subtree polynomial](graph-theory/subtree-joint-invariant/README.md) | [Graph theory](graph-theory/README.md) | [PDF](graph-theory/subtree-joint-invariant/subtree-joint-invariant.pdf) | — None |
 | [Distribution-free identification from random unoriented pairs](learning-theory/iid-contrastive-identification/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/iid-contrastive-identification/iid-contrastive-identification.pdf) | — None |
 | [Egorov ideals on arbitrary finite measure spaces](set-theory/egorov-finite-measure-spaces/README.md) | [Set theory](set-theory/README.md) | [PDF](set-theory/egorov-finite-measure-spaces/egorov-finite-measure-spaces.pdf) | — None |
+| [Eleven fixed graph counts with NP-complete realizability](finite-model-theory/fixed-homomorphism-reconstruction/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/fixed-homomorphism-reconstruction/fixed-homomorphism-reconstruction.pdf) | — None |
 | [EMX learnability without bounded monotone compression](learning-theory/emx-without-monotone-compression/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/emx-without-monotone-compression/emx-without-monotone-compression.pdf) | [✓ Main](../lean/SolvedProblems/EMX.lean) |
 | [Equal chromatic square counts for trees with different degrees](graph-theory/square-count-and-tree-degrees/README.md) | [Graph theory](graph-theory/README.md) | [PDF](graph-theory/square-count-and-tree-degrees/square-count-and-tree-degrees.pdf) | — None |
 | [Equal power-sum coordinates beyond symmetric functions](algebraic-combinatorics/coincident-power-sums/README.md) | [Algebraic combinatorics](algebraic-combinatorics/README.md) | [PDF](algebraic-combinatorics/coincident-power-sums/coincident-power-sums.pdf) | — None |

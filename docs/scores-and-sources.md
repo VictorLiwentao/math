@@ -2,7 +2,7 @@
 
 [All drafts, A–Z](../results/README.md) · [Browse by field](../README.md#browse-the-collection) · [Lean proofs](../lean/README.md)
 
-The catalogue rates 196 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
+The catalogue rates 197 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
@@ -89,6 +89,7 @@ On November 20, 2026, Anthropic mathematician Levent Alpöge announced a propose
 
 | Research draft | Score / 100 | Year | Who posed the question | Reason for the score |
 | --- | ---: | ---: | --- | --- |
+| [Eleven fixed graph counts with NP-complete realizability](../results/finite-model-theory/fixed-homomorphism-reconstruction/) | 74 | 2023 | [Jan Böker, Louis Härtel, Nina Runde, Tim Seppelt and Christoph Standke](https://arxiv.org/abs/2310.09009v1) (§7, NP-completeness for a class of constraint graphs) | Gives an explicit finite family with a polynomial certificate for every realizable binary vector, closing the membership gap in a setting with prior finite-family NP-hardness. |
 | [Logical limits in random caterpillar forests](../results/finite-model-theory/mso-caterpillar-forests/) | 62 | 2014 | [Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz](https://arxiv.org/abs/1401.7021) (§6, the caterpillar-forest prediction immediately before Conjecture 6.3) | Strengthens the known first-order law to monadic second-order logic and gives a general analytic criterion. The conjecture for all smooth decomposable minor-closed classes remains open here. |
 | [A sum-closed permutation class without a logical limit law](../results/finite-model-theory/sum-closed-permutation-limit-law/) | 65 | 2021 | [Samuel Braunfeld and Matthew Kukla](https://arxiv.org/abs/2111.06307) (Question 5.3) | Separates exponential growth from first-order convergence under direct-sum closure. The obstruction is visible in a sentence using only two variables. |
 | [A universal spectrum on planar graphs](../results/finite-model-theory/universal-planar-spectrum/) | 61 | 2009 | [Arnaud Durand, Neil D. Jones, Johann A. Makowsky and Malika More](https://arxiv.org/abs/0907.5495v1) (Q24 in the preprint, Q19 in the 2012 journal version) | Uses one first-order sentence on connected planar graphs to encode every first-order spectrum by a quantifier-free counting reduction. |
