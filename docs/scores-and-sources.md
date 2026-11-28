@@ -2,7 +2,7 @@
 
 [All drafts, A–Z](../results/README.md) · [Browse by field](../README.md#browse-the-collection) · [Lean proofs](../lean/README.md)
 
-The catalogue rates 199 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
+The catalogue rates 200 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
@@ -256,5 +256,6 @@ On November 20, 2026, Anthropic mathematician Levent Alpöge announced a propose
 
 | Research draft | Score / 100 | Year | Who posed the question | Reason for the score |
 | --- | ---: | ---: | --- | --- |
+| [How many different empirical Shannon entropies are there?](../results/number-theory/empirical-entropy-spectrum/) | 73 | 2026 | [Bradley K. Moon and Noah A. Rosenberg](https://cs.uwaterloo.ca/journals/JIS/VOL29/Rosenberg/rosen5.html) (unrestricted question) and [Shoshana S. Elgart and Noah A. Rosenberg](https://surim.stanford.edu/sites/g/files/sbiybj26191/files/media/file/shoshana_elgart_wr_0.pdf) (leading constant and fixed-group bounds, §§3–5) | Gives the full fixed-group asymptotic and almost-everywhere uniqueness, closes the unrestricted logarithmic constant gap, and corrects an additive-error estimate. The unrestricted count itself still lacks a ratio asymptotic. |
 | [Triangular Graham partitions beyond the last exception](../results/number-theory/triangular-graham-partitions/) | 72 | 2020 | [Byungchan Kim](https://hrj.episciences.org/7434) (Conjecture 1, submitted in 2020 and accepted in 2021) | Resolves the published threshold conjecture by an interval induction and determines the stretched-exponential order of the number of witnesses. |
 | [Which polygonal numbers admit twisted Graham partitions?](../results/number-theory/twisted-polygonal-partitions/) | 66 | 2023 | [Byungchan Kim, Ji Young Kim, Chong Gyu Lee, Sang June Lee, Poo-Sung Park and Yoon Kyung Park](https://doi.org/10.1515/math-2023-0134) (§4, eventual nonemptiness and an effective bound) | Replaces the proposed universal existence statement with an exact classification and a constructive bound across the entire family. |

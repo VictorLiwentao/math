@@ -13,7 +13,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 <!-- BEGIN GENERATED RESULTS -->
 
-**199 drafts** across **10 fields** · **54** with a main theorem in Lean · **12** with partial Lean coverage · **125** with a Python check
+**200 drafts** across **10 fields** · **54** with a main theorem in Lean · **12** with partial Lean coverage · **126** with a Python check
 
 [Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory)
 
@@ -236,11 +236,12 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 <a name="number-theory"></a>
 
 <details open>
-<summary><strong>Number theory</strong> · 2 drafts</summary>
+<summary><strong>Number theory</strong> · 3 drafts</summary>
 
 | Problem | Lean | Problem | Lean |
 | :--- | :---: | :--- | :---: |
-| **72** · [Triangular Graham partitions beyond the last exception](results/number-theory/triangular-graham-partitions/README.md)<br>[Byungchan Kim, 2020](https://hrj.episciences.org/7434) · [PDF](results/number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf) · [Check](results/number-theory/triangular-graham-partitions/verify.py) | — | **66** · [Which polygonal numbers admit twisted Graham partitions?](results/number-theory/twisted-polygonal-partitions/README.md)<br>[Kim, Kim, Lee, Lee, Park and Park, 2023](https://doi.org/10.1515/math-2023-0134) · [PDF](results/number-theory/twisted-polygonal-partitions/twisted-polygonal-partitions.pdf) · [Check](results/number-theory/twisted-polygonal-partitions/verify.py) | — |
+| **73** · [How many different empirical Shannon entropies are there?](results/number-theory/empirical-entropy-spectrum/README.md)<br>[Moon and Rosenberg; Elgart and Rosenberg, 2026](https://surim.stanford.edu/sites/g/files/sbiybj26191/files/media/file/shoshana_elgart_wr_0.pdf) · [PDF](results/number-theory/empirical-entropy-spectrum/empirical-entropy-spectrum.pdf) · [Check](results/number-theory/empirical-entropy-spectrum/verify.py) | — | **66** · [Which polygonal numbers admit twisted Graham partitions?](results/number-theory/twisted-polygonal-partitions/README.md)<br>[Kim, Kim, Lee, Lee, Park and Park, 2023](https://doi.org/10.1515/math-2023-0134) · [PDF](results/number-theory/twisted-polygonal-partitions/twisted-polygonal-partitions.pdf) · [Check](results/number-theory/twisted-polygonal-partitions/verify.py) | — |
+| **72** · [Triangular Graham partitions beyond the last exception](results/number-theory/triangular-graham-partitions/README.md)<br>[Byungchan Kim, 2020](https://hrj.episciences.org/7434) · [PDF](results/number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf) · [Check](results/number-theory/triangular-graham-partitions/verify.py) | — |  |  |
 
 [Read the number theory result summaries](results/number-theory/README.md) · [Back to the archive](#problem-archive)
 
