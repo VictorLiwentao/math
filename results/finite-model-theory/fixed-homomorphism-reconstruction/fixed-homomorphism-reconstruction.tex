@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Hom}{\operatorname{hom}}
+\newcommand{\N}{\mathbb N}
+\title{Eleven fixed graph counts with NP-complete realizability}
+\author{Wentao Li}
+\date{Research draft, November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an explicit family of eleven connected, simple, uncoloured graphs, it is NP-complete to decide whether prescribed binary homomorphism counts can occur in a common finite simple graph. No size bound on the unknown graph is supplied. This answers the existence question of B\"oker, H\"artel, Runde, Seppelt and Standke. The counts obtainable from our marked graphs are exactly finite sums of integer monomial vectors. This description both gives short certificates for every positive instance and implements a known NP-hard quadratic equation. A related construction for unary counts uses only connected patterns of bounded pathwidth and counts in $\{0,1,3\}$.
+\end{abstract}
+
+\section{The decision problem}
+Write $\N=\{0,1,\ldots\}$ and $\Hom(F,G)$ for the number of vertex maps taking edges of $F$ to edges of $G$. All graphs below are finite, undirected, simple and uncoloured. Given pairs $(F_i,h_i)$ from a fixed family of allowed patterns and integers in binary, the witness is any graph $G$ with $\Hom(F_i,G)=h_i$ for every $i$. Each pattern may be omitted, or specified more than once. The latter specifications must agree.
+
+\begin{theorem}\label{main}
+There exists an explicit family of eleven connected patterns, each of order at most 84, for which homomorphism-count reconstructibility is NP-complete. Hardness holds even when all eleven patterns are always specified.
+\end{theorem}
+
+B\"oker et al.\ already established NP-hardness for a finite family via the quadratic problem of Manders and Adleman and asked whether a graph class exists for which the binary problem is NP-complete \cite[Theorem 3 and Section 7]{bh}. Their upper bound for unrestricted binary reconstruction was NEXP, and Gervens et al.\ established NEXP-completeness \cite{g}. A polynomial-size certificate for arbitrary counts on the chosen patterns is essential here. The host itself may require exponentially many vertices. All feasible vectors in our family admit a connected realizing graph of treedepth at most 29.
+
+\section{An ordinary graph with six distinguished positions}
+Let $D$ have vertices $0,\ldots,12$. The following integers encode its adjacency rows in that order, with bit $j$ denoting adjacency to vertex $j$:
+\[
+\begin{gathered}
+1666,\ 2137,\ 5656,\ 166,\ 390,\ 3336,\ 1410,\ 4185,\ 4720,\ 2309,\ 101,\ 4642,\ 2436 .
+\end{gathered}
+\]
+Let $H$ be $D$ with a new universal vertex. Let $r=0$. Take $t_1,\ldots,t_6$ to be $2,3,4,5,6,8$, respectively. They are distinct and none is adjacent to $r$.
+
+\begin{lemma}\label{rigid}
+The identity is the only endomorphism of $H$. Every edge of $H$ lies in a triangle. The triangles of $H$ are connected under the relation of sharing an edge.
+\end{lemma}
+\begin{proof}
+Here is a reproducible finite count for the only numerical assertion needed. In the order
+$1,0,7,3,4,2,6,10,8,5,9,11,12$, enumerate the images of the vertices of $D$ into $D$. From a partial tuple $u$, append each vertex in the intersection of the neighborhoods of $u_j$ over the already assigned neighbors $j$ of the next domain vertex. The empty intersection is the whole vertex set. Starting with one empty tuple, the successive list sizes are
+\[
+13,56,244,656,2092,6316,21828,2818,5672,410,44,12,1.
+\]
+Every edge constraint is checked when its second endpoint is assigned, and repeats are permitted, so the last number counts all endomorphisms. The identity accounts for it. The rows also give a connected triangle-free graph containing the cycle $0,1,3,2,9,0$. If the new apex mapped to a vertex of $D$, the image of $D$ would lie in that vertex's neighborhood in $H$, a bipartite graph. Its odd cycle rules this out. Fixing the apex forces all of $D$ into $D$. Finally the triangles are exactly the apex together with edges of $D$. Two incident edges of $D$ give triangles sharing an apex edge. Connectivity and the absence of isolated vertices prove the remaining claims.
+\end{proof}
+
+\section{Exact description of the possible counts}
+Use any connected graph $H$ whose only endomorphism is the identity, all of whose edges lie in triangles, and distinct positions $r,t_1,\ldots,t_d$ with $rt_i$ absent. For a nonconstant monomial $m=\prod_{i=1}^d x_i^{e_i}$ form $F_m$ from one central copy of $H$ by taking $e_i$ additional disjoint copies for each $i$. Join $r$ of the center to $t_i$ of each such copy with one edge. The distinguished positions specify the construction only. They supply no labels in the input.
+
+\begin{lemma}\label{mom}
+For a list of nonconstant monomials $m_1,\ldots,m_k$, the count vectors of the corresponding patterns are precisely
+\[
+ \sum_{a\in S}\bigl(m_1(a),\ldots,m_k(a)\bigr),
+ \qquad S\text{ a finite multiset in }\N^d .
+\]
+\end{lemma}
+\begin{proof}
+For an arbitrary host $G$ write $w_z(v)$ for the number of maps $H\to G$ sending $z$ to $v$. Set $a_i(v)=\sum_{u\sim v}w_{t_i}(u)$. Conditional on the image $v$ of the central $r$, the maps on the separate attached copies can be chosen independently. Homomorphisms are allowed to identify vertices across copies. Thus
+\[
+ \Hom(F_m,G)=\sum_{v\in V(G)} w_r(v)\,m\bigl(a_1(v),\ldots,a_d(v)\bigr).
+\]
+Take $w_r(v)$ copies of this row in $S$.
+
+Conversely, for each occurrence of a row $a$ construct a center copy of $H$ and attach $a_i$ private copies with bridges $rt_i$. Use disjoint components for distinct row occurrences. Every image of an edge of $H$ belongs to a triangle, so it cannot cross a bridge. Connectivity confines any map of $H$ to a single copy and rigidity makes the map to that copy unique. The central $r$ reads the row $a$. The $r$ in each private copy reads the zero row, since its bridge is at $t_i\ne r$, and none of its internal neighbors is a $t_j$. These extra rows contribute zero to every nonconstant monomial. An isolated vertex may be used for the all-zero vector.
+\end{proof}
+
+For the 14-vertex block one can make the host connected: join a new vertex by one edge to the apex of the central block of each component. These edges are bridges, and neither endpoint is a reading position of any contributing copy. Every row sum is unchanged. Put the new vertex at the root of an elimination tree, put the fourteen vertices of each central block on a chain below it, and put each private block on its own chain below that central chain. Every graph edge joins comparable vertices and the tree has height at most 29. Consequently Theorem~\ref{main} also holds if valid hosts must be connected and of treedepth at most 29.
+
+\begin{lemma}\label{short}
+For each fixed finite list of nonconstant monomials, membership in the set of Lemma~\ref{mom}, also after projection to any subset of the list, belongs to NP.
+\end{lemma}
+\begin{proof}
+Let $k$ coordinates be specified and let $M$ be their largest target. Empty and all-zero specifications are immediate. Discard rows contributing the zero vector. Each remaining generator has entries at most $M$. Clip each input entry of its row to $M$: any observed monomial that is positive already has all participating entries at most $M$, and a zero monomial retains a zero factor. Merge identical generator vectors, using one representative row.
+
+Choose a representation with a minimum number $s$ of distinct nonzero generators. Its $2^s$ subset sums are all distinct. Otherwise remove common indices from two subsets of equal sum. Both resulting subsets are nonempty because the generators are nonnegative and nonzero. Subtract the least multiplicity on the first subset from each of its multiplicities, and add the same amount to each on the second. This preserves the total and reduces the support. Hence $2^s\le(sM+1)^k$, since every coordinate of a subset sum is at most $sM$. For fixed $k$ this gives $s=O_k(\log(M+2))$: in $s\le k(\log_2(s+1)+\log_2(M+1))$, the first term on the right is at most $s/2$ for all sufficiently large $s$. Each multiplicity is at most $M$. The rows and multiplicities now have polynomial binary length and the required sums can be verified by integer arithmetic.
+\end{proof}
+
+\section{The reduction}
+The six variables corresponding to the six positions are $p,q,A,B,X,Y$. Brackets denote the sum of the indicated monomial over all rows. For the binary input $(a,b,c)$ of the NP-complete problem of deciding $a x^2+b y=c$ in $x,y\in\N$ \cite{ma,bh}, prescribe
+\[
+\begin{array}{c|rrrrrrrrrrr}
+m&p&q&pq&pA&qA&A&pB&qB&qX&pY&ABX^2Y\\ \hline
+[m]&1&1&0&a&1&a+1&1&b&1&1&c.
+\end{array}
+\]
+There is exactly one row occurrence with $p=1$ and exactly one with $q=1$. They are distinct because $[pq]=0$. Call them $P,Q$. On these rows respectively $A$ is $a,1$ and $B$ is $1,b$. The total $[A]=a+1$ implies $A=0$ on every other row. We have $Y(P)=X(Q)=1$. Thus the last entry is $aX(P)^2+bY(Q)$. Conversely any solution yields these two rows by taking $X(P)=x$ and $Y(Q)=y$, with the indicated entries and other selectors zero. Lemma~\ref{mom} realizes the rows in a graph. The table uses eleven fixed connected patterns; the largest has six copies of the 14-vertex block. The reduction is polynomial time, and Lemma~\ref{short} gives membership in NP. This proves Theorem~\ref{main}.
+
+\section{Unary counts on connected patterns}
+\begin{theorem}\label{unary}
+Unary reconstructibility is NP-complete on connected patterns of pathwidth at most 14. Hardness already holds for counts in $\{0,1,3\}$.
+\end{theorem}
+\begin{proof}
+To make room for arbitrarily many positions, chain copies of $H$: identify vertex $1$ of each copy with vertex $0$ of the next. Within one source block any homomorphism to the chain takes each triangle to a triangle lying in a target block. There are no triangles crossing a one-vertex gluing. Because the triangles within the block are connected by edge overlaps, all its vertices map to the same target block. By Lemma~\ref{rigid} the map within that block is fixed. The shared vertex must play role $1$ in the preceding image block and role $0$ in the next image block. This is possible only at the forward junction of two consecutive blocks. An endomorphism of the entire finite chain must therefore start at its first block and fix every block. The chain still has every edge in a triangle. Use $r=0$ of the first block and distinct nonjunction vertices in later blocks as leaf positions. None is adjacent to $r$. Lemma~\ref{mom} applies to this chain.
+
+Given an instance of graph 3-colourability with vertices $i$, take one position $s$ and a position $x_i$ per vertex. Impose $[s]=[s^2]=3$. Integrality and $\sum s(s-1)=0$ give exactly three row occurrences with $s=1$, all other rows having $s=0$. Require $[s x_i]=1$ for each $i$. This assigns $i$ to exactly one of the three occurrences. Impose $[s x_i x_j]=0$ for each input edge $ij$. This is exactly the proper-colouring requirement. A proper colouring gives three rows, one per colour, by using the class indicators, even if some classes are empty. The graph realization in Lemma~\ref{mom} completes the reduction. Polynomially many polynomial-size patterns suffice.
+
+Each chain has a path decomposition with its 14-vertex blocks as bags in sequence. Concatenate the decompositions of all chains in a pattern and keep the central $r$ in every bag. Every bridge is covered when its outer endpoint occurs, and the interval condition holds. Bag sizes are at most 15. For the NP upper bound, given a realizing graph keep the union of the images of all homomorphisms with positive prescribed counts. This takes at most $\sum_i h_i|V(F_i)|$ vertices. Passing to the induced subgraph preserves all specified counts. For connected nonempty patterns one may also allow the empty host, or treat specifications supported only at zero separately under the chosen host convention. Unary counts give a polynomial bound; bounded-width dynamic programming verifies counts on a guessed host \cite[Remark 16]{g}. This proves the theorem.
+\end{proof}
+
+\paragraph{Priority and scope.}
+The binary NP-completeness question is explicitly posed in the conclusion of \cite{bh}. We use their quadratic-hardness strategy. The exact realization lemma and its certificate supply an upper bound on all inputs to this fixed family, including partial specifications. For unary counts, \cite[Remark 16]{g} lists NP-completeness for some class as open, while the stated Theorem 13 of \cite{bh} already asserts bounded-treewidth hardness with fixed target counts. Combined with the unary witness bound, the latter statement implies the broad existential unary classification. Theorem~\ref{unary} gives a direct connected, bounded-pathwidth construction. We make no separate priority claim for the broad unary classification. A literature search found no earlier binary NP-completeness result for an explicit fixed family. Independent review and Lean verification are pending.
+
+\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\begin{thebibliography}{9}
+\bibitem{bh} J. B\"oker, L. H\"artel, N. Runde, T. Seppelt and C. Standke.
+\emph{The Complexity of Homomorphism Reconstructibility}.
+\href{https://arxiv.org/abs/2310.09009v1}{2023 preprint} (numbering used here), STACS 2024, and
+\href{https://doi.org/10.1145/3762196}{ACM Trans. Comput. Theory 18 (2026)}.
+\bibitem{g} T. Gervens, M. Grohe, L. H\"artel and P. da Silva Fonseca.
+\emph{The Complexity of Homomorphism Reconstruction Revisited}.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.45}{STACS 2026, article 45}.
+\bibitem{ma} K. Manders and L. Adleman. \emph{NP-complete decision problems for quadratic polynomials}.
+\href{https://doi.org/10.1145/800113.803627}{STOC 1976, 23--29}.
+\end{thebibliography}
+\end{document}
