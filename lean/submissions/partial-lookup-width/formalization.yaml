@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Shared binary lookups with affine output decoding
+  description: For each column with at most three specified addresses, every decoder on a fixed shared
+    binary encoding can be replaced by an affine Boolean decoder of the same width. On the complete
+    four-address truth table, two unrestricted bits suffice, two affine bits fail and three affine
+    bits suffice.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - cs.CR
+  msc2020:
+  - 68Q17
+  - 94A60
+sources:
+- title: Shared binary lookups with affine output decoding
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-partial-lookup-width
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6324f4020c8032b00a71d4f171c4e8e29354ebf0/results/cryptography/partial-lookup-width
+  relationship: formalizes
+- title: Wentao Li
+  location: https://github.com/VictorLiwentao/solved-problems/blob/8791c20b57cfaaaa3e10d794812b499ad44aaf63/docs/research-notes/partial-lookup-width/README.md
+  relationship: background
+  note: Wentao Li formulated the question. David Heath, Vladimir Kolesnikov and Lucien Ng studied
+    garbled lookup tables in 2024.
+status:
+  scope: The exact breakpoint for sparse columns, for every encoder width and address type, with the
+    four-address separating table.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Affine decoders are exactly XOR circuits over named coordinates and Boolean constants,
+    and the encoder is arbitrary. The four-address table quantifies over every truth table on a two-bit
+    address. A supported finite column is represented by a Finset of addresses and a decoder is required
+    to agree on each of them.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Up to three rows
+    lean: LookupAffine.sparse_decoder
+    module: SolvedProblems.LookupAffineBreakpoint
+    status: proved
+    note: Every arbitrary decoder on a column of size at most three has an affine decoder with the
+      same encoded word and the same specified outputs.
+  - source: Failure at four rows
+    lean: LookupAffine.four_breakpoint
+    module: SolvedProblems.LookupAffineBreakpoint
+    status: proved
+    note: For all labelings of four addresses the same two-bit width works unrestricted, fails with
+      affine decoders, and width three works with affine decoders.
