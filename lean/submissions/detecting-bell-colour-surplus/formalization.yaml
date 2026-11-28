@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Can a Bell colouring graph detect a surplus colour?
+  description: Two graphs on five vertices have isomorphic four-colour Bell graphs, both complete
+    on four vertices. The first needs four colours and the second has a proper three-colouring. This
+    answers Hearn’s recognition question even when host order and palette size are specified.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C60
+sources:
+- title: Can a Bell colouring graph detect a surplus colour?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-detecting-bell-colour-surplus
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/graph-theory/detecting-bell-colour-surplus
+  relationship: formalizes
+- title: Brian Hearn
+  location: https://arxiv.org/abs/2604.13005
+  relationship: background
+  note: Brian Hearn (Section 1, first question preceding Conjecture 1.6)
+status:
+  scope: The main negative recognition theorem with explicit equal-order witnesses at palette four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A Bell vertex is an entire same-block relation realizable by a proper labelled colouring.
+    Relational equality forgets the names of colours and discards unused colours. Bell adjacency requires
+    distinct relations agreeing on the complement of one common vertex. All proper assignments on
+    five vertices are checked in the Lean kernel, and the resulting lists are proved complete, distinct
+    and pairwise adjacent. The host graphs are K₄ plus one isolate and the join of K₂ with three independent
+    vertices.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Failure of recognition from the Bell graph, palette size and host order
+    lean: BellSurplus.counterexample
+    module: SolvedProblems.BellSurplus
+    status: proved
+    note: Two graphs on five vertices have isomorphic four-palette Bell graphs, while the palette
+      is optimal for one and surplus for the other.
+  - source: Bell graph of the four-clique and an isolate
+    lean: BellSurplus.first_bell
+    module: SolvedProblems.BellSurplus
+    status: proved
+    note: The Bell graph is isomorphic to the four-vertex complete graph.
+  - source: Bell graph of the two-clique joined to three independent vertices
+    lean: BellSurplus.second_bell
+    module: SolvedProblems.BellSurplus
+    status: proved
+    note: The Bell graph is isomorphic to the four-vertex complete graph.

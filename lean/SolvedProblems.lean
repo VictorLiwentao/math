@@ -92,3 +92,4 @@ public import SolvedProblems.MeasurableDilworth
 public import SolvedProblems.URSubstitutionOrder
 public import SolvedProblems.CyclicPropagation
 public import SolvedProblems.SeriesParallelLabels
+public import SolvedProblems.BellSurplus

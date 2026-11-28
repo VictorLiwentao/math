@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**60 of 201 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 222 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**61 of 201 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 225 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Bell colouring graphs cannot detect an optimal palette even at fixed host order](../results/graph-theory/detecting-bell-colour-surplus/) | [Main theorem](SolvedProblems/BellSurplus.lean) | Two graphs on five vertices have isomorphic four-colour Bell graphs, both complete on four vertices. The first needs four colours and the second has a proper three-colouring. This answers Hearn’s recognition question even when host order and palette size are specified. [Statement](Statements/BellSurplus.lean) | The further constructions at every palette size and the extension by complete joins are separate. |
 | [Series-parallel status fails to be invariant under labeled partition equivalence](../results/algebraic-combinatorics/series-parallel-indistinguishability/) | [Main theorem](SolvedProblems/SeriesParallelLabels.lean) | For every positive graft length k there are two explicitly labeled orders on 3(k+1) vertices with the same labeled partition enumerator. The common-top order is series-parallel. The common-bottom order contains an induced four-element N and is not series-parallel. [Statement](Statements/SeriesParallelLabels.lean) | The result concerns enumerator equivalence of labeled orders. |
 | [A uniquely solvable cyclic XOR circuit with no finite gate delay](../results/cryptography/cyclic-circuit-propagation/) | [Main theorem](SolvedProblems/CyclicPropagation.lean) | For both settings of the primary input, the three two-input XOR gates have a unique simultaneous Boolean solution. No wire can be settled by local propagation and no finite XOR delay assignment exists. For arbitrary monotone gates, every closed reachable partial evaluation with a unique solution is total. [Statement](Statements/CyclicPropagation.lean) | The exact classifications over all unsigned and signed wiring diagrams and their recognition complexity are separate. |
 | [Point deletion does not determine order polynomials after substitution](../results/algebraic-combinatorics/ur-substitution-counterexample/) | [Main theorem](SolvedProblems/URSubstitutionOrder.lean) | The marked five-element posets have equal numbers of weak maps into every finite chain, and have the same deletion core. Replacing each mark by a two-element antichain gives respectively 138 and 140 weak maps into a three-element chain. [Statement](Statements/URSubstitutionOrder.lean) | The arbitrary-size connected extension by common top vertices is separate. |
@@ -98,7 +99,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 76 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 77 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -110,4 +111,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 75 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 76 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
