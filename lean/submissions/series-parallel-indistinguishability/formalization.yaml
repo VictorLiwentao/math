@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Series-parallel structure under labeled partition equivalence
+  description: For every positive graft length k there are two explicitly labeled orders on 3(k+1)
+    vertices with the same labeled partition enumerator. The common-top order is series-parallel.
+    The common-bottom order contains an induced four-element N and is not series-parallel.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05E05
+sources:
+- title: Series-parallel structure under labeled partition equivalence
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-series-parallel-indistinguishability
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/series-parallel-indistinguishability
+  relationship: formalizes
+- title: Ricky Ini Liu and Michael Weselcouch
+  location: https://arxiv.org/abs/1903.00551
+  relationship: background
+  note: Ricky Ini Liu and Michael Weselcouch (Question 5.4)
+status:
+  scope: The full infinite family and the negative answer to Liu and Weselcouch’s Question 5.4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both orders are transitive relations on three private chains and their tips. The injective
+    numerical labels determine strictness by descents along comparable pairs. Each coefficient counts
+    actual maps with the specified color multiset. Swapping whole chains supplies a content-preserving
+    bijection; the series-parallel closure and its induced-N obstruction are verified by structural
+    induction.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem on grafted Hasse trees
+    lean: SeriesParallelWitness.labeled_separation
+    module: SolvedProblems.SeriesParallelLabels
+    status: proved
+    note: For every positive graft length, all monomial coefficients agree over every finite ordered
+      palette while exactly one order is series-parallel.
+  - source: Realizing the decorations by labelings
+    lean: SeriesParallelWitness.label_injective
+    module: SolvedProblems.SeriesParallelLabels
+    status: proved
+    note: The explicit numerical labels are injective on both vertex sets.
+  - source: The underlying posets
+    lean: SeriesParallelWitness.order_laws
+    module: SolvedProblems.SeriesParallelLabels
+    status: proved
+    note: Both explicit relations satisfy the partial-order laws.
