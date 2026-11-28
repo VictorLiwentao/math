@@ -82,3 +82,4 @@ public import SolvedProblems.RootDestruction
 public import SolvedProblems.BouncerNoncommutation
 public import SolvedProblems.EgorovFraction
 public import SolvedProblems.DifferenceCompact
+public import SolvedProblems.RootedEnumeratorForests

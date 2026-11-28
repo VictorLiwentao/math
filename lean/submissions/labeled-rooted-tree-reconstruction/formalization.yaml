@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Reconstructing a labeled rooted tree from its partition enumerator
+  description: Two finite rooted trees have equal partition enumerators exactly when there is a root-preserving
+    isomorphism preserving every weak and strict edge. For a forest, equality identifies the components
+    with multiplicity.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+  - 06A07
+  - 05C05
+sources:
+- title: Reconstructing a labeled rooted tree from its partition enumerator
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-labeled-rooted-tree-reconstruction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/labeled-rooted-tree-reconstruction
+  relationship: formalizes
+- title: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara
+  location: https://doi.org/10.5802/alco.273
+  relationship: background
+  note: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara (Conjecture 1.3, first posted
+    in 2022)
+status:
+  scope: Aval–Djenabou–McNamara Conjecture 1.3 for arbitrary finite branching and edge decorations,
+    the forest extension, the explicit coloring-sum formula, and the root-of-unity separation lemma.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'Each finite restriction is a formal multivariate polynomial with natural coefficients.
+    Its monomials sum all feasible vertex placements in an ordered alphabet, with a strict edge advancing
+    beyond its parent''s position. Root-preserving isomorphisms permit every permutation of children
+    preserving edge flags. A finite-alphabet proof replaces the manuscript''s appeal to unique factorization
+    in quasisymmetric functions: inserting a primitive-root block translates every maximal-degree
+    branch by a nonzero constant, determining its proportionality class and multiplicity.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Decorated rooted-tree reconstruction
+    lean: RootedEnumerator.reconstruction
+    module: SolvedProblems.RootedEnumeratorForests
+    status: proved
+    note: Equality of all finite-alphabet partition enumerators of two finite rooted trees is equivalent
+      to a rooted isomorphism preserving each edge's strictness.
+  - source: Rooted-forest extension
+    lean: RootedEnumerator.forest_reconstruction
+    module: SolvedProblems.RootedEnumeratorForests
+    status: proved
+    note: Equality of forest enumerators is equivalent to a bijection matching isomorphic decorated
+      components, including repetitions and the empty forest.
+  - source: Enumerator semantics
+    lean: RootedEnumerator.Tree.sum_placements
+    module: SolvedProblems.RootedEnumeratorForests
+    status: proved
+    note: Evaluation equals the sum of the monomial weights over all vertex placements allowed by
+      the weak and strict edges.
+  - source: Geometric-alphabet separation
+    lean: RootedEnumerator.insert_block
+    module: SolvedProblems.RootedEnumeratorForests
+    status: proved
+    note: Inserting a complete primitive-root block anywhere in an alphabet leaves each smaller tree
+      unchanged and gives an explicit translation at the matching size.

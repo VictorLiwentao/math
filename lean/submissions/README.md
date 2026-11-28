@@ -103,5 +103,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [bouncer-tape-inclusion](bouncer-tape-inclusion/comparator.json) | 2 | 1,545 | `285db92dde4b155bf3c3adc728f8391970b354821ba9b2e983322c670b464458` |
 | [egorov-finite-measure-spaces](egorov-finite-measure-spaces/comparator.json) | 3 | 16,341 | `63c42f431ef6a5c57a2bf18aeeac92b28e346dfd65530b7129ed685e20a1641a` |
 | [hereditary-differences](hereditary-differences/comparator.json) | 2 | 4,414 | `73b364dcff78a4752d8da887890048794b44bdc7d93c8678266b8a3879d2c400` |
+| [labeled-rooted-tree-reconstruction](labeled-rooted-tree-reconstruction/comparator.json) | 4 | 19,296 | `7a3864ff9da7049817a41a914dc547f0a2abaa2e69577c99b1df87b46ec5a25c` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
