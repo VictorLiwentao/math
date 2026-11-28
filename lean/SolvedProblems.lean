@@ -88,3 +88,4 @@ public import SolvedProblems.CompositionSwitching
 public import SolvedProblems.FiniteDataRelu
 public import SolvedProblems.FenceOrbit
 public import SolvedProblems.VertexDeletionRank
+public import SolvedProblems.MeasurableDilworth
