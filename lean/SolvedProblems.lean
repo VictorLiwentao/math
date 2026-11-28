@@ -89,3 +89,4 @@ public import SolvedProblems.FiniteDataRelu
 public import SolvedProblems.FenceOrbit
 public import SolvedProblems.VertexDeletionRank
 public import SolvedProblems.MeasurableDilworth
+public import SolvedProblems.URSubstitutionOrder

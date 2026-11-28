@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Point deletion does not determine poset substitution
+  description: The marked five-element posets have equal numbers of weak maps into every finite chain,
+    and have the same deletion core. Replacing each mark by a two-element antichain gives respectively
+    138 and 140 weak maps into a three-element chain.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05A15
+sources:
+- title: Point deletion does not determine poset substitution
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ur-substitution-counterexample
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/ur-substitution-counterexample
+  relationship: formalizes
+- title: Thomas Browning, Max Hopkins and Zander Kelley
+  location: https://sites.math.washington.edu/~reu/papers/2016/thomas/Doppelganger%20Paper.pdf
+  relationship: background
+  note: Thomas Browning, Max Hopkins and Zander Kelley (Conjecture 48 in the June 2016 manuscript)
+    · 2017 preprint, Conjecture 4.11 · FPSAC 2018, Conjecture 4.7
+status:
+  scope: The main counterexample to the sufficiency statement of Browning, Hopkins and Kelley.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof constructs both transitive partial orders with a parameter for the number
+    of incomparable replacement vertices. At replacement size zero their relations and vertex sets
+    coincide. A bijection counts the actual weak maps into Fin m by choosing the three colors of the
+    chain, the independent color, and the individually bounded colors of the replacement vertices.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Refutation of the substitution conjecture
+    lean: URSubstitution.order_counterexample
+    module: SolvedProblems.URSubstitutionOrder
+    status: proved
+    note: Counts of order-preserving maps agree on every palette before and after deletion, but the
+      two substitutions have different counts on three colors.
+  - source: The witness posets
+    lean: URSubstitution.cmp_partial
+    module: SolvedProblems.URSubstitutionOrder
+    status: proved
+    note: The displayed order is reflexive, antisymmetric and transitive for both marked sites and
+      every replacement size.
