@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Language inclusion for Busy Beaver bouncer tapes
+  description: Two outward-aligned binary tape formulas with the same two repeater widths have strictly
+    nested languages although neither repeater pair commutes. Both have primitive repeaters of length
+    three and the narrower formula cannot be produced by inserting mandatory copies.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.FL
+  msc2020:
+  - 68Q45
+sources:
+- title: Language inclusion for Busy Beaver bouncer tapes
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-bouncer-tape-inclusion
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/computability/bouncer-tape-inclusion
+  relationship: formalizes
+- title: Tristan Stérin
+  location: https://discuss.bbchallenge.org/t/186/1
+  relationship: background
+  note: Tristan Stérin (original post). Justin Blanchard proposed the restrictions tested here
+status:
+  scope: The manuscript's counterexample to the proposed noncommutation condition, for all nonnegative
+    repeater exponents.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Full tapes in the counterexample share an identical head and left half. The formal
+    statement represents the varying right half directly. Strict inclusion quantifies over all exponent
+    choices, and primitive means that no word repeated at least twice equals the given repeater.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: An empty-wall counterexample
+    lean: BouncerNoncommutation.noncommuting_counterexample
+    module: SolvedProblems.BouncerNoncommutation
+    status: proved
+    note: Aligned, equal-width, noncommuting primitive repeaters allow strict language containment
+      without mandatory-copy specialization.
+  - source: The two bouncer languages
+    lean: BouncerNoncommutation.strict_inclusion
+    module: SolvedProblems.BouncerNoncommutation
+    status: proved
+    note: Every word of the narrower language belongs to the wider language, which also contains the
+      empty word.
