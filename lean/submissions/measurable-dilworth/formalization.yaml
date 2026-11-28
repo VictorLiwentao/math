@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: When measurable Dilworth decompositions exist
+  description: Conjecture 3 fails for ordered probability spaces with an ordinary product-measurable
+    strict order. In a two-point extension of the Lebesgue unit interval the order has width exactly
+    two, yet the complement of any countable union of completion-measurable chains has probability
+    one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 06A07
+  - 28A05
+sources:
+- title: When measurable Dilworth decompositions exist
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-measurable-dilworth
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/measurable-dilworth
+  relationship: formalizes
+- title: Bartłomiej Bosek, Jarosław Grytczuk and Zbigniew Lonc
+  location: https://arxiv.org/abs/2004.02162v1
+  relationship: background
+  note: Bartłomiej Bosek, Jarosław Grytczuk and Zbigniew Lonc (Conj. 3)
+status:
+  scope: An unconditional counterexample to the original measurable Dilworth conjecture in the cited
+    arbitrary-probability-space formulation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: This alternative example uses the unit interval crossed with two tags. The measurable
+    sets have a Borel lower section and distinguish opposite tags on only countably many fibers. Height
+    has exactly Lebesgue law and singletons are null. Thus the sigma algebra avoids the positive-measure
+    transfinite selection used in the paper, at the cost of countable point separation. Adjacency
+    here is the strict order by height, measurable for the ordinary product sigma algebra. Any antichain
+    injects into a two-element set, and two points witness sharpness.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Conjecture 3, negative answer
+    lean: MeasurableDilworth.no_conull_decomposition
+    module: SolvedProblems.MeasurableDilworth
+    status: proved
+    note: The explicit probability space has a measurable, transitive and irreflexive order of exact
+      width two. Every countable union of completion-measurable chains has measure zero, so deleting
+      a null set cannot yield a measurable chain partition.
+  - source: Nondegenerate first-coordinate law
+    lean: MeasurableDilworth.height_law
+    module: SolvedProblems.MeasurableDilworth
+    status: proved
+    note: The image law of the height map is Lebesgue measure on the unit interval.
+  - source: Scope of this alternative counterexample
+    lean: MeasurableDilworth.countable_test_support
+    module: SolvedProblems.MeasurableDilworth
+    status: proved
+    note: A countable family of measurable sets distinguishes the opposite vertices on at most countably
+      many heights.
