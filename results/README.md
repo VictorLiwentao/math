@@ -2,7 +2,7 @@
 
 [Search the catalogue](search.csv) · [Browse by field](../README.md#problem-archive) · [Original questions and scores](../docs/scores-and-sources.md) · [Lean proof scope](../lean/README.md#checked-declarations)
 
-The 200 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
+The 201 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
 
 **Lean** · ✓ Main marks a checked main theorem. ◐ Partial marks a checked lemma, example or certificate. — None means no Lean proof is listed.
 
@@ -105,6 +105,7 @@ The 200 drafts are listed alphabetically by manuscript title. Each title opens t
 | [Lists and finite partitions in uniform language generation](learning-theory/uniform-list-generation/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/uniform-list-generation/uniform-list-generation.pdf) | [✓ Main](../lean/SolvedProblems/GenerationThreshold.lean) |
 | [Logical limit laws and their probability spectrum for labeled compositions](finite-model-theory/labeled-composition-limit-law/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/labeled-composition-limit-law/labeled-composition-limit-law.pdf) | — None |
 | [Malicious-verifier statistical zero knowledge for proofs of proximity](cryptography/malicious-verifier-proximity/README.md) | [Cryptography](cryptography/README.md) | [PDF](cryptography/malicious-verifier-proximity/malicious-verifier-proximity.pdf) | — None |
+| [Measuring diversity on arbitrary dissimilarity data](learning-theory/axiomatic-diversity/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/axiomatic-diversity/axiomatic-diversity.pdf) | — None |
 | [Minimal domination in hereditary classes of incomparability graphs](graph-theory/domination-cobipartite-obstructions/README.md) | [Graph theory](graph-theory/README.md) | [PDF](graph-theory/domination-cobipartite-obstructions/domination-cobipartite-obstructions.pdf) | [◐ Partial](../lean/SolvedProblems/DominationVC.lean) |
 | [Monadic second-order convergence for caterpillar forests](finite-model-theory/mso-caterpillar-forests/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/mso-caterpillar-forests/mso-caterpillar-forests.pdf) | — None |
 | [No fixed palette distinguishes all comparable languages by prefix traces](learning-theory/distinguishable-trace-palettes/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/distinguishable-trace-palettes/distinguishable-trace-palettes.pdf) | — None |
