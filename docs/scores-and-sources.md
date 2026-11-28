@@ -2,13 +2,13 @@
 
 [All drafts, A–Z](../results/README.md) · [Browse by field](../README.md#browse-the-collection) · [Lean proofs](../lean/README.md)
 
-The catalogue rates 197 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
+The catalogue rates 199 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
 **Proof status.** The repository contains written arguments awaiting independent review. **Priority status.** Each source credits the people who posed the question or published the results that left a gap. Independent priority review is pending. The year dates the public source for that particular question or gap. Where the journal version came later, the table cites the earlier formulation.
 
-[Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns)
+[Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory)
 
 ## Computability
 
@@ -251,3 +251,10 @@ On November 20, 2026, Anthropic mathematician Levent Alpöge announced a propose
 | [Integer powers as packing counts](../results/permutation-patterns/packing-powers/) | 36 | 2026 | [Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson](https://arxiv.org/html/2610.29846v1#S7) (§7, item 9) | Realizes every positive integer base through one family of overlap-two patterns, giving infinitely many witnesses for each base. |
 | [Pattern counts under Lehmer rotation](../results/permutation-patterns/lehmer-rotation-patterns/) | 58 | 2023 | [Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch](https://arxiv.org/abs/2206.13409) (Problem 4.36, added in the March 2023 revision) | Completes the classification for individual position-vincular patterns, including endpoint anchors. The original paper had already established several positive and negative cases. |
 | [Telescoping formulas for Foatic actions](../results/permutation-patterns/foatic-telescoping/) | 49 | 2026 | [Peter Mao](https://arxiv.org/abs/2610.40882) (Section 7, Table 4) | Establishes all thirteen pointwise identities in the source table. Several orbit averages were already known, and the record identities follow directly from a proposition in the source. |
+
+## Number theory
+
+| Research draft | Score / 100 | Year | Who posed the question | Reason for the score |
+| --- | ---: | ---: | --- | --- |
+| [Triangular Graham partitions beyond the last exception](../results/number-theory/triangular-graham-partitions/) | 72 | 2020 | [Byungchan Kim](https://hrj.episciences.org/7434) (Conjecture 1, submitted in 2020 and accepted in 2021) | Resolves the published threshold conjecture by an interval induction and determines the stretched-exponential order of the number of witnesses. |
+| [Which polygonal numbers admit twisted Graham partitions?](../results/number-theory/twisted-polygonal-partitions/) | 66 | 2023 | [Byungchan Kim, Ji Young Kim, Chong Gyu Lee, Sang June Lee, Poo-Sung Park and Yoon Kyung Park](https://doi.org/10.1515/math-2023-0134) (§4, eventual nonemptiness and an effective bound) | Replaces the proposed universal existence statement with an exact classification and a constructive bound across the entire family. |
