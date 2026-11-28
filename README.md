@@ -266,6 +266,7 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 
 ## Selected questions
 
+- **Can a triangle disprove a conjecture about every convex body?** Meckes predicted a small-scale magnitude formula from the first intrinsic volume. A filled equilateral triangle has a strict gap. The proposed formula holds exactly for ellipsoids. [Manuscript and exact checks](results/metric-geometry/magnitude-first-variation/README.md)
 - **How much error can an electrical measurement tolerate before it hides an edge?** With one reading per missing pair, every edge can be recovered in polynomial time at additive error below 1/n². A four-pair ambiguity shows the constant is asymptotically sharp. [Proof and exact decoder](results/graph-theory/resistance-completion/README.md)
 - **Does rainbow Ramsey imply König’s lemma?** The draft derives König’s lemma in ZF for triples and every higher finite arity. The unconditional implication for pairs remains open here. [Written proof](results/set-theory/rainbow-implies-konig/README.md)
 - **Can two records share the power of Busy Beaver?** The proposed split recovers the runtime record by taking a maximum, although neither half computes an upper bound for the other. Lean checks the maximum identity. [Draft](results/computability/splitting-busy-beaver/README.md) · [Lean lemma](lean/SolvedProblems/RuntimeRecords.lean)
