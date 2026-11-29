@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: A depth-independent width for stable ReLU graph separation
+  description: For arbitrary n,d ≥ 1, depth K ≥ 0, real p ≥ 1, nonnegative layer weights and compact
+    feature set, width 2n+2 gives a uniform lower bound c·TMD^(p+b) on the expected p-th power of
+    the graph output difference. The positive constant is uniform across all pairs of simple graphs
+    with at most n vertices.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.PR
+  msc2020:
+  - 68T07
+  - 05C60
+sources:
+- title: A depth-independent width for stable ReLU graph separation
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-wide-relu-graph-separation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/wide-relu-graph-separation
+  relationship: formalizes
+- title: Yair Davidson and Nadav Dym
+  location: https://arxiv.org/abs/2406.06984
+  relationship: background
+  note: Yair Davidson and Nadav Dym (Section 4.2 (ICLR 2025))
+status:
+  scope: The main existence-of-an-exponent conjecture for the concatenated self/aggregate linear-combine
+    architecture, including zero-depth readout, explicit random parameter initialization and recursively
+    padded minimum-matching tree distance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The final theorem takes actual finite simple graphs, vertex features in a compact set
+    and the manuscript’s real p and depth. The network explicitly sums projected ReLUs over neighbors,
+    concatenates the self state with the aggregate, applies a unit-row linear combine, and applies
+    one final sum readout. Independent uniform unit-ball rows are radially normalized to sample sphere
+    directions; scalar biases range over layer-specific bounded intervals with a margin. The distance
+    minimizes over padded permutations at every recursion. The proof constructs one separating network
+    per pair, proves global parameter stability on bounded inputs, and integrates a positive-probability
+    neighborhood. The finite exponent b counts raw scalar coordinates, with one redundant radial coordinate
+    for each sphere projection.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Compact-feature main theorem
+    lean: WideGraph.compact_graph_separation
+    module: SolvedProblems.GraphSeparation
+    status: proved
+    note: One bounded initialization and one positive constant work uniformly over every pair of graphs
+      with at most n vertices and input features in the fixed compact set.
+  - source: Bounded-feature main theorem
+    lean: WideGraph.graph_separation
+    module: SolvedProblems.GraphSeparation
+    status: proved
+    note: For any nonnegative coordinate bound, random width-2n+2 networks satisfy the expected separation
+      inequality in every depth.
+  - source: Deterministic separating realization
+    lean: WideGraph.separate_graphs
+    module: SolvedProblems.GraphSeparation
+    status: proved
+    note: For every bounded graph pair there are valid unit projections and bounded biases giving
+      output norm at least a uniform multiple of its tree matching distance.
+  - source: Initialization probability
+    lean: WideGraph.draw_probability
+    module: SolvedProblems.GraphSeparation
+    status: proved
+    note: The normalized product-volume law assigning the raw network parameters is a probability
+      measure.

@@ -202,6 +202,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [three-summand-hindman](three-summand-hindman/comparator.json) | 4 | 7,520 | `b0d2c68bd53ce0f8eb4b819103bf64ea9fa1d981f3ced826c41c958f2b1450c1` |
 | [prefix-free-busy-beaver-advice](prefix-free-busy-beaver-advice/comparator.json) | 2 | 10,039 | `21f40e2790eaaf2a5ee59673fecac80d1ec5dd4b5d7ab91de3dc6f3b2e4a1960` |
 | [canonical-pairs-versus-higher-arity](canonical-pairs-versus-higher-arity/comparator.json) | 4 | 6,562 | `4d0fffcfc193113b01410e413b184fe7f81bd5b0b824ad12771407e4de0dd865` |
+| [wide-relu-graph-separation](wide-relu-graph-separation/comparator.json) | 4 | 34,378 | `7acc542c9ab39a3e2fc6e94b4df0d64fc568708ef46e323c9417bd5b4039ba60` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
