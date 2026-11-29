@@ -178,3 +178,4 @@ public import SolvedProblems.GenericSparseWitnesses
 public import SolvedProblems.BaireRelationShift
 public import SolvedProblems.ExactQueryCounterexamples
 public import SolvedProblems.LazyBeaverRuntime
+public import SolvedProblems.ThreeSummandSeparation

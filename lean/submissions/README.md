@@ -199,6 +199,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [hereditary-rigidity-reals](hereditary-rigidity-reals/comparator.json) | 3 | 16,806 | `857538a0276ec48252daf4d2caee555026c3b8ea4a6968796c1e6f62bbfc492f` |
 | [ordered-partial-assignments](ordered-partial-assignments/comparator.json) | 2 | 4,323 | `bad3391de4076ab66dcce2f885a0ec37251bad989a99bf84bb407f12d04efd8f` |
 | [lazy-beaver-runtime-spectrum](lazy-beaver-runtime-spectrum/comparator.json) | 5 | 15,070 | `1e2cc46447a6b5932257ada1b08cb2281ee4ead907479877fa08819d563ee782` |
+| [three-summand-hindman](three-summand-hindman/comparator.json) | 4 | 7,520 | `b0d2c68bd53ce0f8eb4b819103bf64ea9fa1d981f3ced826c41c958f2b1450c1` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
