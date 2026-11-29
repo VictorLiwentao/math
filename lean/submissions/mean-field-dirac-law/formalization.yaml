@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: The point-mass conjecture for deep linear spectral equilibrium
+  description: For every integer depth N ≥ 2 and every real p ≥ 1, among all probability laws on positive
+    singular values with finite pth moment the unique energy minimizer is the point mass at (1−1/N)^(1/p).
+    For p=2 the excess energy bounds one half of the mean squared distance to that point.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - math.PR
+  msc2020:
+  - 49K30
+  - 60B20
+sources:
+- title: The point-mass conjecture for deep linear spectral equilibrium
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-mean-field-dirac-law
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/mean-field-dirac-law
+  relationship: formalizes
+- title: Alan Chen, Tejas S. Kotwal and Govind Menon
+  location: https://arxiv.org/abs/2512.06137
+  relationship: background
+  note: Alan Chen, Tejas S. Kotwal and Govind Menon (Section 8.3, equations (8.4) to (8.6))
+status:
+  scope: The minimization and quantitative stability assertions of the main theorem, including infinite
+    negative interaction energy and arbitrary positive probability laws.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The energy uses the paper’s concrete two-variable logarithmic quotient and its diagonal
+    continuation. The interaction is integrated against the product of the law with itself. Its positive
+    part is proved integrable at finite confinement moment, so the extended-real convention assigns
+    infinite energy exactly on divergence of the negative part. An elementary midpoint inequality
+    for divided powers replaces the cited entropy Hessian theorem.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Point-mass minimizer
+    lean: SpectralLaw.unique_energy_minimizer
+    module: SolvedProblems.MeanFieldDirac
+    status: proved
+    note: The specified Dirac law is the unique minimizer for every admissible real exponent and depth.
+  - source: Quadratic stability
+    lean: SpectralLaw.quadratic_energy_bound
+    module: SolvedProblems.MeanFieldDirac
+    status: proved
+    note: The energy exceeds the optimal value by at least one half of the mean squared distance to
+      the minimizing positive singular value.
+  - source: Positive part of the pair interaction
+    lean: SpectralLaw.integrable_positive_interaction
+    module: SolvedProblems.MeanFieldDirac
+    status: proved
+    note: The positive part of the actual logarithmic kernel is integrable for every law of finite
+      confinement moment.

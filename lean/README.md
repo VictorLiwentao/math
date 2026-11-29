@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**120 of 236 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 402 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**121 of 236 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 405 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The unique minimizer of the deep-linear mean-field spectral energy](../results/learning-theory/mean-field-dirac-law/) | [Main theorem](SolvedProblems/MeanFieldDirac.lean) | For every integer depth N ≥ 2 and every real p ≥ 1, among all probability laws on positive singular values with finite pth moment the unique energy minimizer is the point mass at (1−1/N)^(1/p). For p=2 the excess energy bounds one half of the mean squared distance to that point. [Statement](Statements/MeanFieldDirac.lean) | The independent classification of every solution of the almost-everywhere force equation is outside these declarations. |
 | [The normalized row Gram matrix selected by depth-two diagonal completion](../results/learning-theory/gaussian-completion-law/) | [Main theorem](SolvedProblems/CompletionGram.lean) | For arbitrary hidden width and arbitrary factor rows having nonzero row sums, the unit-diagonal gradient ODE has a global forward solution. Every solution has a product endpoint at each initialization scale, and these endpoints converge to the Gram matrix of normalized seed-row sums as scale decreases to zero. [Statement](Statements/CompletionGram.lean) | The manuscript’s separate width-two determinant-conditioned probability laws for iid Gaussian end-to-end seeds and the explicit singular-value density are outside these targets. |
 | [Hajnal products and ultrafilter failure in the finite-support atom interpretation](../results/set-theory/hajnal-products-without-choice/) | [Main theorem](SolvedProblems/HajnalSeparation.lean) | On the basic finite-support atoms, a product with an internally infinitely chromatic graph has the same finite colorability spectrum as its first factor, although a supported proper filter has no internally supported ultrafilter extension. For arbitrary graphs, choice for pairs implies the three-color product assertion. [Statement](Statements/HajnalSeparation.lean) | The metamathematical passage from nominal actions to a material model of ZFA, the long-dependent-choice variants and the pure-ZF negative consistency theorem are outside these targets. |
 | [Continuous ReLU predictors approach but do not attain the optimal robust population risk](../results/learning-theory/adversarial-risk-nonattainment/) | [Main theorem](SolvedProblems/RobustPopulation.lean) | In every positive input dimension and at every radius between zero and one half, the threshold classifier attains the exact robust absolute risk (2ε+ε²)/3. Every predictor continuous on the closed input domain has strictly larger risk. A one-hidden-layer two-ReLU ramp comes within every positive tolerance of the optimum. [Statement](Statements/RobustPopulation.lean) | The informal extension to general even radial densities and open perturbation balls is separate. |
@@ -156,7 +157,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 136 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 137 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -168,4 +169,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 135 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 136 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
