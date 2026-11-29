@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: The cone-sign conjecture for two ReLU neurons
+  description: For every noncollinear ordered pair of student rays in the plane, the Gaussian interpolation
+    residual vanishes at both student angles, is strictly positive at every direction inside the opening,
+    and is strictly negative at every exterior direction.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.OC
+  msc2020:
+  - 68T07
+  - 26D05
+sources:
+- title: The cone-sign conjecture for two ReLU neurons
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-tian-cone-sign
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0c88a2d4e8e739a6fef38fe9f9329b980f7c77c8/results/learning-theory/tian-cone-sign
+  relationship: formalizes
+- title: Yuandong Tian
+  location: https://proceedings.mlr.press/v70/tian17a.html
+  relationship: background
+  note: Yuandong Tian (ICML, Conjecture 1 and the question after Theorem 4)
+status:
+  scope: The full in-plane sign assertion of Tian's Conjecture 1 for every opening strictly between
+    zero and pi, including the endpoints and the rays opposite to either student.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The residual uses the printed unsigned Gaussian arc-cosine kernel, defined by arccos(cos
+    x), and the actual two-ray interpolation coefficients. The proof reduces this residual to the
+    signed numerator, establishes the sign on each of the four arcs, and includes openings on either
+    side of a right angle. The orientation starts at whichever of the ordered student rays is used
+    as the first ray, so the theorem also applies after exchanging the students.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Tian, Conjecture 1
+    lean: TianCone.cone_sign
+    module: SolvedProblems.TianConeSign
+    status: proved
+    note: The full positive, negative and zero classification in the common plane.
+  - source: Statement and reduction
+    lean: TianCone.residual_formula
+    module: SolvedProblems.TianConeSign
+    status: proved
+    note: The explicit interpolation residual is the four-arc numerator times its positive geometric
+      normalizing factor.
+  - source: Interior arc
+    lean: TianCone.slope_at_boundary
+    module: SolvedProblems.TianConeSign
+    status: proved
+    note: The derivative of the interior normalized residual is strictly negative at the second student
+      angle for every opening.
