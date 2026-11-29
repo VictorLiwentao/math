@@ -155,3 +155,4 @@ public import SolvedProblems.CompletionGram
 public import SolvedProblems.MeanFieldDirac
 public import SolvedProblems.ContrastiveIID
 public import SolvedProblems.GaussianCurvature
+public import SolvedProblems.AlternatingRowSeparation
