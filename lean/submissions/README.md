@@ -152,5 +152,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [universal-planar-spectrum](universal-planar-spectrum/comparator.json) | 3 | 6,183 | `d6815237a670b3a3468c2f3bb417d1d3b2c8c781335238c1a67156dc325634e6` |
 | [promise-compactness-ultrafilters](promise-compactness-ultrafilters/comparator.json) | 3 | 3,339 | `8c4206ace9dcca8a52d4a7acae23ae00d4dcdb0f4b71757b9394ed1e910c1343` |
 | [relu-pattern-rank-generators](relu-pattern-rank-generators/comparator.json) | 3 | 16,796 | `acd98fce9bd3b9182d18b1eb30d66f62d7dfb030d0ab04e2b98fa0d174ba968e` |
+| [monotone-set-universality](monotone-set-universality/comparator.json) | 3 | 14,180 | `15df134c6e3c3d6153b913f81acbd7f68718dc0177cbd2718b986b05207ca20d` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

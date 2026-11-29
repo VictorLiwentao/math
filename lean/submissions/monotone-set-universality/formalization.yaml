@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Universal monotone set networks on infinite ground sets
+  description: On bounded-size multisets of a compact Euclidean set, every continuous inclusion-monotone
+    target of any finite output dimension has arbitrarily accurate finite triangular-hat sum networks.
+    The same countable bank works simultaneously for all compact sets and size bounds. On infinite
+    ground sets at size bound at least two, every fixed finite monotone encoder has a continuous monotone
+    hat target with a positive lower bound on approximation error.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.FA
+  msc2020:
+  - 68T07
+  - 41A30
+sources:
+- title: Universal monotone set networks on infinite ground sets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-monotone-set-universality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/monotone-set-universality
+  relationship: formalizes
+- title: Soutrik Sarangi, Yonatan Sverdlov, Nadav Dym and Abir De
+  location: https://arxiv.org/abs/2510.23634
+  relationship: background
+  note: Soutrik Sarangi, Yonatan Sverdlov, Nadav Dym and Abir De (Section 7 and Theorem 14 (NeurIPS
+    2025))
+status:
+  scope: The deterministic positive and negative universality theorems, including global monotonicity
+    beyond the cardinality bound and an obstruction to every monotone decoder of a fixed finite encoder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Targets are continuous on the finite disjoint union of ordered Cartesian powers and
+    compare by multiplicity-aware multiset inclusion. This is the quotient description of continuous
+    targets on symmetric powers, since equal multisets have equal target values. The countable bank
+    uses integer moment-curve directions and rational centers and widths. Each decoder is a finite
+    expression of minima, maxima and nonnegative-slope affine maps, as in the manuscript. The negative
+    result allows any real finite-dimensional encoder monotone on the size-restricted domain.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Finite monotone decoder at every accuracy
+    lean: IsotoneHats.universality
+    module: SolvedProblems.MonotoneSetNetworks
+    status: proved
+    note: Every continuous isotone vector target on the bounded symmetric powers is uniformly approximated
+      to arbitrary accuracy using the one countable dictionary.
+  - source: What fixed finite width cannot do
+    lean: IsotoneHats.fixed_width_obstruction
+    module: SolvedProblems.MonotoneSetNetworks
+    status: proved
+    note: For every finite monotone encoder of an infinite ground set, one triangular-hat target defeats
+      every monotone decoder at a fixed positive tolerance.
+  - source: A single countable bank separates missing inclusions
+    lean: IsotoneHats.order_witness
+    module: SolvedProblems.MonotoneSetNetworks
+    status: proved
+    note: Every failure of multiset inclusion is detected by a strictly reversed coordinate of the
+      countable summed-hat bank.

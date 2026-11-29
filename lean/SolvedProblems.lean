@@ -131,3 +131,4 @@ public import SolvedProblems.LaminationTriangulation
 public import SolvedProblems.UniversalSpectrumLimits
 public import SolvedProblems.PromiseCompactness
 public import SolvedProblems.PatternSimplex
+public import SolvedProblems.MonotoneSetNetworks
