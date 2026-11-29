@@ -1,0 +1,67 @@
+version: v0.4
+project:
+  name: Classifying ideal private simultaneous messages on prime alphabets
+  description: At every positive finite order, a Latin square admits a correct, perfectly private
+    two-sender protocol using input-sized message alphabets if and only if independent relabelings
+    of its rows, columns and symbols turn it into a group multiplication table.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CR
+  - math.GR
+  msc2020:
+  - 94A60
+  - 20B05
+  - 05B15
+sources:
+- title: Classifying ideal private simultaneous messages on prime alphabets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ideal-psm-prime-alphabets
+  location: https://github.com/VictorLiwentao/solved-problems/tree/292addc71a5ae3795031ecd75a728b62f3fd5d42/results/cryptography/ideal-psm-prime-alphabets
+  relationship: formalizes
+- title: Keitaro Hiwatashi and Reo Eriguchi
+  location: https://eprint.iacr.org/2025/2217
+  relationship: background
+  note: Keitaro Hiwatashi and Reo Eriguchi (§5.2, tightness of the prime-alphabet bound in Theorem
+    8 (ITCS 2026))
+status:
+  scope: The complete arbitrary-order Latin-square classification in the manuscript's second section.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Each sender's ideal alphabet is identified bijectively with the finite input alphabet.
+    The hidden finite key has arbitrary strictly positive real probabilities summing to one (zero-mass
+    outcomes are discarded). Privacy is equality of expectations of every real test of the full pair
+    of messages. The necessary direction derives the color-preserving orbit action from the actual
+    protocol, and the sufficient direction constructs a protocol with a uniform finite group key.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: A consequence for arbitrary alphabet sizes
+    lean: LatinPSM.latin_classification
+    module: SolvedProblems.LatinIdealPSM
+    status: proved
+    note: Equivalence of perfect ideal private simultaneous messages and isotopy to a group table
+      for every finite Latin square of positive order.
