@@ -140,3 +140,4 @@ public import SolvedProblems.PathFeedbackReduction
 public import SolvedProblems.NoisyMistakeTime
 public import SolvedProblems.TianConeSign
 public import SolvedProblems.KromaticBridge
+public import SolvedProblems.GistResistance

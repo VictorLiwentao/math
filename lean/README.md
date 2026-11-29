@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**108 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 359 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**109 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 362 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Effective resistance distinguishes a pair invisible to all distance-intersection refinements](../results/learning-theory/intersection-resistance-separation/) | [Main theorem](SolvedProblems/GistResistance.lean) | Two connected 11-vertex simple graphs, the cones on a 10-cycle and on two 5-cycles, have identical refinement histograms in every round using the full ordered intersection tables. The first effective-resistance round distinguishes them. On the first graph a hub–rim resistance equals 123/275; that value occurs on no pair in the second. [Statement](Statements/GistResistance.lean) | The manuscript’s infinite family for all cycle half-lengths at least five is separate; the checked witness has half-length five. |
 | [Nonisomorphic graphs with equal Kromatic symmetric functions from deleting a join edge](../results/algebraic-combinatorics/kromatic-bridge/) | [Main theorem](SolvedProblems/KromaticBridge.lean) | At each order m+14, all five classes in the Kromatic deletion–contraction expansion agree for an explicit pair of nonisomorphic graphs. Their Kromatic symmetric functions agree at every monomial. [Statement](Statements/KromaticBridge.lean) | The more general if-and-only-if vertex-deletion criterion in the manuscript is separate. This proof establishes sufficiency for isomorphic vertex-deleted graphs. |
 | [Tian's cone-sign conjecture for the planar Gaussian ReLU residual](../results/learning-theory/tian-cone-sign/) | [Main theorem](SolvedProblems/TianConeSign.lean) | For every noncollinear ordered pair of student rays in the plane, the Gaussian interpolation residual vanishes at both student angles, is strictly positive at every direction inside the opening, and is strictly negative at every exterior direction. [Statement](Statements/TianConeSign.lean) | The manuscript's separate construction of noncollinear strict saddles with mixed teacher directions is outside these declarations. |
 | [A single finite-class generator controls both noisy mistakes and the time of its last mistake](../results/learning-theory/noisy-mistake-time/) | [Main theorem](SolvedProblems/NoisyMistakeTime.lean) | For every nonempty finite family on a countable domain and every 0 < γ ≤ 3/4, one deterministic rule outputs fresh points and satisfies M ≤ (1+2γ)E + log₂(N)/γ at every horizon for every target. From a class-dependent time on, its next output belongs to every target with sufficiently low empirical error. Every bounded corruption budget therefore admits a uniform last-mistake time for that same rule. [Statement](Statements/NoisyMistakeTime.lean) | The sharpest possible last-mistake time and the tradeoff for countably infinite families are separate questions. |
@@ -145,7 +146,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 124 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 125 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -157,4 +158,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 123 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 124 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

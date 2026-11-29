@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Intersection signatures and effective resistance are incomparable
+  description: Two connected 11-vertex simple graphs, the cones on a 10-cycle and on two 5-cycles,
+    have identical refinement histograms in every round using the full ordered intersection tables.
+    The first effective-resistance round distinguishes them. On the first graph a hub–rim resistance
+    equals 123/275; that value occurs on no pair in the second.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.CO
+  msc2020:
+  - 05C60
+  - 05C50
+sources:
+- title: Intersection signatures and effective resistance are incomparable
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-intersection-resistance-separation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/intersection-resistance-separation
+  relationship: formalizes
+- title: Hoang Anh Duy Le, Shaochen Zhong, Jerry Xiao, Jiamu Zhang, Yu-Neng Chuang, Li Li, Rui Chen,
+    Shuai Xu, Zirui Liu, Kaixiong Zhou, Ning Xie, Vipin Chaudhary, Xia Hu and Zhaozhuo Xu
+  location: https://openreview.net/forum?id=CyXPiK5JLy
+  relationship: background
+  note: Hoang Anh Duy Le, Shaochen Zhong, Jerry Xiao, Jiamu Zhang, Yu-Neng Chuang, Li Li, Rui Chen,
+    Shuai Xu, Zirui Liu, Kaixiong Zhou, Ning Xie, Vipin Chaudhary, Xia Hu and Zhaozhuo Xu (Appendix
+    C, following Theorem C.1(2))
+status:
+  scope: The affirmative answer to Le and coauthors’ Appendix C question at full radius, including
+    repeated node refinement and every recoding of its pair features.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The pair tables use the Mathlib graph distance, both endpoint types and all nine cells
+    in the diameter-two graphs. Explicit local permutations justify every round for any recoding of
+    those tables. Scaled integer Green matrices satisfy all actual unweighted graph Laplacian unit-current
+    equations; the resulting voltages give the real effective resistances.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Question following Theorem C.1(2)
+    lean: GistResistance.separation
+    module: SolvedProblems.GistResistance
+    status: proved
+    note: A connected finite pair is indistinguishable under full intersection refinement at every
+      round while its one-round resistance histograms differ.
+  - source: Every intersection seen by GIST
+    lean: GistResistance.gist_equal
+    module: SolvedProblems.GistResistance
+    status: proved
+    note: All radii and recodings of the full tables agree in every round, including arbitrary hub/rim
+      initial colors.
+  - source: Effective resistances separate the pair
+    lean: GistResistance.resistance_value
+    module: SolvedProblems.GistResistance
+    status: proved
+    note: The exact integer Green entries give the ordinary effective resistance between every two
+      vertices.
