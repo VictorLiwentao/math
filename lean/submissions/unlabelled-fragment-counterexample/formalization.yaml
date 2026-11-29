@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Unbounded fragments in unlabelled bridge-addable graph classes
+  description: There is a decomposable class of finite simple graphs, containing every forest and
+    closed under adding or deleting bridges, for which the mean number of vertices outside the largest
+    connected component is unbounded. For every natural t there is an order n ≥ t with uniform unlabelled
+    expectation at least t.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05C80
+  - 05C30
+sources:
+- title: Unbounded fragments in unlabelled bridge-addable graph classes
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-unlabelled-fragment-counterexample
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/graph-theory/unlabelled-fragment-counterexample
+  relationship: formalizes
+- title: Colin McDiarmid
+  location: https://arxiv.org/abs/2001.05256v1
+  relationship: background
+  note: Colin McDiarmid (Conjs. 3 and 4)
+status:
+  scope: The negative answers to McDiarmid’s Conjectures 3 and 4, using one fixed class with members
+    of every order and uniform sampling over isomorphism classes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The class tests the connected components obtained after deleting all bridges against
+    an explicit infinite inventory of bridgeless templates. Each sample point is an isomorphism class
+    of simple graphs on Fin n. Its fragment is n minus the maximum cardinality of a reachability component.
+    The construction uses translated rows and a growing number of rows; a factorial upper bound for
+    labelled realizations and a sparse-graph code suffice to prove that two equal-size seeds contribute
+    a diverging expectation. Both closure directions and acceptance of all forests are proved.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: McDiarmid’s unlabelled fragment conjectures
+    lean: UnlabelledFragment.counterexample
+    module: SolvedProblems.UnlabelledFragmentCounterexample
+    status: proved
+    note: A single explicitly defined class is decomposable, closed under adding and deleting bridges,
+      contains every forest, and has unbounded uniform unlabelled expected fragment along unbounded
+      orders.
+  - source: Unbounded expectation
+    lean: UnlabelledFragment.high_fragment
+    module: SolvedProblems.UnlabelledFragmentCounterexample
+    status: proved
+    note: For each t a finite order n ≥ t has expected fragment at least t, with uniform sampling
+      over the class’s isomorphism types.
