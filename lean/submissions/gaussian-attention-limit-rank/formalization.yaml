@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: The exact limiting rank in Gaussian attention
+  description: For both Gaussian attention equations, almost every value matrix gives every convergent
+    forward trajectory image exactly ker R and rank d−rank R, starting from any positive definite
+    covariance. With a value matrix drawn from any distribution having a density and a key of rank
+    floor(d/2), the limiting rank is almost surely ceil(d/2). For arbitrary value matrices, every
+    finite accumulation covariance has rank at least d−rank R.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - cs.LG
+  msc2020:
+  - 37N40
+  - 34D05
+sources:
+- title: The exact limiting rank in Gaussian attention
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-gaussian-attention-limit-rank
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0c88a2d4e8e739a6fef38fe9f9329b980f7c77c8/results/learning-theory/gaussian-attention-limit-rank
+  relationship: formalizes
+- title: Castin, Ablin, Carrillo and Peyré
+  location: https://arxiv.org/abs/2501.18322
+  relationship: background
+  note: Castin, Ablin, Carrillo and Peyré (Section 4.5, Figures 4 and 11)
+status:
+  scope: The full random-matrix rank prediction for convergent softmax and squared-distance Gaussian
+    attention, and the universal lower bound along arbitrary convergent forward-time filters of a
+    global trajectory.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The time-dependent matrix is a covariance (positive semidefinite along forward time),
+    positive definite initially. Its derivative is the manuscript’s vector field with the appropriate
+    softmax or squared-distance weight. Finite-time invertibility is derived from the equation. Constancy
+    of the inverse quadratic form on the key kernel implies the rank lower bound even at subsequential
+    limits. At an infinite-time limit the vector field vanishes. A nonzero determinant polynomial
+    excludes Lyapunov resonances almost surely, simultaneously for all initial covariances, key maps
+    and both heads. The finite-dimensional value-matrix coordinates carry real product Lebesgue measure.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Numerical observation in Figures 4 and 11
+    lean: GaussianAttention.half_rank_with_density
+    module: SolvedProblems.GaussianCovarianceRank
+    status: proved
+    note: For every absolutely continuous distribution on value matrices and key rank floor(d/2),
+      almost surely all convergent runs of either head have limit rank ceil(d/2).
+  - source: Generic image and exact rank
+    lean: GaussianAttention.almost_every_value
+    module: SolvedProblems.GaussianCovarianceRank
+    status: proved
+    note: For almost every value matrix, any convergent forward covariance has image ker R and rank
+      d−rank R.
+  - source: Exceptional matrices and accumulation covariances
+    lean: GaussianAttention.finite_limit_lower
+    module: SolvedProblems.GaussianCovarianceRank
+    status: proved
+    note: For every value matrix, either head and every finite accumulation covariance of a forward
+      trajectory, its rank is at least d−rank R.
