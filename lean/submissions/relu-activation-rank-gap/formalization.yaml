@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: An exponential gap between activation rank and polynomial Jacobian rank
+  description: For every positive hidden depth L, an open nonempty set of width-two ReLU parameters
+    has 2^L independent complete-path activation rows. The formal polynomial Jacobian has only 6L+1
+    columns. At six layers all 64 activation rows are independent while the Jacobian rows are dependent
+    over the parameter-polynomial ring, on a chamber intersecting any prescribed dense parameter locus.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - cs.LG
+  msc2020:
+  - 68T07
+  - 26B40
+sources:
+- title: An exponential gap between activation rank and polynomial Jacobian rank
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-activation-rank-gap
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-activation-rank-gap
+  relationship: formalizes
+- title: J. Elisenda Grigsby and Kathryn Lindsey
+  location: https://arxiv.org/abs/2410.17191
+  relationship: background
+  note: J. Elisenda Grigsby and Kathryn Lindsey (Question 7.5 and Proposition 7.4)
+status:
+  scope: The negative answer to the rank comparison in Grigsby–Lindsey Question 7.5, including the
+    exponential family and its six-layer instance.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The code evaluates the actual affine preactivations, builds the full input- and bias-path
+    matrix, and differentiates the frozen-mask output polynomial with respect to all independent weights
+    and biases. A nonempty open chamber meets every dense subset of the full parameter space, hence
+    also the generic supertransversal locus by the density result cited in the manuscript. The external
+    generic-density theorem itself is not reproved.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, coefficient-ring rank comparison
+    lean: TentActivation.rank_gap
+    module: SolvedProblems.TentActivation
+    status: proved
+    note: An open nonempty chamber of parameters has full independent real activation rows and dependent
+      polynomial Jacobian rows whenever the number of words exceeds the parameter dimension.
+  - source: One surviving complete input path per itinerary
+    lean: TentActivation.independent_full
+    module: SolvedProblems.TentActivation
+    status: proved
+    note: At every positive depth, the full activation rows including bias columns are independent
+      on the displayed chamber.
+  - source: Question 7.5, explicit negative instance
+    lean: TentActivation.six_layer
+    module: SolvedProblems.TentActivation
+    status: proved
+    note: Every dense subset of six-layer parameters contains an example with 64 independent activation
+      rows and dependent polynomial Jacobian rows.
