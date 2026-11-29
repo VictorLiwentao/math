@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**140 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 470 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**141 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 472 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -19,6 +19,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Uniform nonclosedness of scalar ReLU realization spaces at every hidden depth](../results/learning-theory/deep-nonclosed-realizations/) | [Main theorem](SolvedProblems/DeepNetworkNonclosed.lean) | For every hidden depth L ≥ 2, the fixed widths (4,8,1,…,1) approximate one scalar function arbitrarily closely and uniformly on (0,5) × (0,2), yet no network of those widths realizes the function there. [Statement](Statements/DeepNetworkNonclosed.lean) | The manuscript also proves convergence in all finite-p first-order Sobolev norms. This package verifies the uniform-norm theorem. |
 | [Nine-example ReLU nonattainment with independent sparse masks](../results/learning-theory/sparse-mask-poisson/) | [Main theorem](SolvedProblems/SparseMaskLimit.lean) | For fixed a,b>0, take n inputs, n hidden units, and n outputs, with independently present edges of probabilities a/n and b/n in the two layers. The probability that some nine-example training set has strictly positive squared error for every supported ReLU network, but error below every positive tolerance, tends to one. [Statement](Statements/SparseMaskLimit.lean) | The manuscript’s separate explicit Poisson law for nonclosed bias-free linear matrix products and full-row-rank designs is outside these targets. |
 | [One family suffices for every interior density](../results/set-theory/interior-density/) | [Main theorem](SolvedProblems/InteriorCardinals.lean) | For every nonempty X ⊆ (0,1), both the relative-density reaping number and the permutation density-disruption number equal their respective values for the singleton target 1/2. Permutations may change an existing density to an oscillating one. [Statement](Statements/InteriorCardinals.lean) | The dual permutation cardinals and restrictions on output densities are separate questions. |
 | [Uniform generation from all state-bounded binary automata](../results/learning-theory/finite-automata-generation-complexity/) | [Main theorem](SolvedProblems/AutomataGenerationComplexity.lean) | For all s ≥ 40000 the double binary logarithm of the full s-state family’s uniform sample complexity lies between s^(s/500) and s^(5s). The triple logarithm has order s log s. Explicit binary families of between k^k and k^k+k languages, each recognized with at most 100k states, have finite intersection containing at least 2^(2^(k^k)−1) words. [Statement](Statements/AutomataGenerationComplexity.lean) | The constants in the explicit inequalities are not optimized. |
@@ -179,7 +180,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 156 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 157 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -191,4 +192,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 155 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 156 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

@@ -193,6 +193,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [interior-density](interior-density/comparator.json) | 6 | 36,845 | `01e7a6eb39eb371b08be74b02f6e8bc4d9158d3f96392639da9724938392f186` |
 | [sparse-mask-poisson](sparse-mask-poisson/comparator.json) | 3 | 41,591 | `39c05f0c2e7420cd0080acf36817ece2b63722f391a55b9e48043d4b26255fea` |
 | [parking-excedances](parking-excedances/comparator.json) | 4 | 47,519 | `7e8f74b1847fcb17e7d2335cba51b1971a53bdab9768e64893de7397e118eede` |
+| [deep-nonclosed-realizations](deep-nonclosed-realizations/comparator.json) | 2 | 12,991 | `bc3d458039cba5688ed0995396dec2e8a89e27905f0f13e7ad407f7080e4fbef` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

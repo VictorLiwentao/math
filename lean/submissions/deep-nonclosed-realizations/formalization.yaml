@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Nonclosed ReLU realization spaces at arbitrary depth
+  description: For every hidden depth L ≥ 2, the fixed widths (4,8,1,…,1) approximate one scalar function
+    arbitrarily closely and uniformly on (0,5) × (0,2), yet no network of those widths realizes the
+    function there.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.FA
+  msc2020:
+  - 68T07
+  - 41A30
+sources:
+- title: Nonclosed ReLU realization spaces at arbitrary depth
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-deep-nonclosed-realizations
+  location: https://github.com/VictorLiwentao/solved-problems/tree/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/deep-nonclosed-realizations
+  relationship: formalizes
+- title: Eloi Martinet and Leon Bungert
+  location: https://arxiv.org/abs/2611.09887
+  relationship: background
+  note: Eloi Martinet and Leon Bungert (Remark 3.11)
+status:
+  scope: The uniform-norm nonclosedness theorem is proved for all real parameters and all numbers
+    of scalar bottlenecks. The same concrete target and architecture work at each depth.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The four rational levels are fixed at 1/100, 2/100, 3/100 and 4/100. Exact rational
+    arithmetic checks the twelve marked points. The proof uses the two one-sided directional slopes
+    at each mark, then counts how many marks the four first-layer lines can contain. The approximating
+    networks give explicit weights and an error bound uniform on the rectangle.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Uniform nonclosedness theorem
+    lean: DeepHinge.nonclosed_every_depth
+    module: SolvedProblems.DeepNetworkNonclosed
+    status: proved
+    note: Every depth L ≥ 2 admits arbitrarily accurate uniform approximants of widths (4,8,1,…,1),
+      and no parameter realizes their limit.
+  - source: Exact obstruction
+    lean: DeepHinge.target_missing
+    module: SolvedProblems.DeepNetworkNonclosed
+    status: proved
+    note: Every network with the indicated first two widths and any scalar chain fails to represent
+      the explicit target somewhere in the open rectangle.
