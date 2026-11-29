@@ -189,5 +189,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [abelian-refinement-density](abelian-refinement-density/comparator.json) | 5 | 19,783 | `690bd39e1c69bb7f3bcd626444bd01d8aa5bd2142863eed6f277cbeb819a9df0` |
 | [efficient-generation-context-free-pairs](efficient-generation-context-free-pairs/comparator.json) | 1 | 14,138 | `e6978784d198b873c9e925551fb2c4f651f8ddbe2dfffe5d0eeea37d5dea0500` |
 | [random-granular-synchrony](random-granular-synchrony/comparator.json) | 4 | 16,825 | `d170d5766af507cda7733ad94203e39d622e9af60691fbaa7825660c7cbdffd9` |
+| [finite-automata-generation-complexity](finite-automata-generation-complexity/comparator.json) | 3 | 9,388 | `18822fdc579d19c88ec1316daf2210fa9a77d3a179bfbfbc901064d7b574a982` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

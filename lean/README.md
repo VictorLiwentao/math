@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**136 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 454 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**137 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 457 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Uniform generation from all state-bounded binary automata](../results/learning-theory/finite-automata-generation-complexity/) | [Main theorem](SolvedProblems/AutomataGenerationComplexity.lean) | For all s ≥ 40000 the double binary logarithm of the full s-state family’s uniform sample complexity lies between s^(s/500) and s^(5s). The triple logarithm has order s log s. Explicit binary families of between k^k and k^k+k languages, each recognized with at most 100k states, have finite intersection containing at least 2^(2^(k^k)−1) words. [Statement](Statements/AutomataGenerationComplexity.lean) | The constants in the explicit inequalities are not optimized. |
 | [Relative failure probability and uniqueness for independent synchronous links](../results/cryptography/random-granular-synchrony/) | [Main theorem](SolvedProblems/GranularSynchrony.lean) | When h=n−2f is linear in n and np*/log n tends to infinity, the actual graph failure probability and the probability of exactly one separating partition are each within a vanishing relative error of the predicted sum of witness weights. The independent synchronous link probabilities may differ by edge. [Statement](Statements/GranularSynchrony.lean) | The later homogeneous closed form, the simplification to a single multinomial term, and the sparse-regime overcounting theorem are separate results. |
 | [Two deterministic context-free targets force linearly many expected generation mistakes](../results/learning-theory/efficient-generation-context-free-pairs/) | [Main theorem](SolvedProblems/PushdownGeneration.lean) | Two fixed deterministic context-free languages over a four-symbol alphabet have infinite intersection. For every randomized generator with polynomially bounded output length, there is a constant N such that for each horizon T some target and complete repetition-free presentation give at least max(T−N,0)/2 expected mistakes through T. [Statement](Statements/PushdownGeneration.lean) | The uniform Sigma-zero-two completeness theorem for the two decision problems and the upper algorithm for finite regular families are outside this theorem. |
 | [Relative density and positive-core identification in the abelian dictionary chain](../results/learning-theory/abelian-refinement-density/) | [Main theorem](SolvedProblems/AbelianRefinement.lean) | For every dimension n ≥ 1, κ ≥ 1 and q ≥ 16κ², the base-q² dictionary has polynomially vanishing density inside the base-q dictionary, including prefixes ending inside a raw-length tie. The deepest compatible index eventually identifies each positive-density partial enumeration. [Statement](Statements/AbelianRefinement.lean) | The two generator bounds are stated on target ranks. Conversion into the manuscript’s asymptotic max(1/2, 1−α) notation is not a separate exported theorem. |
@@ -170,7 +171,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 152 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 153 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -182,4 +183,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 151 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 152 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

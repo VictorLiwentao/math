@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Uniform generation from all state-bounded binary automata
+  description: For all s ≥ 40000 the double binary logarithm of the full s-state family’s uniform
+    sample complexity lies between s^(s/500) and s^(5s). The triple logarithm has order s log s. Explicit
+    binary families of between k^k and k^k+k languages, each recognized with at most 100k states,
+    have finite intersection containing at least 2^(2^(k^k)−1) words.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.FL
+  - cs.LG
+  msc2020:
+  - 68Q45
+  - 68Q32
+sources:
+- title: Uniform generation from all state-bounded binary automata
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-automata-generation-complexity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/00276e878029aac1af0f9ababb0c9463b94852db/results/learning-theory/finite-automata-generation-complexity
+  relationship: formalizes
+- title: Marcelo Arenas, Pablo Barceló, Luis Cofré and Alexander Kozachinskiy
+  location: https://proceedings.mlr.press/v306/arenas26a.html
+  relationship: background
+  note: Marcelo Arenas, Pablo Barceló, Luis Cofré and Alexander Kozachinskiy (question following Theorem
+    4.2 in the ICML paper)
+status:
+  scope: The original full asymptotic sample-complexity conjecture and its stronger finite-family
+    construction with s^{Θ(s)} distinct binary languages.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: An output rule maps distinct positive examples to a word that belongs to every consistent
+    target and has not been seen. The target class is all infinite binary languages recognized by
+    at most s states, using padding to Fin s. The upper bound builds the product of all consistent
+    DFAs and pumps directly. The lower bound implements distributed syntax checkers and a single-counter
+    address lookup for each of the k^k addresses, converts them to binary DFAs, distinguishes the
+    languages, and counts the independent payload bits in the longest valid reset sequence. The explicit
+    inequalities use natural-number base-two logarithms.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Double and triple logarithms
+    lean: AutomataGeneration.binary_log_scale
+    module: SolvedProblems.AutomataGenerationComplexity
+    status: proved
+    note: For s ≥ 40000, the double logarithm lies between s^(s/500) and s^(5s), and the triple logarithm
+      lies between (s/500)·log₂(s) and 5s·(log₂(s)+1).
+  - source: Witnessing family
+    lean: AutomataGeneration.binary_family_scale
+    module: SolvedProblems.AutomataGenerationComplexity
+    status: proved
+    note: For k ≥ 2, a binary family of k^k to k^k+k distinct infinite regular languages, each using
+      at most 100k states, has finite intersection containing at least 2^(2^(k^k)−1) words.
+  - source: All-state upper bound
+    lean: AutomataGeneration.complexity_upper
+    module: SolvedProblems.AutomataGenerationComplexity
+    status: proved
+    note: For every s the sample complexity is at most 2^(s^(s^(2s)·s·2^s)).
