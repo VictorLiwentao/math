@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{A square Dupin floating body for a smooth compactly supported density}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}Four smooth density patches surrounding an empty square give a planar law whose quarter-depth region is exactly that square. Every supporting line, including every line in the normal cone of a vertex, cuts off precisely one quarter of the mass.\end{abstract}
+
+\paragraph{Question.} Problem 18 of \gems{} (19 in the \gemsnew{}) asks whether Dupin floating bodies of measures must be strictly convex. Examples of flat-sided depth regions alone do not settle this supporting-plane condition. Without a moment assumption an elementary benchmark is the product of two standard Cauchy laws: the directional upper quartile is $|u_1|+|u_2|$ by stability. The construction below gives bounded support and a $C^\infty$ Lebesgue density.
+\begin{theorem}Every nondegenerate parallelogram is a Dupin floating body of a smooth, compactly supported probability density at level $1/4$.\end{theorem}
+\begin{proof}
+It suffices by affine invariance to realize $K=[-1,1]^2$. Let $Y,Y'$ be independent with the same even smooth density strictly positive on $(-1,1)$ and smoothly zero outside $[-1,1]$. Put $R=2-Y'$. Give equal mixture weights to the four laws $(R,Y),(-R,Y),(Y,R),(Y,-R)$. Their product densities are smooth on the entire plane, with bounded support in four rectangular patches. The mixture is invariant under independent coordinate sign changes and swapping coordinates.
+
+Consider a supporting plane with outward normal $(a,b)$, $a,b>0$. Its outer halfplane is $ax+by\ge a+b$. Only the right and upper patches contribute. On the right the event is $(R-1)/(1-Y)\ge b/a$, and on the upper patch it is $(R-1)/(1-Y)\ge a/b$. This ratio has the form $U/V$ for independent identically distributed positive variables, with a continuous law and the same distribution as its reciprocal. Therefore the two probabilities sum to one; after multiplication by the component weights the outer mass is $1/4$. On a coordinate axis the entire corresponding patch alone contributes, again giving $1/4$. Symmetry covers all remaining directions. Thus every supporting halfplane has the required mass.
+
+For any $x\in K$ each outward halfplane through $x$ contains the corresponding supporting cap, giving depth at least $1/4$. For $x\notin K$ some coordinate has magnitude strictly greater than one; the corresponding outward axial halfplane contains strictly less than the whole patch because $R$ takes values arbitrarily close to one with positive probability. Thus the entire quarter-depth region is $K$. Its edge interiors are flat and it satisfies the Dupin condition also at its corners.
+\end{proof}
+\paragraph{Why the example permits a facet.} With bounded smooth density, when the one-dimensional projection density at a specified quantile is positive, the halfplane mass is differentiable in the normal and threshold there, and the implicit function theorem gives a differentiable directional quantile. If that quantile is the support function of a Dupin body, this differentiability forces its exposed face at that normal to be a singleton. In the four-patch construction the projection density vanishes at the axial supporting thresholds. This reconciles the flat sides with smoothness of the planar density.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}

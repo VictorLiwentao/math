@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{No point need lie in half of the random diameter disks}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}There is a positive, analytic, strongly log-concave density on the plane for which every point belongs to fewer than half of the disks with two independent sample points as diameter endpoints, in probability. The origin is the unique maximizer and its coverage probability can be computed exactly. There are finite point sets with the same strict failure.\end{abstract}
+
+\paragraph{Question.} Problem 29 in Stanislav Nagy's \gemsnew{} asks if every probability distribution admits a point of spherical depth at least $1/2$. \href{https://www.csa.iisc.ac.in/~gsat/papers/journal_selection_lemma.pdf}{Ashok, Govindarajan and Rajgopal, Section 5.1} gave bounds for finite diameter balls. Distinguish this universal selection question from monotonicity under elliptical symmetry (Problem 28).
+\begin{theorem}There is a smooth planar probability with $\sup_x \Prb((X-x)\cdot(Y-x)\le0)<1/2$, where $X,Y$ are independent with this law.\end{theorem}
+\begin{proof}
+Write $\phi$ for the standard bivariate Gaussian density, put $h(x)=\mathrm{Re}((x_1+ix_2)^5) e^{-|x|^2}$, with the real part taken \emph{after} the fifth power, and let $f_\epsilon=\phi(1+\epsilon h)$. The angular average of $h$ vanishes on each circle, so the mass is one. For small nonzero $\epsilon$ the density is positive with $\nabla^2\log f_\epsilon\preceq-\tfrac12 I$, since $h$ and its first two derivatives are bounded. It is real analytic and invariant under rotations of angle $2\pi/5$.
+
+For any density $f$ let $S_f(x)$ be the disk probability in the theorem. For a Gaussian pair the independent standard normal vectors $(X+Y)/\sqrt2$ and $(X-Y)/\sqrt2$ turn the event into $|Z-\sqrt2 x|\le |W|$. In dimension two $\Prb(|W|\ge s)=e^{-s^2/2}$. Gaussian integration yields $S_\phi(x)=\tfrac12 e^{-|x|^2/2}$. In particular it has a strict maximum at zero and a negative definite Hessian on a fixed small closed ball about zero.
+For $f=f_\epsilon$ one may integrate $f(a+x)f(b+x)$ over the fixed set $a\cdot b\le0$ in $\R^4$. The function and its first two derivatives in $x$ differ uniformly from the Gaussian case by $O(|\epsilon|)$: expand the products and bound every differentiated term by a product of $L^1$ norms of derivatives of $\phi$ or $\phi h$. Translation differentiability in $L^1$ justifies the differentiation. Thus for sufficiently small $\epsilon$ the Hessian stays negative definite in that ball. Off the ball the Gaussian maximum has a fixed gap, which survives the uniform perturbation. Rotational invariance forces $\nabla S_f(0)=0$, hence the origin is still the unique global maximizer.
+
+The angle of $X$ has density $(1+A\cos5\theta)/(2\pi)$, where $A=\epsilon\,\E[R^5 e^{-R^2}]$ for a standard Gaussian radius $R$, so $A\ne0$. The angular difference of two independent draws has density $(1+(A^2/2)\cos5t)/(2\pi)$. The obtuse angles at the origin are exactly $t\in[\pi/2,3\pi/2]$. Consequently
+\[
+ \max_x S_f(x)=\frac12-\frac{A^2}{10\pi}<\frac12 .
+\]
+The strict gap is in the supremum over the entire plane.
+\end{proof}
+\paragraph{An explicit maximum.} One may take $\epsilon=1/1000$. Here are bounds fixing all smallness constants. Put $\psi=\phi h$. For every unit directional derivative $D$, the $L^1$ norms of $\psi,D\psi,D^2\psi$ are respectively below $1,4,27$. Indeed against $(2\pi)^{-1}e^{-3r^2/2}$ their pointwise majorants are $r^5$, $5r^4+3r^6$ and $20r^3+33r^5+9r^7$. The integral of $r^j$ against this weight is $(2/3)^{j/2}\Gamma(1+j/2)/3$. For $\phi$ itself the three bounds $1,1,2$ suffice (with weak inequalities). The product expansion therefore changes the depth by at most $2\epsilon+\epsilon^2$, and any unit directional second derivative by at most $74\epsilon+86\epsilon^2$. On $|x|\le1/2$ the Gaussian depth Hessian is at most $-(3/8)e^{-1/8}I$; on its complement the Gaussian gap from the peak is at least $(1-e^{-1/8})/2$. Both margins survive these perturbations, allowing twice the function error when comparing two points. The density is strongly log-concave for this choice as well: the same directional product bounds for $h$ give $|h|<1$, $|Dh|<10$ and $|D^2h|<100$, using $\sup r^j e^{-r^2}=(j/(2e))^{j/2}$. Finally $A/\epsilon=(2/3)^{7/2}\Gamma(7/2)/2$. Substitution gives the exact maximum
+\[
+ \boxed{\displaystyle\frac{97\,199\,999}{194\,400\,000}}.
+\]
+\paragraph{Finite sets.} For completeness, take empirical laws $P_n$ of independent samples from the density. Almost surely $P_n^{\otimes2}$ converges weakly to $P^{\otimes2}$. If $x_n\to x$ the disk-event probabilities at $x_n$ converge to $S_f(x)$: the joint laws including the deterministic $x_n$ converge weakly and the polynomial equality defining the event boundary has zero limiting probability. If $|x_n|\to\infty$, tightness gives probabilities tending to zero, since disks with both endpoints in a fixed ball all lie in a ball of twice its radius. Choosing approximate maximizing points and passing to subsequences shows $\limsup_n\sup_x S_{P_n}(x)\le\sup_x S_f(x)$. Excluding equal indices changes probabilities by at most $1/n$. Large samples therefore give finite point sets in general position for which fewer than half of the unordered-pair disks cover any one point.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}
