@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: The axiom of choice and distinguishing vertex colorings
+  description: Choice functions on the nonempty subsets of every pure set exist exactly when every
+    infinite connected graph has a least proper distinguishing palette. The equivalent rigid-graph
+    and open-neighborhood versions are proved as well. Independently, any graph on a material set
+    embeds as an induced subgraph of a connected rigid graph that extends every proper coloring on
+    its original palette of at least three colors.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05C15
+sources:
+- title: The axiom of choice and distinguishing vertex colorings
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-choice-and-distinguishing-colorings
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/choice-and-distinguishing-colorings
+  relationship: formalizes
+- title: Amitayu Banerjee, Zalán Molnár and Alexa Gopaulsingh
+  location: https://arxiv.org/abs/2408.00812v2
+  relationship: background
+  note: Amitayu Banerjee, Zalán Molnár and Alexa Gopaulsingh (Q8.2(4, 8)). Marcin Stawiski restated
+    part (4) in 2026
+status:
+  scope: The manuscript’s four-way equivalence and its connected rigid extension lemma. This includes
+    Questions 8.2(4) and 8.2(8) with arbitrary palettes compared by injection and with open neighborhoods
+    in (8).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: PureSetChoice quantifies over every Mathlib ZFSet and actual choice functions on all
+    of its nonempty subsets. Graph carriers range over arbitrary representations of material sets.
+    Competing palettes can be arbitrary types, including unused colors. The forward proof well-orders
+    used colors by their first preimages. The reverse proof constructs a Hartogs obstruction and canonically
+    codes its grid and enlargement as material sets; it assumes no well-order of the input carrier.
+    An explicit transitive rank stage supplies well-founded extensional membership. The enlargement
+    records ordered pairs and membership in its typed core and uses three pendant paths to recover
+    the types from the uncolored graph. The original palettes and all original edge and color constraints
+    survive the construction. Lean’s ambient classical foundation is used for the set-theoretic constructions.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, assertions (1)–(4)
+    lean: LeastGraphPalette.Material.main_theorem
+    module: SolvedProblems.DistinguishingColoringEquivalence
+    status: proved
+    note: Choice on pure sets is equivalent to each of least proper distinguishing palettes on infinite
+      connected graphs, least proper palettes on the rigid ones, and least open-neighborhood-distinguishing
+      palettes on the connected ones.
+  - source: Connected rigid extension lemma
+    lean: LeastGraphPalette.Rigidification.material_rigid_extension
+    module: SolvedProblems.DistinguishingColoringEquivalence
+    status: proved
+    note: Every graph on a pure set embeds as an induced subgraph of a connected rigid graph extending
+      every proper coloring with three available colors on the same palette.
+  - source: Open-neighborhood observation
+    lean: LeastGraphPalette.neighbor_iff_proper
+    module: SolvedProblems.DistinguishingColoringEquivalence
+    status: proved
+    note: For proper coloring, adjacent vertices have different sets of colors in their open neighborhoods.

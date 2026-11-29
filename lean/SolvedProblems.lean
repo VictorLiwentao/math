@@ -184,3 +184,4 @@ public import SolvedProblems.CanonicalPairSeparations
 public import SolvedProblems.GraphSeparation
 public import SolvedProblems.PublicTripleSeparation
 public import SolvedProblems.LehmerClassification
+public import SolvedProblems.DistinguishingColoringEquivalence
