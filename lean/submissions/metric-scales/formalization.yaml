@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: A geometric criterion for scale-independent uniform generation
+  description: On any nonempty unbounded metric space, every class of unbounded supports is uniformly
+    generatable independently of both positive radii exactly when every fixed-radius ball has a uniform
+    finite cover at every finer fixed radius. Failure gives a countable class that succeeds at the
+    coarse observation scale and fails at the fine scale for every positive output radius.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.MG
+  msc2020:
+  - 68Q32
+  - 54E35
+sources:
+- title: A geometric criterion for scale-independent uniform generation
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-metric-scales
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/metric-scales
+  relationship: formalizes
+- title: Jiaxun Li, Vinod Raman and Ambuj Tewari
+  location: https://arxiv.org/abs/2602.07710v2
+  relationship: background
+  note: Jiaxun Li, Vinod Raman and Ambuj Tewari (§5, geometry beyond doubling)
+status:
+  scope: The full equivalence for uniform generation and the countable separating class, with the
+    actual closed-ball covering thresholds and common-target freshness condition.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A history is its finite set of observed positive points. A deterministic rule must
+    supply a valid novel point for every compatible target once this history cannot be covered by
+    the allowed number of ambient closed balls. A set-based rule acts on every ordering and repetition
+    of a sample; checking any one ordering suffices to extract a permissible output from a history-dependent
+    uniform rule. The construction also works without separability. The reserve is separated by more
+    than twice the coarse radius, so at most one reserve point can occur in each coarse ball.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Geometric characterization of uniform scale independence
+    lean: FixedRadius.characterization
+    module: SolvedProblems.MetricScaleCharacterization
+    status: proved
+    note: Uniform generation for every class of unbounded supports is independent of both positive
+      radii precisely under the fixed-radius covering condition.
+  - source: Necessity for uniform invariance
+    lean: FixedRadius.counterexample
+    module: SolvedProblems.MetricScaleCharacterization
+    status: proved
+    note: Failure produces a single countable family of unbounded targets separating two observation
+      radii at every positive generation radius.
+  - source: Sufficiency
+    lean: FixedRadius.transfer
+    module: SolvedProblems.MetricScaleCharacterization
+    status: proved
+    note: Given fixed-radius refinement, any uniform learner at one pair of scales yields one at the
+      other pair.
