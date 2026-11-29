@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: Recognizing the network condition for granular synchrony
+  description: For every rational fault fraction from one third inclusive to one half exclusive, an
+    explicit two-clique network fails the granular reachability condition exactly when its input bipartite
+    graph contains the requested balanced biclique. For fraction p/q the network has exactly q(m+1)²
+    vertices. A second reduction preserves the biclique parameter as the required honest-set size.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - cs.DC
+  msc2020:
+  - 68Q17
+  - 05C40
+sources:
+- title: Recognizing the network condition for granular synchrony
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-granular-synchrony-recognition
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6324f4020c8032b00a71d4f171c4e8e29354ebf0/results/cryptography/granular-synchrony-recognition
+  relationship: formalizes
+- title: Wentao Li
+  location: https://github.com/VictorLiwentao/solved-problems/blob/73c27dd259007d7eea3bcadb257b002f4848e424/docs/research-notes/granular-synchrony-recognition/README.md
+  relationship: background
+  note: Wentao Li formulated the question. Giridharan, Abraham, Crooks, Nayak and Ren gave the graph
+    condition in 2024. Appan, Heath and Ren, 2025 established its application to secure computation.
+status:
+  scope: Both directions of the manuscript’s polynomial-size fixed-ratio hardness reduction, its parameter-preserving
+    version, the two-clique restriction, and the exact separator characterization on every finite
+    graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Failure quantifies over all fault sets and starting sets of the exact stated sizes,
+    using actual reflexive transitive reachability after fault deletion. The constructed network has
+    arithmetic tagged vertices for each old left vertex, right twins, new vertices, and isolates.
+    Its adjacency inspects at most one original adjacency. The fixed-ratio vertex count and parameter
+    preservation are proved in Lean.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Hardness at every fixed fault fraction
+    lean: GranularTopology.fixed_fraction
+    module: SolvedProblems.GranularReduction
+    status: proved
+    note: Exact equivalence between balanced biclique and failure of granular synchrony, with the
+      polynomial vertex count for the prescribed rational fraction.
+  - source: The small honest-set parameter
+    lean: GranularTopology.parameter_preserved
+    module: SolvedProblems.GranularReduction
+    status: proved
+    note: The honest-set size of the output equals the parameter of Balanced Biclique.
+  - source: Separator lemma
+    lean: GranularTopology.separator
+    module: SolvedProblems.GranularReduction
+    status: proved
+    note: Granular failure is equivalent to the existence of two large separated shores of the prescribed
+      combined size.
+  - source: Two-clique restriction
+    lean: GranularTopology.two_cliques
+    module: SolvedProblems.GranularReduction
+    status: proved
+    note: Every pair of distinct vertices in the same supplied part is a synchronous edge.

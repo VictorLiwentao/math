@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**93 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 314 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**94 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 318 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [A fixed-fault-ratio reduction to granular synchrony recognition](../results/cryptography/granular-synchrony-recognition/) | [Main theorem](SolvedProblems/GranularReduction.lean) | For every rational fault fraction from one third inclusive to one half exclusive, an explicit two-clique network fails the granular reachability condition exactly when its input bipartite graph contains the requested balanced biclique. For fraction p/q the network has exactly q(m+1)² vertices. A second reduction preserves the biclique parameter as the required honest-set size. [Statement](Statements/GranularReduction.lean) | The cited NP- and W[1]-hardness of Balanced Biclique, reductions as objects in a machine-level complexity-class library, and the separate maximum-flow running-time upper bound are outside these declarations. |
 | [No tall summable ideal is Katětov-homogeneous](../results/set-theory/summable-restrictions/) | [Main theorem](SolvedProblems/SummableIdeals.lean) | For every nonnegative sequence of weights tending to zero and having infinite total mass, there is a subset of infinite mass such that no map from the naturals into it pulls all finite-weight subsets back to finite-weight subsets. In particular this holds for the harmonic ideal. [Statement](Statements/SummableIdeals.lean) | The separate conditional topological application under CH is outside these declarations. |
 | [An open set of vector responses has no optimal width-one tanh fit](../results/learning-theory/multivariate-output-attainment/) | [Main theorem](SolvedProblems/TanhTraining.lean) | For every positive input dimension, output dimension and hidden depth and every sample size at least three, a width-one tanh chain admits an input design with a nonempty open set of vector responses for which no least-squares minimizer exists. [Statement](Statements/TanhTraining.lean) | The separate attainment result for ReLU activation is outside these targets. |
 | [Uniform and nonuniform representative generation for overlapping groups](../results/learning-theory/overlapping-representation/) | [Main theorem](SolvedProblems/RepresentativeGeneration.lean) | For an arbitrary family of supports on a countable domain and arbitrary countably many overlapping groups, uniform representative generation at every positive tolerance is equivalent to the worst closed-convex-hull defect tending to zero. Nonuniform generation holds exactly when the family has an increasing cover by tiers with the stated individual defect bounds. [Statement](Statements/RepresentativeGeneration.lean) | The separate dual formula using continuous linear functionals and the explicit partition counterexample are outside these targets. |
@@ -131,7 +132,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 109 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 110 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -143,4 +144,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 108 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 109 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

@@ -125,3 +125,4 @@ public import SolvedProblems.MajorityShuffle
 public import SolvedProblems.RepresentativeGeneration
 public import SolvedProblems.TanhTraining
 public import SolvedProblems.SummableIdeals
+public import SolvedProblems.GranularReduction
