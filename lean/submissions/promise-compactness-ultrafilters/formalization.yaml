@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Integer weights and promise compactness without choice
+  description: For every positive integer mass, local strict satisfiability of the endpoint and partial-addition
+    constraints implies a global mass-valued solution exactly when the ultrafilter extension principle
+    holds. For every finite list of positive arities, one such template has fully symmetric polymorphisms
+    of all these arities.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.LO
+  msc2020:
+  - 03E25
+  - 68Q17
+sources:
+- title: Integer weights and promise compactness without choice
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-promise-compactness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/promise-compactness
+  relationship: formalizes
+- title: Bertalan Bodor
+  location: https://arxiv.org/abs/2604.08365
+  relationship: background
+  note: Bertalan Bodor (Q6.3, Q6.5 and Q6.6)
+status:
+  scope: The integer-mass equivalence and finite symmetric arity construction, answering Bodor's Questions
+    6.5 and 6.6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The strict assignments are bits, and weak assignments are natural numbers bounded by
+    the mass. Both endpoint predicates and the ternary partial sum relation are interpreted explicitly.
+    Ultrafilter extension quantifies over all proper filters and every subset of the carrier. The
+    proof uses local point evaluations and extracts a two-valued filter from a least-positive-mass
+    cell; in the converse direction it uses the given extension principle on the finite-constraint
+    filter, without choosing a family of finite solutions. The forward implication uses one point
+    of a finite intersection per individual finite-list satisfiability proof, then one supplied charge
+    and one cell realizing its least positive integral mass; each witness is used locally. The extracted
+    filter is defined by the zero-mass remainders of that cell. In the converse, finite-list solutions
+    are used only to prove the generated filter proper. The given ultrafilter-extension hypothesis
+    is applied once. Each simultaneous coordinate bit is defined uniquely by membership of its true
+    cylinder in that single filter. The finite-arity operations are explicit scaled sums, with the
+    product of the listed arities as a common mass. This accounts for each choice at the proof level;
+    the metatheory is Lean with Mathlib.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Addition templates and the ultrafilter lemma
+    lean: PromiseCharge.equivalence
+    module: SolvedProblems.PromiseCompactness
+    status: proved
+    note: Every positive finite mass has compactness equivalent to the ultrafilter extension principle.
+  - source: Positive answers for cyclic and symmetric polymorphisms
+    lean: PromiseCharge.finite_arities
+    module: SolvedProblems.PromiseCompactness
+    status: proved
+    note: One finite mass template handles every arity in any given finite list and has compactness
+      equivalent to ultrafilter extension.
+  - source: Least positive mass construction
+    lean: PromiseCharge.extract
+    module: SolvedProblems.PromiseCompactness
+    status: proved
+    note: A bounded integer charge pinned to a proper filter explicitly yields a two-valued extension
+      by restricting to a cell of least positive mass.
