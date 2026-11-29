@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Uncountable partial choice and bounded countable families
+  description: Assume each uncountable indexed family of nonempty finite sets admits a choice function
+    on an uncountable subdomain. Every countable sequence of uniformly bounded finite sets then has
+    countable disjoint union, and nonempty fibers admit a simultaneous choice.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E25
+sources:
+- title: Uncountable partial choice and bounded countable families
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-bounded-countable-choice
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/bounded-countable-choice
+  relationship: formalizes
+- title: Paul Howard and Eleftherios Tachtsis
+  location: https://arxiv.org/abs/2410.18229v2
+  relationship: background
+  note: Paul Howard and Eleftherios Tachtsis (§8, Q2)
+status:
+  scope: Howard–Tachtsis, Section 8, Question 2, including countability of the tagged union, full
+    rather than partial choice, and the bounded-fiber anchor lemma.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'Partial choice is an explicit hypothesis quantified over all uncountable index types
+    and families of finite nonempty types. The proof uses the hypothesis on finite products over the
+    tagged union, retains all answers in each fiber, and extracts a branch by finite induction on
+    their maximum number. The final coordinate choices use unique values indexed by least natural
+    codes. The metatheory is Lean with Mathlib, not an internal derivability theorem for material
+    ZF. Every family-wide witness selection in the proof has unique values: bounded_candidates takes
+    the unique letter on the least level where a coordinate is unanimous, and full_choice takes the
+    unique point at the least natural code of its fiber. The alternative induction case fixes one
+    bad coordinate and one letter occurring at unboundedly many levels, and decreases the finite ambiguity
+    bound. Finite prefixes are constructed by finite induction. The anchor applies the stated partial-choice
+    hypothesis once, retains all answers on each fiber, and uses finite-set enumeration only for extensional
+    finite images and cardinalities. Each individual finite embedding exists without choosing embeddings
+    on all levels; the anchor supplies their simultaneous choice. This is a proof-level ZF accounting,
+    not formalized syntax or semantics of material ZF.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Bounded countable unions
+    lean: BoundedChoice.countable_union
+    module: SolvedProblems.UncountablePartialChoice
+    status: proved
+    note: The disjoint union of a sequence of uniformly bounded finite sets admits an injection into
+      the natural numbers.
+  - source: Howard–Tachtsis bounded choice question
+    lean: BoundedChoice.full_choice
+    module: SolvedProblems.UncountablePartialChoice
+    status: proved
+    note: Under the uncountable partial-choice principle every sequence of nonempty finite sets with
+      a common size bound has a full choice function.
+  - source: Finite ambiguity of approximations
+    lean: BoundedChoice.bounded_candidates
+    module: SolvedProblems.UncountablePartialChoice
+    status: proved
+    note: Unboundedly many prefix levels with specified nonempty uniformly bounded candidate sets
+      yield a full choice function on a sequence of finite fibers.
+  - source: Uncountable bounded-fiber anchor
+    lean: BoundedChoice.anchor
+    module: SolvedProblems.UncountablePartialChoice
+    status: proved
+    note: If a bounded-fiber countable-index union is uncountable, partial choice on that union yields
+      full choice for every target sequence of nonempty finite sets.

@@ -155,5 +155,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [monotone-set-universality](monotone-set-universality/comparator.json) | 3 | 14,180 | `15df134c6e3c3d6153b913f81acbd7f68718dc0177cbd2718b986b05207ca20d` |
 | [finite-targets-tuple-dicolouring](finite-targets-tuple-dicolouring/comparator.json) | 3 | 6,858 | `97e9e8852b30c7397cf7f975674b0f2b30f437d3007f5d8b805a0f04a88eebc0` |
 | [ramsey-progressions](ramsey-progressions/comparator.json) | 3 | 9,510 | `1aee8f5685c8497546e28b10aac79a61bca75921c2c5d14741126d8625007d00` |
+| [bounded-countable-choice](bounded-countable-choice/comparator.json) | 4 | 6,998 | `64d6532e8253c989ac313505f9b90e8210cb3eaf39627f22d0332fbe79bb6c4a` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

@@ -134,3 +134,4 @@ public import SolvedProblems.PatternSimplex
 public import SolvedProblems.MonotoneSetNetworks
 public import SolvedProblems.TupleTargets
 public import SolvedProblems.ProgressionObstructions
+public import SolvedProblems.UncountablePartialChoice
