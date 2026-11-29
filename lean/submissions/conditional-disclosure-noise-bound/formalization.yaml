@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: A communication obstruction to optimal noise rates in conditional disclosure of secrets
+  description: Every equal-entropy linear scheme for the exact partial access structure has secret
+    dimension L and noise dimension L_Z satisfying 9L ≤ 5L_Z. The shortest residing unqualified path
+    has length 3 and the minimum connected qualified edge cover has size 5, so the published graph
+    expression equals 4/7. The certified 5/9 upper bound strengthens the draft’s 14/25 and is strictly
+    below 4/7.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.IT
+  - cs.CR
+  msc2020:
+  - 94A62
+  - 94A60
+sources:
+- title: A communication obstruction to optimal noise rates in conditional disclosure of secrets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-conditional-disclosure-noise-bound
+  location: https://github.com/VictorLiwentao/solved-problems/tree/292addc71a5ae3795031ecd75a728b62f3fd5d42/results/cryptography/conditional-disclosure-noise-bound
+  relationship: formalizes
+- title: Zhou Li, Siyan Qin, Xiang Zhang, Jihao Fan, Haiqiang Chen and Giuseppe Caire
+  location: https://arxiv.org/abs/2510.22671
+  relationship: background
+  note: Zhou Li, Siyan Qin, Xiang Zhang, Jihao Fan, Haiqiang Chen and Giuseppe Caire (§VIII, achievability
+    of the linear converse in Theorem 2 (full version of the ISIT 2025 work))
+status:
+  scope: The manuscript’s negative answer to universal achievability of the graph-theoretic linear
+    noise bound, with the same explicit graph, both graph parameters, and a stronger uniform linear
+    converse for every field and block length.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A vertex’s transmitted coordinates span a row space of linear forms on the independent
+    secret and noise coordinates. Qualified pairs span every purely secret row; unqualified pairs
+    span no nonzero purely secret row. All vertex row spaces have the same finite dimension. These
+    are the linear recovery, perfect-privacy and equal-entropy conditions. The proof directly normalizes
+    these actual message row spaces and applies rank-nullity along the two unqualified paths and a
+    checked subspace-dimension certificate without assuming the previously published communication-capacity
+    theorem. The graph proof quantifies over arbitrary finite qualified edge subsets and actual unqualified
+    walks.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Linear noise-rate converse
+    lean: LinearDisclosure.noise_rate_counterexample
+    module: SolvedProblems.DisclosureConverse
+    status: proved
+    note: Under the access-structure recovery, privacy and equal-entropy laws, positive noise dimension
+      implies L/L_Z ≤ 5/9 ≤ 14/25 < 4/7.
+  - source: Exact graph parameters
+    lean: LinearDisclosure.graph_converse_value
+    module: SolvedProblems.DisclosureConverse
+    status: proved
+    note: The shortest residing unqualified walk has length three, the smallest connected qualified
+      edge cover has five edges, and the graph expression gives 4/7.
+  - source: Integer rank bound
+    lean: LinearDisclosure.figure_six_noise_bound
+    module: SolvedProblems.DisclosureConverse
+    status: proved
+    note: For every field and all finite-dimensional row spaces, 9L ≤ 5L_Z. There is no asymptotic
+      or attainment assumption.
+  - source: Capacity supremum
+    lean: LinearDisclosure.linear_noise_capacity
+    module: SolvedProblems.DisclosureConverse
+    status: proved
+    note: The real supremum over all finite block lengths and admissible linear schemes over each
+      field is at most 5/9, strictly below the 4/7 graph expression.

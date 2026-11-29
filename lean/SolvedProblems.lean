@@ -146,3 +146,4 @@ public import SolvedProblems.TelltaleSharp
 public import SolvedProblems.PartitionVariation
 public import SolvedProblems.WeightwiseCorrector
 public import SolvedProblems.FiniteColorRecords
+public import SolvedProblems.DisclosureConverse
