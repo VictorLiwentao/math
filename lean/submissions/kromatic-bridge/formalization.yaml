@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Deleting one edge from a join in the Kromatic symmetric function
+  description: At each order m+14, all five classes in the Kromatic deletion–contraction expansion
+    agree for an explicit pair of nonisomorphic graphs. Their Kromatic symmetric functions agree at
+    every monomial.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05E05
+sources:
+- title: Deleting one edge from a join in the Kromatic symmetric function
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-kromatic-bridge
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/kromatic-bridge
+  relationship: formalizes
+- title: Laura Pierson and Soham Samanta
+  location: https://arxiv.org/abs/2508.17682v2
+  relationship: background
+  note: Laura Pierson and Soham Samanta (Question 2.24, construction alternative)
+status:
+  scope: The infinite construction answering the construction alternative of Pierson–Samanta Question
+    2.24, including nonisomorphism and equality of every finite-alphabet coefficient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A monomial coefficient counts proper set colorings as independent color supports that
+    cover the vertices with the prescribed multiplicities. The five classes distinguish whether any
+    color is shared across the missing edge and which endpoints receive pure colors. A deletion isomorphism
+    gives a coefficient- and class-preserving bijection. In the complement of the concrete example,
+    triangle membership recognizes the clique, the bridge recognizes its rooted tree attachment, and
+    a finite graph-invariant count separates the two tree roots.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Construction alternative of Question 2.24
+    lean: KromaticBridge.construction
+    module: SolvedProblems.KromaticBridge
+    status: proved
+    note: For every m, two explicit graphs on m+14 vertices are nonisomorphic and all their Kromatic
+      coefficients agree.
+  - source: Five-term certificate
+    lean: KromaticBridge.five_matching_terms
+    module: SolvedProblems.KromaticBridge
+    status: proved
+    note: At each finite alphabet and monomial all five pairs of terms of the construction agree.
+  - source: Five-term expansion
+    lean: KromaticBridge.five_terms
+    module: SolvedProblems.KromaticBridge
+    status: proved
+    note: The coefficient of a join with one edge deleted equals the sum over the five disjoint classes
+      of its set colorings.
+  - source: Sufficient vertex-deletion criterion
+    lean: KromaticBridge.equal_of_deletions
+    module: SolvedProblems.KromaticBridge
+    status: proved
+    note: A vertex-deletion isomorphism extending to a bijection of the original vertex set preserves
+      every coefficient when moving one missing-edge endpoint.

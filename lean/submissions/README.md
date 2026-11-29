@@ -160,5 +160,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [path-feedback-tournaments](path-feedback-tournaments/comparator.json) | 3 | 6,281 | `83a93e3119cfadfe9ea455ace92908e0880a76857a2d448e9a5ed08271b4ef9a` |
 | [noisy-mistake-time](noisy-mistake-time/comparator.json) | 2 | 16,836 | `fd3629209c15a47b4af34689ecabd6ee723a7b9bbced9dc625dbb38194a02438` |
 | [tian-cone-sign](tian-cone-sign/comparator.json) | 3 | 26,459 | `34941db32d99f8d2becd19cac98bb3eefd59cada003504cdd560fb41ea931f36` |
+| [kromatic-bridge](kromatic-bridge/comparator.json) | 4 | 7,595 | `bcc3a5f926339630c1504783e69ea283a14ad4907845108947954efa436ca9af` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
