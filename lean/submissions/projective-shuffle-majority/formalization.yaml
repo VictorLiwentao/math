@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: A projective shuffle for private majority and three-party predicates
+  description: An explicit 60-element subgroup of the permutations of six cards computes three-bit
+    majority. After one uniform shuffle the complete opened deck has exactly ten possible transcripts
+    for each output bit, each occurring for six of the 60 shuffles, independently of the individual
+    inputs.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CR
+  msc2020:
+  - 94A60
+  - 20B20
+sources:
+- title: A projective shuffle for private majority and three-party predicates
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-projective-shuffle-majority
+  location: https://github.com/VictorLiwentao/solved-problems/tree/292addc71a5ae3795031ecd75a728b62f3fd5d42/results/cryptography/projective-shuffle-majority
+  relationship: formalizes
+- title: Shizuru Iino, Shota Ikeda, Kazumasa Shinagawa, Yang Li, Kazuo Sakiyama and Daiki Miyahara
+  location: https://daikimiyahara.github.io/pdf/cans2025.pdf
+  relationship: background
+  note: Shizuru Iino, Shota Ikeda, Kazumasa Shinagawa, Yang Li, Kazuo Sakiyama and Daiki Miyahara
+    (§4, second open problem (CANS 2025))
+status:
+  scope: The six-card majority protocol, including subgroup closure, order, correctness on every input,
+    and exact counts for every opened-deck transcript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The six positions include the point at infinity, labeled 5. The checked table is generated
+    from the determinant-one projective permutations over the field of order five. Its status as a
+    concrete subgroup and its cardinality are proved directly. A transcript is a six-bit mask with
+    one bit per opened card. The two ten-element simulator lists are explicit and the exact multiplicities
+    are checked by Lean's kernel.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Placement, decoding and privacy
+    lean: MajorityShuffle.private_majority
+    module: SolvedProblems.MajorityShuffle
+    status: proved
+    note: The uniformly sampled subgroup produces exactly the majority bit and its full opened deck
+      has the output-only simulator distribution.
+  - source: Opened deck semantics
+    lean: MajorityShuffle.full_deck
+    module: SolvedProblems.MajorityShuffle
+    status: proved
+    note: Each of the six transcript bits is true exactly at one of the shuffled positions of the
+      three selected red cards.

@@ -142,5 +142,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [relu-activation-rank-gap](relu-activation-rank-gap/comparator.json) | 3 | 18,536 | `a9b90c793b43b87678374e13ab6a12154cb92caa127b4654d6273517538fa815` |
 | [square-count-and-tree-degrees](square-count-and-tree-degrees/comparator.json) | 4 | 6,602 | `4ffc1845ff4898990fec5a62434f0790787978e1a15bfac680a8b37fd3346f2d` |
 | [fair-series-parallel-obstructions](fair-series-parallel-obstructions/comparator.json) | 3 | 3,059 | `b04f345576bd5e64562d0fd2394335a0cf6f3c55c96c7f12408be7aa45c41404` |
+| [projective-shuffle-majority](projective-shuffle-majority/comparator.json) | 2 | 6,406 | `8d2186326b3aebc742aec221fcf89494b4e5ea305d01532d0cc8c7d62f3601fd` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
