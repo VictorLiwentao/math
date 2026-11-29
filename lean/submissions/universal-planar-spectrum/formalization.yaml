@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: A universal spectrum on uncoloured planar graphs
+  description: Under quantifier-free equality-only tuple-domain reductions, no single upper bound
+    on dimension captures all spectra. For every universal target U there is a positive integer d
+    such that U has at least N positive elements through (2N+2)^d, for every N.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.LO
+  msc2020:
+  - 03C13
+  - 68Q19
+sources:
+- title: A universal spectrum on uncoloured planar graphs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-universal-planar-spectrum
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/universal-planar-spectrum
+  relationship: formalizes
+- title: Arnaud Durand, Neil D. Jones, Johann A. Makowsky and Malika More
+  location: https://arxiv.org/abs/0907.5495v1
+  relationship: background
+  note: Arnaud Durand, Neil D. Jones, Johann A. Makowsky and Malika More (Q24 in the preprint, Q19
+    in the 2012 journal version)
+status:
+  scope: The first two assertions of the manuscript's theorem on limits of universality, including
+    the lower bound on density and unbounded interpretation dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Source spectra use Mathlib first-order sentences and arbitrary interpretations on Fin
+    n. Finite truth tables for equality patterns at bounded arity already preclude the infinitely
+    many one-point spectra given by cardinality sentences. A first-order unary involution sentence
+    has precisely the even orders by a verified perfect pairing. Tuple inclusion and alternating acceptance
+    make the corresponding output sizes strictly increase. The density statement quantifies all positive
+    input orders and permits zero as an output size.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem on limits of universality, dimension
+    lean: BareInterpretations.dimension_obstruction
+    module: SolvedProblems.UniversalSpectrumLimits
+    status: proved
+    note: Even the equality-only singleton spectra cannot all reduce to an arbitrary set with one
+      bound on tuple dimension.
+  - source: Theorem on limits of universality, counting function
+    lean: BareInterpretations.density_obstruction
+    module: SolvedProblems.UniversalSpectrumLimits
+    status: proved
+    note: A universal set has power-law growth along an explicit unbounded sequence of output bounds.
+  - source: Source sentence for even orders
+    lean: BareInterpretations.even_spectrum
+    module: SolvedProblems.UniversalSpectrumLimits
+    status: proved
+    note: Finite models of a fixed-point-free involution exist exactly at the even cardinalities.

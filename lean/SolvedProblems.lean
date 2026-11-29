@@ -128,3 +128,4 @@ public import SolvedProblems.SummableIdeals
 public import SolvedProblems.GranularReduction
 public import SolvedProblems.MetricScaleCharacterization
 public import SolvedProblems.LaminationTriangulation
+public import SolvedProblems.UniversalSpectrumLimits

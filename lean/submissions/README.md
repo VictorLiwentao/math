@@ -149,5 +149,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [granular-synchrony-recognition](granular-synchrony-recognition/comparator.json) | 4 | 5,461 | `0021ba6c958034ddf4b3c3285097af1bfb859e277ded03c0f630063bd878fa7d` |
 | [metric-scales](metric-scales/comparator.json) | 3 | 9,398 | `8d58a74cb260337245af9d8c04117d78c6df3e725c57d6d77e2219747cdba7d6` |
 | [single-lamination-disk](single-lamination-disk/comparator.json) | 2 | 2,500 | `39eebee181a93f279f61a3ca37227ed2f6a3043af1424df24d12387a3c730b31` |
+| [universal-planar-spectrum](universal-planar-spectrum/comparator.json) | 3 | 6,183 | `d6815237a670b3a3468c2f3bb417d1d3b2c8c781335238c1a67156dc325634e6` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
