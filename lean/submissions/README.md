@@ -170,5 +170,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [conditional-disclosure-noise-bound](conditional-disclosure-noise-bound/comparator.json) | 4 | 18,072 | `5225d0166d384ae7376155f0e069f7947e3ccb438795e52a4998ff66b178f46b` |
 | [opposite-relu-pairs](opposite-relu-pairs/comparator.json) | 3 | 14,661 | `cd7ab6d735e4e84adb2a68068d9ffec75722cb113799de1a98249e3a2cf87fdd` |
 | [universal-schur-coefficients](universal-schur-coefficients/comparator.json) | 3 | 9,050 | `463864d38d05923c5dfca4daac191c62249b4c0f01c9d58aa31a5033403c44a4` |
+| [adversarial-risk-nonattainment](adversarial-risk-nonattainment/comparator.json) | 3 | 41,629 | `e552b11edc2bf68fc8d9dad6fa8b4a303816c47c336e82c993d7fdd5b5b57565` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

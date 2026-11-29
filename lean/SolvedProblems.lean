@@ -149,3 +149,4 @@ public import SolvedProblems.FiniteColorRecords
 public import SolvedProblems.DisclosureConverse
 public import SolvedProblems.OppositeReLUPairs
 public import SolvedProblems.MultipartiteSchur
+public import SolvedProblems.RobustPopulation

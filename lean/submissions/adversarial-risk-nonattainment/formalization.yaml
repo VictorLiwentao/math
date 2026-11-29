@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Nonattainment of robust population risk by continuous ReLU predictors
+  description: In every positive input dimension and at every radius between zero and one half, the
+    threshold classifier attains the exact robust absolute risk (2ε+ε²)/3. Every predictor continuous
+    on the closed input domain has strictly larger risk. A one-hidden-layer two-ReLU ramp comes within
+    every positive tolerance of the optimum.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.OC
+  msc2020:
+  - 62C20
+  - 68T07
+sources:
+- title: Nonattainment of robust population risk by continuous ReLU predictors
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-adversarial-risk-nonattainment
+  location: https://github.com/VictorLiwentao/solved-problems/tree/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/adversarial-risk-nonattainment
+  relationship: formalizes
+- title: Eloi Martinet and Leon Bungert
+  location: https://arxiv.org/abs/2611.09887
+  relationship: background
+  note: Eloi Martinet and Leon Bungert (Section 5, existence for the adversarial objectives of Lunk
+    et al.)
+status:
+  scope: The manuscript’s nonattainment theorem for the stated positive density, the uniform nuisance
+    cube and all its specified closed perturbation balls.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Lebesgue density (1+|s|)/3 on the first coordinate is integrated by its positive and
+    negative halves, independently of product uniform measure on the cube. The risk is the infimum
+    of integrable pointwise majorants of the two worst losses. A separate theorem identifies it with
+    the ordinary expected pointwise supremum whenever that expectation exists. Sup-norm and all finite
+    p-norm closed balls for p ≥ 1 instantiate the proved displacement and horizontal perturbation
+    conditions. Attainment is excluded even if continuity is assumed only on the slab. Ramps use exactly
+    the difference of the two shifted ReLU activations divided by twice the width.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: RobustPopulation.nonattainment
+    module: SolvedProblems.RobustPopulation
+    status: proved
+    note: The threshold attains the robust infimum, every continuous predictor misses it, and two-unit
+      ReLU ramps approach it in all dimensions.
+  - source: Robust absolute loss
+    lean: RobustPopulation.risk_eq_expectation
+    module: SolvedProblems.RobustPopulation
+    status: proved
+    note: For integrable worst losses the objective equals the population expectation of the actual
+      supremum of the absolute error over the allowed perturbations.
+  - source: Approach by a fixed architecture
+    lean: RobustPopulation.ramp_upper
+    module: SolvedProblems.RobustPopulation
+    status: proved
+    note: For every sufficiently small positive width h, the two-ReLU formula has risk at most the
+      explicit polynomial optimum evaluated at ε+h.
