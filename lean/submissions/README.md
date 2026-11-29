@@ -174,5 +174,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [hajnal-products-without-choice](hajnal-products-without-choice/comparator.json) | 5 | 8,373 | `73af5f3c754345c5583fbed93a1de38e2a263e666babc474c9e00fb770267d73` |
 | [gaussian-completion-law](gaussian-completion-law/comparator.json) | 3 | 29,153 | `3d07d53a040931897601d3bda73f0429c35cb9c1378e0e9f74fdebfbf56a1efe` |
 | [mean-field-dirac-law](mean-field-dirac-law/comparator.json) | 3 | 38,121 | `2915fd055f63ea08b2bab27b146cafb868b79caccf30ea706ceab74bd8984843` |
+| [iid-contrastive-identification](iid-contrastive-identification/comparator.json) | 4 | 28,576 | `bdcdbd63fcb31a50ef8dfa39c131a87dc75cc5f045e15ab5e4e6ae172d637333` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

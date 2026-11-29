@@ -153,3 +153,4 @@ public import SolvedProblems.RobustPopulation
 public import SolvedProblems.HajnalSeparation
 public import SolvedProblems.CompletionGram
 public import SolvedProblems.MeanFieldDirac
+public import SolvedProblems.ContrastiveIID

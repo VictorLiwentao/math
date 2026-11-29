@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: Distribution-free identification from random unoriented pairs
+  description: For a known countable family of nonempty proper supports on a countable universe, clean
+    adversarial identification, almost-sure eventual iid identification, and iid identification in
+    probability are equivalent. The last property permits randomized learners. They hold exactly when
+    incomparable supports have union the universe and nonempty intersection, and every support has
+    a finite positive tell-tale against its strict subtargets.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.ST
+  msc2020:
+  - 68Q32
+  - 62F12
+sources:
+- title: Distribution-free identification from random unoriented pairs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-iid-contrastive-identification
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/iid-contrastive-identification
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2605.06211v2
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao (§8(iv) and Appendix D.4, distribution-free
+    iid pairs)
+status:
+  scope: All three modes of identification and both directions of the manuscript’s structural characterization,
+    for arbitrary admissible laws without a positive lower bound on atom sizes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Edges are canonically ordered endpoint pairs, so the predictor observes no orientation.
+    Samples have the actual infinite product probability law. Finite families may repeat entries in
+    a natural enumeration, with each distinct support labeled by its first index. Every probability
+    measure on unordered pairs is available, and coordinatewise decoding pushes the product seed measure
+    onto the product of the edge law. The statistical converse constructs one fixed admissible star
+    law from progressively frozen finite seed prefixes, preserving arbitrarily late errors for any
+    proposed randomized rule.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: ContrastiveIID.identification
+    module: SolvedProblems.ContrastiveIID
+    status: proved
+    note: The three modes of identification and the structural pairwise and finite-tell-tale conditions
+      are equivalent.
+  - source: Statistical converse
+    lean: ContrastiveIID.weak_tells
+    module: SolvedProblems.ContrastiveIID
+    status: proved
+    note: Randomized convergence in probability under every admissible iid law forces a finite positive
+      tell-tale for every proper nonempty target.
+  - source: Sampling model
+    lean: ContrastiveIID.every_edge_law
+    module: SolvedProblems.ContrastiveIID
+    status: proved
+    note: Every probability law on unordered pairs is realized by a countable seed and a fixed decoding.
+  - source: Sampling model
+    lean: ContrastiveIID.decoded_iid
+    module: SolvedProblems.ContrastiveIID
+    status: proved
+    note: Independently decoding each coordinate pushes the seed product measure onto the genuine
+      iid product of the edge law.
