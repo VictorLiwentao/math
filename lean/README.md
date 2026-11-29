@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**80 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 276 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**81 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 282 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [An explicit coanalytic ideal realizing all analytic limit sets without the proposed scheme](../results/set-theory/analytic-limit-points-schemes/) | [Main theorem](SolvedProblems/AnalyticCounterexample.lean) | On the countable set of rows of finite sequences, a concrete coanalytic ideal realizes exactly the analytic subsets of every Polish metric space, with the empty set adjoined. Every decreasing sequence of positive sets has a positive lower bound modulo the ideal, so every binary ideal scheme fails the required condition even on the all-zero branch. [Statement](Statements/AnalyticCounterexample.lean) | The theorem resolves the necessity question under the manuscript's empty-set convention. |
 | [The Katětov obstruction and density-zero support test on the circle](../results/set-theory/bohr-support-test/) | [Main theorem](SolvedProblems/BohrMeasure.lean) | For every ideal on the natural numbers containing the finite sets, the support test for integer multiples on the circle holds exactly when the Bohr obstruction has no Katětov reduction to any positive restriction. Finite weighted samples give a general sufficient test. In particular, statistical convergence to zero at every circle point forces the nonzero support to have natural density zero. [Statement](Statements/BohrMeasure.lean) | The application constructing witnessing probabilities for every nonpathological analytic P-ideal from its lower semicontinuous submeasure is separate. |
 | [A finite forbidden-pattern characterization of quasisymmetric tableau enumerators](../results/algebraic-combinatorics/threshold-poset-quasisymmetry/) | [Main theorem](SolvedProblems/ThresholdTableaux.lean) | For any finite poset with threshold labels, its tableau enumerator is quasisymmetric exactly when its comparison tables avoid a computable family of forbidden patterns on at most twice the number of vertices. [Statement](Statements/ThresholdTableaux.lean) | The strict/weak/deleted-edge normal form, classification on a single cover, and the distinction between decidable and undecidable occurrence tests are separate. |
 | [Generic transversal ReLU parameters need not form an open set](../results/learning-theory/relu-transversality-at-infinity/) | [Main theorem](SolvedProblems/EscapingVertex.lean) | For the full real parameter space of marked widths (2,2,2,1), the locus of layer-generic transversal parameters is not open. The reference parameter is transversal, but every positive perturbation on the stated curve is layer-generic and has a zero last preactivation on a singleton preceding cell. [Statement](Statements/EscapingVertex.lean) | The original openness question is answered negatively. The separate generic full-measure questions are outside these statements. |
@@ -118,7 +119,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 96 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 97 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -130,4 +131,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 95 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 96 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

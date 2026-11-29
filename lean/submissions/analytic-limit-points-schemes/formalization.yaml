@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: An ideal realizes all analytic limit sets without the proposed scheme
+  description: On the countable set of rows of finite sequences, a concrete coanalytic ideal realizes
+    exactly the analytic subsets of every Polish metric space, with the empty set adjoined. Every
+    decreasing sequence of positive sets has a positive lower bound modulo the ideal, so every binary
+    ideal scheme fails the required condition even on the all-zero branch.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GN
+  msc2020:
+  - 03E15
+  - 54A20
+sources:
+- title: An ideal realizes all analytic limit sets without the proposed scheme
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-analytic-limit-points-schemes
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5d53765401c9ed1f80fbd689660949ce29089e45/results/set-theory/analytic-limit-points-schemes
+  relationship: formalizes
+- title: Rafał Filipów, Adam Kwela and Paolo Leonetti
+  location: https://arxiv.org/abs/2411.10866
+  relationship: background
+  note: Rafał Filipów, Adam Kwela and Paolo Leonetti (Question 9.2).
+status:
+  scope: The counterexample to Filipów, Kwela and Leonetti's Question 9.2, with its descriptive complexity,
+    analytic realization property, and failure of the required scheme.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A row is positive if it meets infinitely many initial segments of a single Baire-space
+    branch. The product requires infinitely many such rows. The Borel description of the branch witnesses
+    proves coanalyticity directly on the Cantor cube. Continuous parametrizations of nonempty analytic
+    sets on Baire space are read along padded initial segments. This replaces the manuscript's cited
+    existence theorem for its initial ideal. Metric exception sets express genuine convergence on
+    a positive restriction. The countable index is the product of the naturals with all finite tuples
+    of naturals.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main counterexample
+    lean: FubiniAnalytic.counterexample
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: The same ideal is coanalytic, realizes exactly the analytic sets, and its obstruction set
+      excludes the all-zero branch in every scheme.
+  - source: Fubini limit formula
+    lean: FubiniAnalytic.formula
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: A point is an ideal limit of an array precisely when it is a row ideal limit for arbitrarily
+      large rows.
+  - source: Scheme obstruction
+    lean: FubiniAnalytic.no_scheme
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: Every branch of every decreasing positive binary scheme admits a positive lower bound modulo
+      the ideal.
+  - source: Finite-union law
+    lean: FubiniAnalytic.positive_union
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: The union of two sets is positive exactly when at least one is positive.
+  - source: Finite sets
+    lean: FubiniAnalytic.finite_small
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: Every finite index set belongs to the ideal.
+  - source: Properness
+    lean: FubiniAnalytic.pos_univ
+    module: SolvedProblems.AnalyticCounterexample
+    status: proved
+    note: The full index set is positive.

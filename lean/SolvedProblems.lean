@@ -112,3 +112,4 @@ public import SolvedProblems.ParetoGeneration
 public import SolvedProblems.EscapingVertex
 public import SolvedProblems.ThresholdTableaux
 public import SolvedProblems.BohrMeasure
+public import SolvedProblems.AnalyticCounterexample
