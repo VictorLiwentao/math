@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{The sharp moment threshold for bounded extreme spatial power quantiles}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}For every $2<p<3$, a finite second moment ensures uniform boundedness of all spatial $L^p$-quantiles of a law not supported on a line. Every lower moment exponent admits counterexamples, even if the natural $(p-1)$-moment exists. This disproves the moment conjecture following Theorem 7.2 of Konen and Paindaveine.\end{abstract}
+
+\paragraph{Original conjecture.} \href{https://doi.org/10.3150/21-BEJ1404}{Dimitri Konen and Davy Paindaveine, Multivariate $\rho$-quantiles: A spatial approach, Bernoulli 2022}, Section 7. For $2<p<3$ the authors prove uniform boundedness with a $p$-moment and conjecture that the natural $(p-1)$-moment suffices. Their definition subtracts the loss at the origin inside the expectation, essential when the $p$-moment is infinite.
+\begin{theorem}Fix $2<p<3$, and in dimension $d\ge2$ put $H_w(z)=|z|^p+|z|^{p-1}w\cdot z$ for $|w|\le1$. If $Z$ has finite variance and is not supported on an affine line then $M_w(\mu)=\E[H_w(Z-\mu)-H_w(Z)]$ tends to infinity uniformly in $w$ as $|\mu|\to\infty$. For every $s<2$ there is a noncollinear law with finite $s$-moment (for $s\ge0$) and finite $(p-1)$-moment whose minimizers for $w=\alpha e_1$ escape every compact set as $\alpha\uparrow1$.\end{theorem}
+\begin{proof}
+Take a fixed ball $K$ such that the restriction of the law to $K$ has support outside every affine line. This is possible by taking neighborhoods of three noncollinear support points. For unit $u$, the infimum over $b\in\R^d$ of $\E[\mathbf1_K|\Pi_{u^\perp}(Z-b)|^2]$ equals the projected variance of the truncated law times its mass. It is continuous and strictly positive on the compact sphere. Write $w=\alpha u$, $0\le\alpha\le1$. For all unit directions $\xi$, $1+\alpha u\cdot\xi\ge(1-(u\cdot\xi)^2)/2$. Thus for $R=|\mu|$ sufficiently large,
+\[
+ \E[\mathbf1_K H_w(Z-\mu)]\ \ge\ cR^{p-2}\E[\mathbf1_K|\Pi_{u^\perp}(Z-\mu)|^2]\ \ge\ c'R^{p-2}
+\]
+uniformly. On $|Z|\le R/2$ the loss $H_w(Z-\mu)$ is nonnegative, and $\E[\mathbf1_{|Z|\le R/2}H_w(Z)]=o(R^{p-2})$ by dominated convergence after dividing by $R^{p-2}$ and dominating by $2|Z|^2$. On $|Z|>R/2$ the entire difference is at least $-C R|Z|^{p-1}$ by the mean value bound on the gradient along the segment. Since $p<3$, $R|Z|^{p-1}\le C R^{p-2}|Z|^2$ there. The second-moment tail tends to zero. This proves the lower bound and confines every minimizer to a common ball since $M_w(0)=0$.
+
+For the converse choose $\max(p-1,s)<\beta<2$. Put half the mass on $Z=Te_1$ with Pareto tail $\Prb(T>t)=t^{-\beta}$ for $t\ge1$ and the other half divided between $e_2,-e_2$. At $w=e_1$ and $\mu=Re_1$ the ray contribution to the integrand is $2((T-R)_+^p-T^p)\le0$. On $R/2\le T\le R$ it is $-2T^p$, giving an expectation bounded above by $-cR^{p-\beta}$. For either transverse atom,
+\[
+ H_{e_1}(\pm e_2-Re_1)=(1+R^2)^{(p-1)/2}(\sqrt{1+R^2}-R)=O(R^{p-2}).
+\]
+As $p-\beta>p-2$, the endpoint objective is unbounded below. It is nevertheless finite at every fixed $\mu$ by $|\nabla H_w(z)|\le C|z|^{p-1}$ and the $(p-1)$-moment. On any fixed compact set the objectives converge uniformly to $M_{e_1}$ as $\alpha\uparrow1$: they are affine in $\alpha$ and their centered terms have uniformly integrable bounds $C_K(1+|Z|^{p-1})$. If a sequence of minimizers stayed in that compact set, evaluation at a single point with smaller endpoint objective than its minimum on the compact set would contradict minimality for $\alpha$ close to one. The source's Theorem 2.1 supplies minimizers for $\alpha<1$.
+\end{proof}
+The second moment is a sharp sufficient assumption across laws. Particular infinite-variance laws can still have bounded extreme quantiles.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}

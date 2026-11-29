@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{Identical Tukey regions can have different probability contents}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}Knowing the entire halfspace-depth function does not determine the probability of one of its own regions. For an explicit pair of laws the ratio of the contents of the innermost regions tends to $(2d-1)!!$. A continuous range of contents is possible for one fixed depth function.\end{abstract}
+
+\paragraph{Original question and prior example.} Problem 10 of \gems{} asks if the probabilities of the halfspace-depth regions can be recovered from all depth values. We use the two laws of \href{https://arxiv.org/abs/1810.09207}{Stanislav Nagy, Halfspace depth does not characterize probability distributions, 2018}. Nonuniqueness of the laws by itself does not give different masses on their common central regions. The additional step is to compare their densities at the deepest point.
+\begin{theorem}For $d\ge2$ there are smooth densities $P,Q$ with identical Tukey depth such that, for their common regions $D_\alpha$,
+\[
+ \lim_{\alpha\uparrow1/2}\frac{P(D_\alpha)}{Q(D_\alpha)}=(2d-1)!!.
+\]
+Every mixture of the two has the same depth.\end{theorem}
+\begin{proof}
+Nagy constructs laws with characteristic functions
+\[
+ \phi_P(t)=\exp(-\sqrt{\textstyle\sum_j|t_j|}),\qquad
+ \phi_Q(t)=\exp(-\textstyle\sum_j\sqrt{|t_j|}).
+\]
+They have common symmetric continuous strictly increasing one-dimensional marginal CDF $F$ for the symmetric $1/2$-stable law. Their directional projection laws are respectively dilations of this marginal by $\|u\|_1$ and $(\sum_j\sqrt{|u_j|})^2$. Both scales dominate $\|u\|_1$, with equality at a coordinate vector. Consequently the smallest mass of a halfspace through $x$ is $F(-\|x\|_\infty)$ for either law, by $|u\cdot x|\le\|u\|_1\|x\|_\infty$ and by taking a coordinate attaining the maximum. The same direction minimizes for both, proving the assertion about mixtures. Their common regions near maximal depth are cubes $[-r,r]^d$ with $r\downarrow0$.
+
+Both characteristic functions and all their polynomial multiples are integrable, giving smooth densities by Fourier inversion. At zero the ratio of the densities equals the ratio of the integrals of the two characteristic functions. The second integral is $4^d$ by separation of coordinates. On the positive orthant, slicing by the sum $s$ gives the first integral as
+\[
+ \frac{2^d}{(d-1)!}\int_0^\infty e^{-\sqrt s}s^{d-1}ds
+ =\frac{2^{d+1}(2d-1)!}{(d-1)!}.
+\]
+Their ratio is $(2d)!/(2^d d!)=(2d-1)!!$. By continuity and positivity at zero, each cube probability divided by $(2r)^d$ tends to its own density there. This proves the formula, with limiting ratio three already in the plane. For any sufficiently small fixed cube these contents are unequal, and mixing gives the interval between them.
+\end{proof}
+In particular there cannot be a uniform dimension-free multiplicative approximation to all such probabilities from depth alone: if the same estimate were within a factor $C$ for each law, their ratio could be at most $C^2$. The witnesses here have heavy tails. The separate finite-moment characterization question concerns recovery of the entire law.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}

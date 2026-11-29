@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{Halfspace depth does not characterize distributions with finite moments of any prescribed order}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}For any fixed finite integer $k$, there are different everywhere positive smooth densities in the plane with the same Tukey depth at every point, and with matching finite moments through order $k$. In particular, neither a finite mean nor a finite covariance matrix ensures characterization.\end{abstract}
+
+\paragraph{Question.} Problem 1 of \gems{} asks whether a finite expectation suffices to recover a law from its halfspace depth. \href{https://arxiv.org/abs/1810.09207}{Nagy's earlier stable-law counterexamples} have infinite first moments. His \href{https://www.dml.cz/bitstream/handle/10338.dmlcz/148144/AplMat_65-2020-3_6.pdf}{2020 scatter-depth paper, Theorem 4.1}, uses an exterior Radon null space to preserve a particular floating body. Here we localize changes of \emph{all} halfspace masses so they preserve the entire location depth. The order $k$ is prescribed before constructing the pair.
+\begin{theorem}For every finite $k\ge1$ there is a nonconstant interval of smooth strictly positive probability densities on $\R^2$ with identical Tukey depths and identical moments of orders zero through $k$.\end{theorem}
+\begin{proof}
+Write $C_f(u,s)=P_f\{u\cdot X\le s\}$ for unit $u$, and $D_f(x)=\inf_u C_f(u,u\cdot x)$. First construct a smooth baseline with $\sup D_f<1/2$ and a polynomial lower tail. Start with the uniform law on the triangle with vertices $(0,0),(1,0),(0,1)$. Its maximum depth is at most $4/9$: outside the triangle the depth is zero; inside, the largest barycentric coordinate $\lambda_i$ is at least $1/3$, and the halfplane through the point parallel to the opposite edge and containing vertex $i$ has mass $(1-\lambda_i)^2\le4/9$. Convolve the density with a smooth compactly supported approximate identity and mix in a small positive multiple of the normalized density $(1+|x|^2)^{-s_0/2}$ with $s_0>k+2$. The resulting $f$ can be made arbitrarily close to the triangle law in total variation, which uniformly bounds differences of depths. Thus $\sup D_f=M<1/2$, while $f(x)\ge c(1+|x|)^{-s_0}$.
+
+Choose $u_0$ and the median $m$ of its projection. Both orientations of its median line have mass $1/2$. Joint continuity of $C_f$ in $(u,s)$ follows by dominated convergence because lines are null. Thus there is a small directional arc $U$ disjoint from $-U$ and a bounded interval $J$ about $m$ such that all oriented cuts in $U\times J$ and its reflection $(-U)\times(-J)$ have mass greater than $M+2\eta$ for some $\eta>0$.
+
+Choose nonzero real bumps $a\in C_c^\infty(U)$ and $b\in C_c^\infty(J)$. Extend $a$ by zero. For an integer $L>s_0+4$ let $g=b^{(L)}$. Write $\widehat g(\tau)=\int e^{-i\tau s}g(s)\,ds$. For $\rho>0$ prescribe in polar frequency coordinates
+\[
+ H(\rho u)=a(u)\widehat g(\rho)+a(-u)\widehat g(-\rho),\qquad H(0)=0 .
+\]
+This is Hermitian, nonzero, and rapidly decreasing with all derivatives away from zero at infinity. Since $\widehat g$ has a zero of order at least $L$ at zero, its Cartesian derivatives of order $j<L$ off zero are $O(\rho^{L-j})$ there. They extend continuously by zero through order $L-1$, by induction using the difference quotient. For any integer $s_0<N<L-1$, $H$ and its derivatives through order $N$ are integrable. Its inverse Fourier transform $h$ is real and $C^\infty$ (all frequency moments are integrable). Integrating by parts $N$ times along a largest coordinate of $x$ gives $|h(x)|\le C(1+|x|)^{-N}$. Fourier inversion gives $\widehat h=H$; in particular all moments through order $k$ vanish, by differentiating at zero.
+
+The projection of $h(x)\,dx$ onto $u$ has transform $H(\tau u)$, hence has density $a(u)g(s)+a(-u)g(-s)$ by one-dimensional Fourier uniqueness. Its cumulative integral is zero outside the two chosen patches because $\int g=0$. For small real $\epsilon$, $f+\epsilon h$ remains positive by the tail bound, has integral one and the same moments through $k$. Choose $|\epsilon|\|h\|_1<\eta$. All affected halfspace masses stay above $M+\eta$. Every point has a minimizing direction by compactness, and every minimizing halfspace at that point originally has mass at most $M$. Such masses are unchanged, and no affected halfspace can become a lower competitor. This gives the same depth at every point. Distinct $\epsilon$ give distinct laws since $H\ne0$.
+\end{proof}
+The construction produces a separate family for each requested order. It leaves open whether simultaneously imposing all finite moments can restore characterization in suitable classes.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}

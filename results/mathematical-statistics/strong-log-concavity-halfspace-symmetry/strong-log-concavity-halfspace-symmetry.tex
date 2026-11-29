@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\title{Halfspace symmetry does not imply central symmetry under strong log-concavity}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}In every dimension $d\ge2$ there are analytic, strongly log-concave isotropic densities with uniform angular distribution about zero that are not centrally symmetric. They can match every Gaussian moment up to any prescribed finite degree.\end{abstract}
+
+\paragraph{Question.} Problem 5 of \gems{} asks which regularity or concavity hypotheses turn halfspace symmetry into symmetry of a density. Angular symmetry characterizes halfspace symmetry when there is no mass at the center; the question is whether regularity also recovers radial symmetry between opposite rays. Funk's theorem for the uniform law on a convex body has a positive answer.
+\begin{theorem}For any $d\ge2$ and integer $k\ge2$, there is a noncentrally symmetric analytic density with $\nabla^2\log f\preceq-I/2$ whose moments through order $k$ agree with those of the standard Gaussian and whose mass in every halfspace through the origin is $1/2$.\end{theorem}
+\begin{proof}
+Choose an odd integer $\ell>k$. Put $H_\ell(x)=\mathrm{Re}((x_1+i x_2)^\ell)$, $c=(d+\ell)/3$, and write $\phi_d$ for the standard Gaussian density. Set
+\[
+ h(x)=H_\ell(x)(|x|^2-c)e^{-|x|^2},\qquad
+ f(x)=\phi_d(x)(1+\epsilon h(x)).
+\]
+For small nonzero real $\epsilon$ the bracket is strictly positive since $h$ is bounded. The Hessian of $\log(1+\epsilon h)$ tends uniformly to zero because $h$ and its first two derivatives are bounded. This gives the claimed curvature bound and analyticity. Its angular density on every ray equals the standard normal's, since the change there is proportional to
+\[
+ H_\ell(\theta)\int_0^\infty r^{d+\ell-1}(r^2-c)e^{-3r^2/2}\,dr=0.
+\]
+The ratio of the two radial moments is $(d+\ell)/3$ by integration by parts. Thus $f$ is normalized and uniformly distributed in angle. Its halfspace depth at zero is $1/2$.
+
+For every monomial of degree at most $k$, the angular integral against $H_\ell$ vanishes: average first over rotations in the first coordinate plane. The monomial gives frequencies of magnitude at most $k$ and $H_\ell$ has frequencies $\pm\ell$. Hence all requested moments, in particular mean zero and identity covariance, are retained. Finally $h$ is odd and nonzero, so the density is not symmetric under $x\mapsto-x$. Any center of symmetry would have to equal its mean.
+\end{proof}
+The perturbation can be arbitrarily small in every fixed smooth norm of the density. The construction rules out the proposed sufficient regularity assumptions, including their conjunction. It makes no claim to classify all families where Funk's conclusion holds.
+\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+\end{document}
