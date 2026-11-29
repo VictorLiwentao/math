@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Which language collections attain Pareto-optimal generation times?
+  description: For every countable indexed language family, a deadline profile is feasible and coordinatewise
+    minimal exactly when it is produced by a passing well-order of type at most ω². Each passing order
+    determines its labels uniquely. The test includes initial cuts with infinitely many active targets.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.LO
+  msc2020:
+  - 68Q32
+  - 03E10
+sources:
+- title: Which language collections attain Pareto-optimal generation times?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-pareto-generation-orders
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5bfd57866ae89644810b0d68f0476223b4918648/results/learning-theory/pareto-generation-orders
+  relationship: formalizes
+- title: Moses Charikar and Chirag Pabbaraju
+  location: https://arxiv.org/abs/2510.02795
+  relationship: background
+  note: Moses Charikar and Chirag Pabbaraju (introduction and §§3.3–3.4)
+status:
+  scope: The complete classification theorem for attainable Pareto-optimal deadlines in unrestricted
+    positive-data generation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The countably infinite word universe is identified with the natural numbers. A generator
+    receives an ordered list with arbitrary repetitions and deadlines count distinct observations.
+    A stored deadline d means success from d+1 distinct observations. An injection into the lexicographically
+    ordered pairs of natural numbers specifies a well-order of type at most ω²; the finite maximum
+    rule is stated by its upper bound and its attained value at positive labels. The proof allows
+    arbitrary languages, hence in particular all infinite languages in the manuscript.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Order-test theorem
+    lean: ParetoGeneration.profile_classification
+    module: SolvedProblems.ParetoGeneration
+    status: proved
+    note: The passing well-orders yield exactly the feasible coordinatewise-minimal profiles.
+  - source: Successor rule
+    lean: ParetoGeneration.order_unique
+    module: SolvedProblems.ParetoGeneration
+    status: proved
+    note: A passing well-order determines at most one profile.
+  - source: Feasibility lemma
+    lean: ParetoGeneration.feasibility
+    module: SolvedProblems.ParetoGeneration
+    status: proved
+    note: The active targets have a common fresh word on every finite sample exactly when a single
+      generator meets all deadlines.
