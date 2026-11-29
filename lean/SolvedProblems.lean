@@ -130,3 +130,4 @@ public import SolvedProblems.MetricScaleCharacterization
 public import SolvedProblems.LaminationTriangulation
 public import SolvedProblems.UniversalSpectrumLimits
 public import SolvedProblems.PromiseCompactness
+public import SolvedProblems.PatternSimplex

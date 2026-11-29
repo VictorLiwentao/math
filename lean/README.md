@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**98 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 329 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**99 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 332 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The finite integer simplex of rank constraints for ReLU activation patterns](../results/learning-theory/relu-pattern-rank-generators/) | [Main theorem](SolvedProblems/PatternSimplex.lean) | For every pattern matrix and block sizes, the ordinary smallest forbidden minors sampled on the prescribed finite integer simplices generate exactly the same ideal as the rank constraints at all integer vectors. The proof permits any spanning integer basis of every rational support subspace. [Statement](Statements/PatternSimplex.lean) | The manuscript’s example and its formulation in the space of minimal homogeneous generators are not separately exported. Whether the rank family defines the entire pattern variety is a different question. |
 | [Two necessary limits on universal first-order spectra](../results/finite-model-theory/universal-planar-spectrum/) | [Main theorem](SolvedProblems/UniversalSpectrumLimits.lean) | Under quantifier-free equality-only tuple-domain reductions, no single upper bound on dimension captures all spectra. For every universal target U there is a positive integer d such that U has at least N positive elements through (2N+2)^d, for every N. [Statement](Statements/UniversalSpectrumLimits.lean) | The construction of a sparse planar subcubic universal graph sentence and the restriction on connected degree-two target sentences are separate. |
 | [Log-concavity of disk cluster variables with one lamination](../results/algebraic-combinatorics/single-lamination-disk/) | [Main theorem](SolvedProblems/LaminationTriangulation.lean) | For every polygon triangulation, target arc and single lamination, specializing its cluster variable by normalized Ptolemy gives a log-concave coefficient sequence. [Statement](Statements/LaminationTriangulation.lean) | The manuscript also proves all zeros are negative real numbers. This stronger root-location assertion is separate from the original log-concavity conjecture. |
 | [A geometric characterization of scale independence for uniform generation](../results/learning-theory/metric-scales/) | [Main theorem](SolvedProblems/MetricScaleCharacterization.lean) | On any nonempty unbounded metric space, every class of unbounded supports is uniformly generatable independently of both positive radii exactly when every fixed-radius ball has a uniform finite cover at every finer fixed radius. Failure gives a countable class that succeeds at the coarse observation scale and fails at the fine scale for every positive output radius. [Statement](Statements/MetricScaleCharacterization.lean) | The nonuniform corollary and the separate example distinguishing the condition from doubling are outside the declarations. |
@@ -135,7 +136,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 114 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 115 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -147,4 +148,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 113 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 114 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
