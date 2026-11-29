@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Corrector orders of weightwise almost perfectly balanced Boolean functions
+  description: At dimension 2^51−1 a weightwise almost perfectly balanced Boolean function has exact
+    corrector order 51, exceeding the proposed bound of 50. At dimensions 2^(51r)−1 every order 51r+j−1
+    occurs for 0 ≤ j ≤ r and r positive.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CR
+  - math.CO
+  msc2020:
+  - 06E30
+  - 94A60
+sources:
+- title: Corrector orders of weightwise almost perfectly balanced Boolean functions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-weightwise-corrector-order
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8848ec3ce38bd472dfb45b799d9cb25c4950a749/results/cryptography/weightwise-corrector-order
+  relationship: formalizes
+- title: Martin Grenouilloux, Chunlei Li and Pierrick Méaux
+  location: https://doi.org/10.1007/978-3-032-27574-5_13
+  relationship: background
+  note: Martin Grenouilloux, Chunlei Li and Pierrick Méaux (Conjecture 1, the nonexistence clause
+    for correctors)
+status:
+  scope: The counterexample to Grenouilloux–Li–Méaux Conjecture 1 and the arbitrary excess orders
+    on complete runs of 51r one-bits.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Inputs and Walsh frequencies are subsets of Fin n. The Walsh character is the product
+    of the coordinate signs, so the exact-order conclusion uses the actual weight-band sums of Walsh
+    coefficients. The proof realizes each signed slice using its full Boolean-cube cardinality and
+    proves the full generating-polynomial identity. Rationales for the huge counterexample are kernel-checked
+    via the six integer coefficient lists, their exact finite differences, tensor products and four
+    oriented concatenations. The literal Hamming-weight bound uses the sum of the actual binary digits.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Conjecture 1 counterexample
+    lean: Corrector.exceeds_digit_bound
+    module: SolvedProblems.WeightwiseCorrector
+    status: proved
+    note: There is a WAPB function with exact order 51 above the original binary digit bound.
+  - source: Bit blocks
+    lean: Corrector.orders_on_full_runs
+    module: SolvedProblems.WeightwiseCorrector
+    status: proved
+    note: Every admissible excess is obtained at dimension 2^(51r)−1 for every positive r.
+  - source: Stong seed
+    lean: Corrector.seed
+    module: SolvedProblems.WeightwiseCorrector
+    status: proved
+    note: The four-block certificate has exact zero order 52 and signs throughout all 2^51 exponents.

@@ -144,3 +144,4 @@ public import SolvedProblems.GistResistance
 public import SolvedProblems.FoaticActions
 public import SolvedProblems.TelltaleSharp
 public import SolvedProblems.PartitionVariation
+public import SolvedProblems.WeightwiseCorrector
