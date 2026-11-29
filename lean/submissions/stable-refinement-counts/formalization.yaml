@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Stable graph refinement without a homomorphism-count characterization
+  description: For every cap of at least two, no family of ordinary homomorphism counts determines
+    exactly the graphs identified by neighbor-color refinement with truncated counts. This holds even
+    if every comparison is restricted to two connected finite simple graphs on the same vertex set.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.CO
+  msc2020:
+  - 05C60
+  - 05C15
+sources:
+- title: Stable graph refinement without a homomorphism-count characterization
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-stable-refinement-counts
+  location: https://github.com/VictorLiwentao/solved-problems/tree/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/stable-refinement-counts
+  relationship: formalizes
+- title: Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang
+  location: https://proceedings.iclr.cc/paper_files/paper/2024/hash/ec702dd6e83b2113a43614685a7e2ac6-Abstract-Conference.html
+  relationship: background
+  note: Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendices B and F.1)
+status:
+  scope: The main counterexample to the proposed characterization of stable message passing by homomorphism
+    counts, for every fixed cap of at least two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A color is the previous color paired with the function assigning each previous color
+    its clipped neighbor multiplicity. Two graphs are indistinguishable if their histograms agree
+    in every finite round. The pattern family ranges over arbitrary sets of finite simple graphs in
+    every order, with actual Mathlib graph homomorphisms. All witnesses are connected.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: CappedRefinement.no_count_family
+    module: SolvedProblems.CappedRefinement
+    status: proved
+    note: No family represents all comparisons of capped stable refinement on connected inputs.
+  - source: Saturation on high-minimum-degree graphs
+    lean: CappedRefinement.saturation
+    module: SolvedProblems.CappedRefinement
+    status: proved
+    note: At every round all vertices in all graphs of minimum degree at least the cap have the same
+      explicit color.
+  - source: Witness against every pattern with an edge
+    lean: CappedRefinement.strict_counts
+    module: SolvedProblems.CappedRefinement
+    status: proved
+    note: Every finite pattern with an edge has strictly more homomorphisms into the clique than into
+      the balanced complete bipartite graph of the specified size.

@@ -113,3 +113,4 @@ public import SolvedProblems.EscapingVertex
 public import SolvedProblems.ThresholdTableaux
 public import SolvedProblems.BohrMeasure
 public import SolvedProblems.AnalyticCounterexample
+public import SolvedProblems.CappedRefinement

@@ -134,5 +134,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [threshold-poset-quasisymmetry](threshold-poset-quasisymmetry/comparator.json) | 2 | 4,948 | `1fd00d3db08243c103b165910e577c453280abd3236d2460603a17a32b86c543` |
 | [bohr-support-test](bohr-support-test/comparator.json) | 3 | 35,993 | `384731b63c8eb7cc16b9479385c4e449b74780b4fb1ff293f8ba54562423fffc` |
 | [analytic-limit-points-schemes](analytic-limit-points-schemes/comparator.json) | 6 | 16,124 | `918237fe559160b0039b72f409252a6009fdb59faea85ad118b5fe8bc92cf7d5` |
+| [stable-refinement-counts](stable-refinement-counts/comparator.json) | 3 | 7,135 | `51041be656900c85d805d92fffae64fe6580461d2baad77980b66b85022beba3` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
