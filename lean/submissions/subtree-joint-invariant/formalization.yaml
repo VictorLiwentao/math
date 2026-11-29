@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Different trees with the same joint subtree polynomial
+  description: The two explicit 23-vertex trees are nonisomorphic even after forgetting the root.
+    Every coefficient counting nonempty connected vertex sets by internal edges, boundary edges and
+    leaf edges agrees, including the single-edge convention.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C05
+  - 05C31
+sources:
+- title: Different trees with the same joint subtree polynomial
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-subtree-joint-invariant
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/graph-theory/subtree-joint-invariant
+  relationship: formalizes
+- title: José Aliste-Prieto, Jeremy L. Martin, Jennifer D. Wagner and José Zamora
+  location: https://arxiv.org/abs/2402.10333
+  relationship: background
+  note: José Aliste-Prieto, Jeremy L. Martin, Jennifer D. Wagner and José Zamora (Section 7.5, Question
+    2)
+status:
+  scope: The negative answer to Aliste-Prieto, Martin, Wagner and Zamora's Section 7.5 Question 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The witness trees have maximum degree three and are presented from a leaf. Re-rooting
+    at every leaf allows all possible images of the distinguished leaf, and arbitrary swaps at binary
+    nodes permit unordered child bijections. The sum decomposes by the highest selected vertex and
+    independent root-containing choices in the child branches. Its equality holds over every commutative
+    ring. Correcting the one-edge monomial converts degree-one vertices into leaf edges exactly.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Question 2, the two-tree witness
+    lean: JointSubtrees.counterexample
+    module: SolvedProblems.JointSubtrees
+    status: proved
+    note: Unrooted nonisomorphism together with equality of every joint subtree coefficient.
+  - source: Joint subtree enumerator
+    lean: JointSubtrees.same_enumerator
+    module: SolvedProblems.JointSubtrees
+    status: proved
+    note: Equality of the raw connected-set enumerators, for any three values in any commutative ring.
