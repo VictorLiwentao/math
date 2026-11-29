@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: Equal chromatic square counts for trees with different degrees
+  description: The two explicit 42-vertex trees have equal induced-square counts in their proper-coloring
+    graphs for every palette size. They have 15 and 16 leaves, different chromatic pair counts at
+    three colors, and respectively zero and 15 adjacent vertex pairs with exactly one boundary edge.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C05
+  - 05C15
+  - 05C31
+sources:
+- title: Equal chromatic square counts for trees with different degrees
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-square-count-and-tree-degrees
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/graph-theory/square-count-and-tree-degrees
+  relationship: formalizes
+- title: Simon MacLean
+  location: https://arxiv.org/abs/2505.05807
+  relationship: background
+  note: Simon MacLean (Section 5, implication diagram)
+status:
+  scope: Both implications in MacLean's Section 5 diagram, using the draft's original pair of trees
+    and every natural palette size.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof counts compatible one- and two-element color palettes directly along the
+    parent edges of the trees. It derives the coordinate rectangle structure of an induced square
+    and the equivalence between proper colorings throughout a Cartesian box and disjoint endpoint
+    palettes. Each unordered square determines four ordered assignments. The palette-count recurrence
+    and degree counts use the same explicit trees. The final comparison certifies all 861 vertex pairs
+    per tree without assuming the external formula for the chromatic square polynomial.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, Section 5 implications
+    lean: TreeColourFaces.both_implications_fail
+    module: SolvedProblems.ChromaticSquareSeparation
+    status: proved
+    note: Equal chromatic square counts for every palette coexist with different leaf counts, chromatic
+      pairs at three colors, and two-vertex generalized degree data.
+  - source: Counting induced squares
+    lean: TreeColourFaces.four_corners
+    module: SolvedProblems.ChromaticSquareSeparation
+    status: proved
+    note: Exactly four ordered changing-color choices correspond to each unordered two-coordinate
+      square, including at small palette sizes.
+  - source: Meaning of a square in the chromatic graph
+    lean: TreeColourFaces.induced_square_rectangle
+    module: SolvedProblems.ChromaticSquareSeparation
+    status: proved
+    note: Every induced Hamming four-cycle changes exactly two independent coordinates with the four
+      corner values.
+  - source: Proper-coloring semantics
+    lean: TreeColourFaces.proper_box_iff
+    module: SolvedProblems.ChromaticSquareSeparation
+    status: proved
+    note: Every corner of a nonempty color-palette box is proper exactly when palettes at the endpoints
+      of each edge are disjoint.
