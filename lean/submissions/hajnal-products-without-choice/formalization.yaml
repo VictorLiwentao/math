@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Hajnal’s product theorem without the ultrafilter lemma
+  description: On the basic finite-support atoms, a product with an internally infinitely chromatic
+    graph has the same finite colorability spectrum as its first factor, although a supported proper
+    filter has no internally supported ultrafilter extension. For arbitrary graphs, choice for pairs
+    implies the three-color product assertion.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05C15
+sources:
+- title: Hajnal’s product theorem without the ultrafilter lemma
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-hajnal-products-without-choice
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/hajnal-products-without-choice
+  relationship: formalizes
+- title: Amitayu Banerjee and Zalán Gyenis
+  location: https://arxiv.org/abs/1911.00434v1
+  relationship: background
+  note: Amitayu Banerjee and Zalán Gyenis (Q3.2 in v1, later Q5.2). Amitayu Banerjee restated it and
+    asked about choice for pairs in 2021
+status:
+  scope: The explicit model calculation of the positive separation in Theorem 1(1) and the direct
+    implication in Banerjee Question 6.2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Graphs are arbitrary simple graphs on actions of the common pointwise stabilizer of
+    a finite set of atoms. Every vertex has finite support and each candidate coloring has its own
+    existentially quantified support. The explicit proper filter on finite atom lists has a permutation-invariant
+    base of supported cones. The impossibility theorem only asks an internal ultrafilter to decide
+    admissible subsets; values on other subsets are unrestricted. Ground ultrafilter choice is used
+    externally to prove the orbit-graph product theorem. Separately, P_three uses only the given selector
+    for pairs of parity classes to two-color an odd-loop-free graph, and synchronizes a single pair
+    of odd closed walks by finite repetitions. All of these are concrete support-interpretation and
+    graph-decomposition theorems rather than an object-theoretic consistency proof.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The finite-support model spectrum
+    lean: HajnalProducts.internal_product
+    module: SolvedProblems.HajnalSeparation
+    status: proved
+    note: If the second graph has no finitely supported coloring with any finite palette then, for
+      every finite palette, the first graph is finitely supported colorable exactly when the categorical
+      product is.
+  - source: Failure of the ultrafilter principle
+    lean: HajnalProducts.filter_counterexample
+    module: SolvedProblems.HajnalSeparation
+    status: proved
+    note: The cone filter on lists is proper and permutation invariant, has an admissible base, and
+      has no finitely supported Boolean ultrafilter extension on admissible predicates.
+  - source: Failure of choice for unordered atom pairs
+    lean: HajnalProducts.no_pair_selector
+    module: SolvedProblems.HajnalSeparation
+    status: proved
+    note: No choice function on all unordered pairs is invariant under any finite-support stabilizer.
+  - source: Banerjee, Question 6.2
+    lean: HajnalPairs.P_three
+    module: SolvedProblems.HajnalSeparation
+    status: proved
+    note: Choice for pairs forces the product of a three-chromatic graph and an infinitely chromatic
+      graph to be exactly three-chromatic.
+  - source: Arbitrary non-bipartite factors
+    lean: HajnalPairs.nonbipartite_product
+    module: SolvedProblems.HajnalSeparation
+    status: proved
+    note: Given choice for pairs, non-bipartite factors always have a non-bipartite categorical product.

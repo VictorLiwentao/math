@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**118 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 394 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**119 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 399 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Hajnal products and ultrafilter failure in the finite-support atom interpretation](../results/set-theory/hajnal-products-without-choice/) | [Main theorem](SolvedProblems/HajnalSeparation.lean) | On the basic finite-support atoms, a product with an internally infinitely chromatic graph has the same finite colorability spectrum as its first factor, although a supported proper filter has no internally supported ultrafilter extension. For arbitrary graphs, choice for pairs implies the three-color product assertion. [Statement](Statements/HajnalSeparation.lean) | The metamathematical passage from nominal actions to a material model of ZFA, the long-dependent-choice variants and the pure-ZF negative consistency theorem are outside these targets. |
 | [Continuous ReLU predictors approach but do not attain the optimal robust population risk](../results/learning-theory/adversarial-risk-nonattainment/) | [Main theorem](SolvedProblems/RobustPopulation.lean) | In every positive input dimension and at every radius between zero and one half, the threshold classifier attains the exact robust absolute risk (2ε+ε²)/3. Every predictor continuous on the closed input domain has strictly larger risk. A one-hidden-layer two-ReLU ramp comes within every positive tolerance of the optimum. [Statement](Statements/RobustPopulation.lean) | The informal extension to general even radial densities and open perturbation balls is separate. |
 | [A connected complete multipartite witness for every prescribed non-hook Schur coefficient](../results/algebraic-combinatorics/universal-schur-coefficients/) | [Main theorem](SolvedProblems/MultipartiteSchur.lean) | For every non-hook partition λ, a connected complete multipartite graph on exactly |λ| vertices has strictly negative coefficient at Schur shape λ in its chromatic symmetric function. [Statement](Statements/MultipartiteSchur.lean) | Kaliszewski’s previously published nonnegativity theorem for hooks, cited to deduce the two-sided classification in the manuscript, is outside this formalization. |
 | [Finite local identifiability for multiple opposite ReLU pairs](../results/learning-theory/opposite-relu-pairs/) | [Main theorem](SolvedProblems/OppositeReLUPairs.lean) | For a shallow ReLU network with free hidden and output biases, finitely many observations away from the activation hyperplanes identify the parameter locally up to positive unit scaling exactly when the opposite-pair normals are linearly independent and the two output vectors in each pair are linearly independent. [Statement](Statements/OppositeReLUPairs.lean) | The conjecture is local and assumes no positive twins. Global identification, observations on activation boundaries, and networks with frozen biases are outside the claim. |
@@ -154,7 +155,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 134 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 135 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -166,4 +167,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 133 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 134 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
