@@ -1,0 +1,23 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Balls of every norm in dimension d shatter at least d plus one points}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026), after Theorem 3.7}, ask if some norm on $\RR^d$ could have ball VC dimension at most $d$. Earlier work of \href{https://arxiv.org/abs/0907.5223}{Nasz\'odi and Taschuk} treats planar upper bounds and high-complexity examples.
+\begin{theorem}Positive homothets $c+rK$, $r>0$, of every compact convex body with interior in $\RR^d$ strictly shatter $d+1$ points. All witnessing parameters may lie arbitrarily near those of one copy. Consequently the minimum ball VC dimension over all norms is exactly $d+1$.\end{theorem}
+\begin{proof}Translate $K$ to contain zero in its interior. Its gauge $p$ is globally Lipschitz and positively homogeneous. The gradients at its nonzero differentiability points affinely span $\RR^d$. Indeed, if $\nabla p(x)\cdot v=b$ at every such point for $v\ne0$, the equality holds almost everywhere by Rademacher's theorem. The distributional derivative of $p(x)-b\langle x,v\rangle/|v|^2$ in direction $v$ then vanishes. Convolve with a smooth approximate identity, integrate along lines and pass to the limit to obtain $p(x+tv)=p(x)+bt$ for all real $t$. At zero this contradicts positivity of $p(v)$ and $p(-v)$. Choose $d+1$ affinely independent gradients $\ell_i$. Positive rescaling of each point gives $x_i\in\partial K$ with unchanged gradient.
+For arbitrary signs solve $\ell_i(v)+s=\sigma_i$, $\sigma_i\in\{-1,1\}$, by affine independence. For translation $\epsilon v$ and radius $1+\epsilon s$, the signed membership residual at $x_i$ is $-\epsilon\sigma_i+o(\epsilon)$. All signs are strict for sufficiently small positive $\epsilon$. The Euclidean norm attains the lower bound by the classical Euclidean ball VC theorem.\end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

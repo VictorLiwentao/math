@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Unit balls can have infinite VC dimension arbitrarily close to a flat metric}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026), Section 3.6}, ask whether bounds on curvature or its covariant derivatives control the VC dimension of metric balls at a fixed length scale. Their Theorem 3.13 gives arbitrarily large VC dimension for varying compact metrics and infinity for a noncompact example.
+\begin{theorem}For every finite $k$ and $\eta>0$, the flat four-torus of side ten admits a smooth conformal metric within $\eta$ of the flat metric in $C^k$ for which open and closed balls of radius one both have infinite VC dimension. On hyperbolic four-space the same conclusion holds with a complete metric equal to the hyperbolic metric outside a compact set and with sectional curvature arbitrarily close to $-1$ and arbitrarily small covariant derivatives of curvature of any prescribed finite positive orders.\end{theorem}
+\begin{proof}Inside a flat chart choose circles of radii $3/5$ and $4/5$ about the origin in orthogonal two-planes. The cross segments have length one and realize unique global distances. On the first circle choose distinct probes $p_i$, $i\ge1$, tending to an unused limit. On the second choose distinct sites $q_j$, $j\ge1$, tending to another unused limit. Enumerate all finite binary words by $j$. Give the segment $[q_j,p_i]$ the label of bit $i$ if present, and label one otherwise.
+Each cross segment has a midpoint neighborhood disjoint from every other cross segment. At interior points the directions of the two orthogonal projections determine both endpoints, and their lengths determine the interpolation parameter. Adjoining the two limit endpoints gives a compact family; each used endpoint pair is isolated, so compactness gives the stated separation.
+In a private neighborhood insert a nonnegative smooth bump positive at the midpoint of each zero-labeled segment. For bump number $l$, choose the amplitude so its norm through derivative order $\max(l,k+2)$ is below $\epsilon 2^{-l}$. The sum $h$ is smooth with arbitrarily small prescribed finite norms. Set $g=e^{2h}g_0$. An unmarked distance is still one. A marked distance strictly exceeds one, since any minimizing $g$-path of length one would minimize $g_0$ as well and coincide with the original segment, whose length increased. Minimizers exist by completeness. Hence closed unit balls shatter every finite initial probe set.
+For strict classification move the witnessing site radially inward a distance $t$. Each of its finitely many included base segments shortens to first order with strictly negative derivative. The varied base geodesic is uniformly $O(t)$ from the original. Since $h$ and its gradient vanish on an unmarked segment, the perturbed and base lengths of the varied segment differ by $O(t^2)$. Exclusions persist by continuity. This proves the open-ball assertion too.
+In hyperbolic space take circles of radii $a,b>0$ in orthogonal totally geodesic two-planes, with $\cosh a\cosh b=\cosh1$. The right-triangle formula gives length one and a strictly negative first variation when the site moves inward. In the Klein model geodesics are straight chords and the circles about its origin are Euclidean circles. The private-neighborhood proof applies. Use a common compact chart for the bumps. Curvature and its derivatives depend continuously on the metric and two additional derivatives; uniform equivalence preserves completeness.\end{proof}
+\paragraph{Sampling consequence.} For a sample of size $n$, distribute equal mass over $2n$ shattered probes. The missed probes form a set cut out by a ball, giving empirical discrepancy at least $1/2$. Strict labels permit replacing the probes by disjoint smooth density bumps, using only finitely many witnessing balls at each $n$. The sampling law may depend on $n$.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

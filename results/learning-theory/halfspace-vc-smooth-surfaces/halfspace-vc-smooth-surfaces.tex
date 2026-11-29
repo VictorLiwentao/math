@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Distance comparisons can shatter arbitrarily many points on a smooth surface}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Source.} \href{https://doi.org/10.1080/01621459.2021.2011298}{Dai and L\'opez-Pintado, \emph{Tukey's Depth for Object Data}}, discuss when the comparison sets $H(a,b)=\{x:d(x,a)\le d(x,b)\}$ have finite VC dimension. Their entropy condition is a sufficient condition for a distribution-uniform rate. Our question concerns the comparison sets themselves.
+\begin{theorem}On the hyperbolic plane there are smooth complete metrics arbitrarily close to the hyperbolic metric in any specified finite derivative norm, identical to it outside a compact set, for which comparisons strictly shatter sets of unbounded size. The same is true on a flat two-torus relative to its flat metric. In contrast every compact connected real-analytic Riemannian manifold without boundary has finite comparison VC dimension.\end{theorem}
+\begin{proof}In a common relatively compact chart of the base space choose disjoint small strongly convex base disks indexed by $m$, tending to an unused point. In disk $m$ choose $m$ probes on one geodesic. For each subset $S$ choose a site on one side and its reflection across this geodesic on the other. Every probe is initially equidistant from each paired pair of sites. Choose the sites generically so that no two distinct probe-site segments have overlapping interiors along one geodesic. This requires avoiding finitely many lines, including those for the reflected configurations; lower and upper segments lie on opposite sides. In the flat torus choose a chart sufficiently small for the straight segments to be globally uniquely shortest. Within each disk intersections of two nonoverlapping segments are finite. Each segment therefore has a private interior subarc.
+For each probe and site pair choose one of its two segments to penalize, encoding the bit of $S$. On each penalized segment insert a nonnegative smooth bump in a private neighborhood, away from all other segments and inside its disk. Sum all bumps with positive amplitudes small enough that the $l$th term has norm at most $\epsilon 2^{-l}$ through order $\max(l,k+2)$. This gives a smooth $h$ on the entire surface. Under $e^{2h}g_0$ the unchanged segment retains its original distance; the other distance strictly grows, since equality would require a base minimizing segment, unique and penalized. Completeness, curvature and derivative control follow from uniform equivalence and the finite derivative bounds. Thus the shattering is strict on every disk. In particular no distribution-free empirical discrepancy tending to zero holds over the comparison class: smooth the uniform distribution on $2n$ shattered probes inside disjoint neighborhoods retaining each of the finitely many labelings and select precisely the unsampled neighborhoods.
+For the analytic assertion choose a finite system of relatively compact analytic charts covering the compact manifold, with closures inside larger charts. Parameterize the closed tangent disk bundle of a fixed radius greater than the diameter, using this finite atlas. The exponential map on the bundle is analytic by analytic dependence for the geodesic equation and completeness. In these relatively compact charts its graph, the metric norm, and their restrictions to compact chart boxes are globally subanalytic (use finitely many smaller boxes for the graph of the exponential). Squared distance is definable in the real field with restricted analytic functions: minimize $|v|^2$ over this compact bundle subject to $\exp_x(v)=y$. A minimizer exists by Hopf--Rinow. Comparisons are therefore a single finite-chart definable family. The finite-VC theorem for definable families in an o-minimal structure gives the result. The same argument gives finite VC for balls. The compactness in this step supplies a bounded domain for the analytic maps.\end{proof}
+\paragraph{Literature.} For the o-minimal VC theorem see \href{https://doi.org/10.1112/jlms/s2-45.2.377}{Laskowski, \emph{Vapnik--Chervonenkis classes of definable sets}} (equivalently, o-minimal theories have NIP). The ball classifiers studied by \href{https://arxiv.org/abs/2611.13337}{Bhusal et al.} use a radius threshold instead of a second learned site.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
