@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**104 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 347 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**105 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 350 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Path feedback arc sets and the signed 3-SAT reduction](../results/graph-theory/path-feedback-tournaments/) | [Main theorem](SolvedProblems/PathFeedbackReduction.lean) | For every signed three-literal formula with distinct variables in each clause, the constructed tournament has a path feedback arc set exactly when the formula is satisfiable. All constructed tournaments, including those from unsatisfiable formulas, have a supplied ordering of backward degree at most two. [Statement](Statements/PathFeedbackReduction.lean) | The identification of this reduction with NP-completeness uses the standard external fact that distinct-variable 3-SAT is NP-complete. Bit-level running times and that prior completeness theorem are outside the Lean declarations. |
 | [An explicit counterexample to the cyclic quadratic nonlinearity conjecture](../results/cryptography/cyclic-quadratic-nonlinearity/) | [Main theorem](SolvedProblems/CyclicWalshCertificate.lean) | For the weightwise cyclic quadratic Boolean function on 24 bits, the explicit mask 0000 (0110)⁴ 0000 has Walsh coefficient 135,184. Its linear function has Hamming distance 8,321,016, eight less than the proposed minimum distance to an affine function, which disproves the conjecture. [Statement](Statements/CyclicWalshCertificate.lean) | The uniform coefficient formula for every multiple of four from 24 onward and the asymptotic growth estimate are outside the checked statements. |
 | [Uncountable partial choice implies bounded countable choice](../results/set-theory/bounded-countable-choice/) | [Main theorem](SolvedProblems/UncountablePartialChoice.lean) | Assume each uncountable indexed family of nonempty finite sets admits a choice function on an uncountable subdomain. Every countable sequence of uniformly bounded finite sets then has countable disjoint union, and nonempty fibers admit a simultaneous choice. [Statement](Statements/UncountablePartialChoice.lean) | The question about countable choice for families with no uniform bound on fiber size is outside the statement. |
 | [Simultaneous avoidance of linear relations on an infinite clique](../results/set-theory/ramsey-progressions/) | [Main theorem](SolvedProblems/ProgressionObstructions.lean) | For arbitrary real labels on increasing pairs of natural numbers, one infinite clique avoids every translation-invariant nondegenerate three-variable linear equation from a prescribed finite list on distinct values. The van der Waerden ideal is Katětov below neither the Ramsey ideal nor the difference ideal. [Statement](Statements/ProgressionObstructions.lean) | The conditional topological application using a separate CH characterization and the Hindman-ideal question are outside the targets. |
@@ -141,7 +142,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 120 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 121 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -153,4 +154,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 119 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 120 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

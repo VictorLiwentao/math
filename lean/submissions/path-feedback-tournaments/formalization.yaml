@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Path feedback arc sets in tournaments are NP-complete
+  description: For every signed three-literal formula with distinct variables in each clause, the
+    constructed tournament has a path feedback arc set exactly when the formula is satisfiable. All
+    constructed tournaments, including those from unsatisfiable formulas, have a supplied ordering
+    of backward degree at most two.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.DM
+  msc2020:
+  - 05C20
+  - 68Q17
+sources:
+- title: Path feedback arc sets in tournaments are NP-complete
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-path-feedback-tournaments
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5bfd57866ae89644810b0d68f0476223b4918648/results/graph-theory/path-feedback-tournaments
+  relationship: formalizes
+- title: Pierre Aboulker, Guillaume Aubian and Raul Lopes
+  location: https://arxiv.org/abs/2402.10782v2
+  relationship: background
+  note: Pierre Aboulker, Guillaume Aubian and Raul Lopes (2024 path question, numbered Problem 4.4
+    in the published version)
+status:
+  scope: The manuscript's reduction establishing hardness, under its degree-two promise, with both
+    directions for arbitrary formulas and a polynomial output-size bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both orders in the path certificate are permutations of the entire vertex set. All
+    arcs pointing backward in the first order must lie along the second order. The proof establishes
+    the path-layout lemma for every finite degree-two peelable graph, the sparse-block parity theorem,
+    forcing by five guards and the six-port clause argument. The construction enumerates occurrences
+    in input order. The proved bound is polynomial in the number of variables and clauses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Decision theorem, soundness, completeness and promised ordering
+    lean: PathFeedback.Formula.reduction
+    module: SolvedProblems.PathFeedbackReduction
+    status: proved
+    note: The original signed formula is satisfiable if and only if the tournament admits the spanning
+      path certificate. A degree-two ordering exists for every output.
+  - source: Size of the reduction
+    lean: PathFeedback.Formula.size_bound
+    module: SolvedProblems.PathFeedbackReduction
+    status: proved
+    note: For n variables and m clauses the explicit tournament has at most 2n(18m+5)+5n vertices.
+  - source: Linear forests and path feedback sets
+    lean: PathFeedback.path_layout
+    module: SolvedProblems.PathFeedbackReduction
+    status: proved
+    note: Every finite graph of degree at most two in which each nonempty vertex subset has an endpoint
+      admits a spanning ordering along which all edges are consecutive.

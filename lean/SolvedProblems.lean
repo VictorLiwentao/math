@@ -136,3 +136,4 @@ public import SolvedProblems.TupleTargets
 public import SolvedProblems.ProgressionObstructions
 public import SolvedProblems.UncountablePartialChoice
 public import SolvedProblems.CyclicWalshCertificate
+public import SolvedProblems.PathFeedbackReduction
