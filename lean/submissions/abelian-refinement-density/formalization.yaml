@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: Relative densities of abelian compression dictionaries
+  description: For every dimension n ≥ 1, κ ≥ 1 and q ≥ 16κ², the base-q² dictionary has polynomially
+    vanishing density inside the base-q dictionary, including prefixes ending inside a raw-length
+    tie. The deepest compatible index eventually identifies each positive-density partial enumeration.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.CO
+  msc2020:
+  - 68Q32
+  - 05A16
+sources:
+- title: Relative densities of abelian compression dictionaries
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-abelian-refinement-density
+  location: https://github.com/VictorLiwentao/solved-problems/tree/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/abelian-refinement-density
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2606.14688v1
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao (§5, open problem 2)
+status:
+  scope: Uses the concrete sum of base-q digits of each natural vector and its raw coordinate sum.
+    The known-target generator on target ranks has a finite-prefix half-coverage inequality for any
+    finite initial history, and claims every point outside that history that is never enumerated.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof counts all digits by finite product exponential tilting and a two-sided concentration
+    estimate. It proves an upper bound at radius R against the fine count at radius R−1, so any tie-breaking
+    order is allowed. Positive density is tested on completed raw balls, a weaker sufficient hypothesis
+    for identification than testing every ordered prefix.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main counting theorem
+    lean: AbelianDensity.power_saving
+    module: SolvedProblems.AbelianRefinement
+    status: proved
+    note: The full coarse count through R times a positive power of R is bounded by a constant times
+      the fine count strictly below R.
+  - source: Ordered prefixes
+    lean: AbelianDensity.prefix_saving
+    module: SolvedProblems.AbelianRefinement
+    status: proved
+    note: The same polynomial bound holds through any subset of the final raw-length tie.
+  - source: Identification
+    lean: AbelianDensity.identifies
+    module: SolvedProblems.AbelianRefinement
+    status: proved
+    note: The deepest compatible squaring-chain index eventually equals the true index on every positive-density
+      partial text.
+  - source: Generator density
+    lean: AbelianDensity.greedy_half
+    module: SolvedProblems.AbelianRefinement
+    status: proved
+    note: With any finite seed, the number of generated ranks through each prefix is at least half
+      its size up to an explicit additive constant.
+  - source: Missing ranks
+    lean: AbelianDensity.greedy_covers
+    module: SolvedProblems.AbelianRefinement
+    status: proved
+    note: Every rank outside the initial finite history that never appears on the text is generated.
