@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Finite symmetries of binary relations on amorphous sets
+  description: On any infinite set all of whose subsets are finite or cofinite, every finite unary
+    and binary relational language admits a common nonidentity involutive automorphism fixing any
+    prescribed finite set and moving only finitely many points. A second theorem proves the same phenomenon
+    for internal structures on any amorphous finite-point-support action.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E25
+  - 03C50
+sources:
+- title: Finite symmetries of binary relations on amorphous sets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-amorphous-binary-symmetries
+  location: https://github.com/VictorLiwentao/solved-problems/tree/2b368e7e8473e0543a376d30412fc9ed3783f7a9/results/set-theory/amorphous-binary-symmetries
+  relationship: formalizes
+- title: Paul Howard and Eleftherios Tachtsis
+  location: https://doi.org/10.4064/fm960-12-2015
+  relationship: background
+  note: Paul Howard and Eleftherios Tachtsis (§6, Problem 3)
+status:
+  scope: The complete theorem in Sections 1 and 2, including named parameters, both arities, and finite
+    movement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The intrinsic proof uses the literal finite-or-cofinite condition for all subsets.
+    Infinite images in the naturals are split using their increasing natural-number enumeration. The
+    proof tests membership in the inverse images and never selects one representative from each fiber.
+    Graph balls are finite by finite induction. The component type is the least natural code among
+    all finite enumerations, with a single finite enumeration of the exceptional parameters fixed
+    for the argument. Two equal codes yield one isomorphism of finite components. The global permutation
+    uses precisely that isomorphism, its inverse and the identity elsewhere. The separate nominal
+    theorem uses external ground choice and produces an internally supported automorphism without
+    requiring that permutation to belong to the ambient group.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Howard–Tachtsis Problem 3
+    lean: AmorphousFiniteModel.AmorphousSymmetries.finite_language_amorphous
+    module: SolvedProblems.BinaryRelationsOnAmorphousSets
+    status: proved
+    note: Every finite unary/binary language on an amorphous carrier has a common nonidentity involutive
+      automorphism with finite moved set and any prescribed finite set of fixed points.
+  - source: Internal action version
+    lean: AmorphousFiniteModel.AmorphousSymmetries.finite_language
+    module: SolvedProblems.BinaryRelationsOnAmorphousSets
+    status: proved
+    note: In any finite-point-support interpretation with amorphous atoms, all supported unary/binary
+      structures have such an internally supported automorphism.
+  - source: Choice-free duplicate-component extraction
+    lean: AmorphousFiniteModel.AmorphousSymmetries.duplicate
+    module: SolvedProblems.BinaryRelationsOnAmorphousSets
+    status: proved
+    note: Finite labelled component structures with the same least natural presentation code are explicitly
+      isomorphic, and two such components can be selected off any prescribed finite set.
