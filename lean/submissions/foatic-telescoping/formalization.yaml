@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Telescoping certificates for Foatic permutation actions
+  description: Every nonempty finite permutation satisfies all thirteen pointwise certificate identities
+    in Mao’s Table 4. Summing a certificate along a closed orbit gives its predicted average.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+  - 05A19
+sources:
+- title: Telescoping certificates for Foatic permutation actions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-foatic-telescoping
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/permutation-patterns/foatic-telescoping
+  relationship: formalizes
+- title: Peter Mao
+  location: https://arxiv.org/abs/2610.40882
+  relationship: background
+  note: Peter Mao (Section 7, Table 4)
+status:
+  scope: All nine endpoint-imbalance rows, both excedance rows with the additive constant equal to
+    the permutation length, and both record rows. The Foata transformation is a proved bijection on
+    ordinary finite permutations. The closed-orbit corollary holds for every positive period, and
+    its sum form also covers period zero.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The words are actual permutations of Fin (n+1). A word starts a cycle at each new prefix
+    maximum and closes its final cycle at the maximum letter. A surjectivity argument and backwards
+    recovery from a suffix prove that undoing parentheses is bijective, yielding the actual Foata
+    action. Strict downward arrows correspond to adjacent descents; reverse-complementation reverses
+    and reflects them. This also gives an independent proof of the right-to-left-minima identity used
+    by Mao. Finite record and exceedance statistics count entries directly; the one-cycle flag rules
+    out every proper nonempty forward-invariant subset.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Mao’s Table 4, rows 1–9
+    lean: Foatic.endpoint_certificates
+    module: SolvedProblems.FoaticActions
+    status: proved
+    note: All nine specified endpoint certificates on every finite nonempty permutation.
+  - source: Mao’s Table 4, rows 10–11
+    lean: Foatic.excedance_certificates
+    module: SolvedProblems.FoaticActions
+    status: proved
+    note: Both weak-plus-strict excedance identities with the original constant.
+  - source: Mao’s Table 4, rows 12–13
+    lean: Foatic.record_certificates
+    module: SolvedProblems.FoaticActions
+    status: proved
+    note: Both record certificates on every finite nonempty permutation.
+  - source: Telescoping around an orbit
+    lean: Foatic.closed_orbit_sum
+    module: SolvedProblems.FoaticActions
+    status: proved
+    note: Each certificate yields an orbit sum equal to the length times its constant.
+  - source: Fundamental bijection
+    lean: Foatic.F_graph
+    module: SolvedProblems.FoaticActions
+    status: proved
+    note: Every permutation's Foata word satisfies the canonical cycle notation rule.
