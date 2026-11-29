@@ -120,3 +120,4 @@ public import SolvedProblems.TracePalettes
 public import SolvedProblems.MixedCaterpillars
 public import SolvedProblems.TentActivation
 public import SolvedProblems.ChromaticSquareSeparation
+public import SolvedProblems.FairDecoratedOrders

@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Forbidden subposets for fair series-parallel orders
+  description: Every finite nonempty edge-decorated poset is fair series-parallel exactly when it
+    has no induced N and no two differently colored covers with a common top or a common bottom. The
+    proof includes the underlying series-parallel decomposition theorem.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05C75
+sources:
+- title: Forbidden subposets for fair series-parallel orders
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fair-series-parallel-obstructions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/fair-series-parallel-obstructions
+  relationship: formalizes
+- title: Doriann Albertin, Jean-Christophe Aval and Hugo Mlodecki
+  location: https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p341.pdf
+  relationship: background
+  note: Doriann Albertin, Jean-Christophe Aval and Hugo Mlodecki (Remark 4.2)
+status:
+  scope: Albertin–Aval–Mlodecki, Remark 4.2, with the manuscript’s induced-order and convex-cover
+    containment conventions. Both implications hold for every finite nonempty decorated poset.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: V is a finite Mathlib partial order. Cover is the immediate relation in the finite
+    induced subset, defined by absence of intermediates. The two edge colors are read only on these
+    covers. The inductive construction begins at singletons and uses disjoint sums and ordinal sums
+    with monochromatic new covers. The four-vertex N predicate specifies its three strict comparisons
+    and three incomparabilities, forcing distinct vertices. The proof derives decomposition of N-free
+    orders, convex inheritance, and monochromaticity of the complete bipartite interface.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: FairOrder.forbidden_subposets
+    module: SolvedProblems.FairDecoratedOrders
+    status: proved
+    note: The recursive fair series-parallel predicate is exactly equivalent to the three forbidden
+      tests.
+  - source: Induced-N-free decomposition
+    lean: FairOrder.decomposition
+    module: SolvedProblems.FairDecoratedOrders
+    status: proved
+    note: Every induced-N-free finite order of size at least two has a nontrivial parallel or ordinal
+      decomposition.
+  - source: Monochromatic join interface
+    lean: FairOrder.construct_color
+    module: SolvedProblems.FairDecoratedOrders
+    status: proved
+    note: Across such a split, the absence of mixed cover forks implies all new cover edges share
+      one color.
