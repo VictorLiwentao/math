@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Universal Schur coefficients of chromatic symmetric functions
+  description: For every non-hook partition λ, a connected complete multipartite graph on exactly
+    |λ| vertices has strictly negative coefficient at Schur shape λ in its chromatic symmetric function.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+  - 05C15
+sources:
+- title: Universal Schur coefficients of chromatic symmetric functions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-universal-schur-coefficients
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/universal-schur-coefficients
+  relationship: formalizes
+- title: Noah Kravitz
+  location: https://doi.org/10.1007/s00026-026-00855-5
+  relationship: background
+  note: Noah Kravitz (Section 1.2, final paragraph)
+status:
+  scope: The first assertion of the manuscript’s main theorem, covering all non-hook shapes and giving
+    literal finite simple graphs with a verified vertex count, connectivity, and strictly negative
+    prescribed coefficient.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A partition is a positive weakly decreasing list; its second part being at least two
+    is the non-hook condition. The coefficient is defined by finite-variable Vandermonde alternant
+    extraction, as the signed sum over permutations of the number of actual proper colorings with
+    each required exponent. Specializing to the length of the prescribed shape suffices for that coefficient.
+    The proof transfers one box between adjacent rows at a minimum gap, proves by rearrangement that
+    every nonempty contributing permutation is a transposition, and constructs a contributing coloring.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, connected negative witnesses
+    lean: SchurWitness.prescribed_graph
+    module: SolvedProblems.MultipartiteSchur
+    status: proved
+    note: Every non-hook partition has a connected complete multipartite witness of the prescribed
+      order whose chromatic symmetric function has strictly negative coefficient at that shape.
+  - source: Prescribed adjacent transfer
+    lean: SchurWitness.multipartite_negative
+    module: SolvedProblems.MultipartiteSchur
+    status: proved
+    note: Moving one box at any minimum eligible adjacent gap produces a graph with strictly negative
+      coefficient.
+  - source: Vandermonde signs
+    lean: SchurWitness.negative_sign
+    module: SolvedProblems.MultipartiteSchur
+    status: proved
+    note: Every permutation compatible with the transferred color multiplicities has sign -1.

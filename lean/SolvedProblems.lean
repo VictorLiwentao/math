@@ -148,3 +148,4 @@ public import SolvedProblems.WeightwiseCorrector
 public import SolvedProblems.FiniteColorRecords
 public import SolvedProblems.DisclosureConverse
 public import SolvedProblems.OppositeReLUPairs
+public import SolvedProblems.MultipartiteSchur
