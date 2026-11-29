@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Clique-cover degeneracy of map graphs on surfaces
+  description: Every nonempty induced subgraph of a map graph drawn in Euler genus at most g has a
+    vertex whose neighborhood is covered by at most 12 + floor(sqrt(12g)) cliques. For every g ≥ 1
+    an orientable map graph requires at least floor(sqrt(g)) cliques.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C10
+  - 05C69
+sources:
+- title: Clique-cover degeneracy of map graphs on surfaces
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-surface-map-cliques
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/graph-theory/surface-map-cliques
+  relationship: formalizes
+- title: Clément Dallard, Martin Milanič, Andrea Munaro and Shizhou Yang
+  location: https://arxiv.org/abs/2506.12424
+  relationship: background
+  note: Clément Dallard, Martin Milanič, Andrea Munaro and Shizhou Yang (Q7.3)
+status:
+  scope: Both inequalities in the paper’s main theorem and its answer to Question 7.3 on the dependence
+    of clique-cover degeneracy on Euler genus.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The upper bound uses an edge-paired polygon cellulation with connected vertex links.
+    Opposite face sides may traverse an edge in the same direction, allowing nonorientable surfaces.
+    A selectable subset of cellular edges permits disconnected and noncellular witnesses. The genus
+    allowance is computed from the vertex, edge and face counts; the Euler sparsity inequalities,
+    mod-two boundary identity and counting argument are proved. The lower construction uses an orientable
+    ribbon map of the subdivided complete bipartite graph, with genus computed from rotation-system
+    face cycles. Both inequalities use the same induced-neighborhood clique-cover definition.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, upper bound
+    lean: SurfaceChains.polygon_map_upper
+    module: SolvedProblems.SurfacePolygons
+    status: proved
+    note: For every genus-g polygonal surface drawing, every induced nation subgraph admits a vertex
+      with neighborhood cover size at most 12 + floor(sqrt(12g)).
+  - source: Main theorem, lower bound
+    lean: SurfaceMap.genus_lower
+    module: SolvedProblems.SurfacePolygons
+    status: proved
+    note: In every positive genus allowance g there is a connected orientable map graph with clique-cover
+      degeneracy at least floor(sqrt(g)).

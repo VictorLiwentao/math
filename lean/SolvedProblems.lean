@@ -161,3 +161,4 @@ public import SolvedProblems.SphericalEnergyCorrection
 public import SolvedProblems.LabelledPrimes
 public import SolvedProblems.TriviaAllowance
 public import SolvedProblems.BinaryRelationsOnAmorphousSets
+public import SolvedProblems.SurfacePolygons
