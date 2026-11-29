@@ -164,5 +164,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [intersection-resistance-separation](intersection-resistance-separation/comparator.json) | 3 | 13,789 | `aa53c31f3688ce3f179b55568d1f0fe89c93266d7bf35b7d3c34d69ee323ae55` |
 | [foatic-telescoping](foatic-telescoping/comparator.json) | 5 | 5,545 | `ab0474b0834cbc75d55fdaa9cd03540914853ef1239b3ecce222be07648f7c48` |
 | [effective-contrastive-witnesses-sharp](effective-contrastive-witnesses-sharp/comparator.json) | 5 | 6,322 | `3192ab03dd6a2a6c64022592ddf19ddf3205d9c15ed135c1c555d54fe7ef946f` |
+| [total-variation-representation](total-variation-representation/comparator.json) | 3 | 16,946 | `9d321273b5c418ed1f3244dbe5e2d5519da28604a1757045c19dc4163f47f3a1` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

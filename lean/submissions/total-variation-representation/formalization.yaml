@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Total variation in representative language generation
+  description: For a countable collection of infinite languages on a countable domain with a countable
+    partition, generation in the limit with total-variation accuracy at every nonempty history for
+    every positive tolerance is equivalent to each language having only finitely many points in its
+    finite partition cells.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  msc2020:
+  - 68Q32
+  - 60B10
+sources:
+- title: Total variation in representative language generation
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-total-variation-representation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/total-variation-representation
+  relationship: formalizes
+- title: Charlotte Peale, Vinod Raman and Omer Reingold
+  location: https://proceedings.mlr.press/v267/peale25a.html
+  relationship: background
+  note: Charlotte Peale, Vinod Raman and Omer Reingold (discussion of alternative distances)
+status:
+  scope: Both directions of the manuscript’s characterization, including an exhaustive adversarial
+    enumeration with arbitrarily late prefixes whose unavailable cells carry more than half of the
+    empirical mass.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Laws are actual probability measures on the naturals. The error tests all sets of partition
+    labels, the event definition of total variation. Empirical mass counts distinct points. The rule
+    receives ordered finite histories and eventual support is on unseen points of the target. Countable
+    target collections and labels are indexed by naturals, permitting repetitions and empty labels.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: PartitionVariation.characterization
+    module: SolvedProblems.PartitionVariation
+    status: proved
+    note: Representative generation at every positive tolerance holds exactly under targetwise finiteness
+      of the exceptional set.
+  - source: Converse
+    lean: PartitionVariation.obstructing_text
+    module: SolvedProblems.PartitionVariation
+    status: proved
+    note: A single exhaustive text has arbitrarily late positive prefixes whose inaccessible cells
+      hold more than one half of the empirical mass.
+  - source: Sufficient approximation
+    lean: PartitionVariation.local_law
+    module: SolvedProblems.PartitionVariation
+    status: proved
+    note: A probability law supported on unseen target points has error at most the number of exceptional
+      points divided by the number of distinct observations.
