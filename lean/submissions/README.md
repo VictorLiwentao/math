@@ -227,8 +227,11 @@ The pinned Palomar verifier sets a limit of 1,000 lines and 100 KiB per challeng
 | [finite-automata-generation-complexity](finite-automata-generation-complexity/comparator.json) | 1,278 | 54,645 |
 | [frucht-and-weak-antifoundation-implication](frucht-and-weak-antifoundation-implication/comparator.json) | 1,700 | 78,047 |
 | [joint-distance-forest-counts-classification](joint-distance-forest-counts-classification/comparator.json) | 2,064 | 93,925 |
+| [lehmer-rotation-patterns](lehmer-rotation-patterns/comparator.json) | 2,421 | 99,113 |
 | [orientation-deck](orientation-deck/comparator.json) | 1,629 | 67,841 |
 | [parking-excedances](parking-excedances/comparator.json) | 1,107 | 147,820 |
 | [private-list-learning-on-products](private-list-learning-on-products/comparator.json) | 1,476 | 70,548 |
 | [projective-amorphous-powers-equivalence](projective-amorphous-powers-equivalence/comparator.json) | 3,201 | 155,902 |
+| [random-graph-independence-roots](random-graph-independence-roots/comparator.json) | 1,203 | 65,373 |
 | [shortest-path-homomorphisms](shortest-path-homomorphisms/comparator.json) | 2,198 | 100,913 |
+| [type-d-interlacing](type-d-interlacing/comparator.json) | 1,914 | 99,594 |
