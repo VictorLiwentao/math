@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Equal power-sum coordinates beyond symmetric functions
+  description: In every degree at least five, two explicit rational coefficients on two-part compositions
+    give identical type I and type II quasisymmetric power-sum expansions of a nonsymmetric function.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+sources:
+- title: Equal power-sum coordinates beyond symmetric functions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-coincident-power-sums
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/coincident-power-sums
+  relationship: formalizes
+- title: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara
+  location: https://doi.org/10.5802/alco.273
+  relationship: background
+  note: Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara (Section 5.2)
+status:
+  scope: The negative answer to Aval, Djenabou and McNamara, Section 5.2, with explicit nonsymmetric
+    witnesses in every degree at least five.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The monomial-coordinate function indexes exponents of occupied variables in increasing
+    variable order. Its values on nonpositive or empty indices vanish for these homogeneous witnesses.
+    Symmetry means invariance under permutation of the parts. The two unnormalized bases are expanded
+    using their two-part coarsening formulas, including the distinct merged-block denominators. For
+    degree k+5 the witness uses the compositions (1,k+4) and (2,k+3).
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main counterexample and unbounded family
+    lean: CoincidentPowerSums.counterexample_every_degree
+    module: SolvedProblems.CoincidentPowerSums
+    status: proved
+    note: For every degree n ≥ 5 the same power-sum coordinates give the same nonsymmetric monomial
+      expansion in both bases.
+  - source: Two-part coarsening formulas
+    lean: CoincidentPowerSums.equal_coordinates
+    module: SolvedProblems.CoincidentPowerSums
+    status: proved
+    note: All monomial coordinates of the two specified expansions agree.
+  - source: Reversal test
+    lean: CoincidentPowerSums.not_symmetric
+    module: SolvedProblems.CoincidentPowerSums
+    status: proved
+    note: Swapping the two parts in (1,k+4) changes its coefficient.
