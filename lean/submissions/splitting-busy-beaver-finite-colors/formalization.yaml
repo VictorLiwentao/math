@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Splitting the Busy Beaver runtime
+  description: In every effective universal programming system with computable bounded simulation,
+    some class of any total computable finite coloring has a many-one complete halting problem. Every
+    pointwise upper bound on that color’s runtime record computes the full halting problem. The result
+    is also instantiated for Mathlib’s universal program interpreter.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.CC
+  msc2020:
+  - 03D25
+  - 03D28
+sources:
+- title: Splitting the Busy Beaver runtime
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-splitting-busy-beaver
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/computability/splitting-busy-beaver
+  relationship: formalizes
+- title: Toby Ord
+  location: https://scottaaronson.blog/?p=4916#comment-1851063
+  relationship: background
+  note: Toby Ord (original question). Scott Aaronson gave the upper-bound formulation in the same
+    discussion
+status:
+  scope: The complete finite-color nonsplittability theorem in the final section of the manuscript,
+    including oracle recovery from every upper bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The general theorem uses the standard effective machine interface stated in the manuscript:
+    an ordinary many-one compiler from universal halting, computable bounded simulation monotone in
+    time, and a computable size measure. The conclusion is proved from that interface via Mathlib’s
+    parameterized recursion theorem. The concrete interpreter instance uses Mathlib’s bounded universal
+    partial-recursive evaluation; the manuscript’s particular binary transition-table compiler is
+    not separately constructed. A bound applies to every halted input of a color at every size at
+    least its own, exactly the pointwise record bound.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Why a finite colour cannot always be read before running
+    lean: HaltingColors.finite_color_obstruction
+    module: SolvedProblems.FiniteColorRecords
+    status: proved
+    note: For every effective universal machine system and total computable finite coloring, some
+      single color is many-one complete and every bound on its runtime record computes halting.
+  - source: Concrete universal machine instance
+    lean: HaltingColors.universal_records
+    module: SolvedProblems.FiniteColorRecords
+    status: proved
+    note: The conclusion applied to Mathlib’s universal interpreter, with any computable size measure.
+  - source: Lachlan nonsplittability
+    lean: HaltingColors.nonsplittability
+    module: SolvedProblems.FiniteColorRecords
+    status: proved
+    note: The elementary recursion-theorem proof applies to every set to which universal halting many-one
+      reduces.

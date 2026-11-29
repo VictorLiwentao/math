@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**113 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The comparator checks 378 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**114 of 226 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 381 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -136,7 +136,7 @@
 | [Last-guess identification](../results/learning-theory/last-guess-identification/) | [Main theorem](SolvedProblems/LastGuess.lean) | [`LastGuess.oneBitSeparation`](SolvedProblems/LastGuess.lean) proves the deterministic impossibility on repetition-free texts and exact identification with one extra bit on arbitrary texts. It uses `propext`, `Classical.choice`, and `Quot.sound`. The singleton telltale theorem in the same module uses no axioms. | Deterministic main theorem complete. The randomized bound and the classification of nested families remain open formalization tasks. |
 | [Oracle-free sound coverage](../results/learning-theory/oracle-free-sound-coverage/) | [Main theorem](SolvedProblems/SoundCoverage.lean) | [`SoundCoverage.finiteWitnessCriterion`](SolvedProblems/SoundCoverage.lean) proves both directions of the finite-witness characterization for a countable family. The [definitions](SolvedProblems/SoundCoverageModel.lean) quantify over every full positive enumeration and allow arbitrary history-dependent learners. The proof uses `propext`, `Classical.choice`, and `Quot.sound`. | Complete. The theorem also applies to nonempty finite targets. |
 | [Parking-function polynomial](../results/algebraic-combinatorics/parking-excedances/) | [Partial](SolvedProblems/ParkingExcedances.lean) | [`ParkingExcedances.signedCertificate`](SolvedProblems/ParkingExcedances.lean) proves the exact signed integer identity and strict negativity for the three printed values, with no hypotheses or axioms. | Derive the values from the polynomial and its derivatives, then apply the Laguerre inequality to prove the nonreal-root conclusion. |
-| [Splitting the Busy Beaver runtime](../results/computability/splitting-busy-beaver/) | [Partial](SolvedProblems/RuntimeRecords.lean) | [`BusyBeaver.record_split`](SolvedProblems/RuntimeRecords.lean) proves the maximum identity for any finite list, natural-valued runtime function, and Boolean colouring. Either colour class can be empty. The proof uses `propext` and `Quot.sound`. | Instantiate the table with the halting machines at each state bound and formalize the splitting construction and its computability properties. |
+| [Why finite computable syntax colors cannot split the Busy Beaver record](../results/computability/splitting-busy-beaver/) | [Main theorem](SolvedProblems/FiniteColorRecords.lean) | In every effective universal programming system with computable bounded simulation, some class of any total computable finite coloring has a many-one complete halting problem. Every pointwise upper bound on that color’s runtime record computes the full halting problem. The result is also instantiated for Mathlib’s universal program interpreter. [Statement](Statements/FiniteColorRecords.lean) | The construction of the countably infinite partial computable coloring of binary transition tables, its high incomplete degrees and the exact upper-bound reducibility lattice are separate. |
 
 ## Reproduce the checks
 
@@ -150,7 +150,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 129 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 130 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -162,4 +162,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 128 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 129 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
