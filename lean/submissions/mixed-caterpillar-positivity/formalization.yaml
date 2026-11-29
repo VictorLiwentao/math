@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: A descent-preserving injection for mixed caterpillar inequalities
+  description: For every finite nonempty labeled side poset whose largest label is maximal, the mixed-caterpillar
+    comparison holds coefficient by coefficient in the fundamental basis. The proof constructs an
+    injective descent-preserving transformation of linear extensions.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+  - 06A07
+sources:
+- title: A descent-preserving injection for mixed caterpillar inequalities
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-mixed-caterpillar-positivity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/mixed-caterpillar-positivity
+  relationship: formalizes
+- title: Nathan R. T. Lesnevich and Peter R. W. McNamara
+  location: https://arxiv.org/abs/2006.10087
+  relationship: background
+  note: Nathan R. T. Lesnevich and Peter R. W. McNamara (Section 7(3), equation (7.4))
+status:
+  scope: Lesnevich–McNamara Section 7(3), equation (7.4), and the generalization to every nonempty
+    side poset with maximal largest label.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Side labels run from 0 through k. An extension is a permutation with no reversed strict-order
+    pair. A source extension is uniquely the side word split at u, followed by m and r. A target extension
+    is uniquely the side word split at u and m, followed by r. The natural cardinal inequalities count
+    the fundamental coefficients by the standard linear-extension descent expansion. The Boolean list
+    of descents has a common initial false entry from the zero sentinel. The recovery map inverts
+    both image cases; the theorem uses only maximality of the largest label and therefore applies
+    in particular to every labeled poset with the stated hypotheses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: MixedCaterpillars.fundamental_positive
+    module: SolvedProblems.MixedCaterpillars
+    status: proved
+    note: Every descent fiber in the source poset has cardinality at most that of the corresponding
+      target fiber.
+  - source: Proof, descent-preserving injection
+    lean: MixedCaterpillars.witness
+    module: SolvedProblems.MixedCaterpillars
+    status: proved
+    note: Every source extension admits a target with identical descent set and a common recovery
+      map that recovers the source.

@@ -117,3 +117,4 @@ public import SolvedProblems.CappedRefinement
 public import SolvedProblems.JointSubtrees
 public import SolvedProblems.AgnosticCompactness
 public import SolvedProblems.TracePalettes
+public import SolvedProblems.MixedCaterpillars

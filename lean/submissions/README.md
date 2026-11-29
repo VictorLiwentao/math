@@ -138,5 +138,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [subtree-joint-invariant](subtree-joint-invariant/comparator.json) | 2 | 6,171 | `9c734771e66ea64a39f6cb7e8eef8a2438739c84b19d3cf4240f2c3bad79f2a0` |
 | [agnostic-compactness-gap](agnostic-compactness-gap/comparator.json) | 3 | 47,237 | `2c80f367f4d73073f0f9433924e15f72eea477589c8f38ad439748cff7857a34` |
 | [distinguishable-trace-palettes](distinguishable-trace-palettes/comparator.json) | 2 | 7,189 | `56fe55819dec29eb722278413bb3015a9c85bd2d38c60f10b018ff1a1c78e973` |
+| [mixed-caterpillar-positivity](mixed-caterpillar-positivity/comparator.json) | 2 | 6,733 | `14679689393f7ebe21580310f3a3d2882fbc41dcdf1a664a9eb53b4a50b09d05` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
