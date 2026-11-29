@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Equal-length Tamari orbits with unequal down-degree totals
+  description: On the ν-Tamari lattice with ν=EN³E³NEN, there are two distinct rowmotion orbits of
+    length 22 whose down-degree sums are 45 and 46. The same pair of orbit statistics occurs for all
+    eight permitted alternative increment vectors on this path.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 06A07
+  - 05A19
+sources:
+- title: Equal-length Tamari orbits with unequal down-degree totals
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-tamari-orbit-homometry
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/lattice-paths/tamari-orbit-homometry
+  relationship: formalizes
+- title: Colin Defant and James Lin
+  location: https://arxiv.org/abs/2208.10464
+  relationship: background
+  note: Colin Defant and James Lin (Conjecture 10.2) · Sen-Peng Eu, Vei-Cheng Hioe and Yi-Lin Lee,
+    2026 (Conjecture 5.1, homometry assertion)
+status:
+  scope: The ordinary Tamari homometry counterexample and its strengthening to every allowed alternative
+    increment vector for this border.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Lean construction starts with all admissible words of the specified border and
+    generates the upward covers by first-return valley rotations. It builds principal ideals from
+    the predecessor relation in a verified topological ordering. Each edge label is the least element
+    of the larger principal ideal outside the smaller one, with leastness checked against the upper
+    ideals. Rowmotion matches upward and downward label sets uniquely. Two lists must have distinct
+    states, wrap to their starting state and accumulate the stated predecessor counts. Numerals in
+    certificate tables are individually checked against these definitions by the kernel.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Defant–Lin Conjecture 10.2
+    lean: TamariHomometry.ordinary_counterexample
+    module: SolvedProblems.TamariHomometry
+    status: proved
+    note: The ordinary increment vector yields two genuine length-22 rowmotion cycles with down-degree
+      sums 45 and 46.
+  - source: Alternative increments on the same border
+    lean: TamariHomometry.all_increments
+    module: SolvedProblems.TamariHomometry
+    status: proved
+    note: The two orbit statistics occur for every admissible vector [0,0,a,b,0], where a≤3 and b≤1.

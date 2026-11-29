@@ -13,7 +13,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 <!-- BEGIN GENERATED RESULTS -->
 
-**216 drafts** across **11 fields** · **75** with a main theorem in Lean · **12** with partial Lean coverage · **137** with a Python check
+**216 drafts** across **11 fields** · **76** with a main theorem in Lean · **12** with partial Lean coverage · **137** with a Python check
 
 [Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory) · [Metric geometry](#metric-geometry)
 
@@ -211,7 +211,7 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 
 | Problem | Lean | Problem | Lean |
 | :--- | :---: | :--- | :---: |
-| **65** · [Equal-length Tamari orbits with different totals](results/lattice-paths/tamari-orbit-homometry/README.md)<br>[Colin Defant and James Lin, 2022](https://arxiv.org/abs/2208.10464) · [PDF](results/lattice-paths/tamari-orbit-homometry/tamari-orbit-homometry.pdf) · [Check](results/lattice-paths/tamari-orbit-homometry/verify.py) | — | **41** · [Peaks in Fuss–Dyck paths](results/lattice-paths/fuss-dyck-peaks/README.md)<br>[Per Alexandersson, 2023](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjFussCatalanNNE) · [PDF](results/lattice-paths/fuss-dyck-peaks/fuss-dyck-peaks.pdf) · [Check](results/lattice-paths/fuss-dyck-peaks/verify.py) | [✓ Main](lean/SolvedProblems/FussDyck.lean) |
+| **65** · [Equal-length Tamari orbits with different totals](results/lattice-paths/tamari-orbit-homometry/README.md)<br>[Colin Defant and James Lin, 2022](https://arxiv.org/abs/2208.10464) · [PDF](results/lattice-paths/tamari-orbit-homometry/tamari-orbit-homometry.pdf) · [Check](results/lattice-paths/tamari-orbit-homometry/verify.py) | [✓ Main](lean/SolvedProblems/TamariHomometry.lean) | **41** · [Peaks in Fuss–Dyck paths](results/lattice-paths/fuss-dyck-peaks/README.md)<br>[Per Alexandersson, 2023](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjFussCatalanNNE) · [PDF](results/lattice-paths/fuss-dyck-peaks/fuss-dyck-peaks.pdf) · [Check](results/lattice-paths/fuss-dyck-peaks/verify.py) | [✓ Main](lean/SolvedProblems/FussDyck.lean) |
 | **43** · [Runs and returns in rational Dyck paths](results/lattice-paths/rational-dyck-run-return/README.md)<br>[Dai, Fu and Qiu, 2025](https://arxiv.org/abs/2503.20155) · [PDF](results/lattice-paths/rational-dyck-run-return/rational-dyck-run-return.pdf) · [Check](results/lattice-paths/rational-dyck-run-return/verify.py) | [✓ Main](lean/SolvedProblems/RationalReturns.lean) |  |  |
 
 [Read the lattice paths result summaries](results/lattice-paths/README.md) · [Back to the archive](#problem-archive)

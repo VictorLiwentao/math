@@ -107,3 +107,4 @@ public import SolvedProblems.CoincidentPowerSums
 public import SolvedProblems.MetricPointOracle
 public import SolvedProblems.LatinIdealPSM
 public import SolvedProblems.VanishingNoise
+public import SolvedProblems.TamariHomometry
