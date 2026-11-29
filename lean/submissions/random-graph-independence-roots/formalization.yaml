@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Right-half-plane independence roots of random graphs
+  description: For every constant edge probability 0 < p < 1 in the independent-edge graph G(n,p),
+    the limit superior of the probability that the independence polynomial has a root with strictly
+    positive real part is at least 1 − exp(−(1−p)²). For uniformly sampled labelled graphs, the limit
+    superior of the actual fraction exceeds 22%.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05C80
+  - 26C10
+sources:
+- title: Right-half-plane independence roots of random graphs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-random-graph-independence-roots
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/graph-theory/random-graph-independence-roots
+  relationship: formalizes
+- title: Jason I. Brown and Ben Cameron
+  location: https://arxiv.org/abs/1802.02478v1
+  relationship: background
+  note: Jason I. Brown and Ben Cameron (Problem 2). Cameron posed the narrower-sector conjecture in
+    2019
+status:
+  scope: The full principal theorem, including its uniform special case and thus a negative answer
+    to the Brown–Cameron almost-all stability question. The same roots preclude Cameron’s proposed
+    asymptotic containment in the narrower sector.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The product space has an independent Bernoulli coordinate for every unordered pair
+    of distinct vertices. The formal graph equivalence identifies the coefficients with the cardinalities
+    of mathlib’s finite independent-set families, and the root predicate evaluates that polynomial
+    over the complex numbers. The proof derives the necessary Hurwitz inequality by real and conjugate-pair
+    factorization, bounds dependent overlaps, and applies a no-hit bound and concentration inequalities
+    on a sequence with the expected number of k-sets tending to each 0 < λ < (1−p)². The uniform specialization
+    counts all simple graphs on Fin n exactly once.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem 1, main probability bound
+    lean: IndependenceRoots.right_half_plane_limsup
+    module: SolvedProblems.UniformIndependenceRoots
+    status: proved
+    note: For each fixed 0 < p < 1 the limit superior of the instability probability is at least 1
+      − exp(−(1−p)²).
+  - source: Uniform labelled graph corollary
+    lean: IndependenceRoots.uniform_twenty_two_percent
+    module: SolvedProblems.UniformIndependenceRoots
+    status: proved
+    note: The limit superior of the fraction of all labelled simple graphs whose independence polynomial
+      has a zero with positive real part exceeds 11/50.
+  - source: Identification of the uniform graph model
+    lean: IndependenceRoots.uniform_fraction
+    module: SolvedProblems.UniformIndependenceRoots
+    status: proved
+    note: At p = 1/2 the exact event probability equals the fraction computed from all labelled simple
+      graphs and their independent-set polynomials.
