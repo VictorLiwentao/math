@@ -103,3 +103,4 @@ public import SolvedProblems.LookupAffineBreakpoint
 public import SolvedProblems.AffineSwitchOptimum
 public import SolvedProblems.WidthOneFibers
 public import SolvedProblems.MemorylessThreshold
+public import SolvedProblems.CoincidentPowerSums
