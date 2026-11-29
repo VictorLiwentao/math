@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**84 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 290 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**85 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 292 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [No fixed palette distinguishes all comparable languages by prefix traces](../results/learning-theory/distinguishable-trace-palettes/) | [Main theorem](SolvedProblems/TracePalettes.lean) | For every finite palette there is a finite alphabet on which no assignment of arbitrary coloring functions to the one-letter languages distinguishes all comparable pairs. Two distinct nested, nonempty languages agree at every prefix of every word in the smaller one. [Statement](Statements/TracePalettes.lean) | The growth rate of the required palette and the weaker identification criteria are separate. |
 | [An unbounded compactness gap for agnostic transductive learning](../results/learning-theory/agnostic-compactness-gap/) | [Main theorem](SolvedProblems/AgnosticCompactness.lean) | One class of constant hypotheses on a complete metric space of diameter two has randomized minimax excess exactly one at every sample size. For m examples every finite projection has a deterministic improper predictor of excess at most √(2 log(m+1)/m)+2/m, uniformly over arbitrary labels and inputs. [Statement](Statements/AgnosticCompactness.lean) | The sharp density threshold for arbitrary classes and the separate distribution-free agnostic PAC corollary remain open in Lean. The coupling-infimum characterization of the dual transport metric is also outside the formalized statement. |
 | [Different unrooted trees with equal joint subtree polynomials](../results/graph-theory/subtree-joint-invariant/) | [Main theorem](SolvedProblems/JointSubtrees.lean) | The two explicit 23-vertex trees are nonisomorphic even after forgetting the root. Every coefficient counting nonempty connected vertex sets by internal edges, boundary edges and leaf edges agrees, including the single-edge convention. [Statement](Statements/JointSubtrees.lean) | The infinite extension by uniform leaf attachment is separate. |
 | [Capped stable refinement has no homomorphism-count characterization](../results/learning-theory/stable-refinement-counts/) | [Main theorem](SolvedProblems/CappedRefinement.lean) | For every cap of at least two, no family of ordinary homomorphism counts determines exactly the graphs identified by neighbor-color refinement with truncated counts. This holds even if every comparison is restricted to two connected finite simple graphs on the same vertex set. [Statement](Statements/CappedRefinement.lean) | The separate strengthening that uses triangle initialization and then retains every neighbor multiplicity is outside these declarations. |
@@ -122,7 +123,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 100 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 101 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -134,4 +135,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 99 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 100 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

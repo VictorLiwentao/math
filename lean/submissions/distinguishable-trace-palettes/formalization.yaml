@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: No fixed palette distinguishes all comparable languages by prefix traces
+  description: For every finite palette there is a finite alphabet on which no assignment of arbitrary
+    coloring functions to the one-letter languages distinguishes all comparable pairs. Two distinct
+    nested, nonempty languages agree at every prefix of every word in the smaller one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.CO
+  msc2020:
+  - 68Q32
+  - 05D10
+sources:
+- title: No fixed palette distinguishes all comparable languages by prefix traces
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-distinguishable-trace-palettes
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5bfd57866ae89644810b0d68f0476223b4918648/results/learning-theory/distinguishable-trace-palettes
+  relationship: formalizes
+- title: Moses Charikar, Jon Kleinberg and Chirag Pabbaraju
+  location: https://proceedings.mlr.press/v336/charikar26b.html
+  relationship: background
+  note: Moses Charikar, Jon Kleinberg and Chirag Pabbaraju (§6, lower bounds for the distinguishable
+    coloring condition)
+status:
+  scope: The main unbounded-palette theorem for unrestricted prefix-color functions, already on words
+    of length one.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The alphabet is an initial segment of the naturals. Its one-letter languages are represented
+    as actual sets of lists. An assignment can color arbitrary strings for each language. The proof
+    uses Mathlib’s Higman lemma and a free ultrafilter to recover a common monochromatic finite set
+    and then a uniform finite alphabet.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: TracePalettes.no_fixed_palette
+    module: SolvedProblems.TracePalettes
+    status: proved
+    note: A single finite alphabet defeats every assignment of prefix-coloring functions to its nonempty
+      one-letter languages.
+  - source: Bounded sequence lemma, infinite form
+    lean: TracePalettes.vector_subsequence
+    module: SolvedProblems.TracePalettes
+    status: proved
+    note: Every sequence of color vectors of successive positive lengths has an earlier vector embedded
+      in a later one with all coordinates preserved.
