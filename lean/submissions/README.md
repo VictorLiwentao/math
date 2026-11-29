@@ -183,5 +183,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [computable-trivia](computable-trivia/comparator.json) | 5 | 9,870 | `aa3f42173eb937829ad2bb07ff3c19fac6f5f16ef1fb7335adaf5116cb64bc5d` |
 | [amorphous-binary-symmetries](amorphous-binary-symmetries/comparator.json) | 3 | 7,998 | `0cd8c288455d59ddcb16cbd85fa24ac7ce64580c4b52011a4991ebea57eee1b5` |
 | [surface-map-cliques](surface-map-cliques/comparator.json) | 2 | 18,467 | `31587cfd798a06cc5ccd8ebb6700a8711f4241b0938ef0fa5ec8d62aa4302bbf` |
+| [shrinking-privacy-identification](shrinking-privacy-identification/comparator.json) | 3 | 47,026 | `397a89a08e2b4142f161aa30579726f1f4bca2477358477b05b1cba4c493e76b` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

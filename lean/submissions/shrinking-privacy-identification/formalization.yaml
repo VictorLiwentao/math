@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: How small can the privacy budget be for language identification?
+  description: For any diverging sublinear exponent r and positive public budgets ε, every countable
+    language family admits a proper, pure ε-differentially private learner with distribution-dependent
+    expected excess loss at most C exp(−c r) exactly when nε/r tends to infinity. One fixed countable
+    threshold family witnesses necessity.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.ST
+  msc2020:
+  - 68Q32
+  - 62F12
+sources:
+- title: How small can the privacy budget be for language identification?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-shrinking-privacy-identification
+  location: https://github.com/VictorLiwentao/solved-problems/tree/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/shrinking-privacy-identification
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2604.07238v2
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao (Appendix H.1, question 3)
+status:
+  scope: Both directions of the universal-rate equivalence, with a single learner per class and budget
+    schedule, all countable input distributions with an attained optimum, an actual iid sample, and
+    distribution-dependent constants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The upper construction uses a finite exponential mechanism with a deterministic index
+    penalty; its privacy and iid exponential-moment bounds are proved directly. The converse uses
+    a countable tail-threshold subclass with deterministically labeled, geometrically distributed
+    sample locations. This supplies the source’s fixed threshold obstruction using different witness
+    distributions from its rational-threshold construction. Pure privacy is tested against all functions
+    into [0,1], which includes indicators of arbitrary report events.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: ShrinkingPrivacy.privacy_threshold
+    module: SolvedProblems.ShrinkingPrivacy
+    status: proved
+    note: The universal proper learning rate is equivalent to divergence of the scaled privacy budget.
+  - source: Upper bound
+    lean: ShrinkingPrivacy.sufficient
+    module: SolvedProblems.ShrinkingPrivacy
+    status: proved
+    note: The increase in the budget is sufficient for a private learner on every countable class.
+  - source: Lower bound
+    lean: ShrinkingPrivacy.necessary
+    module: SolvedProblems.ShrinkingPrivacy
+    status: proved
+    note: The fixed countable threshold family forces the scaled privacy budget to diverge.

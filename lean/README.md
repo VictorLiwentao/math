@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**130 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 435 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**131 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 438 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The sharp shrinking privacy budget for universal language identification rates](../results/learning-theory/shrinking-privacy-identification/) | [Main theorem](SolvedProblems/ShrinkingPrivacy.lean) | For any diverging sublinear exponent r and positive public budgets ε, every countable language family admits a proper, pure ε-differentially private learner with distribution-dependent expected excess loss at most C exp(−c r) exactly when nε/r tends to infinity. One fixed countable threshold family witnesses necessity. [Statement](Statements/ShrinkingPrivacy.lean) | The theorem concerns the universal rate over countable families. It does not classify the exact private rate of each individual family. |
 | [The two-sided clique-cover degeneracy bound for surface map graphs](../results/graph-theory/surface-map-cliques/) | [Main theorem](SolvedProblems/SurfacePolygons.lean) | Every nonempty induced subgraph of a map graph drawn in Euler genus at most g has a vertex whose neighborhood is covered by at most 12 + floor(sqrt(12g)) cliques. For every g ≥ 1 an orientable map graph requires at least floor(sqrt(g)) cliques. [Statement](Statements/SurfacePolygons.lean) | The later balanced clique separator theorem is separate and has not been formalized here. |
 | [A common finite-support involution for every finite unary and binary structure on an amorphous set](../results/set-theory/amorphous-binary-symmetries/) | [Main theorem](SolvedProblems/BinaryRelationsOnAmorphousSets.lean) | On any infinite set all of whose subsets are finite or cofinite, every finite unary and binary relational language admits a common nonidentity involutive automorphism fixing any prescribed finite set and moving only finitely many points. A second theorem proves the same phenomenon for internal structures on any amorphous finite-point-support action. [Statement](Statements/BinaryRelationsOnAmorphousSets.lean) | No part of the stated symmetry theorem remains open. The formalization proves the external mathematical statements in Lean and does not formalize the syntax of ZF. |
 | [The exact computability threshold for the nested trivia dichotomy](../results/learning-theory/computable-trivia/) | [Main theorem](SolvedProblems/TriviaAllowance.lean) | A total computable fresh generator can respect an allowance on both targets and beat a/2 on every canonical larger-target presentation exactly when the allowance pointwise dominates a nondecreasing unbounded computable minorant. The same condition is equivalent to attaining 1−a/2. A computable complete racing presentation proves sharpness, and an explicit unbounded nondecreasing noneffective allowance has no such minorant. [Statement](Statements/TriviaAllowance.lean) | Relativization to an additional presentation oracle and complexity under polynomial running time are outside these targets. |
@@ -164,7 +165,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 146 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 147 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -176,4 +177,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 145 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 146 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
