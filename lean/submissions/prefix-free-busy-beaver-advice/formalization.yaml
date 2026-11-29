@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Constant advice between successive prefix-free Busy Beaver records
+  description: For every optimal prefix-free machine with effective bounded simulation, a fixed-width
+    binary advice word suffices to obtain the next runtime record from the current record alone. A
+    uniform constant also bounds the number of programs at the next input length that halt after the
+    current record.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 03D32
+  - 68Q30
+sources:
+- title: Constant advice between successive prefix-free Busy Beaver records
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-prefix-free-busy-beaver-advice
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/computability/prefix-free-busy-beaver-advice
+  relationship: formalizes
+- title: Scott Aaronson
+  location: https://doi.org/10.1145/3427361.3427369
+  relationship: background
+  note: Scott Aaronson (§5.5). Dan Brumleve posed the separate bit-extraction suggestion in 2017
+status:
+  scope: The manuscript's answer to Aaronson's one-increment question with the length omitted, and
+    its bounded late-halts theorem, for every length including the initial finite segment.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Inputs are binary strings encoded by length and unsigned value. Distinct halting inputs
+    have disjoint binary cylinders. The input machine has effective stable bounded simulation and
+    ordinary additive optimality against every computably enumerated graph of a partial prefix decoder.
+    Runtime is the first halting stage and the record is the finite maximum over all halts with input
+    length at most n, with zero as the default. The proofs construct and pay for fresh-output requests,
+    effectively allocate prefix descriptions, recover the input length up to a bounded correction,
+    and construct the partial computable record decoder with Mathlib Partrec₂.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Constant-width record advice
+    lean: PrefixAdvice.constant_advice
+    module: SolvedProblems.PrefixConstantAdvice
+    status: proved
+    note: There exist a fixed bit width b and a partial computable decoder D such that for every n
+      some a below 2^b makes D(B(n),a) return B(n+1).
+  - source: Uniform bound on late programs
+    lean: PrefixAdvice.bounded_late
+    module: SolvedProblems.PrefixConstantAdvice
+    status: proved
+    note: A single constant bounds, at every n, the number of programs of length exactly n+1 that
+      halt strictly later than B(n).
