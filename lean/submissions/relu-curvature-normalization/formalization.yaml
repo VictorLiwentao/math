@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: The loss normalization in a ReLU curvature conjecture
+  description: For two orthonormal teachers and affine student rows (1,t), (−t,1), the half-squared
+    population loss has strictly smaller second derivative along the displacement than the conjectured
+    bound, for arbitrarily small positive t.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.OC
+  msc2020:
+  - 68T07
+  - 90C26
+sources:
+- title: The loss normalization in a ReLU curvature conjecture
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-curvature-normalization
+  location: https://github.com/VictorLiwentao/solved-problems/tree/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/relu-curvature-normalization
+  relationship: formalizes
+- title: Itay Safran, Gilad Yehudai and Ohad Shamir
+  location: https://proceedings.mlr.press/v134/safran21a.html
+  relationship: background
+  note: Itay Safran, Gilad Yehudai and Ohad Shamir (COLT 2021, Conjecture 12 and equations (2) and
+    (5))
+status:
+  scope: The counterexample branch for the half-squared loss in the displayed Hessian, with the Gaussian
+    expectation and differentiation both proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The population loss is a Lebesgue integral with the joint standard Gaussian density;
+    polar integration and the angular ReLU overlap prove its pair kernel. The second derivative uses
+    the actual affine displacement line, whose two orthogonal displacements give the manuscript threshold
+    (1−1/π)t².
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Counterexample at the other scaling
+    lean: CurvatureRotation.gaussian_curvature_counterexample
+    module: SolvedProblems.GaussianCurvature
+    status: proved
+    note: For every positive neighborhood scale the stated half-loss curvature bound fails at explicitly
+      identified affine student rows.
+  - source: Gaussian ReLU pair identity
+    lean: CurvatureRotation.gaussian_kernel
+    module: SolvedProblems.GaussianCurvature
+    status: proved
+    note: The actual standard normal integral equals the angular kernel for nonnegative radii and
+      principal angular separation.
+  - source: Population loss along the two-row rotation
+    lean: CurvatureRotation.population_eq
+    module: SolvedProblems.GaussianCurvature
+    status: proved
+    note: The Gaussian squared-residual integral equals its exact expansion in pair moments for every
+      positive perturbation parameter.

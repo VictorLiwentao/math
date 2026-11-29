@@ -154,3 +154,4 @@ public import SolvedProblems.HajnalSeparation
 public import SolvedProblems.CompletionGram
 public import SolvedProblems.MeanFieldDirac
 public import SolvedProblems.ContrastiveIID
+public import SolvedProblems.GaussianCurvature
