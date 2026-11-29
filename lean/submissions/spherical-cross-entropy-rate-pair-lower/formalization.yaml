@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: The best finite-class rate for spherical cross-entropy
+  description: For every intrinsic dimension s ≥ 1 and inverse temperature α > 0, every equally weighted
+    N-point configuration has normalized pair-energy excess at least exp(−C N^(1/s) log N) for all
+    sufficiently large N. For s > 1 this rules out K exp(−c N log N) for every fixed c > 0 and prefactor
+    K. The earlier design package proves the complementary upper estimate assuming exact-size spherical
+    design existence.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CA
+  - cs.LG
+  msc2020:
+  - 41A55
+  - 65D32
+  - 68T05
+sources:
+- title: The best finite-class rate for spherical cross-entropy
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-spherical-cross-entropy-rate
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/spherical-cross-entropy-rate
+  relationship: formalizes
+- title: Jianfeng Lu and Stefan Steinerberger
+  location: https://arxiv.org/abs/2012.08465v2
+  relationship: background
+  note: Jianfeng Lu and Stefan Steinerberger (Section 1.3, question before Theorem 5)
+status:
+  scope: The unconditional pair-energy lower rate and the resulting correction to Theorem 5 of Lu–Steinerberger
+    arXiv v2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The energy is the actual double exponential-kernel sum, divided by the rotation-invariant
+    partition function for normalized surface measure, minus one. Configurations may contain repeated
+    points. N+1 indexes all positive class counts. An interpolation polynomial vanishes at the points
+    but has a quantitative nonzero integral of its square, which bounds the energy through the kernel
+    feature expansion. Constants and cutoffs depend only on intrinsic dimension and inverse temperature
+    for the lower bound, and also on the proposed constants when refuting the faster rate.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The best error with finitely many class directions, lower bound for Q
+    lean: SphericalEntropy.pair_lower_rate
+    module: SolvedProblems.SphericalEnergyCorrection
+    status: proved
+    note: Uniform large-N lower bound at the intrinsic-dimension exponent for pair energy.
+  - source: Correction to Lu–Steinerberger v2, Theorem 5
+    lean: SphericalEntropy.printed_rate_impossible
+    module: SolvedProblems.SphericalEnergyCorrection
+    status: proved
+    note: In each intrinsic dimension greater than one, even a constant multiple of exp(−c N log N)
+      is eventually strictly below every configuration's normalized pair-energy excess.
