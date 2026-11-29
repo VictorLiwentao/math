@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Exactly which error allowances an effective generator can use
+  description: A total computable fresh generator can respect an allowance on both targets and beat
+    a/2 on every canonical larger-target presentation exactly when the allowance pointwise dominates
+    a nondecreasing unbounded computable minorant. The same condition is equivalent to attaining 1−a/2.
+    A computable complete racing presentation proves sharpness, and an explicit unbounded nondecreasing
+    noneffective allowance has no such minorant.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.LO
+  msc2020:
+  - 03D25
+  - 68Q32
+sources:
+- title: Exactly which error allowances an effective generator can use
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-computable-trivia
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/computable-trivia
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2606.14688v1
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao (§5, computational
+    versions of the nested-family dichotomy)
+status:
+  scope: The full ordinary computability dichotomy and the sharp coverage threshold for the paper's
+    nested, computably presented family, including its unbounded counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both languages are sets of natural numbers with computable membership, and the finite
+    initial-segment counts of K relative to the larger W have exact density 0<a<1. Rules are Mathlib-computable
+    functions on the full finite transcript and current observation. The observed and generated points
+    are tracked separately, with freshness against both. Presenters may depend on the preceding transcript.
+    Budgets hold through every round on either target. The larger-target coverage requirement quantifies
+    over every presentation whose observation range is the smaller language, allowing the improvement
+    over a/2 to vary with the presentation. The proof constructs a sparse schedule, establishes the
+    cardinality estimates for the race, and computes the unbounded minorant from the rule on an explicit
+    computable complete presentation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Computable trivia dichotomy
+    lean: EffectiveTrivia.effective_dichotomy
+    module: SolvedProblems.TriviaAllowance
+    status: proved
+    note: A computable minorant, attainment of 1−a/2, and improvement over a/2 on each canonical stream
+      are equivalent for the same allowance.
+  - source: Optimality
+    lean: EffectiveTrivia.sharp_race_cap
+    module: SolvedProblems.TriviaAllowance
+    status: proved
+    note: For any fresh rule, the canonical racing enumeration prevents larger-target coverage strictly
+      above 1−a/2.
+  - source: Unbounded ineffective allowance
+    lean: EffectiveTrivia.allowance_no_minorant
+    module: SolvedProblems.TriviaAllowance
+    status: proved
+    note: The constructed nondecreasing unbounded allowance has no computable unbounded nondecreasing
+      minorant.
+  - source: Monotonicity
+    lean: EffectiveTrivia.allowance_mono
+    module: SolvedProblems.TriviaAllowance
+    status: proved
+    note: The explicit diagonal counterexample allowance is nondecreasing.
+  - source: Unboundedness
+    lean: EffectiveTrivia.allowance_unbounded
+    module: SolvedProblems.TriviaAllowance
+    status: proved
+    note: The allowance grows beyond every fixed natural bound.
