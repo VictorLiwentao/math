@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: The excedance polynomials of parking functions are not always real-rooted
+  description: The size-17 excedance polynomial obtained by summing over actual parking words has
+    a nonreal zero and its complex conjugate is also a zero.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A05
+  - 26C10
+sources:
+- title: The excedance polynomials of parking functions are not always real-rooted
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-parking-excedances
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/algebraic-combinatorics/parking-excedances
+  relationship: formalizes
+- title: Per Alexandersson
+  location: https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjParkingExcedances
+  relationship: background
+  note: Per Alexandersson
+status:
+  scope: The entire counterexample to Alexandersson’s universal real-rootedness conjecture, starting
+    from the word-by-word parking-function enumerator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A zero-based word is parking exactly when, for each threshold j, at most n−j preferences
+    are at least j. The exponent counts positions i with w(i)>i. A reversible sweep over threshold
+    values gives an exact recurrence for this literal sum at every size. Lean checks each row of the
+    size-17 recurrence in integer and Gaussian-integer arithmetic. At x=−1/5 and y=1/45, the squared
+    modulus of P(x+iy) is smaller than P(x)², contradicting the product formula for a polynomial with
+    only real roots. This finite complex evaluation provides an alternative to the derivative-based
+    Laguerre test in the manuscript.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: Parking.conjugate_roots
+    module: SolvedProblems.ParkingNonreal
+    status: proved
+    note: There is a complex number of nonzero imaginary part such that it and its complex conjugate
+      are zeros of the actual size-17 parking polynomial.
+  - source: Counterexample to universal real-rootedness
+    lean: Parking.not_split
+    module: SolvedProblems.ParkingNonreal
+    status: proved
+    note: The size-17 real coefficient polynomial does not split over the reals.
+  - source: Exact enumeration from the defining words
+    lean: Parking.words_eq
+    module: SolvedProblems.ParkingNonreal
+    status: proved
+    note: At every size and every value in a commutative semiring, the enumerated sum over genuine
+      parking words is the initial state of the reversible sweep.
+  - source: Exact recurrence for every size
+    lean: Parking.total_count
+    module: SolvedProblems.ParkingNonreal
+    status: proved
+    note: All sweep states, in particular the initial word-count state, satisfy the explicit binomial
+      recurrence.
