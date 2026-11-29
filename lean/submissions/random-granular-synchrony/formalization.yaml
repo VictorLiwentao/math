@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: The failure probability of granular synchrony on random networks
+  description: When h=n−2f is linear in n and np*/log n tends to infinity, the actual graph failure
+    probability and the probability of exactly one separating partition are each within a vanishing
+    relative error of the predicted sum of witness weights. The independent synchronous link probabilities
+    may differ by edge.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.DC
+  msc2020:
+  - 60C05
+  - 05C80
+sources:
+- title: The failure probability of granular synchrony on random networks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-random-granular-synchrony
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6324f4020c8032b00a71d4f171c4e8e29354ebf0/results/cryptography/random-granular-synchrony
+  relationship: formalizes
+- title: Wentao Li
+  location: https://github.com/VictorLiwentao/solved-problems/blob/8791c20b57cfaaaa3e10d794812b499ad44aaf63/docs/research-notes/random-granular-synchrony/README.md
+  relationship: background
+  note: Wentao Li formulated the question. Appan, Heath and Ren, 2025 established the secure-computation
+    criterion studied here under random link assignments.
+status:
+  scope: The full main theorem in the section ‘Relative probability and uniqueness’, the graph-theoretic
+    equivalence with failure, and its conditional uniqueness corollary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Failure uses reachability along synchronous edges after deleting f parties, from a
+    seed of exactly n−2f parties. Candidate unordered shore pairs are normalized by selecting exactly
+    one of two orientations. Independent missing-link probabilities give the exact product probability
+    of every off-diagonal edge cylinder. The mean is the stated sum of products, and its comparison
+    with failure follows from an explicit finite collision bound uniform over all planted candidates,
+    followed by the logarithmic density limit. Positive mean eventually implies conditional uniqueness
+    tends to one.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Relative probability and uniqueness, main theorem
+    lean: RandomSynchrony.dense_failure
+    module: SolvedProblems.GranularSynchrony
+    status: proved
+    note: Under the paper’s fault fraction, linear honest set and link density hypotheses, a vanishing
+      multiplicative error controls both uniqueness and network failure in terms of the explicit witness
+      sum.
+  - source: Conditional uniqueness
+    lean: RandomSynchrony.conditional_uniqueness
+    module: SolvedProblems.GranularSynchrony
+    status: proved
+    note: If the witness sum is eventually positive, the conditional probability of a unique unordered
+      witness given actual reachability failure tends to one.
+  - source: What constitutes a failure
+    lean: RandomSynchrony.failure_iff
+    module: SolvedProblems.GranularSynchrony
+    status: proved
+    note: The post-deletion reachability condition fails exactly when an admissible unordered pair
+      of separated shores exists.
+  - source: Uniform finite estimate
+    lean: RandomSynchrony.finite_relative
+    module: SolvedProblems.GranularSynchrony
+    status: proved
+    note: At each order the same explicit error bound, determined only by the minimum shore size,
+      order and minimum link probability, controls the planted witness collision correction.

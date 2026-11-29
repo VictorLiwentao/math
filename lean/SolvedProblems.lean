@@ -167,3 +167,4 @@ public import SolvedProblems.PincusModelX
 public import SolvedProblems.TwoBlockMembership
 public import SolvedProblems.AbelianRefinement
 public import SolvedProblems.PushdownGeneration
+public import SolvedProblems.GranularSynchrony
