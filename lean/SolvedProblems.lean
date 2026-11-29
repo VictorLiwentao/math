@@ -109,3 +109,4 @@ public import SolvedProblems.LatinIdealPSM
 public import SolvedProblems.VanishingNoise
 public import SolvedProblems.TamariHomometry
 public import SolvedProblems.ParetoGeneration
+public import SolvedProblems.EscapingVertex

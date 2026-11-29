@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Generic and transversal ReLU parameters need not form an open set
+  description: For the full real parameter space of marked widths (2,2,2,1), the locus of layer-generic
+    transversal parameters is not open. The reference parameter is transversal, but every positive
+    perturbation on the stated curve is layer-generic and has a zero last preactivation on a singleton
+    preceding cell.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - cs.LG
+  msc2020:
+  - 68T07
+  - 26B40
+sources:
+- title: Generic and transversal ReLU parameters need not form an open set
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-transversality-at-infinity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-transversality-at-infinity
+  relationship: formalizes
+- title: J. Elisenda Grigsby, Kathryn Lindsey, Robert Meyerhoff and Chenxi Wu
+  location: https://arxiv.org/abs/2209.04036
+  relationship: background
+  note: J. Elisenda Grigsby, Kathryn Lindsey, Robert Meyerhoff and Chenxi Wu (Conjecture following
+    Lemma 5.6)
+status:
+  scope: The counterexample to openness after Lemma 5.6, with no restriction to a bounded input domain.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Every affine row has its two free weights and bias. Preceding cells are defined by
+    the joint strict or zero signs of the preceding preactivations, the usual relatively open activation
+    strata. Transversality uses the source criterion of nonconstancy on a cell meeting zero.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, generic transversality is not open
+    lean: EscapingVertex.not_open
+    module: SolvedProblems.EscapingVertex
+    status: proved
+    note: The locus fails to be open in the product topology of all fifteen real weights and biases.
+  - source: Layer-generic perturbations
+    lean: EscapingVertex.layer_generic
+    module: SolvedProblems.EscapingVertex
+    status: proved
+    note: The two two-line arrangements are nonparallel and the last normal is nonzero for every perturbation.
+  - source: A vertex that escapes
+    lean: EscapingVertex.perturbed
+    module: SolvedProblems.EscapingVertex
+    status: proved
+    note: For each strictly positive perturbation, the point (0,1/e) obstructs last-node transversality.
