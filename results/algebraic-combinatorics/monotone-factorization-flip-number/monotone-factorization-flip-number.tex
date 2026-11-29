@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A word formula for the flip number of a monotone factorization}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.} \href{https://arxiv.org/abs/2506.04002}{Coulter and Do (2025), Remark 4.10}, ask for a direct formula for the flip statistic of a monotone transposition factorization. Their Definition 4.8 uses the weight of the corresponding path in the $b$-Weingarten graph. We retain their left action and apply permutations right to left.
+\begin{theorem}Put $\iota=(1\ 2)(3\ 4)\cdots(2k-1\ 2k)$. Write the input word as $\tau_j=(a_j\ h_j)$ where $a_j<h_j$, all $h_j$ are odd, and $h_1\le\cdots\le h_r$. Form
+\[
+ s_j=\tau_j\cdots\tau_1,\qquad A_j=\iota s_j\iota s_j^{-1}.
+\]
+Then the direct word statistic is
+\[
+ \operatorname{flip}(\tau)=\sum_{j=1}^r
+ \mathbf1\left\{\max_{0\le l<k} A_j^l(a_j)\text{ is even}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Represent a matching by its fixed-point-free involution. The defining factorization identity says that the matching immediately before the $j$th transposition is undone is $m_j=s_j\iota s_j^{-1}$, extending any removed pairs by identity edges. The latter are isolated double edges and cannot affect a charge in the active component. In the graph with edges from $m_j$ and $\iota$, colors alternate around each even cycle. The two-step permutation $A_j=\iota m_j$ runs through every vertex of a given color class in its cycle, including for double edges. Consequently its orbit on $a_j$ contains exactly one member of each standard pair $\{2h-1,2h\}$ in that component. Orbit size is at most $k$, so the maximum in the formula ranges over the whole class. By the authors' normalization the positive color is the one containing the largest label of the component, necessarily even. The maximum in the other class is its odd partner. Thus the parity test detects positive charge at $a_j$.
+All prefixes through $j$ fix every label above $h_j$. In the component of $h_j$, the largest label is $h_j+1$, which is paired with $h_j$ in $\iota$. Hence $h_j$ has negative charge. The edge contributes a factor $b$ precisely if the two charges differ. Summing proves the formula, including transpositions fixing the current matching and the empty word.\end{proof}
+The formula only uses the entries in the given word. For example, all prefix products can be balanced binary products of permutation arrays. Each orbit maximum can be evaluated by repeated squaring or by direct indexed powers; no summand depends on a previously computed flip number. It does not assert a simplification to an endpoint-only statistic.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

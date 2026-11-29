@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Sampling and shape derivatives for an entire translative depth contour}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.} \href{https://arxiv.org/abs/2610.26108}{Molchanov and Nagy (2026), Section 8}, leave uniform contour inference and derivatives with respect to the testing body for further work. Here is a result for a whole contour with a unique active translate throughout an annulus. Their Theorem 7.3 supplies the pointwise limit, including the more general case of tied maximizers. We treat the two perturbations separately.
+\paragraph{Setup.} Let $K\subset\RR^d$ be a compact convex body with $C^2$ boundary. Let $P$ have a $C^1$ probability density $p$. Write $f(c)=P(c+K)$ and
+\[
+ d(y)=1-\sup_{q\notin K} f(y-q).
+\]
+Let $R(u)>0$ be continuous on the unit sphere, $d(R(u)u)=\alpha$, and take a closed annulus $A=\{ru: |r-R(u)|\le\delta\}$ with $\min R>\delta>0$. Suppose that throughout $A$ the supremum over the closure of the exterior is positive and has a unique maximizing $q(y)$, and the radial derivative $d_r$ exists, is continuous and is bounded above by $-a<0$. Assume the origin lies strictly inside the level region with $d(0)>\alpha$. For samples assume a uniform law of large numbers for translates and a Donsker theorem on compact translation windows with the usual $L^2(P)$ asymptotic equicontinuity. The empirical process hypotheses hold for Euclidean balls. Write $c(y)=y-q(y)$, $y_u=R(u)u$.
+\begin{theorem}
+For independent observations from $P$, let $R_n$ be the outer radial boundary at level $\alpha$ of the empirical depth using $K$. Uniformly as a process on the sphere,
+\[
+ \sqrt n\,(R_n(u)-R(u))\ \Longrightarrow \frac{\mathbb G_P(K+c(y_u))}{d_r(y_u)},
+\]
+where $\mathbb G_P$ is the $P$-Brownian bridge on translates; convergence is in $\ell^\infty$ of the sphere. Define $R_n$ arbitrarily if a finite radial boundary does not exist, an event whose probability tends to zero.
+For the deterministic deformation $K_t=(\mathrm{id}+tV)(K)$, with compactly supported $C^2$ vector field $V$, assume $K_t$ is convex for sufficiently small $|t|$. Then uniformly in $u$,
+\[
+ \left.\frac{d R_t(u)}{dt}\right|_{t=0}
+ =
+ \frac{\int_{\partial K}p(c+y') V(y')\cdot n(y')\,dS(y')
+       -\nabla f(c)\cdot V(q(y_u))}{d_r(y_u)},\qquad c=c(y_u).
+\]
+\end{theorem}
+\begin{proof}
+Translation mass $f$ is continuous and tends to zero at infinity. Hence the supremum on $A$ is bounded below uniformly: at each $y$ a strictly exterior $q$ attains some positive value locally, and compactness gives a finite cover. A single compact window therefore contains all maximizing shifts with a uniform tail gap. On this window the closed feasible set $Q=\RR^d\setminus\operatorname{int}K$ in the $q$ variable is fixed, and its strictly exterior points are dense. Compactness and uniqueness now give continuity of $q(y)$ and a uniform loss away from any fixed neighborhood of it. Indeed a sequence violating either claim has a convergent subsequence yielding two maximizers or an optimizer away from the unique one at the limiting query.
+For empirical $f_n$ the global uniform law localizes the supremum to the same window with high probability. Near-maximizers of the perturbed objective converge uniformly in distance to $q(y)$, by the uniform loss. The empirical process $Z_n(c)=\sqrt n(f_n(c)-f(c))$ changes by $o_P(1)$ between shifts at uniformly $o_P(1)$ distance: $L^2(P)$ continuity is uniform on the compact window since translates have null boundary. For the matching lower bound, choose strictly exterior candidates uniformly arbitrarily close to $q(y)$, with $f$ loss $o(n^{-1/2})$ by uniform continuity. Taking suprema then yields, uniformly on $A$,
+\[
+ \sqrt n(d_n(y)-d(y))=-Z_n(c(y))+o_P(1).
+\]
+These comparisons are inequalities for suprema and require no empirical boundary continuity. They can equivalently be read in outer probability.
+For shape changes, put $T_t=\mathrm{id}+tV$, a diffeomorphism for small $t$. The feasible parameter is now $T_t(q)$ with $q\notin K$. On compact windows substitute $z=T_t(v)$ in $\int_{K_t}p(y-T_t(q)+z)dz$. Uniform first-order Taylor expansion gives $f(y-q)+t B(y,q)+o(|t|)$, where
+\[
+ B(y,q)=\int_{\partial K}p(y-q+v)V(v)\cdot n(v)\,dS(v)-\nabla f(y-q)\cdot V(q).
+\]
+The boundary term follows from the divergence theorem. Compact windows suffice here also, since $K_t$ is uniformly bounded and $P$ is tight. The same maximum comparison, now with continuous $B$, yields $d_t(y)=d(y)-tB(y,q(y))+o(|t|)$ uniformly.
+For either perturbation the level region is convex and closed, being an intersection of translates of the closed testing body. The strict depth at zero persists by pointwise consistency (for the shape perturbation by uniform translation-mass continuity and the same change of variable). Inner and outer edges of $A$ straddle the level uniformly, so all rays have one outer boundary within $A$. In the empirical case evaluate at radii $R(u)+n^{-1/2}(Z_n(c(y_u))/d_r(y_u)\pm\epsilon)$. The quotients are uniformly $O_P(1)$ and stochastic equicontinuity permits replacing $c$ by $c(y_u)$. Uniform first-order expansion in $r$ places the two radii on opposite sides with probability tending to one. Let $\epsilon\downarrow0$ to obtain the first formula by weak convergence and continuous restriction. The same sandwich with $tB(y_u,q(y_u))/d_r(y_u)\pm |t|\epsilon$ proves the second.
+\end{proof}
+\paragraph{Example.} For a centered standard Gaussian and a ball of radius $L$, $f(c)$ is radial and its radial derivative is strictly negative for $|c|>0$. Slicing the ball perpendicular to $c$ reduces this sign to the difference of Gaussian densities at the ends of a translated symmetric interval. For $0<|y|<L$ the unique optimizing shift is $c(y)=y-Ly/|y|$. Thus every sphere of radius strictly between zero and $L$ gives an example, using a sufficiently thin annulus. The translated balls form a VC class. The covariance in the statement is $P((K+c)\cap(K+c'))-f(c)f(c')$.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The sharp root interval for the Delannoy transformation}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Source.}\href{https://arxiv.org/abs/2607.01572}{Mao and Wang (2026), Section 4}, give a failing cubic and ask for conditions preserving real-rootedness. We characterize the intervals with right endpoint zero on which a root-location hypothesis alone works in every degree. The divided-difference representation was also used in the \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mao-wang-2026-delannoy-square-negative-roots.html}{Omega Institute notes on the matrix square}.
+\begin{theorem}Write $D(x^j)=P_j(x)$ for the row polynomials of the Delannoy triangle of Mao and Wang. For $C\ge0$, every real polynomial with roots in $[-C,0]$ has real-rooted image under $D$ if and only if $C\le b=1+\sqrt2$. For $C<b$ and positive degree the image has simple negative roots. Every $c>b$ gives non-real zeros of $D((x+c)^n)$ for all sufficiently large $n$.\end{theorem}
+\begin{proof}
+We may assume monic input $p$ of degree $n\ge1$. With $z,w$ the two roots of $Z^2-(1+x)Z-x$ and $f(z)=zp(z)$,
+\[
+ Dp(x)=(f(z)-f(w))/(z-w).
+\]
+Indeed $P_0=1,P_1=1+x,P_j=(1+x)P_{j-1}+xP_{j-2}$. On the central interval take $z=-1+\sqrt2 e^{it}$, $w=\bar z$, $0<t<\pi$ and $x=-|z|^2$, strictly decreasing. Put $a=\sqrt2-1$. If $C<b$, all roots of $f$ are strictly between $-b$ and $a$. Each factor of $f(z)$ belonging to a real root changes argument continuously from zero to $\pi$. Therefore the argument of $f$ crosses the levels $j\pi$ for $1\le j\le n$ at distinct interior points. Here $\Im z>0$ and $Dp=\Im f(z)/\Im z$. Monicity gives exactly $n$ roots. For $C=b$ approximate by moving all roots slightly toward zero; the fixed-degree real-rooted locus is closed.
+
+For sharpness fix $c>b$, put $\delta=c-1>\sqrt2$, and use $f(z)=z(z+c)^n$. On the same arc the argument of $z$ increases by $\pi$ and the argument of $z+c$ rises from zero to $\alpha=\arcsin(\sqrt2/\delta)$ and decreases to zero. This follows either by the tangent line from zero to the circle or by differentiation. Thus $\phi=\arg f$ has total variation at most $\pi+2n\alpha$. Its derivative is the sum of the argument derivatives for the two factors with weights $1,n$, each of the form
+\[
+ (2+d\sqrt2\cos t)/(d^2+2+2d\sqrt2\cos t),\qquad d=-1,\ \delta.
+\]
+It has at most two zeros counted with multiplicities on the open arc, since its common numerator is a quadratic in $\cos t$ and $\phi(\pi)-\phi(0)=\pi$. On at most three monotonic pieces the number of distinct multiples of $\pi$ hit, summed over pieces, is at most $3+\mathrm{Var}(\phi)/\pi$. The excess root multiplicities of $\sin\phi$ are bounded by the two derivative zeros counted with multiplicity. The change of variables has nonzero derivative there. Hence the number of central real roots counted with multiplicity is at most $6+2n\alpha/\pi$.
+
+For $x<-b^2$ take $z=-s$ with $s>b$, $w=-r$, $r=(s+1)/(s-1)$. Here $1<r<b<c$ and $x=-sr$ decreases strictly in $s$. A zero forces $s(c-s)^n=r(c-r)^n$. No zero has $s=c$. Off that point it must solve
+\[
+ L(s)=\log s+n\log|c-s|+(n+1)\log(s-1)-\log(s+1)-n\log((c-1)s-(c+1))=0.
+\]
+Where the original signs agree, taking logarithms preserves zero multiplicity. The derivative is a sum of five simple rational terms, with numerator of degree at most four. It is not identically zero since $L(s)$ diverges at infinity. Rolle's theorem on the two intervals gives at most six roots with multiplicity in total. For $-a^2<x<0$ the two roots $z,w$ are positive and $f$ is strictly increasing on the positive axis. For $x\ge0$ the output has positive constant and nonnegative coefficients. At a double root the quotient equals $f'(z)=(z+c)^{n-1}(c+(n+1)z)$; at $a$ this is positive and at $-b$ it is nonzero for all sufficiently large $n$. Altogether at most $12+2n\alpha/\pi<n$ roots can be real for sufficiently large $n$ since $\alpha<\pi/2$.\end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

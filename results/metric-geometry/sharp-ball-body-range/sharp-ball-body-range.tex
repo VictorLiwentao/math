@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The sharp norm range for Ball bodies of convex measures}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\begin{abstract}Bobkov asked whether integrability suffices to extend the norm range of Ball's radial construction for symmetric convex measures. A missing tail on an oblique ray produces a fractional-power cusp and disproves the extension throughout its proposed open range.\end{abstract}
+\paragraph{Original question.} In \href{https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf}{S. G. Bobkov, \emph{Convex bodies and norms associated to convex measures}, Section 2}, Theorem 2.1 proves convexity for $0<p\le n-1-1/\kappa$. Following (2.5) the author asks if $p<n-1/\kappa$ suffices, specifically mentioning $p=n$. We answer this question about the radial functional. Section 6 of that paper concerns a different construction using strips.
+\begin{theorem}Let $n\ge2$, $\beta>n$, $\kappa=-1/(\beta-n)$ and $\beta-1<p<\beta$. Some even, full-dimensional $\kappa$-concave probability measure has a density $f$ with finite positive radial integrals in every nonzero direction for which
+\[
+ N_p(v)=\left(p\int_0^\infty r^{p-1} f(rv)\,dr\right)^{-1/p}
+\]
+is not a norm. One may require bounded support, or instead an everywhere-positive continuous density. In particular $p=n$ fails whenever $\kappa<-1$.\end{theorem}
+\begin{proof}
+Write $x=(x_1,x')$. Use the density proportional to
+$(1+|x_1|)^{-\beta}\mathbf1_{\{\|x'\|_\infty\le1\}}$.
+It is integrable, and on its convex support its power $-1/\beta$ is convex. Borell's density characterization (Bobkov, (2.2)) gives the stated $\kappa$, since $1/\kappa-n=-\beta$. A constant factor in the density only rescales the gauge. Along the first coordinate axis the integral converges because $p<\beta$. All other rays exit the strip.
+Set $v_t=e_1+te_2$, $t>0$. With normalization omitted, the integral without $p$ is
+\[
+ I(t)=\int_0^{1/t} r^{p-1}(1+r)^{-\beta}dr,
+ \qquad I(0)-I(t)\sim t^{\beta-p}/(\beta-p).
+\]
+Indeed the integrand divided by $r^{p-1-\beta}$ tends to one. Taylor expansion of $(pI)^{-1/p}$ at $I(0)>0$ gives $N_p(v_t)-N_p(v_0)\sim c t^{\beta-p}$ for $c>0$. The difference quotient diverges, whereas subadditivity would bound it by $N_p(e_2)$. This is a strict violation at some fixed $t>0$.
+Truncating the same density to $|x_1|\le L$ preserves the convex-power criterion. Monotone convergence at the three directions in the strict inequality preserves the violation for large $L$. Alternatively replace the extended convex potential by
+$1+|x_1|+m(\|x'\|_\infty-1)_+$, and use its power $-\beta$. This gives full support and finite mass for each $m\ge1$. The unnormalized ray integrands decrease to the strip integrands, dominated by the first member, which decays as $r^{p-1-\beta}$ on every nonzero ray. The same strict inequality persists. The positive result up to $\beta-1$ is Bobkov's theorem.\end{proof}
+\begin{theorem}For every $\beta\ge n\ge2$ and every $p>\beta-1$, even among densities having finite radial integrals in all directions, convexity of the gauge can fail. One can take compact support, or a positive continuous density on the whole space with finite radial moments of all positive orders. Here $\beta=n$ denotes the limiting convex-measure class $\kappa=-\infty$.\end{theorem}
+\begin{proof}For $\beta-1<p<\beta$ the strip proof applies also to $\beta=n$: the density is integrable since $\beta>1$, and Borell's criterion uses the power $-1/n$ at this endpoint. For $p\ge\beta$ first truncate the strip at $|x_1|\le L$. Its gauge on $e_1$ tends to zero as $L\to\infty$, while the gauge on $e_2$ stays equal to one (we always omit common normalization factors). For $L>1/t$ the gauge on $e_1+te_2$ is $(p I(t))^{-1/p}$. If $p=\beta$, then $I(t)\sim\log(1/t)$; if $p>\beta$, then $I(t)\sim t^{-(p-\beta)}/(p-\beta)$. Both follow from comparison with $r^{p-1-\beta}$ at infinity. In both cases $(p I(t))^{-1/p}/t\to\infty$. First choose $t$ making this gauge greater than $2t$, then $L>1/t$ making the gauge on $e_1$ less than $t$. This violates the triangle inequality for a boundedly supported density. For all the compact counterexamples use the potential
+\[
+ 1+|x_1|+m\bigl[e^{(|x_1|-L)_+}-1+e^{(\|x'\|_\infty-1)_+}-1\bigr].
+\]
+It is positive and convex; its power $-\beta$ decays exponentially along every ray and at infinity. As $m$ increases the unnormalized densities decrease pointwise to the rectangularly truncated strip. Dominated convergence at the three fixed directions preserves the strict inequality for some finite $m$. Normalization does not affect the conclusion.\end{proof}
+\paragraph{Exact witness in the volume case.} In the unnormalized planar strip take $\beta=5/2$, $p=2$ and $t=1/99$. Here $N_2(e_2)=1$, $I(0)=4/3$ and
+\[
+ I(t)=\frac43-\frac2{10}+\frac{2}{3\cdot10^3}=\frac{567}{500}.
+\]
+This follows by integrating $r(1+r)^{-5/2}$ and using $1+1/t=100$. Squaring gives $N_2(e_1)=\sqrt{3/8}<5/8$ and $N_2(e_1+te_2)=\sqrt{250/567}>13/20>5/8+1/99$. Thus three explicit vectors witness the failure of the triangle inequality.
+\paragraph{Priority context.} \href{https://arxiv.org/abs/2603.14134}{\emph{Convexity of Radial Mean Bodies via an Extension of Ball's Bodies}} treats log-concave functions and negative exponents. Here the exponent is positive and the density has a negative concavity parameter.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
