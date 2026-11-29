@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Generic finite witnesses for nonclosed sparse ReLU matrix-product models
+  description: For every finite-depth sparse ReLU architecture with an affine last layer and free
+    biases, a fixed missing limit product is witnessed on a dense open full-measure set of m-point
+    input tuples once m exceeds the number of its trainable scalars. Once m exceeds that parameter
+    count plus qd, one such set works for all missing products at once.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.AG
+  msc2020:
+  - 68T07
+  - 14P10
+sources:
+- title: Generic finite witnesses for nonclosed sparse ReLU matrix-product models
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-generic-sparse-network-witnesses
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/generic-sparse-network-witnesses
+  relationship: formalizes
+- title: Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval
+  location: https://arxiv.org/abs/2306.02666
+  relationship: background
+  note: Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Section 3.2, question following Lemma 3.2
+    and Figure 1)
+status:
+  scope: Both fixed-matrix and simultaneous main theorems, for arbitrary finite architectures and
+    all missing limit matrices, with explicit nonzero polynomial certificates for the exceptional
+    tuples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The architecture starts with arbitrary Boolean masks. Parameter coordinates count precisely
+    the allowed weights and all biases. Induction establishes polynomial affine cells, proves every
+    masked slope is an allowed sparse linear product, and realizes every sparse product on every finite
+    data set by shifting hidden biases. An elimination argument covers fitted tuples by finitely many
+    rational images of smaller parameter dimension and produces a nonzero polynomial vanishing on
+    them. The good set is therefore principal Zariski open. Fubini and the finite-root theorem prove
+    full Lebesgue measure; sequential depth, activation patterns, and exceptional sets are not hypotheses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Fixed-matrix theorem
+    lean: SparseGeneric.fixed_generic
+    module: SolvedProblems.GenericSparseWitnesses
+    status: proved
+    note: For m greater than the exact number of trainable weights and biases, a dense open full-measure
+      set of m-point tuples witnesses each specified missing limit matrix.
+  - source: Simultaneous theorem
+    lean: SparseGeneric.simultaneous_generic
+    module: SolvedProblems.GenericSparseWitnesses
+    status: proved
+    note: For m greater than the parameter count plus q*d, the same dense open full-measure set of
+      tuples witnesses all missing limit matrices simultaneously.
