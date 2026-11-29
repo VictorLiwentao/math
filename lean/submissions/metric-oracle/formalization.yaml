@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: A membership oracle cannot generate an unseen isolated real
+  description: Every deterministic adaptive rule using membership queries and exact empirical minimum-error
+    value queries fails at every round on some fixed closed subset of the real line. The exhaustive
+    stream has one point in each prescribed interval, its points are at least three apart, and any
+    closed unit-ball cover of the first n points uses at least n balls.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.LO
+  msc2020:
+  - 68Q32
+  - 54E35
+sources:
+- title: A membership oracle cannot generate an unseen isolated real
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-metric-oracle
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/metric-oracle
+  relationship: formalizes
+- title: Jiaxun Li, Vinod Raman and Ambuj Tewari
+  location: https://arxiv.org/abs/2602.07710v2
+  relationship: background
+  note: Jiaxun Li, Vinod Raman and Ambuj Tewari (Appendix E, point-query access)
+status:
+  scope: The deterministic black-box impossibility for arbitrary finite adaptive computations in the
+    stated membership and singleton-class ERM value interfaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A rule chooses its next query or output from the observed sample and the ordered list
+    of all previous integer answers. The inductive run relation supplies truthful membership bits
+    and exact mistake counts on arbitrary labeled finite samples. The construction defeats every terminating
+    run on every prefix, including all total finite-query rules. Indices start at zero, so interval
+    i is [4(i+1),4(i+1)+1].
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, deterministic adaptive algorithms
+    lean: MetricPointOracle.deterministic_obstruction
+    module: SolvedProblems.MetricPointOracle
+    status: proved
+    note: A single fixed closed support and its enumeration defeat every round of the given rule,
+      with novelty and covering radii one.
+  - source: Covering numbers of the exhaustive stream
+    lean: MetricPointOracle.covering
+    module: SolvedProblems.MetricPointOracle
+    status: proved
+    note: Any finite cover by ambient closed unit balls of the first n observations has at least n
+      centers.

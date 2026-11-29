@@ -104,3 +104,4 @@ public import SolvedProblems.AffineSwitchOptimum
 public import SolvedProblems.WidthOneFibers
 public import SolvedProblems.MemorylessThreshold
 public import SolvedProblems.CoincidentPowerSums
+public import SolvedProblems.MetricPointOracle
