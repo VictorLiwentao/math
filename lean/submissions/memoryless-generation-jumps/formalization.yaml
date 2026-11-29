@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Exact oracle bounds for memoryless language generation
+  description: For every uniformly decidable family of infinite subsets of the naturals that permits
+    abstract memoryless generation on arbitrary-repeat texts, the ordinary halting oracle suffices.
+    Every universal oracle computes the halting set, even on one fixed decidable presentation with
+    an infinite common core.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.LG
+  msc2020:
+  - 03D28
+  - 68Q32
+sources:
+- title: Exact oracle bounds for memoryless language generation
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-memoryless-generation-jumps
+  location: https://github.com/VictorLiwentao/solved-problems/tree/19d8620dad803ebd28f89f43c506840e3d7e3955/results/computability/memoryless-generation-jumps
+  relationship: formalizes
+- title: Jon Kleinberg, Anay Mehrotra, Amin Saberi and Grigoris Velegkas
+  location: https://arxiv.org/abs/2605.30324
+  relationship: background
+  note: Jon Kleinberg, Anay Mehrotra, Amin Saberi and Grigoris Velegkas (§6, oracle-access question,
+    applied to Theorem 3.1)
+status:
+  scope: The full decidable-presentation assertion in the main theorem, for arbitrary complete texts
+    with unbounded repetition.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The halting oracle decides convergence of Mathlib's universal partial-recursive interpreter
+    on encoded program/input pairs. Oracle implementation uses Mathlib Turing reducibility for a uniform
+    total stream enumerating each infinite output set. This stream representation of enumeration is
+    possible whenever the output sets are uniformly enumerable and nonempty. The construction uses
+    the least stabilization times for increasing computable stage approximations to the actual halting
+    set.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, uniformly decidable presentations
+    lean: MemorylessOracle.decidable_threshold
+    module: SolvedProblems.MemorylessThreshold
+    status: proved
+    note: The ordinary halting degree suffices and a single uniformly decidable presentation with
+      an infinite common core forces every implementing oracle to compute the halting set.
+  - source: 'Upper bounds: the intersection condition'
+    lean: MemorylessOracle.semantic
+    module: SolvedProblems.MemorylessThreshold
+    status: proved
+    note: Success for all complete texts with arbitrary repetitions is equivalent to infinite outputs
+      contained in every compatible target.
+  - source: Universal oracle criterion
+    lean: MemorylessOracle.universal_iff
+    module: SolvedProblems.MemorylessThreshold
+    status: proved
+    note: An oracle is universal for the stated class of uniformly decidable presentations exactly
+      when the ordinary halting set is Turing reducible to it.
