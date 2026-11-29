@@ -147,3 +147,4 @@ public import SolvedProblems.PartitionVariation
 public import SolvedProblems.WeightwiseCorrector
 public import SolvedProblems.FiniteColorRecords
 public import SolvedProblems.DisclosureConverse
+public import SolvedProblems.OppositeReLUPairs

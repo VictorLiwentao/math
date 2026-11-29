@@ -168,5 +168,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [weightwise-corrector-order](weightwise-corrector-order/comparator.json) | 3 | 10,310 | `a98692a5fe3379fe621796df5d69850e82890d80a88471f0e31886fc194d6cfd` |
 | [splitting-busy-beaver-finite-colors](splitting-busy-beaver-finite-colors/comparator.json) | 3 | 4,774 | `b6008d9bb8fa0ea5d36e810b264aa0c11c3feabe265bf4915cfec9158944ea18` |
 | [conditional-disclosure-noise-bound](conditional-disclosure-noise-bound/comparator.json) | 4 | 18,072 | `5225d0166d384ae7376155f0e069f7947e3ccb438795e52a4998ff66b178f46b` |
+| [opposite-relu-pairs](opposite-relu-pairs/comparator.json) | 3 | 14,661 | `cd7ab6d735e4e84adb2a68068d9ffec75722cb113799de1a98249e3a2cf87fdd` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
