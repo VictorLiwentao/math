@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: When vanishing noise permits a target-dependent mistake budget
+  description: For every countable collection of infinite languages on a countably infinite domain,
+    a deterministic fresh-output generator has a finite cap per target on all admissible vanishing-noise
+    streams exactly when every finite subcollection has infinite intersection. Under that condition
+    the same bounds hold on arbitrary streams. If it fails, a fixed finite subfamily defeats every
+    proposed bound even on exhaustive, distinct, eventually noiseless streams.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  msc2020:
+  - 68Q32
+sources:
+- title: When vanishing noise permits a target-dependent mistake budget
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-vanishing-noise-budget
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/vanishing-noise-budget
+  relationship: formalizes
+- title: Jon Kleinberg, Charlotte Peale and Omer Reingold
+  location: https://arxiv.org/abs/2605.10809
+  relationship: background
+  note: Jon Kleinberg, Charlotte Peale and Omer Reingold (§7.1, bounded mistakes under vanishing noise)
+status:
+  scope: The entire deterministic main theorem, including the strong positive guarantee and the finite-family
+    obstruction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The countably infinite domain is represented by the naturals. A predictor sees the
+    ordered history and must output a point outside it. A qualifying stream is injective, includes
+    the entire target and has contamination frequency tending to zero, encoded by all integer reciprocal
+    bounds. Mistakes are counted at every finite horizon.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: VanishingNoise.characterization
+    module: SolvedProblems.VanishingNoise
+    status: proved
+    note: The target-wise, stream-uniform mistake bound holds exactly under the infinite finite-intersection
+      condition.
+  - source: Positive direction
+    lean: VanishingNoise.arbitrary_stream_upper
+    module: SolvedProblems.VanishingNoise
+    status: proved
+    note: One generator and a finite cap for each target work on every input stream.
+  - source: Negative direction
+    lean: VanishingNoise.unbounded_mistakes
+    module: SolvedProblems.VanishingNoise
+    status: proved
+    note: For any finite subfamily with finite intersection, any rule incurs arbitrarily many mistakes
+      on an exhaustive, eventually clean stream for some subfamily member.

@@ -106,3 +106,4 @@ public import SolvedProblems.MemorylessThreshold
 public import SolvedProblems.CoincidentPowerSums
 public import SolvedProblems.MetricPointOracle
 public import SolvedProblems.LatinIdealPSM
+public import SolvedProblems.VanishingNoise
