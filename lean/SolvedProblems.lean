@@ -182,3 +182,4 @@ public import SolvedProblems.ThreeSummandSeparation
 public import SolvedProblems.PrefixConstantAdvice
 public import SolvedProblems.CanonicalPairSeparations
 public import SolvedProblems.GraphSeparation
+public import SolvedProblems.PublicTripleSeparation
