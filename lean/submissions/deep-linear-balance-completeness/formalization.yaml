@@ -1,0 +1,102 @@
+version: v0.4
+project:
+  name: Which conservation laws survive in deep linear networks?
+  description: For every hidden width h ≥ 2, the scalar-input/output network of widths (1,h,h,1) has
+    h²+2h−1 independent smooth local first integrals at every regular weight. This exceeds the number
+    of independent scalar entries in its two symmetric balance matrices by h−1. On an explicit principal
+    Zariski open dense set no differentiable local postprocessing of the balances can recover the
+    constructed family.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.DS
+  msc2020:
+  - 68T07
+  - 37C10
+sources:
+- title: Which conservation laws survive in deep linear networks?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-deep-linear-balance-completeness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/deep-linear-balance-completeness
+  relationship: formalizes
+- title: Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré
+  location: https://arxiv.org/abs/2307.00144
+  relationship: background
+  note: Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré (Section 4, following Proposition 4.1 (NeurIPS
+    2023))
+status:
+  scope: The complete negative main theorem for rectangular architectures, including the generic-set
+    statement, the Euclidean gradient of the actual network coefficient, conservation of the two balances,
+    and constancy along all local scalar-loss gradient trajectories.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Weights explicitly consist of u,v in R^h and A in R^(h×h). The proof differentiates
+    vᵀAu in every direction, constructs an analytic local flow by solving the rescaled differential
+    equation on a Banach space of continuous paths, and builds local coordinates by the inverse function
+    theorem. The law family has surjective derivative onto a space of dimension h²+2h−1. The two balances
+    are stored using unordered indices, exactly h(h+1) real scalars, so the chain rule and dimension
+    bound rule out factorization. Nonvanishing of the product of one input weight and one output weight
+    defines the displayed dense open set. No flow-box result or global polynomial extension is assumed.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Generic scalar counterexample
+    lean: BalanceDynamics.generic_scalar_counterexample
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: At every weight in an explicit nonempty principal open dense set, h²+2h−1 independent smooth
+      conservation laws exceed the balance count by h−1 and do not factor locally through the balances.
+  - source: All regular weights
+    lean: BalanceDynamics.scalar_counterexample
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: The dimension and non-factorization conclusions hold at every scalar width-(1,h,h,1) weight
+      with a nonzero gradient component.
+  - source: Euclidean gradient calculation
+    lean: BalanceDynamics.directional_gradient
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: The directional derivative of the scalar network coefficient is exactly the Euclidean pairing
+      with the stated generating field.
+  - source: Balance conservation
+    lean: BalanceDynamics.balances_conserved
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: Every scalar multiple of the generating gradient field annihilates both symmetric balance
+      matrices at every weight.
+  - source: Trajectory conservation
+    lean: BalanceDynamics.law_on_trajectories
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: Every local law is constant along all scalar-loss trajectories contained in a common neighborhood,
+      for arbitrary time-dependent scalar speed.
+  - source: Sharp dimension
+    lean: BalanceDynamics.maximum_independent_laws
+    module: SolvedProblems.DeepLinearBalances
+    status: proved
+    note: At a regular weight no differentiably independent family of local first integrals can exceed
+      h²+2h−1 members.

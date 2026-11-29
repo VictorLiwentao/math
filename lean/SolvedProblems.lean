@@ -191,3 +191,4 @@ public import SolvedProblems.UnlabelledFragmentCounterexample
 public import SolvedProblems.CircleAttentionFourthMode
 public import SolvedProblems.TypeDInterlacing
 public import SolvedProblems.MultiweightedFormula
+public import SolvedProblems.DeepLinearBalances
