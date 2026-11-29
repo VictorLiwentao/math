@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Simultaneous noisy mistake and last-mistake bounds for finite language classes
+  description: For every nonempty finite family on a countable domain and every 0 < γ ≤ 3/4, one deterministic
+    rule outputs fresh points and satisfies M ≤ (1+2γ)E + log₂(N)/γ at every horizon for every target.
+    From a class-dependent time on, its next output belongs to every target with sufficiently low
+    empirical error. Every bounded corruption budget therefore admits a uniform last-mistake time
+    for that same rule.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  msc2020:
+  - 68Q32
+  - 68W27
+sources:
+- title: Simultaneous noisy mistake and last-mistake bounds for finite language classes
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-noisy-mistake-time
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/noisy-mistake-time
+  relationship: formalizes
+- title: Jon Kleinberg, Charlotte Peale and Omer Reingold
+  location: https://arxiv.org/abs/2605.10809
+  relationship: background
+  note: Jon Kleinberg, Charlotte Peale and Omer Reingold (§§7.1 and 8, finite-class noisy guarantees)
+status:
+  scope: Both simultaneous guarantees in Kleinberg, Peale and Reingold’s question, with the source’s
+    constants, on streams of distinct demonstrations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The generator is a single function of the ordered past observations, recorded newest
+    first. Its predicted history recursively applies that same rule to earlier prefixes. Output and
+    demonstration errors are counts of actual nonmembers. The proof constructs both weighted warm-up
+    and post-switch capacity choices, derives their constants and sums the budgets. The theorem allows
+    arbitrary languages and therefore includes the source’s infinite-language families.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem
+    lean: NoisyMistakeTime.simultaneous
+    module: SolvedProblems.NoisyMistakeTime
+    status: proved
+    note: One fresh-output rule achieves the sharp stated horizon bound and makes the next prediction
+      correctly whenever past empirical noise falls below the explicit protection fraction after the
+      cutoff.
+  - source: Last mistake
+    lean: NoisyMistakeTime.uniform_last_mistake
+    module: SolvedProblems.NoisyMistakeTime
+    status: proved
+    note: One rule achieves the same error bound while admitting a uniform last-mistake cutoff for
+      every fixed noise budget, independent of the ordering and timing of corruptions.

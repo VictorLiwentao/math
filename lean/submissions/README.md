@@ -158,5 +158,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [bounded-countable-choice](bounded-countable-choice/comparator.json) | 4 | 6,998 | `64d6532e8253c989ac313505f9b90e8210cb3eaf39627f22d0332fbe79bb6c4a` |
 | [cyclic-quadratic-nonlinearity](cyclic-quadratic-nonlinearity/comparator.json) | 2 | 5,853 | `9484c3c4d41957800656dcef1ef962dde700ca5cb99cd5a729adf7100bd2f94f` |
 | [path-feedback-tournaments](path-feedback-tournaments/comparator.json) | 3 | 6,281 | `83a93e3119cfadfe9ea455ace92908e0880a76857a2d448e9a5ed08271b4ef9a` |
+| [noisy-mistake-time](noisy-mistake-time/comparator.json) | 2 | 16,836 | `fd3629209c15a47b4af34689ecabd6ee723a7b9bbced9dc625dbb38194a02438` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
