@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Canonical pairs and higher-arity Ramsey finiteness
+  description: Every internal infinite carrier in the concrete basic Fraenkel model satisfies finite-color
+    Ramsey at every finite arity, and the atom set has no internally linearly ordered infinite subset.
+    This witnesses simultaneous strict inclusion of the Ramsey-finite classes in CRT-Fin. The package
+    also proves the canonization lemma and the other direction conditional on the explicit finite-extension
+    properties of the ordered generic triple system.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05D10
+sources:
+- title: Canonical pairs and higher-arity Ramsey finiteness
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-canonical-pairs-versus-higher-arity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/canonical-pairs-versus-higher-arity
+  relationship: formalizes
+- title: Brinda Venkataramani
+  location: https://arxiv.org/abs/2607.22196
+  relationship: background
+  note: Brinda Venkataramani (Q8.1, using arity in the sense of Brot, Cao and Fernández-Bretón).
+status:
+  scope: The entire separate simultaneous strict-inclusion assertion for all finite arities in the
+    basic Fraenkel permutation model, plus the manuscript’s four-form canonization lemma and its application
+    over an ordered triple system specified by its finite age and ultrahomogeneity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The concrete affirmative host is the full symmetric group of a countably infinite atom
+    set with all finite point supports. The Ramsey quantifier ranges over arbitrary infinite carriers
+    carrying an action of any finite parameter stabilizer and all of whose elements have finite supports;
+    this includes arbitrary internal sets with parameters. For any finite palette, common support
+    of the carrier and coloring is treated as parameter. The proof realizes a supported equivariant
+    copy of cofinally many atoms if some point moves, then transports arbitrary finite subsets through
+    the full fresh-atom permutations. Pointwise-fixed carriers use ground Ramsey with supported witnesses.
+    No strict linear order on any infinite subset of the atom set can have finite support, even when
+    it alone is tested under permutations preserving the subset. This constructs the first model without
+    any assumed host existence. Separately, the ordered model assertion explicitly assumes realization
+    and homogeneity of the necessary finite induced diagrams, independently of any coloring or infinite
+    subset assertion.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Simultaneous strict inclusion, all internal carriers
+    lean: CanonicalSeparation.FraenkelRamsey.globalFiniteRamsey
+    module: SolvedProblems.CanonicalPairSeparations
+    status: proved
+    note: In the concrete basic Fraenkel model every finite coloring of n-element subsets of an infinite
+      supported carrier has an infinite supported homogeneous subset for every finite n.
+  - source: The atoms witness failure of CRT
+    lean: CanonicalSeparation.FraenkelRamsey.atomsHaveNoOrderedInfiniteSubset
+    module: SolvedProblems.CanonicalPairSeparations
+    status: proved
+    note: No infinite subset of the atoms has a strict linear order stabilized by the permutations
+      fixing any finite support.
+  - source: A witness in the other direction
+    lean: CanonicalSeparation.TripleCanon.simultaneousSeparation
+    module: SolvedProblems.CanonicalPairSeparations
+    status: proved
+    note: In the specified generic ordered-triple-system permutation model, all supported pair colorings
+      of the atoms have an infinite canonical ordered subset, and for every finite n≥3 a supported
+      binary n-set coloring has no supported infinite homogeneous subset.
+  - source: Canonization lemma
+    lean: CanonicalSeparation.TripleCanon.canonize
+    module: SolvedProblems.CanonicalPairSeparations
+    status: proved
+    note: Every automorphism-invariant equivalence relation on increasing pairs has one of the four
+      canonical forms.
