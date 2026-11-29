@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Arithmetic progressions in the image of an infinite clique
+  description: For arbitrary real labels on increasing pairs of natural numbers, one infinite clique
+    avoids every translation-invariant nondegenerate three-variable linear equation from a prescribed
+    finite list on distinct values. The van der Waerden ideal is Katětov below neither the Ramsey
+    ideal nor the difference ideal.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.LO
+  msc2020:
+  - 05D10
+  - 03E05
+sources:
+- title: Arithmetic progressions in the image of an infinite clique
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ramsey-progressions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/ramsey-progressions
+  relationship: formalizes
+- title: Rafał Filipów, Krzysztof Kowitz and Adam Kwela
+  location: https://arxiv.org/abs/2307.06881
+  relationship: background
+  note: Rafał Filipów, Krzysztof Kowitz and Adam Kwela (Q1.2) and their unified paper (Q7.8 and the
+    Ramsey clause of Q16.6).
+status:
+  scope: The full real-label thinning theorem and both negative Katětov comparisons.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Relations have three nonzero real coefficients with zero sum. All three labels are
+    pairwise distinct. The infinite clique is common to the whole list. Both ideal targets quantify
+    over all candidate reductions and define ideal membership by the actual combinatorial condition.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Avoiding a finite list of equations
+    lean: EdgeAvoidance.avoid
+    module: SolvedProblems.ProgressionObstructions
+    status: proved
+    note: One infinite clique works simultaneously for all ordered triples of distinct labels and
+      all specified coefficient triples.
+  - source: Filipów–Kowitz–Kwela, Ramsey comparison
+    lean: EdgeAvoidance.not_katetov_ramsey
+    module: SolvedProblems.ProgressionObstructions
+    status: proved
+    note: No reduction pulls every bounded-progression-length set back to a clique-free edge set.
+  - source: Filipów–Kowitz–Kwela, difference comparison
+    lean: EdgeAvoidance.not_katetov_difference
+    module: SolvedProblems.ProgressionObstructions
+    status: proved
+    note: No reduction pulls every bounded-progression-length set back to a set avoiding every infinite
+      difference set.

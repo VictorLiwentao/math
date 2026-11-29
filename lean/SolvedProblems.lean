@@ -133,3 +133,4 @@ public import SolvedProblems.PromiseCompactness
 public import SolvedProblems.PatternSimplex
 public import SolvedProblems.MonotoneSetNetworks
 public import SolvedProblems.TupleTargets
+public import SolvedProblems.ProgressionObstructions
