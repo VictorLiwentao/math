@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: When random sparse ReLU networks have no best fit
+  description: For fixed a,b>0, take n inputs, n hidden units, and n outputs, with independently present
+    edges of probabilities a/n and b/n in the two layers. The probability that some nine-example training
+    set has strictly positive squared error for every supported ReLU network, but error below every
+    positive tolerance, tends to one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.PR
+  msc2020:
+  - 68T07
+  - 05C80
+sources:
+- title: When random sparse ReLU networks have no best fit
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sparse-mask-poisson
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/sparse-mask-poisson
+  relationship: formalizes
+- title: Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval
+  location: https://arxiv.org/abs/2306.02666
+  relationship: background
+  note: Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Question 3.2 (NeurIPS 2023))
+status:
+  scope: The manuscript’s asymptotic theorem for potentially bad finite ReLU training, together with
+    the deterministic nine-point construction and an explicit independent-Bernoulli second moment.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Free biases and all supported real weights are quantified. The data may depend on the
+    realized mask. A typed isolated seven-vertex component gives an explicit parabola data set, four
+    activation patterns, and a limiting family of fitted values. The independent measure is the finite
+    sum of Bernoulli product weights; the linear rates define probabilities for all sufficiently large
+    n. The concentration proof restricts to embeddings with disjoint role classes, retaining order
+    n^7 candidates.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main ReLU theorem
+    lean: SparseMasks.nine_example_limit
+    module: SolvedProblems.SparseMaskLimit
+    status: proved
+    note: The probability of a nine-example data set with unattained zero squared-loss infimum tends
+      to one under the two independent sparse Bernoulli masks.
+  - source: Six-edge tree construction
+    lean: SparseMasks.witness_bad
+    module: SolvedProblems.SparseMaskLimit
+    status: proved
+    note: Every mask containing the specified row and column incidence restrictions admits an explicit
+      nine-point problem with unattained infimum zero.
+  - source: Random-mask witness count
+    lean: SparseMasks.mean_diverges
+    module: SolvedProblems.SparseMaskLimit
+    status: proved
+    note: The expected number of isolated typed six-edge witnesses in the restricted embedding family
+      tends to infinity.
