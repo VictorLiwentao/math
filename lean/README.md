@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**143 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 475 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**144 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 478 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -19,6 +19,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Countable nonrigid restrictions of Baire-measurable real relations](../results/set-theory/hereditary-rigidity-reals/) | [Main theorem](SolvedProblems/BaireRelationShift.lean) | Every binary relation on the real line whose graph and diagonal set have the Baire property admits a countably infinite restriction with a fixed-point-free shift automorphism. Every finite collection of such relations admits the same integer shift. [Statement](Statements/BaireRelationShift.lean) | The relative-consistency passage from ZFC to a model of ZF and dependent choice in which all sets of reals have the Baire property, and the power-set independence conclusion, are outside these declarations. |
 | [Generic finite witnesses for missing sparse ReLU matrix products](../results/learning-theory/generic-sparse-network-witnesses/) | [Main theorem](SolvedProblems/GenericSparseWitnesses.lean) | For every finite-depth sparse ReLU architecture with an affine last layer and free biases, a fixed missing limit product is witnessed on a dense open full-measure set of m-point input tuples once m exceeds the number of its trainable scalars. Once m exceeds that parameter count plus qd, one such set works for all missing products at once. [Statement](Statements/GenericSparseWitnesses.lean) | The triangular architecture’s illustrative numerical parameter count is not exported as a separate corollary. |
 | [Well-ordering posets with well-founded trees of finite antichains](../results/set-theory/ordered-choice-dilworth/) | [Main theorem](SolvedProblems/IncomparabilityRankCore.lean) | Under LW and UT, every poset whose tree of finite sequences of pairwise incomparable elements is well-founded admits a well-order. [Statement](Statements/IncomparabilityRankCore.lean) | The separate deduction of chain partitions via well-orderable Dilworth and the matching-model separation in Theorem 1 are outside this target. |
 | [Uniform nonclosedness of scalar ReLU realization spaces at every hidden depth](../results/learning-theory/deep-nonclosed-realizations/) | [Main theorem](SolvedProblems/DeepNetworkNonclosed.lean) | For every hidden depth L ≥ 2, the fixed widths (4,8,1,…,1) approximate one scalar function arbitrarily closely and uniformly on (0,5) × (0,2), yet no network of those widths realizes the function there. [Statement](Statements/DeepNetworkNonclosed.lean) | The manuscript also proves convergence in all finite-p first-order Sobolev norms. This package verifies the uniform-norm theorem. |
@@ -182,7 +183,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 159 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 160 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -194,4 +195,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 158 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 159 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

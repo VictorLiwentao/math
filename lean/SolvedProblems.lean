@@ -175,3 +175,4 @@ public import SolvedProblems.ParkingNonreal
 public import SolvedProblems.DeepNetworkNonclosed
 public import SolvedProblems.IncomparabilityRankCore
 public import SolvedProblems.GenericSparseWitnesses
+public import SolvedProblems.BaireRelationShift
