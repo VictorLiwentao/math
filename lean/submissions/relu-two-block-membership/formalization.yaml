@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Exact representability of two ReLU activation blocks
+  description: For a pair of matrices with a common rank-bounded summand and two separately rank-bounded
+    residuals, feasibility is equivalent to a finite template-and-determinant test. Over base fields
+    containing d+1 distinct scalars, exact feasibility descends through every field extension. In
+    particular rational input admits a rational representation whenever it admits a real or complex
+    representation.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AG
+  - cs.LG
+  msc2020:
+  - 15A03
+  - 68T07
+sources:
+- title: Exact representability of two ReLU activation blocks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-two-block-membership
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-two-block-membership
+  relationship: formalizes
+- title: Yulia Alexandr, Moritz Grillo, Thiago Holleben, Guido Montúfar and Teresa Yu
+  location: https://arxiv.org/abs/2611.23846
+  relationship: background
+  note: Yulia Alexandr, Moritz Grillo, Thiago Holleben, Guido Montúfar and Teresa Yu (Section 2.2,
+    criterion after Proposition 4)
+status:
+  scope: Exact membership for all ranks and all input matrices, including boundary points, plus field
+    descent and rational witnesses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof constructs simultaneous coordinate templates for arbitrary triples of subspaces
+    and uses a finite superset of the manuscript’s canonical templates, consisting of spans of coordinate
+    vectors and pairwise sums. The matrix determinant is sampled on a finite grid in the homogeneous
+    solution space. Both directions use actual rank-bounded matrices.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Exact membership theorem
+    lean: TwoBlock.finite_rank_test
+    module: SolvedProblems.TwoBlockMembership
+    status: proved
+    note: Common-summand feasibility is equivalent to a finite choice of three coordinate templates
+      and an invertible matrix from a determinant grid.
+  - source: Field descent theorem
+    lean: TwoBlock.field_descent
+    module: SolvedProblems.TwoBlockMembership
+    status: proved
+    note: Feasibility over an arbitrary extension of a base field containing d+1 distinct scalars
+      is equivalent to base-field feasibility.
+  - source: Rational data corollary
+    lean: TwoBlock.rational_real_complex
+    module: SolvedProblems.TwoBlockMembership
+    status: proved
+    note: For rational matrix pairs, real feasibility and complex feasibility are each equivalent
+      to rational feasibility.

@@ -164,3 +164,4 @@ public import SolvedProblems.BinaryRelationsOnAmorphousSets
 public import SolvedProblems.SurfacePolygons
 public import SolvedProblems.ShrinkingPrivacy
 public import SolvedProblems.PincusModelX
+public import SolvedProblems.TwoBlockMembership

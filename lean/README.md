@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**132 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 441 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**133 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 444 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [An exact finite test for two-block rank-bounded representations](../results/learning-theory/relu-two-block-membership/) | [Main theorem](SolvedProblems/TwoBlockMembership.lean) | For a pair of matrices with a common rank-bounded summand and two separately rank-bounded residuals, feasibility is equivalent to a finite template-and-determinant test. Over base fields containing d+1 distinct scalars, exact feasibility descends through every field extension. In particular rational input admits a rational representation whenever it admits a real or complex representation. [Statement](Statements/TwoBlockMembership.lean) | The Lean statements do not export executable code, a runtime bound, or the separately discussed examples of boundary matrices. |
 | [Well-orderable unions and choice for well-orderable families of finite sets in Pincus’s Model X](../results/set-theory/tree-antichain-choice/) | [Main theorem](SolvedProblems/PincusModelX.lean) | In Pincus’s named Model X, every internally well-orderable family of internally well-orderable sets has an internally well-orderable union. A well-orderable family of nonempty finite sets of hereditarily supported objects has a supported choice function. [Statement](Statements/PincusModelX.lean) | The distinct Theorem 1 about antichains in a selective-ultrafilter model and its material pure-ZF transfer are outside these declarations. |
 | [The sharp shrinking privacy budget for universal language identification rates](../results/learning-theory/shrinking-privacy-identification/) | [Main theorem](SolvedProblems/ShrinkingPrivacy.lean) | For any diverging sublinear exponent r and positive public budgets ε, every countable language family admits a proper, pure ε-differentially private learner with distribution-dependent expected excess loss at most C exp(−c r) exactly when nε/r tends to infinity. One fixed countable threshold family witnesses necessity. [Statement](Statements/ShrinkingPrivacy.lean) | The theorem concerns the universal rate over countable families. It does not classify the exact private rate of each individual family. |
 | [The two-sided clique-cover degeneracy bound for surface map graphs](../results/graph-theory/surface-map-cliques/) | [Main theorem](SolvedProblems/SurfacePolygons.lean) | Every nonempty induced subgraph of a map graph drawn in Euler genus at most g has a vertex whose neighborhood is covered by at most 12 + floor(sqrt(12g)) cliques. For every g ≥ 1 an orientable map graph requires at least floor(sqrt(g)) cliques. [Statement](Statements/SurfacePolygons.lean) | The later balanced clique separator theorem is separate and has not been formalized here. |
@@ -166,7 +167,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 148 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 149 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -178,4 +179,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 147 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 148 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
