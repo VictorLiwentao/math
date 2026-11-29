@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Strict interlacing in consecutive ranks for type-D Eulerian polynomials
+  description: For every positive real q and n ≥ 3, the n simple negative roots of the type-D Eulerian
+    polynomial lie strictly between the n+1 simple negative roots at the next rank. The same holds
+    for n = 2 unless q = 1, where the common root is −1.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05E16
+  - 26C10
+sources:
+- title: Strict interlacing in consecutive ranks for type-D Eulerian polynomials
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-type-d-interlacing
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/algebraic-combinatorics/type-d-interlacing
+  relationship: formalizes
+- title: Chak-On Chow
+  location: https://doi.org/10.1016/j.jmaa.2022.126019
+  relationship: background
+  note: Chak-On Chow (§5)
+status:
+  scope: The entire theorem for the positive-q family, with literal signed-permutation enumeration,
+    strict negative-root factorizations, and the exceptional initial pair.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The defining polynomial sums q to the number of negative entries and X to the adjacent
+    descents plus the initial two-letter type-D descent, over all signed permutations, and divides
+    by 1+q. Coordinates are stored from right to left. A signed-rank insertion bijection proves the
+    refined recurrence for this actual enumerator. Explicit Gram certificates prove the rank-four
+    starting inequalities for every positive q, and a Wronskian argument preserves them in all later
+    ranks. The recurrence excludes simultaneous vanishing, giving strict signs at the old roots. The
+    intermediate value theorem and an exact factorization exhaust the degree in each rank.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: TypeDEulerian.consecutive
+    module: SolvedProblems.TypeDInterlacing
+    status: proved
+    note: For every n ≥ 3 and q > 0, the polynomials at n and n+1 have complete positive-leading factorizations
+      with distinct negative roots, and one root at n lies strictly in each consecutive gap at n+1.
+  - source: Exceptional starting rank, generic parameter
+    lean: TypeDEulerian.initial_strict
+    module: SolvedProblems.TypeDInterlacing
+    status: proved
+    note: The same strict alternation and complete factorizations hold in ranks two and three for
+      q > 0 and q ≠ 1.
+  - source: Common-root exception
+    lean: TypeDEulerian.initial_exception
+    module: SolvedProblems.TypeDInterlacing
+    status: proved
+    note: At q = 1 the rank-two polynomial is (X+1)², and −1 is the middle of the three distinct negative
+      roots in rank three.
