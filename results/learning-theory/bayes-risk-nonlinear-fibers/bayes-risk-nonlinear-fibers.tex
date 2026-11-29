@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{A Bayes risk determined by a forecast with nonparallel fibers}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}The optimal expected loss is a nonconstant function of a two-dimensional identifiable forecast, although that forecast cannot be obtained by an invertible transformation of any vector of expectations. This disproves the linear-property conjecture in the discussion of Frongillo and Kash's elicitation-complexity paper.\end{abstract}
+
+\paragraph{Source.} Rafael Frongillo and Ian A. Kash, \href{https://arxiv.org/abs/1506.07212v2}{2018 version}, discussion of Bayes risks; see also \href{https://arxiv.org/abs/1506.07212v3}{the Biometrika version, Section 6}. The conjecture concerns the existence of \emph{some} strictly eliciting loss whose Bayes risk factors through the very same report.
+\begin{theorem}On the interior of the four-outcome simplex there is such a loss for an identifiable forecast of one-observation elicitation complexity exactly two, with a different direction of the level lines at different reports.\end{theorem}
+\begin{proof}
+Use affine coordinates $(x,y,z)=(p_1,p_2,p_3)$. Write $\rho=\sqrt{x^2+y^2}$, $a=y/x$, $u=z+\rho$, and report $(a,u)$. At a candidate $(b,v)$, with $b,v>0$, take the loss
+\[
+ v^2-2v\left(\mathbf1_{\omega=3}+
+       \frac{\mathbf1_{\omega=1}+b\mathbf1_{\omega=2}}{\sqrt{1+b^2}}\right).
+\]
+The expected parenthesis is $m_b=z+(x+by)/\sqrt{1+b^2}\le u$, with equality precisely for $b=y/x$ by Cauchy--Schwarz. The excess over $-u^2$ is $(v-u)^2+2v(u-m_b)\ge0$, uniquely zero at truth. Thus the nonconstant Bayes risk is the link $-u^2$. Identification is given by the two expectation equations $y-bx=0$, $z+(x+by)/\sqrt{1+b^2}-v=0$, each affine in the probabilities.
+
+For fixed $(a,u)$, the fiber is the intersection of the open simplex with the line
+\[
+ (x,y,z)=(0,0,u)+\rho\,(1/\sqrt{1+a^2},a/\sqrt{1+a^2},-1).
+\]
+Any vector of expectations is an affine map in these coordinates, and every nonempty fiber through an interior point has the same direction space, its linear kernel. An invertible relabeling preserves fibers exactly. Two different values of $a$ give nonparallel directions. Finally a scalar one-observation identification equation at an interior law cuts out at least a plane locally; such a fiber cannot fit inside one of these lines. Thus no scalar identifiable intermediate can recover this forecast.
+\end{proof}
+The construction concerns the proposed characterization, while the general Bayes-risk upper bounds in the cited paper are compatible with it.
+\paragraph{Status.} Independent mathematical and priority review is pending.
+\end{document}

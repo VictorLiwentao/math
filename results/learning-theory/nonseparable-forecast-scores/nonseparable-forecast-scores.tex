@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{A totally nonseparable forecast score outside ratios of expectations}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}A smooth two-coordinate forecast on three outcomes has individually elicitable coordinates and a strictly proper score that fails to separate on every open subset. One coordinate is not an invertible link of any ratio of expectations. This disproves the necessity in Frongillo and Kash's Conjecture 14.\end{abstract}
+
+\paragraph{Source.} \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Rafael Frongillo and Ian A. Kash, Vector-Valued Property Elicitation, COLT 2015}, Definition 12 and Conjecture 14. A score is maximized in expectation, and a scalar link in the conjecture is invertible.
+\begin{theorem}There is a $C^\infty$ counterexample with convex distribution and report domains, and a polynomial strictly proper score.\end{theorem}
+\begin{proof}
+Let $x=p_1,y=p_2,p_3=1-x-y$. Use the open convex domain $0<y<1/4$, $0<x<1/4+y/16$. Report $(r,s)$ where $s=y$ and $r+yr^2=x$. The left side increases strictly with $r>0$; its values at $0$ and $1/4$ delimit the stated domain. The report space is the rectangle $(0,1/4)^2$ with smooth inverse $h(r,s)=(r+sr^2,s)$. Write $Z=(\mathbf1_{\omega=1},\mathbf1_{\omega=2})$.
+The separate scalar scores $rZ_1-r^2/2-r^3Z_2/3$ and $2sZ_2-s^2$ are strictly proper: their expected derivatives have a unique downward zero at the truthful coordinate. Jointly, put $S=2h\cdot Z-\|h\|^2$. Expected regret equals the squared distance between the proposed $h$ and $(x,y)$, with equality only at truth.
+
+On outcome 3 the mixed $r,s$ derivative is $-6r^2-8sr^3$, strictly negative throughout. A sum of functions of separate coordinates has zero mixed rectangular difference on every subrectangle, even if the summands are nonsmooth. The strict mixed derivative rules this out locally at every point. There are only two coordinates, so this gives total nonseparability in the authors' sense.
+Finally, the level line of the first coordinate has equation $x-r^2y-r=0$. Expectations on these three outcomes are affine in $(x,y)$. For the invertible link of a ratio of two such forms all level-line coefficient vectors must belong to their common span of dimension at most two: the equation at each value is numerator minus a scalar times denominator. The affine form cannot vanish identically since the ratio varies and its denominator is defined. Each level contains an open line segment, so the line equation is unique up to scale. But the triples $(1,-r^2,-r)$ for three distinct positive $r$ are independent by the Vandermonde determinant. Even a separate denominator fails for this coordinate.
+\end{proof}
+One may split the third outcome into two outcomes of arbitrary conditional proportions. The same construction then has positive-dimensional joint fibers, and fixing those proportions recovers the obstruction to any ratio representation.
+\paragraph{Status.} Independent mathematical and priority review is pending.
+\end{document}

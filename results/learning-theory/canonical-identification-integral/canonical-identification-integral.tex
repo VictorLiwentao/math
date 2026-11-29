@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The canonical identification integral can reward a false forecast}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}A smooth, invertible forecast on three outcomes satisfies condition (12) of Frongillo and Kash. Its canonical identification field is normalized at truth, yet the proposed line integral depends on the path. Even its straight-line interpretation rewards a false report.\end{abstract}
+
+\paragraph{Question.} \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Frongillo and Kash, COLT 2015}, Conjecture 19 and equations (12)--(13). The conjecture tests whether an elicitable property is elicited by the integral of a specific vector field obtained from its derivative.
+\begin{theorem}The necessary direction fails even for a diffeomorphism with unique right inverse and with expected identification Jacobian $-I$ at truth.\end{theorem}
+\begin{proof}
+Use affine probability coordinates $(x,y)=(p_1,p_2)$ and $0\le y\le1/2$, $0\le x\le(1-y)/2$. Set $\Gamma(x,y)=(x/(1-y),y)$ with inverse $h(r,s)=(r(1-s),s)$ on $[0,1/2]^2$. Smoothness extends past the domain. The fibers are singletons and hence convex maximal of the required dimension zero. Truth is strictly elicitable by $2h(r,s)\cdot Z-\|h(r,s)\|^2$, with $Z=(\mathbf1_{\omega=1},\mathbf1_{\omega=2})$, since expected regret is squared Euclidean distance to $(x,y)$.
+
+At distribution $(x,y)$ the field from equation (13) is the expectation of $D\Gamma(h(r,s))(Z-h(r,s))$, namely
+\[
+ V_1=\frac{x-r(1-y)}{1-s},\qquad V_2=y-s .
+\]
+It vanishes exactly at truth, where its report derivative is $-I$. Away from the first truthful coordinate, $\partial_sV_1=(x-r(1-y))/(1-s)^2$ differs from $\partial_rV_2=0$. Integrating around a small rectangle gives a nonzero circulation.
+Even if the path is fixed to be the straight segment from zero, the expected candidate score is
+\[
+ C(r,s)=\int_0^1\left[\frac{r(x-tr(1-y))}{1-ts}+s(y-ts)\right]dt .
+\]
+At an interior truth $r=x/(1-y)$, $s=y>0$, its first partial is $x\int_0^1(1-2t)/(1-ts)\,dt<0$. Indeed the factor $1/(1-ts)$ increases strictly, so pairing $t<1/2$ with $1-t$ gives a negative sum. A sufficiently small decrease in the first reported coordinate improves the expected score.
+\end{proof}
+For a smooth invertible report map the discrepancy has an explicit correction: $Dh^TDh$ times the canonical field equals $Dh^T((x,y)-h)$, the gradient of the expected quadratic score divided by two. The proposed unweighted field lacks this factor.
+\paragraph{Status.} Independent mathematical and priority review is pending.
+\end{document}
