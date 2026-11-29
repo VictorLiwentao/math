@@ -209,6 +209,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [random-graph-independence-roots](random-graph-independence-roots/comparator.json) | 3 | 47,698 | `c6234cfc50fcf679f5d201800200a030c8cb815d57cd2e21e8588cead116c2c6` |
 | [singular-gas-cold-profile](singular-gas-cold-profile/comparator.json) | 3 | 40,931 | `38df67cc3bbb8b5e97cad226ce83a7a79bdfd26c8fcfb6bce9e0a718d9c241cb` |
 | [unlabelled-fragment-counterexample](unlabelled-fragment-counterexample/comparator.json) | 2 | 11,455 | `62e83f93c9b933e8c7c7fb55b9de7b0362af8093a0834590483dc70e243aad9b` |
+| [attention-density-fourth-mode](attention-density-fourth-mode/comparator.json) | 3 | 35,375 | `2a346f3609ab66ff97eb16987364b719bf08002f20276a735a45058eba904f16` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

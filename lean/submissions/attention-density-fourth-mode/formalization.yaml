@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: A fourth Fourier mode rules out a proposed attention equilibrium density
+  description: For the manuscript's anisotropic exponential interaction on the circle with normalized
+    Haar measure, every minimizing density is at least C ε² away in L¹ from every proposed exponential-family
+    density, for all sufficiently small nonzero ε. The prescribed parameter slope cancels the linear
+    second Fourier mode.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - cs.LG
+  msc2020:
+  - 49K30
+  - 42A16
+sources:
+- title: A fourth Fourier mode rules out a proposed attention equilibrium density
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-attention-density-fourth-mode
+  location: https://github.com/VictorLiwentao/solved-problems/tree/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/attention-density-fourth-mode
+  relationship: formalizes
+- title: Martin Burger, Samira Kabri, Yury Korolev, Tim Roith and Lukas Weigand
+  location: https://arxiv.org/abs/2501.03096
+  relationship: background
+  note: Martin Burger, Samira Kabri, Yury Korolev, Tim Roith and Lukas Weigand (Section 5.2, equation
+    (5.8))
+status:
+  scope: The quantitative bound applies uniformly to all real parameters h and all probability-density
+    minimizers. It implies both impossibility of exact minimization by the family and failure of every
+    o(ε²) density approximation. The separate first-order theorem proves quadratic size for the second
+    Fourier coefficient along the prescribed slope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The interaction is exp(cos(θ−φ)+ε sinθ sinφ), and q_h is the normalized exp(h cos 2φ).
+    A first-variation calculation, finite cosine-product integration, certified Taylor bounds for
+    the real Bessel moments, and the strict sign of I4 I1²−2 I1 I2 I3+I2³ give the separation. The
+    proof uses probability-density minimality alone.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Uniform quadratic separation in L¹
+    lean: AttentionMode.fourth_mode_separation
+    module: SolvedProblems.CircleAttentionFourthMode
+    status: proved
+    note: There are C,η>0 such that for 0<|ε|<η, every minimizing density g and every real h satisfy
+      C ε²≤∫|q_h−g|.
+  - source: Failure of the proposed exact density
+    lean: AttentionMode.no_exponential_equilibrium
+    module: SolvedProblems.CircleAttentionFourthMode
+    status: proved
+    note: Every member of the exponential family fails to minimize the energy at every sufficiently
+      small nonzero anisotropy.
+  - source: Cancellation of the first-order second mode
+    lean: AttentionMode.first_order_cancellation
+    module: SolvedProblems.CircleAttentionFourthMode
+    status: proved
+    note: The second cosine coefficient of the unnormalized potential at h=ε I1/(2I2) is bounded by
+      K ε² near zero.

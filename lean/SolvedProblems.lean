@@ -188,3 +188,4 @@ public import SolvedProblems.DistinguishingColoringEquivalence
 public import SolvedProblems.UniformIndependenceRoots
 public import SolvedProblems.SingularGasConcentration
 public import SolvedProblems.UnlabelledFragmentCounterexample
+public import SolvedProblems.CircleAttentionFourthMode
