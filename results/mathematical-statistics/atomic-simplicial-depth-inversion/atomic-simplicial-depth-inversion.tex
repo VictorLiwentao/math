@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Recovering every purely atomic law from simplicial depth by slicing}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question and convention.} \href{https://doi.org/10.1002/sam.11618}{Laketa and Nagy (2023)} study reconstruction for data and atomic laws under additional conditions. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy, Problem 25}, asks about all probability laws. We prove identification within the class of all purely atomic laws. Throughout, sample the vertices independently with replacement; the convex hull is closed and retains its lower-dimensional faces, including singletons.
+\begin{theorem}Let $P$ be a countably supported probability law on $\RR^d$ and fix $k\ge1$. The function $g(x)=\PP(x\in\conv(X_1,\ldots,X_k))$ determines $P$ within the class of countably supported probability laws. In particular this holds for ordinary simplicial depth $k=d+1$. The reconstruction requires neither the atoms nor their number as inputs.\end{theorem}
+\begin{proof}Write $C=\conv(X_1,\ldots,X_k)$. Only countably many different compact polytopes $C$ occur, regardless of the closure of the support. Fix a projection along a unit vector $v$ and $z\in v^\perp$. For each possible polytope the section on $z+\RR v$ is empty or a closed bounded interval, possibly a singleton. If its endpoints in the nonempty case are $L,R$, then for every $t$
+\[
+ {\bf1}_{[L,R]}(t)-\lim_{h\downarrow0}{\bf1}_{[L,R]}(t-h)={\bf1}_{\{L=t\}} .
+\]
+For an empty section the difference is zero. Dominated convergence gives the left limit of $g(z+tv)$ and identifies the jump as the probability that the section starts exactly at $t$. The left endpoints lie in a countable set. Therefore
+\[
+ T_vg(z)=\sum_{t\in\RR}\big(g(z+tv)-g(z+(t-)v)\big)
+ =\PP(z\in\pi_{v^\perp} C).
+\]
+Here a sum of nonnegative numbers is its supremum over finite subsums, so this definition uses $g$ alone even if its jumps are dense. Projection commutes with convex hull; the new vertices are still iid and purely atomic. Repeat through an orthonormal flag to obtain the interval-coverage function along any prescribed final direction $u$. Keep its left-endpoint jumps $J_u(t)$ as a measure on the line. Their cumulative mass is
+\[
+ \sum_{s\le t}J_u(s)=\PP(\min_i\langle u,X_i\rangle\le t)=1-(1-F_u(t))^k .
+\]
+This recovers each projected distribution function by a nonnegative $k$th root. The Cram\'er--Wold theorem finishes the proof. When $d=1$ only the final jump calculation is needed.\end{proof}
+\paragraph{Limit of the method.} For a general random interval the same jumps capture only the atomic part of its left-endpoint distribution. For example if $X$ is uniform on $[0,1]$ and $k\ge2$, the interval is nonempty almost surely but the left-endpoint law has no atoms. This explains precisely where the argument for the atomic class stops.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Generalization bounds for balls on manifolds with near-quadratic charts}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Conjecture.} \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026), after Theorem 4.6}, propose replacing closeness to a tangent plane by $C^1$ closeness to a quadratic graph. Balls are ambient Euclidean balls centered on the data manifold.
+\begin{theorem}Let $M$ be an embedded $m$-manifold with finite positive Hausdorff volume $v$. At every center suppose that in tangent coordinates $M\cap B_R$ agrees with the part in $B_R$ of $(z,f(z))$, $|z|<R$, where $f(0)=0$ and $f=Q+e$ is $C^1$. Here $Q$ is homogeneous quadratic, $\sup_{|u|=1}|Q(u)|\le K$, and $\sup\|De\|_{\rm op}\le\eta\le1/3$. A probability $P$ on $M$ has density at most $A$. Put $L=2KR+\eta$. For $0<\delta<r$ and $r+\delta<R$, uniformly in $x\in M$,
+\[
+ P(B_{r+\delta}(x)\setminus B_{r-\delta}(x))\le
+ 4m\omega_m A(1+L^2)^{m/2} R^{m-1}\delta .
+\]
+For $0<\delta<R$ the normalized volume of $B_\delta(x)$ is at least $\omega_m\delta^m/[v(1+L^2)^{m/2}]$, where $\omega_m$ is unit-ball volume. Thus Theorem 4.2 of the source applies with these constants, independently of ambient codimension.\end{theorem}
+\begin{proof}The symmetric bilinear form of $Q$ has operator norm at most $K$: polarize at unit arguments using $|u+v|^2+|u-v|^2=4$. Thus $\|Df\|\le L$ and the area Jacobian lies between one and $(1+L^2)^{m/2}$. Along a ray $tu$ put $w=f(tu)/t$. Homogeneity and $e(0)=0$ give $\partial_t f(tu)=2w+b$, $|b|\le3\eta$. Hence the radial ambient distance $s(t)=|(tu,f(tu))|$ satisfies
+\[
+ s'(t)\ge\frac{1+2|w|^2-3\eta|w|}{\sqrt{1+|w|^2}}
+ \ge\tfrac12\sqrt{1+|w|^2}\ge\tfrac12 ,
+\]
+using $1/2+(3/2)a^2-a>0$ for $a\ge0$. Since $s(t)\ge t$, the shell occupies a base radial interval of length at most $4\delta$ on each ray, all within radius $R$. Integrating in polar coordinates gives the asserted bound, including either boundary convention. Conversely $s(t)\le t\sqrt{1+L^2}$, so the graph over the base ball of radius $\delta/\sqrt{1+L^2}$ lies in the ambient ball. The lower Jacobian bound gives the volume estimate. For fixed $0<r<R$ choose a shell cutoff below $\min(r,R-r)$ to obtain the hypotheses of the source's covering theorem. Uniform $C^{2,\alpha}$ bounds in tangent coordinates imply the stated residual derivative control on sufficiently small charts by Taylor's theorem.\end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

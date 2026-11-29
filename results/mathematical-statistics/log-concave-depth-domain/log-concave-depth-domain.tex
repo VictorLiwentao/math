@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The positive-depth domain of a log-concave random element}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Sources.} \href{https://alea.impa.br/articles/v10/10-35.pdf}{Kuelbs and Zinn (2013), Theorems 2.2 and 2.6}, give covariance obstructions and positive results under additional coordinate hypotheses. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{GeMS (2019), Problem 16}, asks for the positive-depth locus. We give an exact description for the full class of log-concave laws with a second moment. The finite-dimensional connection to the Cram\'er transform is studied in \href{https://arxiv.org/abs/2201.11992}{Brazitikos, Giannopoulos and Pafis}.
+\begin{theorem}Let $X$ be centered and log-concave in a separable real Banach space $B$ with $\EE\|X\|^2<\infty$. Put $G=\overline{\{\ell(X):\ell\in B^*\}}^{L^2}$. A point $x$ has positive Tukey depth if and only if both of the following hold:
+\begin{enumerate}\item Evaluation $\ell(X)\mapsto\ell(x)$ is well-defined and bounded on the indicated linear subspace. Write $h\in G$ for its Riesz representative.
+\item For every nonzero $Z\in G$, $\langle h,Z\rangle<\operatorname{ess\,sup} Z$.
+\end{enumerate}
+In infinite covariance rank the depth is zero almost surely.\end{theorem}
+\begin{proof}Use closed halfspaces, so depth is the infimum of $\PP(\ell(X)\ge\ell(x))$. A null functional whose evaluation is nonzero gives zero depth by choosing its sign. Failure of boundedness gives functionals of variance one with evaluations tending to $+\infty$, hence zero depth by Chebyshev. Every nonzero element of $G$ has a nondegenerate one-dimensional log-concave law: convergence in $L^2$ implies weak convergence and log-concavity is closed under weak convergence. Such a law has a density. If its essential supremum is finite and $\langle h,Z\rangle$ reaches or exceeds that endpoint, approximate $Z$ in $L^2$ by continuous linear observations. Their evaluations converge to $\langle h,Z\rangle$ and atomlessness at that threshold makes the upper-tail probabilities tend to zero.
+For sufficiency suppose a sequence of centered variance-one linear observations $Z_j$ has $\PP(Z_j\ge t_j)\to0$, where $t_j=\langle h,Z_j\rangle$. There is an absolute $a>0$ with $\PP(Z_j\ge a)\ge a$ for all such standardized log-concave marginals. One justification uses the uniform one-dimensional fourth-moment bound and interpolation to get $\EE|Z_j|\ge c>0$. Then $\EE(Z_j)_+\ge c/2$ and Cauchy--Schwarz above a small threshold gives the claim. The fourth-moment bound follows directly from log-concavity of both tails: Chebyshev gives $\PP(Z>2)\le1/4$ and $\PP(Z>-2)\ge3/4$, so successive steps of four beyond $2$ decay by a ratio at most $1/3$, and similarly for $-Z$. Consequently $\liminf t_j\ge a$. Pass to a weakly convergent subsequence in the Hilbert unit ball, $Z_j\rightharpoonup Z\in G$, and $t_j\to t=\langle h,Z\rangle\ge a$. Cauchy--Schwarz and boundedness of $t_j$ give $\EE(Z_j-t_j)_+\to0$. The functional $\EE(Y)_+$ is convex and norm-continuous on $L^2$, hence weakly lower semicontinuous. Thus $Z\le t$ almost surely, while $Z$ is nonzero by $t>0$. This contradicts the second condition.
+For almost-sure degeneracy choose an orthonormal sequence $Z_j=\ell_j(X)$ from the continuous linear observations by Gram--Schmidt. At any admissible $x$, the coordinates $\ell_j(x)$ are square-summable by Bessel's inequality. Standardized one-dimensional log-concave densities have a uniform supremum bound $C$ (for instance the one-dimensional isotropic density bound in Lov\'asz--Vempala, \emph{The geometry of logconcave functions and sampling algorithms}). Thus $\PP(Z_j\to0)\le\liminf_j\PP(|Z_j|\le\epsilon)\le2C\epsilon$ for every $\epsilon>0$. Let $\epsilon$ decrease to zero. This last degeneracy also follows by projection from known finite-dimensional expected-depth bounds.\end{proof}
+\paragraph{Full support with a hidden endpoint.} In $B=\ell^2$ put $X_j=2^{-j}(U+G_j)$ with $U$ uniform on $[-1,1]$ and $G_j$ iid standard Gaussians independent of $U$. Finite truncations are log-concave and converge in $L^2(B)$, so the law is log-concave. Its support is full because the independent diagonal Gaussian already has full support, even conditional on $U$. The linear observations $n^{-1}\sum_{j\le n}2^jX_j$ converge in $L^2$ to $U$. At $x_j=c2^{-j}$ the evaluation representative is $3cU$, since $\EE[3cU X_j]=c2^{-j}$ and $U\in G$. Thus every such $x$ lies in the covariance space, yet for $c\ge1$ the observation $Z=U$ violates the strict support inequality. For $|c|<1$ all inequalities are strict: each $Z\in G$ has the form $bU+\sum a_j G_j$ by closedness of this orthogonal span. A nonzero Gaussian part has unbounded upper support; for a pure multiple of $U$ the assertion follows from $|c|<1$.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
