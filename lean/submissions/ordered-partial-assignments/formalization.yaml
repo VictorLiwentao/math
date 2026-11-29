@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Promise reductions and partial assignments without finite choice
+  description: For every candidate pair of exact query sizes, bounded consistent two-level systems
+    can lack any two-point solution. Isomorphic positive-arity polymorphism minions can also fail
+    to induce an all-input finite reduction.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.LO
+  msc2020:
+  - 03E25
+  - 68Q25
+sources:
+- title: Promise reductions and partial assignments without finite choice
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ordered-partial-assignments
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/ordered-partial-assignments
+  relationship: formalizes
+- title: Bertalan Bodor
+  location: https://arxiv.org/abs/2604.08365
+  relationship: background
+  note: Bertalan Bodor (Q6.4)
+status:
+  scope: The two literal boundary counterexamples to Bodor's Theorems 5.13 and 5.4, as analyzed in
+    the sections Exact sizes on very small domains and Weak minion maps and finite reductions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Queries of size k are actual embeddings of Fin k; their lists are all injections to
+    the binary alphabet and depend only on the underlying query, or are identically empty. Arbitrary
+    nested presentations are tested through every coordinate embedding, solution tests use every presentation
+    of a pair, and each list has at most two members. The proof covers every k₁ ≤ k₀, including zero.
+    The two one-point unary structures have full vs empty unary relation. Their positive-arity polymorphisms
+    have all coordinate minor maps, and the failure is proved for every candidate operation on arbitrary
+    unary instances using all three of Bodor's reduction clauses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Literal exact-size Theorem 5.13
+    lean: ExactQueries.noUniversalArities
+    module: SolvedProblems.ExactQueryCounterexamples
+    status: proved
+    note: For every nonincreasing pair of arities there is a finite domain with a consistent two-level
+      sequence of lists of size at most two and no two-point solution at either level.
+  - source: Literal all-input Theorem 5.4
+    lean: ExactQueries.minionIsoWithoutReduction
+    module: SolvedProblems.ExactQueryCounterexamples
+    status: proved
+    note: The full and empty one-point unary templates have minor-isomorphic positive-arity polymorphism
+      minions, yet the proposed all-input reduction is impossible.
