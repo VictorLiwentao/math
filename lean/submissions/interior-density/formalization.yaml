@@ -1,0 +1,99 @@
+version: v0.4
+project:
+  name: One family suffices for all interior densities
+  description: For every nonempty X ⊆ (0,1), both the relative-density reaping number and the permutation
+    density-disruption number equal their respective values for the singleton target 1/2. Permutations
+    may change an existing density to an oscillating one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E17
+  - 11B05
+sources:
+- title: One family suffices for all interior densities
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-interior-density
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/interior-density
+  relationship: formalizes
+- title: David Valderrama
+  location: https://arxiv.org/abs/2506.21059
+  relationship: background
+  note: David Valderrama (Q4.2, both inequalities).
+status:
+  scope: Both equalities in Valderrama’s Question 4.2 for arbitrary nonempty sets of interior targets,
+    with no restriction on their cardinality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Relative densities are actual limits of ratios of initial-segment counts on infinite
+    subsets of the natural numbers. Witnesses test every infinite coinfinite splitter. The proof builds
+    successive conditional splits through the first uncountable ordinal, extracts a sequence of biases
+    bounded away from zero and one, and uses nested cylinders to attain any requested real target.
+    Mathlib’s strong law applied to independent Bernoulli coordinates handles countable families.
+    For the permutation equality, an explicit bijection enumerates each infinite conditioning cell
+    in order into the complement of a sparse set of squares. Applying the transfinite split to the
+    corresponding composed permutations preserves the product frequencies for every originally specified
+    permutation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Statement, both cardinal equalities
+    lean: InteriorDensity.all_interior_numbers
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: For every nonempty target set in (0,1), the relative-density reaping and permutation density-disruption
+      cardinals coincide with their own singleton-half values.
+  - source: Statement, relative-density reaping equality
+    lean: InteriorDensity.all_interior_reaping
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: For arbitrary nonempty X contained in the open unit interval, the least size of a witnessing
+      family equals that for target one half.
+  - source: Building independent splits and extracting a fair split
+    lean: InteriorDensity.prescribed
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: If every family of at most κ infinite test sets admits a simultaneous split at some interior
+      bias, then each has a simultaneous split at each prescribed interior bias, for every infinite
+      cardinal κ.
+  - source: Permutation version, coding conditional densities
+    lean: InteriorDensity.encode_density
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: For each infinite conditioning set D a permutation makes an ordinary image density entail
+      precisely that relative density along D.
+  - source: Initial-segment partition identity
+    lean: InteriorDensity.count_split
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: The counts in A intersect B and A minus B sum to the count in A at every cutoff.
+  - source: Complementary conditional frequencies
+    lean: InteriorDensity.subtract
+    module: SolvedProblems.InteriorCardinals
+    status: proved
+    note: When the relative densities of C and C intersect B are c and p, the relative density of
+      C minus B is c minus p.

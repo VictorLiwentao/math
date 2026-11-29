@@ -169,3 +169,4 @@ public import SolvedProblems.AbelianRefinement
 public import SolvedProblems.PushdownGeneration
 public import SolvedProblems.GranularSynchrony
 public import SolvedProblems.AutomataGenerationComplexity
+public import SolvedProblems.InteriorCardinals
