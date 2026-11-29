@@ -1,0 +1,13 @@
+# The shortest prediction interval has infinite identifiable elicitation complexity
+
+Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+
+Even the shortest interval’s length cannot be recovered from any fixed finite number of one-observation identification equations, including for smooth strongly log-concave densities close to a Gaussian.
+
+[Proof (PDF)](shortest-interval-complexity.pdf) · [LaTeX](shortest-interval-complexity.tex) · [Cite](citation.bib)
+
+A perturbation preserves all identification moments and the old interval’s mass while changing the density difference at its endpoints. The argument applies to any final link. [Prior direct-scoring results](https://arxiv.org/abs/1910.07912)
+
+Original question by Rafael Frongillo and Ian A. Kash (2018), discussion of the smallest prediction interval, also §6 of the Biometrika version. [Original source](https://arxiv.org/abs/1506.07212v2)
+
+**Significance estimate 81/100.** Determines the identifiable complexity in the published question and rules out finite reports even near a normal law. It addresses the one-observation identifiable class. Independent mathematical review, priority confirmation and Lean verification are pending.

@@ -1,0 +1,13 @@
+# Full magnitude can concentrate at a singleton in a compact convex subset of L¹
+
+Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+
+In one compact convex metric space, finite sets shrink to a point while their magnitudes approach the magnitude of the entire space. The point itself has magnitude one.
+
+[Proof (PDF)](finite-magnitude-collapse.pdf) · [LaTeX](finite-magnitude-collapse.tex) · [Exact checks](verify.py) · [Cite](citation.bib)
+
+In an example normalized to length one, the limiting magnitude is the square root of e. At every scale the proof computes the exact limit. It also locates the failed inequality in Proposition 3.9 of the cited preprint. [Earlier compact-limit counterexample](https://arxiv.org/abs/2610.13958) · [Finite-dimensional positive theorem](https://arxiv.org/abs/2609.26560)
+
+Original question by Sara Kališnik and Davorin Lešnik (2025), Conjecture 5.1, finite-subspace assertion. [Original source](https://arxiv.org/abs/2506.21128v2)
+
+**Significance estimate 79/100.** Resolves the remaining finite-limit assertion and exhibits the full size of the discontinuity in a compact convex ambient space. Independent mathematical review, priority confirmation and Lean verification are pending.

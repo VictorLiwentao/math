@@ -1,0 +1,13 @@
+# Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures
+
+Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+
+Even when the shortest interval covering a target probability is unique, no scoring rule with finite expectations can reward it uniquely across finite Gaussian mixtures.
+
+[Proof (PDF)](shortest-interval-positive-scores.pdf) · [LaTeX](shortest-interval-positive-scores.tex) · [Cite](citation.bib)
+
+Earlier counterexamples used densities with gaps. The proof holds the proposed optimal interval fixed while approximating each comparison law by finite Gaussian mixtures. It permits arbitrary measurable scores.
+
+Original question by Jonas Brehmer and Tilmann Gneiting (2020), question after Theorem 3.8. [Original source](https://arxiv.org/abs/2007.05709)
+
+**Significance estimate 83/100.** Resolves an explicit question about a common forecasting model without imposing differentiability on the score. It concerns a specific interval forecast. Independent mathematical review, priority confirmation and Lean verification are pending.

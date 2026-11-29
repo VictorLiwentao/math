@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The fragment system is invertible up to the coordinate half-gap}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{November 2026}
+\begin{document}\maketitle
+\begin{abstract}The square fragment system for cubical thickenings in $\ell_1^N$ is invertible at every radius below the coordinate half-gap. Thus the weight-measure and magnitude formulas of Kali\v{s}nik and Le\v{s}nik hold on their entire proposed interval.\end{abstract}
+
+\paragraph{Original question.} Sara Kali\v{s}nik and Davorin Le\v{s}nik, \href{https://arxiv.org/abs/2609.26560}{Continuity of Magnitude at Finite Subsets of $\ell_1^N$}, September 2026, Question 8.1. Their Lemma 5.2 proves invertibility at zero and Lemma 5.3 on a neighborhood of zero. Their observation that two solutions for the weight-measure right-hand side would violate uniqueness does not by itself exclude singularity when that right-hand side is inconsistent. We apply their potential identity to \emph{homogeneous} data.
+\begin{theorem}For every nonempty finite $F\subset\ell_1^N$, the set $S_F$ of Theorem 6.1 is exactly $[0,\mathrm{chg}(F))$.\end{theorem}
+\begin{proof}
+For $|F|>1$ the half-gap is half the smallest nonzero coordinate difference between points; it is infinite for a singleton. Take $0<r<\mathrm{chg}(F)$. The cubes $C_p=p+[-r,r]^N$ are disjoint, and in each coordinate their intervals are disjoint or identical. Write $D_{p,s}$ for their nonempty proper faces, indexed by nonzero sign vectors $s\in\{-1,0,1\}^N$: a nonzero entry fixes that endpoint, a zero entry leaves the coordinate interval free. Let $\omega_D$ denote the product of the point mass in each fixed coordinate and $(dx+\delta_l+\delta_u)/2$ on each free interval $[l,u]$. Its exponential-kernel potential at $y$ is $e^{-d_1(D,y)}$ by the one-dimensional integral and multiplication.
+
+Let $x=(x_{p,s})$ be in the kernel of $FS(r)$, the square matrix of Definition 5.1. Form the finite signed measure $\nu=\sum x_{p,s}\omega_{D_{p,s}}$. Its potential vanishes on every cube. Explicitly, for $y\in C_q$ group the faces according to their coordinate positions relative to $C_q$. Each projects onto a face $D_{q,u}$ of $C_q$ by clamping coordinates; for distinct cubes at least one coordinate is disjoint, and within $C_q$ each proper face projects to itself. The projected face has free coordinates exactly where the source face covers the target coordinate interval. For each such source face,
+\[
+ d_1(D_{p,s},y)=d_1(D_{p,s},q+ru)+d_1(D_{q,u},y).
+\]
+This follows coordinate by coordinate. Its group is precisely the dotted-fragment index set in Definition 5.1 (equivalently Lemma 4.7). The coefficient of $e^{-d_1(D_{q,u},y)}$ in the potential is the $(q,u)$ entry of $FS(r)x$, hence zero.
+
+It follows that $\int\!\int e^{-\|z-y\|_1}\,d\nu(z)d\nu(y)=0$. The kernel has strictly positive integrable Fourier transform $\prod_{j=1}^N 2/(1+\xi_j^2)$. Fourier inversion and Fubini express the energy as the integral of $|\widehat\nu|^2$ against that positive density, up to the positive normalization. Continuity of $\widehat\nu$ and uniqueness of Fourier transforms imply $\nu=0$.
+
+The face measures are linearly independent. Work separately on each disjoint cube, in descending order of face dimension. On the relative interior of a $k$-face, after coefficients of higher faces vanish, the only surviving contribution is its own coefficient times $2^{-k}$ times $k$-dimensional volume. All other faces of dimension at most $k$ miss this relative interior. This also handles vertices with counting measure. Hence $x=0$. The matrix is square, so it is invertible. At $r=0$ the source's Lemma 5.2 already gives invertibility.
+\end{proof}
+In particular no extra determinant condition is needed in the source's formula for the signed weight measure or the magnitude as long as $r$ is strictly below the half-gap. Beyond that interval, projected coordinate intervals can overlap partially and the grouping above need no longer hold.
+\paragraph{Status.} Independent mathematical and priority review is pending.
+\end{document}
