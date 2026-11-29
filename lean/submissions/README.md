@@ -195,3 +195,19 @@ Each reference in this group compiles independently with a checked proof body. T
 | [parking-excedances](parking-excedances/comparator.json) | 4 | 47,519 | `7e8f74b1847fcb17e7d2335cba51b1971a53bdab9768e64893de7397e118eede` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
+
+## Standalone reference sizes
+
+The pinned Palomar verifier sets a limit of 1,000 lines and 100 KiB per challenge file. The local protected replays accepted the following larger references with the size limit relaxed. Their recorded hashes identify the solution exports accepted by all three kernels. [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/blob/14aa8d6b3c2f14a8540605e37144560b9a00e7e7/scripts/verify_submission.py)
+
+| Configuration | Reference lines | Reference bytes |
+| --- | ---: | ---: |
+| [choice-at-omega-one-every-finite-size](choice-at-omega-one-every-finite-size/comparator.json) | 1,199 | 59,855 |
+| [finite-automata-generation-complexity](finite-automata-generation-complexity/comparator.json) | 1,278 | 54,645 |
+| [frucht-and-weak-antifoundation-implication](frucht-and-weak-antifoundation-implication/comparator.json) | 1,700 | 78,047 |
+| [joint-distance-forest-counts-classification](joint-distance-forest-counts-classification/comparator.json) | 2,064 | 93,925 |
+| [orientation-deck](orientation-deck/comparator.json) | 1,629 | 67,841 |
+| [parking-excedances](parking-excedances/comparator.json) | 1,107 | 147,820 |
+| [private-list-learning-on-products](private-list-learning-on-products/comparator.json) | 1,476 | 70,548 |
+| [projective-amorphous-powers-equivalence](projective-amorphous-powers-equivalence/comparator.json) | 3,201 | 155,902 |
+| [shortest-path-homomorphisms](shortest-path-homomorphisms/comparator.json) | 2,198 | 100,913 |
