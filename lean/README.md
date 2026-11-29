@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**157 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 524 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**158 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 527 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **157 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 35, 7 have partial proofs and 28 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **158 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 34, 7 have partial proofs and 27 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [Changes since the 120-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/b36ab3a69bb88e721de71f9d47f6573bf3095622...91ed08e332fa73df560e986baa61a99b1fc6df6e)
 
@@ -19,6 +19,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Both coefficient formulas for the multiweighted partition Möbius polynomials](../results/algebraic-combinatorics/multiweighted-partition-polynomials/) | [Main theorem](SolvedProblems/MultiweightedFormula.lean) | For every nonempty label set and every number r ≥ 2 of colors, both block-count and rank conventions for the equal-variable weighted bond polynomial of the complete graph satisfy the manuscript’s Laguerre coefficient formulas. [Statement](Statements/MultiweightedFormula.lean) | The subsequent corollaries on real zeros and strict log-concavity are outside these theorem statements. |
 | [Strict consecutive interlacing of Brenti’s type-D Eulerian polynomials](../results/algebraic-combinatorics/type-d-interlacing/) | [Main theorem](SolvedProblems/TypeDInterlacing.lean) | For every positive real q and n ≥ 3, the n simple negative roots of the type-D Eulerian polynomial lie strictly between the n+1 simple negative roots at the next rank. The same holds for n = 2 unless q = 1, where the common root is −1. [Statement](Statements/TypeDInterlacing.lean) | The proof addresses the consecutive-rank interlacing theorem in the manuscript. |
 | [A uniform quadratic separation from all exponential-family circle attention equilibria](../results/learning-theory/attention-density-fourth-mode/) | [Main theorem](SolvedProblems/CircleAttentionFourthMode.lean) | For the manuscript's anisotropic exponential interaction on the circle with normalized Haar measure, every minimizing density is at least C ε² away in L¹ from every proposed exponential-family density, for all sufficiently small nonzero ε. The prescribed parameter slope cancels the linear second Fourier mode. [Statement](Statements/CircleAttentionFourthMode.lean) | The paper cites the existence and full support of the physical equilibrium from prior work. The comparison theorem holds for every minimizing density and does not assert existence or the Mathieu representation. |
 | [A single bridge-addable class with unbounded expected unlabelled fragment](../results/graph-theory/unlabelled-fragment-counterexample/) | [Main theorem](SolvedProblems/UnlabelledFragmentCounterexample.lean) | There is a decomposable class of finite simple graphs, containing every forest and closed under adding or deleting bridges, for which the mean number of vertices outside the largest connected component is unbounded. For every natural t there is an order n ≥ t with uniform unlabelled expectation at least t. [Statement](Statements/UnlabelledFragmentCounterexample.lean) | The manuscript’s stronger assertion for every prescribed divergent f, with expected fragment at least n/f(n) infinitely often, and the refinement concerning a finite exponential growth constant and convergence at the radius are outside this formalization. |
@@ -196,7 +197,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 174 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 175 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -208,4 +209,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 173 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 174 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

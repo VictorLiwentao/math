@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Characteristic polynomials of multiweighted partitions
+  description: For every nonempty label set and every number r ≥ 2 of colors, both block-count and
+    rank conventions for the equal-variable weighted bond polynomial of the complete graph satisfy
+    the manuscript’s Laguerre coefficient formulas.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 06A07
+  - 05C31
+sources:
+- title: Characteristic polynomials of multiweighted partitions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-multiweighted-partition-polynomials
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/multiweighted-partition-polynomials
+  relationship: formalizes
+- title: Rafael S. González D’León and Michelle L. Wachs
+  location: https://arxiv.org/abs/2608.08692v2
+  relationship: background
+  note: Rafael S. González D’León and Michelle L. Wachs (Question 7.1)
+status:
+  scope: Theorem 1 in both coefficient orders for n ≥ 1 and r ≥ 2, evaluated at every rational argument.
+    The finite poset, its bottom element, its Möbius values, the polynomial Q and the exponential
+    series are defined explicitly.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A partition assigns each label to a block, numbers blocks by their first label, and
+    assigns each block a vector of r nonnegative weights summing to its size minus one. The formal
+    order is proved equivalent to merging blocks with coordinatewise domination. The polynomials sum
+    Mathlib’s Möbius function from the bottom over these partitions. Splitting off the first block,
+    counting the possible weight vectors, and a formal-series inverse identity recover the coefficients
+    of this literal sum. The specialization h = exp(u) Q is proved by Vandermonde’s identity. The
+    theorem covers every rational evaluation, which uniquely determines each polynomial over the rationals.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Block-count form of Theorem 1
+    lean: Multiweighted.block_formula
+    module: SolvedProblems.MultiweightedFormula
+    status: proved
+    note: For n ≥ 1 and r ≥ 2, the Möbius sum graded by the number of blocks minus one evaluates at
+      every rational x to (n−1)! times the coefficient of u^(n−1) in exp((x−n)u)/Q_r(u)^n.
+  - source: Rank form of Theorem 1
+    lean: Multiweighted.rank_formula
+    module: SolvedProblems.MultiweightedFormula
+    status: proved
+    note: For the same n and r, the Möbius sum graded by n minus the block count evaluates at every
+      rational t to (n−1)! times the coefficient of u^(n−1) in exp((1−nt)u)/Q_r(tu)^n.
+  - source: Weighted partition order
+    lean: Multiweighted.refinement_iff
+    module: SolvedProblems.MultiweightedFormula
+    status: proved
+    note: Comparability holds exactly when a map merges the finer blocks into the coarser blocks and
+      every resulting weight dominates the sum of its constituents in every coordinate.

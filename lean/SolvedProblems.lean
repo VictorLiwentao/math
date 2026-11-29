@@ -190,3 +190,4 @@ public import SolvedProblems.SingularGasConcentration
 public import SolvedProblems.UnlabelledFragmentCounterexample
 public import SolvedProblems.CircleAttentionFourthMode
 public import SolvedProblems.TypeDInterlacing
+public import SolvedProblems.MultiweightedFormula
