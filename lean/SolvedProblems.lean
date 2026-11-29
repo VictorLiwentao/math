@@ -177,3 +177,4 @@ public import SolvedProblems.IncomparabilityRankCore
 public import SolvedProblems.GenericSparseWitnesses
 public import SolvedProblems.BaireRelationShift
 public import SolvedProblems.ExactQueryCounterexamples
+public import SolvedProblems.LazyBeaverRuntime

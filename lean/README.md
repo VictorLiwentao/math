@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**145 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 480 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**146 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 485 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **140 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 52, 7 have partial proofs and 45 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **146 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 46, 7 have partial proofs and 39 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [Changes since the 120-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/b36ab3a69bb88e721de71f9d47f6573bf3095622...91ed08e332fa73df560e986baa61a99b1fc6df6e)
 
@@ -19,6 +19,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The Lazy Beaver runtime is exponentially small relative to all table classes](../results/computability/lazy-beaver-runtime-spectrum/) | [Main theorem](SolvedProblems/LazyBeaverRuntime.lean) | Aaronson’s proposed polynomial lower bound fails for every power. Even allowing arbitrary initial tapes, the number of runtime profiles is an exponentially vanishing fraction of all binary transition tables up to rooted state renaming and simultaneous left-right reflection. [Statement](Statements/LazyBeaverRuntime.lean) | The draft’s further exponential separation relative to the smaller count of accessible table classes, and its computable representative-list corollary at that sharper rate, remain open in Lean. |
 | [Both literal all-input assertions in Bodor’s Question 6.4 have counterexamples](../results/set-theory/ordered-partial-assignments/) | [Main theorem](SolvedProblems/ExactQueryCounterexamples.lean) | For every candidate pair of exact query sizes, bounded consistent two-level systems can lack any two-point solution. Isomorphic positive-arity polymorphism minions can also fail to induce an all-input finite reduction. [Statement](Statements/ExactQueryCounterexamples.lean) | The manuscript's positive partial-assignment theorem with a lower bound on the input size, and the positive weak-minion compactness and corrected nondegenerate reduction theorem, are outside these targets. |
 | [Countable nonrigid restrictions of Baire-measurable real relations](../results/set-theory/hereditary-rigidity-reals/) | [Main theorem](SolvedProblems/BaireRelationShift.lean) | Every binary relation on the real line whose graph and diagonal set have the Baire property admits a countably infinite restriction with a fixed-point-free shift automorphism. Every finite collection of such relations admits the same integer shift. [Statement](Statements/BaireRelationShift.lean) | The relative-consistency passage from ZFC to a model of ZF and dependent choice in which all sets of reals have the Baire property, and the power-set independence conclusion, are outside these declarations. |
 | [Generic finite witnesses for missing sparse ReLU matrix products](../results/learning-theory/generic-sparse-network-witnesses/) | [Main theorem](SolvedProblems/GenericSparseWitnesses.lean) | For every finite-depth sparse ReLU architecture with an affine last layer and free biases, a fixed missing limit product is witnessed on a dense open full-measure set of m-point input tuples once m exceeds the number of its trainable scalars. Once m exceeds that parameter count plus qd, one such set works for all missing products at once. [Statement](Statements/GenericSparseWitnesses.lean) | The triangular architecture’s illustrative numerical parameter count is not exported as a separate corollary. |
@@ -184,7 +185,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 161 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 162 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -196,4 +197,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 160 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 161 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

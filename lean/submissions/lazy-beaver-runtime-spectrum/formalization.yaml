@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: An exponential gap in the Lazy Beaver runtime spectrum
+  description: Aaronson’s proposed polynomial lower bound fails for every power. Even allowing arbitrary
+    initial tapes, the number of runtime profiles is an exponentially vanishing fraction of all binary
+    transition tables up to rooted state renaming and simultaneous left-right reflection.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - math.LO
+  msc2020:
+  - 03D10
+sources:
+- title: An exponential gap in the Lazy Beaver runtime spectrum
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lazy-beaver-runtime-spectrum
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/computability/lazy-beaver-runtime-spectrum
+  relationship: formalizes
+- title: Scott Aaronson
+  location: https://doi.org/10.1145/3427361.3427369
+  relationship: background
+  note: Scott Aaronson (Conj. 25)
+status:
+  scope: The negative resolution of the published conjecture normalized by D(n), including the stronger
+    all-tapes assertion for this same normalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: An explicit two-way integer-indexed binary tape is updated by the deterministic transition
+    table. Halting takes one step and the value zero encodes divergence. The parameter n in Lean counts
+    noninitial states, so n+1 is the actual number of working states in every bound. All computations
+    are preserved under trimming to accessible states. Distinct label permutations of an accessible
+    rooted deterministic table are counted using its rigidity. A finite counting coupling bounds the
+    probability that all nonroot states receive an incoming edge, and a separate orbit construction
+    implements exactly the two symmetries in Aaronson’s denominator.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Failure of every polynomial lower bound
+    lean: BeaverTables.published_conjecture_false
+    module: SolvedProblems.LazyBeaverRuntime
+    status: proved
+    note: For each fixed d, with sufficiently many working states N the least missing positive blank-tape
+      runtime multiplied by N^d is strictly smaller than the number D(N) of table classes.
+  - source: Exponential gap for all tapes
+    lean: BeaverTables.profile_gap
+    module: SolvedProblems.LazyBeaverRuntime
+    status: proved
+    note: Some fixed r strictly between zero and one bounds the number of distinct all-tape runtime
+      profiles by r^n D(n+1) for all sufficiently large n.
+  - source: Comparison of the observables
+    lean: BeaverTables.lower_chain
+    module: SolvedProblems.LazyBeaverRuntime
+    status: proved
+    note: Every smaller positive runtime is realized, and the number of realized positive times on
+      a blank tape is at most the number of profiles on arbitrary tapes.
+  - source: The quotient symmetries
+    lean: BeaverTables.orbit_iff
+    module: SolvedProblems.LazyBeaverRuntime
+    status: proved
+    note: Two tables represent the same class exactly when a root-preserving renaming and an optional
+      simultaneous reflection carry one to the other.
+  - source: Runtime spectrum
+    lean: BeaverTables.blankRun_spec
+    module: SolvedProblems.LazyBeaverRuntime
+    status: proved
+    note: Membership in the finite runtime spectrum is equivalent to having nonzero runtime on a blank
+      tape for some transition table of the prescribed size.
