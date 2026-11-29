@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**153 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 513 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**154 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 516 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **153 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 39, 7 have partial proofs and 32 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **154 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 38, 7 have partial proofs and 31 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [Changes since the 120-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/b36ab3a69bb88e721de71f9d47f6573bf3095622...91ed08e332fa73df560e986baa61a99b1fc6df6e)
 
@@ -19,6 +19,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Cold concentration of the continuum singular-value gas at every finite depth](../results/learning-theory/singular-gas-cold-profile/) | [Main theorem](SolvedProblems/SingularGasConcentration.lean) | For every depth N ≥ 2, every finite-energy minimizing law of the stated positive-temperature gas concentrates as κ decreases to zero. In end-to-end singular value x its mean-square distance from √((1−1/N)/2) tends to zero uniformly over minimizers. In factor singular value λ=x^(1/N) it converges in probability to the corresponding Nth root. [Statement](Statements/SingularGasConcentration.lean) | The rescaled semicircle law, its variance, and the associated leading width are separate conclusions in the manuscript. They are outside this package. |
 | [Right-half-plane independence roots in random graphs](../results/graph-theory/random-graph-independence-roots/) | [Main theorem](SolvedProblems/UniformIndependenceRoots.lean) | For every constant edge probability 0 < p < 1 in the independent-edge graph G(n,p), the limit superior of the probability that the independence polynomial has a root with strictly positive real part is at least 1 − exp(−(1−p)²). For uniformly sampled labelled graphs, the limit superior of the actual fraction exceeds 22%. [Statement](Statements/UniformIndependenceRoots.lean) | The subsequent theorems quantifying how far roots escape and the different density regime where the instability probability has limit superior one are separate results. |
 | [Choice and least distinguishing palettes for infinite connected graphs](../results/set-theory/choice-and-distinguishing-colorings/) | [Main theorem](SolvedProblems/DistinguishingColoringEquivalence.lean) | Choice functions on the nonempty subsets of every pure set exist exactly when every infinite connected graph has a least proper distinguishing palette. The equivalent rigid-graph and open-neighborhood versions are proved as well. Independently, any graph on a material set embeds as an induced subgraph of a connected rigid graph that extends every proper coloring on its original palette of at least three colors. [Statement](Statements/DistinguishingColoringEquivalence.lean) | The formalization works with Mathlib’s material sets in Lean. A syntactic derivation in a separate first-order ZF proof calculus is outside this package. |
 | [Complete classification of positional pattern counts under Lehmer rotation](../results/permutation-patterns/lehmer-rotation-patterns/) | [Main theorem](SolvedProblems/LehmerClassification.lean) | All positional pattern counts of length one are homomesic. Both length-two shapes are homomesic precisely for masks 0, 1, 2, 3, 6 and 7. All six length-three shapes work for masks 2, 3, 14 and 15, and exactly the two monotone shapes additionally work for masks 6 and 7. Every longer pattern fails. [Statement](Statements/LehmerClassification.lean) | The source question also discusses other classes of statistics. The theorem and this package concern individual positional pattern counts. |
@@ -192,7 +193,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 170 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 171 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -204,4 +205,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 169 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 170 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

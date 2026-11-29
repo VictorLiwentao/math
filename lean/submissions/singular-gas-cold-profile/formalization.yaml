@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: A semicircle profile for the cold deep linear singular-value gas
+  description: For every depth N ≥ 2, every finite-energy minimizing law of the stated positive-temperature
+    gas concentrates as κ decreases to zero. In end-to-end singular value x its mean-square distance
+    from √((1−1/N)/2) tends to zero uniformly over minimizers. In factor singular value λ=x^(1/N)
+    it converges in probability to the corresponding Nth root.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math-ph
+  msc2020:
+  - 60B10
+  - 49J45
+sources:
+- title: A semicircle profile for the cold deep linear singular-value gas
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-singular-gas-cold-profile
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/singular-gas-cold-profile
+  relationship: formalizes
+- title: GitHub contributor garry-gum, extending Govind Menon
+  location: https://github.com/Math-for-AI-Safety/MAIS/issues/32
+  relationship: background
+  note: GitHub contributor garry-gum, extending Govind Menon (Problem 2(b), finite-depth concentration
+    and profile)
+status:
+  scope: The unscaled concentration conclusion is proved for the manuscript's two-body logarithmic
+    interaction and every fixed depth. The proof treats arbitrary positive finite-energy probability
+    laws, supplies finite-energy atomless comparison measures, and establishes the uniform small-temperature
+    statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The single-coordinate quadratic term, the geometric interaction q=(1/2)log((x²−y²)/(x^(2/N)−y^(2/N))),
+    and the repulsion −(κ/2)log|x^(2/N)−y^(2/N)| have the manuscript's coefficients. The proof establishes
+    the supporting affine bound on q independently, proving the mean-square energy estimate and convergence
+    at the stated center.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Mean-square concentration in the end-to-end coordinate
+    lean: ColdGas.cold_concentration
+    module: SolvedProblems.SingularGasConcentration
+    status: proved
+    note: For each fixed N ≥ 2, the mean-square deviation of x from √((1−1/N)/2) tends to zero for
+      all minimizing laws as κ↓0.
+  - source: Concentration in the factor singular value
+    lean: ColdGas.factor_concentration
+    module: SolvedProblems.SingularGasConcentration
+    status: proved
+    note: For each positive radius the probability of falling outside that neighborhood of the Nth
+      root of the predicted center tends to zero.
+  - source: Exact continuum free energy
+    lean: ColdGas.energy_formula
+    module: SolvedProblems.SingularGasConcentration
+    status: proved
+    note: Integrating the pair cost yields the manuscript's one-body confinement and its two double
+      integrals with their original coefficients.
