@@ -127,3 +127,4 @@ public import SolvedProblems.TanhTraining
 public import SolvedProblems.SummableIdeals
 public import SolvedProblems.GranularReduction
 public import SolvedProblems.MetricScaleCharacterization
+public import SolvedProblems.LaminationTriangulation

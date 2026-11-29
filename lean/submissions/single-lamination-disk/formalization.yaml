@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Real zeros for a single lamination in a polygon
+  description: For every polygon triangulation, target arc and single lamination, specializing its
+    cluster variable by normalized Ptolemy gives a log-concave coefficient sequence.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RA
+  msc2020:
+  - 13F60
+  - 05E10
+sources:
+- title: Real zeros for a single lamination in a polygon
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-single-lamination-disk
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/single-lamination-disk
+  relationship: formalizes
+- title: Wonwoo Kang, Kyeongjun Lee and Eunsung Lim
+  location: https://arxiv.org/abs/2508.04396v4
+  relationship: background
+  note: Wonwoo Kang, Kyeongjun Lee and Eunsung Lim (Conjecture 1, disk formulation in v4. The original
+    2025 preprint asked about a broader class of surfaces)
+status:
+  scope: The complete disk log-concavity statement of Kang–Lee–Lim Conjecture 1 in v4, with all triangulations,
+    target arcs and boundary intervals cut off by a single curve.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Triangulations use the unique recursive decomposition at the triangle incident with
+    a distinguished boundary edge. Cyclically indexing vertices from the arc source represents the
+    vertices on the opposite side of a lamination as one contiguous interval. The formalization follows
+    the arc through that actual triangulation and computes the two Ptolemy powers of q from the four
+    intersection numbers, starting with initial values one. An integer-indexed sequence stores the
+    polynomial coefficients with zeros outside their support. The proof directly proves log-concavity
+    via ordered two-by-two minors; it does not assume real-rootedness or Newton’s inequalities.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, log-concavity
+    lean: Lamination.disk_log_concave
+    module: SolvedProblems.LaminationTriangulation
+    status: proved
+    note: Every coefficient satisfies the neighboring-product bound for the specialized variable of
+      the triangulation and arc.
+  - source: Ptolemy recurrence along the crossed triangles
+    lean: Lamination.strip_logconcave
+    module: SolvedProblems.LaminationTriangulation
+    status: proved
+    note: Every triangle strip has a log-concave endpoint polynomial, even for arbitrary nonnegative
+      constant initial endpoint values.
