@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: When a width-one network attains its best fit
+  description: For every positive input dimension, output dimension and hidden depth and every sample
+    size at least three, a width-one tanh chain admits an input design with a nonempty open set of
+    vector responses for which no least-squares minimizer exists.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - cs.LG
+  msc2020:
+  - 68T07
+  - 26B40
+sources:
+- title: When a width-one network attains its best fit
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-multivariate-output-attainment
+  location: https://github.com/VictorLiwentao/solved-problems/tree/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/multivariate-output-attainment
+  relationship: formalizes
+- title: Lek-Heng Lim, Mateusz Michałek and Yang Qi
+  location: https://arxiv.org/abs/1907.01507
+  relationship: background
+  note: Lek-Heng Lim, Mateusz Michałek and Yang Qi (two questions after Theorem 5 in the 2022 journal
+    version)
+status:
+  scope: The tanh and multivariate-output alternative in the two questions following Lim–Michałek–Qi
+    Theorem 5, in all dimensions and depths of the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The repeated design locations are 0, the first coordinate vector, and twice that vector.
+    Every bias and all real weights are free. The open set uses strict coordinate inequalities on
+    the repeated-point mean and the remaining two responses, yielding the residual lower bound by
+    monotonicity. A diverging first slope approaches the lower bound with each later tanh layer fixed.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Tanh statement after Theorem 5
+    lean: TanhTraining.nonattainment
+    module: SolvedProblems.TanhTraining
+    status: proved
+    note: For every permissible dimension, depth and sample size, the exhibited open nonempty set
+      of response tables has no optimal network.
+  - source: Strict excess on the open set
+    lean: TanhTraining.lower
+    module: SolvedProblems.TanhTraining
+    status: proved
+    note: Every network has loss strictly greater than within-group variation plus half the squared
+      distance of the last two response vectors.
+  - source: Saturation at the limiting endpoint
+    lean: TanhTraining.loss_lim
+    module: SolvedProblems.TanhTraining
+    status: proved
+    note: A concrete family of tanh networks approaches that same bound at every response table.
