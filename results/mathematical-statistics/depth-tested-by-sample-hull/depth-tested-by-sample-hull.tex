@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Depth tested by the convex hull of the same sample}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.}\href{https://arxiv.org/abs/2610.26108}{Molchanov and Nagy (2026), Figure 6 and Sections 7--8}, use the same data both to form the empirical measure and to choose a convex testing body. They flag the additional analysis required. Their Theorems 2.12 and 4.7 treat separate perturbations of the law and the body. We first combine the two estimates and then study a hull with unbounded limiting radius.
+\begin{theorem}Set $d_K(y;P)=1-\sup_{y\notin K+c}P(K+c)$ for a compact convex body $K$. Put $b_K(t)=\sup_c P(\{z:\operatorname{dist}(z,\partial(K+c))\le t\})$. If $d_H(L,K)\le r$ and the Prokhorov distance between $Q$ and $P$ is less than $s$, then for every $\epsilon>0$,
+\[
+ \sup_y |d_L(y;Q)-d_K(y;P)|\le s+b_K(2r+s+\epsilon).
+\]
+In particular, for iid observations of compact support whose closed convex hull $K$ has interior, let $P_n$ be their empirical law and $K_n$ their convex hull. If every translate of $\partial K$ has $P$-measure zero, then $d_{K_n}(\cdot;P_n)$ converges uniformly almost surely to $d_K(\cdot;P)$.\end{theorem}
+\begin{proof}If $q=y-c\notin L$, a unit separating normal $u$ has $u\cdot q>h_L(u)$, where $h_L$ is the support function. Moving $q$ by $(r+\epsilon/2)u$ gives $q'\notin K$. Thus $K+c'$ with $c'=y-q'$ excludes $y$ and has Hausdorff distance at most $2r+\epsilon/2$ from $L+c$. The $s$-enlargement of $L+c$ lies in the $(2r+s+\epsilon)$-enlargement of $K+c'$. The Prokhorov bound on $Q(L+c)$ now gives the upper comparison of suprema.
+Conversely start with $K+c$ excluding $y$ and interchange the roles of the bodies to find an admissible $L+c'$ within Hausdorff distance $2r+\epsilon/2$. Every point of $K+c$ at distance at least $2r+s+\epsilon$ from its boundary has its $s$-ball inside $L+c'$. This follows from the support-function characterization of convex containment in every direction. Apply the Prokhorov bound to the mass under $P$ of this inner set; the omitted mass is at most $b_K(2r+s+\epsilon)$. This proves the reverse comparison using the same boundary band.
+Under the null-boundary assumption $b_K(t)\to0$ by tightness and a convergent subsequence of shifts, as in the source's Lemma 2.11. Almost surely iid samples are dense in their compact support (a countable basis suffices); finite nets and convexification then give $d_H(K_n,K)\to0$. Weak convergence of $P_n$ completes the proof. Atoms on a translate boundary can matter: for equal masses at $\pm1$ in one dimension, shrinking $K=[-1,1]$ by any positive amount below one changes the depth at $y=3$ from zero to $1/2$.
+\end{proof}
+\begin{theorem}For independent standard Gaussian observations in fixed dimension $d$, let $K_n=\conv(X_1,\dots,X_n)$. Uniformly over $\RR^d$,
+\[
+ \sup_y|d_{K_n}(y;P_n)-(1-\Phi(|y|))|
+ =O_P\left(\frac{\log\log n}{\sqrt{\log n}}\right).
+\]
+Here $\Phi$ is the standard normal distribution function, so the limit is Gaussian Tukey depth. By affine equivariance the same assertion in Mahalanobis coordinates holds for every nonsingular Gaussian law.\end{theorem}
+\begin{proof}Write $R=\sqrt{2\log n}$, $r=A\log R/R$ for a sufficiently large dimension-dependent $A$. With probability tending to one,
+\[
+ (R-r)B\subset K_n\subset(R+r)B ,
+\]
+where $B$ is the unit ball. Indeed the union bound and the radial Gaussian tail bound $P(|X|>t)\le C_d t^{d-2}e^{-t^2/2}$ for $t\ge1$ give the outer inclusion with high probability. On a sphere net of mesh $r/(4(R+r))$ and polynomial size in $R$, every support value exceeds $R-r/2$ with high probability: each failure probability is at most $\exp(-n(1-\Phi(R-r/2)))$, and the elementary Gaussian tail bound $1-\Phi(t)\ge c e^{-t^2/2}/t$ for $t\ge1$ gives $n(1-\Phi(R-r/2))\ge c R^{A/2-1}e^{-r^2/8}$. Lipschitz continuity of the support function with constant $R+r$ on the outer event proves the inner inclusion.
+
+Put $M=\sqrt{8\log R}$, $S=R-r$, and $e=1/R$. For any $y$ choose $u=y/|y|$ (any unit vector if $y=0$), and $T=\min(|y|,M)$. Translate $K_n$ by $c=(T-R-r-e)u$. Its upper supporting coordinate is at most $T-e< u\cdot y$, so it excludes $y$. Its inner ball $c+SB$ contains every $z$ with $|z|\le M$ and
+\[
+ u\cdot z\le T-\delta,\qquad \delta=2r+e+M^2/S.
+\]
+Indeed the distance $h=T-2r-e-u\cdot z$ below the tip of the inner ball then satisfies $M^2/S\le h\le2M\le S$ for large $n$. The available transverse squared radius $h(2S-h)$ is at least $M^2$.
+Let $\Delta_n$ be the maximum of the empirical discrepancies on all Euclidean balls and all closed halfspaces. Both are fixed finite-VC classes, and the standard VC maximal bound gives $\Delta_n=O_P(n^{-1/2})$ (even a logarithmic loss suffices). Applying it to the inner ball yields
+\[
+ d_{K_n}(y;P_n)\le1-\Phi(T-\delta)+P(|X|>M)+\Delta_n .
+\]
+Since $\Phi(|y|)-\Phi(T)\le P(|X|>M)$ and the normal density is bounded, this is at most $1-\Phi(|y|)+C\delta+2P(|X|>M)+\Delta_n$. Conversely each closed convex translate excluding $y$ misses a closed halfspace through $y$, by strict separation. Thus $d_{K_n}(y;P_n)$ is at least empirical Tukey depth, which is uniformly at least $1-\Phi(|y|)-\Delta_n$. The radial Gaussian tail estimate at $M$ is $O_d((1+M)^dR^{-4})$, and $\delta=O_d(\log R/R)$. All estimates are simultaneous in $y$. Nonsingular affine maps take translates of the sample hull to translates of the image hull and preserve halfspaces.\end{proof}
+\paragraph{Context.} The original paper studies dilation of a fixed smooth testing body toward halfspace depth. The random Gaussian hull here is polyhedral and depends on the same observations as its translate counts; the inner and outer ball bounds avoid any independence assumption. The displayed rate is an upper bound.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Constant curvature characterizes universal convexity of metric depth regions on Hadamard manifolds}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Sources.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy (2019), Problem 15}, asks which Euclidean depth properties carry over to non-Euclidean spaces. For the distance-comparison halfspaces used by \href{https://doi.org/10.1080/01621459.2021.2011298}{Dai and L\'opez-Pintado, \emph{Tukey's Depth for Object Data}, Theorem 1(d) and Proposition 1}, the present question is geodesic quasiconcavity for every law. We use the classical bisector characterization recalled by \href{https://msp.org/pjm/1976/64-1/pjm-v64-n1-p04-s.pdf}{J. K. Beem (1976), p.~67 of the journal article, introduction}.
+\begin{theorem}For any geodesic metric space use $H_{a,b}=\{x:d(x,a)\le d(x,b)\}$ and $D_P(x)=\inf_{H\ni x}P(H)$. The following are equivalent: (i) every upper depth region of every Borel probability is geodesically convex, meaning it contains every joining geodesic; (ii) this holds at level $1/2$ for all equal two-point laws; (iii) every strict cell $\{d(\cdot,a)<d(\cdot,b)\}$ is geodesically convex. On a connected finite-dimensional complete simply connected Riemannian manifold of nonpositive sectional curvature and dimension at least two these are equivalent to constant sectional curvature.\end{theorem}
+\begin{proof}
+For every $\alpha$, the region $\{D_P\ge\alpha\}$ is precisely the intersection of complements of all closed cells of mass less than $\alpha$. Each complement is an opposite strict cell. This proves (iii) implies (i), and (i) implies (ii). If a strict cell contains the endpoints $u,v$ of a geodesic missing the cell at $z$, put half the mass at each endpoint. Both endpoints have depth at least $1/2$. The complementary closed cell contains $z$ and has zero mass, contradicting (ii).
+On the stated manifold the squared distances are smooth; their difference has nonzero gradient on the bisector of any two different sites because the exponential map at each point is injective and the gradients are given by the logarithm map. Each closed cell is the closure of its strict cell: at equality the nonzero gradient supplies nearby points on either side. Closures of convex sets are convex, by continuous dependence of the unique geodesic on its endpoints. The common boundary of the cells, their intersection, is then a smooth geodesically convex hypersurface. It is totally geodesic: locally its intrinsic minimizing paths coincide with ambient minimizing segments (the latter stay inside and also minimize intrinsically). Thus all bisectors are locally totally geodesic. The classical Riemannian flat-bisector theorem implies constant curvature. In the reverse direction the manifold is Euclidean or hyperbolic space. In Euclidean space the strict cells are linear halfspaces. In the hyperboloid model comparison of two distances is a strict linear inequality in Lorentz coordinates, and the shorter geodesic between two points consists of normalized positive linear combinations of them. This proves (iii).
+\end{proof}
+This classification concerns metric comparison halfspaces. The source's sufficient condition for center-outward monotonicity and its examples of space forms are prior work.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

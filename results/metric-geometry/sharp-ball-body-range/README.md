@@ -1,0 +1,13 @@
+# The sharp norm range for Ball bodies of convex measures
+
+Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+
+An even convex-measure density on a strip makes the radial integral finite in every direction while its gauge fails the triangle inequality. Counterexamples with every positive radial moment finite exist at every exponent above the known norm range, including the proposed volume case.
+
+[Proof (PDF)](sharp-ball-body-range.pdf) · [LaTeX](sharp-ball-body-range.tex) · [Cite](citation.bib)
+
+Original question, Sergey G. Bobkov (2009), Section 2, following equation (2.5); published online 2009, journal issue 2010. [Source](https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf)
+
+Bobkov’s positive theorem supplies the complementary range. The question about Dupin floating bodies in his Section 6 remains separate. [Rational certificate](verify.py) · [Recent work on log-concave Ball bodies](https://arxiv.org/abs/2603.14134)
+
+**Significance estimate 79/100.** Identifies the exact universal exponent threshold even for densities with finite radial moments of every positive order and resolves the volume case raised explicitly by Bobkov. Independent mathematical review, priority confirmation and Lean verification are pending.

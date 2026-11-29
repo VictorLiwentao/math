@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Spherical depth can increase away from an elliptical center}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+
+\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy (2025), Problem 28}, asks whether $S(x)=\PP((X-x)\cdot(Y-x)\le0)$ is nonincreasing on each ray from an elliptical center, for independent identically distributed endpoints. \href{https://doi.org/10.1007/s11222-023-10216-4}{Geenens, Nieto-Reyes and Francisci (2023)} give counterexamples for lens depth under central symmetry. Our model is elliptically symmetric and the event concerns the diameter disk.
+\begin{theorem}Some positive real-analytic elliptically symmetric planar density centered at zero satisfies $S(2x)>S(x)$ for a nonzero $x$.\end{theorem}
+\begin{proof}
+Let $a=10^{-4}$, $U=\cos\Theta$ for $\Theta$ uniform on $[0,2\pi]$, and let $R$ independently equal $a$ or $1$ with equal probability. First place the endpoints on the line with horizontal coordinates distributed as $RU$. At $x=(a,a)$ and $2x$ no two inner endpoints cover the query, since both horizontal differences have the same sign. At $x$ two outer endpoints must straddle $a$ horizontally, of probability at most $1/2$. With one inner endpoint $aU$ and one outer endpoint $V$ (an independent copy of $U$), coverage at $x$ requires
+\[
+ V\ge a+\frac{a}{1-U}.
+\]
+Its conditional probability is at most $1/2$ and is zero for $U>1-a$. Now $\PP(U>1-a)\ge\sqrt{2a}/\pi$ by $1-\cos t\le t^2/2$. Weighting the three cases gives $S(x)\le 3/8-\sqrt{2a}/(4\pi)$.
+At $2x$ the mixed threshold is $2a+4a/(2-U)\le6a$. Since $\arcsin z\le2z$ on $[0,1/2]$, the mixed pair has coverage at least $1/2-12a/\pi$. Two outer coordinates of opposite signs and magnitudes greater than $5a$ cover $2x$, by the dot-product criterion. Their probability is at least $1/2-2\PP(|U|\le5a)\ge1/2-40a/\pi$. Thus $S(2x)\ge3/8-16a/\pi>S(x)$, since $\sqrt{2a}>64a$.
+For $b>0$ apply $\operatorname{diag}(1,b)$ to
+$R(\cos\Theta,\sin\Theta)+b Z$, where $Z$ is an independent standard planar Gaussian. The input is rotation invariant and the output has a strictly positive analytic density, by Gaussian convolution of a compact law followed by an invertible linear map. Under this coupling the output tends almost surely to the line model as $b\downarrow0$. At either query the limiting equality event has probability zero: conditioning on the first coordinate leaves at most one value for the other, except when the first equals the horizontal query, in which case the vertical term is positive. Dominated convergence transfers the strict inequality.
+\end{proof}
+\begin{theorem}For a spherically symmetric law in $d\ge2$, spherical depth is nonincreasing in distance to zero.\end{theorem}
+\begin{proof}
+Set $M=(X+Y)/2$, $D=(X-Y)/2$, $c=|M|$, $r=|D|$. The random ball has center $M$ and radius $r$. The transformation $Y\mapsto-Y$ exchanges $M,D$ without changing their joint law. Conditional on their lengths, each nonzero vector has uniform direction by rotation invariance. Average the probabilities for the balls with lengths $(c,r)$ and $(r,c)$. When $t>0$ and $|c-r|<t<c+r$, twice this average is $F(\phi_c)+F(\phi_r)$ where $F'(v)=C_d\sin^{d-2}v$ is the angular cap density and $\cos\phi_c=(t^2+c^2-r^2)/(2tc)$, with $c,r$ exchanged for $\phi_r$. Put $L=2tc\sin\phi_c=2tr\sin\phi_r>0$. Differentiation shows that the sign of the derivative is the opposite of the sign of
+\[
+ (t^2-c^2+r^2)c^{2-d}+(t^2-r^2+c^2)r^{2-d}.
+\]
+Assume $c\ge r$ by exchangeability. The display is
+$t^2(c^{2-d}+r^{2-d})+(c^2-r^2)(r^{2-d}-c^{2-d})>0$.
+For $0<t<|c-r|$ one ball covers surely and the other never does. Both miss for $t>c+r$. At the positive joining points the same values follow by continuity of cap probabilities. When a length vanishes, the ball with center zero has a nonincreasing indicator and a point drawn at a positive radius has zero chance of hitting a fixed query. If both vanish, coverage is the indicator of $t=0$. At zero the closed-ball convention can only increase the limiting probability (including the case $c=r$). Averaging proves the assertion.\end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
