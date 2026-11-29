@@ -124,3 +124,4 @@ public import SolvedProblems.FairDecoratedOrders
 public import SolvedProblems.MajorityShuffle
 public import SolvedProblems.RepresentativeGeneration
 public import SolvedProblems.TanhTraining
+public import SolvedProblems.SummableIdeals

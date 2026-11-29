@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: No tall summable ideal is Katětov-homogeneous
+  description: For every nonnegative sequence of weights tending to zero and having infinite total
+    mass, there is a subset of infinite mass such that no map from the naturals into it pulls all
+    finite-weight subsets back to finite-weight subsets. In particular this holds for the harmonic
+    ideal.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GN
+  msc2020:
+  - 03E05
+  - 40A35
+sources:
+- title: No tall summable ideal is Katětov-homogeneous
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-summable-restrictions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/summable-restrictions
+  relationship: formalizes
+- title: Rafał Filipów, Krzysztof Kowitz and Adam Kwela
+  location: https://arxiv.org/abs/2307.06907
+  relationship: background
+  note: Rafał Filipów, Krzysztof Kowitz and Adam Kwela (Q8.8(2) and Q10.4(1a)).
+status:
+  scope: The unconditional answer to Filipów, Kowitz and Kwela's Question 8.8(2), uniformly for tall
+    summable ideals without a monotonicity assumption on the weights.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The ideal is defined by the extended nonnegative sum of the weights on a set. The proof
+    works for all discrete measures with finite singleton masses tending to zero. Finite intervals
+    separated by suitable gaps give the positive restriction. Uniform bounds for small sets and individual
+    atoms of a putative pullback measure rule out every reduction.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Nonhomogeneity theorem
+    lean: SummableRestrictions.tall_summable
+    module: SolvedProblems.SummableIdeals
+    status: proved
+    note: There is a positive restriction of every divergent summable-weight ideal with weights tending
+      to zero which admits no Katětov reduction to the original ideal.
+  - source: Measure bound for reductions
+    lean: SummableRestrictions.uniform_bound
+    module: SolvedProblems.SummableIdeals
+    status: proved
+    note: Preservation of finite mass implies a uniform bound on the second mass of every set of sufficiently
+      small first mass.
