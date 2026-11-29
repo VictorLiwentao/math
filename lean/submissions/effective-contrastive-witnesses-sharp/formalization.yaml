@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: The computational strength of robust contrastive tell-tales
+  description: For each finite corruption budget there exists a uniformly decidable injective family
+    of proper supports with infinite pairwise intersections and pairwise cover for incomparable languages.
+    All targets have robust tell-tales and finite labeled-sample consistency is primitive recursive,
+    yet every oracle computing completed tell-tales computes the universal halting set.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.LO
+  msc2020:
+  - 03D65
+  - 68Q32
+sources:
+- title: The computational strength of robust contrastive tell-tales
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-effective-contrastive-witnesses
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/effective-contrastive-witnesses
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2605.06211v2
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao (§8(v) and Appendix D.5)
+status:
+  scope: The full sharpness construction, including primitive-recursive finite-sample joint consistency,
+    and the matching universal halting upper bound, core criterion and selector/majorant equivalence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The construction uses one private marker for each unused machine-stage index as a dummy
+    support. This gives a total one-to-one numbering without changing the exceptional first-halting-stage
+    blocks, coverage property or recovery of halting from completed selectors. A priori bounded finite
+    search proves full ordinary labeled-sample consistency primitive recursive. The universal machine
+    and the oracle reducibility are Mathlib’s actual definitions.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Optimality even with consistency queries
+    lean: RobustTelltales.Columns.sharp_example
+    module: SolvedProblems.TelltaleSharp
+    status: proved
+    note: For every k the constructed family has primitive-recursive consistency and all the source
+      identifiability promises, while every completed robust selector computes universal halting.
+  - source: Matching halting-oracle upper bound
+    lean: RobustTelltales.jump_selector
+    module: SolvedProblems.TelltaleSharp
+    status: proved
+    note: The halting oracle suffices for every uniformly decidable promised family.
+  - source: Nonminimal target core criterion
+    lean: RobustTelltales.core_criterion
+    module: SolvedProblems.TelltaleSharp
+    status: proved
+    note: A finite positive sample is a tell-tale exactly when it contains sufficiently many points
+      of the core if there is a strict subtarget.
+  - source: Minimal target case
+    lean: RobustTelltales.Columns.minimal_tell
+    module: SolvedProblems.TelltaleSharp
+    status: proved
+    note: Every finite positive sample for a minimal language is a tell-tale.
+  - source: Completed selector equivalence
+    lean: RobustTelltales.selector_iff
+    module: SolvedProblems.TelltaleSharp
+    status: proved
+    note: Relative computation of a completed selector is equivalent to relative computation of a
+      prefix majorant.
