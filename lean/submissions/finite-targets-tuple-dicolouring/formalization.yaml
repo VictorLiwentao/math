@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Finite universal targets for tuple dicolouring
+  description: For every 1 ≤ k ≤ n, a finite target digraph represents k-tuple n-dicolourability of
+    every finite digraph by acyclic homomorphisms exactly when k=1 or k=n.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C20
+sources:
+- title: Finite universal targets for tuple dicolouring
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-targets-tuple-dicolouring
+  location: https://github.com/VictorLiwentao/solved-problems/tree/19d8620dad803ebd28f89f43c506840e3d7e3955/results/graph-theory/finite-targets-tuple-dicolouring
+  relationship: formalizes
+- title: Gil Puig i Surroca
+  location: https://www.ub.edu/comb/koljaknauer/Gil_manuscript.pdf
+  relationship: background
+  note: Gil Puig i Surroca (Chapter 7, Problem 7.14, thesis defended January 2026)
+status:
+  scope: The entire acyclic-homomorphism classification in Puig i Surroca's unrestricted finite-target
+    problem, including both endpoint constructions and nonexistence for arbitrary finite targets at
+    every intermediate k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Digraphs are loopless and may contain opposite arcs. Homomorphisms permit an arc to
+    collapse to one vertex and require each fiber to be acyclic. The definition of acyclicity uses
+    a finite topological ranking, and a tuple coloring selects actual k-subsets of the n colors. A
+    finite product-grid Ramsey argument replaces the compactness and rational-box steps. A monochromatic
+    cycle forces each representative's type fiber to have a common color; distinct representatives
+    have disjoint target palettes. This yields the contradiction without importing a classification
+    theorem for prescribed targets.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, acyclic homomorphisms
+    lean: TupleDigraph.acyclic_classification
+    module: SolvedProblems.TupleTargets
+    status: proved
+    note: The only k admitting an arbitrary finite universal target are 1 and n.
+  - source: Forcing cycles in color-type fibers
+    lean: TupleDigraph.common_coordinate
+    module: SolvedProblems.TupleTargets
+    status: proved
+    note: Every type fiber of a monochromatic subgrid admits a shared palette coordinate.
+  - source: Finite replacement for the density extraction
+    lean: TupleGrid.rectangle
+    module: SolvedProblems.TupleTargets
+    status: proved
+    note: Every finite coloring of a sufficiently large grid in a fixed dimension has a product subgrid
+      of any prescribed finite width on which the coloring is constant.
