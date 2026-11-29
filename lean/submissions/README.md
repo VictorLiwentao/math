@@ -177,5 +177,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [iid-contrastive-identification](iid-contrastive-identification/comparator.json) | 4 | 28,576 | `bdcdbd63fcb31a50ef8dfa39c131a87dc75cc5f045e15ab5e4e6ae172d637333` |
 | [relu-curvature-normalization](relu-curvature-normalization/comparator.json) | 3 | 46,497 | `5033c8a3a44bce900b2c8d82bbfccf0b7e005364359a31907cbbe29ec8ee69ff` |
 | [choice-at-omega-one-every-finite-size](choice-at-omega-one-every-finite-size/comparator.json) | 4 | 13,542 | `00be64e0919964beb820eff6a47a13bb42098025e42f753af1fc2841db48e7ed` |
+| [power-set-rigidity-descent](power-set-rigidity-descent/comparator.json) | 3 | 8,195 | `1357ad07ec16077a9f4b3e85b94ac2cc5b7470ca64384fc6b0c870a38ffb251d` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

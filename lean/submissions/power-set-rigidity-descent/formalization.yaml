@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Rigidity need not descend from a power set
+  description: In the finite-support action of the full group of additive automorphisms of a countable-dimensional
+    binary vector space, the atoms are amorphous and carry no rigid internal binary relation, while
+    their internal power set carries an explicitly invariant rigid directed relation.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E25
+  - 03C50
+sources:
+- title: Rigidity need not descend from a power set
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-power-set-rigidity-descent
+  location: https://github.com/VictorLiwentao/solved-problems/tree/2b368e7e8473e0543a376d30412fc9ed3783f7a9/results/set-theory/power-set-rigidity-descent
+  relationship: formalizes
+- title: Paul Howard and Eleftherios Tachtsis
+  location: https://doi.org/10.4064/fm960-12-2015
+  relationship: background
+  note: Paul Howard and Eleftherios Tachtsis (§6, Problem 7)
+status:
+  scope: The complete three-clause permutation-model witness of Sections 1–3 for Howard–Tachtsis Problem
+    7.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The underlying atoms are finitely supported binary vectors indexed by the naturals.
+    The full subgroup of additive permutations acts with finite point supports. The power-set carrier
+    consists of exactly the subsets fixed by an allowable stabilizer. A power-set automorphism must
+    commute with one such stabilizer but need not arise from an additive map. Singleton incidence
+    forces it to come from a point permutation, loops marking the additive subspaces force additivity,
+    and commutation with explicit transvections proves it is the identity. Marking additive subspaces
+    replaces the manuscript's equivalent triple encoding. Each internal binary relation on the atoms
+    has a nonidentity internal automorphism in this same model.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Howard–Tachtsis Problem 7, permutation-model witness
+    lean: PowerRigidityModel.BooleanAtomGeometry.descent_counterexample
+    module: SolvedProblems.SupportedPowerRigidity
+    status: proved
+    note: One concrete action satisfies amorphousness, nonrigidity for every supported binary predicate,
+      and existence of an internally rigid invariant binary relation on the full internal power set.
+  - source: Internal rigidity of addition
+    lean: PowerRigidityModel.BooleanAtomGeometry.centralizer
+    module: SolvedProblems.SupportedPowerRigidity
+    status: proved
+    note: Every supported additive permutation is the identity.
+  - source: Rigidity of the incidence relation
+    lean: PowerRigidityModel.BooleanAtomGeometry.power_rigid
+    module: SolvedProblems.SupportedPowerRigidity
+    status: proved
+    note: An internally supported permutation of the power-set carrier preserving the directed relation
+      is the identity.
