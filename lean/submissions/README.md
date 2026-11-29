@@ -204,6 +204,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [canonical-pairs-versus-higher-arity](canonical-pairs-versus-higher-arity/comparator.json) | 4 | 6,562 | `4d0fffcfc193113b01410e413b184fe7f81bd5b0b824ad12771407e4de0dd865` |
 | [wide-relu-graph-separation](wide-relu-graph-separation/comparator.json) | 4 | 34,378 | `7acc542c9ab39a3e2fc6e94b4df0d64fc568708ef46e323c9417bd5b4039ba60` |
 | [canonical-pairs-versus-higher-arity-public-triples](canonical-pairs-versus-higher-arity-public-triples/comparator.json) | 2 | 8,067 | `6f90907f57ac17cecd3ca4d9b7de3433fa76b0e44ca5cdf0a4b9f61a9f7ecc5a` |
+| [lehmer-rotation-patterns](lehmer-rotation-patterns/comparator.json) | 6 | 7,224 | `a40e77cfce8d4a8c57c4cb5daa4f863f263d31b2ad5f0159083b25b1e4305735` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

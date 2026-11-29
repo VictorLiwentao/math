@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: Which permutation pattern counts are homomesic under Lehmer rotation?
+  description: All positional pattern counts of length one are homomesic. Both length-two shapes are
+    homomesic precisely for masks 0, 1, 2, 3, 6 and 7. All six length-three shapes work for masks
+    2, 3, 14 and 15, and exactly the two monotone shapes additionally work for masks 6 and 7. Every
+    longer pattern fails.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+  - 37A05
+sources:
+- title: Which permutation pattern counts are homomesic under Lehmer rotation?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lehmer-rotation-patterns
+  location: https://github.com/VictorLiwentao/solved-problems/tree/721e20fb43efb6e813f90ffcf29ef394e0aae051/results/permutation-patterns/lehmer-rotation-patterns
+  relationship: formalizes
+- title: Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch
+  location: https://arxiv.org/abs/2206.13409
+  relationship: background
+  note: Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch (Problem
+    4.36, added in the March 2023 revision)
+status:
+  scope: The complete manuscript classification, for all permutation sizes, including both endpoint
+    anchors and every possible positional adjacency mask.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The mixed-radix digits decode by successively skipping the chosen value and cover all
+    permutations. Rotation adds the time simultaneously to every digit modulo its own radix. A literal
+    occurrence counts a strictly increasing map of positions with the required adjacent pairs, endpoint
+    conditions and all pairwise value comparisons. Homomesy equates full-period totals, equivalent
+    to equating orbit means. The sufficient cases include the parity-sensitive consecutive monotone
+    triples. Individual counterexample orbits in sizes four through six exclude the other short patterns;
+    a disjoint rotation orbit excludes every shape of length at least four.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Length one
+    lean: Lehmer.singleton
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: Every shape and mask of length one has the same mean on all rotation orbits at each size.
+  - source: Length two
+    lean: Lehmer.pairs_iff
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: Both shapes work exactly for masks 0, 1, 2, 3, 6 and 7.
+  - source: Length three
+    lean: Lehmer.triples_iff
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: All six shapes work for masks 2, 3, 14 and 15. Exactly the increasing and decreasing shapes
+      also work for masks 6 and 7.
+  - source: Lengths at least four
+    lean: Lehmer.no_long_pattern
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: For every shape of every length at least four and every mask, two rotation orbits have different
+      means.
+  - source: Coverage of the permutation model
+    lean: Lehmer.all_permutations
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: Every permutation of a finite interval is the permutation decoded from a mixed-radix code.
+  - source: Common rotation period
+    lean: Lehmer.rotation_period
+    module: SolvedProblems.LehmerClassification
+    status: proved
+    note: Adding the least common multiple of the digit radices to the time leaves every rotated code
+      unchanged.
