@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Which slow sequences count labelled finite models?
+  description: For all sufficiently large n, the nth prime differs from the number of models on n
+    labelled elements of any isomorphism-invariant class in a fixed finite relational signature. Uniformly
+    over the class, model counts are eventually at most K n or at least binom(n,2) at each order.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03C13
+  - 05A16
+sources:
+- title: Which slow sequences count labelled finite models?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-labelled-model-counts
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/labelled-model-counts
+  relationship: formalizes
+- title: Arnaud Durand, Neil D. Jones, Johann A. Makowsky and Malika More
+  location: https://arxiv.org/abs/0907.5495v1
+  relationship: background
+  note: Arnaud Durand, Neil D. Jones, Johann A. Makowsky and Malika More (converse and prime example
+    following Q10)
+status:
+  scope: The negative answer to Durand et al.’s converse spectrum question concerning the prime sequence,
+    including the paper’s uniform pointwise linear–quadratic gap for arbitrary invariant classes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Structures use arbitrary boolean-valued relations of the finite signature with their
+    original arities, on Fin n. Relabelling acts simultaneously on every tuple coordinate. One-exception
+    models are encoded by a distinguished element and a constant-size relation template. A majority
+    twin class with at least two exceptions yields the entire orbit of its subsets. Without a majority
+    class, a new elementary argument produces exponentially many distinct relabelings by reserving
+    bounded-arity witnesses to failed transpositions. Mathlib’s unconditional Chebyshev estimates
+    show the nth prime lies strictly in the gap. The nth prime is 2 at order 1, and the theorem rules
+    out equality at infinitely many orders.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Converse spectrum question, primes
+    lean: LabelledCounts.no_nth_prime
+    module: SolvedProblems.LabelledPrimes
+    status: proved
+    note: No invariant class in any fixed finite relational signature eventually counts the nth prime.
+  - source: Small orbits and finite descriptions, pointwise gap
+    lean: LabelledCounts.linear_quadratic_gap
+    module: SolvedProblems.LabelledPrimes
+    status: proved
+    note: At sufficiently large n the class has at most K n labelled structures or at least binom(n,2),
+      uniformly over all invariant classes.
+  - source: Number-theoretic comparison
+    lean: LabelledCounts.primes_between
+    module: SolvedProblems.LabelledPrimes
+    status: proved
+    note: The nth prime eventually exceeds every fixed multiple of n+1 and is below binom(n,2).
+  - source: Converse spectrum question, pointwise
+    lean: LabelledCounts.eventually_not_nth_prime
+    module: SolvedProblems.LabelledPrimes
+    status: proved
+    note: At every sufficiently large cardinality, the nth prime differs from the number of labelled
+      structures.

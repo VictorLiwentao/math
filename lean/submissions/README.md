@@ -179,5 +179,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [choice-at-omega-one-every-finite-size](choice-at-omega-one-every-finite-size/comparator.json) | 4 | 13,542 | `00be64e0919964beb820eff6a47a13bb42098025e42f753af1fc2841db48e7ed` |
 | [power-set-rigidity-descent](power-set-rigidity-descent/comparator.json) | 3 | 8,195 | `1357ad07ec16077a9f4b3e85b94ac2cc5b7470ca64384fc6b0c870a38ffb251d` |
 | [spherical-cross-entropy-rate-pair-lower](spherical-cross-entropy-rate-pair-lower/comparator.json) | 2 | 39,797 | `d3f77fb66bd37f43c799b180b527e8c8ceac4d3ba4bc80c11dc30a80b31b289b` |
+| [labelled-model-counts](labelled-model-counts/comparator.json) | 4 | 42,209 | `65470edaf36172cf98d3a840cf1868ff7e50ad6611b8b4ce692f536fd714d4f7` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

@@ -158,3 +158,4 @@ public import SolvedProblems.GaussianCurvature
 public import SolvedProblems.AlternatingRowSeparation
 public import SolvedProblems.SupportedPowerRigidity
 public import SolvedProblems.SphericalEnergyCorrection
+public import SolvedProblems.LabelledPrimes
