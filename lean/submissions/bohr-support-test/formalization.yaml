@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: The support test for ideal-characterized circle subgroups
+  description: For every ideal on the natural numbers containing the finite sets, the support test
+    for integer multiples on the circle holds exactly when the Bohr obstruction has no Katětov reduction
+    to any positive restriction. Finite weighted samples give a general sufficient test. In particular,
+    statistical convergence to zero at every circle point forces the nonzero support to have natural
+    density zero.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GN
+  msc2020:
+  - 40A35
+  - 54A20
+sources:
+- title: The support test for ideal-characterized circle subgroups
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-bohr-support-test
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/bohr-support-test
+  relationship: formalizes
+- title: Dikran Dikranjan, Pratulananda Das and Kumardipta Bose
+  location: https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/249/2/113188/statistically-characterized-subgroups-of-the-circle
+  relationship: background
+  note: Dikran Dikranjan, Pratulananda Das and Kumardipta Bose (§3). Rafał Filipów, Adam Kwela, Paolo
+    Leonetti and Jacek Tryba restated the question in 2026 (Q2.19).
+status:
+  scope: The exact Katětov criterion, the finite-measure sufficient test and the natural-density-zero
+    case singled out in Question 2.19.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The circle is Mathlib's additive real circle of period one, with its quotient norm
+    and Haar volume. The Bohr obstruction consists of sets missing a finite-coordinate neighborhood.
+    A map on a positive restriction is extended to a total positive-integer map by the value one outside
+    its domain. Natural density uses the fraction of the positive-length initial interval. The measure
+    argument uses the open arc of points at distance greater than one quarter and proves that its
+    Haar mass is positive.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The support criterion
+    lean: BohrSupport.criterion
+    module: SolvedProblems.BohrMeasure
+    status: proved
+    note: The test for all integer sequences is equivalent to absence of a Katětov reduction of the
+      single Bohr obstruction to every positive restriction.
+  - source: Measure test
+    lean: BohrSupport.measure_test
+    module: SolvedProblems.BohrMeasure
+    status: proved
+    note: A family of finite subprobability samples that tends to zero on the ideal and detects each
+      positive set forces the support test.
+  - source: The density-zero ideal
+    lean: BohrSupport.density_zero
+    module: SolvedProblems.BohrMeasure
+    status: proved
+    note: If all exceptional arc visits have natural density zero at every circle point and every
+      positive tolerance, the support has natural density zero.
