@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: Ordered choice, Dilworth’s theorem and the Erdős–Dushnik–Miller principle
+  description: Under LW and UT, every poset whose tree of finite sequences of pairwise incomparable
+    elements is well-founded admits a well-order.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 06A07
+sources:
+- title: Ordered choice, Dilworth’s theorem and the Erdős–Dushnik–Miller principle
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ordered-choice-dilworth
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/ordered-choice-dilworth
+  relationship: formalizes
+- title: Eleftherios Tachtsis
+  location: https://doi.org/10.1007/s10474-019-00967-w
+  relationship: background
+  note: Eleftherios Tachtsis (§4). Amitayu Banerjee listed it as Q6.5 in 2021
+status:
+  scope: The complete rank theorem in the draft's section Ordering finite-width posets (Theorem 2).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: LW turns a supplied strict linear order into the existence of a well-order. UT is the
+    equivalent indexed-union formulation, allowing overlapping sets. The input tree consists of exactly
+    the finite sequences of incomparable points, rooted at the empty sequence, with extension by one
+    point as predecessor. Well-foundedness of those edges is equivalent to well-foundedness of nonempty
+    extension. The proof constructs a strict total order on incomparability components, uses UT over
+    reachable layers, and inducts on the tree itself. Every existential representative is eliminated
+    locally when proving a proposition about one component or one pair. No simultaneous choice of
+    representatives or of well-orders occurs. The universal ambient well-ordering theorem is never
+    invoked.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem 2, Ordering finite-width posets
+    lean: OrderedChoiceRank.wellOrderableOfAntichainTree
+    module: SolvedProblems.IncomparabilityRankCore
+    status: proved
+    note: Every poset with a well-founded tree of finite antichain sequences admits a well-order under
+      the explicit LW and UT hypotheses.
