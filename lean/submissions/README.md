@@ -131,5 +131,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [tamari-orbit-homometry](tamari-orbit-homometry/comparator.json) | 2 | 1,744 | `20a541c63759142559622da5164c70ea174e7fa2b5c2fad668691f7acc65642a` |
 | [pareto-generation-orders](pareto-generation-orders/comparator.json) | 3 | 4,005 | `18db08ba29f0a2363f37ac402a763031e2247950b2ce971a19db71c729c05b8b` |
 | [relu-transversality-at-infinity](relu-transversality-at-infinity/comparator.json) | 3 | 9,430 | `766ce1e5e64a3c5b9248b560d2ca2111e298655e065f27564a886999e34ceca2` |
+| [threshold-poset-quasisymmetry](threshold-poset-quasisymmetry/comparator.json) | 2 | 4,948 | `1fd00d3db08243c103b165910e577c453280abd3236d2460603a17a32b86c543` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)

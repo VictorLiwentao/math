@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Which threshold-labeled posets are quasisymmetric?
+  description: For any finite poset with threshold labels, its tableau enumerator is quasisymmetric
+    exactly when its comparison tables avoid a computable family of forbidden patterns on at most
+    twice the number of vertices.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+  - 06A07
+sources:
+- title: Which threshold-labeled posets are quasisymmetric?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-threshold-poset-quasisymmetry
+  location: https://github.com/VictorLiwentao/solved-problems/tree/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/threshold-poset-quasisymmetry
+  relationship: formalizes
+- title: Thomas Lam and Pavlo Pylyavskyy
+  location: https://arxiv.org/abs/math/0609249
+  relationship: background
+  note: Thomas Lam and Pavlo Pylyavskyy (Problem 7.1)
+status:
+  scope: The full finite recognition characterization answering Lam–Pylyavskyy Problem 7.1, including
+    the bound of twice the vertex count and an effective construction of the abstract forbidden lists.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The finite type E lists the cover incidences via their two endpoints. The theorem permits
+    any finite directed incidence system and any thresholds into the integers with infinity, hence
+    applies in particular to nondecreasing threshold functions on a poset. Natural color c represents
+    positive color c+1. For each increasing occupied alphabet and multiplicity vector the coefficient
+    counts every surjective assignment with these exact color counts satisfying all edge tests. Histograms
+    beyond the vertex count vanish. The forbidden finite sets are computed from all Boolean tables
+    and pairs of increasing index maps, independent of the threshold values.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, finite forbidden list
+    lean: ThresholdTableaux.forbidden_iff
+    module: SolvedProblems.ThresholdTableaux
+    status: proved
+    note: Quasisymmetry is equivalent to avoiding the computed forbidden comparison patterns through
+      size 2|V|.
+  - source: Computing the forbidden list
+    lean: ThresholdTableaux.large_empty
+    module: SolvedProblems.ThresholdTableaux
+    status: proved
+    note: Every coefficient on more occupied colors than vertices vanishes.
