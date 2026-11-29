@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: The Gaussian initialization law for depth-two diagonal completion
+  description: For arbitrary hidden width and arbitrary factor rows having nonzero row sums, the unit-diagonal
+    gradient ODE has a global forward solution. Every solution has a product endpoint at each initialization
+    scale, and these endpoints converge to the Gram matrix of normalized seed-row sums as scale decreases
+    to zero.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.DS
+  msc2020:
+  - 68T07
+  - 34A12
+sources:
+- title: The Gaussian initialization law for depth-two diagonal completion
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-gaussian-completion-law
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/gaussian-completion-law
+  relationship: formalizes
+- title: Rodrigo Treviño
+  location: https://arxiv.org/abs/2610.05551
+  relationship: background
+  note: Rodrigo Treviño (Section 12.3, depth-two endpoint law)
+status:
+  scope: The deterministic matrix formula in the first main result, including existence, uniqueness,
+    and the two successive limits in training time and scale.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The field is the actual factor-row gradient of the unit-diagonal loss. The initial
+    factors scale by √ε. The result applies directly to balanced SVD seeds U=Q√Σ, V=R√Σ, whose row
+    sums are the manuscript matrix H=(Q+R)√Σ, and also to unbalanced factors. The proof solves the
+    nonlinear amplitude ODE, proves uniqueness on every forward interval, and takes both limits under
+    the nonzero-row condition.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: A matrix formula before taking probabilities
+    lean: CompletionFlow.normalized_gram
+    module: SolvedProblems.CompletionGram
+    status: proved
+    note: Every solution has an endpoint at fixed scale; the whole matrix of product endpoints converges
+      to the Gram matrix of the normalized rows.
+  - source: Exact dynamics from a nonzero plus row
+    lean: CompletionFlow.flow_exists
+    module: SolvedProblems.CompletionGram
+    status: proved
+    note: An explicit trajectory solves the original row equations and has the prescribed scaled initial
+      factors.
+  - source: Normalized-row selection
+    lean: CompletionFlow.small_limit
+    module: SolvedProblems.CompletionGram
+    status: proved
+    note: The two endpoint factors of a row separately converge to its normalized initial sum as the
+      scale decreases to zero.

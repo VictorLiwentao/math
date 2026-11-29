@@ -172,5 +172,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [universal-schur-coefficients](universal-schur-coefficients/comparator.json) | 3 | 9,050 | `463864d38d05923c5dfca4daac191c62249b4c0f01c9d58aa31a5033403c44a4` |
 | [adversarial-risk-nonattainment](adversarial-risk-nonattainment/comparator.json) | 3 | 41,629 | `e552b11edc2bf68fc8d9dad6fa8b4a303816c47c336e82c993d7fdd5b5b57565` |
 | [hajnal-products-without-choice](hajnal-products-without-choice/comparator.json) | 5 | 8,373 | `73af5f3c754345c5583fbed93a1de38e2a263e666babc474c9e00fb770267d73` |
+| [gaussian-completion-law](gaussian-completion-law/comparator.json) | 3 | 29,153 | `3d07d53a040931897601d3bda73f0429c35cb9c1378e0e9f74fdebfbf56a1efe` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
