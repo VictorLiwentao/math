@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**90 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 306 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**91 of 216 drafts have at least one main result proved end to end.** Partial proofs cover 12 further drafts. The comparator checks 309 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Uniform and nonuniform representative generation for overlapping groups](../results/learning-theory/overlapping-representation/) | [Main theorem](SolvedProblems/RepresentativeGeneration.lean) | For an arbitrary family of supports on a countable domain and arbitrary countably many overlapping groups, uniform representative generation at every positive tolerance is equivalent to the worst closed-convex-hull defect tending to zero. Nonuniform generation holds exactly when the family has an increasing cover by tiers with the stated individual defect bounds. [Statement](Statements/RepresentativeGeneration.lean) | The separate dual formula using continuous linear functionals and the explicit partition counterexample are outside these targets. |
 | [A private six-card majority protocol with a single uniform subgroup shuffle](../results/cryptography/projective-shuffle-majority/) | [Main theorem](SolvedProblems/MajorityShuffle.lean) | An explicit 60-element subgroup of the permutations of six cards computes three-bit majority. After one uniform shuffle the complete opened deck has exactly ten possible transcripts for each output bit, each occurring for six of the 60 shuffles, independently of the individual inputs. [Statement](Statements/MajorityShuffle.lean) | The extension to multi-valued alphabets over larger projective lines and its predicate classification are separate. |
 | [Forbidden subposets for fair series-parallel orders](../results/algebraic-combinatorics/fair-series-parallel-obstructions/) | [Main theorem](SolvedProblems/FairDecoratedOrders.lean) | Every finite nonempty edge-decorated poset is fair series-parallel exactly when it has no induced N and no two differently colored covers with a common top or a common bottom. The proof includes the underlying series-parallel decomposition theorem. [Statement](Statements/FairDecoratedOrders.lean) | The additional description using only convex closures and the observation about arbitrary Hasse-edge deletion are separate. |
 | [Equal chromatic square counts with different chromatic pairs and two-vertex degree data](../results/graph-theory/square-count-and-tree-degrees/) | [Main theorem](SolvedProblems/ChromaticSquareSeparation.lean) | The two explicit 42-vertex trees have equal induced-square counts in their proper-coloring graphs for every palette size. They have 15 and 16 leaves, different chromatic pair counts at three colors, and respectively zero and 15 adjacent vertex pairs with exactly one boundary edge. [Statement](Statements/ChromaticSquareSeparation.lean) | The draft poses no minimality claim about the size of the counterexample. |
@@ -128,7 +129,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 106 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 107 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -140,4 +141,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 105 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 106 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
