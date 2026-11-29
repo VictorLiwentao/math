@@ -115,3 +115,4 @@ public import SolvedProblems.BohrMeasure
 public import SolvedProblems.AnalyticCounterexample
 public import SolvedProblems.CappedRefinement
 public import SolvedProblems.JointSubtrees
+public import SolvedProblems.AgnosticCompactness

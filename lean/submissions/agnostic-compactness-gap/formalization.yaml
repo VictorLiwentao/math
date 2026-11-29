@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: An unbounded compactness gap for agnostic transductive learning
+  description: One class of constant hypotheses on a complete metric space of diameter two has randomized
+    minimax excess exactly one at every sample size. For m examples every finite projection has a
+    deterministic improper predictor of excess at most √(2 log(m+1)/m)+2/m, uniformly over arbitrary
+    labels and inputs.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.ST
+  msc2020:
+  - 68Q32
+  - 03E05
+sources:
+- title: An unbounded compactness gap for agnostic transductive learning
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-agnostic-compactness-gap
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/learning-theory/agnostic-compactness-gap
+  relationship: formalizes
+- title: Julian Asilis, Siddartha Devic, Shaddin Dughmi, Vatsal Sharan and Shang-Hua Teng
+  location: https://proceedings.neurips.cc/paper_files/paper/2024/file/eb7295a8bc613b375726659c2ecd6f14-Paper-Conference.pdf
+  relationship: background
+  note: Julian Asilis, Siddartha Devic, Shaddin Dughmi, Vatsal Sharan and Shang-Hua Teng (§§3.3–4)
+status:
+  scope: The main separation resolves the agnostic transductive compactness conjecture of Asilis,
+    Devic, Dughmi, Sharan and Teng. The uniform upper bound on finite projections tends to zero.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The fixed token set has cardinality ℵω. The proof completes the convex hull of the
+    atom measures in the bounded 1-Lipschitz dual metric and proves its completeness, diameter, exact
+    Dirac costs and convex mixture bound. Minimax ranges over randomized output laws on the entire
+    metric label space, indexed by the full input tuple, the held-out position and all other labels.
+    Finite projections of constants reduce to finite comparator lists. The proof includes the finite-rank
+    Kuratowski free-set theorem, finite expert activation, Hoeffding’s exponential bound and deterministic
+    leave-one-out averaging.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem 1, bounded complete metric counterexample
+    lean: AgnosticGap.separation
+    module: SolvedProblems.AgnosticCompactness
+    status: proved
+    note: The full randomized minimax excess equals one at every positive sample size, while the supremum
+      over finite projections satisfies the manuscript’s explicit upper bound.
+  - source: Theorem 1, deterministic finite projection guarantee
+    lean: AgnosticGap.finite_upper
+    module: SolvedProblems.AgnosticCompactness
+    status: proved
+    note: The explicit deterministic learner satisfies the bound for each finite comparator list on
+      every labeled tuple, including repeated input points.
+  - source: Theorem 1, qualitative failure of compactness
+    lean: AgnosticGap.vanishing
+    module: SolvedProblems.AgnosticCompactness
+    status: proved
+    note: The supremum of the finite projection minimax excesses tends to zero as sample size grows.
