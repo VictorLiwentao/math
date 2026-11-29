@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Deciding efficient generation for pairs of deterministic context-free languages
+  description: Two fixed deterministic context-free languages over a four-symbol alphabet have infinite
+    intersection. For every randomized generator with polynomially bounded output length, there is
+    a constant N such that for each horizon T some target and complete repetition-free presentation
+    give at least max(T−N,0)/2 expected mistakes through T.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.FL
+  - cs.LG
+  msc2020:
+  - 68Q45
+  - 68Q32
+sources:
+- title: Deciding efficient generation for pairs of deterministic context-free languages
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-efficient-generation-context-free-pairs
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/learning-theory/efficient-generation-context-free-pairs
+  relationship: formalizes
+- title: Xiaoyu Li, Andi Han, Dai Shi, Jiaojiao Jiang and Junbin Gao
+  location: https://arxiv.org/abs/2608.05029
+  relationship: background
+  note: Xiaoyu Li, Andi Han, Dai Shi, Jiaojiao Jiang and Junbin Gao (§5.2, hardness for natural classes
+    and efficient closure generation)
+status:
+  scope: The paper’s unconditional fixed-pair quantitative theorem in the penultimate paragraph, including
+    the deterministic special case.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Each language has an exhibited real-time deterministic pushdown automaton with finite
+    control and finite stack alphabet. Intersecting their alternating transition checks with a regular
+    syntax checker gives the exact infinite set of encoded checkpoints. A custom deterministic clock
+    realizes the length obstruction. Input size is precisely one plus the sum of one plus each observed
+    word length. Every explicitly written output of a polynomial-time algorithm satisfies the quantified
+    output-length condition. The theorem counts both previously presented outputs and outputs outside
+    the target. A randomized generator may depend on any finite fair-bit tape for the entire transcript,
+    which includes internal memory and unused bits. For each horizon the proof constructs a full injective
+    surjection onto the chosen target extending the same common prefix.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Fixed deterministic context-free pair
+    lean: PushdownClock.fixed_pair
+    module: SolvedProblems.PushdownGeneration
+    status: proved
+    note: Two fixed deterministic context-free languages have infinite intersection and enforce the
+      expected (T−O(1))/2 lower bound on a complete presentation for one of the two targets under
+      every polynomial output clock.

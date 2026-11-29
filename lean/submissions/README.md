@@ -187,5 +187,6 @@ Each reference in this group compiles independently with a checked proof body. T
 | [tree-antichain-choice](tree-antichain-choice/comparator.json) | 3 | 7,917 | `18f8c0ee83e755926dd9f340ca384caba1bea0f3c5995c2e73cfbbc0311ef231` |
 | [relu-two-block-membership](relu-two-block-membership/comparator.json) | 3 | 22,722 | `592365175a4c53886e92861406770b9bb61d36403f6f055b79a50bb5732662c4` |
 | [abelian-refinement-density](abelian-refinement-density/comparator.json) | 5 | 19,783 | `690bd39e1c69bb7f3bcd626444bd01d8aa5bd2142863eed6f277cbeb819a9df0` |
+| [efficient-generation-context-free-pairs](efficient-generation-context-free-pairs/comparator.json) | 1 | 14,138 | `e6978784d198b873c9e925551fb2c4f651f8ddbe2dfffe5d0eeea37d5dea0500` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
