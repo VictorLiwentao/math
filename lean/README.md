@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**124 of 236 drafts have at least one main result proved end to end.** Partial proofs cover 9 further drafts. The comparator checks 416 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**125 of 236 drafts have at least one main result proved end to end.** Partial proofs cover 9 further drafts. The comparator checks 419 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -13,6 +13,7 @@
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Rigidity on the internal power set fails to descend to the underlying atoms](../results/set-theory/power-set-rigidity-descent/) | [Main theorem](SolvedProblems/SupportedPowerRigidity.lean) | In the finite-support action of the full group of additive automorphisms of a countable-dimensional binary vector space, the atoms are amorphous and carry no rigid internal binary relation, while their internal power set carries an explicitly invariant rigid directed relation. [Statement](Statements/SupportedPowerRigidity.lean) | The final paragraph’s application of Jech–Sochor to obtain a material model of pure ZF is outside the declarations. |
 | [The half-squared Gaussian ReLU loss violates the proposed displacement-curvature bound](../results/learning-theory/relu-curvature-normalization/) | [Main theorem](SolvedProblems/GaussianCurvature.lean) | For two orthonormal teachers and affine student rows (1,t), (−t,1), the half-squared population loss has strictly smaller second derivative along the displacement than the conjectured bound, for arbitrarily small positive t. [Statement](Statements/GaussianCurvature.lean) | The positive neighborhood bound for the differently normalized full squared loss, extra teacher groups, and splitting one student into multiple copies are outside these targets. |
 | [Distribution-free identification from iid unordered contrastive pairs](../results/learning-theory/iid-contrastive-identification/) | [Main theorem](SolvedProblems/ContrastiveIID.lean) | For a known countable family of nonempty proper supports on a countable universe, clean adversarial identification, almost-sure eventual iid identification, and iid identification in probability are equivalent. The last property permits randomized learners. They hold exactly when incomparable supports have union the universe and nonempty intersection, and every support has a finite positive tell-tale against its strict subtargets. [Statement](Statements/ContrastiveIID.lean) | Finite-sample threshold results for a particular random graph model are outside the manuscript’s distribution-free theorem. |
 | [The unique minimizer of the deep-linear mean-field spectral energy](../results/learning-theory/mean-field-dirac-law/) | [Main theorem](SolvedProblems/MeanFieldDirac.lean) | For every integer depth N ≥ 2 and every real p ≥ 1, among all probability laws on positive singular values with finite pth moment the unique energy minimizer is the point mass at (1−1/N)^(1/p). For p=2 the excess energy bounds one half of the mean squared distance to that point. [Statement](Statements/MeanFieldDirac.lean) | The independent classification of every solution of the almost-everywhere force equation is outside these declarations. |
@@ -159,7 +160,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 140 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 141 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -171,4 +172,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 139 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 140 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
