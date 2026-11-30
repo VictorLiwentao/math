@@ -233,6 +233,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [bayes-risk-nonlinear-fibers](bayes-risk-nonlinear-fibers/comparator.json) | 6 | 10,846 | `389e5ee6ec55cb10d71f7979546ba5fa12558160b46de314b0315a7ac58ec83f` |
 | [local-independent-domination](local-independent-domination/comparator.json) | 9 | 13,681 | `803120e589edecce125702720b2138ba9014119b53fee0aa3b03c323c5fe430f` |
 | [atomic-simplicial-depth-inversion](atomic-simplicial-depth-inversion/comparator.json) | 3 | 43,893 | `159970d16b3d70b78e76dfbd233a53c3ce83b797eb3b9593bab8ab2400583875` |
+| [lipschitz-magnitude](lipschitz-magnitude/comparator.json) | 4 | 15,657 | `6d7f1a028e802ee4d5d3d79e9b0b206d00fe66eef5f6dc328a8d056a646344b6` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: When magnitude is globally Lipschitz on the finite subsets of a discrete real set
+  description: For every uniformly separated real set, magnitude on its nonempty compact subsets is
+    globally Hausdorff-Lipschitz exactly when the number of sites with a distinct neighbor within
+    radius r is bounded by Cr. The unbounded powers of two satisfy the criterion.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 54E35
+sources:
+- title: When magnitude is globally Lipschitz on the finite subsets of a discrete real set
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lipschitz-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/lipschitz-magnitude
+  relationship: formalizes
+- title: Sara Kališnik and Davorin Lešnik
+  location: https://arxiv.org/abs/2506.21128
+  relationship: background
+  note: Sara Kališnik and Davorin Lešnik (Conjecture 5.2, the necessity of boundedness)
+status:
+  scope: The full uniformly separated line criterion and the unbounded counterexample to the necessity
+    of boundedness in Conjecture 5.2. The package also proves strict positive definiteness and identifies
+    the ordered gap sum with the total mass of an exponential-kernel weighting.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Hausdorff distance and real exponential kernel are Mathlib objects or defined directly
+    from them. Every compact subset of a separated real set is proved finite. Bounding every finite
+    selection of nonisolated sites encodes their cardinality bound and rules out infinitely many sites
+    at any fixed positive radius. The converse uses the two dominating sides of a maximal independent
+    set in the finite proximity graph. The powers of two have compact closed balls, positive definite
+    finite kernel matrices, and finite magnitude on every such ball. The real line is the one-dimensional
+    L¹ model.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Hausdorff-Lipschitz characterization on compact subsets
+    lean: LineMagnitude.compact_criterion
+    module: SolvedProblems.LipschitzMagnitude
+    status: proved
+    note: Under positive uniform separation, the compact-set Lipschitz estimate holds if and only
+      if the neighbor count is bounded linearly at all positive radii.
+  - source: Failure of necessity of boundedness
+    lean: LineMagnitude.unbounded_counterexample
+    module: SolvedProblems.LipschitzMagnitude
+    status: proved
+    note: The set of positive dyadic powers is unbounded, uniformly separated and globally Hausdorff-Lipschitz
+      for magnitude, with compact closed balls and finite nonempty subsets admitting a kernel weighting.
+  - source: Magnitude is the total kernel weighting
+    lean: LineMagnitude.magnitude_weighting
+    module: SolvedProblems.LipschitzMagnitude
+    status: proved
+    note: On every nonempty finite real set any weighting for the actual exponential distance kernel
+      has total equal to the ordered-gap formula.
+  - source: Strict positive definiteness of the finite line kernel
+    lean: LineMagnitude.kernel_positive
+    module: SolvedProblems.LipschitzMagnitude
+    status: proved
+    note: The exponential distance kernel has strictly positive quadratic form on each nonzero real
+      vector over any finite subset of the real line.
