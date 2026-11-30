@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: Pendant vertices and the parity of distances
+  description: Graffiti.pc 432b holds for every finite connected simple graph of order greater than
+    three. In the bipartite case equality holds exactly when the number of support vertices equals
+    the size of the smaller color class.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C12
+sources:
+- title: Pendant vertices and the parity of distances
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-pendant-distance-parity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/pendant-distance-parity
+  relationship: formalizes
+- title: Ermelinda DeLaViña’s Graffiti.pc
+  location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  relationship: background
+  note: Ermelinda DeLaViña’s Graffiti.pc (December 2010, entry 432b)
+status:
+  scope: The complete conjectured independent-domination bound and its sharp bipartite equality criterion,
+    with the signed minimum of the actual even- and odd-distance counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Leaves have unique neighbors, supports are the neighbors of leaves, and independent
+    domination is minimized over all independent dominating sets. The parity counts use Mathlib shortest-path
+    distance and all vertices, including the vertex at distance zero. The correction is zero in the
+    nonbipartite case. Finiteness and nonemptiness are explicit; the latter already follows from the
+    order hypothesis.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Graffiti.pc 432b
+    lean: PendantParity.graffiti432b
+    module: SolvedProblems.PendantParity
+    status: proved
+    note: For every finite connected simple graph of order greater than three, the minimum size of
+      an independent dominating set is bounded by the order minus the number of supports plus the
+      conjectured bipartite distance-parity correction.
+  - source: Bipartite equality criterion
+    lean: PendantParity.sharp_iff
+    module: SolvedProblems.PendantParity
+    status: proved
+    note: For every proper two-coloring, equality holds exactly when the support count is the smaller
+      of the two color-class sizes.

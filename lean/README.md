@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**170 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 575 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**171 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 577 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Pendant vertices and the parity of distances](../results/graph-theory/pendant-distance-parity/) | [Main theorem](SolvedProblems/PendantParity.lean) | Graffiti.pc 432b holds for every finite connected simple graph of order greater than three. In the bipartite case equality holds exactly when the number of support vertices equals the size of the smaller color class. [Statement](Statements/PendantParity.lean) | The named examples of stars and coronas are not separately packaged. |
 | [Sharp forest bounds for freely assembled graph blocks](../results/finite-model-theory/three-gaps-in-graph-limit-laws/) | [Main theorem](SolvedProblems/BlockGraphForestInequalities.lean) | For every relabelling-invariant family of graph blocks containing the edge and generating a positive-radius assembly, the partition function satisfies the sharp forest bound at the radius and the pointwise normalized forest comparison. Equality at the radius characterizes the edge-only library. [Statement](Statements/BlockGraphForestInequalities.lean) | The equivalence with counting all raw labelled simple graphs with those blocks, the FO and MSO limit-law corollaries, and the counterexample outside block-stable classes remain open here. |
 | [Continuous onset with a nonuniform stationary Gibbs density below criticality](../results/learning-theory/continuous-transition-saddles/) | [Main theorem](SolvedProblems/SaddleTransition.lean) | A smooth positive-semidefinite centered zonal kernel on the circle has a continuous global transition and a nonuniform stationary Gibbs density strictly between one half of its critical coupling and that coupling. [Statement](Statements/SaddleTransition.lean) | The source question for the single exponential attention kernel remains open. This manuscript and its proof give a counterexample for the stated general kernel class. |
 | [Characters of the multilinear free Lie algebra with compatible brackets](../results/algebraic-combinatorics/multibracketed-lie-characters/) | [Main theorem](SolvedProblems/MultiBracketCharacterFormula.lean) | For every number of generators, every bracket multidegree and every relabelling permutation, finite rational row reductions compute the character of the multilinear Lie component and its intertwiner dimensions with rational Young-symmetrizer modules. [Statement](Statements/MultiBracketCharacterFormula.lean) | The manuscript’s forest-indexed multinomial sum, its prime-cycle evaluation, and the irreducible classification of the rational Specht modules remain outside this package. |
@@ -211,7 +212,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 187 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 188 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -223,4 +224,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 186 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 187 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
