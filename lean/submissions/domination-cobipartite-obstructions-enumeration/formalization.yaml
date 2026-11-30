@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: Minimal domination in hereditary classes of incomparability graphs
+  description: For every fixed forbidden co-bipartite induced graph, an explicit algorithm lists all
+    minimal dominating sets of a finite incomparability graph in incremental polynomial time. A further
+    theorem proves the sharp worst-case order of the closed-neighborhood VC dimension, and a reverse
+    reduction identifies all extra outputs in the co-bipartite case.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.DM
+  msc2020:
+  - 05C69
+  - 68R10
+sources:
+- title: Minimal domination in hereditary classes of incomparability graphs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-domination-cobipartite-obstructions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/graph-theory/domination-cobipartite-obstructions
+  relationship: formalizes
+- title: Marthe Bonamy, Oscar Defrain, Piotr Micek and Lhouari Nourine
+  location: https://arxiv.org/abs/2004.07214v1
+  relationship: background
+  note: Marthe Bonamy, Oscar Defrain, Piotr Micek and Lhouari Nourine (§7, Conjecture 7.3)
+status:
+  scope: Conjecture 7.3 of Bonamy, Defrain, Micek and Nourine in the finite adjacency-list model,
+    the sharp worst-case order theorem, and the explicit reverse reduction used in the hereditary
+    classification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The algorithm reads actual graph adjacency to construct closed neighborhoods. It takes
+    previous outputs and constructs a new batch, which is empty exactly when every minimal dominator
+    has been listed. The supplied partial order certifies the graph class only in the proof. A bounded-trace
+    trie and a search over bounded private-edge markers find a new minimal transversal without a dualization
+    oracle. The formal work estimate bounds trie visits, trace/edge comparisons and greedy hit tests;
+    finite-set comparisons and updates act on lists of polynomial length. No transitive orientation
+    is read by the algorithm. The matching lower example uses the disjoint union of two cliques. The
+    reverse reduction includes all nonempty hyperedge families, allowing an empty edge; the empty
+    family has the unique empty transversal.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Incremental enumeration on the promised graph class
+    lean: DominationVC.Listing.enumeration
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: Each returned dominating set is minimal and new; the next batch is empty exactly at completion.
+      For the fixed induced obstruction both the width of every trie level and the number of candidates
+      are polynomial in the vertex and previous-output counts.
+  - source: Explicit incremental work bound
+    lean: DominationVC.Listing.incremental_work
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: For VC dimension bounded by d, the implementation has polynomially bounded trace comparisons
+      and greedy transversal tests in the number of vertices, hyperedges and previously listed outputs.
+      All exponents depend only on d.
+  - source: Hypergraph next-output completeness
+    lean: DominationVC.Listing.batch_complete
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: With any correctly listed family of minimal transversals the explicit candidate search returns
+      a nonempty new batch if and only if an unreported minimal transversal exists.
+  - source: Minimal-transversal encoding in a co-bipartite graph
+    lean: DominationVC.Gadget.lift_minimal
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: Point-only dominators are minimal exactly when their original vertex sets are minimal hypergraph
+      transversals.
+  - source: Polynomially many additional outputs in the reverse reduction
+    lean: DominationVC.Gadget.only_mixed_extras
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: Every other minimal dominator in the explicit height-two incomparability graph contains
+      one point and one hyperedge, giving at most (n+1)m extra outputs.
+  - source: Sharp worst-case VC dimension
+    lean: DominationVC.sharp_order
+    module: SolvedProblems.DominationEnumeration
+    status: proved
+    note: The maximum over finite avoiding incomparability hosts and all cross-edge patterns is attained.
+      For scale k=a+floor(log2(b+1)) ≥ 6 and 1 ≤ a ≤ b, it is between k/4 and 16k.
