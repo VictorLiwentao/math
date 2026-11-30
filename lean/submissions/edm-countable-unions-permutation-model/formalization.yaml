@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: The Erdős–Dushnik–Miller theorem and countable unions
+  description: In the explicit density-zero row permutation model, every internally uncountable supported
+    graph has a supported countably infinite independent sequence or a supported internally uncountable
+    clique. The rows form a countable family of internally denumerable sets whose union has no supported
+    injection into the naturals.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05C55
+  - 20B07
+sources:
+- title: The Erdős–Dushnik–Miller theorem and countable unions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-edm-countable-unions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/edm-countable-unions
+  relationship: formalizes
+- title: Paul Howard and Eleftherios Tachtsis
+  location: https://arxiv.org/abs/2410.18229v3
+  relationship: background
+  note: Paul Howard and Eleftherios Tachtsis (§8, Q3)
+status:
+  scope: The permutation-model separation and the model’s supported selection theorem. The graph result
+    covers arbitrary supported graph carriers and every supported edge relation, including graphs
+    on the vertex subtype.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A support may contain entire sections on finitely many rows and a set of asymptotic
+    density zero on each other row. All permutations with such rowwise small moved sets act independently.
+    Internal countability is equivalent to the existence of a supported injection into the naturals.
+    The clique carries an admissible support and has no such injection. The small-index theorem for
+    the full symmetric group on a countably infinite set is proved within the package. The construction
+    formalizes the action and its supported objects in Lean; the metatheorem transferring the result
+    to pure ZF is a separate step.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The permutation model for the main separation
+    lean: DensitySeparation.EDMRows.density_separation
+    module: SolvedProblems.EDMModelSeparation
+    status: proved
+    note: The same specified model has the strong graph dichotomy and a supported countable family
+      of disjoint internally denumerable rows with internally uncountable union.
+  - source: Partition theorem in the row action
+    lean: DensitySeparation.EDMRows.partition_for_tall_ideals
+    module: SolvedProblems.EDMModelSeparation
+    status: proved
+    note: Every internally uncountable supported graph in the construction over a tall ideal has a
+      supported infinite independent sequence or an internally uncountable supported clique.
+  - source: Choice for well-orderable families in the permutation model
+    lean: DensitySeparation.EDMRows.simultaneous_selection
+    module: SolvedProblems.EDMModelSeparation
+    status: proved
+    note: For a grounded index type and nonempty sets with a common family support, externally selecting
+      members yields a common internally supported choice after moving their finite relative supports,
+      provided no member has an uncountable set fixed by a single support.
+  - source: Countable-index small-index theorem used in the row reduction
+    lean: DensitySeparation.EDMIndex.countable_index
+    module: SolvedProblems.EDMModelSeparation
+    status: proved
+    note: For any point in a countable orbit of the full symmetric group on a countably infinite set,
+      pointwise fixation of a finite set suffices to fix the point, and its stabilizer preserves that
+      finite set setwise.
+  - source: Choice for well-orderable families of countable sets
+    lean: DensitySeparation.EDMRows.choice_for_countable_sets
+    module: SolvedProblems.EDMModelSeparation
+    status: proved
+    note: Every supported family of nonempty internally countable sets indexed by a ground well-ordered
+      type has a supported choice function.
