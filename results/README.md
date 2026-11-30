@@ -8,7 +8,7 @@ The 246 drafts are listed alphabetically by manuscript title. Each title opens t
 
 | Manuscript | Field | PDF | Lean |
 | --- | --- | --- | --- |
-| [A Bayes risk determined by a forecast with nonparallel fibers](learning-theory/bayes-risk-nonlinear-fibers/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/bayes-risk-nonlinear-fibers/bayes-risk-nonlinear-fibers.pdf) | — None |
+| [A Bayes risk determined by a forecast with nonparallel fibers](learning-theory/bayes-risk-nonlinear-fibers/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/bayes-risk-nonlinear-fibers/bayes-risk-nonlinear-fibers.pdf) | [✓ Main](../lean/SolvedProblems/NonlinearBayesRisk.lean) |
 | [A bounded rank test for separators in permutation-packing posets](permutation-patterns/packing-separators/README.md) | [Permutation patterns](permutation-patterns/README.md) | [PDF](permutation-patterns/packing-separators/packing-separators.pdf) | [✓ Main](../lean/SolvedProblems/PackingSeparators.lean) |
 | [A colored-comb basis for the full weighted partition poset](algebraic-combinatorics/colored-comb-cohomology/README.md) | [Algebraic combinatorics](algebraic-combinatorics/README.md) | [PDF](algebraic-combinatorics/colored-comb-cohomology/colored-comb-cohomology.pdf) | — None |
 | [A communication obstruction to optimal noise rates in conditional disclosure of secrets](cryptography/conditional-disclosure-noise-bound/README.md) | [Cryptography](cryptography/README.md) | [PDF](cryptography/conditional-disclosure-noise-bound/conditional-disclosure-noise-bound.pdf) | [✓ Main](../lean/SolvedProblems/DisclosureConverse.lean) |

@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: A Bayes risk determined by a forecast with nonparallel fibers
+  description: On all interior four-outcome laws a two-dimensional identifiable forecast is strictly
+    elicited by an explicit loss whose nonconstant Bayes risk depends only on its report. No scalar
+    identifiable intermediate recovers it, and no invertibly relabelled vector of expectations has
+    its fibers.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - cs.LG
+  msc2020:
+  - 62C05
+  - 62C10
+sources:
+- title: A Bayes risk determined by a forecast with nonparallel fibers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-bayes-risk-nonlinear-fibers
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/bayes-risk-nonlinear-fibers
+  relationship: formalizes
+- title: Rafael Frongillo and Ian A. Kash
+  location: https://arxiv.org/abs/1506.07212v2
+  relationship: background
+  note: Rafael Frongillo and Ian A. Kash (Bayes-risk conjecture in the discussion, later §6 of the
+    Biometrika version)
+status:
+  scope: All assertions of the manuscript’s counterexample to the proposed linear characterization
+    of Bayes-risk factorization, including the exact one-observation identification dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The finite outcome expectation uses the three displayed simplex probabilities and the
+    remaining mass. Admissible reports have both coordinates positive. The expected score attains
+    minus the square of the second truthful coordinate exactly at truth. Two affine expectation equations
+    identify the report. Equal increments of two explicit pairs of interior laws distinguish the fibers
+    from those of every affine expectation vector. A two-dimensional slice through a fixed law supplies
+    a nonzero perturbation annihilating any proposed scalar identification equation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Truth belongs to the admissible action domain
+    lean: NonlinearBayes.admissible_truth
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: Both coordinates of the truthful report are strictly positive on the open simplex.
+  - source: Strict elicitation and factorization of the Bayes risk
+    lean: NonlinearBayes.strict_elicitation
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: The expected loss is at least the report link at truth, with equality exactly at the truthful
+      report.
+  - source: Two identifying equations
+    lean: NonlinearBayes.identification
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: The two one-observation scores have zero expectations simultaneously exactly at the truthful
+      report.
+  - source: Nonconstant Bayes risk
+    lean: NonlinearBayes.risk_nonconstant
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: Two interior four-outcome laws have distinct optimal expected losses.
+  - source: Nonparallel fibers
+    lean: NonlinearBayes.no_linear_relabelling
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: For every family of outcome features, its vector of expectations has a different fiber equivalence
+      relation from the forecast.
+  - source: Sharp identification dimension
+    lean: NonlinearBayes.no_scalar_intermediate
+    module: SolvedProblems.NonlinearBayesRisk
+    status: proved
+    note: For every intermediate report space, a property identified by a single scalar expectation
+      equation cannot map to this forecast on the entire simplex interior.
