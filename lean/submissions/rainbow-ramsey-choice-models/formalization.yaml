@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Rainbow Ramsey witnesses and the Boolean prime ideal theorem
+  description: A single explicit finite-support model distinguishes two restrictions on bounded pair
+    colorings. Disjoint equal-colored edges can obstruct every infinite supported rainbow set, while
+    every supported two-bounded coloring whose collisions meet in one vertex has an infinite supported
+    rainbow set.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05D10
+sources:
+- title: Rainbow Ramsey witnesses and the Boolean prime ideal theorem
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-rainbow-ramsey-choice-models
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/rainbow-ramsey-choice-models
+  relationship: formalizes
+- title: Amitayu Banerjee, Alexa Gopaulsingh and Zalán Molnár
+  location: https://arxiv.org/abs/2401.02215
+  relationship: background
+  note: Amitayu Banerjee, Alexa Gopaulsingh and Zalán Molnár (Q8.2). Brinda Venkataramani (2026, Q7.15
+    and Q8.4).
+status:
+  scope: An affirmative answer to the independent restricted-finiteness-class question (Venkataramani,
+    Question 8.4), in a concrete permutation interpretation, at arity and multiplicity two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Atoms are countably many five-point blocks. On a block over F₅, match {a,b} with {2a−b,2b−a}.
+    Each edge has at most one mate and the mates are disjoint. The full matching-preserving group
+    acts with finite point supports. Every infinite supported subset contains a fresh whole block,
+    hence a bad disjoint pair. On the complement of the finitely many blocks touched by a coloring
+    support, matching-preserving block reflections interchange any two chosen endpoints. An incident
+    collision with a unique mate cannot survive that interchange. Colors may have arbitrary codomain
+    and only equality of colors requires support.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Two restricted rainbow finiteness classes differ
+    lean: RainbowPentagons.distinct_classes
+    module: SolvedProblems.RainbowPentagons
+    status: proved
+    note: On the same infinite supported carrier there is a two-bounded disjoint-collision obstruction,
+      whereas every supported two-bounded coloring whose collisions meet in one point has an infinite
+      supported rainbow subset.
+  - source: Explicit negative coloring
+    lean: RainbowPentagons.disjoint_obstruction
+    module: SolvedProblems.RainbowPentagons
+    status: proved
+    note: Every infinite finitely supported subset contains two different equal-colored edges for
+      the explicit pentagon matching.
+  - source: Uniform positive property
+    lean: RainbowPentagons.meet_one_rainbow
+    module: SolvedProblems.RainbowPentagons
+    status: proved
+    note: Every supported two-bounded edge coloring, with arbitrary color set, whose distinct same-colored
+      edges intersect in one vertex is rainbow on an infinite finitely supported subset.

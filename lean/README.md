@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**161 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 537 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**162 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 540 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **161 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 31, 7 have partial proofs and 24 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **162 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 30, 7 have partial proofs and 23 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 140 to 160 added 66 checked declarations across 20 manuscripts in 21 comparison packages. [Changes since the 140-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/c03fcadcca61333354234c7594943322e96beacd...d004a6305d2e4df18ef93455dbd3f61251abae12)
 
@@ -21,6 +21,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Distinct finiteness classes for incident and disjoint rainbow collisions](../results/set-theory/rainbow-ramsey-choice-models/) | [Main theorem](SolvedProblems/RainbowPentagons.lean) | A single explicit finite-support model distinguishes two restrictions on bounded pair colorings. Disjoint equal-colored edges can obstruct every infinite supported rainbow set, while every supported two-bounded coloring whose collisions meet in one vertex has an infinite supported rainbow set. [Statement](Statements/RainbowPentagons.lean) | The reverse separation, the complete intersection-size hierarchy, the arity and multiplicity hierarchies, BPI, and the transfer of the witnesses to pure ZF remain outside these targets. |
 | [The logical limit law for uniformly labelled compositions](../results/finite-model-theory/labeled-composition-limit-law/) | [Main theorem](SolvedProblems/LabelledCompositionLaw.lean) | For every monadic second-order sentence about block equivalence and block precedence, the fraction of ordered partitions of Fin n satisfying the sentence converges to a value in [0,1]. This includes every first-order sentence and answers Braunfeld–Kukla Question 5.1. [Statement](Statements/LabelledCompositionLaw.lean) | The manuscript additionally gives an exponential rate, characterizes the complete probability spectrum as values of rational functions at log 2, and gives algorithms for computing and comparing limits. These refinements are outside this result. |
 | [The limiting covariance rank for random Gaussian attention heads](../results/learning-theory/gaussian-attention-limit-rank/) | [Main theorem](SolvedProblems/GaussianCovarianceRank.lean) | For both Gaussian attention equations, almost every value matrix gives every convergent forward trajectory image exactly ker R and rank d−rank R, starting from any positive definite covariance. With a value matrix drawn from any distribution having a density and a key of rank floor(d/2), the limiting rank is almost surely ceil(d/2). For arbitrary value matrices, every finite accumulation covariance has rank at least d−rank R. [Statement](Statements/GaussianCovarianceRank.lean) | The stronger manuscript dichotomy for bounded maximal trajectories, its finite-time continuation and escape alternatives, and its universal convergence condition on the spectrum are outside these targets. |
 | [Additional smooth conservation laws in rectangular deep linear networks](../results/learning-theory/deep-linear-balance-completeness/) | [Main theorem](SolvedProblems/DeepLinearBalances.lean) | For every hidden width h ≥ 2, the scalar-input/output network of widths (1,h,h,1) has h²+2h−1 independent smooth local first integrals at every regular weight. This exceeds the number of independent scalar entries in its two symmetric balance matrices by h−1. On an explicit principal Zariski open dense set no differentiable local postprocessing of the balances can recover the constructed family. [Statement](Statements/DeepLinearBalances.lean) | The manuscript’s separate positive classification of all local laws for generic square matrices of arbitrary depth is unformalized. |
@@ -202,7 +203,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 178 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 179 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -214,4 +215,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 177 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 178 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
