@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: Logical limit laws and their probability spectrum for labeled compositions
+  description: For every monadic second-order sentence about block equivalence and block precedence,
+    the fraction of ordered partitions of Fin n satisfying the sentence converges to a value in [0,1].
+    This includes every first-order sentence and answers Braunfeld–Kukla Question 5.1.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03C13
+  - 05A18
+sources:
+- title: Logical limit laws and their probability spectrum for labeled compositions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-labeled-composition-limit-law
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/labeled-composition-limit-law
+  relationship: formalizes
+- title: Samuel Braunfeld and Matthew Kukla
+  location: https://arxiv.org/abs/2111.06307v1
+  relationship: background
+  note: Samuel Braunfeld and Matthew Kukla (Q5.1)
+status:
+  scope: The full logical convergence question in the original conjecture, proved for the manuscript’s
+    larger monadic second-order language. Equality, block equivalence, strict block precedence, element-set
+    membership, and quantifiers over individual labels and arbitrary sets are built into the semantics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Sampling counts all ordered partitions of the labelled vertex set exactly once through
+    successive nonempty subsets and the canonical increasing labelling of each complement. Actual
+    point and subset quantifiers are translated into a finite machine on clipped block multiplicities.
+    The enumeration proves the exact binomial first-block recurrence for accepting labelled compositions.
+    Normalizing by (log 2)^n/n! gives a positive weight at every block size and total weight one.
+    A compactness and maximum-principle argument for the resulting renewal recurrence proves convergence,
+    and a uniform positive denominator bound transfers the result to the original probability.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Braunfeld–Kukla Question 5.1; main logical limit law
+    lean: LabelledCompositions.labelled_limit
+    module: SolvedProblems.LabelledCompositionLaw
+    status: proved
+    note: Every closed monadic second-order sentence over equality, block equivalence and block precedence
+      has a limiting satisfaction probability under uniform sampling from all labelled compositions.

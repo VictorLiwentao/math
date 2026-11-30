@@ -214,6 +214,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [multiweighted-partition-polynomials](multiweighted-partition-polynomials/comparator.json) | 3 | 12,539 | `36bf6634044bf93088eb1a0d1ace8c8ba525a6cbbaa86d0a2f70f8361b443253` |
 | [deep-linear-balance-completeness](deep-linear-balance-completeness/comparator.json) | 6 | 42,450 | `7af31c0fdf2b52ba235a6853103e31a36469e5470a90d6b43cc62291e042ab3a` |
 | [gaussian-attention-limit-rank](gaussian-attention-limit-rank/comparator.json) | 3 | 40,455 | `908948405510934b7299d70dc77b542e075a16dc8c4e2125e54df1d1b1304c8d` |
+| [labeled-composition-limit-law](labeled-composition-limit-law/comparator.json) | 1 | 21,319 | `2ef385828d1587491b2a84ee2b651aa7b9fdbe75e90a6eda5d1f4bc5ede89cd8` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
