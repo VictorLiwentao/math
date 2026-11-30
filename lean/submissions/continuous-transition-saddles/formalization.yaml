@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: Continuous onset can coexist with other stationary attention states
+  description: A smooth positive-semidefinite centered zonal kernel on the circle has a continuous
+    global transition and a nonuniform stationary Gibbs density strictly between one half of its critical
+    coupling and that coupling.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - cs.LG
+  msc2020:
+  - 49K30
+  - 42A16
+sources:
+- title: Continuous onset can coexist with other stationary attention states
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-continuous-transition-saddles
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/continuous-transition-saddles
+  relationship: formalizes
+- title: Kyunghoo Mun and Matthew Rosenzweig
+  location: https://arxiv.org/abs/2606.05140
+  relationship: background
+  note: Kyunghoo Mun and Matthew Rosenzweig (Remark 2.4)
+status:
+  scope: The counterexample to Mun and Rosenzweig’s Remark 2.4 for general kernels. The three-frequency
+    trigonometric polynomial has a global minimizer at every positive coupling. The uniform law uniquely
+    minimizes through the critical coupling, some density has strictly smaller free energy above it,
+    and continuous representatives of every sequence of minimizing densities converge uniformly to
+    one as its couplings approach criticality. The lower-coupling stationary density is a distinct
+    solution of the actual normalized Gibbs equation. For every real r<1 the kernel can be chosen
+    with Ks>r Kc.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The domain is the real angle circle with its Haar probability measure, and admissible
+    laws are nonnegative normalized densities of finite entropy. The interaction is the double integral
+    of W(x−y), where W=o cos(θ)+cos(4θ)+(3/4) cos(8θ). The proof verifies smoothness, zonality, symmetry
+    and positive semidefiniteness. A four-dimensional auxiliary free energy has a strict local well
+    which persists away from its global transition. Completing the square and the Gibbs entropy inequality
+    transfer that well to a nonuniform stationary density. A four-point rotation bound, a first-harmonic
+    trial, and compactness of Gibbs parameters establish continuous onset.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Counterexample inside the conjectured uniqueness interval
+    lean: StationaryCircle.saddle_counterexample
+    module: SolvedProblems.SaddleTransition
+    status: proved
+    note: For a suitable positive first-harmonic coefficient, a continuous transition occurs at Kc>0,
+      yet a nonuniform stationary Gibbs density exists at some coupling Ks with Kc/2<Ks<Kc.
+  - source: Admissibility of the three-frequency interaction
+    lean: StationaryCircle.kernel_hypotheses
+    module: SolvedProblems.SaddleTransition
+    status: proved
+    note: For every positive first-harmonic coefficient the periodic kernel is smooth, centered, even
+      and zonal, and every finite kernel Gram matrix is positive semidefinite.
+  - source: Primal free-energy interaction
+    lean: StationaryCircle.interaction
+    module: SolvedProblems.SaddleTransition
+    status: proved
+    note: For every admissible density the explicit quadratic Fourier interaction equals the Haar
+      double integral of W(x−y)p(x)p(y).
+  - source: Gibbs convolution
+    lean: StationaryCircle.convolution
+    module: SolvedProblems.SaddleTransition
+    status: proved
+    note: The finite harmonic potential in the Gibbs stationarity equation equals convolution against
+      W(x−y) pointwise.
+  - source: Arbitrarily near-critical stationary counterexamples
+    lean: StationaryCircle.saddle_nearcritical
+    module: SolvedProblems.SaddleTransition
+    status: proved
+    note: For every r<1 there is such a kernel and a nonuniform stationary density with r Kc<Ks<Kc
+      as well as Kc/2<Ks.
