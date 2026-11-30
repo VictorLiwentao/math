@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: A six-point counterexample to the small-scale diversity conjecture for curvature measures
+  description: On the shortest-path metric of K₃,₃ the unique constant-distance-potential probability
+    is uniform, and no sequence of order-two diversity-maximizing probabilities at positive scales
+    tending to zero converges to it. The complete order-two transition holds on every balanced complete
+    multipartite graph with at least two parts and at least three vertices per part.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 51F99
+  - 05C12
+sources:
+- title: A six-point counterexample to the small-scale diversity conjecture for curvature measures
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-curvature-diversity-limit
+  location: https://github.com/VictorLiwentao/solved-problems/tree/92327bba1fba5d778ffa820801faca2317bf47ad/results/graph-theory/curvature-diversity-limit
+  relationship: formalizes
+- title: Emily Roff and Simon Willerton
+  location: https://arxiv.org/abs/2607.05349v2
+  relationship: background
+  note: Emily Roff and Simon Willerton (Remark 5.14, added in v2 on November 4)
+status:
+  scope: The finite counterexample to the Roff–Willerton conjecture and the three-regime classification
+    of exponential-kernel energy minimizers, including all mixtures at the critical scale.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Distances are Mathlib shortest-path distances in the explicitly defined simple graph.
+    Probability weights are nonnegative and sum to one. The scale is t>0 and q=exp(-t), so the order-two
+    energy uses the exponential of the negative scaled distance. Minimizing this energy is equivalent
+    to maximizing its positive reciprocal. At the transition, RowUniform means precisely a probability
+    constant within each part. Coordinatewise convergence agrees with weak convergence on this finite
+    space.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Unique curvature probability
+    lean: MultipartiteCurvature.curvature_iff
+    module: SolvedProblems.MultipartiteCurvature
+    status: proved
+    note: Constant distance potential on the entire graph characterizes the uniform probability.
+  - source: Complete order-two transition
+    lean: MultipartiteCurvature.phase_diagram
+    module: SolvedProblems.MultipartiteCurvature
+    status: proved
+    note: Below log(m−1) exactly the uniform probabilities on single parts minimize energy. At equality
+      every mixture does, and above the threshold only the globally uniform measure does.
+  - source: Six-point counterexample
+    lean: MultipartiteCurvature.six_point_counterexample
+    module: SolvedProblems.MultipartiteCurvature
+    status: proved
+    note: Along any sequence of positive scales tending to zero, energy-minimizing laws on K₃,₃ cannot
+      converge to its unique curvature probability.
+  - source: Exponential similarity kernel
+    lean: MultipartiteCurvature.exponential_kernel
+    module: SolvedProblems.MultipartiteCurvature
+    status: proved
+    note: The kernel power used by the transition theorem is exp(−t times graph distance).

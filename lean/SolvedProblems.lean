@@ -205,3 +205,4 @@ public import SolvedProblems.SaddleTransition
 public import SolvedProblems.BlockGraphForestInequalities
 public import SolvedProblems.PendantParity
 public import SolvedProblems.MonotoneFlipWord
+public import SolvedProblems.MultipartiteCurvature
