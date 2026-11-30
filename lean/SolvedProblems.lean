@@ -211,3 +211,4 @@ public import SolvedProblems.TwistedGrahamThree
 public import SolvedProblems.NonseparableForecast
 public import SolvedProblems.NonlinearBayesRisk
 public import SolvedProblems.LocalDominationSharpBounds
+public import SolvedProblems.AtomicSimplicialInversion

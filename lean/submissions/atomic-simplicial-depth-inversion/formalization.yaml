@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Recovering every purely atomic law from simplicial depth by slicing
+  description: For every finite dimension and every positive sample size, the probability that the
+    closed convex hull of independent draws covers each query point determines any countably supported
+    Borel probability law.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 60B05
+sources:
+- title: Recovering every purely atomic law from simplicial depth by slicing
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-atomic-simplicial-depth-inversion
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/mathematical-statistics/atomic-simplicial-depth-inversion
+  relationship: formalizes
+- title: Petra Laketa and Stanislav Nagy
+  location: https://doi.org/10.1002/sam.11618
+  relationship: background
+  note: Petra Laketa and Stanislav Nagy (characterization and reconstruction of atomic distributions;
+    GeMS Problem 25)
+status:
+  scope: The full identification theorem, including ordinary simplicial depth with d+1 points, infinite
+    countable supports and lower-dimensional sample hulls.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The depth uses the actual product measure on all ordered tuples of points in Euclidean
+    coordinates. Restriction to any countable full-measure support preserves that ambient coverage.
+    The jump in interval coverage from the left recovers the mass of copies with least endpoint at
+    a specified point. Slicing the random compact convex set one coordinate at a time recovers its
+    nonempty-hit probability. Applying this to its intersection with each closed halfspace and factoring
+    the independent avoidance event recovers each projected distribution. Uniqueness of characteristic
+    functions gives equality of the Borel measures.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Identification of countably supported laws by simplicial depth
+    lean: AtomicSimplicial.atomic_identification
+    module: SolvedProblems.AtomicSimplicialInversion
+    status: proved
+    note: Equality of the entire closed convex hull coverage function for k iid draws implies equality
+      of the unknown countably supported Borel laws for every k>0 and dimension d.
+  - source: Recovery of the probability that a random compact convex set is nonempty
+    lean: AtomicSimplicial.convex_hit
+    module: SolvedProblems.AtomicSimplicialInversion
+    status: proved
+    note: Equal one-point coverage functions of countably supported random compact convex sets imply
+      equal nonempty-hit probabilities in every finite dimension.
+  - source: Left endpoints of interval sections
+    lean: AtomicSimplicial.slice_start_mass
+    module: SolvedProblems.AtomicSimplicialInversion
+    status: proved
+    note: Pointwise equality of interval coverage functions for two countable random sets with compact
+      convex real sections implies equality of their masses of sections starting at each endpoint.
