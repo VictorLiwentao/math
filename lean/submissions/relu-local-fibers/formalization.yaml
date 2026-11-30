@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Finite determination of generic local ReLU realization fibers
+  description: For any finite feedforward vector-valued ReLU network, a dense open full-Lebesgue-measure
+    set of parameters admits neighborhoods on which equality on a finite fixed input batch is equivalent
+    to equality on the entire input space.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.AG
+  msc2020:
+  - 68T07
+  - 14P10
+sources:
+- title: Finite determination of generic local ReLU realization fibers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-local-fibers
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-local-fibers
+  relationship: formalizes
+- title: J. Elisenda Grigsby, Kathryn Lindsey and David Rolnick
+  location: https://proceedings.mlr.press/v202/grigsby23a.html
+  relationship: background
+  note: J. Elisenda Grigsby, Kathryn Lindsey and David Rolnick (Section 2, functional-dimension conjecture
+    and Lemma F.6)
+status:
+  scope: The finite-determination assertion of the main theorem in arbitrary finite dimensions and
+    depths, including affine and ReLU outputs. The good locus is an explicit form of semialgebraic
+    set, the complement of the zero loci of finitely many nonzero parameter polynomials.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The syntax includes polynomial-parameter affine input forms, sums, multiplication by
+    parameter polynomials, and ReLU. Ordinary fully connected layers with independent weights and
+    biases are obtained by choosing separate coordinate polynomials. Vector outputs have a common
+    neighborhood and a single finite batch. Resolving the gates gives finitely many candidate affine
+    pieces. At generic parameters the feasible strict orders of their values persist. A finite set
+    of interpolation inputs recovers each active piece; continuity on each convex chamber of the active
+    pieces then propagates equality to all inputs, including boundaries. No genericity of the realized
+    functions or assumption about the dimension or connectedness of parameter fibers is required.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Finite determination of vector-valued ReLU realization fibers
+    lean: LocalFiber.generic_local_batch
+    module: SolvedProblems.GenericLocalReluFibers
+    status: proved
+    note: For every fixed finite architecture and every good parameter there are an open neighborhood
+      V and a finite batch Z such that every two parameters in V give identical outputs on Z exactly
+      when their realizations agree everywhere.
+  - source: Finite determination for continuous affine selections
+    lean: LocalFiber.finite_selection
+    module: SolvedProblems.GenericLocalReluFibers
+    status: proved
+    note: A continuous function of the parameters and input that always takes its value from a fixed
+      finite list of parameter-polynomial affine forms admits the same local finite test generically.
