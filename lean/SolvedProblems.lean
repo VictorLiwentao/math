@@ -208,3 +208,4 @@ public import SolvedProblems.MonotoneFlipWord
 public import SolvedProblems.MultipartiteCurvature
 public import SolvedProblems.FiniteAlphabetReports
 public import SolvedProblems.TwistedGrahamThree
+public import SolvedProblems.NonseparableForecast

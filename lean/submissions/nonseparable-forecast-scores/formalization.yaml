@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: A totally nonseparable forecast score outside ratios of expectations
+  description: On an explicit open convex domain of positive three-outcome laws, a smooth two-coordinate
+    forecast has individually elicitable coordinates and a strictly proper smooth polynomial joint
+    score. That score is nonseparable on every open subset, and the first forecast coordinate cannot
+    be an invertible link of a ratio of expectations.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.ML
+  - cs.LG
+  msc2020:
+  - 62C05
+  - 91B06
+sources:
+- title: A totally nonseparable forecast score outside ratios of expectations
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-nonseparable-forecast-scores
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/nonseparable-forecast-scores
+  relationship: formalizes
+- title: Rafael Frongillo and Ian A. Kash
+  location: https://proceedings.mlr.press/v40/Frongillo15.html
+  relationship: background
+  note: Rafael Frongillo and Ian A. Kash (Conjecture 14)
+status:
+  scope: The full three-outcome counterexample to the necessity assertion in Frongillo and Kash’s
+    Conjecture 14.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The probability coordinates are p₁,p₂ with p₃=1−p₁−p₂, and the report coordinates r,s
+    lie in (0,1/4)². The polynomial map (r,s)↦(r+sr²,s) and explicit square-root inverse are smooth
+    on their stated domains. Single-coordinate and joint regrets are strictly positive off truth.
+    A strictly negative mixed rectangular difference for outcome three excludes even nonsmooth additive
+    decompositions on any nonempty open report subset. Any ratio of expectations with nonzero denominator
+    is treated, and every injective scalar link is excluded, including invertible links.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Three-outcome distribution domain
+    lean: NonseparableForecast.prob_law
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: All three probabilities are positive throughout the specified law domain.
+  - source: Report and law domains
+    lean: NonseparableForecast.law_mem
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: Every admissible report gives an admissible three-outcome distribution.
+  - source: Invertibility on reports
+    lean: NonseparableForecast.truth_law
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: The forecast of the law parametrized by an admissible report is that report.
+  - source: Invertibility on distributions
+    lean: NonseparableForecast.law_truth
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: The explicit truthful forecast lies in the open rectangle and gives back the initial law.
+  - source: Domain regularity
+    lean: NonseparableForecast.smooth_domains
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: Both domains are open and convex, the inverse parameterization is smooth, and the forecast
+      is smooth throughout its distribution domain.
+  - source: Strict properness
+    lean: NonseparableForecast.proper_scores
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: The two scalar scores each strictly elicit their forecast coordinate and the polynomial
+      joint score strictly elicits the pair.
+  - source: Total nonseparability
+    lean: NonseparableForecast.nowhere_separable
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: Even for outcome three, no additive decomposition in the two report coordinates exists on
+      a nonempty open subset of the rectangle.
+  - source: Obstruction to expectation ratios
+    lean: NonseparableForecast.no_ratio
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: No injective function of a ratio of actual single-outcome expectations with a nowhere-zero
+      denominator equals the first forecast coordinate.
+  - source: Smoothness of all three scores
+    lean: NonseparableForecast.smooth_scores
+    module: SolvedProblems.NonseparableForecast
+    status: proved
+    note: For each outcome, each scalar score and the joint score are smooth in their report.

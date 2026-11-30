@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**175 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 591 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**176 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 600 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [A totally nonseparable forecast score outside ratios of expectations](../results/learning-theory/nonseparable-forecast-scores/) | [Main theorem](SolvedProblems/NonseparableForecast.lean) | On an explicit open convex domain of positive three-outcome laws, a smooth two-coordinate forecast has individually elicitable coordinates and a strictly proper smooth polynomial joint score. That score is nonseparable on every open subset, and the first forecast coordinate cannot be an invertible link of a ratio of expectations. [Statement](Statements/NonseparableForecast.lean) | The optional four-outcome extension obtained by splitting the third outcome is not separately packaged. |
 | [Which polygonal numbers admit twisted Graham partitions?](../results/number-theory/twisted-polygonal-partitions/) | [Main theorem](SolvedProblems/TwistedGrahamThree.lean) | The unrestricted eventual-existence proposal fails at polygon size 13 and prime 3. For every polygon size at prime 3, the admissible weights satisfy the stated congruence, and every such weight at least 1+16m²3⁵ has a partition. [Statement](Statements/TwistedGrahamThree.lean) | The uniform classification and effective converse for odd primes other than three remain outside this package. |
 | [The unrestricted multi-observation elicitation frontier on finite alphabets](../results/learning-theory/two-observation-report-encoding/) | [Main theorem](SolvedProblems/FiniteAlphabetReports.lean) | A bounded Borel scalar score on two independent draws strictly identifies and elicits one real code for the whole finite probability simplex. For every integer k ≥ 2 and n ≥ 3 letters the unrestricted power-norm frontier has endpoints (1,2) and (n−1,1). [Statement](Statements/FiniteAlphabetReports.lean) | The smooth-intermediate frontier is a separate question in the source manuscript. |
 | [A six-point counterexample to the small-scale diversity conjecture for curvature measures](../results/graph-theory/curvature-diversity-limit/) | [Main theorem](SolvedProblems/MultipartiteCurvature.lean) | On the shortest-path metric of K₃,₃ the unique constant-distance-potential probability is uniform, and no sequence of order-two diversity-maximizing probabilities at positive scales tending to zero converges to it. The complete order-two transition holds on every balanced complete multipartite graph with at least two parts and at least three vertices per part. [Statement](Statements/MultipartiteCurvature.lean) | The simultaneous-maximizer assertion for all diversity orders and the separate compact negative-type theorem remain outside this package. |
@@ -216,7 +217,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 192 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 193 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -228,4 +229,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 191 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 192 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
