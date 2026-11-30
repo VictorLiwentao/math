@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: A word formula for the flip number of a monotone factorization
+  description: For every monotone word of transpositions with larger endpoint odd, the graph flip
+    number equals the sum of parity tests on maxima of the first k two-step iterates at each prefix.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A05
+  - 05C70
+sources:
+- title: A word formula for the flip number of a monotone factorization
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-monotone-factorization-flip-number
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/algebraic-combinatorics/monotone-factorization-flip-number
+  relationship: formalizes
+- title: Xavier Coulter and Norman Do
+  location: https://arxiv.org/abs/2506.04002
+  relationship: background
+  note: Xavier Coulter and Norman Do (Remark 4.10)
+status:
+  scope: The full flip-statistic theorem for all pair counts and all legal finite words, including
+    the empty word and repeated transpositions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Vertices are one-based labels encoded by a pair index and a parity bit. The word is
+    stored in reverse order to undo its last edge first. The graph statistic uses walks in the two
+    matchings to compute charges relative to the largest label in each component, independently of
+    the explicit prefix formula. The proof shows that each two-step orbit visits at most one vertex
+    of each standard pair, and that the larger transposition endpoint has negative charge. Pairs above
+    the active indices remain fixed.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Direct formula for Coulter and Do’s graph flip number
+    lean: MonotoneFlip.monotone_flip_formula
+    module: SolvedProblems.MonotoneFlipWord
+    status: proved
+    note: For every monotone transposition word, the recursively counted graph edges of differing
+      charge equal the sum of indicators for an even maximum of the bounded prefix-permutation orbit.
+  - source: Charge in a matching component
+    lean: MonotoneFlip.Matching.positive_iff_even
+    module: SolvedProblems.MonotoneFlipWord
+    status: proved
+    note: For every fixed-point-free involution, the parity of the largest label among the first k
+      two-step iterates detects the color of a vertex relative to the component maximum.

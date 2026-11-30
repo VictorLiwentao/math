@@ -225,6 +225,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [continuous-transition-saddles](continuous-transition-saddles/comparator.json) | 5 | 37,011 | `781a7776f078e405f40ae946062a6df3cce40951e157151c92b3f97e7772c637` |
 | [three-gaps-in-graph-limit-laws](three-gaps-in-graph-limit-laws/comparator.json) | 4 | 45,516 | `a2e0a97d2657481c30e81e1aa66cfba646e4b6cc5a5b566673e5ede175b0f93a` |
 | [pendant-distance-parity](pendant-distance-parity/comparator.json) | 2 | 6,402 | `c5d291dc7b9885c4a9cad4ae9e15eb586a0283de0a48f39951c5c41c621c5fb1` |
+| [monotone-factorization-flip-number](monotone-factorization-flip-number/comparator.json) | 2 | 7,054 | `06053758830132baeb5591d1cbe650edc23b2c993659eeb57fccf0a6294b01e7` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
