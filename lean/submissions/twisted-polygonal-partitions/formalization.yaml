@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: Which polygonal numbers admit twisted Graham partitions?
+  description: The unrestricted eventual-existence proposal fails at polygon size 13 and prime 3.
+    For every polygon size at prime 3, the admissible weights satisfy the stated congruence, and every
+    such weight at least 1+16m²3⁵ has a partition.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11P81
+  - 11D68
+sources:
+- title: Which polygonal numbers admit twisted Graham partitions?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-twisted-polygonal-partitions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/85062cae3158b053acc7b7dd46acefbc69d9a4df/results/number-theory/twisted-polygonal-partitions
+  relationship: formalizes
+- title: Byungchan Kim, Ji Young Kim, Chong Gyu Lee, Sang June Lee, Poo-Sung Park and Yoon Kyung Park
+  location: https://doi.org/10.1515/math-2023-0134
+  relationship: background
+  note: Byungchan Kim, Ji Young Kim, Chong Gyu Lee, Sang June Lee, Poo-Sung Park and Yoon Kyung Park
+    (§4, eventual nonemptiness and an effective bound)
+status:
+  scope: The negative answer to the original unrestricted-existence question and the complete prime-three
+    row of the manuscript’s classification, including its uniform effective bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A witness is a list of positive indices with repetitions. The weight sums k+(m−2) binom(k,2)
+    and the rational mass sums Mathlib’s Legendre symbols divided by the indices. The modulus is 9
+    when m is 4 modulo 9, 3 when m is 1 or 7 modulo 9, and 1 otherwise. Necessity clears only denominators
+    coprime to 3. The constructive sufficiency proof appends blocks with exactly zero signed reciprocal
+    mass.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Failure of unrestricted eventual existence
+    lean: TwistedGraham.counterexample
+    module: SolvedProblems.TwistedGrahamThree
+    status: proved
+    note: At polygon size 13 and prime 3 there is no threshold above which every integer has an admissible
+      partition.
+  - source: Effective classification at the prime three
+    lean: TwistedGraham.classification_three
+    module: SolvedProblems.TwistedGrahamThree
+    status: proved
+    note: For every m at least three and n at least 1+16m²3⁵, an admissible partition exists exactly
+      when n is 1 modulo the manuscript’s modulus.
+  - source: Necessary congruence at every size
+    lean: TwistedGraham.necessary
+    module: SolvedProblems.TwistedGrahamThree
+    status: proved
+    note: Every admissible weight at prime three is congruent to 1 modulo the indicated modulus, including
+      below the effective cutoff.
+  - source: The thirteen-gonal obstruction
+    lean: TwistedGraham.thirteen_obstruction
+    module: SolvedProblems.TwistedGrahamThree
+    status: proved
+    note: Every admissible thirteen-gonal weight at prime three is 1 modulo 9.

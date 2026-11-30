@@ -228,6 +228,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [monotone-factorization-flip-number](monotone-factorization-flip-number/comparator.json) | 2 | 7,054 | `06053758830132baeb5591d1cbe650edc23b2c993659eeb57fccf0a6294b01e7` |
 | [curvature-diversity-limit](curvature-diversity-limit/comparator.json) | 4 | 16,080 | `5d94d8ae062fb87970367a02197afa201320e12569ac586f6cd36d9caa854f43` |
 | [two-observation-report-encoding](two-observation-report-encoding/comparator.json) | 4 | 29,236 | `f959d586f1a8ac8c6cf0498075d741000cfceb61e976124ad475c9bb379b0bb5` |
+| [twisted-polygonal-partitions](twisted-polygonal-partitions/comparator.json) | 4 | 27,651 | `4e28c7dbc8e63717d50b251ce729ed229f487d2939cdb14cd27afdf27c14a4c5` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
