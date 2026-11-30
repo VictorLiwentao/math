@@ -231,6 +231,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [twisted-polygonal-partitions](twisted-polygonal-partitions/comparator.json) | 4 | 27,651 | `4e28c7dbc8e63717d50b251ce729ed229f487d2939cdb14cd27afdf27c14a4c5` |
 | [nonseparable-forecast-scores](nonseparable-forecast-scores/comparator.json) | 9 | 27,367 | `617f5150d31d5d24d1ce7f94fa5f0fd77b5a844f5ec0c423c10d783b5790cec3` |
 | [bayes-risk-nonlinear-fibers](bayes-risk-nonlinear-fibers/comparator.json) | 6 | 10,846 | `389e5ee6ec55cb10d71f7979546ba5fa12558160b46de314b0315a7ac58ec83f` |
+| [local-independent-domination](local-independent-domination/comparator.json) | 9 | 13,681 | `803120e589edecce125702720b2138ba9014119b53fee0aa3b03c323c5fe430f` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

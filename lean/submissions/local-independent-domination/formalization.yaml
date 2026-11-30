@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: Two local bounds for independent domination
+  description: For every connected finite simple graph of order at least four, both Graffiti.pc 421b
+    and 421c bound the independent-domination number by an explicit multiple of the domination number.
+    The two factors use edge-neighborhood unions and the closed neighborhood of the centers of maximum
+    local independence, respectively. For the clique with private leaves, the ratio of independent
+    domination to the product of domination and the edge parameter tends to one half.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C35
+sources:
+- title: Two local bounds for independent domination
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-local-independent-domination
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/local-independent-domination
+  relationship: formalizes
+- title: Ermelinda DeLaViña’s Graffiti.pc
+  location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  relationship: background
+  note: Ermelinda DeLaViña’s Graffiti.pc (December 2010, entries 421b and 421c)
+status:
+  scope: Both conjectures 421b and 421c for all finite connected simple graphs on at least four vertices,
+    and sharpness of the leading coefficient 1/2 in 421b.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both minimum cardinalities are defined over finite vertex sets. The edge parameter
+    takes the maximum cardinality of the union of two open neighborhoods at an actual edge. Local
+    independence maximizes the cardinality of independent subsets contained in each open neighborhood,
+    and the second multiplier counts the closed neighborhood of all maximizing vertices. Connectedness
+    and the original order restriction are explicit. Greedy selection and the extremal center case
+    are proved without algorithmic hypotheses. The private-leaf clique construction is an actual finite
+    simple graph. Its two minimum sizes and edge-neighborhood maximum are calculated exactly, and
+    the limiting coefficient is proved in the real-number topology.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Graffiti.pc 421b
+    lean: LocalDomination.edge_bound
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: The independent-domination number is at most (floor(b/2)-1) times the domination number,
+      where b is the maximum neighborhood-union size at an edge.
+  - source: Graffiti.pc 421c
+    lean: LocalDomination.center_bound
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: The independent-domination number is at most (|W|-3) times the domination number, where
+      W is the closed neighborhood of the vertices maximizing local independence.
+  - source: Symmetry of the clique family
+    lean: LocalDomination.CliqueFamily.flip_edge
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: Adjacency in each private-leaf clique graph is symmetric.
+  - source: Simplicity of the clique family
+    lean: LocalDomination.CliqueFamily.no_loop
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: Adjacency in each private-leaf clique graph excludes all loops.
+  - source: Connectivity of the clique family
+    lean: LocalDomination.CliqueFamily.connected
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: Every private-leaf clique graph with at least two centers is connected.
+  - source: Domination in the clique family
+    lean: LocalDomination.CliqueFamily.dom_formula
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: With s≥2 leaves at each of t centers the domination number is t.
+  - source: Independent domination in the clique family
+    lean: LocalDomination.CliqueFamily.indep_formula
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: With t,s≥2 the independent-domination number is (t−1)s+1.
+  - source: Edge-neighborhood maximum in the clique family
+    lean: LocalDomination.CliqueFamily.edge_formula
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: With t≥2 the maximum size of the two open neighborhoods at an edge is t+2s.
+  - source: Sharp leading coefficient in 421b
+    lean: LocalDomination.CliqueFamily.sharp_coefficient
+    module: SolvedProblems.LocalDominationSharpBounds
+    status: proved
+    note: For the clique family with t=n+2 and t² leaves per center, the ratio i/(b γ) tends to 1/2.

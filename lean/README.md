@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**177 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 606 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**178 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 615 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Two local bounds for independent domination](../results/graph-theory/local-independent-domination/) | [Main theorem](SolvedProblems/LocalDominationSharpBounds.lean) | For every connected finite simple graph of order at least four, both Graffiti.pc 421b and 421c bound the independent-domination number by an explicit multiple of the domination number. The two factors use edge-neighborhood unions and the closed neighborhood of the centers of maximum local independence, respectively. For the clique with private leaves, the ratio of independent domination to the product of domination and the edge parameter tends to one half. [Statement](Statements/LocalDominationSharpBounds.lean) | Both catalogue conjectures and the asymptotic sharpness example are proved. |
 | [A Bayes risk determined by a forecast with nonparallel fibers](../results/learning-theory/bayes-risk-nonlinear-fibers/) | [Main theorem](SolvedProblems/NonlinearBayesRisk.lean) | On all interior four-outcome laws a two-dimensional identifiable forecast is strictly elicited by an explicit loss whose nonconstant Bayes risk depends only on its report. No scalar identifiable intermediate recovers it, and no invertibly relabelled vector of expectations has its fibers. [Statement](Statements/NonlinearBayesRisk.lean) | The manuscript’s counterexample and its dimension and nonlinearity conclusions are proved. |
 | [A totally nonseparable forecast score outside ratios of expectations](../results/learning-theory/nonseparable-forecast-scores/) | [Main theorem](SolvedProblems/NonseparableForecast.lean) | On an explicit open convex domain of positive three-outcome laws, a smooth two-coordinate forecast has individually elicitable coordinates and a strictly proper smooth polynomial joint score. That score is nonseparable on every open subset, and the first forecast coordinate cannot be an invertible link of a ratio of expectations. [Statement](Statements/NonseparableForecast.lean) | The optional four-outcome extension obtained by splitting the third outcome is not separately packaged. |
 | [Which polygonal numbers admit twisted Graham partitions?](../results/number-theory/twisted-polygonal-partitions/) | [Main theorem](SolvedProblems/TwistedGrahamThree.lean) | The unrestricted eventual-existence proposal fails at polygon size 13 and prime 3. For every polygon size at prime 3, the admissible weights satisfy the stated congruence, and every such weight at least 1+16m²3⁵ has a partition. [Statement](Statements/TwistedGrahamThree.lean) | The uniform classification and effective converse for odd primes other than three remain outside this package. |
@@ -218,7 +219,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 194 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 195 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -230,4 +231,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 193 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 194 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
