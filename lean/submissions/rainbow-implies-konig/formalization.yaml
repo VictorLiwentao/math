@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Rainbow Ramsey for triples implies König’s lemma without choice
+  description: For every arity m ≥ 3 and multiplicity b ≥ 2, the global bounded rainbow principle
+    in finite-point-support permutation semantics gives countable choice for finite sets and a supported
+    infinite simple ray in every infinite connected locally finite graph.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05D10
+  - 05C63
+sources:
+- title: Rainbow Ramsey for triples implies König’s lemma without choice
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-rainbow-implies-konig
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5d53765401c9ed1f80fbd689660949ce29089e45/results/set-theory/rainbow-implies-konig
+  relationship: formalizes
+- title: Amitayu Banerjee, Alexa Gopaulsingh and Zalán Molnár
+  location: https://arxiv.org/abs/2401.02215
+  relationship: background
+  note: Amitayu Banerjee, Alexa Gopaulsingh and Zalán Molnár (Question 8.3).
+status:
+  scope: The full ranges m ≥ 3 and b ≥ 2 of the primary implication, for arbitrary groups acting on
+    atoms with finite parameter supports. The graph conclusion ranges over arbitrary smooth vertex
+    sets and finite-support adjacency relations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Every candidate color class has at most b members among the actual m-element subsets
+    of the supported infinite carrier. Only equality of colors must have finite support, allowing
+    the colors themselves to move. The proof uses finite prefixes of tuples of enumerations. Given
+    a low frame and two higher frames one can pair distinct points on each nontrivial cycle of their
+    relative permutation. Extra points from still higher levels give m-element inputs. A rainbow subset
+    forces the pointwise stabilizer of its support to fix every finite coordinate. Thus one common
+    finite support works for the resulting choice function, and the graph argument supplies a genuine
+    injective adjacent ray. The construction uses an alternative matching, avoiding the manuscript’s
+    triple-subgroup case split; its support conclusion controls all choices, including any enumeration
+    chosen in the ambient theory.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Countable choice for finite sets
+    lean: RainbowChoice.finite_choice_of_rainbow
+    module: SolvedProblems.RainbowKonig
+    status: proved
+    note: For any symmetry action on atoms, global bounded rainbow Ramsey at any m ≥ 3 and b ≥ 2 supplies
+      one common finite support for a choice function from any countably indexed family of nonempty
+      finite smooth sets.
+  - source: König’s lemma for arbitrary supported graphs
+    lean: RainbowChoice.konig_of_rainbow
+    module: SolvedProblems.RainbowKonig
+    status: proved
+    note: Under the global rainbow principle with finite parameters, every infinite connected locally
+      finite supported graph on a smooth vertex set has an injective ray with one common finite support.
+  - source: Simultaneous fixation of the entire family
+    lean: RainbowChoice.Prefix.fix_family
+    module: SolvedProblems.RainbowKonig
+    status: proved
+    note: There is a finite support whose pointwise stabilizer fixes every element of every coordinate
+      of the countable finite family. This includes all arities and fiber bounds in the primary implication.

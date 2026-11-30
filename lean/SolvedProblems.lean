@@ -195,3 +195,4 @@ public import SolvedProblems.DeepLinearBalances
 public import SolvedProblems.GaussianCovarianceRank
 public import SolvedProblems.LabelledCompositionLaw
 public import SolvedProblems.RainbowPentagons
+public import SolvedProblems.RainbowKonig
