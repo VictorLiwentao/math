@@ -202,3 +202,4 @@ public import SolvedProblems.GenericLocalReluFibers
 public import SolvedProblems.MultiBracketCharacterFormula
 public import SolvedProblems.EDMModelSeparation
 public import SolvedProblems.SaddleTransition
+public import SolvedProblems.BlockGraphForestInequalities

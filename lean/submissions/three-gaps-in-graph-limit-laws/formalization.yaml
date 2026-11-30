@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Three gaps in logical limit laws for random graphs
+  description: For every relabelling-invariant family of graph blocks containing the edge and generating
+    a positive-radius assembly, the partition function satisfies the sharp forest bound at the radius
+    and the pointwise normalized forest comparison. Equality at the radius characterizes the edge-only
+    library.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.LO
+  msc2020:
+  - 05C30
+  - 03C13
+sources:
+- title: Three gaps in logical limit laws for random graphs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-three-gaps-in-graph-limit-laws
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/three-gaps-in-graph-limit-laws
+  relationship: formalizes
+- title: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz
+  location: https://arxiv.org/abs/1401.7021v2
+  relationship: background
+  note: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz (Conj. 6.2)
+status:
+  scope: The sharp generating-function inequality and pointwise comparison are formalized for the
+    block-assembly model. The source’s allowed blocks are represented by actual finite simple graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The library specifies allowed labelled connected graphs that remain connected after
+    each vertex deletion. Assemblies glue them at distinguished vertices with reciprocal factorial
+    weights for orderings, unpoint connected components by dividing by their vertex counts, and form
+    unordered component collections. The partition function sums those structures and its radius is
+    the supremum of finite activity. The vertex-count theorem checks the exponent against the realized
+    simple graph. The numerical inequalities are derived without assuming a block expansion identity
+    for an external graph-counting function.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sharp endpoint bound, strict two-atom coefficient and unique extremizer
+    lean: BlockForest.graph_extremal
+    module: SolvedProblems.BlockGraphForestInequalities
+    status: proved
+    note: At the assembly radius r>0, the sum is at most exp(e r/2) and at most 1+e(√e−1)r<1+2r. Equality
+      in the linear upper bound holds precisely for the edge-only library.
+  - source: Normalized pointwise comparison
+    lean: BlockForest.graph_domination
+    module: SolvedProblems.BlockGraphForestInequalities
+    status: proved
+    note: At every normalized argument 0≤x≤1 the unrestricted assembly sum minus its constant term
+      is bounded by e r times the corresponding forest sum minus its constant term.
+  - source: The forest attains the bound
+    lean: BlockForest.graph_forest_attains
+    module: SolvedProblems.BlockGraphForestInequalities
+    status: proved
+    note: The edge-only library has radius 1/e and attains equality in the endpoint estimate.
+  - source: Vertex count in the simple graph realization
+    lean: BlockForest.graph_order
+    module: SolvedProblems.BlockGraphForestInequalities
+    status: proved
+    note: Every finite assembly at every level realizes a finite simple graph whose vertex count equals
+      the exponent in its weight.

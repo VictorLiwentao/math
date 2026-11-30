@@ -223,6 +223,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [multibracketed-lie-characters](multibracketed-lie-characters/comparator.json) | 6 | 17,440 | `5257216bf0e69a804a35161f2d4cca4af0c8bce8a8812370b5927683819a6ba3` |
 | [edm-countable-unions-permutation-model](edm-countable-unions-permutation-model/comparator.json) | 5 | 9,789 | `786d0688811dc675fea5ddb7b0066417919035ee5c3550f8fe7e6b42e0936752` |
 | [continuous-transition-saddles](continuous-transition-saddles/comparator.json) | 5 | 37,011 | `781a7776f078e405f40ae946062a6df3cce40951e157151c92b3f97e7772c637` |
+| [three-gaps-in-graph-limit-laws](three-gaps-in-graph-limit-laws/comparator.json) | 4 | 45,516 | `a2e0a97d2657481c30e81e1aa66cfba646e4b6cc5a5b566673e5ede175b0f93a` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
