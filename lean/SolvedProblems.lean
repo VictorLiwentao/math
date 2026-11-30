@@ -199,3 +199,4 @@ public import SolvedProblems.RainbowKonig
 public import SolvedProblems.DominationEnumeration
 public import SolvedProblems.MSOAssemblyCriterion
 public import SolvedProblems.GenericLocalReluFibers
+public import SolvedProblems.MultiBracketCharacterFormula

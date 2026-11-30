@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Characters of the free Lie algebra with compatible brackets
+  description: For every number of generators, every bracket multidegree and every relabelling permutation,
+    finite rational row reductions compute the character of the multilinear Lie component and its
+    intertwiner dimensions with rational Young-symmetrizer modules.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 17B01
+  - 05E10
+sources:
+- title: Characters of the free Lie algebra with compatible brackets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-multibracketed-lie-characters
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/multibracketed-lie-characters
+  relationship: formalizes
+- title: Rafael S. González D’León
+  location: https://arxiv.org/abs/1408.5415
+  relationship: background
+  note: Rafael S. González D’León (Question 7.13. Also Question 8.3.8 of the 2014 dissertation)
+status:
+  scope: The character-value and multiplicity questions in Question 7.13 are treated via the finite
+    multilinear presentation and the character pairing.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The basis consists of multilinear coloured bracket trees. Relations insert skew symmetry
+    and the polarized Jacobi relations into subtrees. Quotient traces are calculated by an explicit
+    elimination operator. The multiplicity target is the rational dimension of intertwiners from the
+    Young-symmetrizer left ideal. For a partition tableau this is the standard absolutely irreducible
+    Specht realization. The formalization does not use the manuscript’s plethystic inversion.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Character values in every bracket multidegree
+    lean: CompatibleBracket.character_formula
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: The rational trace of relabelling the presented multilinear Lie component equals the sum
+      of the diagonal entries computed by finite coloured-tree row reduction.
+  - source: Young-symmetrizer multiplicities
+    lean: CompatibleBracket.specht_multiplicity
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: For any tableau labelling, finite sums over permutations and two explicit row reductions
+      compute the dimension of intertwiners from its rational Young-symmetrizer left ideal.
+  - source: Completeness of the multidegree enumeration
+    lean: CompatibleBracket.Word.mem_words
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: The finite word set contains exactly the trees satisfying the multilinear and prescribed
+      bracket-count conditions.
+  - source: Height bound for finite enumeration
+    lean: CompatibleBracket.Word.height_lt_letters
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: Every tree has strictly fewer levels of internal brackets than its number of leaves.
+  - source: Faithfulness of relabelling on bracket trees
+    lean: CompatibleBracket.rename_injective
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: Renaming the generators along a permutation is injective on raw bracket words.
+  - source: Equivariance of the relation rows
+    lean: CompatibleBracket.action_relation
+    module: SolvedProblems.MultiBracketCharacterFormula
+    status: proved
+    note: Relabelling the coefficient row of a list of terms gives the row of the relabelled terms.

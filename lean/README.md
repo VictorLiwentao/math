@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**166 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 555 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**167 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 561 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **166 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 26, 6 have partial proofs and 20 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **167 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 25, 6 have partial proofs and 19 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 140 to 160 added 66 checked declarations across 20 manuscripts in 21 comparison packages. [Changes since the 140-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/c03fcadcca61333354234c7594943322e96beacd...d004a6305d2e4df18ef93455dbd3f61251abae12)
 
@@ -21,6 +21,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Characters of the multilinear free Lie algebra with compatible brackets](../results/algebraic-combinatorics/multibracketed-lie-characters/) | [Main theorem](SolvedProblems/MultiBracketCharacterFormula.lean) | For every number of generators, every bracket multidegree and every relabelling permutation, finite rational row reductions compute the character of the multilinear Lie component and its intertwiner dimensions with rational Young-symmetrizer modules. [Statement](Statements/MultiBracketCharacterFormula.lean) | The manuscript’s forest-indexed multinomial sum, its prime-cycle evaluation, and the irreducible classification of the rational Specht modules remain outside this package. |
 | [A finite batch determines generic local realization fibers of ReLU networks](../results/learning-theory/relu-local-fibers/) | [Main theorem](SolvedProblems/GenericLocalReluFibers.lean) | For any finite feedforward vector-valued ReLU network, a dense open full-Lebesgue-measure set of parameters admits neighborhoods on which equality on a finite fixed input batch is equivalent to equality on the entire input space. [Statement](Statements/GenericLocalReluFibers.lean) | The smooth-manifold conclusion, the dimension formula in terms of functional rank, and the corollary about rescaling and permutation symmetries remain outside this package. |
 | [The MSO component criterion for smooth labelled graph assemblies](../results/finite-model-theory/mso-caterpillar-forests/) | [Main theorem](SolvedProblems/MSOAssemblyCriterion.lean) | For a decomposable labelled graph class at a fixed ordinary MSO quantifier rank, every sentence probability converges if its normalized counts are smooth at a positive radius and each connected rank type diverges there or has a strictly larger convergence radius. [Statement](Statements/MSOAssemblyCriterion.lean) | The original caterpillar specialization, smoothness of its forest counts, the meromorphic extension for bounded-fringe tree types, and the Pringsheim sufficient condition remain open in Lean. |
 | [Global rainbow Ramsey for triples gives supported finite choice and König rays](../results/set-theory/rainbow-implies-konig/) | [Main theorem](SolvedProblems/RainbowKonig.lean) | For every arity m ≥ 3 and multiplicity b ≥ 2, the global bounded rainbow principle in finite-point-support permutation semantics gives countable choice for finite sets and a supported infinite simple ray in every infinite connected locally finite graph. [Statement](Statements/RainbowKonig.lean) | The implication is proved in general finite-support permutation interpretations. A formal derivation from the axioms of arbitrary pure ZF or ZFA models and the manuscript’s separate pair-coloring reduction are outside these targets. |
@@ -206,7 +207,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 183 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 184 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -218,4 +219,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 182 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 183 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
