@@ -197,3 +197,4 @@ public import SolvedProblems.LabelledCompositionLaw
 public import SolvedProblems.RainbowPentagons
 public import SolvedProblems.RainbowKonig
 public import SolvedProblems.DominationEnumeration
+public import SolvedProblems.MSOAssemblyCriterion

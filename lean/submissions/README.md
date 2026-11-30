@@ -218,6 +218,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [rainbow-ramsey-choice-models](rainbow-ramsey-choice-models/comparator.json) | 3 | 5,565 | `ab3b598dd040daa327f034300b91bca83c449f2373ff7bbeb83bcbe3219c2833` |
 | [rainbow-implies-konig](rainbow-implies-konig/comparator.json) | 3 | 7,820 | `be5c01c8e69f61dbadd949f4cedbda899de01fdfa84063ddef9bb78379fe0c74` |
 | [domination-cobipartite-obstructions-enumeration](domination-cobipartite-obstructions-enumeration/comparator.json) | 6 | 6,744 | `bac96b95ad467664bc4dc54a3c0c56c30db7c4dde4b110104bd939430f7c03dd` |
+| [mso-caterpillar-forests](mso-caterpillar-forests/comparator.json) | 4 | 23,075 | `189d211f7dcfc88a84e65243a900d55e7f1cd377ba67db86472ef8eef83a36c8` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

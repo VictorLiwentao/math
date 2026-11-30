@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: Monadic second-order convergence for caterpillar forests
+  description: For a decomposable labelled graph class at a fixed ordinary MSO quantifier rank, every
+    sentence probability converges if its normalized counts are smooth at a positive radius and each
+    connected rank type diverges there or has a strictly larger convergence radius.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.LO
+  msc2020:
+  - 05C80
+  - 03C13
+sources:
+- title: Monadic second-order convergence for caterpillar forests
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-mso-caterpillar-forests
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/finite-model-theory/mso-caterpillar-forests
+  relationship: formalizes
+- title: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz
+  location: https://arxiv.org/abs/1401.7021
+  relationship: background
+  note: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz (§6, the caterpillar-forest prediction
+    immediately before Conjecture 6.3)
+status:
+  scope: The general component criterion in the manuscript, at every ordinary MSO quantifier rank.
+    The finite sample space consists of set partitions of the labels decorated with allowed connected
+    graphs. Vertex and set quantifiers both cost one round.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The coefficient of size n in each connected-type EGF is the number of allowed graphs
+    on [n] of that rank type divided by n!. The proof counts an assembly by its component containing
+    the least unused label, with binomially many possible sets of companion labels. Its finite type
+    separates actual vertex moves from set moves, and type equality is proved equivalent to the ordinary
+    rank-q MSO game. The coefficient-ratio hypothesis and each side of the radius dichotomy are explicit
+    limits or absolute-summability conditions. All component probability estimates and logical composition
+    are proved from these hypotheses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The component criterion
+    lean: StandardForestLogic.uniform_component_criterion
+    module: SolvedProblems.MSOAssemblyCriterion
+    status: proved
+    note: At every fixed rank q, under the stated smoothness and connected-type hypotheses, the uniform
+      probability of every MSO sentence of rank q has a limit.
+  - source: Exact logical rank
+    lean: StandardForestLogic.component_type_iff_game
+    module: SolvedProblems.MSOAssemblyCriterion
+    status: proved
+    note: Two component structures have the same computed q-type precisely when they are q-round back-and-forth
+      equivalent under ordinary point and set moves.
+  - source: Counting the uniform labelled sample
+    lean: StandardForestLogic.count_sample
+    module: SolvedProblems.MSOAssemblyCriterion
+    status: proved
+    note: Summing any statistic of a labelled assembly over the finite sample space agrees with the
+      least-label component recursion.
+  - source: Joint convergence of component counts
+    lean: LabelledAssembly.rectangle_limit
+    module: SolvedProblems.MSOAssemblyCriterion
+    status: proved
+    note: For any finite list of rank types and any fixed upper cutoffs, the joint component-count
+      probability has a limit, including types with divergent component series.
