@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: The unrestricted multi-observation elicitation frontier collapses at two draws
+  description: A bounded Borel scalar score on two independent draws strictly identifies and elicits
+    one real code for the whole finite probability simplex. For every integer k ≥ 2 and n ≥ 3 letters
+    the unrestricted power-norm frontier has endpoints (1,2) and (n−1,1).
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.ML
+  - cs.LG
+  msc2020:
+  - 62B10
+  - 62C05
+sources:
+- title: The unrestricted multi-observation elicitation frontier collapses at two draws
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-two-observation-report-encoding
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/two-observation-report-encoding
+  relationship: formalizes
+- title: Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner
+  location: https://proceedings.mlr.press/v65/casalaina-martin17a.html
+  relationship: background
+  note: Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner (§5.2 norm-frontier
+    question under Definition 5)
+status:
+  scope: The universal two-draw real-valued coding theorem, strict elicitation and the sharp one-draw
+    lower and upper bounds for every power norm in the manuscript.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The two-draw expectation uses product weights and both observations. The code is a
+    measurable equivalence with a Borel subset of the real line, and its loss is jointly measurable
+    and uniformly bounded by two. The one-draw lower bound allows arbitrary report labels and arbitrary
+    links, and needs only d strict identification equations. A nonzero null direction preserves their
+    expectations at the uniform law; strict Jensen equality shows that the perturbed law has a different
+    power norm. The one-draw upper bound gives actual identification equations and a strictly proper
+    loss on n−1 free coordinates. Nonconstancy excludes zero report coordinates at any number of draws.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Universal two-draw identification and elicitation
+    lean: FiniteAlphabetReports.two_draw_universal
+    module: SolvedProblems.FiniteAlphabetReports
+    status: proved
+    note: A measurable real code encodes all laws on any finite alphabet. Its bounded jointly Borel
+      identification function strictly elicits the code, and all real properties factor through it,
+      measurably whenever the property is measurable.
+  - source: Sharp single-observation lower bound
+    lean: FiniteAlphabetReports.one_draw_lower
+    module: SolvedProblems.FiniteAlphabetReports
+    status: proved
+    note: No strictly identifiable report with fewer than n−1 expected coordinates can yield the k-norm
+      via any link when k is an integer at least two.
+  - source: Single-observation n−1 coordinates suffice
+    lean: FiniteAlphabetReports.one_draw_upper
+    module: SolvedProblems.FiniteAlphabetReports
+    status: proved
+    note: The first n−1 probabilities of a law on n letters are strictly identifiable and strictly
+      elicitable from a single draw and every property factors through them.
+  - source: Zero-dimensional reports are insufficient
+    lean: FiniteAlphabetReports.powerNorm_nonconstant
+    module: SolvedProblems.FiniteAlphabetReports
+    status: proved
+    note: On any finite alphabet with at least two letters no constant is the k-norm of all laws,
+      regardless of the number of observations.
