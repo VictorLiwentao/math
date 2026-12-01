@@ -234,6 +234,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [local-independent-domination](local-independent-domination/comparator.json) | 9 | 13,681 | `803120e589edecce125702720b2138ba9014119b53fee0aa3b03c323c5fe430f` |
 | [atomic-simplicial-depth-inversion](atomic-simplicial-depth-inversion/comparator.json) | 3 | 43,893 | `159970d16b3d70b78e76dfbd233a53c3ce83b797eb3b9593bab8ab2400583875` |
 | [lipschitz-magnitude](lipschitz-magnitude/comparator.json) | 4 | 15,657 | `6d7f1a028e802ee4d5d3d79e9b0b206d00fe66eef5f6dc328a8d056a646344b6` |
+| [twisted-polygonal-partitions-classification](twisted-polygonal-partitions-classification/comparator.json) | 2 | 35,941 | `e11fd7369b4741cf9693fe3936653745818c157490796010cab07e7f17b1876a` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

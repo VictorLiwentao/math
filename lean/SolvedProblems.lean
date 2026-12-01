@@ -213,3 +213,4 @@ public import SolvedProblems.NonlinearBayesRisk
 public import SolvedProblems.LocalDominationSharpBounds
 public import SolvedProblems.AtomicSimplicialInversion
 public import SolvedProblems.LipschitzMagnitude
+public import SolvedProblems.TwistedGrahamClassification
