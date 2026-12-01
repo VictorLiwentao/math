@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Floating mass for densities with variable boundary order}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy (2019), Problem 11}, asks for the mass asymptotic outside halfspace depth regions for nonuniform measures. For positive continuous weights the classical reference is \href{https://dmg.tuwien.ac.at/ludwig/float.pdf}{Besau, Ludwig and Werner}. The uniform-body exponent is $2/(d+1)$. We allow the order of vanishing or blowup of the density itself to vary along the boundary.
+\begin{theorem}Let the convex body $K\subset\RR^d$, $d\ge2$, have $C^3$ boundary of positive principal curvatures. Write $b=d-1$, $n_z$ for the outer unit normal, and $\kappa_z$ for Gaussian curvature. Suppose a probability density on $K$ satisfies, uniformly in boundary points,
+\[
+ f(z-s n_z)=a(z)s^{\beta(z)}(1+o(1)),\quad s\downarrow0,
+\]
+with $a>0$ continuous, $\beta\in C^2$, $\min\beta>-1$. Write $\gamma=\beta+1+b/2$, $p=(\beta+1)/\gamma$, and
+\[
+ A(z)=\frac{a(z)(2\pi)^{b/2}\Gamma(\beta(z)+1)}{\sqrt{\kappa_z}\,\Gamma(\gamma(z)+1)},\qquad B(z)=\frac{a(z)A(z)^{-p(z)}}{\beta(z)+1}.
+\]
+The mass $w(\alpha)$ removed by cutting off caps of probability $\alpha$ satisfies
+\[
+ w(\alpha)\sim\int_{\partial K}B(z)\alpha^{p(z)}\,dS(z).
+\]
+If $p$ attains its minimum $p_*$ at finitely many nondegenerate points, this is asymptotic to
+\[
+ \alpha^{p_*}\left(\frac{2\pi}{|\log\alpha|}\right)^{b/2}
+ \sum_{p(z)=p_*}\frac{B(z)}{\sqrt{\det\nabla^2_{\partial K}p(z)}} ,
+\]
+where the Hessian is written in orthonormal tangent coordinates.
+\end{theorem}
+\begin{proof}A cap cut at height $t$ below the supporting plane at $z$ occupies tangential distances $O(\sqrt t)$ uniformly. In normal coordinates $(z',s)$ its fibers are $0<s<H_t(z')$, where
+\[
+ H_t(z')=\frac{(t-\langle z-z',n_z\rangle)_+}{\langle n_{z'},n_z\rangle}
+\]
+on the local patch. The Jacobian for normal depth is $1+O(t)$. Integrating first in $s$ gives $a(z')H_t(z')^{\beta(z')+1}/(\beta(z')+1)$ with uniform relative error on every positive fiber. Use tangent graph coordinates $\sqrt{t}\,v$ at $z$. Uniform Taylor expansion gives $H_t/t\to(1-\tfrac12 v^\top {\rm II}_z v)_+$ uniformly on a fixed bounded $v$-ball. Since $\beta(z')-\beta(z)=O(\sqrt t)$, $t^{\beta(z')-\beta(z)}=1+o(1)$ uniformly. After the fiber integration all remaining exponents $\beta(z')+1$ are bounded away from zero, including at the edge of the cap. Uniform continuity of $(x,b')\mapsto x^{b'}$ on this compact parameter range and the beta integral over the limiting ellipsoid give cap mass $A(z)t^{\gamma(z)}(1+o(1))$. Thus its cutting height is $t_z=(\alpha/A(z))^{1/\gamma(z)}(1+o(1))$ uniformly.
+
+Let $t_*=\max t_z$. Uniform positive curvature gives $\langle w-z,n_w\rangle\ge c|z-w|^2$ for all boundary pairs (locally by Taylor expansion and away from the diagonal by compactness and strict convexity). On the inward normal at $z$, points with $s<t_z$ are removed by the plane at $z$. For $s\le 2t_*$, any plane at $w$ that removes the point must satisfy $|z-w|\le C\sqrt{t_*}$ by the preceding inequality. On that patch $\langle n_z,n_w\rangle=1-o(1)$ and $t_w/t_z=1+o(1)$ uniformly: use the formula above, continuity of $A$, and $|\log\alpha|\sqrt{t_*}\to0$. Removal therefore requires $s\le (1+o(1))t_z$. Points with distance to the boundary greater than $t_*$ cannot be removed, since their radius-$t_*$ ball is in $K$. The removed normal thickness is consequently squeezed between $t_z$ and $(1+o(1))t_z$. Integrating the normal density again gives the displayed surface integral with uniform relative error. At isolated nondegenerate minima, the stated final equivalent follows by the ordinary Laplace method in local orthonormal coordinates (quadratic Taylor bounds and Gaussian rescaling). \end{proof}
+\paragraph{Consequence.} On the unit ball choose $\beta(z)=1+z_1$, constant $a$ near the boundary and normalize. There is one nondegenerate minimum and the exponent is $2/(d+1)$, multiplied by $|\log\alpha|^{-(d-1)/2}$. A single pure power with a finite nonzero coefficient cannot describe even this smooth variation of boundary orders.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

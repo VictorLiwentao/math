@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{How often can wet-part bounds for random hulls hold?}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} B\'ar\'any, Fradelizi, Goaoc, Hubard and Rote ask in \href{https://doi.org/10.5802/ahl.44}{Section 2.4} whether their random-polytope bound can hold on a positive-density set of sample sizes for every law. They write the bound both with a constant in the argument and, for convex bodies, with a constant outside. Our negative result allows both. Their earlier construction already gives infinitely many bad sizes on concentric circles.
+
+For $n$ independent points of law $\mu$ let $H_n$ be their convex hull, $M_n=\EE[1-\mu(H_n)]$, $D(x)$ the infimum of the masses of closed halfspaces through $x$, and $w(t)=\mu\{D\le t\}$. Write $\underline d$ for lower natural density and $\underline d_{\log}$ for $\liminf_{N\to\infty}(\log N)^{-1}\sum_{n\le N,\ n\in S}1/n$.
+\begin{theorem}A rotationally invariant, everywhere positive $C^\infty$ density on the plane, with moments of every order, satisfies
+\[
+\underline d\{n:M_n\le Cw(c/n)\}=0
+\]
+for every fixed $C,c>0$. In the other direction, for every nonatomic law on $\RR^d$ and $q>1$ a constant $C(d,q)$ gives $\underline d_{\log}\{n:M_n\le C(d,q)w(1/n)\}\ge1-1/q$.
+\end{theorem}
+\begin{proof}Let $R_k=3^k$ for $k\ge1$. Choose decreasing tail masses $s_k=\tfrac12\exp(2-2^k)$, shell masses $p_k=s_k-s_{k+1}$, and put the remaining half of the mass in a standard planar Gaussian. Give shell $k$ a radial smooth bump supported on $R_k<|x|<R_k+h_k$. Choose $0<h_k<1/10$ so that a halfspace tangent to radius $R_k$ captures at most $s_{k+1}$ of that shell. This is possible since each circle up to radius $R_k+h_k$ contributes a fraction at most $\pi^{-1}\arccos(R_k/(R_k+h_k))$. The density is locally a finite sum and $\sum_k p_k(R_k+1)^m<\infty$ for all $m$.
+
+Put $s=s_{k+1}$. For large $k$ the Gaussian mass outside radius $R_k$ is at most $s$. Any halfspace containing any point of radius at most $R_k+h_k$ takes at least $s/4$ from the outer shells, since its boundary can be moved to that point and $(R_k+h_k)/R_{k+1}<1/2$. Thus $w(c/n)\le2s$ when $n>4c/s$. For each point on shell $k$ its outward radial halfspace takes at most $3s$ (own shell, outer shells and Gaussian). If it receives no sample the point is missed. Consequently $M_n\ge p_k(1-3s)^n\ge p_k e^{-6sn}$. For $n\le N_k=\lfloor\log(p_k/s)/(12s)\rfloor$ the last bound is at least $\sqrt{p_ks}$. Since $p_k/s\to\infty$, every integer in $(4c/s,N_k]$ is eventually bad and the fraction of good integers up to $N_k$ tends to zero.
+
+For the positive statement, a nonatomic law has an atomless projection in almost every direction: integrate the event $\langle u,X-Y\rangle=0$ over independent $X,Y$ and unit $u$, using $\PP(X=Y)=0$ (in dimension one use the law itself). A halfspace of mass $t$ consists entirely of points with depth at most $t$, hence $w(t)\ge t$. By \href{https://arxiv.org/abs/2101.04250}{Hayakawa, Lyons and Oberhauser}, for depth $\delta>0$ a block of $\lceil(3d+1)/\delta\rceil$ observations contains the point in its hull with probability at least $1/2$. Independent blocks give a miss probability at most $\min(1,2e^{-b_dn\delta})$ with $b_d=(\log2)/(3d+2)$.
+
+Set $w_j=w(2^{-j})$, $B_j=qj+\log_2 w_j$, and take weak running records starting at $j=0$. Each new record increases the maximum by at most $q$, whereas $B_J\ge(q-1)J$. At least $(1-1/q)J$ indices through $J$ are records. At record $j$, $w_{j-l}\le 2^{ql}w_j$ for $0\le l\le j$. For $2^{j-1}<n\le2^j$ split the depth integral into $D\le2^{-j}$ and the intervals $(2^{l-j},2^{l+1-j}]$. The exponential bound gives
+\[
+ M_n\le w_j\left[1+\sum_{l\ge0}2^{1+q(l+1)}\exp(-b_d2^{l-1})\right]\le C(d,q)w(1/n).
+\]
+Every full dyadic interval contributes $\log2+O(2^{-j})$ to logarithmic mass. Omitting one partial interval does not affect the lower limit. This proves the assertion.
+\end{proof}
+\paragraph{The literal coefficient-one inequality.} For the final question of Section 2.4, if one reads Theorem 1.1 literally as $M_n\le w(c/n)$, the authors' own two-circle law already fails eventually for every $c$. Give the unit circle mass $p\in(0,1)$ and the circle of radius $1/2$ the remaining mass, uniformly in angle. Outer points have zero depth, while any halfspace containing an inner point takes at least $p/3$ from the outer circle. Thus $w(c/n)=p$ eventually. Almost surely the finite hull covers zero outer-circle mass, and with positive probability all observations lie strictly in the right half-plane, missing at least half the inner mass. Hence $M_n>p$ for every finite $n$. The logarithmic-density theorem above treats the constant-factor alternative stated as (2.2) by the authors.
+
+\paragraph{Priority and scope.} The sparse-shell mechanism is due to the five original authors. The long intervals, smooth full-support realization, and complementary record-scale estimate address their density question. The recent \href{https://arxiv.org/abs/2611.29020}{Giannopoulos--Pafis doubling theorem} and the separate work of Pafis cited there concern estimates uniform over all scales under doubling. Our positive statement uses the constant-factor formulation (2.2). The counterexample also rules out a positive natural density with the constant inside the argument alone.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

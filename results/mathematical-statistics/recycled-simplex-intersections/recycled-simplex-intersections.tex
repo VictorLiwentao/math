@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{When a fourth sample triangle retains a unique intersection}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy (2025), Problem 26}, asks whether an additional group of observations can contain the singleton intersection of earlier sample hulls, and proposes a particular configuration of four triangles. The general answer and the answer for the proposed configuration differ.
+\begin{theorem}Distinct equal-sized triangles in $\RR^3$ can have a singleton intersection outside the sample retained by a fourth triangle, with positive probability under iid Gaussian sampling. In Nagy's specific seven-point incidence pattern the four triangles almost surely have empty common intersection for any jointly absolutely continuous sample.\end{theorem}
+\begin{proof}For the first statement use
+$\{a,b,c\},\{a,b,d\},\{e,f,g\},\{a,b,h\}$.
+The planes of the first two meet in line $ab$ when $a,b,c,d$ are affinely independent, and their triangles intersect precisely in $[a,b]$. Require that the third triangle intersects the interior of that segment transversely at a relative interior point. This is an open nonempty condition: take $a=(-2,0,0)$, $b=(2,0,0)$, $c=(0,2,0)$, $d=(0,0,2)$ and in the plane $x=0$ take $e=(0,-1,-1)$, $f=(0,2,-1)$, $g=(0,-1,2)$. The crossing is at zero with barycentric coordinates $(1/3,1/3,1/3)$. Choose $h$ distinct from these points and the crossing. The fourth triangle contains the whole segment in every perturbation. Gaussian sampling gives this open set positive probability and the intersection is almost surely not an observation.
+
+In the proposed pattern the four triples are $123,145,267,347$. Homogenize all observations as $(x_i,1)$. The determinant of the four cofactor normals in $\RR^4$ is a polynomial in their coordinates; a common affine point forces it to vanish. To exhibit nonvanishing take
+\[
+ \begin{gathered}
+ x_1=(0,0,0),\quad x_2=(6,0,0),\quad x_3=(0,6,0),\\
+ x_4=(2,2,1),\quad x_5=(2,2,-1),\quad
+ x_6=(1,2,1),\quad x_7=(1,2,-1).
+ \end{gathered}
+\]
+The first three planes meet transversely at $(12/7,12/7,0)$. The trace of the fourth plane in $z=0$ is the line joining $(0,6)$ and $(3/2,2)$; it misses that point. Transversality of the first three excludes a common point at projective infinity as well. The determinant is a nonzero polynomial and its zero set is Lebesgue null.
+\end{proof}
+\paragraph{General test.} There is also a finite decision procedure for any list of groups and any dimension, for sampling with a joint density positive almost everywhere. Form a real first-order sentence with free data coordinates: there exists $y$ in every hull, different from each observation, and every point in the first $m-1$ hulls equals $y$. Each hull predicate uses nonnegative barycentric coordinates summing to one. This defines a semialgebraic event. Its probability is positive precisely when it contains an open coordinate ball, since lower-dimensional semialgebraic sets have measure zero. Express existence of that ball by real quantifiers and use real closed field quantifier elimination. This procedure incorporates convex containment as well as affine incidence. For affine spans alone, \href{https://arxiv.org/abs/2206.05256}{Brakensiek, Gopi and Makam}'s generic column-intersection theorem provides a stronger existing combinatorial tool. We claim no new generic-rank theorem.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The sharp shattering rate for fixed-radius hyperbolic disks}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337}{Bhusal, Do, Merkurjev, Miller and Wojtowytsch (2026), Section 3.4}, ask how large the VC dimension of balls of a fixed large radius in a constant-curvature quotient can be. The \href{https://github.com/VictorLiwentao/solved-problems/tree/bd4dd58/results/metric-geometry/hyperbolic-quotient-ball-capacity}{earlier surface construction} uses a radius depending on each incidence graph. Here the radius is specified in advance, and we give matching uniform bounds.
+\begin{theorem}For $R>0$ let $V(R)$ be the supremum over complete hyperbolic surfaces of curvature $-1$ without boundary of the VC dimension of radius-$R$ balls. There are universal constants $c,C>0$ such that
+$ c(1+R)\le V(R)\le C(1+R)$. The upper bound includes the class of all radii at most $R$. Closed orientable surfaces with injectivity radius uniformly bounded below suffice for the lower bound. Either open or closed balls may be used.
+\end{theorem}
+\begin{proof}First suppose the surface is orientable. If a set of $m$ probes is shattered using radii at most $R$, it lies in a ball of radius $R$ about $a$, by its full trace. Every center witnessing a nonempty trace lies within $2R$ of $a$. Any path of length at most $R$ from such a center stays within $3R$ of $a$.
+
+Choose a fixed surface Margulis threshold $\epsilon>0$ for injectivity radius. If there is a point $z$ of injectivity radius $\ge\epsilon$ within $3R+1$ of $a$, fix a lift of $z$. Choose lifts of the probes within $4R+1$ of that lift and of the witnessing centers within $5R+1$. For a lifted probe $p$, a deck translate $g p$ within $R$ of the center has $d(\tilde z,g\tilde z)\le10R+2$. The orbit of $\tilde z$ is $2\epsilon$-separated. Comparing disjoint radius-$\epsilon$ disks with the disk of radius $10R+2+\epsilon$, using area $2\pi(\cosh r-1)$, bounds the number of candidate transformations by $M\le C_0 e^{10R}$.
+
+Otherwise the connected ball $B(a,3R+1)$ lies in a single thin component. By the \href{https://people.dm.unipi.it/martelli/Geometric_topology.pdf}{hyperbolic thick--thin theorem}, its fundamental group maps to a cyclic subgroup of the deck group. Lift that component to the corresponding cyclic cover. Distances at threshold $R$ to the probes are tested correctly there: any short downstairs minimizing segment stays in the component and lifts consistently, and any short path upstairs projects. In a parabolic cylinder use the upper half-plane strip with horizontal coordinate in $[0,L)$; the distance formula minimizes the absolute horizontal displacement. In a hyperbolic cylinder use axial Fermi coordinates $(s,t)$ with $s$ taken modulo $L$. The distance satisfies $\cosh d=\cosh t_1\cosh t_2\cosh(s_1-s_2)-\sinh t_1\sinh t_2$. In either case only the three translates $-1,0,1$ need testing after choosing strip representatives. The trivial cover needs just one.
+
+In the hyperboloid model each candidate test is a linear inequality in the three center coordinates together with $\cosh r$. Thus on $m$ points the number of traces is at most $1+\sum_{i=0}^4\binom{mM}{i}$, increasing $M$ to at least three if necessary. For a finite trace perturb the last coordinate outward for closed tests or inward for open tests to avoid all equality hyperplanes. One extra trace allows for the empty set; upper bounds can enlarge the parameter domain. The chamber bound follows by successively adding hyperplanes. Hence $2^m\le 1+(1+mM)^4$, implying $m\le C(1+R)$ since $\log M=O(1+R)$ and $\log m=o(m)$. For a nonorientable surface, lift every probe to both points in the orientation double cover. A downstairs trace is read from a single upstairs ball by accepting a probe if either lift lies in that ball. With upstairs VC bound $v$, Sauer's lemma gives $2^m\le\sum_{j\le v}\binom{2m}j$, so $m=O(v)$.
+
+For the matching construction use a bipartite graph with one site for every subset of $n$ probes. Join each site to its members and to one extra dummy probe so the graph is connected. Replace each vertex by a hyperbolic surface with one boundary port per incident edge and an interior marked root. Use a balanced binary tree of identical hyperbolic pairs of pants with cuff length one. Cap the input root cuff and any unused leaves with fixed one-holed tori. This gives root-to-any-port-point distance at most $D(n+1)$ for a universal $D$, since degrees are at most $2^{n+1}$, tree height is at most $n+1$, and each tile has bounded intrinsic diameter. Degree one may use a fixed one-port tile.
+
+Fix a compact hyperbolic block with two geodesic boundary cuffs of length one (for example a genus-one two-cuff surface built from pants). Let $\ell>0$ be their intrinsic distance. Replace each incidence edge by a chain of $k$ blocks. Glue so the endpoints of chosen shortest crossing segments coincide across successive cuffs. The chain has a crossing of length $k\ell$, and any crossing costs at least $k\ell$ since it must traverse every block. Glue chains to their ports by orientation-reversing boundary isometries to obtain a closed hyperbolic surface. An included probe lies at distance at most $2D(n+1)+k\ell$ from its site. A path to a nonmember must traverse at least three full chains: collapsing the vertex pieces and recording successive completed corridor crossings gives a walk in the bipartite graph between nonadjacent vertices. Excursions returning through the same port do not shorten this lower bound.
+
+Take $k=\lceil R/(2\ell)\rceil$. For all sufficiently large $R$ take $n=\lfloor R/(8D)\rfloor$. Then included distances are strictly below $R$ and excluded distances exceed $R$. All surfaces can be made from a fixed finite list of pants with fixed positive cuff lengths. Any closed geodesic crossing a cuff traverses a collar of uniformly positive width; a simple closed geodesic disjoint from the pants cuffs is itself a cuff. The systole and hence injectivity radius are uniformly bounded below. For bounded $R>0$ one can shatter one point on a surface of diameter greater than $R$; closed surfaces of arbitrarily large diameter follow from long chains of the same blocks capped at either end. Adjust $c$ to cover this range. \end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

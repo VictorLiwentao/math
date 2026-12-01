@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Sharp breakdown thresholds for metric lens medians}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://doi.org/10.1016/j.csda.2026.108447}{Zamanifarizhandi and Virta, Section 2}, discuss robustness of metric lens depth. \href{https://doi.org/10.1007/s11222-023-10216-4}{Geenens et al.} treat depth in metric spaces. Liu and Modarres already studied breakdown for Euclidean sample lens medians in \href{https://doi.org/10.1080/10485252.2011.584621}{Lens data depth and median} (2011). We determine the worst-case population escape threshold over metric spaces.
+
+For iid $X,Y$ let $D(x)$ be the probability that $d(X,Y)$ is greater than both distances to $x$ (open lens), or greater than or equal to both (closed lens). Fix a law $P$. At contamination fraction $e$ use $(1-e)P+eQ_n$ with arbitrary $Q_n$. Breakdown allows queries tending to infinity whose depths differ from the supremum by $o(1)$. The universal threshold is the infimum of such fractions over admissible spaces and clean laws.
+\begin{theorem}For closed lenses the universal threshold is $(5-\sqrt{21})/2$. For open lenses and clean laws with an almost surely unique longest edge in an iid triangle it is $1-\sqrt3/2$. Both are sharp for proper spaces with compactly supported atomless clean laws.\end{theorem}
+\begin{proof}Put $g=1-e$. For three iid clean draws, exchangeability gives expected depth at the third at least $1/3$ for closed lenses, and exactly $1/3$ for open lenses under the hypothesis. First assume $P$ lies in a ball of radius $R>0$ about $o$. Put $f=eQ_n\{d(o,z)>4R\}$. For a polluted observation beyond $4R$, the two iid clean draws have separation at most $2R$ and each is more than $3R$ from the polluted point. With probability at least half, in the closed convention the second clean draw lies in the lens of the first and polluted point by exchangeability. Thus the supremum is at least $g^2/3+gf$ for closed lenses and $g^2/3$ for open lenses. At distance $>12R$ a query receives at most $2gf+e^2$, since good--good pairs and mixed pairs with the polluted point within $4R$ cannot reach it. Subtracting the lower bounds and maximizing $f\le e$ gives respectively $e-g^2/3$ and $2ge+e^2-g^2/3$. Their roots in $(0,1)$ are the stated constants. For unbounded $P$ restrict to a ball of clean mass at least $1-\eta$ and move the remaining mass to the contamination, replacing $e$ by at most $e+g\eta$. The triangle hypothesis is preserved by conditioning. A strict gap persists for sufficiently small $\eta$.
+
+For sharpness take as the clean space the unit circle with chord distance and uniform law. Its depth is identically $1/3$ by rotation and the absence of ties. For each $n$ add a remote group consisting of a hub and $m$ copies of a circle with chord distance divided by eight. Distances between different copies are $3/2$ and hub distances to every point in a copy are one. Choose $L_n=10n+10$. A clean point of angle $\theta$ has distance $L_n-1/4$ to hub $n$ and, to a point of angle $\phi$ in a copy of group $n$, distance
+\[
+ L_n+\eta\cos(\theta-\phi)\quad\text{(closed)},\qquad L_n\quad\text{(open)},
+\]
+with $0<\eta<1/8$. Distances between different remote groups $i,j$ are $L_i+L_j-1$. These prescriptions are a metric: the cosine change is bounded by the chord change times $\eta$ on either circle, distances from a clean point to a hub and a copy differ by less than one, and cross-group sums through a clean point exceed the prescribed cross-group distance. Conversely the large $L_i$ dominate the within-group diameters and all remaining triangle inequalities. The countable union is proper.
+
+Take $Q_n$ uniform in angle and copy on group $n$. At a clean query no contaminated pair contributes. A mixed pair contributes with probability zero for strict lenses (an exact tie), or one half for closed lenses: conditional on uniform independent clean and copy angles, the probability that the first clean angle is farther from the copy than the fixed query is one half after integrating the uniform phase. Explicitly the two angular differences are independent uniform angles. Thus the clean depths are exactly $g^2/3$ or $g^2/3+ge$. At the hub all mixed pairs and all pairs from different copies contribute, giving at least $2ge+e^2(1-1/m)$. Outside the clean circle and the active group all depths vanish by the cross-group distances. For any $e$ strictly above the respective root choose $m$ sufficiently large. The supremum on the active group then exceeds every bounded competitor uniformly in $n$, and near-maximizers escape.
+\end{proof}
+\paragraph{Convention.} Ties for contaminated distances are permitted, even with diffuse observations. The open-lens lower bound requires the stated condition only for the clean law. The result gives an infimum over spaces and laws, not a breakdown value for each individual distribution.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Metric Oja area at infinity}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://doi.org/10.1016/j.csda.2026.108447}{Zamanifarizhandi and Virta, Section 6(b)}, ask why their two-observation Oja quantity suppresses outliers on the positive definite matrix manifold, despite its spurious maximizers on lines. We give an exact boundary-at-infinity formula, valid in proper metric spaces. It addresses the outlier mechanism; the finite-sample optimizer and the compact sphere have different questions.
+\begin{theorem}Let $(M,d)$ be unbounded and proper (closed bounded sets are compact), $o\in M$, and $\EE d(o,X)<\infty$. Put $J(x)=D_{O2}(x)^{-1}-1=\EE\sqrt{\det B_2(x,X,Y)}$ for iid $X,Y$. Along a sequence $R=d(o,x)\to\infty$ for which $d(x,z)-R\to b(z)$ locally uniformly,
+\[
+ J(x)/R\ \longrightarrow\ L(b)=\EE\sqrt{d(X,Y)^2-(b(X)-b(Y))^2}.
+\]
+All subsequential slopes arise this way. If the support does not embed isometrically in the real line, $J(x)$ is bounded above and below by positive multiples of $R$ at infinity. On a complete simply connected Riemannian manifold of nonpositive sectional curvature there is a dichotomy: this decay $D_{O2}(x)\asymp1/d(o,x)$ holds unless the support is contained in a geodesic line. In that case every point on that line has depth one. In particular this applies to the affine-invariant positive definite matrix manifold.
+\end{theorem}
+\begin{proof}Write $r=d(x,X)$, $s=d(x,Y)$, $l=d(X,Y)$. Factoring the Gram determinant gives
+\[
+ 4\det B_2=((r+s)^2-l^2)(l^2-(r-s)^2).
+\]
+The first square-root factor divided by $2R$ tends to one, and $r-s\to b(X)-b(Y)$. Write $u=d(o,X)$ and $v=d(o,Y)$. If $\max(u,v)\le R$, the integrand divided by $R$ is bounded by $2l\le2(u+v)$. Otherwise $\sqrt{\det B_2}\le rs$ gives the bound $R+u+v+uv/R\le 2(u+v)+uv$ for $R\ge1$. This dominator is integrable by independence and the first moment. Dominated convergence proves the formula. The distance differences are 1-Lipschitz, vanish at $o$ and are bounded by $d(o,z)$ at $z$. Arzel\`a--Ascoli on compact balls and diagonal extraction give a locally uniform subsequential limit for any escaping sequence. If slopes could tend to zero, extracting such a subsequence would give $L(b)=0$. By nonnegativity this implies $|b(X)-b(Y)|=d(X,Y)$ almost surely. Continuity and the support property extend the equality to all pairs of support points, so $b$ embeds the support isometrically in $\RR$. The same domination gives the uniform upper bound.
+
+In a Hadamard manifold an isometric subset of a line with at least two points is contained in one complete geodesic: equality of the triangle inequality puts each third point on the unique geodesic through a fixed pair, or on its unique continuation. The converse is immediate from the vanishing Heron area of every collinear triple. A singleton is also contained in a line. Hopf--Rinow supplies properness in finite dimension. \end{proof}
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

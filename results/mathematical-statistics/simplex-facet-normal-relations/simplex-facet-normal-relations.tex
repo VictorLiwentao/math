@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Cycle relations in sample-facet normals}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy (2025), Problem 27, formula (4)}, proposes almost-sure nonmembership of a sum of sample-facet normals in the span of the remaining normals. We use sorted sample indices and the cofactor orientation in the problem. The counterexample already has a proper span on the right.
+
+\begin{theorem}In every dimension $d\ge2$, for $d+1$ iid observations with a Lebesgue density there is a fixed subset of the $d$-tuples for which formula (4) fails with probability one. More generally a fixed scalar-coefficient linear combination of these oriented facet normals, for any $n\ge d$, vanishes identically precisely when the corresponding simplicial chain is a cycle. Otherwise it vanishes with probability zero for absolutely continuous joint data.
+\end{theorem}
+\begin{proof}Label each $(d-1)$-simplex by its ordered $d$ indices $I=(i_0,\dots,i_{d-1})$. Up to a single common factor and Hodge duality its normal is
+\[
+ N_I=(x_{i_1}-x_{i_0})\wedge\cdots\wedge(x_{i_{d-1}}-x_{i_0})
+ =\sum_{j=0}^{d-1}(-1)^j x_{i_0}\wedge\cdots\widehat{x_{i_j}}\cdots\wedge x_{i_{d-1}}.
+\]
+This expansion is the simplicial boundary map followed by the map sending an ordered face to the wedge of its vertex vectors. The latter wedges indexed by distinct $(d-1)$-subsets are linearly independent as vector-valued polynomials with constant coefficients: to isolate one subset, assign its variables the first $d-1$ coordinate vectors and all other variables zero. Thus the only constant relations are cycles. A nonzero component polynomial has a Lebesgue-null zero set. The quantifier here fixes the coefficients before sampling; arbitrary real dependencies chosen after observing the data need not be cycles.
+
+On $d+1$ vertices, the oriented boundary of the full $d$-simplex is a cycle by $\partial^2=0$. Thus $\sum_{j\text{ even}} N_{[d+1]\setminus\{j\}}=\sum_{j\text{ odd}} N_{[d+1]\setminus\{j\}}$. Select the smaller parity class as $I_0$ (either one in a tie). The sum outside $I_0$ belongs to its span and $|I_0|\le d-1$, so that span is proper. The identity holds on every sample. For three planar points the relation is simply $N_{12}+N_{23}=N_{13}$. The same argument works after common area normalization. For arbitrary prespecified orientation flips, choose the partition by the resulting boundary signs instead, with the empty span allowed if all signs agree.
+\end{proof}
+\paragraph{Significance and attribution.} Oriented simplex equilibrium and the chain boundary identity are classical. This corrects the stated statistical general-position test. It does not overturn the usual almost-sure affine general position of iid data with a density.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

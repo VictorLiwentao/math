@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A directional quantile criterion for random-hull concentration}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} \href{https://arxiv.org/abs/1101.4887}{Fresen} proves concentration of random convex hulls around floating bodies for log-concave laws. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy (2019), Problem 9}, asks for extensions. We give a necessary and sufficient condition for origin-symmetric laws with continuous positive density on $\RR^d$, in fixed dimension. The conclusion is convergence in probability with dilations about the specified origin.
+\begin{theorem}Let $q_u(p)$ be the upper $p$-tail quantile of $\langle u,X\rangle$ and put $K_n=\bigcap_{|u|=1}\{x:u\cdot x\le q_u(1/n)\}$. For the iid sample hull $H_n$ the following are equivalent:
+\begin{enumerate}
+\item For every $\epsilon>0$, $(1-\epsilon)K_n\subset H_n\subset(1+\epsilon)K_n$ with probability tending to one (take $0<\epsilon<1$).
+\item For every $0<a<b<\infty$, $\sup_{|u|=1}q_u(a/n)/q_u(b/n)\to1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}For $p$ small let $K(p)$ denote the corresponding halfspace intersection. Its support function satisfies
+\[
+ q_u(dp)\le h_{K(p)}(u)\le q_u(p).
+\]
+Indeed $q_u(p)$ is positive, continuous in $u$ by strict continuous marginal distributions and dominated convergence of the halfspace indicators, and is bounded above and away from zero on the sphere. The polar of $K(p)$ is the compact convex hull of $v/q_v(p)$. On an exposed supporting face containing $u/h_{K(p)}(u)$, Carath\'eodory in dimension at most $d-1$ expresses this point using at most $d$ generators. Thus $u=\sum c_i v_i$, $c_i\ge0$, and $h_{K(p)}(u)=\sum c_iq_{v_i}(p)$. Exceeding this last scalar forces a violation of at least one quantile inequality. A union bound proves the sandwich, without assuming that all quantile planes touch.
+
+Under condition 2 all the directional quantiles at $a/n$ are $(1+o(1))h_{K_n}(u)$ uniformly, for any fixed $a$. Since $\PP(h_{H_n}(u)\le q_u(a/n))=(1-a/n)^n$, taking $a$ first very small and then very large yields, for each $\epsilon>0$,
+\[
+ \sup_u\PP\bigl(|h_{H_n}(u)/h_{K_n}(u)-1|>\epsilon\bigr)\longrightarrow0.
+\]
+To obtain simultaneous control, apply a linear change of coordinates depending on $n$ so the John ellipsoid of the symmetric $K_n$ is the unit ball. Then $B\subset K_n\subset \sqrt d B$. The last probability statement is invariant under these changes by positive homogeneity (including for directions depending on $n$). On a fixed $\eta$-net the bound holds simultaneously by a union bound. On that event $H_n\subset 2\sqrt d(1-\eta)^{-1}B$ if the relative error on the net is less than one: test a maximum-length vertex against its nearest net direction. Support functions of bounded sets are Lipschitz with constant their outer radius. Choosing the net and its error sufficiently small, using $h_{K_n}\ge1$, gives condition 1.
+
+Conversely, on the event of condition 1 all directional support values are trapped between $(1\pm\epsilon)h_{K_n}$. A quantile $q_u(a/n)$ has limiting maximum-CDF value $e^{-a}\in(0,1)$ independently of $u$. If it fell outside that interval along any sequence of directions, one tail probability for the maximum would be bounded below away from zero, contradicting condition 1 (enlarge the interval slightly if necessary). Apply this to $a,b$ and send $\epsilon$ to zero.
+\end{proof}
+\paragraph{Example and priority.} A radial mixture of two centered Gaussians of distinct variances has identical quantiles in all directions and $q_u(a/n)\sim\sigma_{\max}\sqrt{2\log n}$. Such mixtures need not be log-concave: in one projection, or in the radial density profile in any fixed dimension, choose weights so the two density terms coincide at a large radius $r$. The second derivative of their log sum there equals the mean of their negative precisions plus $r^2$ times the positive variance of those precisions. Fresen's theorem supplies rates under log-concavity; the criterion here concerns which laws concentrate. Limit-shape results with a predetermined common scaling are studied by \href{https://doi.org/10.1017/apr.2020.14}{Balkema and Nolde}. The proof allows the shape of $K_n$ itself to vary.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
