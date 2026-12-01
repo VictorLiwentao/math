@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The gap in maximum-diversity support survives perturbation of a ball}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} For the kernel $e^{-|x-y|}$ on a three-dimensional ball of radius $R>R_3$, Dajani identifies the support of the equilibrium probability as the closed ball of radius $a<R$ together with the outer sphere. Section 6 asks whether the interior support remains separated from the outer boundary under small smooth perturbations. We prove uniform separation even for convex bodies close in Hausdorff distance, and identify the Hausdorff limits of both parts of their supports.
+
+\begin{theorem}
+Let $R>R_3$ and let $a$ be the interior radius from Dajani's Theorem 1.1. For each $b$ with $a<b<R$, all convex bodies $K\subset\mathbb R^3$ sufficiently close to $\overline B_R$ in Hausdorff distance have the following properties. The equilibrium probability on $K$ assigns positive mass to the interior and to the boundary. Its interior support points all lie in $\overline B_b$. Along any sequence $K_j\to\overline B_R$, the two compact sets of interior and boundary support points converge in Hausdorff distance to $\overline B_a$ and $\partial B_R$, respectively.
+\end{theorem}
+Here an interior support point belongs both to the measure's closed support and to $\operatorname{int} K$. These assertions concern location and separation. They do not presume that the perturbed inner support has a smooth or connected boundary.
+
+\paragraph{Equilibria and convergence.}
+Write $k(x,y)=e^{-|x-y|}$, $U_\mu(x)=\int k(x,y)d\mu(y)$ and $I(\mu)=\int U_\mu d\mu$. Strict positive definiteness gives a unique minimizing probability on each compact set; the strictly positive Fourier transform of $e^{-|x|}$ implies strict positivity on nonzero finite signed measures. For a minimizing $\mu$, first variation toward $\delta_x$ gives $U_\mu(x)\ge I(\mu)$ on $K$, and integration and continuity give equality on its support.
+For $K_j\to\overline B_R$ all measures live in a common compact set. Any weak limit of minimizers $\mu_j$ is supported in $\overline B_R$. Conversely every probability on the ball is a weak limit of probabilities on $K_j$, by approximating finite atomic measures and moving atoms by at most the Hausdorff distance. Continuity of energy for continuous kernels on a common compact set proves $\mu_j\Rightarrow\mu_R$ by uniqueness, and $I(\mu_j)\to I(\mu_R)=:\gamma$. The potentials converge uniformly on compact sets by their common Lipschitz bound.
+
+\paragraph{Excluding the middle annulus.}
+Dajani's Proposition 3.11 gives $U_{\mu_R}>\gamma$ on $a<|x|<R$ and
+$\operatorname{supp}\mu_R=\overline B_a\cup\partial B_R$. Thus every compact subannulus of this annulus is free of $\operatorname{supp}\mu_j$ eventually. To exclude interior support approaching the outer sphere requires a separate derivative argument.
+
+\paragraph{The outer collar.} Suppose $x_j\in\operatorname{int} K_j\cap\operatorname{supp}\mu_j$ tends to $x$ on $\partial B_R$. Fix $e=x/R$. The right-hand directional derivative of $U_{\mu_j}$ at $x_j$ along $e$ is nonnegative by the minimum condition. Its integrand off the diagonal is
+\[
+ -e^{-|x_j-y|}\frac{(x_j-y)\cdot e}{|x_j-y|};
+\]
+at $y=x_j$ the right derivative is $-1$. The integrands are bounded by one and dominated convergence justifies differentiating each integral. As $j\to\infty$, these integrals converge to the corresponding integral at $(x,\mu_R)$: away from an $\epsilon$-ball about $x$ use a continuous cutoff and uniform convergence, and in that ball the limsup of the absolute error is bounded by $2\mu_R(\overline B_{2\epsilon}(x))$. This tends to zero since Dajani's ball measure has no atom at $x$. At the limit, $(x-y)\cdot e>0$ on the closed ball except at $x$ itself. The integral is strictly negative, a contradiction. Together with the strict annular gap this precludes, by compactness, all interior support at radii exceeding $b$ for sufficiently close $K$.
+
+\paragraph{Both parts persist.}
+For Hausdorff distance $\delta<R$, convexity and support functions give $\overline B_{R-\delta}\subset K\subset\overline B_{R+\delta}$. Thus the interior part in $\overline B_b$ and the boundary part are compact and separated by at least $R-\delta-b$ for sufficiently small $\delta$. Every neighborhood of each point of $\overline B_a$ and of $\partial B_R$ has positive $\mu_R$ mass, hence positive $\mu_j$ mass eventually by the Portmanteau theorem. Near the former set this mass is interior; sufficiently close to the latter it must be boundary mass by the collar. This proves nonemptiness and the lower Hausdorff inclusions by finite covers. For the upper inclusions, all boundary points approach the sphere, while each limit of interior support points has radius at most $b$ and must be a contact point of $U_{\mu_R}$ by uniform convergence. The strict gap forces its radius to be at most $a$.
+
+\paragraph{Source and scope.}
+\href{https://arxiv.org/abs/2610.38031}{Adam Dajani, \emph{Maximum Diversity and Support Transitions on Disks and Three-Dimensional Balls} (October 2026), Theorem 1.1, Proposition 3.11 and Section 6}. The proof uses the ball's previously determined equilibrium and strict potential gap. It answers the separation question while leaving the regularity and topology of the perturbed free boundary open. The same argument applies to small smooth normal perturbations that contain a slightly smaller concentric ball and are contained in a slightly larger one, without requiring convexity in that formulation.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

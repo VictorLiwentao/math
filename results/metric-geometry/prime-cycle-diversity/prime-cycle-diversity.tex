@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Consecutive residues minimize magnitude and maximum diversity of sumsets}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Problem.} Aishwarya asks whether the magnitude or maximum diversity of a sumset in $\mathbb Z/p\mathbb Z$ is minimized by taking consecutive residues for the summands of the prescribed sizes. The graph has unit edges and the specified similarity is $e^{-d}$. We prove both comparisons in that normalization.
+
+\begin{theorem}
+Let $p$ be prime, let $A,B$ be nonempty subsets of the cycle of order $p$, and write $I_k=\{0,\ldots,k-1\}$. For $F$ equal to maximum diversity or magnitude,
+\[
+ F(A+B)\ge F(I_{|A|}+I_{|B|}).
+\]
+In fact, among sets of each cardinality the minimizers of both invariants are precisely the consecutive arcs, including the whole cycle.
+\end{theorem}
+
+\paragraph{A periodic comparison kernel.}
+Write $N=2h+1\ge7$, $q=e^{-1}$, $K_{ij}=q^{d(i,j)}$ and
+\[
+ G_{ij}=\frac{q^{d(i,j)}+q^{N-d(i,j)}}{1-q^N}
+       =\sum_{m\in\mathbb Z}q^{|i-j+mN|}.
+\]
+We restrict both matrices to the selected $k$ vertices in cyclic order. Write $g_i$ for the clockwise gaps, $\sum g_i=N$, $r_i=q^{g_i}$, $f(g)=(1-q^g)/(1+q^g)$. The inverse quadratic form is
+\[
+ z^TG^{-1}z=\sum_i\frac{(z_{i+1}-r_i z_i)^2}{1-r_i^2},
+ \qquad i\ \text{read cyclically}.
+\]
+Indeed for the operator $(Lz)_i=z_{i+1}-r_i z_i$ the geometric series above gives $LGL^T=\operatorname{diag}(1-r_i^2)$. One can check this by unwinding the period: for the line kernel $q^{|x-y|}$ the two increments from distinct successive disjoint gaps have covariance zero, and the increment on a gap has variance $1-r_i^2$. The periodized sum pairs a gap with all translates of the other. Also $L$ is invertible since $\prod r_i=q^N<1$. The formula applies when there are two vertices as well.
+
+For $k\ge2$, the components of $w=G^{-1}\mathbf1$ are $(f(g_{i-1})+f(g_i))/2$. They lie between $f(1)$ and one. Thus the reciprocal minimum probability energy for $G$ is $G_*(S)=\mathbf1^Tw=\sum_i f(g_i)$: normalization of $w$ achieves the unrestricted mass-one quadratic minimum. Since $K\le G$ entrywise, $D_{\max}(S)\ge G_*(S)$.
+
+\paragraph{The gap gained by a nonarc.} For an arc $I_k$ the value is $V=(k-1)f(1)+f(N-k+1)$. If $S$ is a nonarc, then $2\le k\le N-2$ and at least two gaps exceed one. Strict concavity of $f$ implies
+\[
+ G_*(S)-V\ge f(2)-f(1)-[f(N-k+1)-f(N-k)]
+ \ge \Delta:=2f(2)-f(1)-f(3).
+\]
+Indeed, shifting units from a smaller nontrivial gap to a larger one decreases the sum. Subject to having at least two nontrivial gaps, a minimum therefore has gaps $N-k,2,1,\ldots,1$.
+
+\paragraph{Returning to the graph kernel.}
+Every entry of $G-K$ lies in $[0,\epsilon_N]$, where
+$\epsilon_N=(q^{h+1}+q^N)/(1-q^N)$. Consequently the minimum probability energy of $K$ on the arc is at least $1/V-\epsilon_N$. Hence
+\[
+ D_{\max}(I_k)-V\le \frac{V^2\epsilon_N}{1-V\epsilon_N}.
+\]
+For clarity, here are strict rational bounds for this comparison. The elementary estimates $0.36787<q<0.36788$ give $\Delta>0.1558$. For $N=7$ the largest possible $V$ occurs at $k=5$ by monotonicity under inclusion. Then $V=4f(1)+f(3)<2.754$ and $\epsilon_7<0.01925$, which give a bound below $0.155$. For odd $N\ge9$, use $V\le U_N=1+0.47(N-3)$ and $\epsilon_N\le e_N=1.06(0.368)^{(N+1)/2}$. The latter follows by factoring $q^{h+1}$ and using $h\ge4$. At $N=9$, $U_N^2 e_N/(1-U_N e_N)<0.12$. Thereafter $U_{N+2}/U_N<1.25$, and $1.25^2(0.368)<1$, so both $U_N^2e_N$ and $U_Ne_N$ decrease. This proves $D_{\max}(S)>D_{\max}(I_k)$ for every nonarc.
+
+\paragraph{Signed magnitude.} We check that $K$ has a positive weighting in this range. The inverse quadratic form above gives $\|G^{-1}\|_\infty\le(1+q)/(1-q)<2.17$, where the norm is maximum absolute row sum. By summing geometric tails on the whole cycle,
+\[
+ \|G-K\|_\infty\le
+ \frac{2q^{h+1}/(1-q)+q^N[1+(1+q)/(1-q)]}{1-q^N}<0.063 .
+\]
+The bound is largest at $N=7$. Thus $H=G^{-1}(G-K)$ has norm $<0.14$. The symmetric matrix $K$ is positive definite, since $H$ is similar to $G^{-1/2}(G-K)G^{-1/2}$ and its eigenvalues have absolute value less than one. Moreover $K^{-1}\mathbf1=(I-H)^{-1}w$ differs from $w$ by less than $0.14/(1-0.14)$ in maximum norm, since $\|w\|_\infty\le1$. All its entries are positive, as $f(1)>0.46$. Magnitude therefore equals maximum diversity on each of these subsets. Singletons follow directly.
+
+\paragraph{Small primes and sumsets.}
+For $p=2,3$ every subset is an arc. For $p=5$, the only nonarcs have size two or three. At size two a nonarc has distance two instead of one. At size three an arc's three distances are $(1,1,2)$, while a nonarc's are $(1,2,2)$. A bijection can match them with every target arc distance weakly smaller and at least one strictly smaller. The arc is isometric to consecutive points of the line and has strictly positive equilibrium weights (the interval path kernel has inverse weighting with endpoint entries $1/(1+q)$ and interior entries $(1-q)/(1+q)$). Transport these weights to the nonarc. Its probability energy strictly decreases, proving the strict diversity comparison. Graph kernels on these cycles are positive definite: at $p=5$ the off-diagonal row sum $2q+2q^2$ may exceed one, but the eigenvalues $1+2q\cos(2\pi j/5)+2q^2\cos(4\pi j/5)$ are positive (for $j=1,4$ use $1-2q^2>0$, for $j=2,3$ use $1-2q>0$). The $p=2,3$ cases are equilateral. Magnitude dominates maximum diversity and agrees with it on the two small target arcs, giving the same strict comparison.
+
+Finally $|A+B|\ge m=\min(p,|A|+|B|-1)$ by Cauchy--Davenport. Both invariants are monotone under inclusion for these positive-definite kernels. Applying the fixed-cardinality result and $I_m\subseteq I_{|A+B|}$ proves the sumset assertion because $I_{|A|}+I_{|B|}=I_m$.
+
+\paragraph{Source and scope.} \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya (2021), Section 3.2.5, after Proposition 3.2.47, pp.~89--91}. The question there fixes $e^{-d}$ on the unit graph. The result concerns this kernel; the comparison at arbitrary rescalings is a distinct question. The two sumset inequalities and their isoperimetric ingredient are counted together.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

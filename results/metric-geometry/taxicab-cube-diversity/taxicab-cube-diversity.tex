@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{An octagon disproves cube minimality for maximum diversity}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Gautam Aishwarya proved that an axis-aligned cube minimizes magnitude amongst convex bodies of fixed volume in the taxicab norm. In the paragraphs after Theorems 1.2.4 and 3.2.40 of his 2021 dissertation he asks about the stronger assertion for maximum diversity. We give an equal-area octagon and square for which the octagon has strictly smaller maximum diversity. Both bodies are symmetric in each coordinate.
+
+\begin{theorem}
+Let $Q=[-1,1]^2$, $P=Q\cap\{x:|x_1|+|x_2|\le3/2\}$ and $K=\sqrt{8/7}\,P$. The area of both $Q$ and $K$ is four. In the taxicab metric, for $0<t\le1/10$,
+\[
+ D_{\max}(tK)\ \le\ \exp\bigl(t\sqrt{7/2}\bigr)
+ \ <\ (1+t)^2 = D_{\max}(tQ).
+\]
+Every dimension $n\ge 2$ admits full-dimensional equal-volume counterexamples.
+\end{theorem}
+Here $D_{\max}(tS)$ is the reciprocal of the minimum over probabilities on $S$ of the energy with kernel $\exp(-t\|x-y\|_1)$. Write $M(S)=\sup_\mu\mathbb E\|X-X'\|_1$ for independent draws from the same law on $S$. Jensen gives $D_{\max}(tS)\le e^{tM(S)}$.
+
+\paragraph{The octagon.} Four corner triangles each have area $1/8$, giving $|P|=7/2$. To maximize mean distance in a polytope one may restrict the probabilities to its vertices. Indeed, sample a vertex with conditional mean $x$ at each $x$ (barycentric coordinates on a triangulation provide measurable choices). Make the replacements independently at the two samples. Conditional Jensen for the norm shows that mean distance can only increase. For a real marginal with distribution function $F$, the expected absolute difference of two independent draws is $2\int F(s)(1-F(s))\,ds$, by integrating the indicator of a cut separating the two samples. This is concave in the marginal. Adding the coordinates proves concavity of mean taxicab distance in the joint law. The group of signed coordinate permutations acts transitively on the eight vertices, so group averaging proves that the uniform vertex law attains $M(P)$.
+
+For one coordinate of this law the absolute value is $1$ or $1/2$ with equal probabilities, and its sign is an independent fair sign. For independent signed samples with absolute values $a,b$, averaging the signs gives $(a+b+|a-b|)/2=\max(a,b)$. The expected coordinate distance is thus $3/4+(1/4)(1/2)=7/8$. Summing both coordinates and scaling gives $M(K)=(7/4)\sqrt{8/7}=\sqrt{7/2}$.
+
+\paragraph{The square.} On $[-t,t]$, the measure consisting of half Lebesgue measure and half a point mass at each endpoint has potential one for the kernel $e^{-|x-y|}$, by integrating the exponential on either side of $x$. Its mass is $1+t$. The product of two such measures has constant potential one on $tQ$, since the taxicab kernel factors. Its normalization minimizes probability energy. Indeed the quadratic energy of the difference of two probabilities is nonnegative by positive definiteness of the kernel, and its cross term against a constant-potential measure vanishes. Positive definiteness follows from the nonnegative Fourier transform $2/(1+\xi^2)$ in each coordinate. This gives the displayed expression. Finally $2\log(1+t)\ge 2t-t^2\ge1.9t>\sqrt{7/2}\,t$ in the asserted range.
+
+\paragraph{Higher dimensions.} Compare $Q_n=[-1,1]^n$ to $K_n=K\times[-1,1]^{n-2}$. They have volume $2^n$. Mean taxicab distance is additive on products at the optimum, since marginals give the upper bound and an independent product of optimizing laws attains it. The interval has mean-distance supremum one by the cut formula. Consequently $M(K_n)=\sqrt{7/2}+n-2<n$ whereas $D_{\max}(tQ_n)=(1+t)^n$. For sufficiently small $t>0$, $tM(K_n)<n\log(1+t)$.
+
+\paragraph{Sources and priority.} \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Aishwarya, \emph{Some information-theoretic notions of size in the metric setting} (2021), pp.~14 and 76}; \href{https://arxiv.org/abs/1908.11184}{Leinster and Roff, maximum diversity of a compact metric space}. The source poses cube minimality in prose and reserves Theorem 3.2.40 for signed magnitude. The counterexample concerns the probability-measure invariant. We found no prior explicit counterexample to this fixed-volume question.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

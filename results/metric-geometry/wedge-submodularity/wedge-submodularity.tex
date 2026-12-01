@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{When maximum diversity is submodular on wedge sums}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Aishwarya, Li, Madiman and Meckes ask for conditions under which maximum diversity is submodular on wedge sums of finite pointed metric spaces. A wedge identifies all basepoints to one point $o$ and sets interbranch distances equal to the sum of the distances to $o$. We give a sufficient condition covering all spaces of negative type at every scale, and an exact finite counterexample without a definiteness hypothesis.
+
+\begin{theorem}
+Fix $t>0$ and pointed finite metric spaces $(X_i,o_i)$. For a set $S$ of branches let $D(S)$ be the maximum diversity of their wedge (the empty wedge is one point). If each branch matrix $Z_i=(e^{-t d(x,y)})_{x,y\in X_i}$ is positive semidefinite, then
+\[
+ D(S\cup T)+D(S\cap T)\ \le\ D(S)+D(T).
+\]
+For general finite metric spaces the inequality can have a strictly positive defect, even when the two added branches are single edges.
+\end{theorem}
+
+\paragraph{A scalar formula.}
+For a similarity matrix $Z$, optimizing over scalar multiples of each probability gives
+\[
+ (\min_{p\ge0,\,\mathbf1^Tp=1}p^TZp)^{-1}=\max_{w\ge0}(2\mathbf1^Tw-w^TZw).
+\] The maximum exists since the strictly positive entries bound the objective above by a quadratic in the total mass. For the nonbase points of branch $i$ put $k_i(x)=Z_i(x,o)$ and $H_i=Z_i|_{X_i\setminus\{o\}}-k_i k_i^T$. The Schur complement gives $H_i\succeq0$. Similarity across branches factors as $k_i k_j^T$. If $w_i$ are the nonbase masses and $b\ge0$ the basepoint mass, the total quadratic energy is $(b+\sum_i k_i^T w_i)^2+\sum_i w_i^T H_i w_i$. Optimizing in $b$ gives
+\[
+ D(S)=1+\max_{w_i\ge0}\left\{\sum_{i\in S}\left[2(\mathbf1-k_i)^Tw_i-w_i^TH_iw_i\right]
+ -\left(\sum_{i\in S} k_i^Tw_i-1\right)_+^2\right\}.
+\]
+Define the nonincreasing functions
+\[
+ h_i(s)=\sup_{w\ge0}\{2(\mathbf1-(1+s)k_i)^Tw-w^TH_iw\},\qquad s\ge0 .
+\]
+They are finite: triangle inequalities make $H_i$ entrywise nonnegative with strictly positive diagonal. Then
+\[
+ D(S)=\min_{s\ge0}\left\{(1+s)^2+\sum_{i\in S} h_i(s)\right\}.
+\]
+Indeed $-z_+^2\le s^2-2sz$. At a maximizing collection of masses choose $s=(\sum k_i^Tw_i-1)_+$. Equality holds in the scalar bound. The first-order optimality inequalities on each positive orthant agree with those for $h_i(s)$, and concavity from $H_i\succeq0$ makes them sufficient. Thus this value of $s$ attains the minimum.
+
+\paragraph{Submodularity.} Let $s$ and $t'$ minimize the scalar formulas for $S$ and $T$, respectively. Interchange them along with $S,T$ if necessary so $s\le t'$. Evaluate the formula for $S\cap T$ at $s$ and that for $S\cup T$ at $t'$. The scalar terms cancel in the comparison. The only terms that can change are indexed by $S\setminus T$, and $h_i(t')\le h_i(s)$ for each. This proves the inequality, including for $D-1$, the source's normalization.
+
+\paragraph{A metric with two competing groups.}
+At scale one specify similarities instead of distances, setting $d=-\log Z$. Start with a basepoint $o$, a group $G$ of four points, and a group $J$ of three points. The diagonal is one. Distinct points in the same group have similarity $1/4$, pairs across groups have similarity $1/2$, and similarities to $o$ are $1/2$ on $G$ and $3/8$ on $J$. These define a metric: for each distinct triple, $Z_{ij}\ge Z_{ik}Z_{kj}$ since all off-diagonal entries lie between $1/4$ and $1/2$. Wedge on $l$ single-edge leaves of similarity $k=1/2$ to $o$. Let $D_l$ be the resulting diversity.
+
+For fixed totals $x,y$ on $G,J$, equal division within each minimizes energy since the coefficient of the sum of squared individual masses is $1-1/4>0$. In the quadratic objective on nonnegative masses the two group totals now have energy submatrix
+\[
+ \begin{pmatrix}7/16&1/2\\1/2&1/2\end{pmatrix}.
+\]
+Its determinant is $-1/32$. At an optimizer with $x,y>0$, one could vary the two totals in both directions along a negative eigenvector, keeping the other masses fixed. The objective would be strictly convex along this small segment, contradicting maximality at its midpoint. Hence at most one of the groups is used.
+
+\paragraph{Exact evaluation.}
+For just one group write $d$ for its diagonal energy coefficient after averaging and $u$ for its similarity to $o$. The $l$ leaves can also be averaged, giving coefficient $B=k^2+(1-k^2)/l$ on their total and cross coefficient $uk$ with the group. Together with $o$ the quadratic form is positive definite, since its Schur complement at $o$ is diagonal with entries $d-u^2$ and $B-k^2$. When the basepoint mass is unrestricted, optimizing gives group and leaf totals $(1-u)/(d-u^2)$ and $l/(1+k)$ and basepoint mass $1-u(1-u)/(d-u^2)-lk/(1+k)$. If this last quantity is nonnegative, diversity is $1+(1-u)^2/(d-u^2)+l(1-k)/(1+k)$. Otherwise the optimum is on the face with zero basepoint mass: the unconstrained group and leaf totals are positive, and a positive basepoint at the constrained optimum would force those same totals by eliminating the basepoint. On the zero face both totals are positive for the entries below, since $B>uk$ and $d>uk$. Inverting the two by two form gives $(B+d-2uk)/(Bd-u^2k^2)$.
+\[
+\begin{array}{c|ccc}
+ l & G\text{ only}\ (d=7/16,u=1/2) & J\text{ only}\ (d=1/2,u=3/8)&D_l\\\hline
+ 1&5/2&167/69&5/2\\
+ 2&8/3&192/71&192/71\\
+ 3&14/5&32/11&32/11
+\end{array}
+\]
+Take $C$ to be the original two groups with one leaf and take $A,B$ to be the two additional pointed single edges. The proposed inequality would require $D_3+D_1\le2D_2$. Instead,
+\[
+ D_3+D_1-2D_2=\frac{32}{11}+\frac52-\frac{384}{71}
+ =\frac1{1562}>0.
+\]
+\paragraph{Source and scope.}
+\href{https://arxiv.org/abs/2507.09698}{Gautam Aishwarya, Dongbin Li, Mokshay Madiman and Mark Meckes, \emph{Metric complexity is a Bryant--Tupper diversity} (2025 preprint), Question 4.1};
+\href{https://doi.org/10.1090/proc/17752}{journal article}. The sufficient condition is at the scale in question. Positive semidefiniteness is not asserted to be necessary for individual triples. The source proves two-branch subadditivity and asks about three-branch submodularity. We found no earlier resolution with this sufficient condition and an unrestricted counterexample.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

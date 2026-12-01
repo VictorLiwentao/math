@@ -1,0 +1,39 @@
+# Mixed-sign Riesz capacity ratios
+
+For $s>0$ put $C_s(K)=(\max_\mu\iint |x-y|^s\,d\mu(x)d\mu(y))^{1/s}$ over probabilities on $K$. This is $\operatorname{Cap}_{-s}$ in Clark and Laugesen's notation. Write $B$ for the unit ball. The mixed-sign part of their ball conjecture predicts
+
+$$\frac{\operatorname{Cap}_q(K)}{\operatorname{Cap}_q(B)}\le\frac{C_s(K)}{C_s(B)}\qquad(n-2\le q<n,\quad s>0).$$
+
+Below are proofs in the plane, in dimensions at least four, and for $s\ge1$ in every dimension $n\ge2$. The argument leaves $n=3,\ 0<s<1$ unresolved. The source also has other branches comparing two nonnegative exponents. These results are recorded as progress on the conjecture. [Clark and Laugesen, Conjecture 12 and Theorem 13](https://arxiv.org/abs/2410.14809)
+
+## Mean width for powers at least one
+
+Minkowski’s integral inequality gives $C_s(K+L)\le C_s(K)+C_s(L)$ for $s\ge1$. To see this, lift a finite probability on the sum by choosing a representation at each atom, draw two independent copies of the pair, and use the triangle inequality in $L^s$. Finite probabilities approximate all probabilities by continuity. Convexification leaves $C_s$ unchanged, by Jensen applied to independent barycentric representations of samples in the hull. Finite combinations of rotations of the convex hull approximate its rotational Minkowski average in Hausdorff distance: average the continuous support functions using finite partitions of the orthogonal group of vanishing diameter. The average body is a ball of radius $w(K)/2$, where $w$ is mean width. Subadditivity, homogeneity and Hausdorff continuity of $C_s$ imply $C_s(K)/C_s(B)\ge w(K)/2$. The complementary upper bound $\operatorname{Cap}_q(K)/\operatorname{Cap}_q(B)\le w(K)/2$ for $q\ge n-2$ is known. [Clark and Laugesen, discussion after Corollary 5](https://arxiv.org/abs/2611.19258)
+
+## A planar estimate from polynomial lemniscates
+
+For $0<s\le2$, uniform measure on the unit circle maximizes the $s$-distance energy on the disk. The kernel $|x-y|^s$ is conditionally negative definite, so energy is concave in the probability. A disk probability can first be swept onto the circle without lowering energy: for each interior point use harmonic measure at that point, independently for both samples. Subharmonicity of $|z-w|^s$ in each variable justifies sweeping first one sample and then the other. Rotational averaging on the boundary finishes the argument.
+
+Let $P$ be monic, of degree $d$, and let $L=\{|P|\le1\}$. Its logarithmic capacity is one, by its exterior Green function $d^{-1}\log|P|$. For $u$ on the unit circle and $\zeta\in\mathbb C$, consider the $d$ roots counted with multiplicity of
+$$\zeta^d P(w/\zeta)=u.$$
+The expression on the left is a monic polynomial in $w$ with polynomial coefficients in $\zeta$, also at zero. For two circle points $u,v$, the average of $|w-w'|^s$ over all pairs of roots in their respective fibers is subharmonic in $\zeta$. Locally off finitely many discriminant zeros this is the mean of powers of absolute values of holomorphic functions; at collisions the root multiset is continuous and bounded locally, so the singularities are removable for subharmonic functions. The discriminants are nonzero at $\zeta=0$.
+
+Average the submean inequality on $|\zeta|=1$ over independent uniform $u,v$. At zero the two sampled roots are independent uniform circle points. For $\zeta$ on the unit circle the two samples are a common rotation of independent samples from the law obtained by choosing a uniform phase and a uniform root of $P(z)$ equal to that phase. This law is supported on $\partial L$. Common rotation preserves the integrand. Thus $C_s(L)\ge C_s(B)$, with the lower bound achieved by a trial measure supported on $\partial L$.
+
+For a general compact planar $K$ of positive logarithmic capacity, fill its bounded complementary components to obtain $H$ of the same logarithmic capacity. Hilbert’s lemniscate theorem supplies filled polynomial lemniscates $H\subset\operatorname{int}L_j\subset L_j\subset H_{1/j}$, where the final set is the closed neighborhood. Translation and dilation reduce each comparison to a monic polynomial with unit level. The boundary trial probabilities have weak limit points supported on $\partial H\subset K$, since the bounding lemniscates enclose $H$ and lie in shrinking neighborhoods. Their logarithmic capacities are at least that of $K$ by inclusion. Continuity of positive-power energy under weak limits gives $C_s(K)\ge \operatorname{Cap}_0(K)C_s(B)$. If the logarithmic capacity is zero the comparison with it is automatic. The known sharp comparison $\operatorname{Cap}_q(K)/\operatorname{Cap}_q(B)\le\operatorname{Cap}_0(K)$ for $0<q<2$ gives the claimed mixed-sign inequality. [Polynomial lemniscate approximation](https://doi.org/10.1007/s43037-022-00189-3) · [Su, Sun and Xiong, Theorem 1.1](https://arxiv.org/abs/2610.04811)
+
+## Newtonian potentials in dimension at least four
+
+It suffices to compare $C_s$ to Newtonian capacity, since Su, Sun and Xiong already compare each admissible positive numerator to Newtonian capacity. Consider $0<s<1$ and normalize $\operatorname{Cap}_{n-2}(K)=1$; the zero-capacity case is automatic. Let $\mu$ be the Newtonian equilibrium probability and $\nu$ uniform on the unit sphere. Translate to make both means zero. Their Newtonian potentials $U,V$, for kernel $|x|^{2-n}$, satisfy $0<U,V\le1$. The symmetric decreasing rearrangement satisfies $U^*\le V$ by Lemma 4.1 of Su, Sun and Xiong. Put $g(x)=|x|^{s-4}$, positive, radial decreasing and locally integrable because $n+s>4$. Applying Riesz rearrangement to $U\mathbf1_{B_T}$ in both slots and using $(U\mathbf1_{B_T})^*\le V\mathbf1_{B_T}$ gives
+$$\iint_{B_T^2}(U(x)U(y)-V(x)V(y))g(x-y)\,dx\,dy\le0.$$
+
+On this symmetric domain the integrand can instead be integrated as $(U-V)(x)(U+V)(y)g(x-y)$. This expression is absolutely integrable on the whole product space. Indeed the classical Riesz convolution identity gives
+$$((U+V)*g)(x)=c_{n,s}\int|x-z|^{s-2}\,d(\mu+\nu)(z),\qquad c_{n,s}>0.$$
+It follows either by scaling and translation of the convolution of the two power kernels or by the Riesz composition formula. The convolution converges at infinity since $s<2$ and at each isolated kernel singularity away from coinciding sources since $n+s>4$. The resulting function is locally integrable and is $O(|x|^{s-2})$ at infinity. Equal mass and barycenter give $U-V=O(|x|^{-n})$ by Taylor expansion. Dominated convergence therefore gives $\int (U-V)((U+V)*g)\le0$.
+
+In distributions $\Delta(U-V)=-c_n(\mu-\nu)$, $c_n>0$, and $\Delta|x-z|^s=s(s+n-2)|x-z|^{s-2}$. Integrating by parts twice gives
+$$\int(U-V)(x)|x-z|^{s-2}\,dx
+=-\frac{c_n}{s(s+n-2)}\int|y-z|^s\,d(\mu-\nu)(y).$$
+For justification, smooth the power kernel at $z$ by convolution with an approximate identity and insert a cutoff at radius $T$. The local Laplacians converge in $L^1$ against the bounded potentials and the smoothed powers converge locally uniformly against the measures. Cutoff terms are $O(T^{s-2})$ by equal mass and barycenter (equivalently $\nabla(U-V)=O(T^{-n-1})$). Now integrate in $z$ against $\mu+\nu$. The cross terms cancel, and the preceding nonpositive bound becomes $\iint |x-y|^s d\mu(x)d\mu(y)\ge\iint |x-y|^s d\nu(x)d\nu(y)$. The sphere measure maximizes this energy on the ball by subharmonic sweeping and rotational averaging as above, since $\Delta|x-y|^s=s(s+n-2)|x-y|^{s-2}\ge0$. This yields the asserted sharp comparison. [Su, Sun and Xiong, Section 4 and Lemma 4.1](https://arxiv.org/abs/2610.04811)
+
+The whole-space subtraction is essential: the two unrenormalized potential integrals can separately diverge. In dimension three and $s<1$, the proposed convolution kernel is no longer locally integrable. None of the arguments above removes that obstruction.
