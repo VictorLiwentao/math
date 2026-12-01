@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: The sharp order cutoff for relative Renyi comparisons under power-law tails
+  description: In every positive dimension and for every normalized generalized Gaussian power-law
+    reference with b>0 and ab greater than the dimension, every 0<p<q with q>1 and every d>0 admit
+    compactly supported log-affine relative densities of exactly lower divergence d and arbitrarily
+    large higher divergence. The case p=1 uses the normalized relative Shannon divergence.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.IT
+  msc2020:
+  - 60E15
+  - 94A17
+  - 52A40
+sources:
+- title: The sharp order cutoff for relative Renyi comparisons under power-law tails
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-heavy-tail-renyi-obstruction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/heavy-tail-renyi-obstruction
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.1.4, Remark 12 and Section 5.1.5)
+status:
+  scope: Both conclusions of the displayed manuscript theorem, including all admitted lower orders,
+    exact calibration, arbitrary higher divergence and actual variance under the tilted measure in
+    every positive dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The reference is normalized Lebesgue measure with density proportional to (1+‖x‖ᵇ)⁻ᵃ
+    on Euclidean space. Relative densities are exponentials of continuous affine functions on compact
+    convex supports and zero outside. The two lower-order formulas use the usual power integral and
+    the actual integral of u log u at order one. The varentropy proof uses exponential tilting and
+    the second derivative of the log moment-generating function.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: No higher-order divergence bound at a fixed lower divergence
+    lean: PowerTail.fixed_order_obstruction
+    module: SolvedProblems.HeavyTailRenyiObstruction
+    status: proved
+    note: In every positive dimension and for every normalized generalized Gaussian power-law reference
+      with b>0 and ab greater than the dimension, every 0<p<q with q>1 and every d>0 admit compactly
+      supported log-affine relative densities of exactly lower divergence d and arbitrarily large
+      higher divergence. The case p=1 uses the normalized relative Shannon divergence.
+  - source: Unbounded relative varentropy
+    lean: PowerTail.unbounded_relative_varentropy
+    module: SolvedProblems.HeavyTailRenyiObstruction
+    status: proved
+    note: For each such reference, compactly supported log-affine relative densities yield arbitrarily
+      large variance of their log density under the actual normalized tilted probability law.
+  - source: Precise reference moment threshold
+    lean: PowerTail.power_moment_iff
+    module: SolvedProblems.HeavyTailRenyiObstruction
+    status: proved
+    note: The radial moment of nonnegative order t against the Lebesgue density proportional to (1+‖x‖ᵇ)⁻ᵃ
+      is finite exactly when t<ab−dim.
+  - source: From a divergence gap to variance
+    lean: PowerTail.varentropy_from_gap
+    module: SolvedProblems.HeavyTailRenyiObstruction
+    status: proved
+    note: For any probability reference on Euclidean space, a gap between its order-two and Shannon
+      relative divergences exhibited by one compactly supported log-affine density yields another
+      compactly supported log-affine density whose relative varentropy exceeds any nonnegative strict
+      lower bound on that gap.
