@@ -262,6 +262,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [madiman-all-exponents](madiman-all-exponents/comparator.json) | 4 | 48,828 | `41f3d6281e60117e284c69fa28a33a6291371702417554665080f0da70873193` |
 | [diameter-disk-fifth-maximum](diameter-disk-fifth-maximum/comparator.json) | 3 | 48,574 | `7cd79514ff333e6373fd7c9a63a251d0fd2c832b94e9aaec58f449d2c6744e90` |
 | [sharp-radius-all-sections](sharp-radius-all-sections/comparator.json) | 8 | 48,420 | `a0e93546beee9da26ea9cb6117b8ae50c1c8a5b0191f1e0ede6638706a53696e` |
+| [diameter-disk-selection](diameter-disk-selection/comparator.json) | 4 | 41,842 | `e040904a3cd2ec38ceb2b7328627431218ea238d430d8eb9303b6c79cfab80b0` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: No point need lie in half of the random diameter disks
+  description: A smooth planar probability law has closed diameter-disk coverage at most 47/100 everywhere,
+    and a 500-point set in general position has no point covered by half the unordered-pair disks.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 52C10
+  - 60D05
+sources:
+- title: No point need lie in half of the random diameter disks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-diameter-disk-selection
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/metric-geometry/diameter-disk-selection
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 29, the first selection question for diameter balls)
+status:
+  scope: The random endpoints are independent draws from an actual probability measure with smooth
+    nonnegative Lebesgue density. For the finite counterexample the 500 points are distinct, no three
+    lie on any common line, no four lie on any common circle, and the denominator counts each unordered
+    pair of distinct endpoints once.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The numbered selection theorem and the finite-set conclusion use an independent construction
+    with five directions on 100 separated geometric scales. Compactly supported smooth bumps give
+    the probability law, while generic small perturbations give the finite set. The same uniform count
+    controls both.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The smooth diameter-disk selection counterexample
+    lean: DiskSelection.smooth_counterexample
+    module: SolvedProblems.DiskSelectionCounterexamples
+    status: proved
+    note: There exists a probability measure on the plane with a smooth nonnegative Lebesgue density
+      for which the supremum of independent-pair closed-disk coverage is strictly below one half.
+  - source: Uniform quantitative bound
+    lean: DiskSelection.uniform_smooth_bound
+    module: SolvedProblems.DiskSelectionCounterexamples
+    status: proved
+    note: For this explicit multiscale mixture, each point has diameter-disk coverage at most 47/100.
+  - source: A finite counterexample in general position
+    lean: DiskSelection.finite_geometric_counterexample
+    module: SolvedProblems.DiskSelectionCounterexamples
+    status: proved
+    note: A 500-point planar set with no collinear triple or cocircular quadruple has coverage strictly
+      below one half of its unordered distinct-endpoint disks everywhere.
+  - source: The disk event in plane coordinates
+    lean: DiskSelection.hits_iff_closed_disk
+    module: SolvedProblems.DiskSelectionCounterexamples
+    status: proved
+    note: The nonpositive-dot-product condition is exactly the closed Euclidean midpoint disk of radius
+      half the endpoint distance.
