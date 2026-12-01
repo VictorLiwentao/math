@@ -236,3 +236,4 @@ public import SolvedProblems.CompactTractableMagnitudeGap
 public import SolvedProblems.SharpIsotropicCube
 public import SolvedProblems.InformationFluctuationLimits
 public import SolvedProblems.MadimanEuclidean
+public import SolvedProblems.SharpRadiusDensity

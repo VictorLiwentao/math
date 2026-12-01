@@ -257,6 +257,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [sharp-radius-isotropic-cube](sharp-radius-isotropic-cube/comparator.json) | 3 | 41,546 | `ceb5a4c7fa6f663fccd3f4ad9213ca8a16e9a07d51713d35d6c6dc7996efc381` |
 | [information-fluctuation-limits](information-fluctuation-limits/comparator.json) | 3 | 46,834 | `a48e957d32db84d7be627b07841c2c3015ea688fda36847841e3f99fd5f68bf8` |
 | [madiman-euclidean](madiman-euclidean/comparator.json) | 2 | 48,650 | `da3745d5a9e8d4db7518579117a65881681a7c942fd16e384aca28a23ec2a7bb` |
+| [sharp-radius-density](sharp-radius-density/comparator.json) | 5 | 47,371 | `c7f20877e9e31a7a707fad2e9a47462caa8b1880b8f8b5a6d317264ec50cf9b6` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

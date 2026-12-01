@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: The sharp radius for noncentral sections in arbitrary codimension
+  description: Every upper semicontinuous even isotropic log-concave probability density in every
+    positive Euclidean dimension obeys both quantitative lower bounds on the closed radius-√3 ball.
+    The cube realizes the endpoint obstruction in every dimension.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 52A40
+  - 60E15
+sources:
+- title: The sharp radius for noncentral sections in arbitrary codimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-radius-noncentral-sections
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.3.3, level-set inclusion (5.3.3))
+status:
+  scope: The entire displayed density theorem is proved, including f(x)≥exp(−√((d+1)(d+2)))f(0), the
+    absolute bound f(x)^(1/d)≥exp(−√6)/√(2πe), and sharpness in each positive dimension. The corresponding
+    translated-section obstruction for products of cubes is explicit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The density is a Lebesgue density on Mathlib’s EuclideanSpace in dimension n+1. Isotropy
+    is expressed by the second-moment quadratic form ∫⟪u,x⟫² f(x)dx=‖u‖² for every vector; evenness
+    gives centering. All truncation, level sets, symmetrizations, layer cake, gamma moment estimates,
+    rotation and separation arguments are proved. A Gaussian tangent inequality yields the exact absolute
+    constant. The closed cube witness uses its true product Lebesgue density and explicit Euclidean
+    norm.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main density theorem
+    lean: IsotropicRadius.density_theorem
+    module: SolvedProblems.SharpRadiusDensity
+    status: proved
+    note: Both quantitative lower bounds hold at every point of the closed Euclidean radius-√3 ball
+      for every upper semicontinuous even log-concave isotropic probability density.
+  - source: Convex-body directional variance estimate
+    lean: IsotropicRadius.directional_moment
+    module: SolvedProblems.SharpRadiusDensity
+    status: proved
+    note: For any compact symmetric convex subset of Euclidean space supported in a slab of half-width
+      h, its unnormalized second moment in the unit slab direction is at most h²/3 times its volume.
+  - source: Optimality in every dimension
+    lean: IsotropicRadius.sharpness
+    module: SolvedProblems.SharpRadiusDensity
+    status: proved
+    note: For any coordinate index and each radius above √3, exhibits a zero-density point of that
+      exact Euclidean norm for an upper semicontinuous even log-concave isotropic probability density
+      positive at zero.
+  - source: Moment finiteness
+    lean: IsotropicRadius.integrable_moments
+    module: SolvedProblems.SharpRadiusDensity
+    status: proved
+    note: The product of the cube density with any coordinate monomial is absolutely integrable.
+  - source: Sharpness for coordinate sections of product cubes
+    lean: IsotropicRadius.section_sharpness
+    module: SolvedProblems.SharpRadiusDensity
+    status: proved
+    note: For any section dimension k and any translation radius R>√3 in the normal coordinate space,
+      gives a translation where the section is empty and has k-dimensional volume zero. The central
+      section has exact volume (2√3)^k.
