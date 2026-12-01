@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: The sharp moment threshold for bounded extreme spatial power quantiles
+  description: For every 2 < p < 3, the centered spatial power objective tends to infinity uniformly
+    over all directions of norm at most one under finite variance and noncollinearity. Every lower
+    moment exponent admits a noncollinear law with actual interior minimizers that all escape to infinity.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G32
+  - 60E05
+sources:
+- title: The sharp moment threshold for bounded extreme spatial power quantiles
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-moment-spatial-quantiles
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/sharp-moment-spatial-quantiles
+  relationship: formalizes
+- title: Dimitri Konen and Davy Paindaveine
+  location: https://doi.org/10.3150/21-BEJ1404
+  relationship: background
+  note: Dimitri Konen and Davy Paindaveine (conjecture following Theorem 7.2)
+status:
+  scope: Both directions of the manuscript’s sharp moment threshold and the counterexample to the
+    natural-moment conjecture of Konen and Paindaveine, in every ambient dimension at least two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof uses the original loss and subtracts its value at the origin inside the expectation.
+    A uniform lower bound for the projected variance of two independent draws controls the finite-variance
+    case. For sharpness a geometric law on dyadic distances and three explicit point masses replace
+    the continuous Pareto example. Their real moments are integrable at each prescribed lower order
+    and at p−1. Every subunit parameter has a genuine global minimizer, the unit-direction objective
+    is unbounded below, and all minimizing selections leave every bounded set.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Uniform finite-variance bound
+    lean: SpatialPowerQuantiles.uniform_coercivity
+    module: SolvedProblems.SharpSpatialPowerQuantiles
+    status: proved
+    note: For every objective level one radius works simultaneously for all directions in the entire
+      closed unit ball and all sufficiently distant candidates.
+  - source: Failure for every lower moment
+    lean: SpatialPowerQuantiles.lower_moments_fail
+    module: SolvedProblems.SharpSpatialPowerQuantiles
+    status: proved
+    note: In every dimension d≥2 and for every s<2, a probability with the stated moments and noncollinear
+      support has endpoint objective unbounded below, with every minimizing selection escaping as
+      the parameter approaches one.
+  - source: Existence of actual interior quantiles
+    lean: SpatialPowerQuantiles.exists_minimum
+    module: SolvedProblems.SharpSpatialPowerQuantiles
+    status: proved
+    note: For every subunit direction, integrability of the first and natural (p−1)-moments suffices
+      for a global minimizer.

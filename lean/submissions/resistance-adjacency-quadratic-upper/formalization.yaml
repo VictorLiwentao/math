@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: One edge requires quadratically many effective-resistance queries
+  description: There is a deterministic exact-resistance oracle decision tree on every labeled connected
+    graph of order n that answers the designated adjacency question after querying each unordered
+    distinct pair once.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.DS
+  - math.CO
+  msc2020:
+  - 05C85
+  - 68Q87
+sources:
+- title: One edge requires quadratically many effective-resistance queries
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-resistance-adjacency
+  location: https://github.com/VictorLiwentao/solved-problems/tree/3cd967970c9f0d401b9f9f581ef57fcf81856bc7/results/graph-theory/resistance-adjacency
+  relationship: formalizes
+- title: Huck Bennett, Mitchell Black, Amir Nayyeri and Evelyn Warton
+  location: https://arxiv.org/abs/2502.18350
+  relationship: background
+  note: Huck Bennett, Mitchell Black, Amir Nayyeri and Evelyn Warton (question after Theorem 28 in
+    the ALT 2026 paper)
+status:
+  scope: The full upper-bound direction holds for arbitrary connected finite labeled simple graphs
+    and an explicitly formalized adaptive query-tree model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The oracle uses the Kirchhoff voltage-drop definition of ResistanceLifts.resistance
+    for actual unweighted SimpleGraphs. An explicit batch-query tree asks all unordered distinct pairs.
+    Exact identifiability of connected unweighted graphs proves its readout answers the requested
+    bit.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Quadratic upper bound
+    lean: ResistanceQuery.quadratic_upper
+    module: SolvedProblems.ResistanceQueryUpper
+    status: proved
+    note: For any designated labels there exists a deterministic adaptive oracle strategy with budget
+      at most n² which is correct on every connected labeled n-vertex graph.
+  - source: Exact batch strategy
+    lean: ResistanceQuery.upper
+    module: SolvedProblems.ResistanceQueryUpper
+    status: proved
+    note: The concrete query tree asks every unordered distinct vertex pair once and returns the true
+      designated adjacency bit from the exact voltage readings.

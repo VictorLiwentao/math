@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: The sharp norm range for Ball bodies of convex measures
+  description: In every dimension d≥2, for every β≥d and p>β−1 there are even full-dimensional κ-concave
+    probability laws for which the Ball radial gauge violates the triangle inequality. Both compact
+    support and an everywhere-positive continuous density are attained, with all positive ray moments
+    finite. The volume exponent p=d fails whenever κ<−1.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.FA
+  - math.PR
+  msc2020:
+  - 52A40
+  - 60E15
+sources:
+- title: The sharp norm range for Ball bodies of convex measures
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-ball-body-range
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/metric-geometry/sharp-ball-body-range
+  relationship: formalizes
+- title: Sergey G. Bobkov
+  location: https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf
+  relationship: background
+  note: Sergey G. Bobkov (Section 2, following equation (2.5); published online 2009, journal issue
+    2010)
+status:
+  scope: The concavity inequality is proved for the actual Lebesgue-density probability measure on
+    every pair of positive-mass Borel sets and every set containing their Minkowski combination. Its
+    exponent is κ=−1/(β−d) when β>d and it is the minimum at β=d. Proof includes a finite-dimensional
+    negative-parameter Borell–Brascamp–Lieb inequality, compact approximation and inner regularity.
+    The variables use ℝ × (Fin (d−1) → ℝ).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The dimension and density exponent are related by d≤β; the proof covers the strict
+    range β−1<p<β asked in Bobkov’s question, its extension through p=β and all larger p, and the
+    limiting measure-concavity class β=d. The rectangular and exponential-barrier constructions use
+    the original ray integral and a positive normalization constant.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Bounded-support κ-concave counterexample
+    lean: SharpBallBody.compact_ball_body_counterexample
+    module: SolvedProblems.SharpBallBodyRange
+    status: proved
+    note: For all β≥d≥2 and p>β−1 a bounded rectangular support gives a normalized, symmetric, full-dimensional
+      κ-concave law with every positive ray moment finite and a strict triangle violation.
+  - source: Everywhere-positive κ-concave counterexample
+    lean: SharpBallBody.positive_ball_body_counterexample
+    module: SolvedProblems.SharpBallBodyRange
+    status: proved
+    note: For all the same parameters a finite exponential barrier provides an everywhere-positive
+      continuous density. Its normalized probability measure satisfies the full setwise κ inequality,
+      and its radial gauge fails for two directions.
+  - source: Failure when p=d and κ<−1
+    lean: SharpBallBody.volume_exponent_counterexample
+    module: SolvedProblems.SharpBallBodyRange
+    status: proved
+    note: For each κ<−1, β=d−1/κ and p=d give an everywhere-positive continuous counterexample.

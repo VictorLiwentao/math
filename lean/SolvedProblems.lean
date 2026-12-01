@@ -278,3 +278,10 @@ public import SolvedProblems.HyperbolicPlaneComparisons
 public import SolvedProblems.ResistanceAdjacencyTheorem
 public import SolvedProblems.HausdorffGaugeProfiles
 public import SolvedProblems.SignedDistanceEquilibrium
+public import SolvedProblems.SharpSpatialPowerQuantiles
+public import SolvedProblems.AxiomaticPairDiversity
+public import SolvedProblems.AffineCompactObstruction
+public import SolvedProblems.FiniteSampleMagnitude
+public import SolvedProblems.ResistanceQueryUpper
+public import SolvedProblems.FlatTorusComparisons
+public import SolvedProblems.SharpBallBodyRange

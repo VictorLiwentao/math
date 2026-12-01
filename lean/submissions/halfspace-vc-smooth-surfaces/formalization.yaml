@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Distance comparisons can shatter arbitrarily many points on a smooth surface
+  description: For every finite derivative order k and every positive tolerance, a smooth conformal
+    metric on the flat two-torus is Cᵏ-close to the original flat metric and strictly realizes all
+    finite distance-comparison labellings.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  - math.ST
+  msc2020:
+  - 53C22
+  - 62H05
+  - 68Q32
+sources:
+- title: Distance comparisons can shatter arbitrarily many points on a smooth surface
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-halfspace-vc-smooth-surfaces
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/halfspace-vc-smooth-surfaces
+  relationship: formalizes
+- title: Xiongtao Dai and Sara López-Pintado
+  location: https://doi.org/10.1080/01621459.2021.2011298
+  relationship: background
+  note: Xiongtao Dai and Sara López-Pintado (Section 3, discussion of finite VC dimension before Proposition
+    3)
+status:
+  scope: For every finite derivative order k and every positive tolerance, a smooth conformal metric
+    on the flat two-torus is Cᵏ-close to the original flat metric and strictly realizes all finite
+    distance-comparison labellings.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The underlying torus is the complex plane modulo both independent side-ten lattice
+    periods. The conformal tensor is (1+F)g_flat, with a uniform sum of all derivative bounds through
+    k. Its distance is the infimum of the tensor-length integrals over C¹ lifted curves in every winding
+    class. One metric works for every sample size. The reflected sites have equal original distance
+    from each probe, and a private smooth bump forces an actual strict length gap on exactly one member
+    of each pair.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, flat two-torus assertion
+    lean: SurfaceComparison.flat_torus_comparisons
+    module: SolvedProblems.FlatTorusComparisons
+    status: proved
+    note: For every finite derivative order k and every positive tolerance, a smooth conformal metric
+      on the flat two-torus is Cᵏ-close to the original flat metric and strictly realizes all finite
+      distance-comparison labellings.
+  - source: Private planar midpoints
+    lean: SurfaceComparison.midpoint_rigid
+    module: SolvedProblems.FlatTorusComparisons
+    status: proved
+    note: Every midpoint of a probe-to-signed-site segment lies on exactly its own segment, including
+      the limit parameters of the countable families.

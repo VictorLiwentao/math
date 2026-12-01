@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Affine compactness and 2-SAT without choice
+  description: For a universal ultrahomogeneous ordered poset, the explicit 2-SAT instance is invariant,
+    every finite subinstance has a finitely supported solution, and the whole instance has none. Compatible
+    finite linear extensions are in bijection with ordinary global order extensions.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.LO
+  msc2020:
+  - 03E25
+  - 06A07
+sources:
+- title: Affine compactness and 2-SAT without choice
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-affine-compactness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/set-theory/affine-compactness
+  relationship: formalizes
+- title: Anthony Li, Ishin Shan, Matthew Snodgrass, Riley Thornton and Rui Zhou
+  location: https://arxiv.org/abs/2609.33873
+  relationship: background
+  note: Anthony Li, Ishin Shan, Matthew Snodgrass, Riley Thornton and Rui Zhou (after Thm. 5)
+status:
+  scope: The finite-support 2-SAT obstruction and the global-order interpretation of the charge space.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Opposite variables and implications encode incompatible orientations in two clauses.
+    The genericity hypotheses are finite universality and finite ultrahomogeneity, together with strictness
+    and transitivity of the poset relation. Finite support is required with respect to the actual
+    order automorphism group.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Encoding global linear extensions
+    lean: AffineCompact.Extension.toOrder_bijective
+    module: SolvedProblems.AffineCompactObstruction
+    status: proved
+    note: Coherent finite-word points and ordinary binary linear orders extending the given poset
+      are in bijection.
+  - source: 2-SAT failure in the finite-support interpretation
+    lean: AffineCompact.TwoSAT.twoSAT_obstruction
+    module: SolvedProblems.AffineCompactObstruction
+    status: proved
+    note: The constraints are invariant, every finite subinstance has a finitely supported solution,
+      and no global solution is finitely supported.

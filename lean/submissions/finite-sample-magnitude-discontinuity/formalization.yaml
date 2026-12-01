@@ -1,0 +1,68 @@
+version: v0.4
+project:
+  name: Finite samples can lose magnitude continuity at a singleton
+  description: A single compact convex tractable subset of real L¹ contains n-leaf samples converging
+    to the zero singleton with exact magnitude 1 + n tanh(1/(2n)), tending to 3/2.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 46E30
+sources:
+- title: Finite samples can lose magnitude continuity at a singleton
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-sample-magnitude-discontinuity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/finite-sample-magnitude-discontinuity
+  relationship: formalizes
+- title: Sara Kališnik and Davorin Lešnik
+  location: https://arxiv.org/abs/2506.21128v2
+  relationship: background
+  note: Sara Kališnik and Davorin Lešnik (Conjecture 5.1, finite-subset clause)
+status:
+  scope: The entire displayed main theorem including finite witnesses, the Hausdorff limit, exact
+    finite magnitudes, their limit and tractability at every positive scale.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The ambient space uses Lebesgue measure on (0,1], equivalent in L¹ to [0,1]. The nth
+    set is the origin and the indicator functions of the uniform n-partition. Compact convexity and
+    strict positive definiteness are proved in this ambient space. A finite weighting is related to
+    the signed variational definition of magnitude for arbitrary test weights.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: SampleStar.finite_sample_discontinuity
+    module: SolvedProblems.FiniteSampleMagnitude
+    status: proved
+    note: The exact normalized interval example, including tractability and the limit 3/2.
+  - source: Exact value on each level
+    lean: SampleStar.level_value
+    module: SolvedProblems.FiniteSampleMagnitude
+    status: proved
+    note: The finite magnitude formula at arbitrary positive interval lengths and metric scales.

@@ -1,0 +1,117 @@
+version: v0.4
+project:
+  name: Measuring diversity on arbitrary dissimilarity data
+  description: The integrated weighted pair-conflict theta functional satisfies strict distance monotonicity,
+    strict gain on replacing an exact duplicate by a new type, and continuity in all entries. It is
+    invariant under relabelling and exact cloning.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.DS
+  msc2020:
+  - 05C50
+  - 90C22
+sources:
+- title: Measuring diversity on arbitrary dissimilarity data
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-axiomatic-diversity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/a5775d64016904bea460e3dadfd001c05958064d/results/learning-theory/axiomatic-diversity
+  relationship: formalizes
+- title: Mikhail Mironov and Liudmila Prokhorenkova
+  location: https://proceedings.mlr.press/v267/mironov25a.html
+  relationship: background
+  note: Mikhail Mironov and Liudmila Prokhorenkova (ICML 2025, Appendix A.1 and conclusion)
+status:
+  scope: All finite symmetric nonnegative dissimilarities with zero diagonal and identical rows at
+    distance zero, including collisions and nonmetric input. Also proves the exact finite threshold
+    formula, attainment of the semidefinite optima, rational grid and relative-error reduction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Gram feasible region equals the stated positive semidefinite matrix program. The
+    threshold graph uses matching bottlenecks on unordered off-diagonal object pairs. The scale integral
+    uses the interval (0,1], whose endpoint change preserves its uniform law.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Strict monotonicity
+    lean: PairConflictDiversity.Dissimilarity.strict_increase
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: A strict increase in at least one dissimilarity and weak increases in all others strictly
+      increase diversity.
+  - source: Uniqueness
+    lean: PairConflictDiversity.Dissimilarity.replace_duplicate
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: Replacing a clone by a type at positive distance from all remaining objects strictly increases
+      the functional.
+  - source: Continuity
+    lean: PairConflictDiversity.Dissimilarity.continuous_entries
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: Entrywise limits preserve diversity, including coalescing types.
+  - source: Exact duplicate invariance
+    lean: PairConflictDiversity.Dissimilarity.clone_invariance
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: Surjective replication leaves the functional unchanged.
+  - source: Permutation invariance
+    lean: PairConflictDiversity.Dissimilarity.relabel
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: An equivalence of labels leaves the functional unchanged.
+  - source: Semidefinite attainment
+    lean: PairConflictDiversity.Dissimilarity.exists_optimum
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: The true unordered-pair semidefinite program attains its threshold value.
+  - source: Exact semidefinite matrix order
+    lean: PairConflictDiversity.Dissimilarity.program_order
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: For n objects the matrix has order one plus n choose two.
+  - source: Threshold count
+    lean: PairConflictDiversity.Dissimilarity.card_cuts
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: At most one plus n choose two cells contribute.
+  - source: Exact finite evaluation
+    lean: PairConflictDiversity.Dissimilarity.quadrature
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: The weighted midpoint formula exactly equals the threshold integral.
+  - source: Relative-error reduction
+    lean: PairConflictDiversity.Dissimilarity.relative_error
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: Errors at most epsilon times any chosen entry yield at most epsilon relative error after
+      integration.
+  - source: Rational-data grid
+    lean: PairConflictDiversity.Dissimilarity.rational_grid
+    module: SolvedProblems.AxiomaticPairDiversity
+    status: proved
+    note: All endpoints, widths and midpoints are rational for rational data.
