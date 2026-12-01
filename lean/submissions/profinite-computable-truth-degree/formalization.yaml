@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: First-order truth in profinite groups reaches every projective level
+  description: One tower with primitive recursive stage sizes, units, multiplication, inversion and
+    bonding maps has pure first-order theory computably many-one equivalent to full second-order arithmetic
+    truth, on natural-number Gödel codes.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GR
+  msc2020:
+  - 03E15
+  - 20E18
+  - 03C40
+sources:
+- title: First-order truth in profinite groups reaches every projective level
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-profinite-projective-satisfaction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/profinite-projective-satisfaction
+  relationship: formalizes
+- title: André Nies
+  location: https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf
+  relationship: background
+  note: André Nies (slide 34, repeated as Shanghai Problem 17 in 2025)
+status:
+  scope: Both many-one reductions in the computable-tower theorem, including the upper reduction for
+    every primitive-recursively presented tower.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The languages have only pure group terms on one side, and equality, addition, multiplication,
+    membership, and quantification over all numbers and sets on the other. The effective numbering
+    uses Mathlib’s denumerable syntax trees with universal closure. Every operation in the constructed
+    tower has an explicit primitive recursive code, and both translations on arbitrary input formulas
+    are proved computable.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Fixed computable tower, final equivalence
+    lean: ProfiniteGraph.Coding.computable_tower_truth_degree
+    module: SolvedProblems.ProfiniteComputableTruthDegree
+    status: proved
+    note: On natural-number Gödel codes, its pure theory and full second-order arithmetic truth have
+      identical many-one degree.
+  - source: Fixed computable tower, lower reduction
+    lean: ProfiniteGraph.Coding.computable_tower_hardness
+    module: SolvedProblems.ProfiniteComputableTruthDegree
+    status: proved
+    note: One fixed computable tower interprets arithmetic truth via a total computable compiler.
+  - source: Computable tower, upper reduction
+    lean: ProfiniteGraph.Coding.tower_theory_reduction
+    module: SolvedProblems.ProfiniteComputableTruthDegree
+    status: proved
+    note: The pure first-order theory of every primitive-recursively presented tower reduces computably
+      to full second-order arithmetic truth by coding coherent paths.

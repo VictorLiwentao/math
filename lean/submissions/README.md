@@ -286,6 +286,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [unit-balls-pinched-curvature-hyperbolic](unit-balls-pinched-curvature-hyperbolic/comparator.json) | 4 | 46,668 | `bae166b626dd0477cb35cd40c8df98a5843d19049bd7cc1fdf2b855c3536c7c3` |
 | [information-limit-classification](information-limit-classification/comparator.json) | 2 | 52,337 | `a39d277f4d5f6089df3d0844321bd85802dd0df75d5d91a649bcd8591d2a1468` |
 | [box-four-dimensional-common-face](box-four-dimensional-common-face/comparator.json) | 2 | 53,013 | `0226084818c425dccb819998f67b60f8d89111b7fa6c491ec12f7e3629acab42` |
+| [profinite-computable-truth-degree](profinite-computable-truth-degree/comparator.json) | 3 | 7,884 | `43f4d690205e24f1a6ea11131b1a8fd4252f9b121a159eff87be0fe5db94cf59` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
