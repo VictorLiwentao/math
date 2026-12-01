@@ -251,3 +251,4 @@ public import SolvedProblems.IntegerDifferenceEntropyBounds
 public import SolvedProblems.IntegerDifferenceEntropyOptimality
 public import SolvedProblems.BanachEllipsoidMagnitude
 public import SolvedProblems.BoxTrialAdmissible
+public import SolvedProblems.BanachMagnitudeClassification

@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: Finite magnitude of all compact sets characterizes finite dimension
+  description: A real Banach space of negative type is finite dimensional exactly when every nonempty
+    compact subset has finite magnitude, equivalently when every nonempty compact convex subset does.
+    In infinite dimension one compact convex set has infinite magnitude at every positive scale, and
+    in Hilbert space such a set can be an ellipsoid.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 46B20
+  - 51F99
+sources:
+- title: Finite magnitude of all compact sets characterizes finite dimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-banach-compact-infinite-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/banach-compact-infinite-magnitude
+  relationship: formalizes
+- title: Tom Leinster and Mark Meckes
+  location: https://arxiv.org/abs/2112.12889
+  relationship: background
+  note: Tom Leinster and Mark Meckes (ambient-space strengthening of Theorems 2.1 and 3.1)
+status:
+  scope: Every conclusion of the displayed dimensional classification, including the infinite-dimensional
+    all-scales witness and the Hilbert ellipsoid refinement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Finiteness is boundedness of the set of reciprocals of strictly positive exponential-kernel
+    energies of normalized finite signed tests. Negative type is the finite zero-sum inequality for
+    the space’s actual distance. The proof builds the finite-dimensional spectral measure and Gaussian
+    sections in Lean and proves the assertion for all positive scales.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The dimensional characterization
+    lean: BanachMagnitude.compact_magnitude_classification
+    module: SolvedProblems.BanachMagnitudeClassification
+    status: proved
+    note: Finiteness on all nonempty compact sets and finiteness on all nonempty compact convex sets
+      both characterize finite real dimension.
+  - source: The finite-dimensional implication
+    lean: BanachMagnitude.finite_dimensional_compact_magnitude
+    module: SolvedProblems.BanachMagnitudeClassification
+    status: proved
+    note: Every compact subset has finite signed-test magnitude at every positive scale in a finite-dimensional
+      real normed space of negative type.
+  - source: The infinite-dimensional witness
+    lean: BanachMagnitude.infinite_dimensional_compact_convex
+    module: SolvedProblems.BanachMagnitudeClassification
+    status: proved
+    note: One compact convex set containing zero has unbounded reciprocal energies simultaneously
+      at every positive scale.
+  - source: Hilbert ellipsoid refinement
+    lean: BanachMagnitude.hilbert_ellipsoid_exists
+    module: SolvedProblems.BanachMagnitudeClassification
+    status: proved
+    note: In every infinite-dimensional real Hilbert space the compact witness may be taken to be
+      an ellipsoid.
