@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Which limits can information content have?
+  description: The weak limits of centered information divided by the square root of dimension are
+    exactly the point mass at zero and the centered probability densities that are the standard Gaussian
+    density times a log-concave factor.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.ST
+  msc2020:
+  - 60F05
+  - 94A17
+  - 52A40
+sources:
+- title: Which limits can information content have?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-information-fluctuation-limits
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits
+  relationship: formalizes
+- title: Dongbin Li
+  location: https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69
+  relationship: background
+  note: Dongbin Li (Conjecture 8, Section 3.3)
+status:
+  scope: Both directions of the general limit classification for arbitrary log-concave Lebesgue densities
+    with integrable information in unbounded Euclidean dimensions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Weak convergence is convergence of probability measures. The source has convex negative
+    log-density on its positive support and integrable information. Centering and dimension scaling
+    are explicit. Necessity derives Gaussian curvature and the limiting first moment from the source
+    laws. Realization includes interval supports and the degenerate law.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Necessity in the classification and realization of all such limits
+    lean: InformationFluctuations.weak_info_limit_iff
+    module: SolvedProblems.InformationLimitClassification
+    status: proved
+    note: Necessary and sufficient characterization, including the degenerate case.
+  - source: Necessity in the classification
+    lean: InformationFluctuations.weak_info_center
+    module: SolvedProblems.InformationLimitClassification
+    status: proved
+    note: Every weak information limit has an integrable first moment and mean zero.
