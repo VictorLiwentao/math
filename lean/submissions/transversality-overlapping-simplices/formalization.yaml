@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: Generic sample simplices meet transversely in their relative interiors
+  description: Under any jointly absolutely continuous law, the relative interiors of distinct proper
+    sample simplices with a common point meet in exactly the expected dimension. An isolated intersection
+    admits no additional proper simplex through it in relative interior. For a singleton empirical
+    depth region, every proper sample simplex containing the median in its relative interior has a
+    finite median halfspace cover constrained to contain that simplex in every boundary.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  - stat.TH
+  msc2020:
+  - 52A20
+  - 62G35
+sources:
+- title: Generic sample simplices meet transversely in their relative interiors
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-transversality-overlapping-simplices
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/metric-geometry/transversality-overlapping-simplices
+  relationship: formalizes
+- title: Petra Laketa and Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/UniqueMedian.pdf
+  relationship: background
+  note: Petra Laketa and Stanislav Nagy (Lemma 7 and the perturbation question in Lemma 8)
+status:
+  scope: All dimensions and sample sizes, with arbitrary overlaps of the vertex sets. Intersection
+    dimension is the real affine dimension of the actual intersection of intrinsic interiors. The
+    cover uses nonzero linear functionals through the median, covers the entire ambient space, contains
+    the specified simplex in every boundary, and has exactly k−1 sample points in each strict positive
+    halfspace. The integer k is measured in sample counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The original incidence and median questions of Laketa and Nagy are discussed at https://gems.karlin.mff.cuni.cz/pdf/UniqueMedian.pdf
+    and https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf . The sample law is absolutely
+    continuous with respect to Lebesgue measure on all nd coordinates jointly. Almost surely, affine
+    dimension plus the sum of d+1−|A| over the distinct, nonempty, proper vertex sets A equals d whenever
+    their intrinsic interiors meet. The proof obtains normal-space independence from rational derivations
+    on the real coordinates, independently of the generic-span formula cited in the draft (https://arxiv.org/abs/2206.05256).
+    The cover theorem assumes the depth-at-least-k region is precisely the specified singleton, as
+    occurs for a unique empirical maximizer of depth k. It applies to every specified proper simplex
+    through that point in relative interior, including each one in the manuscript’s defining system.
+    It makes no existence claim for a non-data median.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Almost-sure dimension formula
+    lean: SampleTransversality.almost_sure_incidence
+    module: SolvedProblems.GenericSimplexTransversality
+    status: proved
+    note: Under every jointly absolutely continuous sample law, all intersecting families of distinct
+      proper sample simplex interiors simultaneously satisfy the codimension-sum identity.
+  - source: Exclusion of a redundant simplex
+    lean: SampleTransversality.no_extra_simplex
+    module: SolvedProblems.GenericSimplexTransversality
+    status: proved
+    note: At algebraically independent coordinates, a singleton intersection of the specified relative
+      interiors belongs to the relative interior of no further distinct proper sample simplex.
+  - source: Constrained finite median halfspace covers
+    lean: SampleTransversality.almost_sure_median_cover
+    module: SolvedProblems.GenericSimplexTransversality
+    status: proved
+    note: Under every jointly absolutely continuous law, each eligible median and each specified proper
+      sample simplex through it admit a finite cover of the ambient space by closed halfspaces with
+      the required boundary and exact strict-side count.
+  - source: Empirical Tukey regions as intersections of hulls
+    lean: SampleTransversality.empirical_region
+    module: SolvedProblems.GenericSimplexTransversality
+    status: proved
+    note: Depth at least k is equivalent to membership in every convex hull of n−k+1 observations.
+  - source: Sharp count by perturbing the normal
+    lean: SampleTransversality.tight_halfspace_count
+    module: SolvedProblems.GenericSimplexTransversality
+    status: proved
+    note: A hyperplane through a depth-at-least-k point contains a linearly independent set of observations
+      whose convex hull contains the point. Its strict positive side then contains at least k−1 observations.
