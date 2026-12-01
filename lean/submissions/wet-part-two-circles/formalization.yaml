@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: How often can wet-part bounds for random hulls hold?
+  description: For any mixture of the uniform circles of radii 1 and 1/2 with both weights positive,
+    the literal coefficient-one wet-part bound fails eventually for every c > 0.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 60D05
+  - 52A22
+sources:
+- title: How often can wet-part bounds for random hulls hold?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-wet-part-good-sample-sizes
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/wet-part-good-sample-sizes
+  relationship: formalizes
+- title: Imre Bárány, Matthieu Fradelizi, Xavier Goaoc, Alfredo Hubard and Günter Rote
+  location: https://doi.org/10.5802/ahl.44
+  relationship: background
+  note: Imre Bárány, Matthieu Fradelizi, Xavier Goaoc, Alfredo Hubard and Günter Rote (Section 2.4,
+    density of successful sample sizes)
+status:
+  scope: The expected missing mass exceeds the outer-circle weight for every finite iid sample, including
+    the empty sample. At every nonnegative threshold below one third of the outer weight the wet-part
+    mass equals exactly the outer-circle weight. The angular law is normalized Euclidean surface measure
+    and each circular law is invariant under every planar linear isometry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof uses the two uniform circles and arbitrary outer weight from the final remark,
+    shows zero outer-point depth and almost-sure outer misses, and bounds the inner-point miss probability
+    from below via the event that every draw avoids its outward halfspace.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Eventual failure of the literal coefficient-one bound
+    lean: WetHull.TwoCircles.literal_eventually_fails
+    module: SolvedProblems.WetPartTwoCircles
+    status: proved
+    note: For every outer weight strictly between zero and one and every c > 0, the wet-part mass
+      at c/n eventually equals the outer weight and is strictly below the expected measure outside
+      the iid convex hull.
+  - source: Strict missing mass for all finite samples
+    lean: WetHull.TwoCircles.missing_strict
+    module: SolvedProblems.WetPartTwoCircles
+    status: proved
+    note: For every finite sample size including zero, expected missing mass strictly exceeds the
+      entire outer-circle mass.
+  - source: Constant wet-part mass near zero
+    lean: WetHull.TwoCircles.wet_plateau
+    module: SolvedProblems.WetPartTwoCircles
+    status: proved
+    note: For every nonnegative threshold below a positive cutoff, the wet-part mass is exactly the
+      outer-circle weight.
+  - source: Uniform circular law
+    lean: WetHull.TwoCircles.uniform_circle
+    module: SolvedProblems.WetPartTwoCircles
+    status: proved
+    note: Scaling normalized surface measure gives a circular law invariant under every linear isometry
+      of the plane.
+  - source: Explicit one-third threshold
+    lean: WetHull.TwoCircles.wet_below_third
+    module: SolvedProblems.WetPartTwoCircles
+    status: proved
+    note: At every nonnegative threshold below p/3, the wet-part mass equals the outer-circle weight
+      p. Three rotations spaced 120 degrees apart give the angular probability lower bound.

@@ -261,3 +261,4 @@ public import SolvedProblems.RadialMixtureMajorization
 public import SolvedProblems.WetHullLogarithmic
 public import SolvedProblems.BoxMagnitudeCut
 public import SolvedProblems.PinchedFlatTorus
+public import SolvedProblems.WetPartTwoCircles
