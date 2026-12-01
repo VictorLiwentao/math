@@ -1,12 +1,14 @@
 import SolvedProblems.AffineCompactObstruction
 import SolvedProblems.AffineCompactPositive
 import SolvedProblems.AxiomaticPairDiversity
+import SolvedProblems.MicroscopicWeightingConvergence
 import SolvedProblems.FiniteSampleMagnitude
 import SolvedProblems.CollinearMagnitudeContinuity
 import SolvedProblems.MovingSegmentMagnitude
 import SolvedProblems.FixedRadiusHyperbolicUpper
 import SolvedProblems.SchottkyFixedRadiusShattering
 import SolvedProblems.SchattenEdgeWeights
+import SolvedProblems.SchattenEdgeMonotonicity
 import SolvedProblems.HermitianSchattenScale
 import SolvedProblems.FlatTorusComparisons
 import SolvedProblems.HyperbolicPlaneComparisons
@@ -39,6 +41,7 @@ import SolvedProblems.SignedDistanceEquilibrium
 #print axioms PairConflictDiversity.Dissimilarity.quadrature
 #print axioms PairConflictDiversity.Dissimilarity.relative_error
 #print axioms PairConflictDiversity.Dissimilarity.rational_grid
+#print axioms MicroscopicWeight.maximizing_sequence
 #print axioms SampleStar.finite_sample_discontinuity
 #print axioms SampleStar.level_value
 #print axioms SegmentMagnitude.mag_singleton
@@ -59,6 +62,7 @@ import SolvedProblems.SignedDistanceEquilibrium
 #print axioms SchattenEdge.negative_tail
 #print axioms SchattenEdge.supercritical_bound
 #print axioms SchattenEdge.supercritical_limit
+#print axioms SchattenEdge.value_antitone
 #print axioms SchattenScale.moment_bounds
 #print axioms SchattenScale.normalize
 #print axioms SchattenScale.typical_scale
