@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**195 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 9 further drafts. The comparator checks 742 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**196 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 9 further drafts. The comparator checks 745 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Counterexamples to normal information fluctuations at every interior variance fraction](../results/mathematical-statistics/information-fluctuation-limits/) | [Main theorem](SolvedProblems/InformationFluctuationLimits.lean) | For every β strictly between zero and one, there are M and ε>0 independent of dimension. In every positive Euclidean dimension d a radial log-concave Lebesgue probability density has information variance exactly βd, and its standardized information CDF at M exceeds the standard normal CDF by at least ε. [Statement](Statements/InformationFluctuationLimits.lean) | The manuscript’s independent classification of all nondegenerate weak limits, the extremal-variance Wasserstein estimate, and the endpoint central limit theorem are outside these targets. |
 | [The sharp radius for noncentral sections in arbitrary codimension](../results/metric-geometry/sharp-radius-noncentral-sections/) | [Partial](SolvedProblems/SharpIsotropicCube.lean) | Sharpness of the radius √3 in every positive dimension, for even log-concave isotropic densities and coordinate sections of product cubes. [Statement](Statements/SharpIsotropicCube.lean) | The uniform positive lower bound on the closed ball for all densities and the resulting lower bound for all convex-body sections are separate assertions. |
 | [Every small-scale magnitude limit occurs on a compact L1 space](../results/metric-geometry/compact-tractable-one-point-gap/) | [Main theorem](SolvedProblems/CompactTractableMagnitudeGap.lean) | For each real L>1 there is a fixed countable compact subset of an actual L¹ space with the origin as its unique accumulation point, finite magnitude and tractable closed balls at every positive scale, and small-scale magnitude limit L. Each nonempty finite subset has limit one. [Statement](Statements/CompactTractableMagnitudeGap.lean) | The main theorem is proved. The Lean construction uses independent Bernoulli events and private atoms in place of the manuscript’s two partitioned intervals. |
 | [No point need lie in half of the random diameter disks](../results/metric-geometry/diameter-disk-selection/) | [Partial](SolvedProblems/FifthHarmonicOrigin.lean) | For the explicit fifth-harmonic Gaussian perturbation with ε = 1/1000, the density is a positive, real analytic, strongly log-concave planar probability density. Two independent endpoints cover the origin with probability exactly 97,199,999/194,400,000. [Statement](Statements/FifthHarmonicOrigin.lean) | This package proves the value at the origin. Establishing that the origin uniquely maximizes this particular explicit density's depth over the entire plane requires a separate argument. |
@@ -240,7 +241,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 218 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 219 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -252,4 +253,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 217 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 218 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

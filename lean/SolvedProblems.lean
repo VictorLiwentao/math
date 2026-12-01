@@ -234,3 +234,4 @@ public import SolvedProblems.MagnitudeFirstVariationClassification
 public import SolvedProblems.FifthHarmonicOrigin
 public import SolvedProblems.CompactTractableMagnitudeGap
 public import SolvedProblems.SharpIsotropicCube
+public import SolvedProblems.InformationFluctuationLimits

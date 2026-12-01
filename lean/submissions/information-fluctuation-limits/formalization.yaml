@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Which limits can information content have?
+  description: For every β strictly between zero and one, there are M and ε>0 independent of dimension.
+    In every positive Euclidean dimension d a radial log-concave Lebesgue probability density has
+    information variance exactly βd, and its standardized information CDF at M exceeds the standard
+    normal CDF by at least ε.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.ST
+  msc2020:
+  - 60F05
+  - 94A17
+  - 52A40
+sources:
+- title: Which limits can information content have?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-information-fluctuation-limits
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits
+  relationship: formalizes
+- title: Dongbin Li
+  location: https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69
+  relationship: background
+  note: Dongbin Li (Conjecture 8, Section 3.3)
+status:
+  scope: The complete exact-variance refutation of Li’s normal-approximation conjecture. The witness
+    is a measurable, nonnegative radial density with convex negative logarithm on its positive support;
+    its normalization, information variance, and uniform positive CDF gap from the Gaussian are all
+    proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: In dimension d=n+1, the proof flattens the radial exponential potential below d−C√d,
+    truncates above d+C√d, and varies the temperature continuously. The original conjecture allows
+    every log-concave Lebesgue density. A fixed positive discrepancy at a single explicitly quantified
+    threshold gives the required Kolmogorov lower bound, simultaneously in all dimensions.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Exact variance counterexamples in every positive dimension
+    lean: InformationFluctuations.exact_counterexamples
+    module: SolvedProblems.InformationFluctuationLimits
+    status: proved
+    note: For every β strictly between zero and one, there are M and ε>0 independent of dimension.
+      In every positive Euclidean dimension d a radial log-concave Lebesgue probability density has
+      information variance exactly βd, and its standardized information CDF at M exceeds the standard
+      normal CDF by at least ε.
+  - source: Radial information moments
+    lean: InformationFluctuations.central_statistics
+    module: SolvedProblems.InformationFluctuationLimits
+    status: proved
+    note: With the normalized Lebesgue density proportional to the exponential of minus the norm,
+      the standardized radius has mean zero, variance one and fourth moment 3+6/d.
+  - source: Exact interpolation of the variance fraction
+    lean: InformationFluctuations.select_temperature
+    module: SolvedProblems.InformationFluctuationLimits
+    status: proved
+    note: A radius cap depending only on β permits an intermediate temperature at which the represented
+      scaled variance is exactly β in every positive dimension.
