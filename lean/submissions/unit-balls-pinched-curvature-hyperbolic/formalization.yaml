@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Unit balls can have infinite VC dimension arbitrarily close to a flat metric
+  description: Hyperbolic four-space admits a complete smooth conformal metric equal to the hyperbolic
+    tensor off a compact set, arbitrarily close in Cᵏ, with sectional curvature arbitrarily close
+    to −1 and arbitrarily small positive-order covariant curvature derivatives. Its open and closed
+    unit balls strictly shatter arbitrarily large probe sets. At every sample size a smooth probability
+    density witnesses discrepancy at least one half.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  - math.MG
+  msc2020:
+  - 53C22
+  - 53C21
+  - 68Q32
+sources:
+- title: Unit balls can have infinite VC dimension arbitrarily close to a flat metric
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-unit-balls-pinched-curvature
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/unit-balls-pinched-curvature
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (Section
+    3.6, fixed-scale curvature question following Theorem 3.13)
+status:
+  scope: The entire hyperbolic assertion for all finite metric and curvature derivative orders, simultaneous
+    strict open and closed unit-ball shattering, completeness, and the smooth-density sampling consequence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Real Euclidean ℂ² parametrizes the complete hyperboloid in Minkowski five-space by
+    its spatial coordinates. The background distance is arcosh of the Lorentz product. The perturbed
+    tensor is exp(2εf) times the induced hyperboloid tensor. The shattering travel-time infimum is
+    proved equal to the infimum over finite chains of C¹ paths, each charged the actual integral of
+    the conformal tensor norm of its derivative. The coordinate Levi-Civita connection is symmetric
+    and metric compatible. Sectional curvature is evaluated on all orthonormal pairs and every prescribed
+    positive covariant curvature derivative is uniformly controlled on tuples of background-unit vectors.
+    The smooth sampling law is a compactly supported probability density for coordinate Lebesgue volume;
+    for every sample from its positive set a single center has zero empirical closed-ball mass and
+    open-ball mass at least one half.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, hyperbolic assertion and smooth sampling consequence
+    lean: PinchedHyperbolic.hyperbolic_riemannian_units
+    module: SolvedProblems.PinchedHyperbolicBalls
+    status: proved
+    note: For all finite k and m and every positive tolerance, the complete induced conformal metric
+      on H⁴ is Cᵏ-close to hyperbolic, agrees outside compact support, is sectionally pinched near
+      −1, has small covariant derivatives of curvature of orders 1 through m, strictly shatters every
+      finite labelling, and yields smooth laws with discrepancy at least one half.
+  - source: Identification of the distance for the curvature calculation
+    lean: PinchedHyperbolic.deformed_eq_riemannian
+    module: SolvedProblems.PinchedHyperbolicBalls
+    status: proved
+    note: For every smooth nonnegative compactly supported log-conformal factor and nonnegative amplitude,
+      the travel-time distance equals the infimum of piecewise C¹ integrals in the same conformal
+      tensor.
+  - source: Identification of the Levi-Civita connection, metric compatibility
+    lean: PinchedHyperbolic.metric_compatible
+    module: SolvedProblems.PinchedHyperbolicBalls
+    status: proved
+    note: The directional derivative of the conformal metric tensor on constant coordinate vector
+      fields obeys the metric-compatibility identity for the explicit Christoffel operator.
+  - source: Identification of the Levi-Civita connection, zero torsion
+    lean: PinchedHyperbolic.gamma_symmetric
+    module: SolvedProblems.PinchedHyperbolicBalls
+    status: proved
+    note: The Christoffel operator is symmetric in its vector arguments at every point and amplitude.
