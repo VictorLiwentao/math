@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: A unique Tukey median outside the sample
+  description: For d = 2n ≥ 4 and q = n+1, there is a nonempty open set of configurations with q(q+2)
+    observations whose unique empirical Tukey median lies outside the sample and has exact maximal
+    depth count q+2. Every configuration in the open set is in affine general position. The open set
+    has positive probability under independent standard Gaussian sampling. At d = 4 this gives exactly
+    5/15 normalized depth for fifteen observations.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 52A22
+sources:
+- title: A unique Tukey median outside the sample
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-unique-tukey-median-off-sample
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/unique-tukey-median-off-sample
+  relationship: formalizes
+- title: Dušan Pokorný, Petra Laketa and Stanislav Nagy
+  location: https://arxiv.org/abs/2209.11445
+  relationship: background
+  note: Dušan Pokorný, Petra Laketa and Stanislav Nagy (Section 3, closing question; GeMS Problem
+    24)
+status:
+  scope: Both manuscript theorems, with normalized depth in the four-dimensional case, all even dimensions
+    in the extension, and a positive-probability open set in affine general position in every dimension
+    covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The coordinate space has exactly 2n axes, and the observation labels consist of two
+    (n+1)-vertex simplices and their Cartesian grid. Every nonzero normal is tested. Positive sign
+    counts on cyclic grid diagonals and the zero-sum difference case give a lower bound stable under
+    perturbations. A continuous affine change of coordinates places the two simplex planes transversely
+    at their moving crossing, and upper bounds from the simplex normal directions exclude every other
+    query. A tilted normal attains the stated depth at the crossing. General position requires every
+    affine edge determinant of 2n+1 distinct observations to be nonzero. Analytic uniqueness makes
+    their simultaneous nonvanishing open and dense; the finite product of standard Gaussian measures
+    has full support.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: All even dimensions
+    lean: EvenSimplexMedian.even_dimensional_unique_median
+    module: SolvedProblems.EvenDimensionalTukeyMedians
+    status: proved
+    note: For each n ≥ 2 there are (n+1)(n+3) observations in dimension 2n, on an open set of positive
+      joint Gaussian probability, in affine general position with a unique off-sample empirical Tukey
+      median of exact depth count n+3.
+  - source: Fifteen observations in four dimensions
+    lean: EvenSimplexMedian.fifteen_point_gaussian_medians
+    module: SolvedProblems.EvenDimensionalTukeyMedians
+    status: proved
+    note: An open set of fifteen-point configurations in four dimensions has positive joint Gaussian
+      probability; every sample is in affine general position and has an off-sample unique Tukey median
+      of normalized depth exactly 5/15.
+  - source: Positive grid signs
+    lean: EvenSimplexMedian.discrepancy
+    module: SolvedProblems.EvenDimensionalTukeyMedians
+    status: proved
+    note: Two centered nonconstant length-q real vectors with q ≥ 3 contribute together with their
+      pairwise sums at least q+2 strictly positive entries.
+  - source: Affine general position for the full sample
+    lean: EvenSimplexMedian.general_dense_open
+    module: SolvedProblems.EvenDimensionalTukeyMedians
+    status: proved
+    note: For each configuration size in the construction the simultaneous nonvanishing of every affine
+      frame determinant is open and dense.

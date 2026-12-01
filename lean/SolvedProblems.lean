@@ -218,3 +218,4 @@ public import SolvedProblems.IndependentForecastExtension
 public import SolvedProblems.TriangularGrahamCutoff
 public import SolvedProblems.RandomDensityBounds
 public import SolvedProblems.CubicalFragmentSystem
+public import SolvedProblems.EvenDimensionalTukeyMedians
