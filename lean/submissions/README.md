@@ -291,6 +291,8 @@ Each reference in this group compiles independently with a checked proof body. T
 | [renyi-sharp-power-cutoff](renyi-sharp-power-cutoff/comparator.json) | 2 | 44,292 | `705d73dc81cf4738fea736a8e530068a2ccda149e57db59ec5b8670ac3f8276e` |
 | [finite-magnitude-collapse](finite-magnitude-collapse/comparator.json) | 4 | 39,753 | `83bef5f93a662f47c08e901b90858e6510bed58fc5bc359d4fc75a244285d741` |
 | [geodesic-induced-quasinorm](geodesic-induced-quasinorm/comparator.json) | 4 | 39,005 | `498a2a9f397a50ae0dce6258fd93284108b08d460d224dd48bf7a2774451033f` |
+| [graph-centered-ball-shattering](graph-centered-ball-shattering/comparator.json) | 1 | 34,892 | `272a6c2c99ba9429b04193ae3bdebfb76655cc7de9b43d1657a01ec97b044a8e` |
+| [lens-median-breakdown](lens-median-breakdown/comparator.json) | 3 | 36,736 | `69b1112efab9c0137926aecbc23f0b98e21df02d02cadddf29f1745f8e53c820` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

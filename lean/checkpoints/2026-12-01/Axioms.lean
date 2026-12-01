@@ -6,12 +6,15 @@ import SolvedProblems.CollinearMagnitudeContinuity
 import SolvedProblems.MovingSegmentMagnitude
 import SolvedProblems.FixedRadiusHyperbolicUpper
 import SolvedProblems.SchottkyFixedRadiusShattering
+import SolvedProblems.SchattenEdgeWeights
+import SolvedProblems.HermitianSchattenScale
 import SolvedProblems.FlatTorusComparisons
 import SolvedProblems.HyperbolicPlaneComparisons
 import SolvedProblems.HausdorffGaugeProfiles
 import SolvedProblems.HyperbolicBallCapacity
 import SolvedProblems.InfiniteHyperbolicBallCapacity
 import SolvedProblems.LogConcaveProcessInformation
+import SolvedProblems.MeromorphicEuclideanFinite
 import SolvedProblems.QuarticAggregationBall
 import SolvedProblems.QuarticAggregationVirial
 import SolvedProblems.ResistancePlanarityTheorem
@@ -20,6 +23,7 @@ import SolvedProblems.ResistanceQueryUpper
 import SolvedProblems.RieszLogarithmicAnnulus
 import SolvedProblems.SharpBallBodyRange
 import SolvedProblems.SharpSpatialPowerQuantiles
+import SolvedProblems.SignedDistanceEquilibrium
 
 #print axioms AffineCompact.Extension.toOrder_bijective
 #print axioms AffineCompact.TwoSAT.twoSAT_obstruction
@@ -51,6 +55,13 @@ import SolvedProblems.SharpSpatialPowerQuantiles
 #print axioms HyperbolicSchottky.fixed_radius_lower
 #print axioms SchottkyDeck.project_local
 #print axioms SchottkyDeck.deck_proper
+#print axioms SchattenEdge.critical_weight
+#print axioms SchattenEdge.negative_tail
+#print axioms SchattenEdge.supercritical_bound
+#print axioms SchattenEdge.supercritical_limit
+#print axioms SchattenScale.moment_bounds
+#print axioms SchattenScale.normalize
+#print axioms SchattenScale.typical_scale
 #print axioms SurfaceComparison.flat_torus_comparisons
 #print axioms SurfaceComparison.midpoint_rigid
 #print axioms ComparisonH2.hyperbolic_plane_comparisons
@@ -71,6 +82,9 @@ import SolvedProblems.SharpSpatialPowerQuantiles
 #print axioms SurfaceBallCapacity.seam_remainder
 #print axioms InfiniteSchottky.infinite_ball_capacity
 #print axioms ProcessInformation.process_counterexample
+#print axioms EuclideanMeromorphic.system_det_nonzero
+#print axioms MicroscopicWeight.strictly_negative
+#print axioms EuclideanMeromorphic.finite_distribution_continuation
 #print axioms QuarticAggregation.ball_candidate_impossible
 #print axioms QuarticAggregation.minimizer_finite_energy
 #print axioms QuarticAggregation.minimizer_pair_moment_identity
@@ -93,3 +107,6 @@ import SolvedProblems.SharpSpatialPowerQuantiles
 #print axioms SpatialPowerQuantiles.uniform_coercivity
 #print axioms SpatialPowerQuantiles.lower_moments_fail
 #print axioms SpatialPowerQuantiles.exists_minimum
+#print axioms SignedChordal.compact_equilibrium
+#print axioms SignedChordal.chordal_strict
+#print axioms SignedChordal.round_equilibrium

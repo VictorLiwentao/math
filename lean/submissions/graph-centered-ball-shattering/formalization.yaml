@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: On-manifold centers can shatter arbitrarily many points on an almost flat graph
+  description: For each positive n, every finite k and arbitrary positive norm and neighborhood bounds,
+    a compactly supported smooth graph from real four-space to real n-space has n unit probes strictly
+    shattered by Euclidean unit balls with centers on the graph near zero.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - stat.ML
+  msc2020:
+  - 52A20
+  - 68Q32
+sources:
+- title: On-manifold centers can shatter arbitrarily many points on an almost flat graph
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-graph-centered-ball-shattering
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/graph-centered-ball-shattering
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (Section
+    3.5, question following Theorem 3.12)
+status:
+  scope: The entire theorem following Bhusal et al., Theorem 3.12, including strict shattering, on-graph
+    centers, exact unit probe norms and simultaneous smallness of all derivatives up to the prescribed
+    order.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The ambient space has the Euclidean direct-sum metric. The norm bound controls the
+    sum of uniform operator-norm bounds on the actual iterated Fréchet derivatives through order k.
+    Finite smooth plateaus are chosen before the sign-coding perturbation. An independent smooth cutoff
+    supplies a common translation in height. The two base radii are adjusted continuously so each
+    probe is a unit vector and every squared center distance is exactly one plus or minus twice the
+    square of the perturbation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Strict shattering by graph-centered unit balls
+    lean: GraphBallShattering.graph_centered_ball_shattering
+    module: SolvedProblems.GraphCenteredBallShattering
+    status: proved
+    note: For every subset of the distinct probes, a center on that same graph has distance strictly
+      below one exactly on the subset and strictly above one on its complement. All centers have norm
+      less than any prescribed radius.

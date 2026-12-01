@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A dimension-free neighborhood for the signed van der Waerden inequality},pdfauthor={Wentao Li},pdfkeywords={permanent, Sinkhorn, Frobenius radius, strong convexity, Gaussian concentration}}
+\DeclareMathOperator{\per}{per}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\F}{\mathrm F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A dimension-free neighborhood for the signed\\van der Waerden inequality}
+\author{Wentao Li}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For real matrices with all row and column sums one, Sinkhorn asked how far the van der Waerden bound extends around the flat matrix. In the Frobenius norm we prove that the sharp radius is of order one as the dimension grows. On the ball of radius $1/100$ the normalized permanent has Hessian bounded below by $2/5$ on the tangent space, uniformly in the order. The main estimate controls the generating function of all matching sums of a centered matrix by its Frobenius norm, using a complex Gaussian representation and a truncated logarithm. A rank-one construction gives an asymptotic upper bound of $1.794$. The exact radius remains undetermined in general.
+\end{abstract}
+
+\section{Statement}
+Write $J_n=\mathbf 1\mathbf 1^\top/n$, $\mathcal H_n=\{X\in\mathbb R^{n\times n}:X\mathbf1=X^\top\mathbf1=0\}$, and
+\[
+ P_n(X)=\frac{\per(J_n+X)}{\per J_n},\qquad \per J_n=n!/n^n.
+\]
+Let $b(n)$ be the supremum of radii $b$ for which $P_n(X)\ge1$ throughout $\{X\in\mathcal H_n:\|X\|_\F\le b\}$. We use the Frobenius norm throughout, following the interpretation in Lavi's list \cite{lavi}. The entries of $J_n+X$ may have either sign.
+\begin{theorem}\label{main}
+For $n\ge2$, $X,V\in\mathcal H_n$, and $\|X\|_\F\le1/100$,
+\[
+ D^2P_n(X)[V,V]\ \ge\ \tfrac25\|V\|_\F^2.
+\]
+In particular $P_n(X)\ge1+\|X\|_\F^2/5$ on that ball. For $n\ge3$,
+\[
+ \frac1{100}\le b(n)\le \frac{9\sqrt2}{4}(1-2/n).
+\]
+Moreover $\limsup_{n\to\infty}b(n)\le a_*$, where $a_*>1$ solves $e^{a_*}=1+a_*+a_*^2$.
+\end{theorem}
+This determines the asymptotic order $b(n)=\Theta(1)$. The exact-radius question is Problem 13 of Minc's survey as restated by Cheon and Wanless \cite{survey}. Sinkhorn proved a neighborhood theorem in 1981 \cite{sinkhorn}. Lavi records exact radii in orders three and four and the lower bound $51/[50(n-1)]$ in orders at least five \cite{lavi}. That lower bound is stronger in small orders. Here the radius stays positive as $n$ grows.
+
+\section{Coefficients of the permanent}
+Let $r_k(X)$ be the sum of the permanents of all square submatrices of order $k$, with $r_0=1$. Choosing $k$ entries from $X$ in the expansion of the permanent leaves $(n-k)!$ completions. Thus
+\begin{equation}\label{exp}
+ P_n(X)=\sum_{k=0}^n d_{n,k}r_k(X),\qquad
+ d_{n,k}=\frac{n^k}{n(n-1)\cdots(n-k+1)}\le e^k.
+\end{equation}
+For the last bound compare $\sum_{i=0}^{k-1}-\log(1-i/n)$ with $n\int_0^{k/n}-\log(1-u)\,du\le k$.
+
+\begin{lemma}\label{comb}
+Let $D_k$ be the number of derangements of $k$ symbols. On $\mathcal H_n$,
+\[
+ r_1=0,\qquad r_2=\tfrac12\|X\|_\F^2,\qquad
+ r_3=\tfrac23\sum_{i,j} X_{ij}^3,\qquad
+ |r_k(X)|\le\frac{D_k^2}{k!}\|X\|_\F^k .
+\]
+The identities apply when the indicated degree is present.
+\end{lemma}
+\begin{proof}
+Write $k!r_k$ as the sum of $\prod_{p=1}^k X_{i_pj_p}$ over two ordered tuples with distinct entries within each tuple. Remove the distinctness constraints by M\"obius inversion on set partitions, separately on the row and column sides. The coefficient for a partition $\pi$ is $\prod_{B\in\pi}(-1)^{|B|-1}(|B|-1)!$. A singleton on either side gives zero by the line sums.
+
+For a surviving pair of partitions, first fix the column labels. Apply H\"older to the sum over the label of each row block: a block of size $d\ge2$ contributes at most a product of $d$ column Euclidean norms, since $\|\cdot\|_d\le\|\cdot\|_2$. Now sum over each column-block label. With $c_j$ the column norms, a block of size $h\ge2$ gives $\sum_j c_j^h\le\|X\|_\F^h$. Thus each contraction has absolute value at most $\|X\|_\F^k$. The sum of the absolute partition coefficients over partitions without singletons is $D_k$, by the cycle decomposition of permutations. At $k=2,3$ only the single-block partition survives on each side, proving the formulas.
+\end{proof}
+
+\section{A uniform Gaussian estimate}
+The factorial bound in Lemma~\ref{comb} is sufficient for a fixed number of low degrees. The following exponential bound controls the remaining degrees independently of $n$.
+\begin{lemma}\label{wick}
+If $X\in\mathcal H_n$ and $\|X\|_\F=1$, then
+\[
+                    \sum_{k=0}^n 16^{-k}|r_k(X)|\le3 .
+\]
+\end{lemma}
+\begin{proof}
+First let $Y$ be real positive semidefinite, with $Y\mathbf1=0$ and $\|Y\|_\F=1$. Take $Z=Y^{1/2}(G+\mathrm iG')/\sqrt2$ with independent standard real Gaussian vectors. By the complex Gaussian moment formula,
+$r_k(Y)=\E|e_k(Z)|^2$, where $e_k$ is the elementary symmetric polynomial. Indeed each product indexed by two $k$-sets has expectation equal to the permanent of the corresponding covariance submatrix, by pairing each unbarred coordinate with a barred one. Invariance under common phase rotation kills terms of different degrees. Hence, at $s=1/16$,
+\[
+ \sum_k s^k r_k(Y)=\E\prod_i |1+\sqrt s Z_i|^2 .
+\]
+
+\smallskip\noindent\emph{A majorant for the logarithm.}
+Define $\phi(u)=\log u$ for $u\ge1/4$ and use its tangent at $1/4$ for $0\le u<1/4$. Put
+\[
+ h(w)=\phi(|1+w|^2)-2\Re w,\qquad w\in\mathbb C\simeq\mathbb R^2.
+\]
+This function majorizes $\log|1+w|^2-2\Re w$. Its value and gradient at zero vanish. Its gradient is $8$-Lipschitz: outside the disk $|1+w|<1/2$ the Hessian of $\log|1+w|^2$ has eigenvalues $\pm2/|1+w|^2$, inside it the Hessian is $8I$, and the first derivatives match at the boundary. In particular $|h(w)|\le4|w|^2$ and $|\nabla h(w)|\le8|w|$.
+
+For an isotropic complex Gaussian $W$ of variance $v=\E|W|^2$, both $h$ and its gradient have zero circular average on circles centered at zero of radius less than $1/2$. This is the mean-value property on the disk where $h$ is harmonic. Consequently
+\begin{align*}
+ |\E h(W)|&\le4\E[|W|^2\mathbf1_{|W|\ge1/2}]
+ \le16\E|W|^4=32v^2,\\
+ |\E\nabla h(W)|&\le8\E[|W|\mathbf1_{|W|\ge1/2}]\le16v .
+\end{align*}
+These estimates include $v=0$.
+
+\smallskip\noindent\emph{Uniform Hessian bounds.}
+Write the real and imaginary parts of $\sqrt{s}Z$ as $L\Gamma$, where $\Gamma$ is a standard real Gaussian in $2n$ variables and $L=\sqrt{s/2}\operatorname{diag}(Y^{1/2},Y^{1/2})$. Let $F(\Gamma)=\sum_i h(\sqrt{s}Z_i)$. As $\sum Z_i=0$ almost surely, the product in the preceding display for the generating function is at most $e^F$ pointwise. Put $v_i=sY_{ii}$. Then $\sum_i v_i^2\le s^2$, so
+\[
+ |\E F|\le32s^2,\qquad
+ \|\E\nabla F\|^2\le \|L\|_{\op}^2\,256\sum_i v_i^2\le128s^3.
+\]
+In the coordinates before composition with $L$, the Hessian is block diagonal with operator norm at most $8$. After composition it has the form $L^\top B L$, $\|B\|_{\op}\le8$. Schatten H\"older and $\|Y\|_\F=1$ give almost everywhere
+\[
+ \|\nabla^2F\|_{\op}\le4s,\qquad
+ \|\nabla^2F\|_\F\le8\|L\|_{S_4}^2=4\sqrt2\,s .
+\]
+The gradient of $F$ is globally $4s$-Lipschitz. The Gaussian Poincar\'e inequality applied coordinatewise to $\nabla F$ yields
+\[
+ \E\|\nabla F\|^2\le128s^3+32s^2 .
+\]
+
+\smallskip\noindent\emph{Exponential moment.}
+We give the constants in the concentration step. For a differentiable Gaussian functional $f=f(\Gamma)$, writing $a=\pi^2/8$, the rotation argument gives
+\[
+ \E e^{t(f-\E f)}\le\E e^{a t^2\|\nabla f\|^2}.
+\]
+Indeed introduce an independent copy, use Jensen, and interpolate between the copies by $\sin u\,\Gamma+\cos u\,\Gamma'$ for $0\le u\le\pi/2$. Jensen on this interval bounds the exponential of the integral by the average of exponentials. At each $u$ the derivative of the Gaussian path is an independent standard Gaussian, giving the displayed factor. The same argument applies to Lipschitz functions using their almost-everywhere gradients, or by smooth approximation.
+
+Let $g=\|\nabla F\|$, $m=\E g$, and $\ell=4s$. Applying the rotation bound to $g$ gives $\E e^{tg}\le e^{tm+a t^2\ell^2}$ for real $t$. With an independent scalar standard Gaussian $U$, use $e^{ag^2}=\E_U e^{\sqrt{2a}Ug}$. Gaussian integration and the rotation bound for $F$ give
+\[
+ \E e^F\le
+ \frac{\exp\{\E F+a m^2/D\}}{\sqrt D},
+ \qquad D=1-4a^2\ell^2 .
+\]
+At $s=1/16$ we have $\E F\le1/8$, $m^2\le5/32$, $a<5/4$ and $D>3/5$. Thus the right side is at most $\sqrt{5/3}\,e^{1/2}<3$.
+
+\smallskip\noindent\emph{Arbitrary real centered matrices.}
+Take a singular value decomposition $X=U_1\Sigma U_2^\top$ retaining only positive singular values. For one standard circular complex Gaussian vector $\xi$, put $Z_i=U_i\Sigma^{1/2}\xi$ for $i=1,2$. The two covariance matrices have Frobenius norm one and annihilate $\mathbf1$ by the zero line sums of $X$. The cross covariance is $X$, so $r_k(X)=\E[e_k(Z_1)\overline{e_k(Z_2)}]$. Cauchy--Schwarz in expectation and then over $k$ gives the claim from the two positive semidefinite bounds.
+\end{proof}
+
+\section{Curvature and the sharp radius}
+Let $M_k=\sup_{\|X\|_\F=1,\,X\in\mathcal H_n}|d_{n,k}r_k(X)|$. By Banach's theorem on symmetric multilinear forms on a real Hilbert space \cite{han}, the symmetric polarization of this polynomial has multilinear norm $M_k$. It follows that its contribution to the Hessian in a unit direction has absolute value at most $k(k-1) M_k R^{k-2}$ for $\|X\|_\F\le R$. The quadratic term in \eqref{exp} has Hessian $n/(n-1)$ times the identity on $\mathcal H_n$. For $k=3$, $d_{n,3}\le9/2$, so $M_3\le3$. For $k\ge4$ the two lemmas give
+\[
+ M_k\le (11/4)^k D_k^2/k!,\qquad M_k\le3\cdot44^k,
+\]
+using $e<11/4$. Omitted degrees when $k>n$ contribute zero.
+
+At $R=1/100$ the total higher-degree curvature is bounded by
+\[
+ 18R+
+ \sum_{k=4}^{24} k(k-1)(11/4)^k\frac{D_k^2}{k!}R^{k-2}
+ +\frac{3\cdot25\cdot24\cdot44^{25}R^{23}}{1-(26/24)44R}
+ <\frac35 .
+\]
+Here the middle sum is less than $1/3$ and the geometric tail is less than $1/20$. For the tail, the ratio of successive majorants for $k\ge25$ is $(k+1)44R/(k-1)\le(26/24)44R$. The middle comparison uses only $D_0=1,D_1=0,D_k=(k-1)(D_{k-1}+D_{k-2})$ and rational arithmetic. The accompanying verifier reproduces both inequalities. This proves the Hessian bound. Since $P_n(0)=1$ and $DP_n(0)=0$, integration along the segment gives the claimed quadratic gap. The same argument on any chord in the ball yields, for $t\in[0,1]$,
+\[
+ P_n((1-t)X+tY)\le(1-t)P_n(X)+tP_n(Y)
+ -\tfrac15 t(1-t)\|X-Y\|_\F^2 .
+\]
+Taking $X=0$ gives a uniform local case of the Lih--Wang chord inequality, including the full segment.
+
+\paragraph{Two obstructions.}
+Embed $X=-s(I_3-J_3)$ in the upper left corner and fill the rest with zeros. Its norm is $\sqrt2 s$ for $s>0$. The only nonconstant terms of \eqref{exp} are $d_{n,2}s^2$ and $-(4/9)d_{n,3}s^3$, by Lemma~\ref{comb}. The permanent drops below its flat value as soon as $s>9(n-2)/(4n)$, giving the finite-dimensional upper bound.
+
+For the asymptotic upper bound take $u=e_1-\mathbf1/n$ and $X=-a uu^\top$ with fixed $a>0$. Then $\|X\|_\F=a(1-1/n)$. The entries of $n(J_n+X)$ are $c=1-a(n-1)^2/n$ in the first corner, $b=1+a-a/n$ on the other positions of the first row and column, and $d=1-a/n$ elsewhere. In a uniformly random permutation the first position is fixed with probability $1/n$. Thus
+\[
+ P_n(X)=\frac{c d^{\,n-1}+(n-1)b^2d^{\,n-2}}{n}
+ \longrightarrow e^{-a}(1+a+a^2).
+\]
+The limit increases up to $a=1$, then strictly decreases to zero. Every fixed $a>a_*$ eventually violates the permanent bound, proving the assertion about $\limsup b(n)$.
+
+\section{Scope and sources}
+The argument concerns the signed real affine space with the Frobenius norm. The classical van der Waerden theorem covers all nonnegative doubly stochastic matrices; it cannot be applied to the signed examples. The older work on moderate-deviation asymptotics and on Gaussian and spectral estimates for positive semidefinite permanents provides related context \cite{mcc,han}. Second-order Gaussian concentration is a classical tool \cite{gs}. We give the exponential moment calculation explicitly because the dimension-independent estimates for the majorized logarithm are central here. Searches for signed local permanent inequalities and Minc's Problem 13 did not locate the dimension-free curvature or radius conclusion. Priority and independent verification remain pending.
+
+\begin{thebibliography}{9}
+\bibitem{sinkhorn} R. Sinkhorn, \emph{A neighborhood in which the van der Waerden permanent conjecture is valid}, Linear and Multilinear Algebra 10 (1981), 217--221. \href{https://doi.org/10.1080/03081088108817413}{DOI}.
+\bibitem{survey} G.-S. Cheon and I. M. Wanless, \emph{An update on Minc's survey of open problems involving permanents}, Linear Algebra Appl. 403 (2005), 314--342, Problem 13. \href{https://users.monash.edu.au/~iwanless/papers/permsurveyLAA.pdf}{Paper}.
+\bibitem{lavi} Y. Lavi, \emph{Minc's list}, \href{https://yair-lavi.com/mincs-list/problem-13/index.html}{Problem 13} and \href{https://yair-lavi.com/mincs-list/conjecture-34/index.html}{Conjecture 34}. Accessed December 1, 2026.
+\bibitem{mcc} P. McCullagh, \emph{An asymptotic approximation for the permanent of a doubly stochastic matrix}. \href{https://arxiv.org/abs/1205.5723}{Preprint}.
+\bibitem{han} Y. Han and J. Niles-Weed, \emph{Approximate independence of permutation mixtures}, especially Lemma 4.2 of the preprint for Banach's symmetric multilinear norm theorem. \href{https://arxiv.org/abs/2408.09341}{Preprint}.
+\bibitem{gs} F. G\"otze and H. Sambale, \emph{Second order concentration via logarithmic Sobolev inequalities}. \href{https://arxiv.org/abs/1605.08635}{Preprint}.
+\end{thebibliography}
+\small\noindent Research note prepared with AI assistance from OpenAI Codex. The source and exact constant checks accompany the manuscript.
+\end{document}
