@@ -245,3 +245,4 @@ public import SolvedProblems.DiskSelectionCounterexamples
 public import SolvedProblems.FiniteMomentDepthNonuniqueness
 public import SolvedProblems.ProbabilitySimplexWidthCounterexample
 public import SolvedProblems.WetPartNaturalDensity
+public import SolvedProblems.FiniteGaussianIntervalScores

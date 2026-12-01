@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures
+  description: For every coverage strictly between zero and one, no scoring function with finite expectations
+    strictly elicits the shortest prediction interval on positive smooth densities with a unique shortest
+    interval. The impossibility already holds for finite mixtures of nondegenerate Gaussians with
+    a unique shortest interval.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.ML
+  - math.ST
+  msc2020:
+  - 62B10
+  - 62C05
+sources:
+- title: Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-shortest-interval-positive-scores
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/shortest-interval-positive-scores
+  relationship: formalizes
+- title: Jonas Brehmer and Tilmann Gneiting
+  location: https://arxiv.org/abs/2007.05709
+  relationship: background
+  note: Jonas Brehmer and Tilmann Gneiting (question after Theorem 3.8)
+status:
+  scope: Both domain statements and the limiting-law comparison on the finite Gaussian mixture domain.
+    The loss can be arbitrary as a function of the interval report, including nonsmooth losses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Intervals are endpoints on the real line. Their mass is the integral of the density
+    between the endpoints. Truth requires mass α with no other feasible interval of equal or smaller
+    width. FiniteGaussian uses a normalized finite sum of positively scaled and translated standard
+    Gaussian densities, giving arbitrary component means, strictly positive variances, and nonnegative
+    weights. Properness requires finite integrals for every positive-width report at every law considered.
+    The proof derives common-interior and exterior score identities, differentiates exact coverage
+    at Lebesgue points, and constructs Gaussian mixtures converging to smooth compact limiting laws
+    while retaining the exact comparison reports.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Finite Gaussian mixture impossibility
+    lean: ShortestIntervalScore.no_finite_gaussian_score
+    module: SolvedProblems.FiniteGaussianIntervalScores
+    status: proved
+    note: No finite-expectation scoring function strictly elicits the unique shortest α-interval over
+      finite mixtures of Gaussians with positive variances.
+  - source: Smooth positive density impossibility
+    lean: ShortestIntervalScore.no_smooth_score
+    module: SolvedProblems.FiniteGaussianIntervalScores
+    status: proved
+    note: No finite-expectation score works for all positive smooth probability densities with a unique
+      shortest α-interval.
+  - source: Exact comparison at common limiting distributions
+    lean: ShortestIntervalScore.finite_basis
+    module: SolvedProblems.FiniteGaussianIntervalScores
+    status: proved
+    note: A putative finite-mixture score has equal limiting expectations for two weakly optimal reports
+      at a compact smooth density, including densities with zeros.
+  - source: Approximation with an exactly pinned truthful report
+    lean: ShortestIntervalScore.pin_approximants
+    module: SolvedProblems.FiniteGaussianIntervalScores
+    status: proved
+    note: Finite Gaussian mixtures approaching a positive smooth law uniformly and with a common Gaussian
+      tail bound can be adjusted affinely and mixed with a vanishing Gaussian to retain its unique
+      shortest report exactly.

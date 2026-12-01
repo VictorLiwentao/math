@@ -266,6 +266,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [finite-moment-tukey-nonuniqueness](finite-moment-tukey-nonuniqueness/comparator.json) | 4 | 52,873 | `6335bfcc3e61e604d6e5caba16d0c808c0f8ceac64b7d503b5495e412b652826` |
 | [probability-simplex-magnitude](probability-simplex-magnitude/comparator.json) | 5 | 48,760 | `0497e902c0c396c8c501ba950dd00d52f1809f9815ae53f8be82d39346a04e4b` |
 | [wet-part-natural-density](wet-part-natural-density/comparator.json) | 3 | 46,829 | `bb43f9f248246e07a7136c7fb5fccc7d138b031c29a460e3008d87b8bf14dbf2` |
+| [shortest-interval-positive-scores](shortest-interval-positive-scores/comparator.json) | 4 | 50,980 | `40d665c079603908ba0ae86100b8e0d06a19ce403cb9992a92be522c2b0b165a` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
