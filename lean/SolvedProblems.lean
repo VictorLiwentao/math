@@ -217,3 +217,4 @@ public import SolvedProblems.TwistedGrahamClassification
 public import SolvedProblems.IndependentForecastExtension
 public import SolvedProblems.TriangularGrahamCutoff
 public import SolvedProblems.RandomDensityBounds
+public import SolvedProblems.CubicalFragmentSystem

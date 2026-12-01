@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: The fragment system is invertible up to the coordinate half-gap
+  description: For every finite configuration in every finite-dimensional real coordinate space, the
+    cubical fragment matrix is invertible throughout the half-open interval from zero to the coordinate
+    half-gap. Its positive-radius entries are derived from the actual bounds of the source faces.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 15A15
+sources:
+- title: The fragment system is invertible up to the coordinate half-gap
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fragment-system-invertibility
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/metric-geometry/fragment-system-invertibility
+  relationship: formalizes
+- title: Sara Kališnik and Davorin Lešnik
+  location: https://arxiv.org/abs/2609.26560
+  relationship: background
+  note: Sara Kališnik and Davorin Lešnik (Question 8.1)
+status:
+  scope: The entire interval assertion of Question 8.1, including radius zero and the infinite half-gap
+    of singletons. All nonzero sign vectors, all real centers, and every finite dimension are included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Each column is indexed by a center and a proper face. In each target cube the clamped
+    face receives the exponential of minus the sum of coordinate distances to the source face; all
+    other entries are zero. At positive radius the proof interpolates the exponential line kernel
+    at each cube's three coordinate sites, obtains a strictly positive product Gram matrix, and factors
+    it through the fragment system. At zero the coordinate marginal equations are triangular in the
+    set of fixed coordinates, and each diagonal block is a strictly positive exponential kernel. These
+    arguments replace the manuscript’s Fourier argument and citation for the zero-radius endpoint.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Question 8.1 and the interval in Theorem 6.1
+    lean: CubicalFragment.full_interval
+    module: SolvedProblems.CubicalFragmentSystem
+    status: proved
+    note: The admissible radii giving an invertible fragment system form exactly the intersection
+      of nonnegative reals with the open lower ray of the coordinate half-gap, including configurations
+      with no finite half-gap.
+  - source: Nonsingularity throughout the coordinate half-gap
+    lean: CubicalFragment.all_admissible_radii
+    module: SolvedProblems.CubicalFragmentSystem
+    status: proved
+    note: At every nonnegative radius whose double is less than each nonzero coordinate difference,
+      the finite square fragment matrix is a unit.
+  - source: Definition 5.1, dotted-fragment coefficient
+    lean: CubicalFragment.geometric_entry
+    module: SolvedProblems.CubicalFragmentSystem
+    status: proved
+    note: For each positive admissible radius an entry equals the exponential of minus the actual
+      sum of point-to-interval distances when its target sign is the projected face, and equals zero
+      otherwise.
+  - source: The zero-radius endpoint
+    lean: CubicalFragment.fragment_invertible_zero
+    module: SolvedProblems.CubicalFragmentSystem
+    status: proved
+    note: For every finite center set the fragment matrix is invertible even when its three local
+      geometric sites coalesce at radius zero.
