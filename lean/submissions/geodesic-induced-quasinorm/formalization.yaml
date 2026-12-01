@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: The real Euclidean-to-power matrix functional need not be geodesically quasiconvex
+  description: The induced functional of the positive matrix square root is geodesically log-convex
+    for every finite or infinite exponent in the norm range. A single explicit rational 3-by-3 geodesic
+    violates midpoint quasiconvexity throughout 0<p≤1/8.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 15A60
+  - 52A40
+sources:
+- title: The real Euclidean-to-power matrix functional need not be geodesically quasiconvex
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-geodesic-induced-quasinorm
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/metric-geometry/geodesic-induced-quasinorm
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://www.sciencedirect.com/science/article/pii/S0167715219300586
+  relationship: background
+  note: Stanislav Nagy (mixed induced matrix-norm question, also GeMS 2025 Problem 23)
+status:
+  scope: Both parts of the full main theorem, with an explicit uniform exponent interval for the counterexample.
+    The matrices may have any positive finite dimension in the norm range.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Lean statement evaluates the positive matrix square root on the Euclidean unit
+    sphere and uses the affine-invariant geodesic with real matrix powers. Jensen in spectral coordinates
+    and real Hahn–Banach duality prove the norm-range inequality. The small-exponent proof replaces
+    the perturbative argument with a rational matrix pair, exact positive-definite factorizations,
+    the Riccati identity for the true midpoint, and eight signed linear bounds combined with a weighted
+    eighth-root inequality.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem, finite norm range
+    lean: MatrixGeodesic.norm_range
+    module: SolvedProblems.GeodesicInducedNorm
+    status: proved
+    note: For every real exponent p≥1 and every pair of real positive definite matrices, the Euclidean-to-p
+      induced functional of the square root is log-convex on their affine-invariant geodesic.
+  - source: Theorem, supremum norm endpoint
+    lean: MatrixGeodesic.infinity_range
+    module: SolvedProblems.GeodesicInducedNorm
+    status: proved
+    note: The same geodesic log-convexity inequality holds for the coordinate supremum norm.
+  - source: Theorem, failure of midpoint quasiconvexity
+    lean: MatrixGeodesic.small_exponents
+    module: SolvedProblems.GeodesicInducedNorm
+    status: proved
+    note: The same explicit pair of rational 3-by-3 positive definite matrices strictly violates midpoint
+      quasiconvexity for every real exponent 0<p≤1/8.
+  - source: Verification of the affine-invariant midpoint
+    lean: MatrixGeodesic.certified_midpoint
+    module: SolvedProblems.GeodesicInducedNorm
+    status: proved
+    note: The actual positive-square-root formula applied to the rational endpoints gives the certified
+      rational midpoint.

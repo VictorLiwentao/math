@@ -269,3 +269,4 @@ public import SolvedProblems.ProfiniteComputableTruthDegree
 public import SolvedProblems.InformationEndpointNormality
 public import SolvedProblems.RenyiPowerCutoff
 public import SolvedProblems.FiniteMagnitudeCollapse
+public import SolvedProblems.GeodesicInducedNorm

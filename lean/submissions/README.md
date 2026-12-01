@@ -290,6 +290,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [information-extremal-variance](information-extremal-variance/comparator.json) | 3 | 50,482 | `aef53486ff134b966e63bb8f77f64c14f343f1c443b6dd52d91240cde3d55e33` |
 | [renyi-sharp-power-cutoff](renyi-sharp-power-cutoff/comparator.json) | 2 | 44,292 | `705d73dc81cf4738fea736a8e530068a2ccda149e57db59ec5b8670ac3f8276e` |
 | [finite-magnitude-collapse](finite-magnitude-collapse/comparator.json) | 4 | 39,753 | `83bef5f93a662f47c08e901b90858e6510bed58fc5bc359d4fc75a244285d741` |
+| [geodesic-induced-quasinorm](geodesic-induced-quasinorm/comparator.json) | 4 | 39,005 | `498a2a9f397a50ae0dce6258fd93284108b08d460d224dd48bf7a2774451033f` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
