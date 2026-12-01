@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The ball-to-annulus transition for power-confined Riesz gases}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+For power confinement and $s=d-3\ge0$, the Riesz equilibrium support is a solid ball for powers at most two and a closed annulus with nonempty interior for powers above two. This proves the full-dimension conjecture and the associated shape prediction of Chafaï, Saff and Womersley. The key fact is that a source-free radial interval cannot lie between two contact radii.
+\end{abstract}
+\section*{The ball-to-annulus transition}
+Use the kernels $K_s(z)=|z|^{-s}/s$ for $s\ne0$ and $K_0(z)=-\log |z|$. Fix $d\ge2$, $\gamma>0$, $\alpha>\max(0,-s)$, write $V(x)=\gamma |x|^\alpha$, and minimize $\iint K_s(x-y)d\mu(x)d\mu(y)+2\int Vd\mu$. The primary conjecture concerns $s=d-3\ge0$ for \emph{all} positive powers. [\href{https://arxiv.org/abs/2206.04956}{Chafaï, Saff and Womersley (2022), Section 2.1.3}.]
+\begin{theorem}
+Suppose $\max(-2,d-4)<s<d-2$. The support radii form one closed interval. For $\alpha\le2$ the interval begins at zero, and for $\alpha>2$ it begins at positive radius. If $d-3\le s<d-2$, the interval is nondegenerate. In particular the entire support has the ball or full-dimensional annular shape predicted at $s=d-3\ge0$.
+\end{theorem}
+\begin{proof}
+The unique compactly supported minimizer is rotation invariant. Write $\lambda$ for its radius law and $F(r)=(K_s*\mu)(re_1)+\gamma r^\alpha-C$ for the Euler potential, normalized to be nonnegative with zeros on the positive support radii. Indeed the variational condition holds quasi-everywhere and $\mu$-almost everywhere, and spherical averaging gives $C^1$ regularity on compact positive-radius intervals: angular derivatives through order one of the potential kernel are integrable uniformly in source radius because $s+1<d-1$. More explicitly, at nearby positive radii $r,b$ the squared distance is $(r-b)^2+2rb(1-\cos\theta)$ and the angular weight is proportional to $\sin^{d-2}\theta$. Away from these radii ordinary dominated differentiation applies. Lower bounds almost everywhere extend by continuity.
+
+Put $p=s+2\in(d-2,d)$ and $H(r)=\int|re_1-y|^{-p}d\mu(y)$. The distributional radial Laplacian is
+\[
+ \Delta F=A r^{\alpha-2}-B H(r),\qquad
+ A=\gamma\alpha(\alpha+d-2)>0,\quad B=d-2-s>0 .
+\]
+Both terms are locally integrable, also at the origin. On any gap $(a,b)$ in the radii, $H$ is a positive mixture of powers of $r$. Indeed the angular average with source radius $z$ is
+\[
+ \max(r,z)^{-p}\sum_{j=0}^\infty
+ \frac{(p/2)_j((p-d+2)/2)_j}{(d/2)_j\,j!}
+ \left(\frac{\min(r,z)}{\max(r,z)}\right)^{2j}.
+\]
+This is the hypergeometric spherical mean formula, obtained by the Taylor series of the spherical average in the smaller radius and the identity $\Delta |x|^{-p}=p(p-d+2)|x|^{-p-2}$. All coefficients are positive. Sources inside the gap's inner endpoint give powers $r^{-p-2j}$ and those outside the outer endpoint give $r^{2j}$. Consequently $H(r)/r^{\alpha-2}$ is convex as a function of $\log r$, being a positive mixture of exponentials. It cannot be constant on a gap: some source radius is positive, and its expansion has at least two distinct powers with positive coefficients. The equilibrium cannot be a point mass at zero, by infinite energy for $s\ge0$, or the smaller objective of a sufficiently small trial sphere for $s<0$.
+
+Suppose $0<a<b$ are endpoints of a gap in the support. Then $F(a)=F(b)=F'(a)=F'(b)=0$. By the convexity just proved the region in the gap where $\Delta F\ge0$ is an interval. If it fails to reach $a$, $\Delta F<0$ on an initial subinterval, giving $F'<0$ there by $(r^{d-1}F')'=r^{d-1}\Delta F$, contrary to $F\ge0$. If it fails to reach $b$, backward integration from $F'(b)=0$ likewise gives $F<0$ just to the left of $b$. Therefore $\Delta F\ge0$ across the entire gap. The two zero endpoint fluxes force $\Delta F=0$ throughout it, contradicting nonconstancy of $H/r^{\alpha-2}$.
+
+For $\alpha\le2$, suppose the least positive support radius is $a>0$ and there is no mass at zero. In $0<r<a$ the expansion has only powers $r^{2j}$, hence $H(r)/r^{\alpha-2}$ is strictly increasing. Thus $\Delta F$ can change sign only from positive to negative. The flux $r^{d-1}F'$ has limit zero at the origin (the source-free potential is smooth there and $d+\alpha-2>0$) and vanishes at $a$. With this pattern of derivative signs it must be nonnegative throughout and positive somewhere, unless it is identically zero, which strict increase excludes. This contradicts $F\ge0$ and $F(a)=0$. An isolated atom at the origin is also impossible. When $s\ge0$ this follows from energy. When $s<0$ and the atom has a gap around it, its contribution to $F(r)-F(0)$ is a negative constant times $r^{-s}$, the remaining radial potential changes by $O(r^2)$ and the field contributes $\gamma r^\alpha=o(r^{-s})$. This contradicts contact at zero. This also rules out a separate isolated zero component in the preceding gap argument.
+
+For $\alpha>2$ one has $\Delta F\le-c<0$ throughout a sufficiently small ball in distributions, because $H$ is bounded below there by a positive constant using compact support. Its radial flux tends to zero at zero: integration of the locally integrable Laplacian gives the flux up to a constant, and a nonzero constant would give an extra point mass in the distributional Laplacian. Hence $F$ is strictly decreasing near zero, and no positive support radius there can be a minimum. The isolated-origin argument excludes zero itself. This proves the assertions about endpoints and connectedness.
+
+Finally for $s\ge d-3$ the no-isolated-radii theorem of \href{https://arxiv.org/abs/2405.00120}{Chafaï, Matzke, Saff, Vu and Womersley, Theorem 1.1} excludes a singleton interval. Its hypotheses hold for $v(\rho)=\gamma\rho^{\alpha/2}$ in the extended sense used there; the additional limit in dimension two reduces to a constant times $\rho^{(s+\alpha)/2}\to0$. An interval with distinct endpoints gives a full-dimensional support by rotational invariance.
+\end{proof}
+\paragraph{Scope and priority.} The explicit radial arcsine law at $\alpha=2$ and the no-isolated-radii theorem predate this work. \href{https://arxiv.org/abs/2602.03047}{Byun, Forrester, Majumdar and Schehr, discussion following Theorem 2.6}, obtain power-field densities in the stable range and discuss the annular prediction at $s=d-3$. Here the missing step is to rule out internal radial gaps. The proof determines the support as a set, without asserting an explicit density.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

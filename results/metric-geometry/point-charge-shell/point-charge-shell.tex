@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The Shell Conjecture for a ball with a repulsive point charge}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+A repulsive point charge above the center of a conducting Riesz ball leaves at most one radial hole. Above the known critical charge the support is a full-dimensional shell reaching the boundary. This proves the Shell Conjecture of Dragnev, Orive, Saff and Wielonsky.
+\end{abstract}
+\begin{theorem}
+Let $B$ be the closed unit ball in $\RR^d$, $d\ge1$, and $\max(0,d-2)<s<d$. Minimize the Riesz $s$-energy with external field $Q(x)=\gamma(h^2+|x|^2)^{-s/2}$, $h,\gamma>0$. The support is $B$ for $\gamma\le\gamma_+$ and is $\{x:r_0\le |x|\le1\}$ for some $0<r_0<1$ for $\gamma>\gamma_+$, where $\gamma_+$ is the critical charge in the original paper.
+\end{theorem}
+\begin{proof}
+We use the variational principle and critical-charge facts in \href{https://arxiv.org/abs/2501.01208}{Dragnev, Orive, Saff and Wielonsky (2025), Theorem 3.4 and discussion before Conjecture 3.5}. They give the full-ball result through $\gamma_+$, exclusion of the origin above it, and outer radius one (radial expansion would otherwise decrease both parts of the energy). It remains to exclude a second radial hole and a shell of zero thickness.
+
+By strict convexity and rotational invariance the minimizing probability is a mixture of normalized sphere measures. Let $F=U_s+Q$ be its weighted potential. There is an equilibrium level $C$ such that $F\ge C$ quasi-everywhere on $B$ and $F=C$ almost everywhere for the minimizing measure. Lower semicontinuity thus gives $F\le C$ at every support point, by approximation with contact points. On open gaps the potential is continuous, so $F\ge C$ there.
+
+For a source sphere of radius $v$ the angular mean of the kernel at radius $r$ is
+\[
+ \max(r,v)^{-s}\sum_{j\ge0}c_j
+ \left(\frac{\min(r,v)}{\max(r,v)}\right)^{2j},
+ \qquad c_j=\frac{(s/2)_j((s-d+2)/2)_j}{(d/2)_j j!}>0.
+\]
+Here $(a)_j$ is the rising factorial. This is the usual spherical kernel expansion, obtained by taking the spherical Taylor mean in the smaller radius and using $\Delta|x|^a=a(a+d-2)|x|^{a-2}$. In $d=1$ it also follows by averaging the binomial series in the two possible directions.
+
+Suppose $(a,b)$ is a gap with both endpoints in the support radii and $0<a<b$. Put $z=r^2$. Each source at $v\le a$ contributes a sum of positive multiples of $z^{-s/2-j}$; a source at $v\ge b$ contributes a sum of positive multiples of $z^j$. Both are convex in $z$. The external field is strictly convex in $z$, so $F$ is strictly convex across the gap. Its one-sided limits equal its actual endpoint values. For instance, as $r\downarrow a$, the contribution from $v\le a$ increases to its endpoint contribution by monotone convergence of the exterior terms. At $v=a$ the series limit equals the angular integral there: for $s<d-1$ this follows by domination using the integrable equal-radius singularity, and for $s\ge d-1$ it follows by Fatou (in dimension one the coincident-point contribution is infinite). Contributions from $v\ge b$ converge uniformly at that endpoint. The other endpoint follows by the same argument with increasing interior powers. Endpoint values are finite because they are at most $C$. Strict convexity now gives $F<C$ on the gap, contradicting the variational inequality. The origin cannot be a separate isolated support component since a point has infinite self energy.
+
+If the support consisted only of the unit sphere, its measure would be uniform. For $s\ge d-1$ its energy is infinite. For $d-2<s<d-1$, its interior potential, as a function of $z$, is $\sum c_j z^j$ and has derivative tending to $+\infty$ as $z\uparrow1$: the gamma quotient gives $c_j\sim c\,j^{s-d}$ for $c>0$. The field has bounded derivative there. Consequently the weighted potential strictly increases toward its boundary contact value, violating $F\ge C$ on the interior. This excludes the degenerate shell, and proves the theorem.
+\end{proof}
+\paragraph{Priority and scope.} The source proves the one-dimensional conjecture by iterated balayage and determines the critical charge in all dimensions. \href{https://arxiv.org/abs/1610.08441}{Bilogliadov, Theorem 1.1}, proves a ring theorem for external fields convex in the radius and studies the point-charge problem. The field here is concave near zero as a function of radius. Passing to the squared radius makes it strictly convex on the entire interval. The proof also applies to internal gaps for any radial external field convex in $|x|^2$. No explicit value of the new inner radius is asserted.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

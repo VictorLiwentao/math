@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The three-corner transition on the Reuleaux triangle}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+On the unit Reuleaux triangle the distance-power equilibrium changes from a measure with a nonatomic part to exactly three atoms at $t=\log 2/\log(2\cos(\pi/12))$. This gives an exact support transition on the curved body suggested in Ryan Matzke's UP24 question.
+\end{abstract}
+\begin{theorem}
+Let $K$ be the intersection of the three closed unit disks centered at the vertices $v_1,v_2,v_3$ of a unit equilateral triangle. For $0<t<2$, maximize $E_t(\mu)=\iint|x-y|^t\,d\mu(x)d\mu(y)$ on $K$. Put $t_0=\log(2)/\log(2\cos(\pi/12))$. The unique maximizer is uniform on the three corners precisely for $t\ge t_0$. For $0<t<t_0$ the maximizer has a nonzero nonatomic component on the open boundary arcs. For $t<1$ it is atomless everywhere.
+\end{theorem}
+\begin{proof}
+The Euclidean kernel $|x-y|^t$ is strictly conditionally negative definite on compactly supported signed measures of mass zero for $0<t<2$. For instance, represent $|z|^t$ as a positive multiple of $\int(1-e^{-a|z|^2})a^{-1-t/2}\,da$ and use the strictly positive Gaussian Fourier transform. Energy is therefore strictly concave and has a unique maximizer by compactness. Its potential $U(x)=\int|x-y|^t d\mu(y)$ must be at most $E_t(\mu)$ on $K$, with equality on its support. Conversely these inequalities imply optimality by expansion at $\mu$. The potential is strictly subharmonic on the interior: the planar distributional Laplacian of $|x-y|^t$ is $t^2|x-y|^{t-2}>0$, locally integrable. Thus no interior point carries support.
+
+The three-corner law has energy $2/3$. On the arc centered at one corner its potential is one third of $1+(2\sin x)^t+(2\sin(c-x))^t$ where $c=\pi/6$, $0\le x\le c$. We show for $t>1$ that the latter sum of two powers has its maximum at an endpoint or the midpoint. For $0<x<c/2$ put $y=c-x$ and
+\[
+ R(x)=\frac{\log(\cos x/\cos y)}{\log(\sin y/\sin x)}
+ =\frac{\int_x^y\tan v\,dv}{\int_x^y\cot v\,dv}.
+\]
+It increases with $x$. Indeed pairing the integrands at $c/2\pm u$ gives a ratio of paired sums equal to their tangent product $(\cos(2u)-\cos c)/(\cos(2u)+\cos c)$, decreasing with $u$. Removing the outer pairs increases the weighted average. The derivative of $\sin^t x+\sin^t y$ has the sign of $R(x)-(t-1)$ by comparing $\sin^{t-1}x\cos x$ with $\sin^{t-1}y\cos y$. It can switch only from negative to positive on the half arc, proving the assertion.
+
+The endpoint gives $1$ for the sum of chord powers, while the midpoint gives $2(2\sin(\pi/12))^t$. These agree precisely at $t_0$ since $2\sin(\pi/12)=1/(2\cos(\pi/12))$. In particular $1<t_0<2$. For $t\ge t_0$ the arc test succeeds and strict subharmonicity extends the bound to the whole body. Below $t_0$ the midpoint alone violates the potential test, including when $t\le1$. Symmetry and uniqueness imply that any maximizer supported entirely on the three corners would be uniform there.
+
+It remains to exclude atoms on smooth arcs. For $1\le t<2$, take a suspected atom of mass $b$ at $x$ and two nearby arc points $x_\pm$ at signed arclengths $\pm h$. Their mean differs from $x$ by $O(h^2)$. The potential due to the remaining mass is convex in the ambient plane and locally Lipschitz, so its average at $x_\pm$ is at least its value at $x$ minus $O(h^2)$. The atom contributes $b h^t(1+o(1))$ to this average. For small $h$ this contradicts maximality of the potential at $x$. If $0<t<1$, move along any segment in $K$ starting at a suspected atom. For that atom the change in the potential divided by the displacement to the power $t$ is its mass, while for every other source the ratio tends to zero and has absolute value at most one. Dominated convergence gives the contradiction even at a corner. Thus any positive mass outside the corners is nonatomic.
+\end{proof}
+\paragraph{Source and scope.} Ryan Matzke suggested the Reuleaux triangle in Question 3.1 at UP24 in 2024, recorded in \href{https://arxiv.org/abs/2504.04845}{Manskova, Section 3 (2025)}. His Riesz parameter is $s=-t$. The threshold classifies finite versus infinite support throughout the strictly negative-type regime. The density of the nonatomic component and its detailed support below the transition are further questions.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

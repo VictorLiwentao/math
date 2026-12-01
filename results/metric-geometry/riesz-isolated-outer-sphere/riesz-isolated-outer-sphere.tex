@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{An isolated outer sphere for power-confined Riesz equilibrium}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a Riesz gas confined by a radial power, the outermost support sphere carries positive mass and is separated from all inner mass whenever $-2<s<d-5$. Combined with the known one-sphere threshold, this proves disconnectedness throughout the subthreshold regime in this range, including the case $s=d-6$ asked about by Chafaï.
+\end{abstract}
+\section*{A separated outer sphere}
+Minimize $I_s(\mu)+2\int V\,d\mu$ on probabilities in $\RR^d$ with $K_s(z)=|z|^{-s}/s$ for $s\ne0$ and $K_0(z)=-\log|z|$, and $V(x)=\gamma |x|^\alpha$, $\gamma>0$, $\alpha>\max(0,-s)$. Djalil Chafaï raised the disconnected-support question for $s=d-6$ in \href{https://coulomb.sciencesconf.org/data/pages/Chafai.pdf}{his 2022 lecture, final open questions}. Robert Womersley and Edward Saff asked about subthreshold supports at UP24 in 2024 (\href{https://arxiv.org/abs/2504.04845}{Question 1.3}), illustrating them with a five-dimensional example.
+\begin{theorem}
+If $-2<s<d-5$, the largest support radius $R$ is positive and isolated among the support radii. The mass at radius $R$ is a positive multiple of uniform sphere measure. Consequently the support is disconnected whenever the equilibrium is not a single sphere. In particular, this holds for every admissible $\alpha$ below the sharp one-sphere threshold of \href{https://arxiv.org/abs/2405.00120}{Chafaï, Matzke, Saff, Vu and Womersley}.
+\end{theorem}
+\begin{proof}
+We use the standard existence, uniqueness, compactness and Euler equilibrium conditions for this confining problem, as in the cited threshold theorem. Rotation invariance makes the unique measure $\mu$ a mixture of uniform sphere measures with a probability $\lambda$ of radii. $R>0$: for $s\ge0$ a point mass has infinite energy, and for $s<0$ a sufficiently small trial sphere has negative objective since $\alpha>-s$. Write $U=K_s*\mu$ and $F(r)=U(r)+\gamma r^\alpha-C$, choosing the Euler constant so $F=0$ at $\lambda$-almost every radius. We will use continuity near $R$ to extend this to every support radius near $R$.
+
+Set $u=(d-s-2)/2>3/2$, $k=\lceil u\rceil$ and $l=k+2$. Then $l<d-1-s=2u+1$. For $k=2$ use $u>3/2$, and for $k\ge3$ use $u>k-1$. The radial function $U(r)$ is $C^l$ in an open neighborhood of $R$. To see this, average the kernel at $re_1-b\omega$ over $\omega\in S^{d-1}$. When $r,b$ are near $R>0$, the squared distance is $(r-b)^2+2rb(1-\cos\theta)$, where $\theta$ is the angle to $e_1$. A derivative of order $j\le l$ is bounded by a constant times $|re_1-b\omega|^{-s-j}$, with the logarithm itself treated separately at $s=j=0$. The angular measure is proportional to $\sin^{d-2}\theta\,d\theta$. Domination is uniform in $b$ because $s+j<d-1$. The part with $b$ away from $R$ is smooth with uniform bounds. Dominated convergence proves regularity, including through a possible outer atom of $\lambda$.
+
+Outside the support, put $D=r\,d/dr$ and consider the differential operator
+\[
+ \mathcal L=D\prod_{i=0}^{k}(D+s+2i).
+\]
+Its order is $l$. We show $\mathcal LF(r)\ge\gamma\alpha\prod_{i=0}^{k}(\alpha+s+2i)r^\alpha>0$ for $r>R$.
+For $s\ne0$ the angular mean at source radius $b<r$ is the convergent series
+\[
+ \frac{r^{-s}}s \sum_{j\ge0}
+ \frac{(s/2)_j(-u)_j}{(d/2)_j\,j!}\left(\frac br\right)^{2j}.
+\]
+Here $(a)_j$ is the rising factorial. This spherical mean formula follows by expanding the analytic mean in $b$ with coefficients $\Delta^j K_s(re_1)/(4^j j!(d/2)_j)$. Applying $\Delta r^a=a(a+d-2)r^{a-2}$ gives the displayed series. Equivalently it is the hypergeometric spherical kernel in the cited paper. Differentiation is legitimate on compact subintervals $r>R$ by uniform power-series convergence.
+
+The terms $0\le j\le k$ and the constant $C$ are annihilated. For $j>k$, $(s/2)_j/s$ is positive since $s>-2$, while $(-u)_j$ either vanishes or has sign $(-1)^k$. The multiplier on $r^{-s-2j}$ is $(-s-2j)\prod_{i=0}^k 2(i-j)$, of sign $(-1)^{k+2}$. Thus every surviving term is nonnegative, also after averaging $b^{2j}$ over $\lambda$. At $s=0$, subtract $1/s$ from the kernel before taking the limit $s\to0$ in its exterior expansion. The first term becomes $-\log r$ and the higher coefficients have $(s/2)_j/s$ replaced by $(j-1)!/2$. Now $\mathcal L$ contains $D^2$, annihilating both constants and the logarithm, and the same signs prove the claim. The field contribution is positive since $\alpha+s>0$.
+
+If distinct support radii accumulated at $R$, repeated Rolle's theorem on a sequence of zeros and continuity would give $F^{(j)}(R)=0$ for every $0\le j\le l$. But the exterior bound and $C^l$ regularity give $\mathcal LF(R)>0$. This contradiction establishes isolation. Since $R$ belongs to the support of $\lambda$, isolation gives positive mass there. A second support radius then yields two nonempty closed support parts separated by an open annulus.
+\end{proof}
+\paragraph{Interpretation.} The argument proves the gap without specifying the inner measure or the number of inner components. The single-sphere threshold is prior work and enters only to determine when the inner component must exist. The mechanism here is the sign of the surviving exterior spherical-mean coefficients after applying an Euler differential operator.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

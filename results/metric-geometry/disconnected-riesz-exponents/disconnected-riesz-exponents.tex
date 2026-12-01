@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A circle metric with disconnected Riesz minimizing exponents}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+The exponents for which uniform measure minimizes Riesz energy can have arbitrarily many connected components, already for a rotation-invariant metric on the circle bi-Lipschitz equivalent to arc length. This answers Peter Grabner's Question 5.1 in the metric class specified in the UP24 proceedings.
+\end{abstract}
+\section*{The question}
+For a sphere or projective space with a distance equivalent to geodesic distance, Grabner asks whether optimality of uniform probability at one positive exponent $s_*$ implies optimality at every larger integrable exponent. See \href{https://arxiv.org/abs/2504.04845}{Manskova, \emph{Open problems UP24}, Section 5}, reporting the 2024 question in 2025, and \href{https://arxiv.org/abs/2410.22104}{Bilyk and Grabner} for singular kernels on homogeneous spaces. Our metric is an increasing function of angular distance. The standard geodesic and chordal metrics are separate special cases.
+\begin{theorem}
+For each integer $m\ge2$ there is a single such metric on $S^1$ with the following property. Writing $p=1/(m+1)$, normalized length $\sigma$ minimizes $\iint\rho(x,y)^{-s}\,d\mu(x)d\mu(y)$ at $s=jp$ for $1\le j\le m$, and fails to minimize at $s=(j+1/2)p$ for $1\le j<m$.
+\end{theorem}
+\begin{proof}
+Let $u$ be the shorter angular distance, $0\le u\le\pi$, and $h(u)=(1+a\cos u)^{-1/p}$. Choose $0<a<1$ small enough that $\max h<2\min h$. Put $f(u)=\min(Lu,h(u))$ with $L$ large. This defines a metric $\rho=f(u)$. Indeed $f$ is increasing and $L$-Lipschitz for $L>\|h'\|_\infty$. For the two shorter legs of any triangle, if one has $f(v)=Lv$, the angular triangle inequality, monotonicity and Lipschitz bound give the desired triangle inequality. If both legs use $h$, their costs sum to at least $2\min h$. The quotient $f(u)/u$ extends positively and continuously to $u=0$. Thus $\rho$ is bi-Lipschitz to arc length.
+
+At exponent $p$ the kernel has the form
+\[
+ K(u)=1+a\cos u+B(u),\qquad B(u)=\big((Lu)^{-p}-1-a\cos u\big)_+ .
+\]
+There is a unique crossing $Lu=h(u)$, and it lies below $\pi/2$ for large $L$. On its positive interval $B$ is convex by differentiation. Its slope can only jump upwards at the crossing. Hence on $(0,\pi]$ it is convex, decreasing and supported near zero. Writing $b$ for its distributional second derivative on $(0,\pi)$ gives $B(u)=\int(v-u)_+\,db(v)$ for $u>0$, by integrating twice from the right. This also holds at zero with value infinity. Each circular tent $(v-u)_+$ is an autocorrelation of an arc indicator of length $v<\pi$ with respect to angular Lebesgue measure. It is positive definite.
+
+Truncating this tent integral to $v\ge\epsilon$ gives continuous positive definite kernels $K_\epsilon$ increasing to $K$. They are pointwise positive since $1+a\cos u>0$. Each integer power $K_\epsilon^j$ is positive definite by the Schur product theorem. Its potential against uniform measure is constant, so its energy at $\mu$ minus that at $\sigma$ is its nonnegative quadratic form at $\mu-\sigma$. Monotone convergence yields the same minimization for $K^j$, whose integral against $\sigma\otimes\sigma$ is finite for $jp<1$.
+
+For $\beta=j+1/2$ consider $k=j+2$. The $k$th cosine coefficient of $(1+a\cos u)^\beta$ is strictly negative. In the uniformly convergent binomial series, the terms contributing are precisely powers $k,k+2,\ldots$ of the cosine. Their frequency-$k$ coefficients are positive, and every corresponding generalized binomial coefficient is negative. As $L\to\infty$, $K^\beta$ converges to this kernel in $L^1(S^1)$: the discrepancy is bounded by $(Lu)^{-p\beta}$ on $0<u\le\max h/L$, of integral $O(L^{-1})$ since $p\beta<1$. Choose one $L$ preserving the strict signs at all the finitely many selected exponents. For each such exponent the probability $(1+\cos(k\theta))\,d\sigma(\theta)$ has energy strictly below that of $\sigma$, by Fourier orthogonality. Each gap separates consecutive positive examples.
+\end{proof}
+\paragraph{One explicit metric.} Set $p=1/3$, $a=1/12$ and $L=10^6$. Here $\max h=(12/11)^3<2(12/13)^3=2\min h$ and $\|h'\|_\infty\le 3a(1-a)^{-4}<1$. Use complex Fourier coefficients normalized by $d\theta/(2\pi)$. At $s=1/2$ the cubic binomial term alone bounds the third coefficient above by $-a^3/128=-1/221184$. All further contributions have the same sign. The spike contributes at most $2\sqrt{\max h}/(\pi L)<1/L$. Hence the coefficient remains strictly negative, with uniform measure optimal at $1/3$ and $2/3$.
+
+\paragraph{Priority and scope.} The positive-definite kernel criterion and the product theorem are classical. The counterexample uses a local singularity to realize their noninteger-power obstruction by a genuine distance with the prescribed small-scale geometry. A search of the question, its cited paper and later work did not locate this construction for the published question.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

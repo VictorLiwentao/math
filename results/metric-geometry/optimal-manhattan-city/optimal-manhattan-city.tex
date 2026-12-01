@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Optimal Manhattan cities have sharp asymptotic mean distance}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+For cities of volume one in $\RR^n$, the minimum mean Manhattan distance divided by $n$ tends to $2/e^2$. The same constant holds if the traveler distribution is chosen adversarially after the city is specified. At each fixed dimension the uniform-traveler problem has a unique minimizing shape up to translation and null sets.
+\end{abstract}
+\section*{Two ways to sample a city}
+Bender, Bender, Demaine and Fekete investigated planar cities and proposed the higher-dimensional problem in the \href{https://erikdemaine.org/papers/MinAvgDistance_JPhysA/}{closing discussion of their paper} (first published online in 2003, journal issue 2004). For unit-volume measurable $K$ let $A(K)=\EE\|X-X'\|_1$ for independent uniform travelers. For compact $K$ let $M(K)$ be the supremum of the same quantity over all i.i.d.\ traveler laws on $K$.
+\begin{theorem}
+The infima of $A(K)$ and of $M(K)$ over their respective unit-volume classes, divided by $n$, both converge to $2/e^2$ as $n\to\infty$. Each is at least $2n/e^2$ before division. The infimum of $A$ is attained at a convex body and is unique up to translations and sets of measure zero.
+\end{theorem}
+\begin{proof}[Shape and uniqueness]
+Relax the uniform-traveler problem to probability densities $0\le f\le1$. A bounded-energy minimizing sequence is tight after translating its marginal medians to zero: the expected distance to a median in one coordinate is at most the expected pairwise distance in that coordinate. Weak limits retain the density cap; the nonnegative cost integral is lower semicontinuous. A minimizer thus exists and has finite first moment.
+
+For a minimizer let $U(x)=\int\|x-y\|_1 f(y)\,dy$. By differentiating the energy along linear mixtures with competing feasible densities of finite first moment, $f$ minimizes $\int Ug$ under the density cap. The function $U$ is continuous, convex and coercive. Its minimum set is a product of marginal median sets, to which $f$ gives zero mass: each coordinate has an atomless law and gives zero mass to its median interval. The bathtub principle now makes $f$ the indicator of a bounded convex sublevel set of volume one. Indeed the filling threshold lies strictly above the minimum, and each such level surface has zero volume, being the boundary of a convex body. In particular every relaxed minimizer is uniform on a body.
+
+Take two minimizing bodies and the quadratic-cost Brenier map $T$ between their uniform densities. We use the classical interior regularity theorem for transport between convex domains with constant positive densities: the map is smooth in the interior of the source with symmetric positive definite derivative and $\det DT=1$. See \href{https://doi.org/10.1090/S0894-0347-1992-1124980-8}{Caffarelli, \emph{The regularity of mappings with a convex potential}}. The midpoint map $S=(I+T)/2$ is injective by monotonicity. Its Jacobian is $\prod_i\big((1+\lambda_i)/2\big)\ge\prod_i\sqrt{\lambda_i}=1$, where $\lambda_i$ are the eigenvalues of $DT$. Its pushforward therefore satisfies the same density cap. The triangle inequality on paired travelers gives midpoint energy at most the mean endpoint energy. Thus its density too must be an indicator, and its Jacobian equals one almost everywhere. Equality in every scalar arithmetic--geometric mean bound forces every $\lambda_i=1$. Smoothness on the connected interior gives $T(x)=x+b$. This proves uniqueness. In particular, after centering, the optimal city inherits all signed coordinate permutations.
+\end{proof}
+\begin{proof}[Sharp constant]
+For a real variable of density $g$, continuous cdf $F$ and finite entropy $h$, independence gives $\EE|Y-Y'|=2\int F(1-F)\,dy$. On the set where $g>0$ apply Jensen's inequality to $F(Y)(1-F(Y))/g(Y)$. The transform $F(Y)$ is uniform, so
+\[
+ \EE|Y-Y'|\ \ge\ 2\exp(h-2).
+\]
+Apply this to the coordinates of a uniform vector on the minimizing convex body. All marginal densities are bounded and compactly supported. Subadditivity of differential entropy gives $\sum h_i\ge h(X)=0$. The arithmetic--geometric mean inequality yields $A(K)\ge2n/e^2$ at its minimum, hence everywhere. The same lower bound holds for $M$.
+
+Let $g(x)=(4\cosh^2(x/2))^{-1}$ be the standard logistic density, with $U_1(x)=-\log g(x)$. For $Y$ logistic, $U_1(x)=\EE|x-Y|$: the derivatives agree ($2F(x)-1$) and the functions differ by zero at $+\infty$ since $Y$ has mean zero. Also $\EE U_1(Y)=2$, by $g(Y)=F(Y)(1-F(Y))$. For any bounded law of $Z$ the distribution-function identity for the energy distance gives
+\[
+ \EE|Z-Z'| \le 2\EE U_1(Z)-2 .
+\]
+In fact the right side minus the left side is $2\int(F_Z-F_Y)^2$. Thus the compact convex body $K_n=\{x:\sum_i U_1(x_i)\le2n\}$ satisfies $M(K_n)\le2n$.
+
+Under the product logistic law write $S_n=\sum U_1(Y_i)$. Lebesgue volume satisfies
+\[
+ |K_n|=\EE[e^{S_n}{\bf1}_{S_n\le2n}]\le e^{2n}.
+\]
+The summands have finite nonzero variance since the logistic tails are exponential and $U_1$ grows linearly. The probability of $2n-n^{2/3}\le S_n\le2n$ tends to $1/2$ by the central limit theorem and Chebyshev's inequality. Consequently $|K_n|^{1/n}\to e^2$. Scaling to volume one gives the matching asymptotic upper bound for both problems.
+\end{proof}
+\paragraph{Scope and priority.} The original city model samples uniformly. The worst-distribution bound is an additional theorem. This supplies the sharp high-dimensional limit and finite-dimensional uniqueness for the higher-dimensional research direction; it does not supply a closed formula for each optimal city. The logistic shapes above are asymptotically optimal. The planar city paper and its \href{https://arxiv.org/abs/1009.5628}{discrete town successor} study different finite-dimensional questions.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

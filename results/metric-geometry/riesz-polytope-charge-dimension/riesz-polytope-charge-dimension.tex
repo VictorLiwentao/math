@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Integer support dimension for Riesz charge on polytopes}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+On a convex polytope, the support dimension of a Riesz equilibrium measure is an integer. We improve the lower bound in Ryan Matzke's Problem 3.1 to $\lfloor s\rfloor+1$ for $s\ge0$, and obtain dimension one throughout $-1<s\le0$. The argument gains one Sobolev derivative by moving charge tangentially along a face.
+\end{abstract}
+\section*{Dimension and regularity}
+Use $K_s(r)=r^{-s}/s$ for $s\ne0$ and $K_0(r)=-\log r$. Let $P$ be a full-dimensional bounded convex polytope in $\RR^d$, $d\ge1$, and let $\mu$ minimize the energy $I(\mu)=\iint K_s(|x-y|)\,d\mu(x)d\mu(y)$ among probabilities on $P$. Write $k$ for the largest dimension of a face whose relative interior receives positive mass, including $P$ among its faces.
+\begin{theorem}
+For $-1<s<d$ one has $\dim_H\operatorname{supp}\mu=k$. On the relative interior of every charged $k$-face the measure has a locally square-integrable density, locally in $H^{(s+2-k)/2}$. For $s\ge0$,
+\[
+ \lfloor s\rfloor+1\le k\le\min(d,\lceil s+2\rceil-1).
+\]
+In particular $k=s+1$ whenever $s$ is a nonnegative integer. For $-1<s<0$ one has $k=1$.
+\end{theorem}
+\begin{proof}
+We recall the skeleton argument underlying the upper bound in \href{https://arxiv.org/abs/2504.04845}{UP24, Section 3}. A measure with bounded volume density on $P$ has finite energy. If $s>0$, any positive mass on a bounded $j$-plane patch with $j\le s$ has infinite energy: partition it into $O(r^{-j})$ cells of diameter $r$ and apply Cauchy--Schwarz to their masses. The probability of distance at most $r$ is at least $c r^j$; the layer-cake integral diverges even for $s=j$. Logarithmic energy excludes atoms. For $-1<s<0$, write $t=-s\in(0,1)$. An atom of mass $b$ at $x$ cannot maximize the positive distance-power energy. Its potential must attain the global maximum there by first variation and continuity. Along a unit segment direction pointing into $P$, the contribution from the atom to $[U(x+hv)-U(x)]/h^t$, for the positive kernel $r^t$, equals $b$. The rest tends to zero by dominated convergence, using $|u^t-v^t|\le|u-v|^t$. Thus in every case $k>s$ and $k\ge1$.
+
+For clarity, a $j$-face with $j\ge s+2$ cannot carry relative interior mass. Restrict the potential to its affine plane. Away from a pole its tangential Laplacian for each kernel is
+\[
+ |x-y|^{-s-2}\big[(s+2)|\operatorname{proj}(x-y)|^2/|x-y|^2-j\big]\le0.
+\]
+For poles in the plane this is also distributional superharmonicity, with a negative point source when $j=s+2$ (including the logarithmic fundamental solution and $-|x|$ on the line). The restriction is locally integrable since $j>s$. First variation against bounded densities on the face gives $U\ge I(\mu)$ almost everywhere there. Variation by bounded reweightings of $\mu$ gives $U=I(\mu)$ $\mu$-almost everywhere. The kernel potential has the supermean property, so the lower bound holds also pointwise on the relative interior. A charged face would have an interior minimum and hence constant potential there by the strong minimum principle. For $j>s+2$ the strict negative Laplacian excludes constancy. For $j=s+2$ the in-plane point-source contribution includes the nonzero negative measure on that face, while all other contributions have the same weak sign. This proves the upper bound. These arguments also apply to $P$ itself.
+
+Identify the plane of a charged top-dimensional face with $\RR^k$. Choose a smooth ambient cutoff $\phi$ supported near a compact patch of its relative interior, vanishing on all other charged faces. This is possible since a point in this relative interior has positive distance to all other faces of dimension at most $k$ not containing it. For each coordinate vector $e_j$ along this face put $T_\pm(x)=x\pm h\phi(x)e_j$ and $\mu_\pm=(T_\pm)_\#\mu$. Both measures live on $P$ for small $h$. The signed difference $\eta_h=(\mu_+-\mu_-)/(2h)$ is supported in that plane and has total mass zero.
+
+For each pair the perturbation of its difference vector is at most $h\operatorname{Lip}(\phi)|x-y|$. The second-order Taylor bound for the sum of the two kernel values, after subtracting twice the original value, is $Ch^2|x-y|^{-s}$ for $s\ne0$, and $Ch^2$ for the log kernel. These bounds are integrable, and the measures are atomless. Thus $I(\mu_+)+I(\mu_-)-2I(\mu)\le Ch^2$. Minimality of $\mu$ against $(\mu_++\mu_-)/2$ and the quadratic energy identity give $I(\eta_h)\le C'$. The cross energies are finite by positive energy Cauchy--Schwarz (or by integrating the Gaussian representations below, after subtracting constants for zero-mass differences).
+
+For a compactly supported zero-mass measure of finite energy in $\RR^k$, the Fourier identity is
+\[
+ I(\eta)=c_{k,s}\int_{\RR^k}|\widehat\eta(\xi)|^2|\xi|^{s-k}\,d\xi,\qquad c_{k,s}>0 .
+\]
+It follows by writing the power kernel as a positive mixture of Gaussians $e^{-u r^2}$ with weight proportional to $u^{s/2-1}du$. For $s\le0$ subtract $e^{-u}$ inside the mixture, which drops out for mass zero. At $s=0$ the resulting scalar kernel is a positive multiple of $-\log r$; for $-1<s<0$ it is a positive multiple of $K_s$ up to an additive constant. Truncation and the Gaussian Fourier formula justify the identity, with convergence for measures of finite self energies by polarization. On compact supports the large-$u$ cross terms are controlled by Gaussian Cauchy--Schwarz, and the small-$u$ subtractions converge.
+
+At fixed $\xi$, $\widehat{\eta_h}(\xi)$ tends to $-i\xi_j\widehat{\phi\mu}(\xi)$ in the convention $e^{-ix\cdot\xi}$. Fatou's lemma and summation over $j$ give
+\[
+ \int |\xi|^{s+2-k}|\widehat{\phi\mu}(\xi)|^2\,d\xi<\infty .
+\]
+Since $k<s+2$, the weight is at least one at high frequencies. At low frequencies the Fourier transform is bounded. Plancherel gives the claimed local density and regularity. Some such patch has positive mass, so the support has dimension at least $k$, and the finite union of closed faces carrying the measure has dimension at most $k$.
+\end{proof}
+\paragraph{Scope and earlier regularity.} Matzke posed Problem 3.1 at UP24 in 2024, recorded in 2025. The logarithmic hypercube singled out there has support dimension exactly one. For nonintegral positive $s$ the theorem can leave two adjacent possible dimensions. Related regularity theorems include \href{https://arxiv.org/abs/1707.03926}{Hardin, Reznikov, Saff and Volberg} on smooth patches under ambient dimension restrictions and \href{https://arxiv.org/abs/2506.07752}{Dąbrowski and Orponen} for logarithmic equilibrium on curves. The tangential argument addresses top charged faces in arbitrary codimension and the range of powers above.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

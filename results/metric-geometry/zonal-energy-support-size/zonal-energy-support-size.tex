@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The first negative harmonic degree cannot bound support size}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+For isotropic energy kernels on any sphere, the first negative Gegenbauer coefficient gives neither a growing lower bound nor a finite upper bound for the size of a discrete minimizer. At any prescribed first negative degree, examples force a single atom or arbitrarily many atoms in every minimizer.
+\end{abstract}
+\section*{A support-size obstruction}
+In Problem 4.1 of \href{https://arxiv.org/abs/2504.04845}{\emph{Open problems UP24}}, Dmitriy Bilyk asks what late negative coefficients of a zonal kernel imply about discrete minimizing measures. We address bounds based on their onset alone. Fix $S^r$, $r\ge1$. Let $P_j(t)$ be its degree-$j$ zonal polynomial normalized at $1$ (on the circle, $T_j$). Write $I_f(\mu)=\iint f(x\cdot y)\,d\mu(x)d\mu(y)$. By the addition formula $I_{P_j}\ge0$; for $j>0$ equality means all degree-$j$ harmonic moments vanish. Also $|P_j|\le1$.
+\begin{theorem}
+Fix any $L\ge2$. There are smooth kernels with strictly positive coefficients in degrees $1,\ldots,L-1$ and strictly negative coefficient in degree $L$ of each of the following types.
+\begin{enumerate}
+\item Every minimizing probability is a point mass.
+\item Given any $M$, every minimizing probability has finite support of size greater than $M$.
+\end{enumerate}
+The dimension of the sphere stays fixed.
+\end{theorem}
+\begin{proof}
+For the first assertion put $g(t)=2-P_L(t)-P_{L+1}(t)$. It vanishes only at $1$. For the circle this follows because two consecutive integers are coprime. In higher dimensions the normalized Gegenbauer polynomials of positive degree have modulus strictly less than one in $(-1,1)$, for instance by the classical spherical integral representation as the average of $(t+i\sqrt{1-t^2}\,v)^j$ with $|v|<1$ almost surely; at $-1$ the two parities differ. Also $P'_j(1)=j(j+r-1)/r>0$. Thus $g(t)/(1-t)$ has strictly positive minimum, using its continuous extension at $1$. Add $\epsilon\sum_{j=1}^{L-1}(P_j(t)-1)$ for sufficiently small positive $\epsilon$. This preserves the strict pointwise minimum at one, and sets every requested low coefficient positive. Its energy is minimized precisely by measures whose independent samples coincide almost surely.
+
+For the second assertion choose $T\ge L$ such that the restricted polynomial space $\Pi_{\lfloor T/2\rfloor}(S^r)$ has dimension greater than $M$. There is a finite positive weighted cubature rule $\nu$ of degree $T$: the vector of uniform harmonic moments lies in the convex hull of the evaluation vectors, and Carathéodory's theorem supplies the rule. Let $E$ be the finite set of inner products of pairs of its nodes, including $1$.
+
+Choose a smooth function $m_\delta:[-1,1]\to[0,1]$ vanishing exactly on $E$ and equal to $1$ outside its $\delta$-neighborhood. Such a function is obtained by multiplying rescaled smooth cutoffs with single zeros. Set
+\[
+ h_\delta(t)=(1-\tfrac12 P_L(t))m_\delta(t),\qquad
+ f_\delta(t)=h_\delta(t)+\epsilon\sum_{j=1}^T P_j(t)
+\]
+with fixed $0<\epsilon<1/4$. The zonal orthogonality weight is integrable and has no atoms, including for $S^1$. By dominated convergence every fixed coefficient of $h_\delta$ tends to that of $1-\tfrac12P_L$ as $\delta\downarrow0$. Choosing $\delta$ small gives exactly the signs claimed through degree $L$.
+
+Every summand in the energy of $f_\delta$ is nonnegative, and $\nu$ has energy zero. Any minimizer therefore integrates all harmonics of degrees $1$ through $T$ to zero and has all support-pair inner products in $E$ by continuity and nonnegativity of $h_\delta$. The largest element of $E$ strictly below one gives positive separation, so the support is finite. Finally, evaluation at its nodes must be injective on $\Pi_{\lfloor T/2\rfloor}$, since cubature of the square of a nonzero polynomial gives a strictly positive integral. Thus the number of nodes exceeds $M$.
+\end{proof}
+\paragraph{Scope and priority.} The question was posed at the 2024 meeting and published in 2025. The construction concerns unrestricted zonal kernels. The conjectured discreteness of minimizers for the particular kernel $|x\cdot y|^p$ is a separate question. Prior support bounds involving the \emph{whole} sign pattern appear in \href{https://arxiv.org/abs/1908.10354}{Bilyk, Glazyrin, Matzke, Park and Vlasiuk}. The number or size of additional positive coefficients is unrestricted here.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
