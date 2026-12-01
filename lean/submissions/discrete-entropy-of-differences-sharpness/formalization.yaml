@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: A sharp one-bit bound for differences of log-concave integers
+  description: For every entropy order and every real constant smaller than log 2, some log-concave
+    integer probability law violates the inequality with that smaller constant. Geometric laws give
+    the positive-order witnesses. Uniform finite intervals give order zero.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.IT
+  msc2020:
+  - 60E15
+  - 94A17
+sources:
+- title: A sharp one-bit bound for differences of log-concave integers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-discrete-entropy-of-differences
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/mathematical-statistics/discrete-entropy-of-differences
+  relationship: formalizes
+- title: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu
+  location: https://arxiv.org/abs/2610.15716
+  relationship: background
+  note: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (Section VIII-B,
+    equation (63))
+status:
+  scope: Optimality of the single additive constant log 2 at every discrete entropy order, with strict
+    violations at every smaller real constant. The upper bounds are checked separately in the all-orders
+    package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The actual difference mass is the convolution under two independent copies. No finite-support
+    or finite-entropy condition is imposed. Countable sums and their entropy values allow infinity.
+    The proof derives entropy monotonicity from finite-selection majorization and integral representations
+    and establishes strict violations for every smaller proposed constant with actual uniform or geometric
+    laws.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Optimality at each order
+    lean: IntegerEntropy.sharp_all_orders
+    module: SolvedProblems.IntegerDifferenceEntropyOptimality
+    status: proved
+    note: For every entropy order and every real constant smaller than log 2, some log-concave integer
+      probability law violates the inequality with that smaller constant. Geometric laws give the
+      positive-order witnesses. Uniform finite intervals give order zero.
+  - source: Shannon entropy of geometric examples
+    lean: IntegerEntropy.geom_entropy_formula
+    module: SolvedProblems.IntegerDifferenceEntropyOptimality
+    status: proved
+    note: The Shannon information gain for the geometric examples is exactly the entropy of the two
+      weights 1/(1+r) and r/(1+r).
+  - source: Rényi entropy of geometric examples
+    lean: IntegerEntropy.geom_renyi_formula
+    module: SolvedProblems.IntegerDifferenceEntropyOptimality
+    status: proved
+    note: The finite positive-order gains away from one are given by the logarithmic power sum of
+      the same two weights divided by one minus the order.
+  - source: Exact finite support counts
+    lean: IntegerEntropy.uniform_counts
+    module: SolvedProblems.IntegerDifferenceEntropyOptimality
+    status: proved
+    note: The uniform law on N+1 consecutive integer points has N+1 support points, and its independent
+      difference has exactly 2N+1 support points.
