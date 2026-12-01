@@ -236,6 +236,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [lipschitz-magnitude](lipschitz-magnitude/comparator.json) | 4 | 15,657 | `6d7f1a028e802ee4d5d3d79e9b0b206d00fe66eef5f6dc328a8d056a646344b6` |
 | [twisted-polygonal-partitions-classification](twisted-polygonal-partitions-classification/comparator.json) | 2 | 35,941 | `e11fd7369b4741cf9693fe3936653745818c157490796010cab07e7f17b1876a` |
 | [iid-forecast-extension](iid-forecast-extension/comparator.json) | 4 | 27,921 | `c1d613b4546b90a3ac6899f35fd7ce66efe242da115ce0919f357951729b051d` |
+| [triangular-graham-partitions](triangular-graham-partitions/comparator.json) | 2 | 5,553 | `1ef82ef5e8f32c83023ea6064eda31cf128a49a6d36c7cc02af5f2ce144e3e29` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

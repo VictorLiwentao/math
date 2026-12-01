@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Triangular Graham partitions beyond the last exception
+  description: The largest integer with no triangular Graham partition is exactly 644. Every n≥645
+    admits positive indices whose triangular weights sum to n and whose reciprocals sum to one, with
+    at most 7409+12⌊log₂ n⌋ indices.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11P81
+  - 11D68
+sources:
+- title: Triangular Graham partitions beyond the last exception
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-triangular-graham-partitions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/72a72c835bb669863c6f85bc4128aa1a25bc249e/results/number-theory/triangular-graham-partitions
+  relationship: formalizes
+- title: Byungchan Kim
+  location: https://hrj.episciences.org/7434
+  relationship: background
+  note: Byungchan Kim (Conjecture 1, submitted in 2020 and accepted in 2021)
+status:
+  scope: Kim’s sharp cutoff conjecture and the logarithmic witness-size bound, with unrestricted impossibility
+    at 644 and constructive interval extension for every n≥645.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Lists represent multisets with repetitions, requiring positive indices and exact rational
+    reciprocal mass one. Small positive instances use kernel-checked lists of packets and bit-mask
+    interval equalities. For 644 the proof first bounds every possible index by 35, clears denominators,
+    and proves the recursive gcd-pruned multiplicity search complete before checking its negative
+    result. Doubling the eight reserved indices yields the full infinite interval and an explicit
+    length estimate.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Kim’s conjectured largest exception
+    lean: TriangularGraham.last_exception
+    module: SolvedProblems.TriangularGrahamCutoff
+    status: proved
+    note: The set of natural weights without a positive-index triangular Graham partition has greatest
+      element 644.
+  - source: Sharp existence and logarithmic witness length
+    lean: TriangularGraham.cutoff_with_length
+    module: SolvedProblems.TriangularGrahamCutoff
+    status: proved
+    note: 644 has no representation. Every n≥645 has a witness with weight n, rational mass one and
+      at most 7409+12⌊log₂ n⌋ indices.
