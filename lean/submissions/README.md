@@ -268,6 +268,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [wet-part-natural-density](wet-part-natural-density/comparator.json) | 3 | 46,829 | `bb43f9f248246e07a7136c7fb5fccc7d138b031c29a460e3008d87b8bf14dbf2` |
 | [shortest-interval-positive-scores](shortest-interval-positive-scores/comparator.json) | 4 | 50,980 | `40d665c079603908ba0ae86100b8e0d06a19ce403cb9992a92be522c2b0b165a` |
 | [heavy-tail-renyi-obstruction](heavy-tail-renyi-obstruction/comparator.json) | 4 | 47,291 | `33afe90d051c43a6d9be1935f975d341e47efea2f29c3bea59bdc58f35cbecd8` |
+| [discrete-entropy-of-differences-all-orders](discrete-entropy-of-differences-all-orders/comparator.json) | 5 | 41,397 | `4c92826470afb26b7f1dadea2b634b0b4925832a8082a6729f4f8cee55beac09` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

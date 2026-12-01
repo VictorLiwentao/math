@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: A sharp one-bit bound for differences of log-concave integers
+  description: For every log-concave integer law with consecutive positive support, finite or infinite,
+    the Rényi entropy of its independent difference is at most the original Rényi entropy plus log
+    2. This includes Hartley, Shannon, all positive finite orders, and min-entropy.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.IT
+  msc2020:
+  - 60E15
+  - 94A17
+sources:
+- title: A sharp one-bit bound for differences of log-concave integers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-discrete-entropy-of-differences
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/mathematical-statistics/discrete-entropy-of-differences
+  relationship: formalizes
+- title: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu
+  location: https://arxiv.org/abs/2610.15716
+  relationship: background
+  note: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (Section VIII-B,
+    equation (63))
+status:
+  scope: All discrete entropy inequalities of the displayed theorem on arbitrary consecutive supports,
+    including countably infinite support. The endpoint and finite-order definitions use extended-real
+    sums.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The actual difference mass is the convolution under two independent copies. No finite-support
+    or finite-entropy condition is imposed. Countable sums and their entropy values allow infinity.
+    The proof derives entropy monotonicity from finite-selection majorization and integral representations
+    and establishes strict violations for every smaller proposed constant with actual uniform or geometric
+    laws.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sharp one-bit inequality at every entropy order
+    lean: IntegerEntropy.all_orders
+    module: SolvedProblems.IntegerDifferenceEntropyBounds
+    status: proved
+    note: For every log-concave integer law with consecutive positive support, finite or infinite,
+      the Rényi entropy of its independent difference is at most the original Rényi entropy plus log
+      2. This includes Hartley, Shannon, all positive finite orders, and min-entropy.
+  - source: Shannon entropy
+    lean: IntegerEntropy.shannon_difference
+    module: SolvedProblems.IntegerDifferenceEntropyBounds
+    status: proved
+    note: The complete inequality with extended nonnegative Shannon entropy, defined as the sum of
+      −p log p over all integer atoms.
+  - source: Finite Rényi orders
+    lean: IntegerEntropy.renyi_difference
+    module: SolvedProblems.IntegerDifferenceEntropyBounds
+    status: proved
+    note: All positive finite orders other than one satisfy the difference bound for the logarithm
+      of the usual power-sum effective support size, even if a subunit-order power sum diverges.
+  - source: Support-size entropy
+    lean: IntegerEntropy.hartley_difference
+    module: SolvedProblems.IntegerDifferenceEntropyBounds
+    status: proved
+    note: The logarithm of the number of positive atoms obeys the same bound, allowing infinite positive
+      support.
+  - source: Min-entropy
+    lean: IntegerEntropy.minEntropy_difference
+    module: SolvedProblems.IntegerDifferenceEntropyBounds
+    status: proved
+    note: The logarithm of the reciprocal largest atom obeys the same bound.
