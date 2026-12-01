@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Unit balls can have infinite VC dimension arbitrarily close to a flat metric
+  description: For every finite k and positive tolerance, a smooth conformal metric on the side-ten
+    flat four-torus is within the tolerance in Cᵏ and its open and closed unit balls strictly shatter
+    arbitrarily large probe sets. At each positive sample size a ball misses the entire sample and
+    captures at least half the uniform law on twice as many probes.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  - math.MG
+  msc2020:
+  - 53C22
+  - 68Q32
+sources:
+- title: Unit balls can have infinite VC dimension arbitrarily close to a flat metric
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-unit-balls-pinched-curvature
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/unit-balls-pinched-curvature
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (Section
+    3.6, fixed-scale curvature question following Theorem 3.13)
+status:
+  scope: The flat-torus assertion of the main theorem for every finite derivative order and all positive
+    tolerances, and the finite-support sampling consequence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The torus is the quotient of the real Euclidean space ℂ² by the explicit four coordinate
+    periods of length ten. Length is the infimum over all C¹ lifts, with every choice of representatives
+    and winding class included. The conformal tensor is (1+f) times the Euclidean tensor, with norm
+    of each Fréchet derivative of f bounded uniformly and the sum of those bounds below the requested
+    tolerance. A smooth support function and a positive lower bound on travel time near each marked
+    midpoint replace the series of bumps and the minimizing-geodesic argument. Strict inequalities
+    realize both unit-ball conventions. The atomic sampling assertion counts equal masses over probe
+    indices, including repeated sample draws.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, flat four-torus assertion
+    lean: PinchedBalls.flat_torus_strict_units
+    module: SolvedProblems.PinchedFlatTorus
+    status: proved
+    note: Every finite labelling of the first n probes is realized with strict margins by a single
+      open and closed radius-one ball for the same Cᵏ-small conformal perturbation.
+  - source: Sampling consequence, atomic law
+    lean: PinchedBalls.torus_sampling
+    module: SolvedProblems.PinchedFlatTorus
+    status: proved
+    note: For each n>0 and every n draws from the uniform distribution over the 2n probes, one center
+      gives empirical closed-ball mass zero and population open-ball mass at least one half.
