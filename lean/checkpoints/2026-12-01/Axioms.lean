@@ -1,0 +1,39 @@
+import SolvedProblems.AffineCompactObstruction
+import SolvedProblems.AxiomaticPairDiversity
+import SolvedProblems.FiniteSampleMagnitude
+import SolvedProblems.FlatTorusComparisons
+import SolvedProblems.ResistanceQueryUpper
+import SolvedProblems.RieszLogarithmicAnnulus
+import SolvedProblems.SharpBallBodyRange
+import SolvedProblems.SharpSpatialPowerQuantiles
+
+#print axioms AffineCompact.Extension.toOrder_bijective
+#print axioms AffineCompact.TwoSAT.twoSAT_obstruction
+#print axioms PairConflictDiversity.Dissimilarity.strict_increase
+#print axioms PairConflictDiversity.Dissimilarity.replace_duplicate
+#print axioms PairConflictDiversity.Dissimilarity.continuous_entries
+#print axioms PairConflictDiversity.Dissimilarity.clone_invariance
+#print axioms PairConflictDiversity.Dissimilarity.relabel
+#print axioms PairConflictDiversity.Dissimilarity.exists_optimum
+#print axioms PairConflictDiversity.Dissimilarity.program_order
+#print axioms PairConflictDiversity.Dissimilarity.card_cuts
+#print axioms PairConflictDiversity.Dissimilarity.quadrature
+#print axioms PairConflictDiversity.Dissimilarity.relative_error
+#print axioms PairConflictDiversity.Dissimilarity.rational_grid
+#print axioms SampleStar.finite_sample_discontinuity
+#print axioms SampleStar.level_value
+#print axioms SurfaceComparison.flat_torus_comparisons
+#print axioms SurfaceComparison.midpoint_rigid
+#print axioms ResistanceQuery.quadratic_upper
+#print axioms ResistanceQuery.upper
+#print axioms RieszAnnulus.logarithmic_radius_transition
+#print axioms RieszAnnulus.no_log_equilibrium_gap
+#print axioms RieszAnnulus.logKernel_polar_integral
+#print axioms RieszAnnulus.hasSum_shellAverage
+#print axioms RieszVariation.euler_lower
+#print axioms SharpBallBody.compact_ball_body_counterexample
+#print axioms SharpBallBody.positive_ball_body_counterexample
+#print axioms SharpBallBody.volume_exponent_counterexample
+#print axioms SpatialPowerQuantiles.uniform_coercivity
+#print axioms SpatialPowerQuantiles.lower_moments_fail
+#print axioms SpatialPowerQuantiles.exists_minimum

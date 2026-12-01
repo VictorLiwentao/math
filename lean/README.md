@@ -9,6 +9,26 @@
 | Partial | A named theorem checks a specified lemma, special case, or certificate. The entry identifies the remaining mathematical step. |
 | Main theorem | A named theorem checks a main statement with its stated hypotheses. The entry points to the declaration, reproducible build, and axiom report. |
 
+<!-- START December 1 Lean checkpoint -->
+## December 1 Lean verification checkpoint
+
+These standalone statements and solutions build with the repository toolchain. Lean reported only standard axioms for the named targets. The package records give the exact axiom dependencies, source hashes and repository comparator outcomes available when this checkpoint was saved. The main-branch index tracks protected replay separately.
+
+[Verification records](checkpoints/2026-12-01/checked.json) · [Axiom checks](checkpoints/2026-12-01/Axioms.lean)
+
+| Manuscript | Checked scope |
+| --- | --- |
+| [Affine compactness and 2-SAT without choice](SolvedProblems/AffineCompactObstruction.lean) | The finite-support 2-SAT obstruction and the global-order interpretation of the charge space. [Comparator configuration](checkpoints/2026-12-01/affine-compactness-obstruction/comparator.json) |
+| [Measuring diversity on arbitrary dissimilarity data](SolvedProblems/AxiomaticPairDiversity.lean) | All finite symmetric nonnegative dissimilarities with zero diagonal and identical rows at distance zero, including collisions and nonmetric input. Also proves the exact finite threshold formula, attainment of the semidefinite optima, rational grid and relative-error reduction. [Comparator configuration](checkpoints/2026-12-01/axiomatic-diversity/comparator.json) |
+| [Finite samples can lose magnitude continuity at a singleton](SolvedProblems/FiniteSampleMagnitude.lean) | The entire displayed main theorem including finite witnesses, the Hausdorff limit, exact finite magnitudes, their limit and tractability at every positive scale. [Comparator configuration](checkpoints/2026-12-01/finite-sample-magnitude-discontinuity/comparator.json) |
+| [Distance comparisons can shatter arbitrarily many points on a smooth surface](SolvedProblems/FlatTorusComparisons.lean) | For every finite derivative order k and every positive tolerance, a smooth conformal metric on the flat two-torus is Cᵏ-close to the original flat metric and strictly realizes all finite distance-comparison labellings. [Comparator configuration](checkpoints/2026-12-01/halfspace-vc-smooth-surfaces/comparator.json) |
+| [One edge requires quadratically many effective-resistance queries](SolvedProblems/ResistanceQueryUpper.lean) | The full upper-bound direction holds for arbitrary connected finite labeled simple graphs and an explicitly formalized adaptive query-tree model. [Comparator configuration](checkpoints/2026-12-01/resistance-adjacency-quadratic-upper/comparator.json) |
+| [The ball-to-annulus transition for power-confined Riesz gases](SolvedProblems/RieszLogarithmicAnnulus.lean) | The theorem concerns a Borel probability radius law with compact support, positive radius almost surely, and an absolutely integrable logarithmic pair kernel. The kernel is the actual polar integral of −log distance with normalized axial-height element dt/2. Minimality tests compare the true quadratic interaction plus twice γr^α against the full energy of every convex mixture with a sphere of any positive radius. The conclusion applies for every real γ, including the manuscript’s γ>0. [Comparator configuration](checkpoints/2026-12-01/riesz-ball-annulus/comparator.json) |
+| [The sharp norm range for Ball bodies of convex measures](SolvedProblems/SharpBallBodyRange.lean) | The concavity inequality is proved for the actual Lebesgue-density probability measure on every pair of positive-mass Borel sets and every set containing their Minkowski combination. Its exponent is κ=−1/(β−d) when β>d and it is the minimum at β=d. Proof includes a finite-dimensional negative-parameter Borell–Brascamp–Lieb inequality, compact approximation and inner regularity. The variables use ℝ × (Fin (d−1) → ℝ). [Comparator configuration](checkpoints/2026-12-01/sharp-ball-body-range/comparator.json) |
+| [The sharp moment threshold for bounded extreme spatial power quantiles](SolvedProblems/SharpSpatialPowerQuantiles.lean) | Both directions of the manuscript’s sharp moment threshold and the counterexample to the natural-moment conjecture of Konen and Paindaveine, in every ambient dimension at least two. [Comparator configuration](checkpoints/2026-12-01/sharp-moment-spatial-quantiles/comparator.json) |
+
+<!-- END December 1 Lean checkpoint -->
+
 ## Manuscripts scoring above 80
 
 All 20 manuscripts scoring strictly above 80 in the 307-draft catalogue have a checked main theorem. The links open the Lean proofs. The full table below records each manuscript's hypotheses, additional theorems and remaining claims.
