@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: Two boxes disprove asymptotic inclusion-exclusion for magnitude
+  description: The explicit five-dimensional product trial has the prescribed unit trace on every
+    orthotope, the required Fourier derivatives through order three, and the exact volume and face
+    terms with an O(t³) edge remainder.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 46B20
+sources:
+- title: Two boxes disprove asymptotic inclusion-exclusion for magnitude
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-box-magnitude-inclusion-exclusion
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/box-magnitude-inclusion-exclusion
+  relationship: formalizes
+- title: Tom Leinster and Mark Meckes
+  location: https://arxiv.org/abs/1606.00095
+  relationship: background
+  note: Tom Leinster and Mark Meckes (Section 5, Question (5), following Leinster and Willerton (2009))
+status:
+  scope: The variational trial construction, its Fourier admissibility, and the entire five-dimensional
+    upper estimate for its physical Sobolev energy.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The function is the product of a flat plateau and the actual exponential-polynomial
+    minimizing tails in the five Euclidean coordinates. The proof integrates each squared ordered
+    derivative, proves the Fourier integration-by-parts identities across both gluing seams, and sums
+    the contributions of exterior coordinate subsets. The empty subset gives volume, singletons give
+    three times the ten-face surface area, and every subset of cardinality at least two contributes
+    at most order t³.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Five-dimensional box trial and face correction
+    lean: BoxTrial.trial_face_estimate
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: The true sum of integrals of the ordered derivative fields of the product trial on the dilated
+      orthotope is t⁵ times volume plus 3t⁴ times full surface area with uniformly O(t³) error for
+      t≥1.
+  - source: Physical weak derivative fields
+    lean: BoxTrial.field_fourier
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: For every ordered coordinate word through order three the Fourier transform of the explicit
+      L¹ derivative field equals the product of the correct multipliers times the Fourier transform
+      of the plateau trial.
+  - source: Exact tensor derivative norms
+    lean: BoxTrial.field_square
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: All derivative fields are square integrable; their squared integrals are the exact products
+      of one-dimensional energies and side lengths.
+  - source: Derivative fields are integrable
+    lean: BoxTrial.field_integrable
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: Every ordered field used in the Fourier identities is absolutely integrable.
+  - source: Interpolation on the full box
+    lean: BoxTrial.trial_one
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: The trial equals one at every point of the closed orthotope.
+  - source: Continuity across the box faces
+    lean: BoxTrial.trial_continuous
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: The five-dimensional product trial is continuous, including at edges and corners.
+  - source: Half-line normalization
+    lean: BoxFaceMagnitude.profile_energy
+    module: SolvedProblems.BoxTrialAdmissible
+    status: proved
+    note: The exterior trial profile has weighted energy three on a single ray.
