@@ -274,6 +274,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [box-five-dimensional-trial](box-five-dimensional-trial/comparator.json) | 7 | 46,279 | `258e034fff4cc64d0046f3e083e896de3e725683be8afaa2a356e1f89c01850f` |
 | [banach-dimensional-classification](banach-dimensional-classification/comparator.json) | 4 | 59,118 | `9bfb33cc28cdf75431874b8accc1e3ab70617c44f3b1d95ad3b2d5d18f551baa` |
 | [profinite-projective-completeness](profinite-projective-completeness/comparator.json) | 2 | 18,181 | `bca20fbed9970d24818f53bd2e478e38235043fb8c83e12be05be21ba517a056` |
+| [profinite-graph-interpretation](profinite-graph-interpretation/comparator.json) | 6 | 7,346 | `efe1ae049f267d08654baeec02b4e8aba48f4b618c5f86754d87cdbe375563c8` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

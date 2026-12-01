@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: First-order truth in profinite groups reaches every projective level
+  description: Every countable graph and its full powerset admit a uniform first-order interpretation
+    in an inverse limit of finite metabelian groups of exponent dividing 30. The graph-to-tower map
+    is continuous and the closed-sentence translation preserves truth.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GR
+  msc2020:
+  - 03E15
+  - 20E18
+  - 03C40
+sources:
+- title: First-order truth in profinite groups reaches every projective level
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-profinite-projective-satisfaction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/profinite-projective-satisfaction
+  relationship: formalizes
+- title: André Nies
+  location: https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf
+  relationship: background
+  note: André Nies (slide 34, repeated as Shanghai Problem 17 in 2025)
+status:
+  scope: The graph-to-group construction, its finite tables and surjective bonding maps, exact centralizer
+    witnesses and full monadic semantics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Both element and set quantifiers are explicit syntactic binders. Set variables range
+    over all subsets of the countable vertex domain. Finite tables have carriers that are initial
+    segments of the naturals. The topology on towers records agreement of the tables and bonding maps.
+    The group evaluated is the group of all coherent paths.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The question and the coding, graph construction
+    lean: ProfiniteGraph.Tower.continuous_graph
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: Finite tables and bonding maps depend continuously on the graph.
+  - source: Encoding a graph and its entire power set
+    lean: ProfiniteGraph.Tower.graph_truth
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: Full monadic graph truth is preserved by translation to a closed pure group sentence.
+  - source: Encoding a graph and its entire power set
+    lean: ProfiniteGraph.Tower.graph_exponent
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: Every element of the constructed inverse limit has thirtieth power one.
+  - source: Encoding a graph and its entire power set
+    lean: ProfiniteGraph.Tower.graph_metabelian
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: Any two commutators commute in the constructed inverse limit.
+  - source: Encoding a graph and its entire power set, vertex witnesses
+    lean: ProfiniteGraph.Element.witness5_iff
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: The 5-witnesses have exactly one nonzero vertex coordinate.
+  - source: Encoding a graph and its entire power set, edge witnesses
+    lean: ProfiniteGraph.Element.witness3_iff
+    module: SolvedProblems.ProfiniteContinuousInterpretation
+    status: proved
+    note: The 3-witnesses have exactly one nonzero edge coordinate.
