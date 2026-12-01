@@ -251,6 +251,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [shortest-interval-complexity](shortest-interval-complexity/comparator.json) | 5 | 48,227 | `439bb2437bed16dccde8bed0f04b5c454c4123a9d31c5bad2d0911d5c5579e3d` |
 | [discrete-entropy-of-differences](discrete-entropy-of-differences/comparator.json) | 3 | 14,978 | `192eeeb28364d1370aaaa3d737253718f5d6da0524bec362b2f27a686a031c3c` |
 | [triangle-tukey-characterization](triangle-tukey-characterization/comparator.json) | 4 | 43,797 | `80274a3991f3f347c64e1490eb835ae6583e46dd6f9ba5259b4eab6605394bed` |
+| [magnitude-first-variation-classification](magnitude-first-variation-classification/comparator.json) | 6 | 50,902 | `9094325031057bc8050ad0b16f3922aedd3aab6913c560654887ee9235592d77` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

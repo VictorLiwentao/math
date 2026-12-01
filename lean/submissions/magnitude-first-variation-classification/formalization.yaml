@@ -1,0 +1,99 @@
+version: v0.4
+project:
+  name: Ellipsoids are the equality cases in the first-variation bound for magnitude
+  description: The complete signed-energy and right magnitude derivative bound in arbitrary Euclidean
+    dimension, with equality precisely on translated linear images of the closed ball. The entire
+    planar equilateral triangle of circumradius one has the stated explicit positive perimeter deficit.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 52A40
+  - 51F99
+sources:
+- title: Ellipsoids are the equality cases in the first-variation bound for magnitude
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-magnitude-first-variation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/9af9f0c26ae16159da9caf6a48c2c243a128a961/results/metric-geometry/magnitude-first-variation
+  relationship: formalizes
+- title: Mark W. Meckes
+  location: https://arxiv.org/abs/1904.08923
+  relationship: background
+  note: Mark W. Meckes (Conjecture 5, published in Mathematika in 2020)
+status:
+  scope: The original conjecture and the entire main theorem and quantitative triangle result are
+    resolved end to end. Nonempty positive-dimensional ambient spaces, lower-dimensional convex bodies,
+    translated ellipsoids, singular linear maps and singletons are covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Magnitude is the finite variational exponential-kernel magnitude, and the first intrinsic
+    volume is the Cauchy–Kubota mean-width expression normalized by the projected unit segment. Projection
+    moment compatibility forces a positive semidefinite support quadratic, from which a matrix square
+    root and separation identify the actual body. For sufficiency a direct construction using finite
+    differences of compact radial densities gives positive projected endpoint-concentrating marginals;
+    norm integration, finite atomic approximation and controlled moment growth give the exact energy,
+    including singular affine images. The triangle is the actual convex hull of the unit-circle points
+    at angles 0, 2π/3 and −2π/3 in the Euclidean complex plane, where an angular sector calculation
+    evaluates the stated numerical gap. The standalone reference exceeds the registry line limit and
+    uses the local protected comparator.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: 'Theorem: exact first-variation inequality and equality classification'
+    lean: VariationClassification.classification
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: For every nonempty compact convex Euclidean set the right magnitude derivative exists, is
+      at most half the first intrinsic volume, and attains this value iff the entire set is a translated
+      linear image of the closed unit ball.
+  - source: Rigidity direction of the main theorem
+    lean: VariationClassification.sharp_implies_ellipsoid
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: Equality forces an affine image of the closed unit ball, allowing singular maps.
+  - source: Converse, sharp maximal signed distance energy on all ellipsoids
+    lean: VariationClassification.ellipsoid_sharp
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: Every translated linear image of the Euclidean closed unit ball attains exact equality.
+  - source: Quantitative equilateral-triangle counterexample to Meckes and the planar perimeter conjecture
+    lean: EquilateralMagnitude.triangle_numeric
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: On the entire unit-circumradius filled equilateral triangle the right derivative is at most
+      one fourth of its perimeter minus π/(8√3)−3/16, with the subtracted quantity strictly positive.
+  - source: Geometry of the unit-circumradius witness
+    lean: EquilateralMagnitude.equilateral
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: All three sides have length √3.
+  - source: Circumradius of the counterexample
+    lean: EquilateralMagnitude.ray_norm
+    module: SolvedProblems.MagnitudeFirstVariationClassification
+    status: proved
+    note: The three specified vertices lie on the unit circle centered at the origin.
