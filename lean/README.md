@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**210 of 307 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The 253 comparator configurations check 859 distinct declarations across 871 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**210 of 316 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The 253 comparator configurations check 859 distinct declarations across 871 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
