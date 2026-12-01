@@ -278,6 +278,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [information-limit-realization](information-limit-realization/comparator.json) | 3 | 39,303 | `644ea8714c183cf0ba358f6ee655ec7bf94a8c791235f641ccd62b9d29446eb6` |
 | [probability-simplex-interpolation](probability-simplex-interpolation/comparator.json) | 2 | 48,769 | `37b63436a3ed2c753a641a5dc6036f1a1441362e48e5c92b45716c3a8b9c8ddb` |
 | [profinite-vietoris-completeness](profinite-vietoris-completeness/comparator.json) | 2 | 19,061 | `f040036dad3cccd09c686e02e9048f059b721bcb66dd47c9e749b799dd8f47d6` |
+| [radial-mixtures-kneser-poulsen](radial-mixtures-kneser-poulsen/comparator.json) | 4 | 47,402 | `6bc72661092b94117e0968ddc5d8dbfccef0f6b0d4e25f0636f9dec96d6a6d80` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

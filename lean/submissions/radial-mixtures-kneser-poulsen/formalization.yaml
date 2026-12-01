@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Radial mixtures under contractions of their centers
+  description: A piecewise analytic contraction in two extra dimensions gives majorization for arbitrary
+    integrable nonnegative radial nonincreasing profiles. Every planar contraction works, arbitrary
+    planar signals are covered, and the monotone set-function tests are precisely the supermodular
+    ones.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 52A40
+  - 60E15
+sources:
+- title: Radial mixtures under contractions of their centers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-radial-mixtures-kneser-poulsen
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen
+  relationship: formalizes
+- title: Gautam Aishwarya, Irfan Alam, Dongbin Li, Sergii Myroshnychenko and Oscar Zatarain-Vera
+  location: https://arxiv.org/abs/2210.12842
+  relationship: background
+  note: Gautam Aishwarya, Irfan Alam, Dongbin Li, Sergii Myroshnychenko and Oscar Zatarain-Vera (Question
+    1, sufficient hypotheses for entropy comparison)
+status:
+  scope: All clauses of the displayed main theorem and the fixed-dimension supermodular characterization.
+    Arc interiors are analytic and arc endpoints need only continuity. The planar arbitrary-signal
+    statement identifies the actual independent-noise output laws, including singular signal distributions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The base is a nontrivial finite-dimensional real inner-product space. Its orthogonal
+    product with the real Euclidean plane supplies exactly two extra coordinates. The proof smooths
+    ball indicators with exponentials, differentiates under an integral along the motion, integrates
+    out both extra coordinates, and takes the sharp-ball limit. The supermodular converse uses two
+    balls. No wall-formula hypothesis is assumed.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Majorization under a lifted piecewise analytic contraction
+    lean: RadialMixture.profile_contraction
+    module: SolvedProblems.RadialMixtureMajorization
+    status: proved
+    note: For arbitrary finite families of different profiles, the total integrals agree and every
+      nonnegative hinge integral increases.
+  - source: All planar endpoint contractions
+    lean: RadialMixture.planar_profiles
+    module: SolvedProblems.RadialMixtureMajorization
+    status: proved
+    note: The full radial-profile comparison follows solely from the pairwise planar endpoint distance
+      inequalities.
+  - source: Independent noise and arbitrary signal laws
+    lean: RadialMixture.planar_independent
+    module: SolvedProblems.RadialMixtureMajorization
+    status: proved
+    note: For every planar signal probability law and 1-Lipschitz map, Lean identifies both independent-noise
+      output distributions and proves their densities are majorized in the claimed direction.
+  - source: Characterization of set-function tests
+    lean: RadialMixture.analytic_supermodular_iff
+    module: SolvedProblems.RadialMixtureMajorization
+    status: proved
+    note: In every positive dimension a normalized set function is monotone along all admissible motions
+      and radii exactly when it is supermodular.
