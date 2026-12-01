@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: How often can wet-part bounds for random hulls hold?
+  description: For every dimension d and every q>1, the good sample sizes have lower logarithmic density
+    at least 1−1/q for every nonatomic probability law on Euclidean d-space.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.MG
+  msc2020:
+  - 60D05
+  - 52A22
+sources:
+- title: How often can wet-part bounds for random hulls hold?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-wet-part-good-sample-sizes
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/wet-part-good-sample-sizes
+  relationship: formalizes
+- title: Imre Bárány, Matthieu Fradelizi, Xavier Goaoc, Alfredo Hubard and Günter Rote
+  location: https://doi.org/10.5802/ahl.44
+  relationship: background
+  note: Imre Bárány, Matthieu Fradelizi, Xavier Goaoc, Alfredo Hubard and Günter Rote (Section 2.4,
+    density of successful sample sizes)
+status:
+  scope: The uniform constant depends only on d and q. The conclusion uses the actual expected mass
+    outside the convex hull of n independent points, the infimum of all closed halfspace masses, and
+    the liminf of ordinary harmonic counts divided by log N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof uses the original hypotheses and an explicit uniform constant. A self-contained
+    Carathéodory deletion argument proves a block hull bound without assuming the external random-hull
+    estimate. The logarithmic counting argument treats the incomplete last block.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The positive logarithmic-density theorem
+    lean: WetHull.logarithmic_wet_part
+    module: SolvedProblems.WetHullLogarithmic
+    status: proved
+    note: For every nonatomic law the constant-factor inequality holds on a set with lower logarithmic
+      density at least 1−1/q, for any prescribed q>1.
+  - source: Independent block estimate
+    lean: WetHull.depth_exponential
+    module: SolvedProblems.WetHullLogarithmic
+    status: proved
+    note: The probability that n independent observations miss a fixed point in their convex hull
+      is at most twice an explicit exponential in its halfspace depth and n.
+  - source: Wet-part mass
+    lean: WetHull.wet_lower
+    module: SolvedProblems.WetHullLogarithmic
+    status: proved
+    note: Every nonatomic probability measure has wet-part mass at least t whenever 0<t<1.
