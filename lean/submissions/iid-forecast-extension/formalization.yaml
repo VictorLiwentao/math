@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: A two-observation forecast that cannot extend to dependent pairs
+  description: An explicit smooth rational forecast on three letters has a strictly proper two-observation
+    score and a scalar identification equation on iid products. No scalar expected identification
+    equation on the full simplex of paired laws recovers that forecast on products, even through arbitrary
+    report labels and a final link.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.ML
+  - cs.LG
+  msc2020:
+  - 62B10
+  - 62C05
+sources:
+- title: A two-observation forecast that cannot extend to dependent pairs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-iid-forecast-extension
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/iid-forecast-extension
+  relationship: formalizes
+- title: Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner
+  location: https://proceedings.mlr.press/v65/casalaina-martin17a.html
+  relationship: background
+  note: Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner (extension question
+    following Proposition 6)
+status:
+  scope: Both the constructive iid elicitation and the main dimension-preserving nonextension theorem
+    on the full dependent-pair simplex.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The true iid forecast is (p₃−1/3)/((p₁−p₂)²+1/6). The enlarged domain is the actual
+    nine-outcome probability simplex. The no-extension proof allows any report type and link with
+    a single real identification equation. A direct convexity proof replaces the local continuous
+    parametrization of hyperplanes: connected sets of linked-equal laws have linked-equal convex hulls;
+    two different report fibers along such a curve give a cone with nonempty interior. Separability
+    leaves only countably many exceptional levels. At every other nonzero level the quadratic restriction
+    vanishes at five prescribed points, forcing the same strictly positive coupled array into each
+    plane. Normalization gives the contradiction without assuming continuity of scalar-report labels.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main nonextension theorem
+    lean: DependentForecast.no_dependent_extension
+    module: SolvedProblems.IndependentForecastExtension
+    status: proved
+    note: No scalar one-observation identification equation on all nine-outcome joint laws can yield
+      the stated rational forecast on all three-letter iid products, even through an arbitrary final
+      link.
+  - source: Two independent observations suffice
+    lean: DependentForecast.independent_elicitation
+    module: SolvedProblems.IndependentForecastExtension
+    status: proved
+    note: For every distribution on three letters, the explicit scalar equation has its unique zero
+      at the forecast and the quadratic loss in the report has its unique expected minimum there.
+      The loss and equation are smooth in the report.
+  - source: Smooth forecast
+    lean: DependentForecast.smooth_target
+    module: SolvedProblems.IndependentForecastExtension
+    status: proved
+    note: The stated forecast extends smoothly to the whole real coordinate space.
+  - source: Product-law expectations
+    lean: DependentForecast.pair_expectations
+    module: SolvedProblems.IndependentForecastExtension
+    status: proved
+    note: The pairwise quadratic and affine coefficients have expectations (p₁−p₂)²+1/6 and p₃−1/3
+      under independence.
