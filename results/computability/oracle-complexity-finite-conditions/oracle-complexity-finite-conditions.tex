@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Random oracles require exponentially long finite conditions}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Romashchenko, Shen and Zimand asked whether polynomial-length finite conditions can reproduce oracle plain Kolmogorov complexities on all strings of length at most $n$, within logarithmic error. For every Martin-L\"of random oracle and every fixed error constant, exponentially many condition bits are necessary for all sufficiently large $n$. One direction of the approximation on the strings of length exactly $n$ already forces the bound.
+\end{abstract}
+\section{Question and statement}
+Fix optimal machines for conditional plain complexity $C(x\mid y)$ and plain complexity $C^X(x)$ relative to a bit oracle $X$. All logarithms have base two. Write $L=\lceil\log(n+1)\rceil$. The length question is the last sentence of the boxed Question 4 of Romashchenko, Shen and Zimand.
+\begin{theorem}
+For each fair-coin Martin-L\"of random $X$ and each positive integer $c$, for all sufficiently large $n$, if
+\[
+ C(w\mid y)\le C^X(w)+cL\quad\text{for every } w\in\{0,1\}^n,
+\]
+then $|y|\ge2^{n-(c+5)L}$. In particular no polynomial-length family of finite conditions gives the proposed two-sided approximation with any fixed logarithmic error constant.
+\end{theorem}
+\begin{proof}
+Fix a computable injection of quadruples of natural numbers into the oracle cells. For each $n,k$ and each $k$-bit string $i$ (regarded as its binary integer, with $k$ specified), read the $n$ cells indexed by $(n,k,i,j)$ for $0\le j<n$. They form a word $W_i$. For fixed $n,k$ the words are independent and uniform under fair-coin measure. A single plain oracle machine reads a self-delimiting code for $n$ of at most $2L+1$ bits followed by $i$. It infers $k$ from the remaining program length and prints $W_i$. Optimality gives $C^X(W_i)\le k+2L+d$ for an absolute $d$, uniformly in all parameters.
+
+Fix $c$ and put $k=n-(c+5)L$, $M=2^k$, taking $n$ large enough that $k\ge0$ and $L\ge d$. Under the asserted approximation all $M$ samples belong to
+\[
+ S_y=\{w\in\{0,1\}^n:C(w\mid y)\le n-2L\}.
+\]
+At most $2^{n-2L+1}$ strings belong to $S_y$, by counting plain programs. For fixed $y$ the probability of this event is at most $2^{-(2L-1)M}$, also when sampled words happen to repeat. Fewer than $2^M$ conditions have length less than $M$. Hence the probability that some such condition covers all samples is at most $2^{-(2L-2)M}$.
+
+These events are uniformly effectively open for the fixed $c$: for each of finitely many conditions enumerate the halting outputs of short programs and the cylinders on which all sampled words occur among those outputs. The probability bounds have a computable summable tail (for large $n$, $k\ge n/2$). Taking unions of tails gives a Martin-L\"of test; a random $X$ belongs to only finitely many of the events. Apply this argument for each integer $c$. An arbitrary fixed $O(\log n)$ tolerance is eventually bounded by $cL$ for some such $c$.
+\end{proof}
+\paragraph{Scope.}
+The condition may be chosen noncomputably after seeing $X$ and $n$. The proof bounds its length whenever it exists. The unrestricted existence question and the version requiring agreement on a prescribed polynomial-size family remain separate.
+\paragraph{Source.} A. Romashchenko, A. Shen and M. Zimand, \href{https://arxiv.org/abs/2203.15109}{27 Open Problems in Kolmogorov Complexity}, Question 4, p.~6 of the preprint. The original column appeared in \href{https://doi.org/10.1145/3510382.3510389}{ACM SIGACT News 52(4)} in December 2021.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

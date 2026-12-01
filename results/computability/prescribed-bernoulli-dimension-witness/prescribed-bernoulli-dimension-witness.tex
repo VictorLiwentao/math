@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A prescribed Bernoulli random witnesses every admissible distance}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Goh, Miller, Soskova and Westrick asked whether an arbitrarily prescribed Bernoulli random sequence can witness every admissible distance from a sequence of lower effective dimension to its nearest sequence of the given higher dimension. We give an affirmative answer to Question 5.3(1). A binary joint distribution fixes the required distance. Its source frequency and conditional entropy give two complementary ways to exclude every closer competitor.
+\end{abstract}
+\section{Statement}
+Let $H$ be binary entropy in bits and use its inverse on $[0,1/2]$. Let $A_t$ be the sequences of effective Hausdorff dimension $t$, where $\dim X=\liminf_n K(X\restriction n)/n$ and $K$ is prefix complexity. Write $d(X,Y)$ for the upper asymptotic density of disagreements, and $d(X,A)$ for the infimum of such distances.
+\begin{theorem}
+Let $0\le s\le t\le1$, $p=H^{-1}(t)$, and let $Y$ be any Bernoulli $p$-Martin-L\"of random sequence. For every
+\[
+ H^{-1}(t-s)\le d\le p-H^{-1}(s)
+\]
+there is an $X$ such that $K(X\restriction n)/n\to s$ and $d(X,A_t)=d(X,Y)=d$. In fact the disagreement density converges.
+\end{theorem}
+The existence of an unspecified witness and the prescribed-witness result at $t=1$ were proved by Goh et al. We use their definition of Bernoulli randomness, allowing a noncomputable bias.
+
+\section{Realizing a joint type at a prescribed complexity rate}
+\begin{lemma}
+Let $(U,V)$ be a binary pair of law $J$ with $\Pr(V=1)=p$. For any $I(U;V)\le a\le H(U)$ and any Bernoulli $p$-random $Y$, there exists $X$ such that the joint empirical frequencies of $(X,Y)$ tend to $J$ and $K(X\restriction n)/n\to a$.
+\end{lemma}
+\begin{proof}
+Use consecutive blocks of lengths $m=1,2,\ldots$, with endpoints $N_j=j(j+1)/2$. On these blocks the fraction of ones in $Y$ tends to $p$: for each rational tolerance the Hoeffding tails are effectively summable relative to $p$. Also $K(Y\restriction n)/n\to H(p)$. For the lower bound use the relativized Levin--Schnorr inequality and the Bernoulli likelihood; the upper bound follows by indexing the observed type. The endpoint biases are deterministic.
+
+In a block of length $m$, choose a two-by-two integer count table that agrees with the observed $V$ counts and, after division by $m$, tends to $J$. For instance round the conditional proportions in each column separately, arbitrarily handling a zero-mass column. Let $T_U,T_V$ be the sets of words with the resulting marginal counts. Join $u\in T_U$ to $v\in T_V$ when the pair has this table. The bipartite graph is biregular by coordinate symmetry. Write $\rho$ for the fraction of $T_U$ joined to any $v$. Binomial coefficient bounds (or Stirling's formula) give
+\[
+ \log |T_U|=mH(U)+o(m),\quad
+ -\log\rho=mI(U;V)+o(m),\quad
+ \log\deg(u)=mH(V\mid U)+o(m).
+\]
+Indeed each neighbor count is the product of the two binomial coefficients obtained by allocating ones within the two fixed symbol classes.
+
+Put $L=\min(|T_U|,\max(2^{\lfloor am\rfloor},\lceil24m/\rho\rceil))$. There is a subset $B\subseteq T_U$ of size $L$ in which every $v$ has at least $L\rho/2$ neighbors. This is immediate for the full set. Otherwise take a uniform subset of size $L$: the hypergeometric lower-tail bound is $\exp(-L\rho/8)$ for each $v$, and there are at most $2^m$ words to cover. Choose the lexicographically first working subset by exhaustive search; its specification uses just the counts and $\lfloor am\rfloor$, costing $O(\log(m+1))$ bits. In particular no real probability or rate needs a computable name. We have $\log L=am+o(m)$, including at the endpoints of the rate interval. Every candidate list of neighbors in $B$ has log size at least $(a-I(U;V))m-o(m)$.
+
+With $Y$ fixed, choose $X$ independently and uniformly from the candidate list in each block. Its block index in $B$ gives $K(X\restriction N_j)\le aN_j+o(N_j)$ because the total table overhead is $O(j\log(j+1))$. Let $P_j$ be the product of the candidate-list sizes in the first $j$ blocks. Conditional on this fixed $Y$, each possible prefix of $X$ has probability $1/P_j$. By counting programs, the probability that $K(X\restriction N_j\mid Y\restriction N_j)<\log P_j-3\log(N_j+1)$ is at most $2/(N_j+1)^3$. Thus one sequence of choices satisfies the complementary lower bound for all large $j$. On the other hand, given the prefix of $X$, describing the tables and indexing the corresponding $Y$-neighbors costs at most $H(V\mid U)N_j+o(N_j)$. By the chain rule with $O(\log N_j)$ slack,
+\[
+ K(X\restriction N_j)\ge
+ [H(V)+a-I(U;V)-H(V\mid U)]N_j-o(N_j)=aN_j-o(N_j).
+\]
+Between consecutive endpoints the extra block has length $o(N_j)$, preserving both the complexity rate and the joint frequency limits.
+\end{proof}
+
+\section{Choosing the joint type and excluding closer sequences}
+For $s=t$ choose $X=Y$. For $s=0<t$ the interval reduces to $d=p$ and $X=0^\omega$ works, since a dimension-$t$ sequence has limiting lower density of ones at least $p$ by the binomial type bound. Assume $0<s<t$; then $0<d<p\le1/2$. For a candidate first-coordinate bias $q$, prescribe output bias $p$ and disagreement $d$. The two off-diagonal masses, for $0\to1$ and $1\to0$, are $(d+p-q)/2$ and $(d-p+q)/2$. Consider
+\[
+ q_0=p-d,\qquad q_1=(p-d)/(1-2d).
+\]
+Both endpoints and all intervening biases yield valid tables. At $q_0$ all errors turn zeros into ones. At $q_1$ the output equals the input plus independent binary noise of bias $d$, so $H(V\mid U)=H(d)\ge t-s$. Also $H(q)\ge s$ throughout because $H^{-1}(s)\le q_0\le q\le q_1\le p$.
+
+If $H(V\mid U)\ge t-s$ at $q_0$, apply the lemma there with $a=s$. The resulting $X$ has density $p-d$. Every dimension-$t$ sequence has limiting lower density at least $p$, so every such sequence is at least $d$ away.
+
+Otherwise choose by continuity $q\in[q_0,q_1]$ where $H(V\mid U)=t-s$. Then $I(U;V)=s$ and the lemma applies again. For clarity we prove the entropy obstruction. Suppose that $Z$ has dimension $t$ and $d(X,Z)<d$. Along any convergent subsequence of empirical joint tables the input bias is $q$, output bias $z$ satisfies $H(z)\ge t$ and hence $z\ge p$, and disagreement $e<d$. For fixed $e$, conditional output entropy is concave as a function of $z$ on its feasible interval. It is maximized by independent noise of bias $e$, at $z_*=q+(1-2q)e\le q+(1-2q)d\le p$. This follows also from $H(Z\mid X)=H(Z\mathbin{\mathrm{xor}}X\mid X)\le H(e)$. Whenever $z\ge p$ is feasible, $p$ is feasible as well, since the feasible interval contains $z_*$ and $z$. The largest entropy for $z\ge p$ is therefore achieved at $p$.
+
+With both marginal biases $q,p$ fixed, conditional entropy is strictly concave in the disagreement on the nondegenerate feasible interval and is uniquely maximized by independent coordinates at $e_*=p+q-2pq\ge p>d$. It follows that at a feasible $e<d$ the conditional entropy is strictly below its value $t-s$ at $d$. Finally, given $X\restriction n$, two integer off-diagonal counts and the index in the resulting conditional type suffice to describe $Z\restriction n$. Along the chosen subsequence this bounds its complexity rate by $s+H(Z\mid X)<t$, a contradiction. In both cases $Y$ itself has dimension $t$ and lies at the required distance, completing the proof.
+
+\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, \href{https://arxiv.org/abs/2307.11690}{Redundancy of information: lowering dimension}, Question 5.3(1), Theorems 1.4 and 6.2 (2023 preprint; \href{https://doi.org/10.1016/j.jcss.2025.103732}{journal version}). The method of types and type-covering arguments are classical in rate--distortion theory. Question 5.3(2), which prescribes a codeword on the other side, is separate.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
