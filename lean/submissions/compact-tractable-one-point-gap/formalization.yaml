@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Every small-scale magnitude limit occurs on a compact L1 space
+  description: For each real L>1 there is a fixed countable compact subset of an actual L¹ space with
+    the origin as its unique accumulation point, finite magnitude and tractable closed balls at every
+    positive scale, and small-scale magnitude limit L. Each nonempty finite subset has limit one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 46E30
+sources:
+- title: Every small-scale magnitude limit occurs on a compact L1 space
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-compact-tractable-one-point-gap
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap
+  relationship: formalizes
+- title: Sara Kališnik and Davorin Lešnik
+  location: https://arxiv.org/abs/2506.21128v2
+  relationship: background
+  note: Sara Kališnik and Davorin Lešnik (Section 3, question following Corollary 3.11 in v2)
+status:
+  scope: The full existential theorem, including arbitrary prescribed limit, compactness, the unique
+    accumulation point, tractability at every positive scale, and the distinct limits of all individual
+    finite samples. Taking L=5/4 gives the manuscript’s stated example.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Magnitude is the supremum of the standard finite signed energy quotients for the actual
+    L¹ distance. Boundedness above of those quotients is explicit at every positive scale and on each
+    closed ball. The measure is an infinite product of Bernoulli probabilities plus disjoint atomic
+    masses on a second summand. Distinct indicator sites have the exact exponential Gram kernel after
+    diagonal conjugation. A signed power-series estimate gives the uniform upper bound. Signed tests
+    on the origin and two adjacent levels give the matching lower bound. The parameter is sqrt(2*(L-1)).
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Every limit above one occurs on a compact tractable L¹ space
+    lean: OnePointGap.small_scale_gap
+    module: SolvedProblems.CompactTractableMagnitudeGap
+    status: proved
+    note: For each L>1, a countable compact set has unique accumulation point zero, bounded finite
+      signed energy quotients globally and on compact closed balls at every t>0, and magnitude tending
+      to L. Every fixed nonempty finite subset has limit one.
+  - source: Lower bound at each positive scale
+    lean: OnePointGap.full_lower
+    module: SolvedProblems.CompactTractableMagnitudeGap
+    status: proved
+    note: The variational magnitude on the constructed L¹ set is at least 1+(c+t/2)²/2.
+  - source: Uniform upper bound for all finite signed tests
+    lean: OnePointGap.full_upper
+    module: SolvedProblems.CompactTractableMagnitudeGap
+    status: proved
+    note: Magnitude is at most 1+t/2+(c+t/2)²/2+t³A(c,t)² with an explicit continuous coefficient
+      A.
+  - source: Actual indicator-function distances
+    lean: OnePointGap.site_dist
+    module: SolvedProblems.CompactTractableMagnitudeGap
+    status: proved
+    note: The indicator points in the constructed L¹ measure space realize the stated pairwise distance
+      formula.

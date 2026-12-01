@@ -232,3 +232,4 @@ public import SolvedProblems.IntegerDifferenceMajorization
 public import SolvedProblems.TriangleDepthIdentification
 public import SolvedProblems.MagnitudeFirstVariationClassification
 public import SolvedProblems.FifthHarmonicOrigin
+public import SolvedProblems.CompactTractableMagnitudeGap
