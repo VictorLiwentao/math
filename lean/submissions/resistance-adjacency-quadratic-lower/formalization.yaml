@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: One edge requires quadratically many effective-resistance queries
+  description: On every labeled order n ≥ 202 and every distinct designated pair, some edge count
+    E ≤ 3n forces n² < 9000000q for every adaptive exact-resistance strategy using q queries that
+    succeeds with probability at least two thirds on every connected graph of treewidth at most three
+    with exactly E edges.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.DS
+  - math.CO
+  msc2020:
+  - 05C85
+  - 68Q87
+sources:
+- title: One edge requires quadratically many effective-resistance queries
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-resistance-adjacency
+  location: https://github.com/VictorLiwentao/solved-problems/tree/3cd967970c9f0d401b9f9f581ef57fcf81856bc7/results/graph-theory/resistance-adjacency
+  relationship: formalizes
+- title: Huck Bennett, Mitchell Black, Amir Nayyeri and Evelyn Warton
+  location: https://arxiv.org/abs/2502.18350
+  relationship: background
+  note: Huck Bennett, Mitchell Black, Amir Nayyeri and Evelyn Warton (question after Theorem 28 in
+    the ALT 2026 paper)
+status:
+  scope: This proves the randomized lower bound for all sufficiently large vertex counts, with the
+    known sparse edge count fixed before choosing the randomized decision tree. Together with the
+    verified quadratic upper bound it yields the manuscript’s designated-adjacency theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The inputs are unweighted SimpleGraphs, and the oracle is the potential drop for the
+    graph Laplacian under one unit of current. A verified ten-vertex Kirchhoff switch preserves the
+    response unless both queried vertices belong to the five marked matching edges. The proof derives
+    adaptive transcript and hitting bounds for a randomized hidden bipartite matching. It proves the
+    exact edge count, constructs a tree decomposition of bag size at most four, and treats odd orders
+    with a leaf whose resistance queries are simulated at unit cost. The abstract probability space
+    of the algorithm is arbitrary, and measurability is required only of its success events.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Quadratic lower bound on every large order
+    lean: ResistanceQuery.quadratic_lower
+    module: SolvedProblems.ResistanceAdjacencyTheorem
+    status: proved
+    note: For every n ≥ 202 and distinct designated labels, an exact linear edge count enforces a
+      quadratic query lower bound on randomized algorithms correct with probability at least two thirds
+      throughout the promised class.
+  - source: Even-order hard family
+    lean: ResistanceQuery.even_lower
+    module: SolvedProblems.ResistanceAdjacencyTheorem
+    status: proved
+    note: On 2m+2 labeled vertices, the exact 5m-edge and treewidth-three promises force m² < 1000000q.
+  - source: Odd-order hard family
+    lean: ResistanceQuery.odd_lower
+    module: SolvedProblems.ResistanceAdjacencyTheorem
+    status: proved
+    note: On 2m+3 labeled vertices the same lower bound holds when the known edge count is 5m+1.

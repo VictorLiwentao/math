@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: The cardinality of Hausdorff gauge profiles
+  description: A fixed family of compact real sets and positive continuous gauges reads arbitrary
+    subsets of Cantor space from their Hausdorff gauge profiles. The embedding reflects inclusion
+    and its existence gives exactly two to the continuum distinct profiles.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CA
+  msc2020:
+  - 03E10
+  - 28A78
+sources:
+- title: The cardinality of Hausdorff gauge profiles
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-hausdorff-gauge-profile-cardinality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/hausdorff-gauge-profile-cardinality
+  relationship: formalizes
+- title: Theodore Slaman
+  location: https://arxiv.org/abs/2507.03972
+  relationship: background
+  note: Theodore Slaman (Problem 1(1))
+status:
+  scope: The separating compact sets lie in the unit interval and each has strictly positive finite
+    measure in its own gauge. The entire union of the other compacta has outer measure zero. The profile
+    calculation applies to arbitrary real subsets. The gauges vary continuously in the uniform norm
+    on the unit interval.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The construction uses ternary digits 0 and 2 for geometrically separated cylinders,
+    binary digits for a surjection onto the unit interval, and an infimum of affine majorants in place
+    of linear interpolation between dyadic nodes. Both produce genuine continuous nondecreasing gauges.
+    Measure.mkMetric applies the diameter-cost Hausdorff construction to arbitrary subsets.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, first assertion
+    lean: CantorProfile.separated_gauges
+    module: SolvedProblems.HausdorffGaugeProfiles
+    status: proved
+    note: Compact subsets of the unit interval with finite positive own-gauge measure and zero measure
+      for the whole union of other fibers.
+  - source: Reading the gauge profile
+    lean: CantorProfile.test_read
+    module: SolvedProblems.HausdorffGaugeProfiles
+    status: proved
+    note: The named gauge has positive Hausdorff outer measure on a union exactly when its branch
+      is selected.
+  - source: Order embedding
+    lean: CantorProfile.exact_order
+    module: SolvedProblems.HausdorffGaugeProfiles
+    status: proved
+    note: The map from arbitrary sets of binary branches to gauge profiles preserves and reflects
+      every inclusion.
+  - source: Cardinality conclusion
+    lean: CantorProfile.profile_cardinality
+    module: SolvedProblems.HausdorffGaugeProfiles
+    status: proved
+    note: The range of the gauge profile on arbitrary subsets of the real line has cardinality two
+      to the continuum.
+  - source: Continuity of the named gauges
+    lean: CantorProfile.gauges_uniformly_close
+    module: SolvedProblems.HausdorffGaugeProfiles
+    status: proved
+    note: For each branch and every positive tolerance, all sufficiently close Cantor parameters produce
+      gauges uniformly within that tolerance at every radius in [0,1].

@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Distance comparisons can shatter arbitrarily many points on a smooth surface
+  description: For every finite derivative order and positive tolerance, the hyperbolic plane admits
+    a smooth complete conformal metric, equal to hyperbolic outside a compact set and arbitrarily
+    close in the requested covariant derivative norm, in which distance comparisons strictly shatter
+    every finite initial probe set.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  - math.ST
+  msc2020:
+  - 53C22
+  - 62H05
+  - 68Q32
+sources:
+- title: Distance comparisons can shatter arbitrarily many points on a smooth surface
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-halfspace-vc-smooth-surfaces
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/halfspace-vc-smooth-surfaces
+  relationship: formalizes
+- title: Xiongtao Dai and Sara López-Pintado
+  location: https://doi.org/10.1080/01621459.2021.2011298
+  relationship: background
+  note: Xiongtao Dai and Sara López-Pintado (Section 3, discussion of finite VC dimension before Proposition
+    3)
+status:
+  scope: For every finite derivative order and positive tolerance, the hyperbolic plane admits a smooth
+    complete conformal metric, equal to hyperbolic outside a compact set and arbitrarily close in
+    the requested covariant derivative norm, in which distance comparisons strictly shatter every
+    finite initial probe set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The hyperboloid in 2+1-dimensional Minkowski space is parametrized by its complex spatial
+    coordinate. The perturbed tensor is exp(2ef)g. The comparison uses the infimum of lengths of finite
+    chains of C¹ curves for exactly that tensor, and the theorem proves Cauchy completeness for that
+    distance. The Cᵏ bound uses the background Levi-Civita derivatives, tested uniformly on background-unit
+    tuples. The Klein segment interpolation locates a private interior point and a Lorentz identity
+    gives a strict lower bound for the cost of all competing paths.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, hyperbolic plane assertion
+    lean: ComparisonH2.hyperbolic_plane_comparisons
+    module: SolvedProblems.HyperbolicPlaneComparisons
+    status: proved
+    note: For every finite derivative order and positive tolerance, the hyperbolic plane admits a
+      smooth complete conformal metric, equal to hyperbolic outside a compact set and arbitrarily
+      close in the requested covariant derivative norm, in which distance comparisons strictly shatter
+      every finite initial probe set.
+  - source: Identification with the Riemannian distance
+    lean: ComparisonH2.deformed_eq_riemannian
+    module: SolvedProblems.HyperbolicPlaneComparisons
+    status: proved
+    note: The travel-time model equals the infimum of piecewise C¹ path-length integrals in the conformal
+      metric.
+  - source: Strict length penalty on a hyperbolic geodesic
+    lean: ComparisonH2.strict_barrier
+    module: SolvedProblems.HyperbolicPlaneComparisons
+    status: proved
+    note: A continuous speed cost at least one that is larger than one at an interior geodesic point
+      raises the distance strictly.
