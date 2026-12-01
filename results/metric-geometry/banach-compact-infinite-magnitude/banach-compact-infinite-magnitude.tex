@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Finite magnitude of all compact sets characterizes finite dimension}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{The dimensional question.}
+Leinster and Meckes constructed a compact $\ell_1$ simplex with infinite magnitude at every scale and proved that compact subsets of finite-dimensional subspaces of $L_1$ have finite magnitude. We determine exactly which Banach spaces of negative type enjoy the latter finiteness property for \emph{all} compact subsets.
+\begin{theorem}
+Let $X$ be a real Banach space of negative type. The following are equivalent: $X$ has finite dimension; every nonempty compact subset of $X$ has finite magnitude; every nonempty compact convex subset of $X$ has finite magnitude. In infinite dimension there is a compact convex $K$ with $\operatorname{Mag}(tK)=\infty$ for every $t>0$. In Hilbert space $K$ may be chosen to be an ellipsoid.
+\end{theorem}
+\paragraph{A radial obstruction in Hilbert space.}
+For finite sites and real coefficients of sum one, write $E_t(c)=\sum_{ij}c_i c_j e^{-t\|x_i-x_j\|}$. Positive definite magnitude is the reciprocal minimum energy, and on a compact set it is the supremum over finite subsets. We show that for each $t,r,\eta>0$ some finite subset of a Euclidean ball of radius $r$ supports a signed mass of mass one with $E_t<\eta$.
+For $0<s<r^2$ let $v_s(z)=e^{-sz}$ in $L^2(\rho_t)$ where $\rho_t$ is the probability on $(0,\infty)$ with density $t e^{-t^2/(4z)}/(2\sqrt\pi z^{3/2})$. The elementary Gaussian integral gives $\int e^{-uz}\,d\rho_t=e^{-t\sqrt u}$. Finite sums $\sum c_i v_{s_i}$ with distinct exponents have unique coefficients by linear independence of exponentials. On this span the functional $\sum c_i v_{s_i}\mapsto\sum c_i$ is unbounded: otherwise Riesz representation supplies $h\in L^2(\rho_t)$ with $\int h(z)e^{-sz}d\rho_t=1$ for all $0<s<r^2$. The integral is analytic for $\mathrm{Re}\,s>0$ by dominated differentiation away from the boundary, so it equals one on the positive axis. Dominated convergence at infinity instead gives zero, since $\rho_t$ has no atom at zero and $h\in L^1(\rho_t)$. Normalizing the unbounded functional's witnesses gives finitely many $s_i,c_i$ of total mass one with $\sum_{ij}c_ic_j e^{-t\sqrt{s_i+s_j}}<\eta/2$.
+For each $s_i$ now place mass $c_i/m$ at $\sqrt{s_i}\,e_{i,k}$, $1\le k\le m$, using jointly orthonormal directions. All distinct sites have distances exactly $\sqrt{s_i+s_j}$. The true energy is
+\[
+ \sum_{ij}c_ic_j e^{-t\sqrt{s_i+s_j}}
+ +\frac1m\sum_i c_i^2(1-e^{-t\sqrt{2s_i}}).
+\]
+Large finite $m$ proves the assertion.
+\paragraph{Transfer and compactness.}
+For each $j$ use $t=r=1/j$ and $\eta=1/(2j)$ to get a finite witness in some $\ell_2^{d_j}$. Dvoretzky's theorem gives a linear embedding of this space into any infinite-dimensional $X$ with distortion arbitrarily close to one, scaled to have operator norm at most one. For the finitely many sites and fixed coefficients the energy depends continuously on the distances, so choose the distortion close enough that the image energy is below $1/j$. Let $K$ be the closed convex hull of zero and all image sites. Each level is finite and bounded by $1/j$, so their union with zero is compact. Its convex hull is totally bounded by approximation with finite polytopes, and the closure is compact by completeness. For each $j$, $\operatorname{Mag}((1/j)K)>j$. The dilates of $K$ are nested since $K$ is convex and contains zero. Monotonicity under set inclusion proves infinitude for every $t>0$. In Hilbert space use mutually orthogonal blocks and let $K$ be the image of the closed unit ball under the compact diagonal operator with semiaxis $1/j$ of multiplicity $d_j$; it contains every corresponding witness. This image is closed by weak compactness of the unit ball.
+The finite-dimensional implication is the known finiteness theorem for positive definite finite-dimensional normed spaces. Finite dimension is therefore both necessary and sufficient. The argument uses no assumption that $X$ contains an infinite-dimensional Hilbert subspace.
+\paragraph{Sources.}
+\href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, \emph{Spaces of extremal magnitude}, Theorems 2.1 and 3.1};
+\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Section 5, Question (1) and Proposition 4.13};
+\href{https://arxiv.org/abs/1904.08923}{M. Meckes, finite-magnitude Gaussian-bounded bodies}.
+Dvoretzky's almost-Euclidean section theorem is used in its usual fixed-dimension, arbitrarily small distortion form. The original existence problem was answered by the earlier $\ell_1$ example; the characterization by ambient space is a strengthening.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Conditional curvature tests for iterated marginals}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Yu asks for a necessary and sufficient conditional criterion for a lower Hessian bound after marginalization and a calculus for repeated marginalization (Section 5.2, following Theorem 5.2.2). The pointwise Schur complement is sufficient; it can miss the true curvature by an arbitrarily large amount.
+\begin{theorem}
+Write $F(x)=-\log\int e^{-U(x,y)}dy$ and $\EE_x$ for the conditional average at $x$. Suppose $U$ is smooth, its full Hessian bounded locally in $x$ uniformly in the hidden coordinates, and its hidden Hessian uniformly positive locally in $x$. For a fixed visible vector $v$,
+\[
+ v^T\nabla^2F(x)v=\inf_\phi\EE_x\left[
+ (v,\nabla_y\phi)^T\nabla^2 U(v,\nabla_y\phi)+\|\nabla_y^2\phi\|_{HS}^2\right].
+\]
+For blocks $y_1,\ldots,y_m$ replace $(v,\nabla_y\phi)$ by $(v,W_1,\ldots,W_m)$, where $W_i=\nabla_{y_i}\phi_i(y_1,\ldots,y_i)$, and the final Hessian cost by $\sum_i\|D_{y_i}W_i\|_{HS}^2$. Take the infimum over these conditional potentials. The resulting formula has the same value for every ordering of the blocks. Thus a lower bound holds exactly when the displayed quadratic expression has that lower bound for every admissible test.
+\end{theorem}
+\paragraph{One block.}
+The infimum may use smooth compactly supported fiber tests and their graph-norm closure for $L=\Delta_y-\nabla_yU\cdot\nabla_y$. Put $g=\partial_v U$ and $h=g-\EE_x g$. Differentiating the integral twice gives $F_{vv}=\EE_x U_{vv}-\EE_x h^2$. Integration by parts gives $\EE_x\langle\nabla_y g,\nabla_y\phi\rangle=-\EE_x hL\phi$. The integrated Bochner identity gives
+\[
+ \EE_x(L\phi)^2=\EE_x\{\|\nabla_y^2\phi\|_{HS}^2+\nabla_y\phi^T U_{yy}\nabla_y\phi\}.
+\]
+The proposed cost is consequently $F_{vv}+\EE_x(L\phi-h)^2$. The range of $L$ is dense in the centered $L^2$ functions. For detail the self-adjoint diffusion generator has Dirichlet form $\int|\nabla f|^2 d\mu_x$, so the kernel consists of constants and the closure of the range is their orthogonal complement. Smooth compactly supported tests form an operator core here: the unitary ground-state transform sends $-L$ to $-\Delta+|\nabla U|^2/4-\Delta U/2$, a smooth real Schr\"odinger potential bounded below because the Hessian is bounded, which is essentially self-adjoint on $C_c^\infty(\mathbb R^m)$. Gaussian tails of the conditional measure and linear growth of $g$ justify differentiation and the square-integrability statements. The infimum is therefore $F_{vv}$.
+\paragraph{Elimination in any order.}
+First integrate out $y_m$ and denote the marginal potential by $U_*$. Keeping $(v,W_1,\ldots,W_{m-1})$ fixed conditionally, minimizing the last block's terms gives exactly the corresponding Hessian of $U_*$ by the one-block formula. Conditional minimization commutes with integration: one may use a fixed countable family dense in $C_c^\infty$ on each compact exhaustion in the $C^2$ topology. Choose measurably the first test within $\epsilon$ of the conditional infimum; it is allowed to depend on previous blocks since only its derivative in the last variable is charged. Tests of finite expected cost suffice, or use localization and truncation. The already incurred costs do not depend on $y_m$. The argument repeats: the remaining hidden curvature lower bound persists by applying Pr\'ekopa to $U-\delta |y|^2/2$ at fixed $x$, retaining $\delta|y_{\rm remaining}|^2/2$. The bounded Hessian assumption on each marginal follows from the differentiated covariance identity and the conditional Poincar\'e bound on score variances, since hidden score gradients are uniformly bounded. The proof uses only second derivatives at later stages; smooth approximation gives the same Bochner identity for these $C^2$ potentials. Integration in every order produces the same $F$, which proves order independence.
+\paragraph{Size of the Schur underestimate.}
+In one visible and one hidden coordinate put $U=y^2/2+x\sin(ky)+x^2$. On $|x|<1/(2k^2)$ the hidden Hessian is at least $1/2$ for $k\ge1$. At zero the conditional is standard normal, so
+\[
+ F''(0)=2-\tfrac12(1-e^{-2k^2}),\quad
+ \EE_0[U_{xx}-U_{xy}^2/U_{yy}]=2-\tfrac{k^2}{2}(1+e^{-2k^2}).
+\]
+The first remains above $3/2$, while the second is unbounded below.
+\paragraph{A converse for all tilts.}
+If a matrix $H_0$ bounds the visible Hessian below after \emph{every} hidden linear tilt and every inverse temperature $\beta\ge1$, with potentials $-\beta^{-1}\log\int e^{-\beta(U-\ell\cdot y)}dy$, then $U_{xx}-U_{xy}U_{yy}^{-1}U_{yx}\succeq H_0$ pointwise. Indeed taking $\beta\to\infty$ by Laplace's principle preserves convexity after subtracting $x^TH_0x/2$ and yields the minimum of $U-\ell\cdot y$. At any $(x_0,y_0)$ choose $\ell=U_y(x_0,y_0)$. Strong hidden convexity and implicit differentiation give the Hessian of this minimum at $x_0$ as the displayed Schur complement. Conversely the Schur bound means $U-x^TH_0x/2$ is jointly convex, so every tilted marginal has the desired bound by Pr\'ekopa. This last equivalence is local on convex visible domains with the stated regularity.
+\paragraph{Sources.}
+\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.2, pp.\ 77--78};
+\href{https://arxiv.org/abs/1106.0709}{E. Carlen, D. Cordero-Erausquin and E. Lieb, asymmetric covariance estimates};
+\href{https://arxiv.org/abs/2610.34289}{\emph{Remarks on the Brascamp--Lieb inequality}, second-variation formulas}. The diffusion identity and the classical local approach to Pr\'ekopa are prior work. The theorem assembles them into conditional block tests and a converse under tilts. It does not propose a finite-dimensional curvature-dimension theory for diffusion semigroups.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

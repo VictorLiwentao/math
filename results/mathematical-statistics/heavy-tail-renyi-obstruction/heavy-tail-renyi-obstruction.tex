@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The sharp order cutoff for relative Renyi comparisons under power-law tails}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Shuya Yu asks for a comparison bounding a higher-order relative R\'enyi divergence in terms of a lower-order one for the heavy-tailed generalized Gaussian reference $\nu(dx)=c(1+|x|^b)^{-a}dx$ on $\mathbb R^n$. The proposed geometric hypotheses are discussed in Sections 5.1.4--5.1.5. We determine what is possible under log-concavity of the relative density alone.
+\begin{theorem}
+Suppose $b>0$, $\kappa=ab-n>0$, $0<p<q$ and $q>\max(1,p)$. For every $d>0$ there are compactly supported log-affine relative densities $u_R$ with $D_p(u_R\nu\|\nu)=d$ exactly and $D_q(u_R\nu\|\nu)\to\infty$. This includes $p=1$ interpreted by continuity. On the same reference the variance of $\log u$ under $u\,d\nu$ is unbounded over compactly supported log-affine relative densities.
+\end{theorem}
+Here log-affine means affine logarithm on a convex support with density zero outside. These examples meet log-concavity and every weaker negative-power concavity condition on their supports. All moments used below are finite for each individual example.
+\paragraph{Prescribed lower-order divergence.}
+Choose $\gamma$ with $\kappa/q<\gamma<\kappa/\max(1,p)$. For $c$ in a fixed bounded interval put
+\[
+ h_{R,c}=\exp(\gamma R^{-1}\log R\, x_1)\,\mathbf1_{\{|x|\le R,\ x_1\ge c\}},\quad
+ I_s(R,c)=\int h_{R,c}^s\,d\nu,\qquad u_{R,c}=h_{R,c}/I_1(R,c).
+\]
+For $s=1,p$, one has $I_s(R,c)\to m(c)=\nu\{x_1\ge c\}$. Indeed on $|x|\le R^\theta$ the exponential converges uniformly to one for $\theta<1$, and on the remaining annulus the integral is at most $C R^{s\gamma-\theta\kappa}$. Choose $\theta$ sufficiently close to one, using the radial tail bound $\nu(|x|>r)\le Cr^{-\kappa}$. This also gives $\int h_{R,c}\log h_{R,c}\,d\nu\to0$, interpreting $0\log0=0$, since the extra factor on the annulus costs at most $C\log R$. Hence for $p\ne1$, $(\log I_p-p\log I_1)/(p-1)\to-\log m(c)$; the Shannon divergence has the same limit by its normalized integral formula.
+The continuous strictly decreasing halfspace probability ranges from one to zero. Bracket $e^{-d}$ strictly between $m(c_-)$ and $m(c_+)$ for two fixed thresholds $c_-<c_+$. For large $R$ continuity of the divergences in $c$ gives $c_R$ between them with divergence exactly $d$. Throughout this bracket the normalizing constants stay bounded above and away from zero by monotonicity. Choose $0<\delta<1$ with $q\gamma(1-\delta)>\kappa$. The cap $|x|\le R,\ x_1\ge(1-\delta)R$ has $\nu$-mass at least $c_\delta R^{-\kappa}$ by rescaling an interior subball. It lies above every cutoff in the bracket. Thus $I_q(R,c_R)\ge c_\delta R^{q\gamma(1-\delta)-\kappa}\to\infty$. Since $q>1$, this proves the divergence claim and excludes \emph{every} finite comparison function of $D_p$.
+\paragraph{Unbounded relative varentropy.}
+On $|x|\le R,\ x_1\ge0$ put unnormalized weight $e^{k_R x_1/R}$. Choose $k_R>0$ so that its integral over $x_1\ge R/2$ equals its integral over $x_1\le1$ on this support. At $k=0$ the far mass tends to zero and the near mass is bounded below. At $k=(3/2)\kappa\log R$ the far mass tends to infinity using the cap $x_1\ge(3/4)R$, whereas the near mass stays bounded. Continuity gives $0<k_R\le(3/2)\kappa\log R$; the equality of masses also yields $k_R\ge\kappa\log R-O(1)$ since the far mass is at most $C e^{k_R}R^{-\kappa}$. The full normalizing integral stays bounded: on $x_1\le R^{7/8}$ the tilt is uniformly bounded, and on $R^{7/8}<x_1<R/2$ the integral is $O(R^{3\kappa/4-7\kappa/8})$. The far mass equals the bounded near mass by construction. Both the near and far events thus have probability bounded below under the normalized law. The log-density differs by at least $k_R(1/2-1/R)$ between the two events. The identity $\operatorname{Var}Z=\EE(Z-Z')^2/2$ proves a lower bound of order $(\log R)^2$.
+\paragraph{Sharp threshold under positive power concavity.}
+There is in fact an exact order cutoff. Fix $s>0$, $0<p<q$ and $q>1$. Among normalized relative densities with $u^s$ concave on their convex positive supports and $D_p=d>0$, the supremum of $D_q$ is finite if and only if $q<s\kappa$.
+For the upper bound, every such support has $\nu$-probability at least $e^{-d}$: conditional Jensen (or the Shannon inequality relative to $\nu$ conditioned on the support) gives $D_p\ge-\log\nu(\operatorname{supp}_+ u)$ for every $p>0$. A ball of radius $B=B(d)$ therefore contains a measurable subset $A$ of the positive support with Lebesgue volume bounded below in terms of $d$ and $\nu$, since the reference density is bounded. For every positive-support point $x$ set $\lambda=1/(2+|x|)$. The set $(1-\lambda)A+\lambda x$ has uniformly positive Lebesgue volume, lies in the ball of radius $B+1$, and throughout it $u\ge\lambda^{1/s}u(x)$ by concavity. The reference density has a positive minimum on this ball. Integrating and using normalization gives $u(x)\le C_d(2+|x|)^{1/s}$. If $q<s\kappa$ its $q$th power is integrable against $\nu$, uniformly in $u$.
+For $q>s\kappa$ choose $\kappa s/q<\beta<\min(1,\kappa s/\max(1,p))$ and use
+\[
+ h=(1+R^{\beta-1}(x_1-c))^{1/s}\,\mathbf1_{\{|x|\le R,\ x_1\ge c\}} .
+\]
+Its positive $s$th power is affine. For $r=1,p$ the $r$th integral tends to $m(c)$. To see uniform integrability, the estimate $(1+v)^{r/s}\le C(1+v^{r/s})$ and radial integration control the extra tail by a constant times
+$R^{(\beta-1)r/s}(1+R^{(r/s-\kappa)_+}\log R)=o(1)$ for bounded $c$. The logarithmic factor for $p=1$ is handled by using a slightly larger $r>1$ with $\beta r/s<\kappa$. On a fixed positive-volume rescaled cap the $q$th integral grows at least as $R^{\beta q/s-\kappa}$. The threshold bracketing from the first proof gives $D_p=d$ exactly.
+At $q=s\kappa>\max(1,p)$ replace $R^{\beta-1}$ by a small \emph{fixed} $\epsilon>0$. The limiting $1$st and $p$th moments are finite by the strict inequalities on their orders. As $\epsilon\downarrow0$ their divergences tend to $-\log m(c)$ by domination, including the Shannon endpoint. Choose the two thresholds first, then fix $\epsilon$ small enough to preserve the strict bracket. For large $R$ interpolate between the thresholds as before. On the cone $x_1>|x|/2$, outside a fixed ball and below $R$, the unnormalized $q$th integral is bounded below by a constant times $\epsilon^{q/s}\int^R r^{q/s-\kappa-1}dr$, which diverges logarithmically. Normalizations stay bounded throughout the bracket. This proves the critical case and the equivalence.
+\paragraph{Scope and source.}
+\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.1.4, Remark 12, and Section 5.1.5}. For a Gaussian reference the corresponding multiplicative inequality holds under relative log-concavity. For these power-law references, even affine logarithms on convex supports preclude it. Yu also discusses additional geometric hypotheses on relative superlevel profiles and restricted ranges for positive power concavity. The cutoff above decides existence of a finite comparison for positive power concavity. It does not identify the optimal finite comparison function below that cutoff.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

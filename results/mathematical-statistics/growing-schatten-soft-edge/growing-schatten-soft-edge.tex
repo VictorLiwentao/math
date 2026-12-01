@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The bulk-to-edge crossover for growing GUE Schatten norms}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Shuya Yu asks in Section 5.4.6 of her dissertation when the GUE Schatten norm leaves its bulk fluctuation regime as the order grows. We derive its variance crossover from classical high-trace theorems.
+\begin{theorem}
+Let $G$ be standard Gaussian in the Hilbert--Schmidt space of Hermitian $n\times n$ matrices, and $F_p=(\operatorname{tr}|G|^p)^{1/p}$. Let $p=p_n\to\infty$ be real. If $p=o(n^{2/3})$, then
+\[
+ \operatorname{Var} F_p\asymp p\,n^{2/p-1},\qquad
+ (F_p-\EE F_p)/\sqrt{\operatorname{Var}F_p}\Rightarrow N(0,1).
+\]
+If $p/n^{2/3}\to\lambda\in(0,\infty]$, then $n^{1/6}(F_p-2\sqrt n)$ converges in distribution and in its first two moments to
+\[
+ V_\lambda=\frac{2}{\lambda}\log\sum_{\sigma=\pm}\sum_{i\ge1}e^{\lambda A_i^\sigma/2}
+ \quad(\lambda<\infty),\qquad V_\infty=\max(A_1^+,A_1^-).
+\]
+Here $A_i^\pm$ are two independent Airy$_2$ point configurations, ordered from the top. In particular the variance has order $n^{-1/3}$ in these edge regimes.
+\end{theorem}
+\paragraph{Inputs and normalization.}
+Put $r_i=|\lambda_i(G)|/(2\sqrt n)$, $T_s=\sum r_i^s$, $M=\max r_i$. For even $m\to\infty$ with $m=o(n^{2/3})$, the Sinai--Soshnikov high-power theorem gives $\EE T_m\asymp n m^{-3/2}$, and convergence of all centered moments to those of a nondegenerate centered Gaussian. For $m\sim c n^{2/3}$ even, $\sup_n\EE T_m<\infty$ by Soshnikov's Theorem 2 (for varying critical constants sandwich powers on either side of one by two fixed critical exponents). At the two edges, the two point processes in coordinates $2n^{2/3}(r_i-1)$, separated by eigenvalue sign, converge jointly to independent Airy processes and their extreme points converge. These are classical inputs.
+We will use $\sup_n\EE|n^{2/3}(-\log M)_+|^j<\infty$ for each fixed $j$. The Ledoux--Rider lower-edge deviation bound applied to the largest algebraic eigenvalue gives $\PP(M<1-u)\le C\exp(-cn^2u^3)$ for $0<u\le1/2$. On $M<1/2$ use $M\ge R/(2n)$, $R=\|G\|_{HS}\sim\chi_{n^2}$. The moments of $(-\log(R/(2n)))_+$ are uniformly bounded (integrate the chi density, or use its bounded inverse moments for sufficiently large $n$). Cauchy--Schwarz with the exponentially small exceptional probability proves the assertion.
+\paragraph{Transfer from even powers.}
+Choose $m$ even with $|p-m|\le1$. For $h(x)=x^p-x^m$ on $x\ge0$ and $m\ge8$, elementary differentiation gives
+\[
+ |h(x)|\le C m^{-1}(x^{m/2}+x^{2m}),\qquad
+ |h'(x)|\le C (x^{m/2-1}+x^{2m}).
+\]
+Indeed integrate the order derivative $\log(x)x^s$ or $(1+s\log x)x^{s-1}$ between $m$ and $p$; the spare powers on either side of $x=1$ absorb $m|\log x|$. Thus $a=\EE T_p\asymp n p^{-3/2}$ below the crossover. For every fixed $k\ge2$, Gaussian rotation (integrate the derivative along $G\cos u+G'\sin u$ for an independent copy) bounds the centered $L^k$ norm of $\sum h(r_i)$ by $C_k\|\|\nabla\sum h(r_i)\|\|_{L^k}$. The squared gradient is $(4n)^{-1}\sum h'(r_i)^2$ almost everywhere. Jensen's inequality bounds its $k/2$ moment by $C_k n^{-1}\EE\sum (r_i^{k(m/2-1)}+r_i^{2km})$. Each real power is bounded by the sum of the adjacent even powers, so this is $O_k(p^{-3/2})$. The centered real and even traces consequently differ by $o(1)$ in every fixed $L^k$.
+\paragraph{Taking the root below the crossover.}
+Here $a\to\infty$. Write $D=T_p-a$ and $U=p a[(T_p/a)^{1/p}-1]$. On $|D|\le a/2$, Taylor's theorem gives $|U-D|\le C D^2/a$. On $D>a/2$, $0\le U\le D$ by concavity. On $D<-a/2$, the inequality $1-e^{-x}\le x$ gives $|U|\le a[\log a+p(-\log M)_+]$. Since $p=O(n^{2/3})$, the random term in brackets has all moments bounded apart from the deterministic $\log a$. The centered trace moments give $\PP(|D|>a/2)=O_k(a^{-k})$ for every fixed $k$. Cauchy--Schwarz now gives $\|U-D\|_2=o(1)$. Multiplication by $2\sqrt n\,a^{1/p-1}/p$ proves both conclusions, since $p^{-3/p}$ is bounded above and below.
+\paragraph{At the crossover.}
+For $p/n^{2/3}\to\lambda>0$ finite, on every bounded interval of edge coordinates $r_i^p$ converges uniformly to $e^{\lambda A/2}$. Negative coordinates below $-L$ contribute at most $e^{-c_\lambda L}T_{p/2}$, whose expectation is uniformly bounded by the even critical moment estimate. Upper coordinates above $L$ can be discarded with probability tending to zero as $L\to\infty$ by tightness of the largest point. This proves distributional convergence of $T_p$ to the positive finite sum in the theorem, by truncation (the same tail bounds pass to the limit). Since $F_p=2\sqrt n\, e^{(\log T_p)/p}$, the asserted distribution follows. For convergence of moments, the positive part of $p(T_p^{1/p}-1)$ is bounded by $(\log_+ T_p)\max(1,T_p^{1/p})$, which has bounded fourth moment for large $p$ because $\sup\EE T_p<\infty$. The negative part is at most $p(-\log M)_+$. This proves uniform integrability.
+\paragraph{Beyond the crossover.}
+For any fixed $L>0$ and eventually $p\ge q=L n^{2/3}$, one has $2\sqrt n\,M\le F_p\le F_q$. The extreme eigenvalue limit gives the lower law $V_\infty$ and the upper law is $V_L$. On a common Airy realization, $V_L\downarrow V_\infty$ by the sequence norm limit, using finiteness of the exponential sum for one positive $L$. The distribution squeeze at continuity points gives the result. The same bounds give uniform fourth moments for the rescaled variables using the fixed-$L$ estimate for the upper side and the logarithmic bound for the lower side. Each limiting variable has unbounded upper support since it dominates $A_1^+$, and thus strictly positive variance.
+\paragraph{Sources.}
+\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.4.6};
+\href{https://arxiv.org/abs/math-ph/9907013}{A. Soshnikov, \emph{Universality at the edge of the spectrum of Wigner random matrices}, Sections 1--2, including the Sinai--Soshnikov theorem and the two edges};
+\href{https://arxiv.org/abs/0902.3870}{F. Bornemann, asymptotic independence of GUE extremes};
+\href{https://arxiv.org/abs/0912.5040}{M. Ledoux and B. Rider, small deviations for beta ensembles}. The spectral laws and the critical power for traces are due to earlier authors. Here they yield the norm variance and the real-order transition asked for by Yu.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

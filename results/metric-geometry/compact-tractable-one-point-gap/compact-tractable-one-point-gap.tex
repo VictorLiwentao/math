@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Every small-scale magnitude limit occurs on a compact L1 space}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Kali\v{s}nik and Le\v{s}nik ask after Corollary 3.11 of their arXiv v2 whether every nonempty compact tractable subspace of $L_1$ has the one-point property. This asks about scaling one fixed space, whereas Hausdorff continuity allows the finite samples to change their shape.
+\begin{theorem}
+For every real $L>1$ there is a countable compact set $K\subset L_1$, with just one accumulation point, such that $\operatorname{Mag}(tK)<\infty$ at every $t>0$ and
+\[
+ \lim_{t\downarrow0}\operatorname{Mag}(tK)=L.
+\]
+Every individual finite subset has limit one. In particular a compact tractable $L_1$ space can have small-scale magnitude exactly $5/4$.
+\end{theorem}
+\paragraph{Construction.}
+Fix $c=2\sqrt{L-1}>0$. Use a measure space consisting of two disjoint unit intervals $A,B$, plus countably many disjoint private intervals. At level $n$ partition each of $A,B$ into $n$ equal intervals with indicator vectors $a_i,b_j$, suppressing $n$ in this notation. For each $i,j,k\in\{1,\ldots,n\}$ let $p_{ijk}$ indicate a private interval of length $c/n^2$ used nowhere else, including other levels. Take the zero function and at every level the indicators
+\[
+ a_i,\qquad b_j,\qquad a_i+b_j+p_{ijk}.
+\]
+Their $L^1$ norms are at most $2/n+c/n^2$. This gives compactness and the asserted accumulation behavior. A countable disjoint union of intervals defines a standard $\sigma$-finite $L_1$ space and embeds linearly isometrically in $L_1[0,1]$ by rescaling each interval into a disjoint subinterval with the compensating density factor. We do all indicator calculations before this embedding.
+\paragraph{A finite norm interpolation certificate.}
+Treat the original indicators $v$ as points in $H=L^2$. Then $d(v,w)=\|v-w\|_H^2$. With $s_v=\langle v,\mathbf1_A\rangle$, $r_v=\langle v,\mathbf1_B\rangle$, every constructed point satisfies
+\[
+ \|v\|_H^2=s_v+r_v+c s_v r_v .
+\]
+Put $E(v,w)=\exp(2t\langle v,w\rangle)$, with feature vectors $\phi(v)$ (the direct sum of symmetric tensor powers with coefficients $\sqrt{(2t)^j/j!}$). The similarity matrix is $E$ conjugated diagonally by $\exp(-t\|v\|^2)$. Thus a linear functional on the features satisfying $L(\phi(v))=e^{t\|v\|^2}$ gives the upper bound $\operatorname{Mag}(tK)\le\|L\|^2$, by the minimum signed energy formula on each finite subset.
+The vectors $\mathbf1_A,\mathbf1_B$ are orthonormal. Let $P$ denote projection on the private coordinates, and define $\ell_t$ to be constant on each private interval of level $n$, with value
+\[
+ d_{n,t}=\frac{n^2}{c}\big(e^{tc/n^2}-1-tc/n^2\big).
+\]
+This vector is in $L^2$: $d_{n,t}\le C_{c,t}/n^2$ by Taylor's formula and the total length of private intervals at level $n$ is $cn$. For $0<t\le1$ the sharper bound $d_{n,t}\le C_c t^2/n^2$ gives $\|\ell_t\|=O_c(t^2)$. Use the interpolating function on features
+\[
+ h_t(v)=e^{t(s_v+r_v)}
+ \big(1+tc\,s_vr_v+\langle\ell_t,Pv\rangle\big).
+\]
+For a combined point $s_v=r_v=1/n$, the parenthesis is exactly $e^{tc/n^2}$. For a single marker or the origin it is one. Thus $h_t(v)=e^{t\|v\|^2}$ at every site.
+Here are the norm and limiting constant. For two real orthonormal coordinates extended to complex variables $z,w$, an entire function $f(z,w)=\sum f_{ij}z^iw^j$ has squared feature-functional norm $\sum|f_{ij}|^2 i!j!/(2t)^{i+j}$. Equivalently this is $\EE|f(Z/\sqrt{2t},W/\sqrt{2t})|^2$ for independent standard complex Gaussians of density $e^{-|z|^2}/\pi$, by monomial orthogonality. Hence the squared norm of $e^{t(s+r)}(1+tc\,sr)$ is finite for each $t$ and tends to $\EE|1+cZW/2|^2=1+c^2/4$. Dominated convergence follows from the Gaussian density and the at-most-linear real exponent after scaling. The private-coordinate term is a tensor product with squared norm $\|e^{t(s+r)}\|^2\|\ell_t\|^2/(2t)=O_c(t^3)$ near zero, and is orthogonal to the first term. Orthogonal projection extends this certificate to the full feature space. We have proved finite magnitude at every scale and an upper limit of $1+c^2/4$. Every closed ball of $K$ is compact with finite magnitude by monotonicity, proving tractability. Any finite sample occupies finite total measure; subtracting half the indicator of its union puts its indicator vectors on a single sphere of radius $\rho$. Expansion of the exponential Gram matrix then gives $\operatorname{Mag}(tF)\le e^{2t\rho^2}$.
+\paragraph{A signed test surviving arbitrarily small scale.}
+For each level form the vector
+\[
+ W_n=\sum_{i,j}\left[\frac1n\sum_k\phi(a_i+b_j+p_{ijk})-\phi(a_i)-\phi(b_j)+\phi(0)\right].
+\]
+The vector $\phi(0)$ has norm one and is orthogonal to $W_n$, since $\langle\phi(0),\phi(v)\rangle=1$ for every $v$. Feature vectors factor as tensor products over orthogonal summands, by factorization of their inner products. Replacing all private vectors by zero gives a vector of squared norm $n^2(e^{2t/n}-1)^2$: it factors into the two sums of $\phi(a_i)-\phi(0)$ and $\phi(b_j)-\phi(0)$, with distinct summands in each sum orthogonal. The discarded private differences are orthogonal to this vector and pairwise orthogonal for distinct triples, since the private intervals are mutually disjoint. Their total squared norm is $n e^{4t/n}(e^{2tc/n^2}-1)$. Thus $\|W_n\|^2\to4t^2$ for fixed $t$.
+Every interpolating functional has $L(\phi(0))=1$ and
+\[
+ L(W_n)=n^2\left[e^{t(2/n+c/n^2)}-2e^{t/n}+1\right]\longrightarrow t^2+ct .
+\]
+On a finite set the squared norm of the least-norm interpolant is exactly its magnitude, by inverting the similarity matrix after diagonal conjugation. Projecting this interpolant on the two orthogonal tests therefore gives $\operatorname{Mag}(tK)\ge1+L(W_n)^2/\|W_n\|^2$. Let $n\to\infty$ at each fixed $t$ to obtain $\operatorname{Mag}(tK)\ge1+(t+c)^2/4$. Its lower limit agrees with the upper limit calculated above. Exchanging the limits in $n$ and $t$ would lose the gap.
+\paragraph{Sources.}
+\href{https://arxiv.org/abs/2506.21128v2}{S. Kali\v{s}nik and D. Le\v{s}nik, Section 3, question following Corollary 3.11 (first posted 2025)};
+\href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, finite-dimensional $L_1$ theorem};
+\href{https://arxiv.org/abs/2312.14497}{E. Roff and M. Yoshinaga, small-scale limits of finite metric spaces}. The constructed space uses infinitely many finite levels in a single $L_1$ space.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
