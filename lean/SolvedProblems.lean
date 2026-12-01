@@ -264,3 +264,4 @@ public import SolvedProblems.PinchedFlatTorus
 public import SolvedProblems.WetPartTwoCircles
 public import SolvedProblems.PinchedHyperbolicBalls
 public import SolvedProblems.InformationLimitClassification
+public import SolvedProblems.CubeMagnitudeAsymptotic
