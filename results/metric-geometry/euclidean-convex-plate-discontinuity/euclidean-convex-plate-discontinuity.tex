@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A Euclidean convex plate has a magnitude gap under thickening}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Leinster and Meckes ask about continuity of magnitude on compact convex subsets of positive definite normed spaces. Pendyala gave a counterexample with the taxicab norm. We address the usual Euclidean metric, retaining convexity and allowing a dimension drop.
+\begin{theorem}
+Let $K\subset H=\RR^k\times\{0\}$ be a compact convex body of nonempty relative interior, $k\ge4$. The compact convex plates $K_\epsilon=K\times[-\epsilon,\epsilon]$, identifying $K$ with its first $k$ coordinates, converge to $K$ in Hausdorff distance in $\RR^{k+1}$. There is a constant $\delta(K)>0$ such that $\operatorname{Mag}(K_\epsilon)\ge\operatorname{Mag}(K)+\delta(K)$ for every $\epsilon>0$.
+\end{theorem}
+\paragraph{Normal jet of the optimal potential.}
+In ambient dimension $k+1$ the native norm squared is proportional to the Bessel potential norm $H^s$, $s=(k+2)/2$. Magnitude is the minimum squared native norm for a function equal to one on the compact set. Let $u$ be this unique minimizer for $K$, and $g=u|_H$. Among all extensions of $g$ to $\RR^{k+1}$, $u$ has minimum norm, since they all agree on $K$. In tangential frequency $\xi$ and normal frequency $\eta$, least norm with fixed normal integral gives
+\[
+ \widehat u(\xi,\eta)=a(\xi)(1+|\xi|^2+\eta^2)^{-s}
+\]
+for almost every $\xi$. This follows by weighted Cauchy--Schwarz on the normal frequency line, with the normalization $a(\xi)$ fixed by the trace $\widehat g(\xi)$. Because $s>5/2$, the trace of the second normal derivative exists continuously in $H^{s-5/2}(H)$. Taking the ratio of normal integrals, first on smooth tangential traces then by density, gives
+\[
+ \left.\partial_{nn}u\right|_H=-\frac{(1-\Delta_H)g}{2s-3}.
+\]
+Indeed the ratio of $\int\eta^2(A+\eta^2)^{-s}d\eta$ to $\int(A+\eta^2)^{-s}d\eta$ is $A/(2s-3)$ by integrating the derivative of $\eta(A+\eta^2)^{1-s}$. As $g=1$ on the relative interior $U$, this second derivative is the nonzero constant $-1/(2s-3)$ there.
+\paragraph{A fixed distance from all thick-plate competitors.}
+Pick $\phi\in C_c^\infty(U)$ with integral one. The linear functional $T(v)=\langle(\partial_{nn}v)|_H,\phi\rangle$ is bounded in native norm. Every admissible $v$ for any $K_\epsilon$ is identically one on $U\times(-\epsilon,\epsilon)$, hence $T(v)=0$. It follows that $\|v-u\|\ge 1/((2s-3)\|T\|)>0$. Orthogonality of the minimum-norm interpolant $u$ to the subspace of functions vanishing on $K$ gives $\|v\|^2=\|u\|^2+\|v-u\|^2$. Taking the infimum proves the claimed uniform gap.
+\paragraph{Prior results and scope.}
+\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes (2016), Section 5(2)};
+\href{https://arxiv.org/abs/1904.08923}{M. Meckes (2019), discussion preceding Conjecture 10, including previous sphere/shell examples};
+\href{https://arxiv.org/abs/2610.13958}{V. S. Pendyala (2026), Theorem 5.2, convex discontinuity in $\ell_1^3$};
+\href{https://arxiv.org/abs/1507.02502}{J. A. Barcel\'o and A. Carbery, Euclidean variational formula}. This gives the Euclidean version for an entire class of limiting bodies. The argument uses codimension-one Sobolev traces and makes no minimal-dimension claim.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

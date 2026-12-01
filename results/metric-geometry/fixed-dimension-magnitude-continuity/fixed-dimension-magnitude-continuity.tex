@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Magnitude is continuous on fixed-dimensional convex bodies in L1}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Meckes asks whether magnitude is Hausdorff-continuous on the $d$-dimensional compact convex bodies in $L_1$, allowing their affine spans to change. Continuity inside a fixed $d$-dimensional span was known. We prove the varying-span statement for every finite $d$.
+\begin{theorem}
+Let $K_j,K$ be nonempty compact convex subsets of a real $L_1$ space, all of affine dimension $d$. If $d_H(K_j,K)\to0$, then $\operatorname{Mag}(K_j)\to\operatorname{Mag}(K)$.
+\end{theorem}
+The one-point case is immediate. For $d\ge1$ choose an affine basis $b_0,\ldots,b_d$ in $K$ and approximations $b_{ij}\to b_i$ in $K_j$. Identify the affine spans with $\RR^d$ using those bases. The coordinate norms $N_j(x)=\|\sum_i x_i(b_{ij}-b_{0j})\|_1$ converge uniformly on the Euclidean unit sphere to $N(x)$, and are uniformly equivalent to Euclidean norm for large $j$. Thus the approximating bases really are bases. The coordinate bodies $C_j$ converge to $C$ in ordinary Hausdorff distance: the coordinates of all points stay uniformly bounded, and the affine maps into $L_1$ converge uniformly on bounded sets with uniformly Lipschitz inverses on their images. Translate the common coordinate origin so that $0\in\operatorname{int} C$.
+\paragraph{Uniform Fourier bound as the span moves.}
+Let $p_j$ be the probability density with characteristic function $e^{-N_j(x)}$, with the analogous notation $p$ for the limiting norm. Uniform norm equivalence and Fourier inversion give uniform convergence $p_j\to p$ and a uniform upper bound. We show that for all sufficiently large $j$,
+\[
+ p_j(\xi)\ge c(1+|\xi|)^{-2d},\qquad p(\xi)\ge c(1+|\xi|)^{-2d}.
+\]
+Write $V_j=(b_{1j}-b_{0j},\ldots,b_{dj}-b_{0j})$ as a vector of integrable functions on the underlying measure space. Pushing forward $|V_j|\,d\lambda$ along its unit direction, then symmetrizing, gives a finite spherical measure $\sigma_j$ with $N_j(x)=\int|x\cdot s|\,d\sigma_j(s)$. The analogous limit measure $\sigma$ has spanning support, since $N$ is a norm. Also $\sigma_j\to\sigma$ weakly: for any continuous spherical test the integrand is a continuous homogeneous function of $V_j$ bounded by a constant times $|V_j|$, and $V_j\to V$ in $L^1$ (or extract an a.e.\ convergent subsequence dominated by one integrable function from each subsequence).
+Choose $d$ disjoint symmetric pairs of caps of positive limiting mass around independent directions, small enough that matrices with one unit column from each cap pair have uniformly bounded inverse. Each pair has mass bounded below for all large $j$, by the open-set inequality. The symmetric stable law in question has L\'evy measure, in jump coordinates $rs$, equal to $c_0|r|^{-2}\,dr\,d\sigma_j(s)$, by $\int(1-\cos(ar))|r|^{-2}dr=\mathrm{const}\,|a|$. In each pair of caps split off an independent compound Poisson law with finite intensity $c_0(1+|r|)^{-2}dr\,d\sigma_j(s)$. This is a submeasure of the L\'evy measure. With probability bounded uniformly below, each of these $d$ Poisson processes makes exactly one jump. Conditional on directions, their sum is the image of $d$ independent variables of density proportional to $(1+|r|)^{-2}$ under a uniformly well-conditioned matrix. The change of variables bounds its density below by $c(1+|\xi|)^{-2d}$. The remaining independent symmetric noise puts uniformly positive probability in a fixed ball: jumps of length greater than one have uniformly bounded total intensity and the independent compensated jumps of length at most one have uniformly bounded second moment, by direct integration against the remaining measure. Convolution therefore preserves the lower bound up to a fixed constant. Continuity of the densities gives the pointwise assertion, including the limit law.
+\paragraph{Smooth competitors for the upper bound.}
+The translation-invariant reproducing-kernel Hilbert space for $e^{-N_j(x-y)}$ has norm squared $c_d\int|\widehat u|^2/p_j$, with the same Fourier convention for all $j$. For each smooth compactly supported $u$ this norm converges to its counterpart for $N$, by the lower bound and dominated convergence. The bound also makes the limiting native norm at most a constant times $\|u\|_{H^d}$. Its elements lie in $L^2$ since $p$ is bounded. Magnitude equals the minimum squared native norm of a function equal to one on the set.
+Choose $\delta>0$ and a minimum-norm potential for $(1+\delta)C$ in the limiting norm. Mollify it with a nonnegative smooth probability kernel of sufficiently small compact support. Convolution has native norm at most one as an operator, yields a function in $H^d$ by Fourier decay of the mollifier, and preserves the value one on a neighborhood of $C$. Multiplying by a smooth cutoff equal to one on a ball of radius $R$ gives compactly supported smooth functions converging in $H^d$ as $R\to\infty$, hence also in native norm. Consequently fixed smooth competitors equal to one on a neighborhood of $C$ have squared norms arbitrarily close from above to $\operatorname{Mag}_N((1+\delta)C)$ or smaller. They are admissible on all sufficiently late $C_j$. By the preceding convergence of their norms,
+\[
+ \limsup_j\operatorname{Mag}_{N_j}(C_j)\le \operatorname{Mag}_N((1+\delta)C).
+\]
+Let $\delta\downarrow0$ and apply fixed-span continuity for convex bodies (Leinster--Meckes, Theorem 4.15). The reverse inequality follows directly by approximating each fixed finite subset of $K$ in $K_j$, using continuity of its invertible similarity matrix and the supremum formula for magnitude. This proves the theorem.
+\paragraph{Sources and scope.}
+\href{https://arxiv.org/abs/1904.08923}{M. Meckes (2019), second bullet immediately before Conjecture 10};
+\href{https://arxiv.org/abs/1606.00095}{Leinster and Meckes, Theorems 3.5 and 4.15};
+\href{https://arxiv.org/abs/2610.13958}{V. S. Pendyala, Theorems 5.2 and 5.7}. Pendyala disproved the stronger Lipschitz continuity proposal for general spaces and produced a convex example dropping dimension. Fixed affine dimension in $L_1$ is the separate question identified explicitly by Meckes.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

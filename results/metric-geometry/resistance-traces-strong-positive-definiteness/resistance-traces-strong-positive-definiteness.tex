@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Resistance forms and finite traces of strong positive definiteness}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Devriendt asks for an infinite-space counterpart of strong positive definiteness. We take compatibility with taking all finite samples as the criterion and characterize it by a resistance form together with a probability measure. This answers a question about definitions; the finite graph and circumcenter characterizations are Devriendt's.
+\begin{theorem}
+Let $X$ be a compact metric space whose kernel $k(x,y)=e^{-d(x,y)}$ is strictly positive definite on finite samples, and let $H$ be its real reproducing-kernel Hilbert space. For finite nonempty $F$, put $Z_F=(k(x,y))_{x,y\in F}$, $w_F=Z_F^{-1}\mathbf1$, $M_F=\mathbf1^Tw_F$, and
+\[
+ L_F=Z_F^{-1}-w_Fw_F^T/M_F.
+\]
+All $w_F$ are nonnegative and all off-diagonals of $L_F$ are nonpositive if and only if the following properties hold. (i) $\mathbf1\in H$ and the form
+$\mathcal E(f)=\inf_{a\in\RR}\|f-a\mathbf1\|_H^2$ is a resistance form on $H$. (ii) There is a probability $\pi$ on $X$ with $\int f\,d\pi=\langle f,\mathbf1\rangle_H/\|\mathbf1\|_H^2$ for $f\in H$. The effective resistance is $2(1-e^{-d(x,y)})$.
+\end{theorem}
+For a finite $F$ let $h_i^F$ denote the minimum-$\mathcal E$ interpolant with value one at $i$ and zero at all other sites of $F$. In the class in the theorem, the strict extension of Devriendt's definition is precisely
+\[
+ \int h_i^F d\pi>0,\qquad \mathcal E(h_i^F,h_j^F)<0\quad(i\ne j)
+\]
+for every finite sample (the integral condition applies to each $i$). Thus a compact example has two intrinsic objects, the law and the energy, with the finite curvatures and conductances recovered by testing harmonic interpolants. The finite-sample definition itself applies to arbitrary metric spaces.
+\paragraph{From samples to a compact form.}
+Assume the sample inequalities. For $x\in F$, $1=\sum_{y\in F}k(x,y)w_F(y)\ge e^{-\operatorname{diam}X}M_F$. Along a finite increasing dense exhaustion, the minimum-$H$-norm interpolants to the constant one on $F$ therefore have bounded squared norms $M_F$. A weak limit equals one on the dense union, hence everywhere by continuity of kernel-space functions. Write $M=\|\mathbf1\|_H^2$. Along the exhaustion these interpolants are orthogonal projections of $\mathbf1$ onto increasing spans of kernel sections, converging strongly, so $M_F\to M$. The probabilities $\sum_i w_F(i)\delta_i/M_F$ have a weak limit along a subsequence. Pairing with any $f\in H$ gives the required formula for $\pi$ by the projection identity.
+For any finite data vector $b$, minimizing the native norm squared with these data gives $b^T Z_F^{-1}b$. Minimizing also over a constant gives the trace energy $b^TL_F b$. Off-diagonal signs and zero row sums identify it with $\sum_{i<j}(-L_{ij})(b_i-b_j)^2$. For $f\in H$ these trace energies increase along the exhaustion to $\mathcal E(f)$: the trace is a lower bound, and the explicit formula
+$\|P_F f\|^2-\langle P_F f,P_F\mathbf1\rangle^2/M_F$ tends to the asserted value by strong convergence of both projections.
+For any 1-Lipschitz scalar contraction $T$ each finite trace energy of $T\circ f$ is at most the corresponding one for $f$. Its minimum native squared interpolation norm is its trace energy plus $M_F[(w_F^Tb)/M_F]^2$ with $b=(T\circ f)|_F$, which is uniformly bounded because the normalized weights are probabilities and $T\circ f$ is bounded. A weak limit gives $T\circ f\in H$; the limit of traces gives $\mathcal E(T\circ f)\le\mathcal E(f)$. This proves the Markov property. The other resistance-form axioms follow directly: constants are the kernel, the Hilbert quotient is complete, and all finite data are interpolable. The resistance supremum for a point difference is the squared norm of $k_x-k_y$, since it is orthogonal to constants, namely $2(1-k(x,y))$. In particular the induced topology is the given topology. The probability is unique: the contraction property gives $|f|\in H$, hence $H$ is a vector lattice containing constants and separating points. The lattice Stone--Weierstrass theorem gives uniform density in $C(X)$.
+\paragraph{Recovering signs and the strict tests.}
+Conversely, assume (i) and (ii). For finite data $b$ the minimum-energy extension is
+$h_b=c+\sum_{i\in F}\alpha_i k_i$, where $c=w_F^Tb/M_F$ and $\alpha=Z_F^{-1}(b-c\mathbf1)$ has zero sum. This follows by minimizing first the native norm for fixed $c$, then over $c$; the prescribed values remove the constant ambiguity. Its trace energy is $b^TL_F b$. Clipping a harmonic interpolant to $[0,1]$ preserves boundary data in $[0,1]$ and cannot raise energy, so uniqueness gives $0\le h_i^F\le1$. The representation and $\langle k_i,\mathbf1\rangle=1$ give $\int h_b\,d\pi=c$, hence $w_F(i)/M_F=\int h_i^F d\pi\ge0$. For distinct sites the trace energy of data $e_i-\varepsilon e_j$ dominates that of $e_i$ by clipping to $[0,1]$. Expanding and letting $\varepsilon\downarrow0$ gives $L_F(i,j)\le0$. Polarization gives $\mathcal E(h_i^F,h_j^F)=L_F(i,j)$, proving the strict tests. In particular full support of $\pi$ guarantees strict positivity of every sampled weight.
+\paragraph{Example and precedents.}
+Every compact subset of the real line has the strict property. For an ordered finite sample with consecutive correlations $\rho_i=e^{-(x_{i+1}-x_i)}$, the native quadratic form is $b_1^2+\sum_i(b_{i+1}-\rho_i b_i)^2/(1-\rho_i^2)$ by direct triangular factorization. Thus off-diagonal precision entries are nonpositive, and row sums are strictly positive: the two endpoints have $1/(1+\rho)$ and an interior site has $1/(1+\rho_{i-1})+1/(1+\rho_i)-1>0$. Centering subtracts a strictly positive entry everywhere off the diagonal. The singleton is immediate.
+\href{https://arxiv.org/abs/2510.14684v3}{K. Devriendt, Definition 5.1, Question 5.2 and Propositions 5.3--5.4};
+\href{https://www-an.acs.i.kyoto-u.ac.jp/~kigami/vdrfmemo.pdf}{J. Kigami, Resistance forms, quasisymmetric maps and heat kernel estimates}. Devriendt's finite conductance convention is $c_{ij}=-2L_F(i,j)$. This is a trace-compatible answer to his open-ended question; different infinite-space axioms are possible.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

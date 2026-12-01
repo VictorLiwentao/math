@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The sharp radius for noncentral sections in arbitrary codimension}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Problem.} In Section 5.3 of her 2026 dissertation, Shuya Yu asks how far from the origin a multidimensional even isotropic log-concave density retains a uniform lower bound. This controls noncentral sections in arbitrary codimension. The one-dimensional endpoint is $\sqrt3$. We obtain that same closed radius simultaneously in all dimensions.
+\begin{theorem}
+Let $f$ be the upper semicontinuous representative of an even log-concave probability density of covariance $I$ on $\RR^d$. Put $a_d=\sqrt{(d+1)(d+2)}$. Then
+\[
+  f(x)\ge e^{-a_d} f(0)\quad(\|x\|_2\le\sqrt3).
+\]
+In particular $f(x)^{1/d}\ge e^{-\sqrt6}/\sqrt{2\pi e}$ throughout this ball. The radius cannot be enlarged, even allowing the lower bound to depend on dimension.
+\end{theorem}
+\paragraph{The layer variable.}
+Set $V=-\log(f/f(0))$ and $K_s=\{V\le s\}$ for $s>0$. These are symmetric compact convex bodies. By layer cake one can sample $X\sim f$ by first drawing $S$ with density $f(0)e^{-s}|K_s|$ and then sampling uniformly in $K_S$. The ratio of the density of $S$ to that of $G\sim\mathrm{Gamma}(d+1,1)$ is proportional to $|K_s|/s^d$. It is nonincreasing: $K_s/s\subseteq K_r/r$ for $s\ge r>0$, by convexity and $V(0)=0$. Thus $S$ is stochastically dominated by $G$ (the two densities cross at most once, from above to below). In particular $\|S\|_2\le a_d$.
+\paragraph{Bounding all directions at one deterministic level.}
+Fix a unit vector $u$ and write $h(s)=\max_{x\in K_s}\langle x,u\rangle$. It is nonnegative, nondecreasing and concave, by Minkowski interpolation of convex sublevel sets. A supporting line from above at $s=a_d$ has the form $A+Bs$ with $A,B\ge0$: monotonicity gives the slope sign and letting $s\downarrow0$ gives the intercept sign. It follows that
+\[
+ \|h(S)\|_2\le A+B\|S\|_2\le A+Ba_d=h(a_d).
+\]
+Conditional on $S=s$, $\langle X,u\rangle$ is symmetric unimodal on $[-h(s),h(s)]$. This follows by slicing the uniform convex body, with the interval case immediate. Any such density is a mixture of uniform densities on symmetric subintervals by layer cake. Its second moment is at most $h(s)^2/3$. Therefore
+\[
+ 1=\EE\langle X,u\rangle^2\le \tfrac13\EE h(S)^2\le h(a_d)^2/3.
+\]
+Every supporting halfspace of $K_{a_d}$ contains the closed radius-$\sqrt3$ ball. This proves the density bound. Finally $-\log f(0)\le h(X)\le(d/2)\log(2\pi e)$ by maximum entropy at fixed covariance, and $a_d/d\le\sqrt6$.
+\paragraph{Sections and optimality.}
+For a volume-one symmetric isotropic body $K\subset\RR^n$ with covariance $L_K^2 I$, the projection of the uniform law on $K/L_K$ onto a $d$-plane $F$ has density $f(y)=L_K^d\,\operatorname{vol}_{n-d}(K\cap(F^\perp+L_K y))$ with its natural upper semicontinuous section values. The theorem bounds the $d$th root of this section volume below by $e^{-\sqrt6}/(L_K\sqrt{2\pi e})$ at all translations of norm at most $\sqrt3L_K$. The cube uniform on $[-\sqrt3,\sqrt3]^d$ is isotropic and gives zero density just past $\sqrt3 e_1$. Products with further cubes give the same obstruction for actual positive-dimensional sections. The absolute density constant above need not be sharp.
+\paragraph{Sources.} \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Shuya Yu, dissertation (2026), Theorem 2.1.2 (Paouris--Yu) and Section 5.3, especially (5.3.3)}. Melbourne, Tkocz and Wyczesany proved the sharp-radius hyperplane result; \href{https://arxiv.org/abs/2606.26318}{Jakimiuk, Murawski and Nayar} study sharp constants for hyperplanes. The claim here is the closed endpoint and a uniform positive constant for arbitrary codimension.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

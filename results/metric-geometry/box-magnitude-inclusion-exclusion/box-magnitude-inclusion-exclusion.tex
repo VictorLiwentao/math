@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Two boxes disprove asymptotic inclusion-exclusion for magnitude}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Leinster and Meckes, Section 5(5), ask whether magnitude satisfies asymptotic inclusion--exclusion on compact convex Euclidean sets with convex union. We disprove this by calculating the face term for rectangular boxes. Throughout, $|tK|$ denotes the magnitude of $K$ with distances multiplied by $t$.
+\begin{theorem}
+In $\RR^5$ let $A=[-1,0]\times[0,1]^4$ and $B=[0,1]\times[0,1]^4$. Then
+\[
+ |t(A\cup B)|+|t(A\cap B)|-|tA|-|tB|
+ =-\frac{t^4}{96\pi^2}+o(t^4).
+\]
+\end{theorem}
+\paragraph{Magnitude of a box to two orders.}
+For any fixed axis-parallel box $Q$ of positive volume in $\RR^5$,
+\[
+ 64\pi^2 |tQ|=t^5\operatorname{vol}_5Q+
+  3t^4\operatorname{area}(\partial Q)+O_Q(t^3).
+\]
+The variational formula of Meckes and Barcel\'o--Carbery identifies the left side with the infimum over $u\in H^3(\RR^5)$, equal to one on $tQ$, of
+\[
+ E(u)=\sum_{j=0}^3\binom{3}{j}\int_{\RR^5}|D^j u|^2 .
+\]
+Here the squared derivative norm sums over ordered indices, including all mixed derivatives, so the Fourier multiplier is $(1+|\xi|^2)^3$. The constant is $5!\omega_5=64\pi^2$, where $\omega_j$ is the unit ball volume.
+On a half-line let $v(x)=e^{-x}(1+x+x^2/2)$ for $x\ge0$. Among $H^3$ functions with traces $(v,v',v'')(0)=(1,0,0)$ it uniquely minimizes
+$J(v)=\int_0^\infty(v^2+3(v')^2+3(v'')^2+(v''')^2)$. Indeed $(1-\partial_x^2)^3v=0$, and integration by parts first against smooth compactly supported variations with zero traces, then by density, proves orthogonality. Direct integration using $\int_0^\infty x^k e^{-2x}dx=k!/2^{k+1}$ gives $J(v)=3$.
+Partition the exterior into strata according to which coordinates are outside their closed intervals. The five-dimensional interior contributes exactly its volume. On each stratum with one outside coordinate (one open face slab), discard every derivative except pure normal derivatives. By Sobolev slicing, for almost every base point in the face the resulting line restriction is $H^3$ and is constant on the interior side, so its three traces at the face are $(1,0,0)$. Thus the exterior slab costs at least three times the area of the face. The slabs are disjoint, giving the required lower bound.
+For the upper bound take a product over coordinates of the one-dimensional profile equal to one on its interval and to $v$ of the distance on both exterior half-lines. Matching through order two gives an $H^3$ function. It attains the preceding costs on the interior and all open face slabs. If two or more coordinates are exterior, integration in those coordinates gives finite constants independent of $t$, since the profiles and their derivatives have exponential tails. The remaining at most three interval lengths contribute $O_Q(t^3)$ for $t\ge1$. This proves the box estimate including the edges.
+\paragraph{The common face.}
+The intersection is intrinsically a Euclidean four-cube. By the leading volume theorem for magnitude, $|t(A\cap B)|=t^4/(4!\omega_4)+o(t^4)=t^4/(12\pi^2)+o(t^4)$. The box volumes cancel and the boundary area of the union loses two copies of the unit face. The net coefficient is $1/(12\pi^2)-6/(64\pi^2)=-1/(96\pi^2)$. This one convex cut disproves the universal limit.
+\paragraph{Sources and distinction from prior results.}
+\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Section 5(5), Theorem 4.14};
+\href{https://arxiv.org/abs/1507.02502}{J. A. Barcel\'o and A. Carbery, variational formula};
+\href{https://arxiv.org/abs/1706.06839}{H. Gimperlein and M. Goffeng, Theorem 2 and Remark 3}. Their smooth-domain face coefficient agrees with ours. Their asymptotic inclusion--exclusion result assumes a smooth full-dimensional intersection. The boxes have a lower-dimensional intersection, explicitly allowed in the question. Earlier failures of the proposed intrinsic-volume formula for individual bodies do not by themselves disprove this limit.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

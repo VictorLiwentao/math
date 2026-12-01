@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A connected Euclidean set with singular uniform and Hausdorff measures}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} When the normalized Hausdorff measure and the large-scale uniform measure of Leinster and Roff both exist on a compact metric space, how are they related? We construct a path-connected compact Euclidean example on which they are mutually singular.
+\begin{theorem}
+There exists a path-connected compact $X\subset\RR^3$ with $0<\mathcal H^2(X)<\infty$ whose Leinster--Roff uniform measure is one point mass. Its normalized Hausdorff measure is ordinary area on a unit square.
+\end{theorem}
+Take $Q=[0,1]^2\times\{0\}$ and, for each $k\ge1$, let $G_k=2^{-k}\mathbb Z^3\cap[0,2^{-k/4}]^3$. Attach all line segments from the origin to each point of $G_k$ and take the union with $Q$. This union is compact because the successive finite stars shrink to the origin. It is path-connected, and the countable collection of segments adds zero two-dimensional Hausdorff measure. Its Hausdorff dimension is two by countable stability.
+For a probability $\mu$ set $E_t(\mu)=\iint e^{-t|x-y|}d\mu(x)d\mu(y)$. By Leinster--Roff, maximizing diversity is equivalent to minimizing $E_t$. A minimizer exists by compactness. It is unique, since the Fourier transform of the Euclidean exponential is strictly positive, giving positive energy for every nonzero finite signed measure. The uniform measure is the weak limit of these minimizers as $t\to\infty$, when it exists.
+When $2^k\le t<2^{k+1}$ the uniform probability on $G_k$ has energy at most $C/|G_k|$, since for each site its unnormalized row sum is at most $\sum_{z\in\mathbb Z^3}e^{-|z|}<\infty$. There are at least $2^{9k/4}$ sites, so the minimum is $O(t^{-9/4})$.
+Fix $\epsilon>0$. The portion outside the open $\epsilon$-ball is contained in the square and finitely many segments. It can be partitioned into at most $C_\epsilon t^2$ Borel sets of diameter $\le1/t$ for $t\ge1$ by subdividing the square and the segments and assigning overlaps once. If its minimizing mass is $b$, positivity of all cross terms, the bound $e^{-1}$ inside each set, and Cauchy--Schwarz give $E_t\ge e^{-1} b^2/(C_\epsilon t^2)$. Hence $b=O_\epsilon(t^{-1/8})$. Concentration in every neighborhood of the origin proves weak convergence to $\delta_0$. That point has area zero.
+\paragraph{Source.}
+\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Theorem 9.9 and Section 10(3)}. Their positive ambient volume theorem yields normalized Lebesgue measure; they also give a countable example with limit $\delta_0$ in which the Hausdorff probability is undefined. Here both canonical probabilities exist, and their supports and mass allocations differ even on a connected Euclidean set.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

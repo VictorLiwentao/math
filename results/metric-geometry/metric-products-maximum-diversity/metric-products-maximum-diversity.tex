@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Maximum diversity is not multiplicative on metric products}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Leinster and Roff ask how maximum diversity behaves on metric products. Write $D(X)=1/\min_p p^T Zp$, with $Z_{ij}=e^{-d(i,j)}$ and the minimum over probability vectors. This equals their order-independent maximum by their maximum diversity theorem. The sum metric on a product gives $Z_{X\times Y}=Z_X\otimes Z_Y$, so independent optimizing laws always give $D(X\times Y)\ge D(X)D(Y)$.
+\begin{theorem}
+There exists a finite, two-distance metric space $X$ with $D(X^2)>D(X)^2$. The ratios $D(X^{2k})/D(X)^{2k}$ grow at least exponentially in $k$.
+\end{theorem}
+\paragraph{Encoding graphs by genuine distances.}
+For a finite simple graph $G$, make $m\ge3$ copies of every vertex, set $q=1/(m-1)$ and $r=-\log q$. Points over different adjacent vertices have distance $r$, and every other pair of distinct points has distance $2r$. The triangle inequality follows from the two nonzero distances. For prescribed group totals $p_i$, spreading each total uniformly over its copies minimizes the energy: the excess from nonuniform weights $w_{ia}$ is exactly $(1-q^2)\sum_{ia}(w_{ia}-p_i/m)^2$. The averaged diagonal within a group is $q^2+(1-q^2)/m=q$. Thus the effective kernel is
+\[
+ T=q^2\mathbf1\mathbf1^T+(q-q^2)(I+A_G),
+\]
+with adjacency matrix $A_G$. The Motzkin--Straus identity gives $\min_p p^T(I+A_G)p=1/\alpha(G)$, where $\alpha(G)$ is the largest independent-set size. Indeed for adjacent vertices the energy is affine under transfer of mass between the two with their total fixed, so one can successively eliminate one endpoint without increasing it. On an independent set the minimal squared norm is reciprocal cardinality. Hence $D(X)^{-1}=q[q+(1-q)/\alpha(G)]$.
+\paragraph{The pentagon code.}
+Take $G=C_5$, with cyclic labels and $\alpha=2$. In $X^2$, choose a uniform label pair $(i,2i)$ modulo five and, given the labels, choose uniform independent copies in each coordinate. Energy uses $T\otimes T$: equal label pairs contribute $q^2$, whereas any two distinct codewords differ by an edge in one coordinate and by a nonedge in the other, giving $q^3$. The trial energy is $q^2(1+4q)/5$, compared to the optimal independent energy $q^2(1+q)^2/4$. The first is strictly smaller when $(1-q)(1-5q)>0$. For instance $m=9$ gives $q=1/8$, $D(X)=128/9$ and $D(X^2)\ge640/3$ (equivalently $1/[q^2(1+4q)/5]$). The improvement in ratio is $135/128>1$. Repeating the correlated trial independently on blocks of two proves the exponential statement.
+\paragraph{Sources and attribution.}
+\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Section 10(1)};
+\href{https://golem.ph.utexas.edu/category/2013/08/the_shannon_capacity_of_a_grap_1.html}{T. Leinster (2013), graph Shannon capacity and diversity};
+\href{https://doi.org/10.1109/TIT.1979.1055985}{L. Lov\'asz, pentagon capacity}. The five-word code and its coding-theoretic interpretation are classical. The construction realizes its strict gain for exponential kernels of actual finite metric spaces. It addresses multiplicativity, one aspect of the authors' broader products question.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

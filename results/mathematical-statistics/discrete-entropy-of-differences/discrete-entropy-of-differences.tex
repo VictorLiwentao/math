@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A sharp one-bit bound for differences of log-concave integers}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} For independent copies $X,X'$ of an integer-valued log-concave law, Han, Zhan, Zhou and Zhu ask whether $H(X-X')-H(X)\le\log2$. We prove a majorization that yields this inequality at every entropy order.
+\begin{theorem}
+Let $p$ be a log-concave probability mass on a consecutive interval of integers (finite or infinite). The law of $D=X-X'$ majorizes the probability vector in which each $p_i/2$ occurs twice. Consequently $H_\alpha(D)\le H_\alpha(X)+\log2$ for every R\'enyi order $0\le\alpha\le\infty$, including Shannon entropy. The additive constant is sharp at every order.
+\end{theorem}
+Majorization means that every sum of the $k$ largest entries is at least the corresponding sum for the comparison vector. Write $Q_X(m)$ for the sum of the $m$ largest masses, with $Q_X(0)=0$. Unimodality ensures this is the largest probability of a consecutive block of $m$ sites.
+\paragraph{A shift as a binary experiment.}
+Fix an integer $m\ge1$. Compare a sample from $P=\mathcal L(X)$ to one from $Q=\mathcal L(X-m)$. Larger observations favor $P$: the ratio $p_i/p_{i+m}$ is nondecreasing by log-concavity, with the usual conventions at the support ends. The curve for threshold tests (horizontal axis: probability under $Q$ of declaring $P$; vertical axis: the same probability under $P$) is concave. Indeed its successive segment slopes are the likelihood ratios in decreasing order, with randomization to split ties. Its greatest vertical distance above the diagonal is $Q_X(m)$: the excess at an integer threshold is exactly the probability of the length-$m$ block between the thresholds for $X$ and $X-m$. This also follows for unbounded supports by limits.
+If a concave curve from $(0,0)$ to $(1,1)$ has greatest vertical excess $v$, the chords joining the endpoints to a point of greatest excess enclose area $(1+v)/2$ below them. Vertical boundary segments are permitted. Thus $2\,\mathrm{AUC}-1\ge Q_X(m)$. The area is $\PP(X>X'-m)+\frac12\PP(X=X'-m)$ by integrating threshold tests and splitting ties uniformly. By symmetry of $D$,
+\[
+ 2\,\mathrm{AUC}-1=\PP(-m<D\le m).
+\]
+Indeed this equals $1-2\PP(D>m)-\PP(D=m)$. The interval in the display contains $2m$ integers. The $2m$ largest masses of $D$ therefore sum to at least $Q_X(m)$, the corresponding sum for the doubled vector. No assertion about the ordering of the difference masses is needed. At odd indices use concavity of cumulative decreasingly ordered masses and linear interpolation between the adjacent even indices for the doubled vector. This proves majorization.
+\paragraph{Entropy and sharpness.}
+Schur concavity of R\'enyi and Shannon entropy gives the bounds. For infinite support this follows equally from the integral characterization of majorization by $\sum_i(p_i-b)_+$ and truncation of the concave or convex entropy integrands. Log-concave integer masses have exponential tails whenever their support is infinite; Shannon and every strictly positive order are finite. At order zero the assertion uses the extended support-size convention. For $p_i=(1-r)r^i$, $i\ge0$, the difference has mass $(1-r)r^{|j|}/(1+r)$. The entropy difference at Shannon order is $\log(1+r)-r\log r/(1+r)$, tending to $\log2$ as $r\uparrow1$. At finite positive orders other than one, taking the power sums of these two geometric mass functions gives a difference of $[\log(1+r^\alpha)-\alpha\log(1+r)]/(1-\alpha)$, with the same limit. At order infinity the gain is $\log(1+r)$. At order zero use the uniform law on a long finite interval, whose difference has $2n-1$ sites from an interval of $n$ sites.
+\paragraph{Continuous consequence.}
+For a log-concave density on the line the same threshold experiment with a real shift $s>0$ has no ties. It gives
+\[
+ \PP(|X-X'|\le s)\ge\sup_a \PP(a\le X\le a+s).
+\]
+The right side is the mass of the $s$ highest-density units of length, by interval superlevel sets. Hence the difference density majorizes the density formed by placing half the decreasing rearrangement of $f$ on each half-line, using $f^\downarrow(|x|)/2$. Its entropy is $h_\alpha(X)+\log2$. One-sided exponential inputs attain equality for all orders, including $0<\alpha<1$. This also follows by tensorization for products of independent one-dimensional laws at every positive order. The arbitrary dependent higher-dimensional problem below order one is separate.
+\paragraph{Sources.}
+\href{https://arxiv.org/abs/2610.15716}{Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-B, equation (63), and VIII-A, crediting Jiange Li for proposing the discrete problem};
+\href{https://arxiv.org/abs/2510.09206}{Fu and Li, positive sums and monotone discrete min-entropy}. Han et al.\ give the geometric example and the continuous all-dimensional inequality for orders at least one. \href{https://arxiv.org/abs/2005.10930}{J. Melbourne and T. Tkocz (2020), Theorem 6.2 and equation (56)}, already gave an order-dependent bound for unrestricted log-concave masses, including one nat at Shannon order, sharp estimates at orders two and infinity, and the geometric sharpness limit. Melbourne and Palafox-Castillo treated monotone masses at orders at least two. The present proof uses the classical area interpretation of the monotone likelihood-ratio test.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Two unique uniform measures give different weights to a square}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\paragraph{Question.} Leinster and Roff ask how their uniform probability compares with the uniform measures of Ostrovsky and Sirota. The former minimizes similarity energy at increasing scale; the latter takes weak limits of counting probabilities on minimum-cardinality nets of shrinking radius. We give a compact space on which both limits are unique, with different exact masses.
+\begin{theorem}
+Let $X=A\sqcup B$, where $A$ and $B$ are unit squares with, respectively, Euclidean and supremum distance. Set every cross-distance to $3$. Both uniform measures are ordinary normalized area within each component. Their probabilities on $A$ are respectively
+\[
+ \frac{4}{4+\pi}\quad\hbox{and}\quad\frac{8}{8+3\sqrt3}.
+\]
+\end{theorem}
+The chosen cross-distance defines a metric since each component has diameter below six.
+\paragraph{Energy minimization.}
+Write $D_t(R)=1/\min_\mu\iint e^{-td(x,y)}d\mu(x)d\mu(y)$ for a rectangle in one component. For positive-area rectangles of area $a$,
+\[
+ t^{-2}D_t(R)\longrightarrow a/I,\qquad
+ I=\int_{\RR^2}e^{-\|x\|}dx=
+ \begin{cases}2\pi&\text{Euclidean},\\8&\text{supremum}.\end{cases}
+\]
+The uniform area probability is a trial law of energy at most $I/(a t^2)$ by extending one integration to the plane. Conversely $D_t(R)$ is at most magnitude (minimize energy also over signed masses); its leading coefficient is $a/I$ by Leinster--Meckes, Theorem 4.14. The latter applies in both norms: the supremum norm in the plane is isometric to $\ell_1^2$ by $(x,y)\mapsto((x+y)/2,(x-y)/2)$. Both kernels are strictly positive on nonzero signed measures, by their positive Euclidean or product Cauchy Fourier densities; thus each component has a unique minimizing probability at each positive scale.
+These minimizers converge weakly to area. Partition the square into $l^2$ equal rectangles, assigning the grid boundaries to one neighbor. If the corresponding masses are $p_i$, dropping nonnegative cross terms bounds the energy below by $\sum p_i^2/D_t(\overline R_i)$. Multiplication by $t^2$ and the rectangle limits give $l^2\sum p_i^2\to1$ for any fixed $l$, by the matching upper bound and $\sum p_i^2\ge1/l^2$. Every cell mass therefore tends to $1/l^2$. Approximation of continuous functions by their values on a sufficiently fine grid proves weak convergence.
+For any prescribed component mass $b$ the minimum joint energy is $b^2/D_t(A)+(1-b)^2/D_t(B)+2b(1-b)e^{-3t}$. For large $t$ this quadratic is strictly convex with a unique interior minimum. After multiplying by $t^2$ it converges uniformly to $2\pi b^2+8(1-b)^2$, minimized at $4/(4+\pi)$. This gives the first formula with uniqueness at large scales as required by Leinster--Roff.
+\paragraph{Minimum covering nets.}
+For small radius $\epsilon$ the covering numbers add across components. Kershner's planar circle-covering theorem states that a fixed positive-area rectangle of area $a$ needs $(2/(3\sqrt3)+o(1))a/\epsilon^2$ Euclidean disks of radius $\epsilon$. Allowing centers outside the rectangle does not improve the minimum: coordinatewise projection back onto it does not increase Euclidean distance to its points. For the supremum norm the constant is $1/4$, by the area lower bound and a square grid cover. Whether open or closed balls are used gives the same asymptotics by rescaling $\epsilon$ by a factor tending to one.
+These estimates also give equidistribution for every choice of optimal centers. In each cell of a fixed grid, take a rectangle shrunk inward by a fixed margin $\eta>0$. For sufficiently small $\epsilon$ its covering balls must have centers in the cell interior, giving a lower bound by its own covering number with unrestricted centers. Divide by the total covering number of the component and then let $\eta\downarrow0$. Each cell has limiting lower fraction at least its area, forcing equality in all cells, including any deterministic allocation of their boundaries. Thus the weak limit is unique. The Euclidean component's fraction is $[2/(3\sqrt3)]/[2/(3\sqrt3)+1/4]=8/(8+3\sqrt3)$. It differs from the energy fraction since $2\pi\ne3\sqrt3$.
+\paragraph{Sources.}
+\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Section 10(4)};
+\href{https://arxiv.org/abs/1403.5725}{E. Ostrovsky and L. Sirota (2014), Section 2};
+\href{https://doi.org/10.2307/2371320}{R. Kershner (1939), The Number of Circles Covering a Set};
+\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Theorem 4.14}. The difference comes from the classical planar covering density, which enters the net limit while the energy limit uses the kernel integral.
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
