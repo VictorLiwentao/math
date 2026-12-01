@@ -298,6 +298,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [halfspace-vc-smooth-surfaces-hyperbolic](halfspace-vc-smooth-surfaces-hyperbolic/comparator.json) | 3 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
 | [resistance-adjacency-quadratic-lower](resistance-adjacency-quadratic-lower/comparator.json) | 3 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
 | [hausdorff-gauge-profile-cardinality](hausdorff-gauge-profile-cardinality/comparator.json) | 5 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
+| [signed-distance-equilibrium](signed-distance-equilibrium/comparator.json) | 3 | 47,548 | `39921fe645ee5514d95a170d0675b653ea96ea440614ef2f61c96799ea25d226` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

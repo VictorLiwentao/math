@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Signed distance equilibria on closed Euclidean submanifolds
+  description: Every constant-potential mass-one signed measure on a compact embedded Euclidean set
+    is the unique equilibrium and strictly maximizes the signed chordal energy. Normalized area supplies
+    such a measure on every round unit sphere.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 31C20
+  - 53A07
+sources:
+- title: Signed distance equilibria on closed Euclidean submanifolds
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-signed-distance-equilibrium
+  location: https://github.com/VictorLiwentao/solved-problems/tree/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/signed-distance-equilibrium
+  relationship: formalizes
+- title: Stefan Steinerberger
+  location: https://arxiv.org/abs/2602.19311
+  relationship: background
+  note: Stefan Steinerberger (§1.4, signed-measure question (4), with consequences for (2) and (3))
+status:
+  scope: Proves the uniqueness and strict global energy-maximization conclusions for all compact Euclidean
+    embeddings and supplies the actual positive equilibrium on the round sphere. The strict negative-type
+    theorem applies even to bounded measurable embeddings.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The kernel is the ambient Euclidean distance. Competitors are Mathlib finite signed
+    measures and the energy and potential are integrals defined through their Jordan decomposition.
+    Strict negative type follows by slicing distances into one-dimensional half-spaces and recovering
+    equality of measures from their characteristic functions. The canonical sphere measure is normalized
+    Euclidean Haar surface area.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Uniqueness and strict maximality of the equilibrium
+    lean: SignedChordal.compact_equilibrium
+    module: SolvedProblems.SignedDistanceEquilibrium
+    status: proved
+    note: On any compact space embedded in a finite-dimensional real Euclidean space, a mass-one signed
+      Borel measure with constant distance potential is unique and strictly maximizes signed chordal
+      distance energy.
+  - source: Strict negative type for signed measures
+    lean: SignedChordal.chordal_strict
+    module: SolvedProblems.SignedDistanceEquilibrium
+    status: proved
+    note: For any two unequal finite positive measures with the same mass on a bounded measurably
+      embedded Euclidean set, twice their cross distance energy strictly exceeds the sum of their
+      two self energies.
+  - source: Existence and uniqueness in the round-sphere case
+    lean: SignedChordal.round_equilibrium
+    module: SolvedProblems.SignedDistanceEquilibrium
+    status: proved
+    note: Normalized Euclidean surface area on every unit sphere is a positive mass-one equilibrium,
+      unique among signed mass-one equilibria and the unique strict maximizer of chordal distance
+      energy.

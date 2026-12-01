@@ -277,3 +277,4 @@ public import SolvedProblems.AffineCompactPositive
 public import SolvedProblems.HyperbolicPlaneComparisons
 public import SolvedProblems.ResistanceAdjacencyTheorem
 public import SolvedProblems.HausdorffGaugeProfiles
+public import SolvedProblems.SignedDistanceEquilibrium
