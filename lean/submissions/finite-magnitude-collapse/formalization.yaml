@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Full magnitude can concentrate at a singleton in a compact convex subset of L¹
+  description: Explicit finite subsets of a compact convex tractable real L¹ space collapse in Hausdorff
+    distance to zero while their magnitudes converge to the full ambient value exp(tL/2) at every
+    positive scale.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 46E30
+sources:
+- title: Full magnitude can concentrate at a singleton in a compact convex subset of L¹
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-magnitude-collapse
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/metric-geometry/finite-magnitude-collapse
+  relationship: formalizes
+- title: Sara Kališnik and Davorin Lešnik
+  location: https://arxiv.org/abs/2506.21128v2
+  relationship: background
+  note: Sara Kališnik and Davorin Lešnik (Conjecture 5.1, finite-subspace assertion)
+status:
+  scope: The entire main theorem, including strict positive definiteness, finite magnitude on compact
+    closed balls, the one-point property and the discontinuity consequences for finite and compact
+    subspaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The space uses Lebesgue measure restricted to (0,L], equivalent to [0,L] in L¹. The
+    finite witnesses use square mesh sizes n=(m+1)² and sparsity m+1, a subsequence of the manuscript’s
+    layers. Magnitude is the finite-weight variational supremum. A finite-atom decomposition of measurable
+    subgraphs proves the exponential-kernel bounds throughout the order interval. Exact cube weights
+    and their binomial tail bound establish the limiting value.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: SparseCube.finite_magnitude_collapse
+    module: SolvedProblems.FiniteMagnitudeCollapse
+    status: proved
+    note: For each positive L there is a compact convex subset of the real L¹ interval of length L
+      and finite sets inside it converging in Hausdorff distance to zero. At every positive metric
+      scale the finite-set magnitudes converge to the ambient magnitude exp(tL/2). Every nonempty
+      subset has the one-point property.
+  - source: Tractability at every metric scale
+    lean: SparseCube.housing_tractable
+    module: SolvedProblems.FiniteMagnitudeCollapse
+    status: proved
+    note: Every nonzero real weight vector on distinct points has strictly positive exponential-kernel
+      energy. All closed balls in the ambient subset are compact and have magnitude at most exp(tL/2).
+  - source: Finite- and compact-subspace discontinuity
+    lean: SparseCube.discontinuity_witness
+    module: SolvedProblems.FiniteMagnitudeCollapse
+    status: proved
+    note: The same finite compact subspaces converge in Hausdorff distance to the singleton, but their
+      magnitudes do not converge to its magnitude.
+  - source: Exact finite sparse-cube calculation
+    lean: SparseCube.exact_weight
+    module: SolvedProblems.FiniteMagnitudeCollapse
+    status: proved
+    note: The actual exponential similarity matrix of each truncated binary cube admits a weighting
+      of unit potential at every vertex, with total given by the finite binomial sum.
