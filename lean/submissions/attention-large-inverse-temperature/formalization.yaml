@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: The clustering threshold for sharply concentrated noisy attention
+  description: For the normalized exponential dot-product interaction on each round sphere of dimension
+    n ≥ 1, A(β)/log β tends to n/2. Every nonuniform coexistence minimizer has energy tending to one
+    and concentrates inside caps on the inverse square-root temperature scale.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.LG
+  msc2020:
+  - 60F10
+  - 82B26
+sources:
+- title: The clustering threshold for sharply concentrated noisy attention
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-attention-large-inverse-temperature
+  location: https://github.com/VictorLiwentao/solved-problems/tree/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/attention-large-inverse-temperature
+  relationship: formalizes
+- title: Kyunghoo Mun and Matthew Rosenzweig
+  location: https://arxiv.org/abs/2606.05140
+  relationship: background
+  note: Kyunghoo Mun and Matthew Rosenzweig (equations (1.18) and (1.19))
+status:
+  scope: All sphere dimensions n ≥ 1 and all nonuniform finite-entropy probability competitors for
+    the leading variational asymptotic. The concentration statements apply to every family of actual
+    threshold minimizers, every positive scaled radius, and any selected center whose potential is
+    at least the pair energy.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The sphere carries the probability normalization of Mathlib’s Haar-induced area. The
+    kernel is exp(−β(1−⟨x,y⟩)). The critical ratio uses Mathlib KL divergence for arbitrary probability
+    laws. Infinite-KL competitors are excluded because they cannot lower the finite infimum. Strict
+    positivity of the kernel gap follows from its tensor-moment series and Stone–Weierstrass. Both
+    the cap trial and the lower entropy estimate are certified for the stated kernel. Concentration
+    does not assume the Gibbs equation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Leading asymptotic for the variational threshold
+    lean: ColdAttention.leading_threshold
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: For every sphere dimension n ≥ 1, the critical ratio A(β) divided by log β converges to
+      n/2. The ratio is the infimum of Mathlib KL divergence divided by the centered spherical exponential
+      pair energy over every nonuniform probability law with finite entropy.
+  - source: Coexistence forces energy concentration
+    lean: ColdAttention.coex_energy
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: Along every family of nonuniform probability laws attaining the critical ratio as β tends
+      to infinity, the true pair energy tends to one.
+  - source: Shrinking caps at coexistence
+    lean: ColdAttention.cluster_at_max
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: For every δ > 0 and every family of nonuniform threshold minimizers, the mass with chordal
+      distance at least δ/√β from any potential maximizer tends to zero. It suffices that the potential
+      at the selected center is at least the pair energy.
+  - source: Strict positivity of the energy denominator
+    lean: ColdAttention.nonuniform_positive
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: For every β > 0 and every nonuniform probability measure on the actual round sphere, the
+      pair energy strictly exceeds uniformity’s energy.
+  - source: Uniform entropy estimates for all finite-entropy laws
+    lean: ColdAttention.truncation_law
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: The Radon–Nikodym tail and the square root of the centered energy satisfy the clipped entropy
+      estimates, including for unbounded densities.
+  - source: Exact normalized-chart Jacobian before division by total surface area
+    lean: ColdAttention.north_area
+    module: SolvedProblems.SphericalAttentionColdThreshold
+    status: proved
+    note: The usual hemisphere chart u ↦ (1,u)/√(1+‖u‖²) pulls Euclidean surface area to density (1+‖u‖²)^{−(n+1)/2}
+      relative to Euclidean coordinate volume.

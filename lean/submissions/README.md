@@ -247,6 +247,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [elliptical-spherical-depth-monotonicity](elliptical-spherical-depth-monotonicity/comparator.json) | 5 | 48,290 | `a966c58240a1a8a35303d50285301a8f73aa934f08d13b2071f587c7b9bdfa79` |
 | [overwide-intrinsic-dynamics](overwide-intrinsic-dynamics/comparator.json) | 7 | 45,277 | `b36c599e861202971c924edb4b3a8f9db86fa8b223c7cd2301bed9b607feb9ac` |
 | [transversality-overlapping-simplices](transversality-overlapping-simplices/comparator.json) | 5 | 43,113 | `2e51c6510a2e55ed47ca88a75f032003d08a940d04b789f4beaa07eda040df18` |
+| [attention-large-inverse-temperature](attention-large-inverse-temperature/comparator.json) | 6 | 49,057 | `e38cc12c3f3c0a8bb8a520028662ea3d9f20e1319193b6d4a93bfeb7c77cae50` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
