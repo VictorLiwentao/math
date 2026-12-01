@@ -280,6 +280,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [profinite-vietoris-completeness](profinite-vietoris-completeness/comparator.json) | 2 | 19,061 | `f040036dad3cccd09c686e02e9048f059b721bcb66dd47c9e749b799dd8f47d6` |
 | [radial-mixtures-kneser-poulsen](radial-mixtures-kneser-poulsen/comparator.json) | 4 | 47,402 | `6bc72661092b94117e0968ddc5d8dbfccef0f6b0d4e25f0636f9dec96d6a6d80` |
 | [wet-part-logarithmic-density](wet-part-logarithmic-density/comparator.json) | 3 | 42,912 | `aec9d68696073d517f764e94011cb6b6ee2f16ad890ba1f3e3300b3c774f5072` |
+| [box-inclusion-exclusion-counterexample](box-inclusion-exclusion-counterexample/comparator.json) | 3 | 55,689 | `c5acc0e030707a6ef6ca526c8b996a2308e6be2c488bc3329c12fc4786a561bb` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

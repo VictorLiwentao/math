@@ -259,3 +259,4 @@ public import SolvedProblems.ProbabilitySimplexInterpolation
 public import SolvedProblems.ProfiniteVietorisCompleteness
 public import SolvedProblems.RadialMixtureMajorization
 public import SolvedProblems.WetHullLogarithmic
+public import SolvedProblems.BoxMagnitudeCut
