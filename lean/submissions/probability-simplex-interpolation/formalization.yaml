@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: A probability simplex disproves the intrinsic-volume criterion for magnitude
+  description: An arbitrarily small positive multiple of the unused probability coordinate changes
+    distances by a factor between one and 1+ε and gives finite magnitude at every positive scale.
+    Deleting that coordinate gives infinite magnitude at every positive scale. Every positive null
+    weight sequence bounded by one and having divergent sum also gives the intrinsic-volume counterexample.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 52A38
+  - 46B20
+sources:
+- title: A probability simplex disproves the intrinsic-volume criterion for magnitude
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-probability-simplex-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/probability-simplex-magnitude
+  relationship: formalizes
+- title: Mark Meckes
+  location: https://doi.org/10.4153/S0008439522000728
+  relationship: background
+  note: Mark Meckes (Conjecture 1.5 and Proposition 2.3)
+status:
+  scope: The Lipschitz perturbation, its singular zero-coordinate limit and the generalization to
+    arbitrary divergent null weights.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The zero-coordinate and positive-coordinate metrics are explicitly realized as ℓ¹ distances.
+    Infinite magnitude is stated as unboundedness of the signed finite-test ratios to avoid the real
+    supremum convention on unbounded sets. The hypotheses on general weights require precisely positivity,
+    the unit upper bound, convergence to zero and divergence of their partial sums.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Relation to the earlier simplex
+    lean: ProbabilitySimplexMagnitude.interpolation
+    module: SolvedProblems.ProbabilitySimplexInterpolation
+    status: proved
+    note: Two-sided distortion and finite positive-coordinate magnitude bounds, with unbounded deleted-coordinate
+      ratios.
+  - source: Scope and sources, general null sequences
+    lean: ProbabilitySimplexMagnitude.Weighted.counterexample
+    module: SolvedProblems.ProbabilitySimplexInterpolation
+    status: proved
+    note: Every allowed weight sequence gives a compact convex set of infinite first intrinsic volume,
+      finite magnitude and the one-point limit.

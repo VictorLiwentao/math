@@ -255,3 +255,4 @@ public import SolvedProblems.BanachMagnitudeClassification
 public import SolvedProblems.ProfiniteProjectiveCompleteness
 public import SolvedProblems.ProfiniteContinuousInterpretation
 public import SolvedProblems.InformationLimitRealization
+public import SolvedProblems.ProbabilitySimplexInterpolation
