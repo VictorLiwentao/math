@@ -35,4 +35,4 @@ The Shannon stability manuscript uses the equality characterization of Han, Zhan
 - The finite-star script verifies every weighting equation and the total mass on 51 rational kernels. [Check](../../../results/metric-geometry/finite-sample-magnitude-discontinuity/verify.py)
 - The Cantor-union script verifies all potential equations and boundary corrections for 12 finite separated pairs. [Check](../../../results/metric-geometry/cantor-union-uniform-measure/verify.py)
 
-The squared Delannoy triangle was screened out after locating earlier public proof manuscripts addressing that conjecture. [Mao and Wang's source](https://arxiv.org/abs/2607.01572) · [Earlier weighted-product manuscript](https://hexagonmath.org/pdf/2611.01343v1)
+The squared Delannoy triangle already has a manuscript in this catalogue and earlier public proof manuscripts. [Existing catalogue entry](../../../results/algebraic-combinatorics/delannoy-square-real-zeros/) [Mao and Wang's source](https://arxiv.org/abs/2607.01572) · [Earlier weighted-product manuscript](https://hexagonmath.org/pdf/2611.01343v1)
