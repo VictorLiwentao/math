@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: First-order truth in profinite groups reaches every projective level
+  description: For each positive integer k, a parameter-free first-order group sentence has a boldface
+    Σ¹ₖ-complete satisfaction set on all surjective towers of finite groups. A second such sentence
+    gives Π¹ₖ-completeness. The continuous reductions from Cantor space land in metabelian inverse
+    limits of exponent dividing 30.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GR
+  msc2020:
+  - 03E15
+  - 20E18
+  - 03C40
+sources:
+- title: First-order truth in profinite groups reaches every projective level
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-profinite-projective-satisfaction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/profinite-projective-satisfaction
+  relationship: formalizes
+- title: André Nies
+  location: https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf
+  relationship: background
+  note: André Nies (slide 34, repeated as Shanghai Problem 17 in 2025)
+status:
+  scope: Theorem 1, both sides of every positive finite projective level, with metabelian hardness
+    of exponent dividing 30.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The quantified property ranges over all predicates of the stated boldface class on
+    Cantor space. Each reduction is continuous in the finite-table topology. The upper bound ranges
+    over arbitrary towers and quantifies over coherent paths. The lower bound compiles closed Baire-space
+    games into countable graphs and then into pure group sentences. The predicate determines the reduction,
+    while the sentence depends only on k.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Theorem 1, existential projective level
+    lean: ProfiniteGraph.projective_complete_sigma
+    module: SolvedProblems.ProfiniteProjectiveCompleteness
+    status: proved
+    note: Completeness and the range restriction for continuous reductions at each positive Σ¹ level.
+  - source: Theorem 1, dual projective level
+    lean: ProfiniteGraph.projective_complete_pi
+    module: SolvedProblems.ProfiniteProjectiveCompleteness
+    status: proved
+    note: Completeness and the range restriction for continuous reductions at each positive Π¹ level.
