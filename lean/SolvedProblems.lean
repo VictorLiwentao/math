@@ -240,3 +240,4 @@ public import SolvedProblems.SharpRadiusDensity
 public import SolvedProblems.BoxFaceMagnitudeProfile
 public import SolvedProblems.MadimanAllExponents
 public import SolvedProblems.FifthHarmonicDiskSelection
+public import SolvedProblems.SharpRadiusSections

@@ -1,0 +1,114 @@
+version: v0.4
+project:
+  name: The sharp radius for noncentral sections in arbitrary codimension
+  description: The sharp closed-radius density bounds, optimality in every positive dimension, and
+    the quantitative lower bound for translated sections of arbitrary volume-one symmetric isotropic
+    convex bodies are all proved.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 52A40
+  - 60E15
+sources:
+- title: The sharp radius for noncentral sections in arbitrary codimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-radius-noncentral-sections
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.3.3, level-set inclusion (5.3.3))
+status:
+  scope: Proves the main density theorem, its optimality, and the arbitrary convex-body section corollary
+    in orthogonal coordinates, including the explicit absolute constant and its isotropic scale factor.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The density is a Lebesgue density on Mathlib’s EuclideanSpace in dimension n+1. Isotropy
+    is expressed by the second-moment quadratic form ∫⟪u,x⟫² f(x)dx=‖u‖² for every vector; evenness
+    gives centering. All truncation, level sets, symmetrizations, layer cake, gamma moment estimates,
+    rotation and separation arguments are proved. A Gaussian tangent inequality yields the exact absolute
+    constant. The closed cube witness uses its true product Lebesgue density and explicit Euclidean
+    norm. For sections, the hypotheses concern the body itself: compactness, convexity, symmetry,
+    volume one, and actual second moments with covariance L²I. Section volumes are Lebesgue measures
+    on the orthogonal fiber. The proof obtains log-concavity from the one-dimensional Prékopa–Leindler
+    argument and induction on fiber dimension, and obtains regularity and moments by compactness and
+    Fubini.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main density theorem
+    lean: IsotropicRadius.density_theorem
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: Both quantitative lower bounds hold at every point of the closed Euclidean radius-√3 ball
+      for every upper semicontinuous even log-concave isotropic probability density.
+  - source: Convex-body directional variance estimate
+    lean: IsotropicRadius.directional_moment
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: For any compact symmetric convex subset of Euclidean space supported in a slab of half-width
+      h, its unnormalized second moment in the unit slab direction is at most h²/3 times its volume.
+  - source: Optimality in every dimension
+    lean: IsotropicRadius.sharpness
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: For any coordinate index and each radius above √3, exhibits a zero-density point of that
+      exact Euclidean norm for an upper semicontinuous even log-concave isotropic probability density
+      positive at zero.
+  - source: Moment finiteness
+    lean: IsotropicRadius.integrable_moments
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: The product of the cube density with any coordinate monomial is absolutely integrable.
+  - source: Sharpness for coordinate sections of product cubes
+    lean: IsotropicRadius.section_sharpness
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: For any section dimension k and any translation radius R>√3 in the normal coordinate space,
+      gives a translation where the section is empty and has k-dimensional volume zero. The central
+      section has exact volume (2√3)^k.
+  - source: Noncentral section theorem in arbitrary codimension
+    lean: RadiusSections.section_lower
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: For every codimension d≥1 and fiber dimension k≥0, each translation of norm at most √3 L
+      has actual section-volume d-th root at least exp(−√6)/(L√(2πe)).
+  - source: Section density and isotropic normalization
+    lean: RadiusSections.section_density
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: The rescaled section volume of each body satisfying the geometric hypotheses is an upper
+      semicontinuous even isotropic log-concave Euclidean probability density.
+  - source: Logarithmic Brunn–Minkowski inequality
+    lean: RadiusSections.euclidean_bm
+    module: SolvedProblems.SharpRadiusSections
+    status: proved
+    note: Positive weighted Minkowski interpolation of arbitrary compact convex Euclidean sets gives
+      the geometric-mean volume lower bound, including singular fibers.
