@@ -271,3 +271,4 @@ public import SolvedProblems.RenyiPowerCutoff
 public import SolvedProblems.FiniteMagnitudeCollapse
 public import SolvedProblems.GeodesicInducedNorm
 public import SolvedProblems.GraphCenteredBallShattering
+public import SolvedProblems.LensMedianBreakdown

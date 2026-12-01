@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Sharp breakdown thresholds for metric lens medians
+  description: The worst-case escape breakdown fraction for closed metric lens depth is (5−√21)/2.
+    For open lenses with almost surely unique longest clean-triangle edge it is 1−√3/2. Both infima
+    are unchanged under properness, compact clean support, and diffuse clean laws.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 60B05
+sources:
+- title: Sharp breakdown thresholds for metric lens medians
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lens-median-breakdown
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/lens-median-breakdown
+  relationship: formalizes
+- title: Vida Zamanifarizhandi and Joni Virta
+  location: https://arxiv.org/abs/2411.11580
+  relationship: background
+  note: Vida Zamanifarizhandi and Joni Virta (Section 2, robustness of metric lens depth)
+status:
+  scope: The comparison is over actual metric probability spaces with jointly measurable distances,
+    iid evaluation of the lens indicator, arbitrary contaminating probability measures, and queries
+    whose distance to a fixed origin tends to infinity and whose depth deficits tend to zero. The
+    universal lower bound permits unbounded clean support. Every contamination fraction strictly above
+    the corresponding threshold admits exactly maximizing escaping queries in a proper witness space.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: For sharpness the construction uses normalized Haar probability on a clean circle with
+    its arc metric and finite remote groups. Opposite signs of the Lipschitz distance-to-origin offset
+    split closed mixed pairs equally, while the constant open offset creates exact ties. The original
+    question allows arbitrary contaminating laws; the clean law has compact support and no atoms.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sharp closed and open breakdown thresholds
+    lean: LensMedian.lens_median_breakdown
+    module: SolvedProblems.LensMedianBreakdown
+    status: proved
+    note: The infimum over all admissible contaminated metric laws, and separately over proper spaces
+      with compactly supported atomless clean laws, equals the two constants in the manuscript.
+  - source: Universal resistance to contamination
+    lean: LensMedian.universal_lower
+    module: SolvedProblems.LensMedianBreakdown
+    status: proved
+    note: Breakdown by escaping approximate maximizers implies the contamination fraction is at least
+      the appropriate threshold, also for unbounded clean laws.
+  - source: Sharpness at every strictly greater fraction
+    lean: LensMedian.sharp_above
+    module: SolvedProblems.LensMedianBreakdown
+    status: proved
+    note: Every admissible fraction strictly above the threshold breaks down on a proper space with
+      a compactly supported atomless clean law.
