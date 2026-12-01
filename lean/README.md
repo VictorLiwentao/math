@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**197 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 9 further drafts. The comparator checks 752 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**197 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 10 further drafts. The comparator checks 755 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Two boxes disprove asymptotic inclusion-exclusion for magnitude](../results/metric-geometry/box-magnitude-inclusion-exclusion/) | [Partial](SolvedProblems/BoxFaceMagnitudeProfile.lean) | The half-line boundary layer with traces (1,0,0) has energy exactly three and minimizes among C³ finite-energy profiles with decaying first two derivatives and values. The five-dimensional cut coefficient follows from the three stated normalized magnitude asymptotics. [Statement](Statements/BoxFaceMagnitudeProfile.lean) | The Euclidean magnitude–Sobolev capacity identification, passage to general H³ variations, slicing and product estimates on five-dimensional boxes, and the four-dimensional leading magnitude asymptotic remain outside the formalization. The unconditional magnitude counterexample is not yet verified. |
 | [Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture](../results/metric-geometry/madiman-magnitude-brunn-minkowski/) | [Partial](SolvedProblems/MadimanEuclidean.lean) | The manuscript’s explicit Euclidean rectangles disprove Madiman’s conjecture for both magnitude and maximum diversity. Lean proves the exact midpoint set and the full chain of rational bounds. [Statement](Statements/MadimanEuclidean.lean) | The assertion for each non-Euclidean exponent 1<p<2 is outside this package. |
 | [Counterexamples to normal information fluctuations at every interior variance fraction](../results/mathematical-statistics/information-fluctuation-limits/) | [Main theorem](SolvedProblems/InformationFluctuationLimits.lean) | For every β strictly between zero and one, there are M and ε>0 independent of dimension. In every positive Euclidean dimension d a radial log-concave Lebesgue probability density has information variance exactly βd, and its standardized information CDF at M exceeds the standard normal CDF by at least ε. [Statement](Statements/InformationFluctuationLimits.lean) | The manuscript’s independent classification of all nondegenerate weak limits, the extremal-variance Wasserstein estimate, and the endpoint central limit theorem are outside these targets. |
 | [The sharp radius for noncentral sections in arbitrary codimension](../results/metric-geometry/sharp-radius-noncentral-sections/) | [Main theorem](SolvedProblems/SharpRadiusDensity.lean) | Every upper semicontinuous even isotropic log-concave probability density in every positive Euclidean dimension obeys both quantitative lower bounds on the closed radius-√3 ball. The cube realizes the endpoint obstruction in every dimension. [Statement](Statements/SharpRadiusDensity.lean) | The application giving the lower bound for translated sections of arbitrary convex bodies is outside this package. |
@@ -242,7 +243,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 221 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 222 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -254,4 +255,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 220 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 221 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

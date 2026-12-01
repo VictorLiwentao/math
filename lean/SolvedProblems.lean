@@ -237,3 +237,4 @@ public import SolvedProblems.SharpIsotropicCube
 public import SolvedProblems.InformationFluctuationLimits
 public import SolvedProblems.MadimanEuclidean
 public import SolvedProblems.SharpRadiusDensity
+public import SolvedProblems.BoxFaceMagnitudeProfile
