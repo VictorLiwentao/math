@@ -249,6 +249,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [transversality-overlapping-simplices](transversality-overlapping-simplices/comparator.json) | 5 | 43,113 | `2e51c6510a2e55ed47ca88a75f032003d08a940d04b789f4beaa07eda040df18` |
 | [attention-large-inverse-temperature](attention-large-inverse-temperature/comparator.json) | 6 | 49,057 | `e38cc12c3f3c0a8bb8a520028662ea3d9f20e1319193b6d4a93bfeb7c77cae50` |
 | [shortest-interval-complexity](shortest-interval-complexity/comparator.json) | 5 | 48,227 | `439bb2437bed16dccde8bed0f04b5c454c4123a9d31c5bad2d0911d5c5579e3d` |
+| [discrete-entropy-of-differences](discrete-entropy-of-differences/comparator.json) | 3 | 14,978 | `192eeeb28364d1370aaaa3d737253718f5d6da0524bec362b2f27a686a031c3c` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

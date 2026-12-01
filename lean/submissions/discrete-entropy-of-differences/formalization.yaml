@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: A sharp one-bit bound for differences of log-concave integers
+  description: The mass function of the difference of two independent copies of an integer log-concave
+    probability law majorizes the vector containing two copies of each original atom at half its mass.
+    Every finite selection has an equal-size dominating selection.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.IT
+  msc2020:
+  - 60E15
+  - 94A17
+sources:
+- title: A sharp one-bit bound for differences of log-concave integers
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-discrete-entropy-of-differences
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/mathematical-statistics/discrete-entropy-of-differences
+  relationship: formalizes
+- title: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu
+  location: https://arxiv.org/abs/2610.15716
+  relationship: background
+  note: Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (Section VIII-B,
+    equation (63))
+status:
+  scope: The countable-alphabet majorization theorem, including finite and unbounded interval supports,
+    from normalization, nonnegativity, interval support and nearest-neighbor log-concavity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: There is no finite-support, positivity-at-every-integer, or symmetry assumption. The
+    convolution is derived from the independent product law, and the two half-sized duplicates use
+    distinct Boolean labels.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Difference majorization
+    lean: IntegerEntropy.difference_majorizes
+    module: SolvedProblems.IntegerDifferenceMajorization
+    status: proved
+    note: The mass function of the difference of two independent copies of an integer log-concave
+      probability law majorizes the vector containing two copies of each original atom at half its
+      mass. Every finite selection has an equal-size dominating selection.
+  - source: Central difference interval
+    lean: IntegerEntropy.ordered_test
+    module: SolvedProblems.IntegerDifferenceMajorization
+    status: proved
+    note: For each block of m consecutive integers, the probability that X belongs to the block is
+      at most the probability that −m < X−X′ ≤ m.
+  - source: Independent difference law
+    lean: IntegerEntropy.event_difference
+    module: SolvedProblems.IntegerDifferenceMajorization
+    status: proved
+    note: The probability of any difference event under the independent product law equals the sum
+      on that event of the difference mass function.

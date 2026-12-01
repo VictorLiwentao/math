@@ -228,3 +228,4 @@ public import SolvedProblems.OverwideIntrinsicDynamics
 public import SolvedProblems.GenericSimplexTransversality
 public import SolvedProblems.SphericalAttentionColdThreshold
 public import SolvedProblems.ShortestIntervalIdentification
+public import SolvedProblems.IntegerDifferenceMajorization
