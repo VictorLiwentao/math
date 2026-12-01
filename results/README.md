@@ -2,7 +2,7 @@
 
 [Search the catalogue](search.csv) · [Browse by field](../README.md#problem-archive) · [Original questions and scores](../docs/scores-and-sources.md) · [Lean proof scope](../lean/README.md#checked-declarations)
 
-The 316 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
+The 317 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
 
 **Lean** · ✓ Main marks a checked main theorem. ◐ Partial marks a checked lemma, example or certificate. — None means no Lean proof is listed.
 
@@ -90,6 +90,7 @@ The 316 drafts are listed alphabetically by manuscript title. Each title opens t
 | [Contrastive generation without compatible positive witnesses](learning-theory/contrastive-generation-without-witnesses/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/contrastive-generation-without-witnesses/contrastive-generation-without-witnesses.pdf) | [✓ Main](../lean/SolvedProblems/PositiveWitness.lean) |
 | [Corrector orders of weightwise almost perfectly balanced Boolean functions](cryptography/weightwise-corrector-order/README.md) | [Cryptography](cryptography/README.md) | [PDF](cryptography/weightwise-corrector-order/weightwise-corrector-order.pdf) | [✓ Main](../lean/SolvedProblems/WeightwiseCorrector.lean) |
 | [Countable orders of strong settling times](computability/strong-settling-orders/README.md) | [Computability](computability/README.md) | [PDF](computability/strong-settling-orders/strong-settling-orders.pdf) | [◐ Partial](../lean/SolvedProblems/SettlingIntervals.lean) |
+| [Counting Shevelev's cyclic Latin rectangles](algebraic-combinatorics/shevelev-latin-circulant/README.md) | [Algebraic combinatorics](algebraic-combinatorics/README.md) | [PDF](algebraic-combinatorics/shevelev-latin-circulant/shevelev-latin-circulant.pdf) | — None |
 | [Cycle relations in sample-facet normals](mathematical-statistics/simplex-facet-normal-relations/README.md) | [Mathematical statistics](mathematical-statistics/README.md) | [PDF](mathematical-statistics/simplex-facet-normal-relations/simplex-facet-normal-relations.pdf) | — None |
 | [Deciding efficient generation for pairs of deterministic context-free languages](learning-theory/efficient-generation-context-free-pairs/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/efficient-generation-context-free-pairs/efficient-generation-context-free-pairs.pdf) | [✓ Main](../lean/SolvedProblems/PushdownGeneration.lean) |
 | [Deciding uniform closedness of sparse ReLU networks](learning-theory/relu-closedness-decision/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/relu-closedness-decision/relu-closedness-decision.pdf) | — None |

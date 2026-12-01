@@ -13,7 +13,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 <!-- BEGIN GENERATED RESULTS -->
 
-**316 drafts** across **12 fields** · **219** with a main theorem in Lean · **11** with partial Lean coverage · **170** with a Python check
+**317 drafts** across **12 fields** · **219** with a main theorem in Lean · **11** with partial Lean coverage · **171** with a Python check
 
 [Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory) · [Metric geometry](#metric-geometry) · [Mathematical statistics](#mathematical-statistics)
 
@@ -194,7 +194,7 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 <a name="algebraic-combinatorics"></a>
 
 <details open>
-<summary><strong>Algebraic combinatorics</strong> · 23 drafts</summary>
+<summary><strong>Algebraic combinatorics</strong> · 24 drafts</summary>
 
 | Problem | Lean | Problem | Lean |
 | :--- | :---: | :--- | :---: |
@@ -209,7 +209,7 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 | **60** · [A counterexample to poset substitution](results/algebraic-combinatorics/ur-substitution-counterexample/README.md)<br>[Browning, Hopkins and Kelley, 2016](https://sites.math.washington.edu/~reu/papers/2016/thomas/Doppelganger%20Paper.pdf) · [PDF](results/algebraic-combinatorics/ur-substitution-counterexample/ur-substitution-counterexample.pdf) · [Check](results/algebraic-combinatorics/ur-substitution-counterexample/verify.py) | [✓ Main](lean/SolvedProblems/URSubstitutionOrder.lean) | **45** · [Type-D Eulerian polynomials](results/algebraic-combinatorics/type-d-interlacing/README.md)<br>[Chak-On Chow, 2022](https://doi.org/10.1016/j.jmaa.2022.126019) · [PDF](results/algebraic-combinatorics/type-d-interlacing/type-d-interlacing.pdf) · [Check](results/algebraic-combinatorics/type-d-interlacing/verify.py) | [✓ Main](lean/SolvedProblems/TypeDInterlacing.lean) |
 | **60** · [Substring composition and switching](results/algebraic-combinatorics/composition-cuts-and-switching/README.md)<br>[Aliste-Prieto, Martin, Wagner and Zamora, 2024](https://arxiv.org/abs/2402.10333) · [PDF](results/algebraic-combinatorics/composition-cuts-and-switching/composition-cuts-and-switching.pdf) · [Check](results/algebraic-combinatorics/composition-cuts-and-switching/verify.py) | [✓ Main](lean/SolvedProblems/CompositionSwitching.lean) | **43** · [Coincident power-sum coordinates](results/algebraic-combinatorics/coincident-power-sums/README.md)<br>[Aval, Djenabou and McNamara, 2022](https://doi.org/10.5802/alco.273) · [PDF](results/algebraic-combinatorics/coincident-power-sums/coincident-power-sums.pdf) | [✓ Main](lean/SolvedProblems/CoincidentPowerSums.lean) |
 | **58** · [Characters of compatible Lie brackets](results/algebraic-combinatorics/multibracketed-lie-characters/README.md)<br>[González D’León, 2014](https://arxiv.org/abs/1408.5415) · [PDF](results/algebraic-combinatorics/multibracketed-lie-characters/multibracketed-lie-characters.pdf) · [Check](results/algebraic-combinatorics/multibracketed-lie-characters/verify.py) | [✓ Main](lean/SolvedProblems/MultiBracketCharacterFormula.lean) | **29** · [Parking-function excedances](results/algebraic-combinatorics/parking-excedances/README.md)<br>[Per Alexandersson, 2026](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjParkingExcedances) · [PDF](results/algebraic-combinatorics/parking-excedances/parking-excedances.pdf) · [Check](results/algebraic-combinatorics/parking-excedances/verify.py) | [✓ Main](lean/SolvedProblems/ParkingNonreal.lean) |
-| **55** · [The colored-comb basis conjecture](results/algebraic-combinatorics/colored-comb-cohomology/README.md)<br>[González D’León, 2014](https://arxiv.org/abs/1408.5415) · [PDF](results/algebraic-combinatorics/colored-comb-cohomology/colored-comb-cohomology.pdf) · [Check](results/algebraic-combinatorics/colored-comb-cohomology/verify.py) | — |  |  |
+| **55** · [The colored-comb basis conjecture](results/algebraic-combinatorics/colored-comb-cohomology/README.md)<br>[González D’León, 2014](https://arxiv.org/abs/1408.5415) · [PDF](results/algebraic-combinatorics/colored-comb-cohomology/colored-comb-cohomology.pdf) · [Check](results/algebraic-combinatorics/colored-comb-cohomology/verify.py) | — | **26** · [Counting Shevelev’s cyclic Latin rectangles](results/algebraic-combinatorics/shevelev-latin-circulant/README.md)<br>[Vladimir Shevelev, 2011](https://arxiv.org/abs/1104.4051) · [PDF](results/algebraic-combinatorics/shevelev-latin-circulant/shevelev-latin-circulant.pdf) · [Check](results/algebraic-combinatorics/shevelev-latin-circulant/verify.py) | — |
 
 [Read the algebraic combinatorics result summaries](results/algebraic-combinatorics/README.md) · [Back to the archive](#problem-archive)
 
