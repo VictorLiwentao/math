@@ -244,3 +244,4 @@ public import SolvedProblems.SharpRadiusSections
 public import SolvedProblems.DiskSelectionCounterexamples
 public import SolvedProblems.FiniteMomentDepthNonuniqueness
 public import SolvedProblems.ProbabilitySimplexWidthCounterexample
+public import SolvedProblems.WetPartNaturalDensity
