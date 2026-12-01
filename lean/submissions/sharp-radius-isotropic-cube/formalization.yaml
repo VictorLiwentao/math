@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: The sharp radius for noncentral sections in arbitrary codimension
+  description: Sharpness of the radius √3 in every positive dimension, for even log-concave isotropic
+    densities and coordinate sections of product cubes.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 52A40
+  - 60E15
+sources:
+- title: The sharp radius for noncentral sections in arbitrary codimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-radius-noncentral-sections
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.3.3, level-set inclusion (5.3.3))
+status:
+  scope: The cube density is nonnegative, measurable, upper semicontinuous, even and log-concave.
+    All polynomial moments are absolutely integrable. Its total mass is one, its coordinate means
+    are zero, and its covariance matrix is the identity. In every positive dimension it vanishes at
+    a point of each prescribed Euclidean norm above √3. In product cubes the corresponding translated
+    sections are empty and the central section has its exact cubical volume.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The density is a concrete Lebesgue density on the full coordinate space, given by the
+    upper semicontinuous indicator of the closed cube with half-width √3 divided by its volume. Lebesgue
+    product integration verifies its moments. Translated coordinate sections use the actual fibers
+    of product sets and their k-dimensional Lebesgue volumes.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Optimality in every dimension
+    lean: IsotropicRadius.sharpness
+    module: SolvedProblems.SharpIsotropicCube
+    status: proved
+    note: For any coordinate index and each radius above √3, exhibits a zero-density point of that
+      exact Euclidean norm for an upper semicontinuous even log-concave isotropic probability density
+      positive at zero.
+  - source: Moment finiteness
+    lean: IsotropicRadius.integrable_moments
+    module: SolvedProblems.SharpIsotropicCube
+    status: proved
+    note: The product of the cube density with any coordinate monomial is absolutely integrable.
+  - source: Sharpness for coordinate sections of product cubes
+    lean: IsotropicRadius.section_sharpness
+    module: SolvedProblems.SharpIsotropicCube
+    status: proved
+    note: For any section dimension k and any translation radius R>√3 in the normal coordinate space,
+      gives a translation where the section is empty and has k-dimensional volume zero. The central
+      section has exact volume (2√3)^k.

@@ -254,6 +254,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [magnitude-first-variation-classification](magnitude-first-variation-classification/comparator.json) | 6 | 50,902 | `9094325031057bc8050ad0b16f3922aedd3aab6913c560654887ee9235592d77` |
 | [diameter-disk-fifth-origin](diameter-disk-fifth-origin/comparator.json) | 3 | 47,767 | `fbc9b12a7df678a942cffb6625dcf97a493ea0dbadcdf5d2a6ec25d09efb8635` |
 | [compact-tractable-one-point-gap](compact-tractable-one-point-gap/comparator.json) | 4 | 30,134 | `06251c586fee26cf59e077cb5170a67844ae7f42bf3b25e8f86cc677764a5a08` |
+| [sharp-radius-isotropic-cube](sharp-radius-isotropic-cube/comparator.json) | 3 | 41,546 | `ceb5a4c7fa6f663fccd3f4ad9213ca8a16e9a07d51713d35d6c6dc7996efc381` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
