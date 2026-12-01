@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Optimal distance to dimension one fails to characterize worst-case dimension loss}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Goh, Miller, Soskova and Westrick ask whether a sequence as close as possible to effective dimension one must be as far as possible from lower dimensions. We disprove this implication. A two-stage covering of a fair random sequence realizes two optimal rates simultaneously and keeps the reconstructions closer to one another than the known worst-case distance.
+\end{abstract}
+\section{Counterexamples}
+Let $H$ be binary entropy, $H^{-1}$ its inverse on $[0,1/2]$, and $D_a=H^{-1}(1-a)$. Write $A_a$ for the sequences of effective Hausdorff dimension $a$, given by $\liminf_n K(X\restriction n)/n$, and $d$ for the Besicovitch distance (upper density of disagreements). A sequence $X$ of dimension $s$ is called optimally dimension $s$ in Question 4.7 if $d(X,A_1)=D_s$.
+\begin{theorem}
+For every $0<t<s<1$ and every fair-coin Martin-L\"of random $Y$, there exist $Z\in A_t$, $X\in A_s$ with limiting disagreement densities
+\[
+ d(Y,Z)=D_t,\qquad d(Y,X)=D_s,\qquad
+ d(X,Z)=\frac{D_t-D_s}{1-2D_s}.
+\]
+In particular, for each $0<s<1$ there are optimally dimension-$s$ sequences for which the worst-case assertion of Question 4.7 fails.
+\end{theorem}
+\begin{proof}
+Put $r=(D_t-D_s)/(1-2D_s)$, which lies strictly between zero and $1/2$. Take the binary Markov chain $(U,V,W)$ where $U$ is fair, $V=U\oplus B_r$ and $W=V\oplus B_{D_s}$, with independent noise bits. Then $\Pr(U\ne W)=D_t$,
+\[
+ I(U;W)=t,\quad I(U,V;W)=I(V;W)=s,\quad I(V;W\mid U)=s-t.
+\]
+Here and below log rates are in bits. These are the binary symmetric successive-refinement parameters of Equitz and Cover. We provide the block construction because the desired theorem is pointwise in an infinite random sequence.
+
+Split $Y$ into successive blocks of lengths $m=1,2,\ldots$. Their one-frequencies tend to $1/2$ by Hoeffding's inequality and the effective Borel--Cantelli lemma. In each block fix integer counts for the eight atoms of $(U,V,W)$ consistent with the observed counts of $W$. Within each of the two $W$ columns round the four conditional proportions and allocate any remainder. The resulting normalized tables tend to the displayed joint law. They can be included literally in descriptions for $O(\log(m+1))$ bits per block.
+
+First cover every $W$-word of the prescribed marginal type by $U$-words of their type, with adjacency given by the prescribed $UW$ table. If $\rho_1$ is the fraction of possible $U$'s adjacent to a fixed $W$, this fraction is the same for every such $W$ by permutation symmetry. The product-of-binomials formula for conditional type sizes gives $-\log\rho_1=m I(U;W)+o(m)$. A list of $\lceil 2(m+1)/\rho_1\rceil$ uniform independent $U$-words misses a given $W$ with probability at most $e^{-2(m+1)}$, so some list covers all at most $2^m$ words. Use the first covering list in a fixed finite search; from the integer counts it is computable, however long the search takes.
+
+For each chosen $u$, use as candidate $V$-words all those having the prescribed $UV$ table with $u$. For any $w$ having the prescribed $UW$ table with $u$, let $\rho_2$ be the fraction of these candidates making the prescribed full triple table. Permuting positions within the two $u$-symbol classes shows that this fraction is independent of the particular allowed $w$. Its numerator is a product of binomials over the four $uw$-cells, its denominator a product over the two $u$-cells. Thus
+\[
+ -\log\rho_2=m[H(V\mid U)-H(V\mid U,W)]+o(m)=m(s-t)+o(m).
+\]
+The same covering argument gives a canonical conditional list of size $\lceil 2(m+1)/\rho_2\rceil$. Choose a first-stage $u$ and then a second-stage $v$ covering the actual $w$ from $Y$. Concatenate the $u$'s to make $Z$ and the $v$'s to make $X$.
+
+The first index and the counts describe each $Z$-block in $tm+o(m)$ bits; both indices and the counts describe each $X$-block in $sm+o(m)$ bits. Fields of known length can be concatenated after specifying the self-delimiting counts. The unequal blocks have lengths negligible relative to the total length at large endpoints, so these rates bound the limsup of both prefix complexity rates, also between endpoints. The empirical triple law converges, giving the three limiting distances asserted.
+
+For any sequence at upper disagreement density $D\le1/2$ from the fair random $Y$, describing the sparse discrepancy positions using binomial indices shows its lower complexity rate is at least $1-H(D)$. Indeed $K(Y\restriction n)\ge n-O(1)$ and the discrepancy can be described in $nH(D)+o(n)$ bits for the limiting densities here. This gives the matching lower bounds $t,s$. The same type count shows that any sequence of dimension one is at distance at least $D_s$ from $X$: otherwise adjoining the disagreement description to prefixes of $X$ would give it dimension less than one. Hence $X$ is optimally dimension $s$.
+
+Finally put $c=1-2^{s-1}$ and choose $0<t<\min(s,1-H(c))$, a nonempty interval. Theorem 1.3(4) of Goh et al. gives the worst distance from dimension $s$ to dimension $t$ as $D_t$ in this regime. Since $D_s>0$ and $D_t<1/2$,
+\[
+ d(X,A_t)\le r=\frac{D_t-D_s}{1-2D_s}<D_t .
+\]
+This contradicts the first implication asked in Question 4.7.
+\end{proof}
+\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, \href{https://arxiv.org/abs/2307.11690}{Redundancy of information: lowering dimension}, Question 4.7 and Theorem 1.3(4) (2023 preprint; \href{https://doi.org/10.1016/j.jcss.2025.103732}{journal version}).
+W. H. R. Equitz and T. M. Cover, \href{https://isl.stanford.edu/~cover/papers/paper94.pdf}{Successive refinement of information}, IEEE Trans. Inform. Theory 37 (1991), 269--275. The source-coding construction is classical. The application above concerns the geometry of effective-dimension classes in the published computability question.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

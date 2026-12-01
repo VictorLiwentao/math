@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Randomness deficiency of the best extension of a finite word}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Given a finite binary word, how random can an infinite extension be? For universal probability-bounded deficiency we express the minimum over extensions, up to a constant, by a threshold involving only the conditional continuous a priori complexity of the given word. For universal expectation-bounded deficiency, ordinary continuous a priori complexity gives an error logarithmic in the deficiency itself. Even on all-zero words this error cannot be uniformly reduced to little-oh of that logarithm for the unconditional formula.
+\end{abstract}
+\section{Definitions}
+Work on fair-coin Cantor space with probability $\lambda$; $[x]$ is the cylinder of a finite word $x$. Fix universal lower semicomputable probability- and expectation-bounded tests $T_P,T_E$. A probability test has $\lambda\{T>u\}\le1/u$ and an expectation test has $\int T\,d\lambda\le1$; harmless fixed multiplicative constants are absorbed into universality. Set
+\[
+ d_i^*(x)=\inf_{\omega\in[x]}\log_2 T_i(\omega),\qquad i=P,E.
+\]
+For a uniformly universal lower semicomputable tree semimeasure $M(\cdot\mid k)$ with root mass at most one for each integer $k$, write $KA(x\mid k)=-\log_2 M(x\mid k)$. Here tree semimeasures satisfy $M(x)\ge M(x0)+M(x1)$. Use $M(x),KA(x)$ for the unconditional versions. Floors and the normalizations of universal objects affect constants only as specified below.
+
+\begin{theorem}
+With $n=|x|$, define the following integer using only the finite word:
+\[
+ B(x)=\max\big(\{0\}\cup\{k\ge0:2^n M(x\mid k)>2^k\}\big).
+\]
+Then $d_P^*(x)=B(x)+O(1)$. If $b(x)=\max(0,n-KA(x))$, then
+\[
+ b(x)-O(\log(b(x)+2))\le d_E^*(x)\le b(x)+O(1).
+\]
+There are arbitrarily long all-zero words on which $b(x)-d_E^*(x)\ge\log_2 |x|-O(1)$.
+\end{theorem}
+\begin{proof}
+For fixed $k$, the event that some prefix $v$ has $2^{|v|}M(v\mid k)>2^k$ has measure at most $2^{-k}$. Sum over the prefix-minimal crossing words, using the semimeasure inequality on a prefix-free set. The event is effectively open uniformly in $k$. Taking the largest crossed level along an infinite path therefore gives a probability-bounded deficiency up to a constant: the tails sum to at most $2^{1-k}$. Any crossing at $x$ is retained by every extension. Universality consequently gives $d_P^*(x)\ge B(x)-O(1)$.
+
+For the converse, write $U_j=\{\omega:T_P(\omega)>2^j\}$. For each $j$ the measure
+\[
+ \nu_j(v)=2^j\lambda(U_j\cap[v])
+\]
+is lower semicomputable uniformly in $j$ and has total mass at most one. We give the threshold shift explicitly because the level is also the complexity condition. Let $w_h=2^{-K(h)}$ for prefix-free integer complexity $K$; $\sum_h w_h\le1$. Uniformly in $k$, the tree measure $\sum_{h\ge0}w_h\nu_{k+h}$ is lower semicomputable with root mass at most one. Hence $M(\cdot\mid k)$ dominates it by a single fixed factor $a>0$. Choose a fixed $h$ with $a2^{h-K(h)}>1$, possible since $K(h)=O(\log(h+2))$. If $[x]\subseteq U_j$ with $j\ge h$, then
+\[
+ 2^n M(x\mid j-h)\ge a w_h\,2^j>2^{j-h}.
+\]
+Taking $j$ an integer strictly below $d_P^*(x)$ and within two bits of it proves the first formula; bounded deficiencies are covered by the constant. The maximum is finite since $M(x\mid k)\le1$.
+
+For the expectation upper bound, $\nu(v)=\int_{[v]}T_E\,d\lambda$ is a lower semicomputable measure of mass at most one, so $M(v)\ge a'\nu(v)$ for a constant $a'>0$. The infimum is at most the cylinder average, proving the upper bound (this is the estimate of Bienvenu et al., Theorem 3.9). For the lower bound use the same prefix-crossing events $V_j$ as before, now for the unconditional $M$. The function $\sum_j w_j2^j\mathbf1_{V_j}$ is lower semicomputable and has expectation at most one. If $j$ is a nonnegative integer strictly below $n-KA(x)$, then $[x]\subseteq V_j$, so $d_E^*(x)\ge j-K(j)-O(1)$. Choosing $j$ within two bits gives the claimed error. A universal test dominates a constant test, covering the bounded case.
+
+Finally $M(0^n)$ is bounded below by a constant because $M$ dominates the unit mass on the computable all-zero path. Thus $b(0^n)=n+O(1)$. The disjoint cylinders $[0^n1]$ have masses $2^{-n-1}$ and all their points have $T_E\ge2^{d_E^*(0^n)}$. It follows that $\sum_n 2^{d_E^*(0^n)-n}<\infty$. The divergence of the harmonic series forces $d_E^*(0^n)\le n-\log n$ infinitely often, proving the last assertion.
+\end{proof}
+\paragraph{Relation to earlier work.}
+L. Bienvenu, P. G\'acs, M. Hoyrup, C. Rojas and A. Shen, \href{https://arxiv.org/abs/1103.1529}{Algorithmic tests and randomness with respect to a class of measures} (2011), Definition 3.1, Proposition 3.6, Theorem 3.9 and Remarks 3.10, define the minimal extension test and prove the unconditional upper bound.
+B. Bauwens, \href{https://doi.org/10.1007/s00224-015-9636-2}{Relating and contrasting plain and prefix Kolmogorov complexity}, gives the conditional-level characterization on infinite paths and resolves the reversal of the two deficiency rankings. G. Novikov, \href{https://www.lirmm.fr/~ashen/racaf/2017-novikov-cie.pdf}{Randomness Deficiencies}, Proposition 1, compares infinite-path probability and expectation deficiencies with logarithmic slack. The probability formula above uses a single finite word and no search over its extensions.
+A. Romashchenko, A. Shen and M. Zimand ask for logarithmic or better precision in terms of finite string complexities in \href{https://doi.org/10.1145/3510382.3510389}{27 Open Problems in Kolmogorov Complexity}, Question 25 (2021). Optimality here concerns the displayed unconditional $n-KA(x)$ approximation.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

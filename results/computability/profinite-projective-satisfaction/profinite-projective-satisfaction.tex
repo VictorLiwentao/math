@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{First-order truth in profinite groups reaches every projective level}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Andr\'e Nies asked how complicated the class of profinite groups satisfying one first-order sentence can be. In the space of surjective towers of finite groups every finite projective level has a complete example, on both sides of the hierarchy. The hardness reductions take values in metabelian groups of exponent dividing 30. In particular one computable tower has first-order theory of exactly the many-one degree of full second-order arithmetic truth. The construction represents vertices and edges by index-two centralizers and vertex sets by single group elements.
+\end{abstract}
+
+\section{The question and the coding}
+Nies posed the question in his Kazan talk (2019, slide 34) and again as Problem 17 at the Shanghai workshop (2025). Use a sequence of finite group tables on initial segments of the natural numbers, with specified surjective bonding homomorphisms. Give this space the topology of agreement on finite initial segments. We evaluate a pure group sentence on the abstract group of \emph{all} coherent sequences, the profinite inverse limit. Every countably based profinite group admits such a presentation. Every sentence defines a projective set: elements are reals satisfying an arithmetic coherence condition, and group equations are checked coordinatewise.
+
+\begin{theorem}
+For each integer $k\ge1$ there is a first-order group sentence whose satisfaction set on these towers is $\boldsymbol\Sigma^1_k$-complete under continuous reductions from Cantor space. There is also a $\boldsymbol\Pi^1_k$-complete example. The reductions witnessing hardness can take values in metabelian groups of exponent dividing $30$.
+\end{theorem}
+We establish completeness in the indicated presentation. The conclusion concerns the levels reached in the projective hierarchy. It leaves the classification of individual degrees within a level open.
+
+\section{Encoding a graph and its entire power set}
+Let $V=\mathbb N$ and let $E$ be the edges of a simple undirected graph. Write $C_p$ for the cyclic group of order $p$ and use the product topology. Put
+\[
+ B=C_2^V,\qquad A=C_5^V\times C_3^E,\qquad G=A\rtimes B.
+\]
+Here $b\in B$ multiplies the coordinate at vertex $v$ by $(-1)^{b_v}$, and the coordinate at edge $uv$ by $(-1)^{b_u+b_v}$. These continuous actions commute. We have $[G,G]\subseteq A$ and $g^2\in A$, so $g^{30}=1$. Restriction to the first $n$ vertices and their induced edges gives a tower of finite groups with surjective projections and limit $G$. Lexicographic coding of finite tuples supplies the tables and bonding maps uniformly from the finite induced graph, hence continuously and effectively from the graph code.
+
+For $p\in\{3,5\}$ call $a$ a $p$-witness if $a^p=1$ and $[G:C_G(a)]=2$. Both conditions are first-order: for example the second says there are precisely two conjugates. Any $a$ with $a^p=1$ projects trivially to $B$ and belongs to the $p$-part of $A$. The centralizer of such an $a$ is the inverse image in $G$ of the intersection of the kernels of its support characters in $B$. Distinct coordinates in a given part have distinct nonzero characters. Two distinct such characters in an $\mathbb F_2$-vector space give four jointly attained values. Thus a $p$-witness has exactly one support coordinate, and conversely each nonzero one-coordinate element is a witness. This reasoning also excludes infinite support.
+
+Take $5$-witnesses modulo equality of centralizers as the vertices; this gives precisely $V$. Distinct vertices represented by $a,b$ are adjacent exactly when some $3$-witness $e$ satisfies
+\[
+ \forall g\ \big[g\in C_G(e)\ \longleftrightarrow ((g\in C_G(a))\longleftrightarrow(g\in C_G(b)))\big].
+\]
+Indeed this asserts that the character of $e$ is the sum of those of $a,b$. Declare $a\in S_g$ when $g\notin C_G(a)$. This depends only on the vertex, and $S_g$ ranges over \emph{every} subset of $V$ as $g$ ranges over $B\subseteq G$. We can therefore translate graph formulas with individual and monadic quantifiers effectively into group formulas, preserving truth on all the constructed groups. In particular set quantifiers have full power-set semantics.
+
+The same completeness assertion holds for the usual concrete coding by closed subgroups of a product $D$ containing countably many copies of every finite group. In the Vietoris topology the projection of a closed subgroup onto any fixed finite subproduct is locally constant: it suffices to test which of finitely many clopen fibers it meets. Thus its canonical tower is read continuously. For hardness, at designated coordinates of $D$ use the finite groups for the complete graphs on the first $n$ vertices. Embed each finite group for the induced graph there by setting the missing edge coordinates to zero. Embed the inverse limit diagonally by its compatible restrictions, using identity on the remaining coordinates of $D$. Its image is compact and hence closed. Its projection onto any finite subproduct depends only on the induced graph up to the largest designated level involved, by surjectivity of the restriction maps. This is precisely continuity in the hyperspace topology.
+
+\section{Controlling the upper bound on arbitrary towers}
+The syntactic translation introduces extra group quantifiers, so its syntax alone would give a weaker upper bound. In any tower with limit $H$, a centralizer is closed; if it has index two it is open, normal and the kernel of a unique continuous nonzero character $H\to C_2$. Every continuous character factors through one finite level because its kernel contains the kernel of a level projection. Enumerate characters by level and table. Different names are compared at their common higher level; surjectivity gives equality there exactly when the characters agree.
+
+For a named nonzero $\chi$ at level $m$, the assertion that its kernel is the centralizer of a $p$-witness is arithmetic in the tower code. Choose an element of the odd coset at level $m$ and extend it to a coherent $u$ by least lifts. We need $a^p=1$, $a$ commuting with $\ker\chi$, and $[a,u]\ne1$. The first two are closed and the last is witnessed at a finite stage $j\ge m$. More explicitly, for some $j$ and every $t\ge j$, the finite group at $t$ must have an element $a_t$ with $a_t^p=1$ commuting with the entire finite kernel of the induced character and with $[a_j,u_j]\ne1$ after projection to $j$. Projections map the finite kernels onto one another. Thus the finite conditions are necessary and form a finitely branching tree under projection; arbitrarily high nodes yield a coherent witness by compactness. Commuting with the kernel but failing to commute with $u$ makes the centralizer exactly the kernel.
+
+Consequently variables for vertices can be replaced by natural numbers naming available characters, equality by equality of character tables, and adjacency by availability of a $3$-witness for the sum of the two distinct vertex characters. Membership in the set represented by a path $g$ is read at one finite level. Thus any translated first-order graph matrix with free set parameters is arithmetic in the code and those paths. For a prefix of $k$ alternating blocks of set quantifiers beginning existentially, the translated group sentence has a $\boldsymbol\Sigma^1_k$ satisfaction set on \emph{all} towers: quantify over real paths with arithmetic coherence guards, then use this arithmetic matrix. No claim that every subset is represented in an arbitrary group is needed for the upper bound.
+
+\section{Sharpness and a computable example}
+Take a complete $\Sigma^1_k$ predicate of a real $P$, given by $k$ alternating blocks of set quantifiers followed by an arithmetic matrix in the standard structure $(\mathbb N,+,\times,P)$. Such a fixed predicate exists by the universal-set normal form for the effective projective pointclasses: a real can code both an index and a real parameter. Its sections give continuous reductions for boldface predicates. Set quantifiers over functions can as usual be replaced by set quantifiers with arithmetic total-function guards.
+
+For clarity, code this arithmetic structure by a simple graph. Make number nodes tagged by the value of $P$, and operation nodes for each ordered input pair and each operation. Give each operation node three private position nodes carrying distinct role tags. Join each position node to its operation node and to the corresponding input or output number node. Encode the finitely many node tags by distinct fixed numbers of private degree-one neighbors, all tag numbers at least two. Core nodes consequently have degree at least two; leaves have none of their own degree-one neighbors. This decodes every sort and both operation graphs by first-order formulas, including for repeated arguments. Use a fixed block of potential leaves per core node and leave unused leaves isolated. This gives a graph on a fixed computably indexed countable domain depending continuously on $P$. Quantified sets are queried only on number nodes, whose every subset extends to a set of graph vertices.
+
+Compose the arithmetic-to-graph interpretation with the graph-to-group construction. The resulting single group sentence has the required hardness; the preceding section gives the matching upper bound. Negation gives the dual examples.
+
+Finally fix $P=\varnothing$ in the construction. The resulting tower is computable, and translating arbitrary full second-order arithmetic sentences gives a computable many-one reduction to its pure group theory. In the reverse direction quantify over coherent paths of this particular computable tower in second-order arithmetic and express multiplication and equality levelwise. This proves the stated degree equivalence.
+
+\paragraph{Sources and priority.}
+A. Nies, \href{https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf}{Kazan lecture}, 25 June 2019, slide 34;
+G. Barmpalias et al., \href{https://arxiv.org/abs/2507.03972}{Open problems in computability theory and descriptive set theory}, Problem 17.
+For the related graph encoding in the isomorphism problem see A. Nies, \href{https://arxiv.org/abs/1604.00609}{The complexity of isomorphism between countably based profinite groups}. The argument here needs arbitrary vertex subsets represented by individual group elements, plus a uniform upper bound away from the constructed examples.
+For universal sets see Y. N. Moschovakis, \emph{Descriptive Set Theory}, 2nd ed., Chs. 3--4.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
