@@ -1,0 +1,185 @@
+version: v0.4
+project:
+  name: A zero-one law for two-connected graphs
+  description: For every proper minor-closed edge-gluing class containing a cycle and every quantifier
+    rank, one finite two-connected class member agrees with a uniform labelled two-connected sample
+    on every sentence of rank at most q in both the vertex and incidence vocabularies, simultaneously
+    with probability at least 1−exp(−cn).
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - cs.LO
+  msc2020:
+  - 05C80
+  - 03C13
+  - 05C83
+sources:
+- title: A zero-one law for two-connected graphs
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-two-connected-graph-zero-one-law
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/two-connected-graph-zero-one-law
+  relationship: formalizes
+- title: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz
+  location: https://arxiv.org/abs/1401.7021v2
+  relationship: background
+  note: Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz (two-connected question in §6)
+status:
+  scope: The original rank-uniform theorem, both vocabularies on genuine graphs, normalized nth-root
+    growth, linearly many vertex-disjoint exposed copies with exponential exceptional probability,
+    factorial-exponential enumeration for all proper minor-closed classes, and the explicit finite-satisfiability
+    reductions in both logics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Properness explicitly excludes an ordinary finite labelled simple graph. Minors use
+    disjoint connected branch sets. The proof derives the labelled enumeration bound without assuming
+    any external theorem, and derives the triangle and single edge from a cycle. The assumption of
+    addability is unnecessary for these conclusions. The single typical finite block is in the class,
+    handles both logics at once, and the one exponentially unlikely event covers every sentence of
+    rank at most q.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: One typical block for both logics
+    lean: ProperClassMSO.joint_typical_block
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: For every proper minor-closed class closed under shared-edge gluing and containing a cycle,
+      and each quantifier rank, one actual finite two-connected member simultaneously agrees with
+      a uniform labelled sample on all vertex and incidence MSO sentences of at most that rank, with
+      probability at least one minus exp(−cn).
+  - source: Rank-uniform exponential zero–one law
+    lean: ProperClassMSO.proper_uniform_law
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The full simultaneous agreement conclusion for vertex and incidence MSO follows from properness,
+      graph minor closure, edge gluing and a cycle.
+  - source: Positive finite normalized growth
+    lean: ProperClassMSO.proper_growth
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The nth roots of the labelled two-connected graph counts divided by n! converge to a real
+      growth constant at least one.
+  - source: Linearly many disjoint prescribed blocks
+    lean: ProperClassMSO.proper_packed
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: Each fixed oriented-edge-rooted class block appears on linearly many pairwise vertex-disjoint
+      sets. Every copy has both external connections on its root and a two-connected remainder. The
+      failure probability is exponentially small.
+  - source: Two explicit reductions of finite block satisfiability
+    lean: ProperClassMSO.proper_reductions
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: In both the vertex and incidence vocabularies, a formula has a finite two-connected class
+      model precisely when the stated transformed sentence has limiting truth probability one.
+  - source: Factorial-exponential smallness of proper minor-closed classes
+    lean: ProperClassMSO.Enumeration.proper_small
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: Every finite-graph class excluding one finite labelled graph and closed under disjoint connected
+      branch-set minors has at most n!Dⁿ labelled members of order n for one real constant D≥1.
+  - source: Bounded edge density from a forbidden clique minor
+    lean: ProperClassMSO.Enumeration.clique_minor_density
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: A minor-closed class omitting Kₖ has at most (2ᵏ−1)n edges in every n-vertex member, via
+      induction and explicit contracting branch sets.
+  - source: Linear number of distinct high-vertex neighborhoods
+    lean: ProperClassMSO.Enumeration.neighborhood_count
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: A saturated matching of length-two paths gives a minor on the high set. Every remaining
+      distinct neighborhood is a clique in that minor.
+  - source: Injective reconstruction of reducible labelled graphs
+    lean: ProperClassMSO.Enumeration.fits_unique
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The shortened graph, designated survivor and bounded local binary data determine the entire
+      original labelled graph for either a twin deletion or an edge contraction.
+  - source: Correctness of incidence relativization
+    lean: ProperClassMSO.Logic.hasIncBlock_correct
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The incidence sentence transformer selects exactly the vertices and genuine edges of an
+      induced two-connected subgraph satisfying the input sentence.
+  - source: Correctness of vertex relativization
+    lean: ProperClassMSO.Logic.hasBlock_correct
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The vertex sentence transformer is true precisely when an actual induced two-connected subgraph
+      satisfies the input sentence.
+  - source: Defining two-connectivity in the incidence vocabulary
+    lean: ProperClassMSO.Logic.inc_block_correct
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The translated incidence sentence defines the two-connected members, including K₂.
+  - source: Left terminal exclusion
+    lean: ProperClassMSO.Series.interior_start
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: No interior label equals the left terminal.
+  - source: Right terminal exclusion
+    lean: ProperClassMSO.Series.interior_finish
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: No interior label equals the right terminal.
+  - source: Size of the second side
+    lean: ProperClassMSO.Series.b_card
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The second induced side has exactly the stated number of labels.
+  - source: Actual inserted interiors
+    lean: ProperClassMSO.Insertion.mem_inserted
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The vertices in each insertion interior are precisely its private vertex labels.
+  - source: Induced copy adjacency
+    lean: ProperClassMSO.Insertion.copy_edges
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: Inserted copies preserve and reflect adjacency.
+  - source: Copy injectivity
+    lean: ProperClassMSO.Insertion.copy_inj
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: Each copy embeds injectively.
+  - source: Insertion symmetry
+    lean: ProperClassMSO.Insertion.symmetric
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The insertion relation is symmetric.
+  - source: Insertion simplicity
+    lean: ProperClassMSO.Insertion.irreflexive
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: The insertion introduces no loops.
+  - source: Adjacency within a rooted component
+    lean: ProperClassMSO.Logic.own
+    module: SolvedProblems.ProperMinorClosedMSO
+    status: proved
+    note: Two interior vertices of the same rooted patch are adjacent exactly when they are adjacent
+      in its original simple graph.
