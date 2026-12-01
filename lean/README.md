@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**188 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 696 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**189 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 703 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **172 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 20, 6 have partial proofs and 14 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **173 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 19, 6 have partial proofs and 13 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 160 to 170 added 39 checked declarations across 10 manuscripts in 10 comparison packages. [Changes since the 160-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/5e659e9421a56ad60327f5874ed33df76979af19...f61c35f359254c64a99e5873803f6efac19b7992)
 
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [When does an overwide matrix factorization have intrinsic training dynamics?](../results/learning-theory/overwide-intrinsic-dynamics/) | [Main theorem](SolvedProblems/OverwideIntrinsicDynamics.lean) | At a fixed overwide initialization of full row rank, a loss-independent metric is a local function of the matrix product along all autonomous gradient flows exactly when the J-skew Gram action has rank nm. The positive case gives a smooth metric for concatenations and the negative case excludes even a discontinuous common metric. [Statement](Statements/OverwideIntrinsicDynamics.lean) | The manuscript’s local metric observable is the entire linear operator A ↦ PA+AQ evaluated along each training path. The negative direction uses constant and quadratic autonomous losses and their first three derivatives as an alternative to the manuscript’s open-reachability argument. The 1,611-line standalone reference is verified locally and exceeds the registry’s single-file submission limit. |
 | [Attainment and a convergent formula for signed distance energy on polygon boundaries](../results/metric-geometry/polygon-boundary-energy/) | [Main theorem](SolvedProblems/PolygonBoundaryAttainment.lean) | Every finite simple polygonal loop with noncollinear corners has a unique signed mass-one boundary-energy maximizer. It decomposes into integrable arclength densities and vertex atoms. The dyadic inverse-distance-matrix series computes its value with a geometric tail. [Statement](Statements/PolygonBoundaryAttainment.lean) | The 3,095-line reference exceeds the registry’s single-file submission limit. Kernel comparison uses the full reference locally. |
 | [Rank-uniform MSO zero–one laws for two-connected graphs](../results/finite-model-theory/two-connected-graph-zero-one-law/) | [Main theorem](SolvedProblems/ProperMinorClosedMSO.lean) | For every proper minor-closed edge-gluing class containing a cycle and every quantifier rank, one finite two-connected class member agrees with a uniform labelled two-connected sample on every sentence of rank at most q in both the vertex and incidence vocabularies, simultaneously with probability at least 1−exp(−cn). [Statement](Statements/ProperMinorClosedMSO.lean) | The secondary decidability classification by bounded treewidth and its connected and unrestricted sampling corollaries remain outside these targets. The 5,744-line reference exceeds the registry’s single-file submission limit and is replayed locally. |
 | [Adjacent jumps in 123-avoiding permutations at fixed and growing radii](../results/permutation-patterns/adjacent-jump-limit/) | [Main theorem](SolvedProblems/BoundedJumpRadius.lean) | For the actual counts of 123-avoiders with every adjacent jump at most m, the limiting nth root exists, and the deficit from four is asymptotic to 16π²/m². [Statement](Statements/BoundedJumpRadius.lean) | The distinct Brownian-excursion joint convergence claims for the rise and fall running maxima are open in this formalization. The 3,394-line reference is replayed locally and exceeds the registry’s single-file limit. |
@@ -230,7 +231,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 208 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 209 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -242,4 +243,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 207 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 208 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: When does an overwide matrix factorization have intrinsic training dynamics?
+  description: At a fixed overwide initialization of full row rank, a loss-independent metric is a
+    local function of the matrix product along all autonomous gradient flows exactly when the J-skew
+    Gram action has rank nm. The positive case gives a smooth metric for concatenations and the negative
+    case excludes even a discontinuous common metric.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.DS
+  msc2020:
+  - 37N30
+  - 15A23
+sources:
+- title: When does an overwide matrix factorization have intrinsic training dynamics?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-overwide-intrinsic-dynamics
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/overwide-intrinsic-dynamics
+  relationship: formalizes
+- title: Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval
+  location: https://arxiv.org/abs/2508.07370
+  relationship: background
+  note: Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval (following Theorem 3.9 (ICLR 2026))
+status:
+  scope: Real matrix factors with positive dimensions n,m and width r > max(n,m). Both factors have
+    full row rank. No rank assumption on the stacked Gram. Includes both diagonal examples and their
+    full-row-rank realization for r ≥ n+m.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Gram, J-skew space, product block, metric operator, real rank and Frobenius gradient
+    are given by explicit matrix formulas. Gradient paths are solutions of the factor ODE with genuine
+    ordinary Fréchet derivatives of a smooth scalar loss. The witnesses to existence use a local inverse
+    for an actual matrix exponential and invariance for every continuously controlled arc. The Lie
+    algebra is generated explicitly, including one-dimensional blocks, and the argument ranges over
+    singular stacked Grams.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: A universal autonomous-loss metric exists exactly at rank nm
+    lean: Overwide.intrinsic_iff_rank
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: For positive n,m, width r > max(n,m), and a fixed pair of full-row-rank real factors, one
+      local product-dependent gradient metric works for every globally smooth autonomous loss if and
+      only if the map Xi ↦ Xi H + H Xiᵀ on the J-skew Lie algebra has rank nm.
+  - source: A smooth common metric propagates along concatenated arcs
+    lean: Overwide.smooth_metric_for_concatenations
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: At rank nm there is a real analytic local Gram section with jointly smooth induced metric.
+      Every true continuously controlled finite-factor Gram path stays on the section while its projected
+      output stays in the open set. This property can be applied to each successive arc.
+  - source: Every smooth scalar loss has an admissible gradient
+    lean: Overwide.all_smooth_losses_have_gradient
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: For each globally smooth loss on the full space of real output matrices there is a smooth
+      negative gradient whose pairing against every perturbation is the ordinary Fréchet differential.
+  - source: The ODE is the factor-space gradient flow
+    lean: Overwide.original_factor_gradient
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: Every factor-space variation of the pulled-back loss pairs against the stated velocity with
+      the negative Frobenius sign.
+  - source: The isotropic examples pass the test
+    lean: Overwide.scalar_blocks_pass
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: For positive scalar diagonal Gram blocks with zero product, the rank is nm.
+  - source: The anisotropic examples fail the test
+    lean: Overwide.anisotropic_blocks_fail
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: For positive diagonal Gram blocks with zero product, two unequal entries in either block
+      force the rank strictly above nm.
+  - source: Both examples have full-row-rank factors
+    lean: Overwide.realize_diagonal
+    module: SolvedProblems.OverwideIntrinsicDynamics
+    status: proved
+    note: At every width r ≥ n+m every positive diagonal Gram in these families is realized by actual
+      full-row-rank factors.

@@ -224,3 +224,4 @@ public import SolvedProblems.BoundedJumpRadius
 public import SolvedProblems.ProperMinorClosedMSO
 public import SolvedProblems.PolygonBoundaryAttainment
 public import SolvedProblems.SphericalDepthMonotonicity
+public import SolvedProblems.OverwideIntrinsicDynamics
