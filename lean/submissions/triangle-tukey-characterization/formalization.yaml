@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: The Tukey depth of a uniform triangle determines its distribution
+  description: On the real plane, the normalized Lebesgue law on any nondegenerate triangle is uniquely
+    determined by its Tukey depth at all query points, among all Borel probability competitors including
+    singular or atomic laws.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 44A12
+sources:
+- title: The Tukey depth of a uniform triangle determines its distribution
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-triangle-tukey-characterization
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/triangle-tukey-characterization
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 1, the uniform-triangle question)
+status:
+  scope: The entire manuscript theorem for the standard triangle and every nonsingular affine image,
+    with its one-sided planar projection-identification lemma.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The standard triangular law is twice the restriction of planar Lebesgue measure to
+    the closed unit right triangle. Depth is the infimum of actual closed-halfspace masses over all
+    unit normals. The proof integrates the exact cap areas, proves the 4st sector formula and recovers
+    the competitor's compact support. Tangency pins the supporting direction even for competitors
+    with atoms. Local projection uniqueness follows by differentiating truncated-power integrals to
+    recover mixed moments and applying Stone–Weierstrass. Countable gluing across the vertex sectors
+    gives equality of measures, and an arbitrary invertible affine map transfers the characterization
+    to every nondegenerate triangle. The 1,334-line standalone reference exceeds the current Palomar
+    registry packaging limit and is verified with the local protected comparator.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Identification on every nondegenerate triangle
+    lean: TriangleDepthLaw.triangle_identification
+    module: SolvedProblems.TriangleDepthIdentification
+    status: proved
+    note: Any planar Borel probability with the same Tukey depth as the uniform law on an invertible
+      affine image of the standard triangle equals that law.
+  - source: Identification on the standard triangle
+    lean: TriangleDepthLaw.standard_triangle_identification
+    module: SolvedProblems.TriangleDepthIdentification
+    status: proved
+    note: Every Borel competitor with equal depth is the normalized Lebesgue law on the closed standard
+      triangle.
+  - source: Exact triangular depth contour
+    lean: TriangleDepthLaw.depth_vertex_sector
+    module: SolvedProblems.TriangleDepthIdentification
+    status: proved
+    note: At an interior point whose first barycentric coordinate is maximal, the actual halfspace
+      depth is four times the product of the other two barycentric coordinates.
+  - source: One-sided planar projection uniqueness
+    lean: TriangleDepthMoments.planar_local_projection
+    module: SolvedProblems.TriangleDepthIdentification
+    status: proved
+    note: For arbitrary compactly supported finite planar measures, equality of all lower-tail projection
+      laws for sufficiently small tilts implies equality on the original open halfplane.

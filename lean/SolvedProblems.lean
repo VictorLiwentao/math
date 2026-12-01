@@ -229,3 +229,4 @@ public import SolvedProblems.GenericSimplexTransversality
 public import SolvedProblems.SphericalAttentionColdThreshold
 public import SolvedProblems.ShortestIntervalIdentification
 public import SolvedProblems.IntegerDifferenceMajorization
+public import SolvedProblems.TriangleDepthIdentification
