@@ -1,0 +1,3 @@
+import SolvedProblems.SchattenEdgeMonotonicity
+
+#print axioms SchattenEdge.value_antitone

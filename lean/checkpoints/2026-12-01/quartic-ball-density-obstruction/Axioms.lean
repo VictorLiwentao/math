@@ -1,0 +1,3 @@
+import SolvedProblems.QuarticAggregationBall
+
+#print axioms QuarticAggregation.ball_candidate_impossible

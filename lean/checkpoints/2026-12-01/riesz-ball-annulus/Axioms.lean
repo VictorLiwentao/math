@@ -1,0 +1,7 @@
+import SolvedProblems.RieszLogarithmicAnnulus
+
+#print axioms RieszAnnulus.logarithmic_radius_transition
+#print axioms RieszAnnulus.no_log_equilibrium_gap
+#print axioms RieszAnnulus.logKernel_polar_integral
+#print axioms RieszAnnulus.hasSum_shellAverage
+#print axioms RieszVariation.euler_lower

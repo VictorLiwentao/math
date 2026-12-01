@@ -1,0 +1,5 @@
+import SolvedProblems.MeromorphicEuclideanFinite
+
+#print axioms EuclideanMeromorphic.system_det_nonzero
+#print axioms MicroscopicWeight.strictly_negative
+#print axioms EuclideanMeromorphic.finite_distribution_continuation

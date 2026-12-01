@@ -14,7 +14,7 @@
 
 These standalone statements and solutions build with the repository toolchain. Lean reported only standard axioms for the named targets. The package records give the exact axiom dependencies, source hashes and repository comparator outcomes available when this checkpoint was saved. The main-branch index tracks protected replay separately.
 
-[Verification records](checkpoints/2026-12-01/checked.json) · [Axiom checks](checkpoints/2026-12-01/Axioms.lean)
+[Verification records](checkpoints/2026-12-01/checked.json) · [Run the per-package axiom checks](checkpoints/2026-12-01/check_axioms.py)
 
 | Manuscript | Checked scope |
 | --- | --- |

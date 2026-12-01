@@ -1,0 +1,6 @@
+import SolvedProblems.FixedRadiusHyperbolicUpper
+
+#print axioms QuotientBallTraces.thick_quotient_linear
+#print axioms QuotientBallTraces.cylinders_finite_vc
+#print axioms QuotientBallTraces.plane_vc_le_four
+#print axioms QuotientBallTraces.deck_project

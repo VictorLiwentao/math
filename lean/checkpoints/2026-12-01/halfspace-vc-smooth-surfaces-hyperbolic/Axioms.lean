@@ -1,0 +1,5 @@
+import SolvedProblems.HyperbolicPlaneComparisons
+
+#print axioms ComparisonH2.hyperbolic_plane_comparisons
+#print axioms ComparisonH2.deformed_eq_riemannian
+#print axioms ComparisonH2.strict_barrier

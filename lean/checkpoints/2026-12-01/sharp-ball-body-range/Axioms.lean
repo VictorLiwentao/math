@@ -1,0 +1,5 @@
+import SolvedProblems.SharpBallBodyRange
+
+#print axioms SharpBallBody.compact_ball_body_counterexample
+#print axioms SharpBallBody.positive_ball_body_counterexample
+#print axioms SharpBallBody.volume_exponent_counterexample

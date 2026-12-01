@@ -1,0 +1,3 @@
+import SolvedProblems.MicroscopicWeightingConvergence
+
+#print axioms MicroscopicWeight.maximizing_sequence

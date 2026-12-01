@@ -1,0 +1,6 @@
+import SolvedProblems.ResistancePlanarityTheorem
+
+#print axioms ResistanceQuery.quadratic_lower
+#print axioms ResistanceQuery.quadratic_upper
+#print axioms ResistancePlanarity.planarity_quadratic_lower
+#print axioms ResistanceQuery.planarity_quadratic_upper

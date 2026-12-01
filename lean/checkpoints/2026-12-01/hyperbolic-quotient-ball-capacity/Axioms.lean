@@ -1,0 +1,10 @@
+import SolvedProblems.HyperbolicBallCapacity
+
+#print axioms SurfaceBallCapacity.graph_fixed_radius
+#print axioms SurfaceBallCapacity.Node.collar_transfer
+#print axioms SurfaceBallCapacity.pair_ball_clique
+#print axioms SurfaceBallCapacity.normal_distance_axis
+#print axioms SurfaceBallCapacity.quotient_normal_bound
+#print axioms SurfaceBallCapacity.width_diverges
+#print axioms SurfaceBallCapacity.rim_bound
+#print axioms SurfaceBallCapacity.seam_remainder

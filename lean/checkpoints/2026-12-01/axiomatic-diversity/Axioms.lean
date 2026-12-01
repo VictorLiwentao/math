@@ -1,0 +1,13 @@
+import SolvedProblems.AxiomaticPairDiversity
+
+#print axioms PairConflictDiversity.Dissimilarity.strict_increase
+#print axioms PairConflictDiversity.Dissimilarity.replace_duplicate
+#print axioms PairConflictDiversity.Dissimilarity.continuous_entries
+#print axioms PairConflictDiversity.Dissimilarity.clone_invariance
+#print axioms PairConflictDiversity.Dissimilarity.relabel
+#print axioms PairConflictDiversity.Dissimilarity.exists_optimum
+#print axioms PairConflictDiversity.Dissimilarity.program_order
+#print axioms PairConflictDiversity.Dissimilarity.card_cuts
+#print axioms PairConflictDiversity.Dissimilarity.quadrature
+#print axioms PairConflictDiversity.Dissimilarity.relative_error
+#print axioms PairConflictDiversity.Dissimilarity.rational_grid

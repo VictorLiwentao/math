@@ -1,0 +1,3 @@
+import SolvedProblems.InfiniteHyperbolicBallCapacity
+
+#print axioms InfiniteSchottky.infinite_ball_capacity

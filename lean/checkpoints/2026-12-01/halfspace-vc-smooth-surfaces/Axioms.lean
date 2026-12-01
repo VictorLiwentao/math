@@ -1,0 +1,4 @@
+import SolvedProblems.FlatTorusComparisons
+
+#print axioms SurfaceComparison.flat_torus_comparisons
+#print axioms SurfaceComparison.midpoint_rigid

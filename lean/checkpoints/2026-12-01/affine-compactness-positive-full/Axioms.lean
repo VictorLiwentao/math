@@ -1,0 +1,3 @@
+import SolvedProblems.AffineCompactPositive
+
+#print axioms AffineCompact.affine_fixed_solution

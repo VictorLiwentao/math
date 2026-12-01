@@ -1,0 +1,5 @@
+import SolvedProblems.CollinearMagnitudeContinuity
+
+#print axioms SegmentMagnitude.mag_singleton
+#print axioms SegmentMagnitude.collinear_diameter
+#print axioms SegmentMagnitude.collinear_continuity

@@ -1,0 +1,5 @@
+import SolvedProblems.QuarticAggregationVirial
+
+#print axioms QuarticAggregation.minimizer_finite_energy
+#print axioms QuarticAggregation.minimizer_pair_moment_identity
+#print axioms QuarticAggregation.singular_minimizer_atomless

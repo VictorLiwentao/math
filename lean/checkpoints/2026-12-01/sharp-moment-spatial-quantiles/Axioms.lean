@@ -1,0 +1,5 @@
+import SolvedProblems.SharpSpatialPowerQuantiles
+
+#print axioms SpatialPowerQuantiles.uniform_coercivity
+#print axioms SpatialPowerQuantiles.lower_moments_fail
+#print axioms SpatialPowerQuantiles.exists_minimum
