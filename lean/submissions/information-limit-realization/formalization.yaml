@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Which limits can information content have?
+  description: Every centered standard Gaussian density multiplied by a log-concave factor is the
+    weak limit of centered information divided by square-root dimension for log-concave Euclidean
+    probability densities. The point mass at zero is also attained.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.ST
+  msc2020:
+  - 60F05
+  - 94A17
+  - 52A40
+sources:
+- title: Which limits can information content have?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-information-fluctuation-limits
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits
+  relationship: formalizes
+- title: Dongbin Li
+  location: https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69
+  relationship: background
+  note: Dongbin Li (Conjecture 8, Section 3.3)
+status:
+  scope: The full realization direction of the limit classification, for arbitrary interval support
+    and general extended-real convex potentials, and the degenerate realization. The compactly supported
+    profile construction uses convex bodies with variable cube cross-sections.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The weak limit uses Borel probability measures in the topology of weak convergence
+    and Euclidean Lebesgue densities with convex negative logarithm on their actual positive support.
+    The construction truncates the log-concave factor and recovers arbitrary target laws by dominated
+    convergence and a diagonal dimension sequence. The threshold for normal approximation is addressed
+    in the companion counterexample.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sufficiency in the classification
+    lean: InformationFluctuations.limit_target_realizable
+    module: SolvedProblems.InformationLimitRealization
+    status: proved
+    note: Every stated centered target law, including the point mass, occurs along unbounded Euclidean
+      dimensions.
+  - source: Nondegenerate weak limits, realization
+    lean: InformationFluctuations.realize_gaussian_factor
+    module: SolvedProblems.InformationLimitRealization
+    status: proved
+    note: Every measurable centered density whose logarithm plus the Gaussian quadratic is concave
+      on its positive support is realized.
+  - source: The degenerate case
+    lean: InformationFluctuations.zero_information_limit
+    module: SolvedProblems.InformationLimitRealization
+    status: proved
+    note: Uniform unit-cube densities give exactly zero centered information in every dimension.
