@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture
+  description: The manuscript’s explicit Euclidean rectangles disprove Madiman’s conjecture for both
+    magnitude and maximum diversity. Lean proves the exact midpoint set and the full chain of rational
+    bounds.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 52A40
+  - 51F99
+sources:
+- title: Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-madiman-magnitude-brunn-minkowski
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski
+  relationship: formalizes
+- title: Mokshay Madiman
+  location: https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487
+  relationship: background
+  note: Mokshay Madiman (public statement on p. 12, posed in May 2015 (ref. 38))
+status:
+  scope: For the perpendicular rectangles of half-widths 199/100 and 1/100, their midpoint set is
+    the full Euclidean square. At scale 1/1000, its magnitude and maximum diversity are at most 48000/47905,
+    strictly below 100199/100000, which bounds below the geometric mean for the two rectangles in
+    either quantity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The metric is Mathlib’s Euclidean distance on the complex plane. Rectangles are closed
+    point sets, midpoints are ordinary vector-space midpoints, and the variational definitions use
+    all finite signed or nonnegative normalized weight vectors, respectively. The quantitative 95/48
+    square bound is proved through angular projections and their second-moment deficit. A positive
+    four-corner measure proves the lower rational bound directly.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Euclidean counterexample in the main theorem
+    lean: RectangleMagnitude.euclidean_counterexample
+    module: SolvedProblems.MadimanEuclidean
+    status: proved
+    note: Checks the exact Minkowski midpoint, scale, rectangles, and all three rational comparisons
+      for both magnitude and maximum diversity.
+  - source: Distance-energy deficit of the square
+    lean: RectangleMagnitude.square_energy
+    module: SolvedProblems.MadimanEuclidean
+    status: proved
+    note: For every finite signed weighting of points in the full Euclidean square, its distance energy
+      is at most 95/48 times its total mass squared.
