@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counting Shevelev's cyclic Latin rectangles},pdfauthor={Wentao Li}}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{theorem}{Theorem}
+\title{Counting Shevelev's cyclic Latin rectangles}
+\author{Wentao Li}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Shevelev asked for the number of three-row Latin rectangles with prescribed column sets $\{i,i+1,i+3\}$ modulo $n$. We give an exact formula for every $n\ge4$. Apart from a periodic term, the answer is a power sum of the roots of $x^3-x-2$. We also give a marked-matching proof of his adjacent conjecture on the permanents of integer circulants under constant translation, and explain a possible overlap with his earlier work.
+\end{abstract}
+\section{An exact count for every order}
+In each of $n$ labeled columns, put the three given symbols into three labeled rows. Each row must be a permutation of $\mathbb Z/n\mathbb Z$. This is precisely the cardinality requested in Section 10, Open Problem (4), of Shevelev \cite{shev}: his matrix $I_n+P+P^3$ records membership in each column set. Changing the convention for the cyclic shift reverses the labels and gives the same count. The three offsets are distinct for $n\ge4$.
+
+\begin{theorem}
+Define $s_0=3$, $s_1=0$, $s_2=2$ and $s_n=s_{n-2}+2s_{n-3}$ for $n\ge3$. Then the number of rectangles is
+\[
+ L_n=3s_n+9+3(-1)^n+6\cos(\pi n/2)\qquad(n\ge4).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $a_i,b_i,c_i$ denote the row labels of symbols $i,i+1,i+3$ in column $i$. The labels are the three colors $0,1,2$. At column $i$ the triple $(a_i,b_i,c_i)$ must have three different colors. At symbol $i$ the triple $(a_i,b_{i-1},c_{i-3})$ must also have three different colors. These two requirements express all the Latin constraints.
+
+Just before column $i$, retain
+\[
+ (u,v,w,x)=(b_{i-1},c_{i-3},c_{i-2},c_{i-1}).
+\]
+There is no continuation if $u=v$. Otherwise $a_i$ is the third color, and $(b_i,c_i)$ is either $(u,v)$ or $(v,u)$. The two successor states are therefore
+\[
+                 (u,w,x,v)\quad\text{and}\quad(v,w,x,u).
+\]
+Let $T$ be this directed adjacency matrix. Each rectangle gives one closed walk of length $n$ with time zero fixed at column zero. Conversely each such walk uniquely recovers $b_i,c_i$ from consecutive states, and $a_i$ from the two incoming colors. The shifts in the update impose consistency also at the cyclic seam. Thus $L_n=\tr(T^n)$, with no rotations or color permutations factored out.
+
+Each transition preserves the multiset of the four colors. Up to relabeling the used colors, the possibilities and their determinants $D(t)=\det(I-tT_{\rm block})$ are
+\[
+\begin{array}{cccc}
+\toprule
+\text{representative} & \text{number of blocks} & \text{states per block} & D(t)\\
+\midrule
+0000 &3&1&1\\
+0001 &6&4&1-t\\
+0011 &3&6&1-t^2\\
+0012 &3&12&(1+t^2)(1-t^2-2t^3)\\
+\bottomrule
+\end{array}
+\]
+Here are details of the finite determinant calculation. In a determinant of this form a collection of disjoint directed simple cycles contributes $(-1)^{\#\mathrm{cycles}}t^{\mathrm{total\ length}}$. In the first three rows the only cycles are, respectively, none, the loop $1000$, and the pair $0101,1010$. In the last row the following list gives every simple cycle with cyclic rotations identified. It can be obtained by starting at each string in lexicographic order, following the two displayed successors, and retaining paths returning to their start without visiting a smaller or repeated intermediate string.
+\[
+\begin{array}{l}
+1002,\ 1020,\ 1200\\
+2001,\ 2010,\ 2100\\
+0102,\ 1020,\ 0201,\ 2010\\
+0102,\ 1020,\ 1200,\ 2001,\ 2010\\
+0201,\ 2010,\ 2100,\ 1002,\ 1020\\
+1002,\ 1020,\ 1200,\ 2001,\ 2010,\ 2100 .
+\end{array}
+\]
+Only the two triangles are disjoint, giving $1-2t^3-t^4-2t^5$ after cancellation of the two degree-six contributions. This is the fourth factorization in the table.
+
+Let $\lambda_1,\lambda_2,\lambda_3$ be the roots of $x^3-x-2$. Their $n$th power sum is $s_n$ by Newton's identities and their cubic equation. The nonzero eigenvalues of the last block are these three roots and $\pm\mathrm i$. The other nonempty spectra contributing to the trace are $\{1\}$ and $\{1,-1\}$. Adding their powers with the block multiplicities yields the formula.
+\end{proof}
+The first values for $4\le n\le10$ are $24,36,48,48,120,132,192$. The accompanying verifier fills the columns directly through $n=14$, separately from the transfer calculation.
+
+\section{The circulant congruence}
+Shevelev's preceding problem, Section 10(3) of \cite{shev}, asks whether
+$\per M\equiv(-1)^n\per(mJ-M)\pmod n$ for every integer circulant $M$ and every integer $m$. Here $J$ is the all-ones matrix. The following stronger polynomial statement yields the congruence for prime and composite orders at once.
+
+\begin{theorem}
+Suppose an integer $n\times n$ matrix $M$ is invariant under a group of paired row and column permutations acting transitively on the rows. Then
+\[
+           \per(M+tJ)-\per M\ \in\ nt\,\mathbb Z[t].
+\]
+In particular the assertion holds for every integer circulant, using simultaneous cyclic shifts of rows and columns.
+\end{theorem}
+\begin{proof}
+Write $r_k$ for the total weight of the $k$-matchings of $M$, each matching weighted by the product of its entries, and take $r_0=1$. The coefficient of $t^s$ in $\per(M+tJ)$ is $s!r_{n-s}$: after choosing the entries from $M$, the remaining $s$ rows can be matched to the remaining $s$ columns in $s!$ ways. For $s\ge1$, mark one unused row. The total weight of marked matchings is $s r_{n-s}$. By row transitivity each possible marked row contributes the same integer $h_s$. Hence $s r_{n-s}=nh_s$, so $s!r_{n-s}=n(s-1)!h_s$. Taking $t=-m$ gives the claimed sign and congruence.
+\end{proof}
+The modulus $n$ in this coefficient statement is sharp for every order: at $M=I_n$ the coefficient of $t$ is exactly $n$.
+
+\paragraph{Priority and relation to Minc's list.}
+The 2011 preprint \cite{arxiv} poses both questions; the 2013 journal article \cite{shev} prints them together on page 11. Lavi cites the article as background under Greenstein's Problem 3 \cite{lavi}. Greenstein asks which permanents occur for all cubic bipartite supports of a given order. Our counting problem instead fixes the support and counts labeled factorizations on it.
+
+Shevelev credits a prime-order result in the journal article. The preprint also describes a unit-shift result for arbitrary circulants and cites his 1988 paper on Yamamoto's conjecture. If the unit-shift theorem applies to arbitrary \emph{integer} circulants, iteration on $M+jJ$ already proves the stated congruence for every $m$. We have not verified the coefficient domain in the 1988 paper, and claim no new priority for the congruence. A search for the Latin-rectangle formula under its column-set, circulant-support and edge-coloring descriptions did not identify an earlier answer. The all-orders proof and its priority await independent review.
+\begin{thebibliography}{3}
+\bibitem{shev} V. Shevelev, \emph{Spectrum of permanent's values and its extremal magnitudes in $\Lambda_n^3$ and $\Lambda_n(\alpha,\beta,\gamma)$}, Journal of Optimization (2013), article 289829, Section 10(3)--(4). \href{https://doi.org/10.1155/2013/289829}{Journal article}.
+\bibitem{arxiv} V. Shevelev, \emph{ibid.}, preprint (2011), Open Problems 3 and 4 and reference [15]. \href{https://arxiv.org/abs/1104.4051}{arXiv:1104.4051}.
+\bibitem{lavi} Y. Lavi, \emph{Minc's list}, \href{https://yair-lavi.com/mincs-list/problem-3/index.html}{Problem 3}, reference 5.
+\end{thebibliography}
+\small\noindent Prepared with research and writing assistance from OpenAI Codex.
+\end{document}
