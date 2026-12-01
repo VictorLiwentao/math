@@ -1,0 +1,113 @@
+version: v0.4
+project:
+  name: Balls on hyperbolic surfaces can realize every finite labeling
+  description: For every m an actual finite connected graph strictly shatters m probes at radius 3/2.
+    Pair ball traces force a clique minor in the graph metric. The signed coordinate on the curvature
+    −1 upper half-plane gives the exact distance to the geodesic axis and bounds cyclic collar distances.
+    The collar width, rim circumference, seam bound, and shattering transfer are checked.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 30F45
+  - 05C83
+  - 68Q32
+sources:
+- title: Balls on hyperbolic surfaces can realize every finite labeling
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-hyperbolic-quotient-ball-capacity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/metric-geometry/hyperbolic-quotient-ball-capacity
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (Section
+    3.4, question on balls in complete constant-curvature quotients)
+status:
+  scope: Complete proofs of the discrete incidence construction, transfer from the collar estimates,
+    the right-angled-hexagon algebra, and the discrete nearest-probe minor argument. The hyperbolic
+    normal coordinate acts on Mathlib’s actual hyperbolic plane, and the collar distance is the infimum
+    over all deck dilations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The finite connected graph has probe, subset-center, and hub vertices, and actual graph
+    distances one or two. The arbitrary-graph minor has explicitly disjoint connected branch sets
+    with a graph edge between every two, built by nearest-probe cells with deterministic tie breaking.
+    The signed normal coordinate arsinh(Re z/Im z) on the curvature −1 upper half-plane is nonexpanding
+    and invariant under positive dilations. For cuffs of lengths in (0,1] the right-angled-hexagon
+    formula gives a cuff-independent bound for seam length after subtracting endpoint half-widths.
+    The full hyperbolic surface existence and surface genus assertions have additional unverified
+    geometric prerequisites. Bhusal et al., Section 3.4, https://arxiv.org/abs/2611.13337
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: All finite graph traces
+    lean: SurfaceBallCapacity.graph_fixed_radius
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: Every m has a finite incidence graph whose m distinct probes are strictly shattered at the
+      fixed threshold 3/2.
+  - source: Transfer to chamber representatives
+    lean: SurfaceBallCapacity.Node.collar_transfer
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: Representatives of this graph with the stated lower bound and one-edge additive upper error
+      strictly realize every subset at one common radius 3w.
+  - source: Voronoi clique minor
+    lean: SurfaceBallCapacity.pair_ball_clique
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: In every connected unweighted graph whose balls realize every pair trace on n distinct probes,
+      their nearest-probe cells give disjoint connected branch sets of a complete graph minor.
+  - source: The true signed normal distance
+    lean: SurfaceBallCapacity.normal_distance_axis
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: The absolute signed coordinate equals the hyperbolic distance to the imaginary-axis geodesic.
+  - source: Noncontraction obstruction for collar crossings
+    lean: SurfaceBallCapacity.quotient_normal_bound
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: Coordinate differences lower-bound the infimum of hyperbolic distances over all cyclic deck
+      powers.
+  - source: Diverging collar widths
+    lean: SurfaceBallCapacity.width_diverges
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: The collar half-width tends to infinity as the cuff length decreases to zero.
+  - source: Uniform rim circumferences
+    lean: SurfaceBallCapacity.rim_bound
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: Every positive cuff length at most one gives a rim circumference at most twice cosh(1).
+  - source: Uniform residual seam length
+    lean: SurfaceBallCapacity.seam_remainder
+    module: SolvedProblems.HyperbolicBallCapacity
+    status: proved
+    note: For all three small or unit cuff lengths the hexagon formula bounds the residual seam length
+      between zero and log(2(cosh(1)+cosh(1)²)).

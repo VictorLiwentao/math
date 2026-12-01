@@ -272,3 +272,8 @@ public import SolvedProblems.FiniteMagnitudeCollapse
 public import SolvedProblems.GeodesicInducedNorm
 public import SolvedProblems.GraphCenteredBallShattering
 public import SolvedProblems.LensMedianBreakdown
+public import SolvedProblems.HyperbolicBallCapacity
+public import SolvedProblems.AffineCompactPositive
+public import SolvedProblems.HyperbolicPlaneComparisons
+public import SolvedProblems.ResistanceAdjacencyTheorem
+public import SolvedProblems.HausdorffGaugeProfiles

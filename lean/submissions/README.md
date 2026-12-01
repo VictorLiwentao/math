@@ -293,6 +293,11 @@ Each reference in this group compiles independently with a checked proof body. T
 | [geodesic-induced-quasinorm](geodesic-induced-quasinorm/comparator.json) | 4 | 39,005 | `498a2a9f397a50ae0dce6258fd93284108b08d460d224dd48bf7a2774451033f` |
 | [graph-centered-ball-shattering](graph-centered-ball-shattering/comparator.json) | 1 | 34,892 | `272a6c2c99ba9429b04193ae3bdebfb76655cc7de9b43d1657a01ec97b044a8e` |
 | [lens-median-breakdown](lens-median-breakdown/comparator.json) | 3 | 36,736 | `69b1112efab9c0137926aecbc23f0b98e21df02d02cadddf29f1745f8e53c820` |
+| [hyperbolic-quotient-ball-capacity](hyperbolic-quotient-ball-capacity/comparator.json) | 8 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
+| [affine-compactness-positive-full](affine-compactness-positive-full/comparator.json) | 1 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
+| [halfspace-vc-smooth-surfaces-hyperbolic](halfspace-vc-smooth-surfaces-hyperbolic/comparator.json) | 3 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
+| [resistance-adjacency-quadratic-lower](resistance-adjacency-quadratic-lower/comparator.json) | 3 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
+| [hausdorff-gauge-profile-cardinality](hausdorff-gauge-profile-cardinality/comparator.json) | 5 | [47,683 in shared export](verified-groups/68e0aaaac0a9c730258e14b26087299a9b0f095a142747c80dafce546af38f8f.json) | `0c2d7dc698bb5958c1440901e348ea9ef52e23407907fb98f1b40e05a0ca0120` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 
