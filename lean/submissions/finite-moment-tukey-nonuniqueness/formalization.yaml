@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Halfspace depth does not characterize distributions with finite moments of any prescribed
+    order
+  description: For every finite order k, there is an open interval of pairwise distinct everywhere-positive
+    smooth probability densities on the real plane with identical Tukey depth at every point and identical
+    finite mixed moments through order k.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 44A12
+sources:
+- title: Halfspace depth does not characterize distributions with finite moments of any prescribed
+    order
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-moment-tukey-nonuniqueness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 1, finite-expectation question)
+status:
+  scope: The entire unconditional manuscript theorem, including the nonzero Radon-localized signed
+    density, pairwise distinct actual Borel probability laws, pointwise equality of all depths, and
+    equality and integrability of the actual moments.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The baseline is a positive smooth mixture of three compact densities and a product-polynomial
+    tail. Its Tukey depth is at most 5/12, and both sides of every cutting line in a rectangle of
+    slopes and offsets have strictly larger mass. The proof constructs a signed perturbation from
+    smooth angular and offset bumps, a one-dimensional absolute-frequency multiplier and a ridge integral.
+    Fourier inversion computes every directional projection, integration by parts and angular support
+    give polynomial spatial decay, and a polynomial identity in the projection slope forces all required
+    mixed moments to vanish. Small multiples preserve positivity and mass and alter only inactive
+    cuts. The theorem compares the actual Borel laws at all query points and proves the parameterization
+    is injective.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Unconditional equal-depth, equal-moment nonuniqueness
+    lean: FiniteMomentLaw.finite_moment_nonuniqueness
+    module: SolvedProblems.FiniteMomentDepthNonuniqueness
+    status: proved
+    note: For each finite k there is an open interval of pairwise distinct smooth strictly positive
+      planar laws with identical Tukey depths everywhere and identical finite mixed moments through
+      k.
+  - source: Nonzero localized signed perturbations
+    lean: FiniteMomentRadon.localized_patch
+    module: SolvedProblems.FiniteMomentDepthNonuniqueness
+    status: proved
+    note: At any prescribed angular and offset scale, a nonzero smooth real perturbation has polynomial
+      decay of any prescribed sufficient order, zero low mixed moments, and zero halfspace mass outside
+      the two mirrored patches.
+  - source: Strictly inactive cutting lines
+    lean: FiniteMomentLaw.inactive_rectangle
+    module: SolvedProblems.FiniteMomentDepthNonuniqueness
+    status: proved
+    note: There is an open rectangle of slopes and offsets for which both oriented halfplanes exceed
+      the baseline's global Tukey-depth bound by a fixed positive margin.
+  - source: Smooth positive baseline with a strict depth bound
+    lean: FiniteMomentLaw.smooth_baseline_exists
+    module: SolvedProblems.FiniteMomentDepthNonuniqueness
+    status: proved
+    note: An explicit normalized positive smooth planar density has polynomial lower tails, mixed
+      moments through the prescribed order and maximum Tukey depth at most 5/12.
