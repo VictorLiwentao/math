@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: The sharp order cutoff for relative Renyi comparisons under power-law tails
+  description: For a fixed positive lower divergence d and shape parameter s>0, the higher-order divergences
+    of all normalized relative densities whose s-th power is concave on the positive support have
+    a uniform finite bound exactly when q<s(ab−dimension). At and above equality compactly supported
+    examples have unbounded higher divergence.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - cs.IT
+  msc2020:
+  - 60E15
+  - 94A17
+  - 52A40
+sources:
+- title: The sharp order cutoff for relative Renyi comparisons under power-law tails
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-heavy-tail-renyi-obstruction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/heavy-tail-renyi-obstruction
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.1.4, Remark 12 and Section 5.1.5)
+status:
+  scope: Both directions of the positive-power cutoff, including the critical order and lower Shannon
+    order p=1, in every positive dimension.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The reference is the actual normalized power-law measure. The positive support and
+    its convexity are included in power concavity. The lower divergence is fixed exactly, and its
+    defining integral is finite. The finite side proves higher-moment integrability and a common bound.
+    For the sharpness direction a critical-growth affine-power family and geometrically separated
+    shells give arbitrarily large finite higher divergences, including at equality.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sharp threshold under positive power concavity
+    lean: PowerTail.sharp_power_order_cutoff
+    module: SolvedProblems.RenyiPowerCutoff
+    status: proved
+    note: A common finite comparison at fixed D_p=d exists if and only if q<s(ab−dimension).
+  - source: Critical and supercritical orders
+    lean: PowerTail.critical_and_supercritical
+    module: SolvedProblems.RenyiPowerCutoff
+    status: proved
+    note: For every proposed bound, a compactly supported normalized density with concave s-th power
+      has the exact lower divergence and a finite higher divergence exceeding that bound.

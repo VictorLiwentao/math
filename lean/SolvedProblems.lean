@@ -267,3 +267,4 @@ public import SolvedProblems.InformationLimitClassification
 public import SolvedProblems.CubeMagnitudeAsymptotic
 public import SolvedProblems.ProfiniteComputableTruthDegree
 public import SolvedProblems.InformationEndpointNormality
+public import SolvedProblems.RenyiPowerCutoff
