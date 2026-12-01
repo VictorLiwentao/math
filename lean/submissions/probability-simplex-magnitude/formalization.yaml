@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: A probability simplex disproves the intrinsic-volume criterion for magnitude
+  description: The closed convex hull of the manuscript’s harmonic probability vertices in real ℓ¹
+    is compact, has infinite first Holmes–Thompson intrinsic volume, and has magnitude between one
+    and exp(2t) at every positive scale, with limit one. The standard m-coordinate simplex satisfies
+    the stated finite bounds, exact initial slope and intrinsic volume.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 52A38
+  - 46B20
+sources:
+- title: A probability simplex disproves the intrinsic-volume criterion for magnitude
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-probability-simplex-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/probability-simplex-magnitude
+  relationship: formalizes
+- title: Mark Meckes
+  location: https://doi.org/10.4153/S0008439522000728
+  relationship: background
+  note: Mark Meckes (Conjecture 1.5 and Proposition 2.3)
+status:
+  scope: The main counterexample for the stated harmonic sequence and the general magnitude bound
+    for families of probability vectors. The finite-dimensional comparison includes the bounds for
+    every m≥1, the right-hand slope 2(1−1/m), and intrinsic volume 2m for every m≥2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The ambient is the actual countable real ℓ¹ space. The compact set is exactly the closed
+    convex hull of e₀ and (1−1/(n+1))e₀+e₍ₙ₊₁₎/(n+1). Compact magnitude uses finite signed energy
+    quotients, with boundedness proved separately. The intrinsic volume uses the coordinate generating-measure
+    width formula on all affine translates of finite spans. Restricted ℓ¹ coordinate forms, including
+    coordinate zero, measure the induced norm on each slice. Signed one-dimensional cut estimates
+    sum to the magnitude certificate. On the finite simplex coordinate estimates with a common center
+    and the explicit vertex weighting give matching initial slopes.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The harmonic probability simplex disproves necessity
+    lean: ProbabilitySimplexMagnitude.counterexample
+    module: SolvedProblems.ProbabilitySimplexWidthCounterexample
+    status: proved
+    note: The explicit closed convex set in ℓ¹ is compact, has infinite first Holmes–Thompson intrinsic
+      volume, has bounded variational magnitude between one and exp(2t) at every positive scale, and
+      has the one-point property.
+  - source: All families of probability vectors
+    lean: ProbabilitySimplexMagnitude.probability_bounds
+    module: SolvedProblems.ProbabilitySimplexWidthCounterexample
+    status: proved
+    note: Every nonempty subset of the nonnegative unit-mass vectors satisfies the stated all-scale
+      bounds.
+  - source: Bounds for all standard finite simplices
+    lean: ProbabilitySimplexMagnitude.standard_bounds
+    module: SolvedProblems.ProbabilitySimplexWidthCounterexample
+    status: proved
+    note: With m≥1 and t≥0, the magnitude lies between m/(1+(m−1)e⁻²ᵗ) and exp(2t(1−1/m)).
+  - source: Exact initial slope
+    lean: ProbabilitySimplexMagnitude.standard_slope
+    module: SolvedProblems.ProbabilitySimplexWidthCounterexample
+    status: proved
+    note: The finite m-coordinate simplex has right-hand magnitude slope 2(1−1/m).
+  - source: Intrinsic volume of the finite simplex
+    lean: ProbabilitySimplexMagnitude.standard_intrinsic
+    module: SolvedProblems.ProbabilitySimplexWidthCounterexample
+    status: proved
+    note: For m≥2 the first intrinsic volume, with the actual induced ℓ¹ norm, is 2m.

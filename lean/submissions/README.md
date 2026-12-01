@@ -264,6 +264,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [sharp-radius-all-sections](sharp-radius-all-sections/comparator.json) | 8 | 48,420 | `a0e93546beee9da26ea9cb6117b8ae50c1c8a5b0191f1e0ede6638706a53696e` |
 | [diameter-disk-selection](diameter-disk-selection/comparator.json) | 4 | 41,842 | `e040904a3cd2ec38ceb2b7328627431218ea238d430d8eb9303b6c79cfab80b0` |
 | [finite-moment-tukey-nonuniqueness](finite-moment-tukey-nonuniqueness/comparator.json) | 4 | 52,873 | `6335bfcc3e61e604d6e5caba16d0c808c0f8ceac64b7d503b5495e412b652826` |
+| [probability-simplex-magnitude](probability-simplex-magnitude/comparator.json) | 5 | 48,760 | `0497e902c0c396c8c501ba950dd00d52f1809f9815ae53f8be82d39346a04e4b` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

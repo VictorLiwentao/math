@@ -243,3 +243,4 @@ public import SolvedProblems.FifthHarmonicDiskSelection
 public import SolvedProblems.SharpRadiusSections
 public import SolvedProblems.DiskSelectionCounterexamples
 public import SolvedProblems.FiniteMomentDepthNonuniqueness
+public import SolvedProblems.ProbabilitySimplexWidthCounterexample
