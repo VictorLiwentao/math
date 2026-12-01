@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**184 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 642 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**185 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 646 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Spherical depth can increase away from an elliptical center](../results/mathematical-statistics/elliptical-spherical-depth-reversal/) | [Main theorem](SolvedProblems/EllipticalDepthReversal.lean) | A positive real-analytic planar density with elliptical level parameter and a nonzero point whose diameter-disk depth strictly increases on doubling. [Statement](Statements/EllipticalDepthReversal.lean) | Radial monotonicity for every spherically symmetric law in dimension at least two is the second theorem of the draft and is separate. |
 | [A unique off-sample Tukey median in every even dimension at least four](../results/mathematical-statistics/unique-tukey-median-off-sample/) | [Main theorem](SolvedProblems/EvenDimensionalTukeyMedians.lean) | For d = 2n ≥ 4 and q = n+1, there is a nonempty open set of configurations with q(q+2) observations whose unique empirical Tukey median lies outside the sample and has exact maximal depth count q+2. Every configuration in the open set is in affine general position. The open set has positive probability under independent standard Gaussian sampling. At d = 4 this gives exactly 5/15 normalized depth for fifteen observations. [Statement](Statements/EvenDimensionalTukeyMedians.lean) | Both theorem statements are covered. The manuscript’s explicit integer-coordinate four-dimensional certificate is a separate queued submission. |
 | [The fragment system is invertible up to the coordinate half-gap](../results/metric-geometry/fragment-system-invertibility/) | [Main theorem](SolvedProblems/CubicalFragmentSystem.lean) | For every finite configuration in every finite-dimensional real coordinate space, the cubical fragment matrix is invertible throughout the half-open interval from zero to the coordinate half-gap. Its positive-radius entries are derived from the actual bounds of the source faces. [Statement](Statements/CubicalFragmentSystem.lean) | The source’s downstream continuous weight-measure and magnitude formulas for unions of cubes are applications of this determinant result. |
 | [Density invariants in the random-real model](../results/set-theory/random-density/) | [Partial](SolvedProblems/RandomDensityBounds.lean) | The fair-coin null covering number bounds from below any family of permutations that changes every half-density input. Countably many permutations or infinite denominators admit a single infinite coinfinite input whose sampled densities all diverge. [Statement](Statements/RandomDensityBounds.lean) | The random-forcing extension, its upper bounds, cardinal evaluations and consistency separation remain outside this package. |
@@ -226,7 +227,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 203 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 204 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -238,4 +239,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 202 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 203 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

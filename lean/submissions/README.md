@@ -240,6 +240,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [random-density](random-density/comparator.json) | 4 | 36,442 | `08d736313f9b2ab07ab30db63781453020525b19f06d797df2c94ac704a7c7a8` |
 | [fragment-system-invertibility](fragment-system-invertibility/comparator.json) | 4 | 37,935 | `7795d5c0f3d20a1b76145e70f85478a84a1fca955455ee4b55675068b21acc95` |
 | [unique-tukey-median-off-sample-even](unique-tukey-median-off-sample-even/comparator.json) | 4 | 46,872 | `642e9377e09087a3195f8bf4c377e74aa04c93fc9659e644d55f402c4d319b56` |
+| [elliptical-spherical-depth-reversal](elliptical-spherical-depth-reversal/comparator.json) | 4 | 43,937 | `dc2245aaccc458bd8fa1f56d7235829dfcd8c9f0d5f778705864764524968a5a` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

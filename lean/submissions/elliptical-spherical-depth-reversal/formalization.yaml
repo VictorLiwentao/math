@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Spherical depth can increase away from an elliptical center
+  description: A positive real-analytic planar density with elliptical level parameter and a nonzero
+    point whose diameter-disk depth strictly increases on doubling.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 60D05
+sources:
+- title: Spherical depth can increase away from an elliptical center
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-elliptical-spherical-depth-reversal
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/elliptical-spherical-depth-reversal
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 28)
+status:
+  scope: The counterexample quantifies over an actual Borel probability measure on the plane. It has
+    a strictly positive real-analytic Lebesgue density depending only on a positive-definite centered
+    quadratic form, and the two endpoints are independent draws from that law.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The construction uses two analytic radial densities with exact inverse distribution
+    functions, a shared elliptical squeeze and almost-sure convergence of the paired diameter-disk
+    event. It establishes the manuscript’s counterexample with a different smoothing family.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: An analytic elliptical counterexample
+    lean: DiameterDiskDepth.elliptical_reversal
+    module: SolvedProblems.EllipticalDepthReversal
+    status: proved
+    note: A genuine positive analytic elliptical distribution centered at zero satisfies S(x) < S(2x)
+      for a nonzero planar point.
+  - source: Lebesgue density of the approximating laws
+    lean: DiameterDiskDepth.mix_density
+    module: SolvedProblems.EllipticalDepthReversal
+    status: proved
+    note: Every positive-index mixture has a common-axis elliptical density which is strictly positive
+      and analytic as a function of squared elliptical radius.
+  - source: Convergence of spherical depth
+    lean: DiameterDiskDepth.mixture_limit
+    module: SolvedProblems.EllipticalDepthReversal
+    status: proved
+    note: Under the explicit sampling laws the two-point diameter-disk probability converges to the
+      horizontal two-scale limit.
+  - source: Strict separation in the limiting model
+    lean: DiameterDiskDepth.line_reversal
+    module: SolvedProblems.EllipticalDepthReversal
+    status: proved
+    note: The limiting mixture gives genuinely larger diameter-disk coverage after doubling the query.
