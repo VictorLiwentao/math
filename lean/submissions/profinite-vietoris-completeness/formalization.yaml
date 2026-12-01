@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: First-order truth in profinite groups reaches every projective level
+  description: The projectively complete satisfaction examples also hold for the Vietoris space of
+    closed subgroups of a single fixed countable product containing infinitely many copies of every
+    finite group.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GR
+  msc2020:
+  - 03E15
+  - 20E18
+  - 03C40
+sources:
+- title: First-order truth in profinite groups reaches every projective level
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-profinite-projective-satisfaction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/profinite-projective-satisfaction
+  relationship: formalizes
+- title: André Nies
+  location: https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf
+  relationship: background
+  note: André Nies (slide 34, repeated as Shanghai Problem 17 in 2025)
+status:
+  scope: The concrete closed-subgroup corollary, on both sides of the whole finite projective hierarchy,
+    and continuous conversions in both directions between group presentations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The topology is the Vietoris topology on compact subsets of the actual product of finite
+    groups. A closed subgroup is isomorphic to the inverse limit of its numbered finite projections.
+    Conversely every finite-group tower continuously determines an isomorphic closed subgroup. The
+    reductions preserve metabelianity and exponent dividing 30.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Encoding a graph and its entire power set, concrete coding paragraph
+    lean: ProfiniteGraph.Concrete.vietoris_projective_complete
+    module: SolvedProblems.ProfiniteVietorisCompleteness
+    status: proved
+    note: Both sides of every positive projective level are complete on the Vietoris space of closed
+      subgroups of the fixed product.
+  - source: Concrete coding of the universal product
+    lean: ProfiniteGraph.Concrete.contains_groups
+    module: SolvedProblems.ProfiniteVietorisCompleteness
+    status: proved
+    note: Infinitely many distinct factors are isomorphic to each given finite group.
