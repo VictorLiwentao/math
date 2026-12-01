@@ -1,0 +1,84 @@
+version: v0.4
+project:
+  name: Random forcing and oscillation of asymptotic density
+  description: The fair-coin null covering number bounds from below any family of permutations that
+    changes every half-density input. Countably many permutations or infinite denominators admit a
+    single infinite coinfinite input whose sampled densities all diverge.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E17
+  - 03E35
+  - 28A05
+sources:
+- title: Random forcing and oscillation of asymptotic density
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-random-density
+  location: https://github.com/VictorLiwentao/solved-problems/tree/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/random-density
+  relationship: formalizes
+- title: Christina Brech, Jörg Brendle and Márcio Telles
+  location: https://arxiv.org/abs/2410.21102
+  relationship: background
+  note: Christina Brech, Jörg Brendle and Márcio Telles (Q37 and Conjecture 41). David Valderrama
+    posed the relative-density version in 2025 (Q4.4).
+status:
+  scope: The unconditional null-cover lower bound and the countable obstructions underlying the two
+    uncountability inequalities.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The measure is the countable product of fair Bernoulli laws on Cantor space. covNull
+    is defined from covers by arbitrary sets of outer measure zero. Permutations act by direct image
+    on subsets of naturals. Relative density uses ordinary initial-segment cardinalities in numerator
+    and denominator. The oscillating set is constructed for arbitrary sequences of injections.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Null-cover lower bound
+    lean: RandomDensity.covering_lower_bound
+    module: SolvedProblems.RandomDensityBounds
+    status: proved
+    note: A permutation family that destroys density one-half for every input of density one-half
+      has cardinality at least the covering number of the fair-coin null ideal.
+  - source: Countable permutation obstruction
+    lean: RandomDensity.countable_permutations
+    module: SolvedProblems.RandomDensityBounds
+    status: proved
+    note: Every sequence of permutations admits one infinite coinfinite set without ordinary density
+      whose image under each permutation also lacks density.
+  - source: Countable denominator obstruction
+    lean: RandomDensity.countable_denominators
+    module: SolvedProblems.RandomDensityBounds
+    status: proved
+    note: Every sequence of infinite denominators admits one infinite coinfinite set whose relative
+      densities along all these denominators fail to exist.
+  - source: Simultaneous oscillation
+    lean: RandomDensity.simultaneous_extremes
+    module: SolvedProblems.RandomDensityBounds
+    status: proved
+    note: For each of countably many injections, a single set's sampled initial-segment proportions
+      approach both zero and one along arbitrarily long prefixes.

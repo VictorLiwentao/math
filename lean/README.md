@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**182 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 5 further drafts. The comparator checks 630 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**182 of 246 drafts have at least one main result proved end to end.** Partial proofs cover 6 further drafts. The comparator checks 634 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **170 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 22, 5 have partial proofs and 17 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **170 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 22, 6 have partial proofs and 16 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
 The move from 160 to 170 added 39 checked declarations across 10 manuscripts in 10 comparison packages. [Changes since the 160-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/5e659e9421a56ad60327f5874ed33df76979af19...f61c35f359254c64a99e5873803f6efac19b7992)
 
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Density invariants in the random-real model](../results/set-theory/random-density/) | [Partial](SolvedProblems/RandomDensityBounds.lean) | The fair-coin null covering number bounds from below any family of permutations that changes every half-density input. Countably many permutations or infinite denominators admit a single infinite coinfinite input whose sampled densities all diverge. [Statement](Statements/RandomDensityBounds.lean) | The random-forcing extension, its upper bounds, cardinal evaluations and consistency separation remain outside this package. |
 | [Triangular Graham partitions beyond the last exception](../results/number-theory/triangular-graham-partitions/) | [Main theorem](SolvedProblems/TriangularGrahamCutoff.lean) | The largest integer with no triangular Graham partition is exactly 644. Every n≥645 admits positive indices whose triangular weights sum to n and whose reciprocals sum to one, with at most 7409+12⌊log₂ n⌋ indices. [Statement](Statements/TriangularGrahamCutoff.lean) | Polynomial bit-complexity, the stretched-exponential asymptotics of the number of partitions, and the general polynomial-weight theorem remain outside these targets. |
 | [A two-observation forecast with no scalar extension to dependent pairs](../results/learning-theory/iid-forecast-extension/) | [Main theorem](SolvedProblems/IndependentForecastExtension.lean) | An explicit smooth rational forecast on three letters has a strictly proper two-observation score and a scalar identification equation on iid products. No scalar expected identification equation on the full simplex of paired laws recovers that forecast on products, even through arbitrary report labels and a final link. [Statement](Statements/IndependentForecastExtension.lean) | All claims of the manuscript’s main counterexample are covered. |
 | [When magnitude is globally Lipschitz on the finite subsets of a discrete real set](../results/metric-geometry/lipschitz-magnitude/) | [Main theorem](SolvedProblems/LipschitzMagnitude.lean) | For every uniformly separated real set, magnitude on its nonempty compact subsets is globally Hausdorff-Lipschitz exactly when the number of sites with a distinct neighbor within radius r is bounded by Cr. The unbounded powers of two satisfy the criterion. [Statement](Statements/LipschitzMagnitude.lean) | The earlier bounded-space counterexample to the reverse implication is background from another paper. |
@@ -223,7 +224,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 200 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 201 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -235,4 +236,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 199 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 200 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)

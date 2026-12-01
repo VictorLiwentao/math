@@ -216,3 +216,4 @@ public import SolvedProblems.LipschitzMagnitude
 public import SolvedProblems.TwistedGrahamClassification
 public import SolvedProblems.IndependentForecastExtension
 public import SolvedProblems.TriangularGrahamCutoff
+public import SolvedProblems.RandomDensityBounds
