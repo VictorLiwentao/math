@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Finite magnitude of all compact sets characterizes finite dimension
+  description: Every infinite-dimensional real Hilbert space contains a compact convex ellipsoid of
+    infinite magnitude at every positive scale. The same compact convex obstruction holds in any complete
+    real normed space with arbitrarily accurate Euclidean sections, and an explicit harmonic simplex
+    gives an unconditional ℓ¹ example.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 46B20
+  - 51F99
+sources:
+- title: Finite magnitude of all compact sets characterizes finite dimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-banach-compact-infinite-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/banach-compact-infinite-magnitude
+  relationship: formalizes
+- title: Tom Leinster and Mark Meckes
+  location: https://arxiv.org/abs/2112.12889
+  relationship: background
+  note: Tom Leinster and Mark Meckes (ambient-space strengthening of Theorems 2.1 and 3.1)
+status:
+  scope: The Hilbert-space theorem including the ellipsoid refinement, the shrinking finite Euclidean
+    witnesses and their compact convex transfer under finite Euclidean representability, plus the
+    ℓ¹ harmonic simplex example.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Magnitude infinitude means unbounded reciprocals of positive signed energies of normalized
+    finite point samples. The radial estimate follows from an explicit Gaussian scale-mixture identity,
+    bounded polynomial extrapolation and dominated convergence. Replicated points on orthogonal coordinate
+    axes give true Euclidean distances. An orthonormal sequence in any infinite-dimensional Hilbert
+    space hosts the finite vectors in distinct blocks. The resulting ellipsoid is the isometric image
+    of a diagonal image of the closed ℓ² unit ball, with semiaxes tending to zero and compactness
+    proved directly from finite-coordinate approximations. The general Banach reduction states its
+    finite Euclidean representation hypothesis explicitly.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Compact ellipsoid of infinite magnitude
+    lean: BanachMagnitude.hilbert_ellipsoid_exists
+    module: SolvedProblems.BanachEllipsoidMagnitude
+    status: proved
+    note: Every infinite-dimensional real Hilbert space contains an actual compact convex diagonal
+      ellipsoid with unbounded positive finite magnitude quotients at every positive scale.
+  - source: Transfer to an ambient Banach space
+    lean: BanachMagnitude.sections_compact_obstruction
+    module: SolvedProblems.BanachEllipsoidMagnitude
+    status: proved
+    note: Arbitrarily accurate nonexpanding finite Euclidean approximations in a complete normed space
+      imply existence of a single compact convex set with unbounded quotients at every positive scale.
+  - source: Signed radial energies can be arbitrarily small
+    lean: BanachMagnitude.radial_gap
+    module: SolvedProblems.BanachEllipsoidMagnitude
+    status: proved
+    note: In every fixed positive bounded interval of squared radii and at every positive scale, actual
+      finite masses of total one have positive radial energy below any given tolerance.
+  - source: Exact orthogonal replication formula
+    lean: BanachMagnitude.replicated_energy
+    module: SolvedProblems.BanachEllipsoidMagnitude
+    status: proved
+    note: The genuine Euclidean energy of the replicated signed mass is the radial energy plus its
+      explicitly computed diagonal correction divided by the multiplicity.
+  - source: The harmonic ℓ¹ simplex
+    lean: BanachMagnitude.l1_counterexample
+    module: SolvedProblems.BanachEllipsoidMagnitude
+    status: proved
+    note: The closed convex hull of zero and the harmonic coordinate vectors is a compact convex set
+      with unbounded finite magnitude quotients at every positive scale.

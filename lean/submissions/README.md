@@ -270,6 +270,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [heavy-tail-renyi-obstruction](heavy-tail-renyi-obstruction/comparator.json) | 4 | 47,291 | `33afe90d051c43a6d9be1935f975d341e47efea2f29c3bea59bdc58f35cbecd8` |
 | [discrete-entropy-of-differences-all-orders](discrete-entropy-of-differences-all-orders/comparator.json) | 5 | 41,397 | `4c92826470afb26b7f1dadea2b634b0b4925832a8082a6729f4f8cee55beac09` |
 | [discrete-entropy-of-differences-sharpness](discrete-entropy-of-differences-sharpness/comparator.json) | 4 | 18,359 | `bb10afbb97c568daec41a1d6dfe02f5b19bce7111337a728664d3af38df0a12a` |
+| [banach-compact-infinite-magnitude](banach-compact-infinite-magnitude/comparator.json) | 5 | 47,329 | `8dcce80ef56422b9714e2ce686575d8e37637c3ca4119f0ba368d91c9f3fbf12` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

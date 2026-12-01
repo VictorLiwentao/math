@@ -249,3 +249,4 @@ public import SolvedProblems.FiniteGaussianIntervalScores
 public import SolvedProblems.HeavyTailRenyiObstruction
 public import SolvedProblems.IntegerDifferenceEntropyBounds
 public import SolvedProblems.IntegerDifferenceEntropyOptimality
+public import SolvedProblems.BanachEllipsoidMagnitude
