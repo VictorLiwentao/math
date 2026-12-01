@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: No point need lie in half of the random diameter disks
+  description: For the explicit fifth-harmonic Gaussian perturbation with ε = 1/1000, the density
+    is a positive, real analytic, strongly log-concave planar probability density. Two independent
+    endpoints cover the origin with probability exactly 97,199,999/194,400,000.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.MG
+  msc2020:
+  - 60D05
+  - 52A22
+sources:
+- title: No point need lie in half of the random diameter disks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-diameter-disk-selection
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/metric-geometry/diameter-disk-selection
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 29, the first selection question for diameter balls)
+status:
+  scope: The probability uses the real Euclidean dot-product diameter-disk test on the complex plane
+    with the product of two copies of the actual perturbed Gaussian law. The second derivative bound
+    of −‖v‖²/2 holds on every affine line, and the proof derives the angular marginal of the actual
+    planar density.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The perturbation takes the real part after the fifth complex power. Polar change of
+    variables, a Gamma integral and an exact angular half-circle computation give the stated rational
+    value. The Hessian inequality is proved directly for the logarithm of that same density.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Explicit Gaussian disk probability at the origin
+    lean: FifthDisk.explicit_origin
+    module: SolvedProblems.FifthHarmonicOrigin
+    status: proved
+    note: The law is a probability measure with positive analytic strongly log-concave density, and
+      its independent diameter endpoints cover zero with the exact rational in the manuscript.
+  - source: Angle distribution
+    lean: FifthDisk.angular_marginal
+    module: SolvedProblems.FifthHarmonicOrigin
+    status: proved
+    note: The pushforward by complex argument is exactly the fifth-harmonic angular law.
+  - source: Logarithmic curvature on every line
+    lean: FifthDisk.strong_log_concavity
+    module: SolvedProblems.FifthHarmonicOrigin
+    status: proved
+    note: The actual iterated real derivative of the logarithmic density is bounded above by minus
+      half the squared speed on every affine line.

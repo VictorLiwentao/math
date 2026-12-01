@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**194 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The comparator checks 732 declarations. A draft can have several main results, so the table names the statement covered in each case.
+**194 of 302 drafts have at least one main result proved end to end.** Partial proofs cover 8 further drafts. The comparator checks 735 declarations. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -23,6 +23,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [No point need lie in half of the random diameter disks](../results/metric-geometry/diameter-disk-selection/) | [Partial](SolvedProblems/FifthHarmonicOrigin.lean) | For the explicit fifth-harmonic Gaussian perturbation with ε = 1/1000, the density is a positive, real analytic, strongly log-concave planar probability density. Two independent endpoints cover the origin with probability exactly 97,199,999/194,400,000. [Statement](Statements/FifthHarmonicOrigin.lean) | This package proves the value at the origin. Establishing that the origin uniquely maximizes this particular explicit density's depth over the entire plane requires a separate argument. |
 | [Ellipsoids are the equality cases in the first-variation bound for magnitude](../results/metric-geometry/magnitude-first-variation/) | [Main theorem](SolvedProblems/MagnitudeFirstVariationClassification.lean) | The complete signed-energy and right magnitude derivative bound in arbitrary Euclidean dimension, with equality precisely on translated linear images of the closed ball. The entire planar equilateral triangle of circumradius one has the stated explicit positive perimeter deficit. [Statement](Statements/MagnitudeFirstVariationClassification.lean) | The zero-dimensional ambient space is represented by its isometric singleton embedded in a positive-dimensional Euclidean space. |
 | [A uniform triangle law is characterized among all planar probabilities by Tukey depth](../results/mathematical-statistics/triangle-tukey-characterization/) | [Main theorem](SolvedProblems/TriangleDepthIdentification.lean) | On the real plane, the normalized Lebesgue law on any nondegenerate triangle is uniquely determined by its Tukey depth at all query points, among all Borel probability competitors including singular or atomic laws. [Statement](Statements/TriangleDepthIdentification.lean) | No part of the stated triangle-identification theorem remains outside the checked targets. The checked reference exceeds the registry line limit. |
 | [Majorization of differences of integer log-concave laws](../results/mathematical-statistics/discrete-entropy-of-differences/) | [Main theorem](SolvedProblems/IntegerDifferenceMajorization.lean) | The mass function of the difference of two independent copies of an integer log-concave probability law majorizes the vector containing two copies of each original atom at half its mass. Every finite selection has an equal-size dominating selection. [Statement](Statements/IntegerDifferenceMajorization.lean) | The Rényi and Shannon entropy consequences, optimality of the logarithmic constant and the continuous limiting statement are outside these targets. |
@@ -237,7 +238,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 215 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 216 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -249,4 +250,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 214 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 215 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
