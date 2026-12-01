@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**211 of 316 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The 254 comparator configurations check 863 distinct declarations across 875 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**212 of 316 drafts have at least one main result proved end to end.** Partial proofs cover 7 further drafts. The 255 comparator configurations check 864 distinct declarations across 876 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 | Coverage | What a reader can verify |
 | --- | --- |
@@ -37,6 +37,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [On-manifold centers can shatter arbitrarily many points on an almost flat graph](../results/learning-theory/graph-centered-ball-shattering/) | [Main theorem](SolvedProblems/GraphCenteredBallShattering.lean) | For each positive n, every finite k and arbitrary positive norm and neighborhood bounds, a compactly supported smooth graph from real four-space to real n-space has n unit probes strictly shattered by Euclidean unit balls with centers on the graph near zero. [Statement](Statements/GraphCenteredBallShattering.lean) | The formalized bounds imply the statement for every prescribed neighborhood of zero and for both open and closed unit balls. |
 | [The real Euclidean-to-power matrix functional need not be geodesically quasiconvex](../results/metric-geometry/geodesic-induced-quasinorm/) | [Main theorem](SolvedProblems/GeodesicInducedNorm.lean) | The induced functional of the positive matrix square root is geodesically log-convex for every finite or infinite exponent in the norm range. A single explicit rational 3-by-3 geodesic violates midpoint quasiconvexity throughout 0<p≤1/8. [Statement](Statements/GeodesicInducedNorm.lean) | The manuscript leaves the sharp transition between the norm range and the counterexample range open. |
 | [Full magnitude can concentrate at a singleton in a compact convex subset of L¹](../results/metric-geometry/finite-magnitude-collapse/) | [Main theorem](SolvedProblems/FiniteMagnitudeCollapse.lean) | Explicit finite subsets of a compact convex tractable real L¹ space collapse in Hausdorff distance to zero while their magnitudes converge to the full ambient value exp(tL/2) at every positive scale. [Statement](Statements/FiniteMagnitudeCollapse.lean) | The manuscript’s priority discussion and implications for numbered statements in an external preprint are outside the formal statement. |
 | [Unit balls can have infinite VC dimension arbitrarily close to a flat metric](../results/learning-theory/unit-balls-pinched-curvature/) | [Main theorem](SolvedProblems/PinchedHyperbolicBalls.lean) | Complete hyperbolic four-space admits an arbitrarily small smooth perturbation with pinched curvature, controlled derivatives, strict shattering by unit balls and smooth sampling witnesses. [Hyperbolic space](Statements/PinchedHyperbolicBalls.lean) On the flat four-torus arbitrarily small smooth perturbations give strict shattering by open and closed unit balls and sampling discrepancy. [Flat torus](Statements/PinchedFlatTorus.lean) | The standalone hyperbolic reference exceeds the registry’s 1,000-line limit. |
@@ -268,7 +269,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 254 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 255 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
@@ -280,4 +281,4 @@ The original standalone Challenge contains its definitions and 24 reference stat
 
 Use project path `lean`, comparator path `lean/comparator.json`, and metadata path `lean/formalization.yaml` for this batch. The metadata matches each declaration to a versioned draft and gives its scope. The combined Challenge exceeds Palomar’s preferred review size and fits its hard limits of 1,000 lines and 100 KiB. Registry review and registration require a public GitHub commit and the submitter’s attestation. [Metadata](formalization.yaml) · [Repository license](../LICENSE) · [Submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 
-The 253 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
+The 254 per-draft configurations each have a standalone Challenge and a Solution. Use project path `lean` and select the comparator and `formalization.yaml` in the same paper directory. The metadata identifies the exact draft revision and theorem covered. [Per-draft submissions](submissions/) · [Reference statements](Statements/)
