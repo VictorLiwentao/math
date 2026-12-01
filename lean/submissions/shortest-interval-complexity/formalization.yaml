@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: The shortest prediction interval has infinite identifiable elicitation complexity
+  description: For every coverage between zero and one, no finite family of one-observation identification
+    equations followed by any link recovers the shortest prediction interval or its length, even on
+    positive smooth densities with (log f)″<−1/2. The Gaussian truthful fiber contains compact smooth
+    perturbations of arbitrarily small positive amplitude with a strictly shorter optimum.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.ML
+  - math.ST
+  msc2020:
+  - 62B10
+  - 62C05
+sources:
+- title: The shortest prediction interval has infinite identifiable elicitation complexity
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-shortest-interval-complexity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/shortest-interval-complexity
+  relationship: formalizes
+- title: Rafael Frongillo and Ian A. Kash
+  location: https://arxiv.org/abs/1506.07212v2
+  relationship: background
+  note: Rafael Frongillo and Ian A. Kash (discussion of the smallest prediction interval, also §6
+    of the Biometrika version)
+status:
+  scope: The complete lower bound for endpoints and length on the strongly log-concave class, including
+    existence and uniqueness of the shortest interval at every admissible law.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: L is the infimum over lengths of closed intervals having at least the specified mass;
+    smooth positive densities have zero endpoint mass. Existence and uniqueness of the shortest interval
+    on the actual class are proved. A finite-dimensional closed image of smooth bump readings gives
+    a compact smooth function whose Gaussian-weighted identification, normalization, and interval-mass
+    integrals vanish but whose endpoint values differ. Multiplicative perturbation of the Gaussian
+    is equivalent to an additive compact smooth perturbation. The curvature inequality is verified
+    globally from its log second derivative and explicit uniform derivative bounds. The perturbation
+    direction is fixed before choosing arbitrarily small steps. No link or report regularity is required.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Infinite identification complexity for the length
+    lean: ShortestInterval.no_length_link
+    module: SolvedProblems.ShortestIntervalIdentification
+    status: proved
+    note: For every α between zero and one and any finite system of single-observation identification
+      equations, no link gives the shortest α-interval length for all positive smooth densities with
+      (log f)″<−1/2.
+  - source: Infinite identification complexity for the endpoints
+    lean: ShortestInterval.no_interval_link
+    module: SolvedProblems.ShortestIntervalIdentification
+    status: proved
+    note: Even the length of a pair of reported endpoints cannot always be an attained minimal feasible
+      length under the same assumptions.
+  - source: Arbitrarily small counterexamples in the Gaussian fiber
+    lean: ShortestInterval.gaussian_fiber
+    module: SolvedProblems.ShortestIntervalIdentification
+    status: proved
+    note: At the standard Gaussian, one fixed compact smooth perturbation direction admits arbitrarily
+      small positive steps preserving the report and the density class while strictly shortening the
+      interval.
+  - source: Existence and uniqueness on the density class
+    lean: ShortestInterval.shortest_unique
+    module: SolvedProblems.ShortestIntervalIdentification
+    status: proved
+    note: Each positive smooth strongly log-concave probability density in the specified class has
+      a minimal feasible length and a unique left endpoint realizing it.
+  - source: Endpoint functional versus finite integrals
+    lean: ShortestInterval.moment_bump
+    module: SolvedProblems.ShortestIntervalIdentification
+    status: proved
+    note: A compact smooth direction annihilates every prescribed member of a finite family of integrable
+      weights while changing two distinct endpoint evaluations by one.
