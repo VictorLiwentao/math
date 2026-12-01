@@ -352,7 +352,11 @@ section
 namespace RieszAnnulus
 open Real Filter MeasureTheory Set Topology
 
-def logPrimitive (x:ℝ) := x^2*log x-x^2/2
+-- Keep the numeral witness from the original module when declarations share this file.
+theorem logPrimitive._proof_1 : Nat.AtLeastTwo (1+1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
+def logPrimitive (x:ℝ) := x^2*log x-x^2/(@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast logPrimitive._proof_1))
 
 def primitiveSlope (x:ℝ) := 2*(x*log x)
 
@@ -482,8 +486,12 @@ def mean (K:ℝ→ℝ→ℝ) (ν:Measure ℝ) (x:ℝ) := ∫ y,K x y ∂ν
 
 def field (K:ℝ→ℝ→ℝ) (V:ℝ→ℝ) (ν:Measure ℝ) (x:ℝ) := V x+mean K ν x
 
+-- Keep the numeral witness from the original module when declarations share this file.
+theorem energy._proof_1 : Nat.AtLeastTwo (1+1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
 def energy (K:ℝ→ℝ→ℝ) (V:ℝ→ℝ) (ν:Measure ℝ) :=
-  (∫ x, mean K ν x ∂ν) + 2*∫ x,V x ∂ν
+  (∫ x, mean K ν x ∂ν) + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast energy._proof_1))*∫ x,V x ∂ν
 
 def mix (ν:Measure ℝ) (r θ:ℝ) : Measure ℝ :=
   ENNReal.ofReal (1-θ) • ν + ENNReal.ofReal θ • Measure.dirac r
