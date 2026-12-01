@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: No point need lie in half of the random diameter disks
+  description: For the explicit fifth-harmonic Gaussian perturbation at ε = 1/1000, the origin is
+    the unique global maximizer of the diameter-disk probability, and its exact value is 97,199,999/194,400,000.
+    The same positive, real analytic density is strongly log-concave.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.MG
+  msc2020:
+  - 60D05
+  - 52A22
+sources:
+- title: No point need lie in half of the random diameter disks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-diameter-disk-selection
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/metric-geometry/diameter-disk-selection
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 29, the first selection question for diameter balls)
+status:
+  scope: The depth uses two independent endpoints from the specific planar probability distribution.
+    The result quantifies over all query points, proves uniqueness of the maximizer, and proves the
+    uniform Hessian inequality for the logarithmic density.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The Gaussian baseline follows from a measure-preserving four-dimensional linear isometry
+    and polar integration. A uniform directional second-derivative perturbation bound yields strict
+    negativity on the half-unit ball, rotational symmetry gives stationarity at zero, and a pointwise
+    density comparison handles the exterior.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Explicit global maximum and strong log-concavity
+    lean: FifthDisk.explicit_maximum
+    module: SolvedProblems.FifthHarmonicDiskSelection
+    status: proved
+    note: The density is a positive analytic strongly log-concave planar probability law whose supremum
+      over all diameter-disk queries is the exact stated rational below one half, attained precisely
+      at zero.
+  - source: Unique maximizing query
+    lean: FifthDisk.unique_global
+    module: SolvedProblems.FifthHarmonicDiskSelection
+    status: proved
+    note: Every nonzero planar query has strictly smaller probability than the origin.
+  - source: Unperturbed Gaussian depth
+    lean: FifthDisk.gaussian_depth
+    module: SolvedProblems.FifthHarmonicDiskSelection
+    status: proved
+    note: For every query x, the standard bivariate Gaussian depth equals exp(−‖x‖²/2)/2.

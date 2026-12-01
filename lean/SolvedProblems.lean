@@ -239,3 +239,4 @@ public import SolvedProblems.MadimanEuclidean
 public import SolvedProblems.SharpRadiusDensity
 public import SolvedProblems.BoxFaceMagnitudeProfile
 public import SolvedProblems.MadimanAllExponents
+public import SolvedProblems.FifthHarmonicDiskSelection
