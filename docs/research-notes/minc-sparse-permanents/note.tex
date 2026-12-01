@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={A sharp comparison for sparse permanents and the endpoint of the Lih-Wang inequality},pdfauthor={Wentao Li},pdfsubject={Research note on Minc's Problem 8 and Conjecture 34},pdfkeywords={permanent, weighted matching, doubly stochastic matrix, chord inequality}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\per}{per}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{A sharp comparison for sparse permanents\\and the endpoint of the Lih--Wang inequality}
+\author{Wentao Li}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among doubly stochastic matrices with at most two nonzero entries per row and column, the evenly weighted single cycle simultaneously minimizes every ratio of consecutive matching counts. This gives a family of monotone directions for the permanent and controls how close to the sparse endpoint the Lih--Wang chord inequality holds uniformly. The first possible failure occurs at distance $(6+o(1))/n^2$ from that endpoint. The same cycle witnesses sharpness. We give an independent certificate for the previously covered half-interval on this support class. The unrestricted problems remain open.
+\end{abstract}
+
+\section{Two questions about one segment}
+Let $\mathcal D_n$ be the doubly stochastic matrices of order $n\ge2$ with at most two nonzeros in each row and each column. Write $J$ for the constant matrix with entries $1/n$, $S_n$ for the cyclic shift, $C_n=(I+S_n)/2$, and
+\[
+ F_A(t)=\per((1-t)J+tA),\qquad
+ H_A(t)=(1-t)\per J+t\per A.
+\]
+Friedland and Minc (1978) asked which boundary directions make $F_A$ increasing. Lih and Wang (1982) conjectured $F_A(t)\le H_A(t)$ for $0\le t\le1/2$ for every doubly stochastic $A$ \cite{fm,lw,list}. On the sparse class, let
+\[
+ T_n=\sup\{u\in[0,1]: F_A(t)\le H_A(t)
+       \text{ for all }A\in\mathcal D_n,\ 0\le t\le u\}.
+\]
+In particular $T_n$ measures the first possible violation as one moves out from $J$. Equality at the endpoint $t=1$ always holds.
+
+Let $r_j(A)$ be the sum of the permanents of all $j$-row, $j$-column submatrices, with $r_0=1$. Equivalently it is the total weight of the $j$-matchings of the bipartite support graph, with each matching weighted by its edge product.
+\begin{theorem}\label{th:ratio}
+For $A\in\mathcal D_n$ and $0\le j<n$,
+\[
+ \frac{r_{j+1}(A)}{r_j(A)}
+ \ \ge\ \frac{(n-j)(2n-2j-1)}{(j+1)(2n-j-1)} .
+\]
+$C_n$ attains equality at every $j$.
+\end{theorem}
+\begin{theorem}\label{th:end}
+The function $F_A$ is strictly increasing on $[0,1]$ for every $A\in\mathcal D_n$ other than $J$. The uniform chord endpoint satisfies
+\[
+                  \lim_{n\to\infty} n^2(1-T_n)=6 .
+\]
+For each fixed $0<c<6$, $C_n$ violates the chord inequality at $t=1-c/n^2$ for all sufficiently large $n$.
+\end{theorem}
+
+\section{Comparison of matching counts}
+A degree-one vertex forces an isolated edge of weight one. Every remaining component is an even cycle, with weights alternating between $x$ and $1-x$ by the line sums. Thus independent permutations of rows and columns give blocks $[1]$ and $xI_s+(1-x)S_s$. Matching counts multiply by convolution over the blocks.
+
+\paragraph{Removing the dependence on the weights.}
+For a cycle block let $U$ be the cyclic shift with one wrap-around entry multiplied by $\mathrm i$, so that $U^s=\mathrm iI$. Put $B=\sqrt{x}I+\sqrt{1-x}U$. Every proper square minor has at most one perfect matching, since two distinct ones would have a cycle in their symmetric difference. In the full determinant the two terms have relative phase $\pm\mathrm i$. Thus for every square minor the squared absolute determinant of the corresponding submatrix of $B$ equals its permanent with the original nonnegative weights. Use $B=[1]$ on an isolated edge. By Cauchy--Binet, on the direct sum $r_j=e_j(\lambda)$, where $e_j$ is the elementary symmetric polynomial and $\lambda$ lists the eigenvalues of $B^*B$ on all blocks. On a cycle these eigenvalues are
+\[
+ 1+2\sqrt{x(1-x)}\cos\frac{2\pi m+\pi/2}{s},\qquad 0\le m<s.
+\]
+Their mean is one. The list at general $x$ is obtained from the list at $x=1/2$ by contracting the deviations from their mean.
+
+For completeness, averaging a pair of nonnegative coordinates while fixing their sum $u+v$ can only increase $e_{j+1}/e_j$. Write $a_i$ for the elementary symmetric polynomials of the other coordinates and set out-of-range indices to zero. The sign of the derivative of the quotient with respect to $uv$ is the sign of
+\[
+ a_{j-1}a_j-a_{j-2}a_{j+1}+
+ (u+v)(a_{j-1}^2-a_{j-2}a_j),
+\]
+which is nonnegative by Newton's inequalities. The pairwise averaging characterization of majorization now applies: a contraction toward the block mean is doubly stochastic on that block. All denominators here are positive. It therefore suffices to prove the bound for balanced cycles and isolated edges.
+
+\paragraph{Joining balanced cycles.}
+Write $R_s(z)=\sum_j c_{s,j}z^j$ for a balanced cycle on $2s$ vertices, and $R_1=1+z$ for an isolated edge. Put $R_0=2$. At $s\ge1$,
+\[
+ c_{s,j}=2^{-j}\frac{2s}{2s-j}\binom{2s-j}{j}\quad(0\le j\le s).
+\]
+Indeed, on a cycle one chooses $j$ pairwise nonconsecutive edges. Separating selections according to whether the last edge is used gives the displayed formula. For $s=1$ it gives $1+z$ directly.
+
+Write $a,b$ for the roots of $X^2-(1+z)X+z^2/4$. Then $R_s=a^s+b^s$. One derivation is to track whether the preceding edge is selected with the matrix $\left(\begin{smallmatrix}1&wz\\1&0\end{smallmatrix}\right)$ for edge weight $w$. The cyclic trace counts matchings. At $w=1/2$ the two-edge transfer has trace $1+z$ and determinant $z^2/4$.
+
+For a partition $n=s_1+\dots+s_k$, expand $\prod_i(a^{s_i}+b^{s_i})$ and pair each selection of exponents with its complementary selection. Each pair gives
+\[
+ (z^2/4)^h R_{n-2h}(z),
+\]
+where $h$ is the smaller of the two exponent sums. This is the balanced-cycle product identity used by Wanless in rook-polynomial coordinates \cite{wanless}. Here we compare adjacent coefficients of each summand to those of $R_n$. The consecutive ratio of $c_{n,j}$ is precisely the right side of Theorem~\ref{th:ratio}. In a shifted summand, as soon as the coefficient at $j$ is positive and $j<n$, replace $(n,j)$ by $(n-2h,j-2h)$ in this ratio. Its numerator is unchanged and both positive denominator factors weakly decrease. Before the first positive coefficient the cross-multiplied inequality is automatic. This includes the term involving $R_0$, supported only at $j=n$. Adding the inequalities proves Theorem~\ref{th:ratio}.
+
+\section{From matching counts to permanent curves}
+Set $q_j(A)=r_j(A)/r_j(J)$, where $r_j(J)=\binom nj^2j!/n^j$. Expanding the permanent by the number of entries taken from $A$ gives
+\[
+ \frac{F_A(t)}{\per J}=\sum_{j=0}^n B_{n,j}(t)q_j(A),\qquad
+ B_{n,j}(t)=\binom njt^j(1-t)^{n-j}.
+\]
+Indeed a fixed $j$-matching leaves $(n-j)!$ completions. The ratio theorem shows that $q_j(A)/q_j(C_n)$ is nondecreasing in $j$ and starts at one. Also
+\[
+ \frac{(n-j)(2n-2j-1)}{2n-j-1}-\frac{(n-j)^2}{n}
+ =\frac{(n-j)j(n-j-1)}{n(2n-j-1)}\ge0.
+\]
+Since $r_{j+1}(J)/r_j(J)=(n-j)^2/[n(j+1)]$, the sequence $q_j(A)$ is nondecreasing. For $n>2$ the difference at $j=1$ is strict. For $n=2$, $\per A>1/2$ unless $A=J$, as follows from $x^2+(1-x)^2$. The derivative of the Bernstein sum is $n\sum_{j=0}^{n-1}B_{n-1,j}(t)(q_{j+1}-q_j)$, which proves strict increase in the interior and hence on the closed interval.
+
+The same ratio theorem gives an exact extremal curve. With $\delta=1-t$ and $D\sim{\rm Bin}(n,\delta)$,
+\begin{equation}\label{eq:envelope}
+ \frac{F_A(1-\delta)}{\per A}\le
+ \frac{F_{C_n}(1-\delta)}{\per C_n}=\E f_D,\qquad
+ f_d=\frac{q_{n-d}(C_n)}{q_n(C_n)}
+ =\frac{2^d}{\binom{2d}{d}}\prod_{i=0}^{d-1}(1+i/n).
+\end{equation}
+This follows by termwise comparison with the ratios at $j=n$. The formula for $f_d$ follows from $c_{n,j}$. Thus $1=f_0=f_1\ge f_2\ge\cdots\ge f_n$, and $f_2=2(n+1)/(3n)$. Also $q_n(A)\ge q_n(C_n)=2^{1-n}n^n/n!\to\infty$.
+
+\paragraph{The half of the segment next to $J$.}
+For later use we give a short asymptotic argument, independent of prior chord results. From the central binomial bound $\binom{2d}{d}\ge4^d/(2d+1)$ and the arithmetic--geometric mean inequality on the product in \eqref{eq:envelope},
+\[
+ f_d\le (2n+1)(3/4)^d .
+\]
+As $q_0(A)=q_1(A)=1$, subtract one from the Bernstein expansion, discard the two zero terms and bound $q_j(A)-1\le q_n(A) f_{n-j}$. For $0\le t\le 1/2$, using $\mathbf 1_{j\ge2}\le j$ and the binomial identity $jB_{n,j}(t)=ntB_{n-1,j-1}(t)$ gives
+\[
+ \frac{F_A(t)}{\per J}-1
+ \le q_n(A)nt(2n+1)\big(t+3(1-t)/4\big)^{n-1}
+ \le q_n(A)t\,n(2n+1)(7/8)^{n-1}.
+\]
+For large $n$ the last numerical factor is at most $1/2$ and $q_n(A)\ge2$, proving $F_A(t)\le H_A(t)$. The appendix gives an independent all-orders certificate for this already covered half-interval.
+
+\paragraph{Extending toward $A$.}
+By \eqref{eq:envelope} a sufficient condition for the chord bound is $\E(1-f_D)\ge\delta$, since $H_A(1-\delta)/\per A=1-\delta+\delta/q_n(A)$. Fix $c>6$. For $\delta\in[c/n^2,1/4]$ use
+\[
+ \E(1-f_D)\ge(1-f_2)\Prb(D\ge2).
+\]
+The ratio $\Prb(D\ge2)/\delta$ has its minimum on this interval at an endpoint. Indeed, writing $G(\delta)=\Prb(D\ge2)$ gives $G'=n(n-1)\delta(1-\delta)^{n-2}$. The derivative of $\delta G'-G$ is $\delta G''$, with sign changing at most once from positive to negative, and $\delta G'-G$ starts at zero. Thus $G/\delta$ first increases and then decreases, allowing a monotone subinterval. At the two endpoints $(1-f_2)G/\delta$ tends to $c/6$ and $4/3$, respectively. Both exceed one. For $1/4\le\delta\le1/2$, use $(1-f_4)\Prb(D\ge4)$ instead. Its infimum tends to $1-16/\binom84=27/35>1/2$, since the binomial tail is increasing in $\delta$ and tends to one at $\delta=1/4$. Together these estimates give $T_n\ge1-c/n^2$ for all sufficiently large $n$.
+
+\paragraph{Sharpness.}
+At $\delta=c/n^2$ for fixed $c>0$, the binomial probabilities satisfy $\Prb(D=2)=c^2/(2n^2)+O(n^{-3})$ and $\Prb(D\ge3)\le\binom n3\delta^3=O(n^{-3})$. Equality in \eqref{eq:envelope} for $C_n$ therefore gives
+\[
+ \lim_{n\to\infty} n^2
+ \frac{H_{C_n}(1-c/n^2)-F_{C_n}(1-c/n^2)}{\per C_n}
+ =c^2/6-c .
+\]
+For $0<c<6$ this is negative. The upper and lower bounds on $T_n$ prove Theorem~\ref{th:end}.
+
+\section{Scope and earlier work}
+London proved monotonicity for one arbitrarily weighted cycle \cite{london}. Wanless proved the Holens--{\DJ}okovi\'c inequalities for unweighted $2$-regular bipartite graphs and used a cycle product identity \cite{wanless}. Friedland, Krop and Markstr\"om gave coefficientwise minimizers of matching counts in unweighted degree-two graphs \cite{fkm}. Lavi's list records a top-order bound for arbitrary degree-two supports and a transitive-symmetry theorem \cite{list}. A public manuscript by Carptopus already covers the Lih--Wang half-interval for single weighted cycles and for disjoint cycle components, counting fixed points \cite{carp}. The sharp consecutive-ratio statement for independent real weights and the asymptotic endpoint past the midpoint are the findings isolated here. Their first priority and independent verification remain open. The argument gives no classification of arbitrary boundary matrices and no chord bound for arbitrary doubly stochastic matrices.
+
+\appendix
+\section{Independent finite certificate for the half-interval}
+The large-order estimate above applies for $n\ge128$: $n(2n+1)(7/8)^{n-1}<1/2$ there by its value at $128$ and its decreasing successive ratio. Also $q_7(C_7)>2$ and $q_{n+1}(C_{n+1})/q_n(C_n)=(1+1/n)^n/2\ge1$. Here are the exact finite inequalities used below that cutoff.
+
+On $[0,1/2]$ a polynomial with Bernstein coefficients $u_j$ in degree $n$ has coefficients $2^{-\ell}\sum_{j=0}^{\ell}\binom{\ell}{j}u_j$ in the variable $2t$. This follows by binomial thinning. For $10\le n<128$ use $q_j=q_j(C_n)$. For every $0\le\ell\le n$ the verifier checks
+\[
+ 2n\sum_{j=2}^{\ell}\binom{\ell}{j}q_j
+     \le 2^\ell\ell(q_n-1).
+\]
+Consequently $\sum_{j\ge2}B_{n,j}(t)q_j\le t(q_n-1)$. Multiplying by $q_n(A)/q_n\ge1$ and using \eqref{eq:envelope} termwise gives
+$F_A(t)/\per J-1\le t(q_n(A)-1)$.
+
+For $2\le n\le9$ the verification is polynomial in all free weights. Put $v=(2x-1)^2$ for each independent cycle. The two-edge transfer for weights $x,1-x$ has trace $1+z$ and determinant $x(1-x)z^2$. Its power trace, also valid for $s=1$, shows that the scaled block polynomial is
+\[
+ 2^{s-1}R_s(z,v)=\sum_{k=0}^{\lfloor s/2\rfloor}
+ \binom{s}{2k}(1+z)^{s-2k}(1+2z+vz^2)^k .
+\]
+For every partition of $n$ multiply the block polynomials, keeping a separate $v_i$ for each block. Fix a monomial in the $v_i$ and write $u_j$ for its $z^j$ coefficient divided by $r_j(J)$, with the common positive scaling retained. For each $\ell$ the verifier checks
+\[
+ 2n\sum_{j=0}^\ell\binom{\ell}{j}u_j
+ \le 2^\ell\big((2n-\ell)u_0+\ell u_n\big).
+\]
+This proves coefficientwise positivity of the chord gap because all $v_i\ge0$ and the Bernstein basis functions are nonnegative on the half-interval. The standard-library Python file \texttt{verify.py} performs 4,241 small-order and 8,201 intermediate-order integer comparisons. Separately it enumerates matchings directly on 559 weighted matrices and checks four exact signs near the endpoint. The last two checks illustrate the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{fm} S. Friedland and H. Minc, \emph{Monotonicity of permanents of doubly stochastic matrices}, Linear and Multilinear Algebra 6 (1978/79), 227--231. \href{https://doi.org/10.1080/03081087808817241}{DOI}.
+\bibitem{lw} K.-W. Lih and E. T. H. Wang, \emph{A convexity inequality on the permanent of doubly stochastic matrices}, Congressus Numerantium 36 (1982), 189--198. See also G.-S. Cheon and I. M. Wanless, \href{https://users.monash.edu.au/~iwanless/papers/permsurveyLAA.pdf}{An update on Minc's survey of open problems involving permanents}, Linear Algebra Appl. 403 (2005), 314--342.
+\bibitem{london} D. London, \emph{Monotonicity of permanents of certain doubly stochastic circulant matrices}, Linear Algebra Appl. 37 (1981), 235--249. \href{https://doi.org/10.1016/0024-3795(81)90182-8}{DOI}.
+\bibitem{wanless} I. M. Wanless, \emph{The Holens--{\DJ}okovi\'c conjecture on permanents fails!}, Linear Algebra Appl. 286 (1999), 273--285, especially Lemma 3 and Theorem 1. \href{https://doi.org/10.1016/S0024-3795(98)10177-5}{DOI}.
+\bibitem{fkm} S. Friedland, E. Krop and K. Markstr\"om, \emph{On the number of matchings in regular graphs}, Electron. J. Combin. 15 (2008), R110. \href{https://arxiv.org/abs/0801.2256}{Preprint}.
+\bibitem{list} Y. Lavi, \emph{Minc's list}, entries for \href{https://yair-lavi.com/mincs-list/problem-8/}{Problem 8} and \href{https://yair-lavi.com/mincs-list/conjecture-34/}{Conjecture 34}. Accessed December 1, 2026.
+\bibitem{carp} Carptopus, \emph{Endpoint permanent gates and cycle-forest families for the Lih--Wang chord inequality}, public manuscript. \href{https://doi.org/10.5281/zenodo.23209047}{Zenodo}.
+\end{thebibliography}
+
+\small\noindent Research note prepared with AI assistance from OpenAI Codex. The symbolic arguments and exact finite certificate are provided for independent review.
+\end{document}
