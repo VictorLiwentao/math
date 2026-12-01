@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{An infinite log-concave process with non-Gaussian information fluctuations}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} Dongbin Li's Conjecture 9 asks whether the information of successive coordinate projections of a log-concave probability on $\RR^{\mathbb N}$ obeys a central limit theorem as soon as its variance divided by the number of coordinates tends to a positive constant.
+\begin{theorem}
+There is such a process, all of whose finite coordinate projections have densities, with $\operatorname{Var} I_n/n\to 1/4$. Along a subsequence its standardized information tends to the convolution of a Gaussian and an independent bounded nonconstant variable, scaled to variance one. That limit is non-Gaussian.
+\end{theorem}
+\paragraph{One block.}
+For an integer $m\ge1$ let $c=1/16$, $a=c/\sqrt m$. The first coordinate $Z$ has density proportional to $e^{-z^2/2}$ on $[-1,1]$. Given $Z$, draw the $Y_j$ independently and uniformly from $[0,1+aZ]$. Independently draw variables $W_j$ on $\RR$ with densities proportional to $\exp(-|w|^{1/b_j})$, with $b_j$ specified below. The ordering is $Z,Y_1,W_1,\ldots,Y_m,W_m$. Write
+\[
+ H=Z^2/2,\quad L=\log(1+aZ),\quad v_j=\operatorname{Var}(H+jL),\quad
+ b_j=\tfrac12-(v_j-v_{j-1}).
+\]
+In fact $|v_j-v_{j-1}|<1/4$: put $D=a/(1-a)\le1/(15\sqrt m)$. Then $|L|\le D$, $\operatorname{sd}(H)\le1/2$ and the absolute increment is bounded by $D+2mD^2<1/4$. Thus $1/4<b_j<3/4$, ensuring log-concavity of the individual $W_j$. By substitution $|W_j|^{1/b_j}$ is $\mathrm{Gamma}(b_j,1)$, of variance $b_j$. These gamma variables have uniformly bounded absolute third centered moments, for example by the gamma fourth moment formula.
+\paragraph{Log-concavity and variance at every coordinate.}
+After revealing $j$ uniform variables the joint log-density contributed by $Z,Y_1,\dots,Y_j$ is a constant plus $-z^2/2-j\log(1+az)$ on the convex set $|z|\le1$, $0\le y_i\le1+az$. Its second derivative in $z$ is at most $-1+ma^2/(1-a)^2<0$. Multiplication by the independent power-exponential densities preserves log-concavity. Up to constants the information after $j$ full pairs is $H+jL+\sum_{i\le j}|W_i|^{1/b_i}$. Its variance telescopes to $v_0+j/2$. Immediately before $W_j$ the variance differs from this by $b_j$. Hence the difference between prefix variance and one quarter of prefix length is bounded by an absolute constant for every block and every prefix.
+\paragraph{One process.}
+Concatenate independent blocks of lengths $1+2m_k$, $m_k=2^{2^k}$ for $k\ge1$. This defines a probability measure on the countable product. Every prefix has log-concave density by the preceding computation; every finite coordinate marginal inherits this by integration. For clarity, finite-dimensional log-concavity also gives the usual measure inequality on the product: for compact sets $A,B$ apply it to their first $n$ coordinate images and then let $n$ increase. The inverse images of the projected compact sets decrease to the sets themselves, also for $(1-\lambda)A+\lambda B$. Inner regularity gives the log-concave measure criterion. The total variance is the sum of independent block contributions. Its discrepancy from $n/4$ is $O(k)$ in the $k$th block, and $k/n\to0$ even at its start.
+\paragraph{Nonnormal subsequence.}
+At the end of block $k$, put $m=m_k$ and divide centered information by $\sqrt m$. All earlier blocks have variance $o(m)$, since $\sum_{i<k}m_i=o(m_k)$. Also
+\[
+ \frac{H-\EE H+m(L-\EE L)}{\sqrt m}\longrightarrow c(Z-\EE Z)
+\]
+in distribution, indeed uniformly as functions of $Z$, by Taylor expansion on $[-1,1]$. The total variance of the $m$ independent gamma terms divided by $m$ is
+$\tfrac12-(v_m-v_0)/m\to \tfrac12-c^2\operatorname{Var}Z>0$. Their uniform third moment bound gives the Lyapunov central limit theorem. Independence from $Z$ passes to the limit via products of characteristic functions. The Gaussian convolution so obtained cannot be normal: dividing its characteristic function by the nonvanishing Gaussian factor would make the bounded, nonconstant $cZ$ Gaussian. The endpoint variance divided by $m$ tends to $1/2$, so standardization changes the limit only by a constant factor.
+\paragraph{Source.} \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Dongbin Li, \emph{A Study of Information Content in Linear and Metric Spaces} (2023), Conjecture 9, p.~76}. Li proves the independent-coordinate case there. Dependence within the growing blocks is essential to the present example.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Maximum-diversity measures on small Euclidean polytopes}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} Leinster and Roff ask where the maximum-diversity measure is supported on a Euclidean cube. Dajani determined the measure on disks and three-balls and identified the Euclidean cube support as an outstanding question. The following structural result applies to every Euclidean polytope and gives the exact support on every sufficiently small cube.
+\begin{theorem}
+For a fixed Euclidean convex polytope $P$ of affine dimension at least two with vertex set $V$, and every sufficiently small $t>0$, the probability minimizing the energy of $e^{-t|x-y|}$ on $P$ is the minimizer on $V$. If the vertices are transitively permuted by isometries, this is the uniform vertex measure. For a compact convex body at any scale, a minimizing measure has no atom at a point with two opposite feasible limiting tangent directions.
+\end{theorem}
+For a segment the small-scale vertex assertion is false: the exact interval weighting includes an interior density at every scale. A feasible limiting direction at $x$ means a unit limit of $(x_k-x)/|x_k-x|$ along distinct points of the body tending to $x$.
+\paragraph{The finite limiting problem.}
+Minimizing the given positive definite kernel over probabilities is equivalent to maximizing the energy of $k_t(r)=(1-e^{-tr})/t$. This converges uniformly on bounded intervals to $k_0(r)=r$. The maximizing weight $w_t$ on the finite set $V$ is unique since the exponential kernel is strictly positive definite. At zero the optimizer $w_0$ is also unique since Euclidean distance has strict negative type. Compactness gives $w_t\to w_0$. Write $f_t(x)=\sum_{v\in V}w_t(v)k_t(|x-v|)$ and $m_t$ for the vertex optimum. Feasible variations toward each vertex show $f_t(v)\le m_t$, with equality on the support. The converse criterion on $P$ is also true: if $f_t\le m_t$ throughout $P$, then the energy difference for any competing probability is a nonpositive first variation plus a nonpositive quadratic remainder on signed masses of total zero.
+\paragraph{Strict decrease from every maximizing vertex.}
+The support of $w_0$ cannot be collinear. If it were, it would have at most two vertices, since no vertex can be between two others. A singleton cannot maximize in a nonsingleton set. The optimal weights on two supporting vertices $a,b$ must be equal and their potential at any vertex off the line exceeds $|a-b|/2$ by the strict triangle inequality. This contradicts the vertex optimality criterion. Noncollinearity implies $f_0$ is strictly convex: on any segment at least one positive-weight summand has its source off the line, and that distance is strictly convex along the segment. Consequently its only possible maxima on $P$ are vertices.
+For a maximizing vertex $v$, unit directions into its tangent cone form a compact set $C_v$. There is $\rho>0$ such that $v+\rho u\in P$ for every $u\in C_v$, by the finitely many facet inequalities. For each $u$, strict convexity on this segment gives $\partial_u^+ f_0(v)<0$, since the other endpoint has value at most $f_0(v)$. This one-sided derivative equals
+\[
+ w_0(v)+\sum_{z\ne v} w_0(z)\langle (v-z)/|v-z|,u\rangle .
+\]
+It is continuous in $u$, so has a uniform negative upper bound. For $s>0$ small, the radial derivative of $f_t(v+su)$ is
+\[
+ w_t(v)e^{-ts}+\sum_{z\ne v}w_t(z)e^{-t|v+su-z|}
+  \left\langle\frac{v+su-z}{|v+su-z|},u\right\rangle .
+\]
+It approaches the preceding expression uniformly in $u$ as $(s,t)\to(0,0)$. Hence $f_t$ decreases on all such short rays for small $t$. Outside fixed small neighborhoods of the maximizing vertices, $f_0$ has a strict gap below its maximum by compactness. Uniform convergence of $f_t$ and $m_t\to m_0$ preserve the gap. Thus $f_t\le m_t$ on the whole polytope. Uniqueness on all probabilities follows, for example, from the strictly positive Fourier transform of the exponential kernel. Symmetry gives equal weights when $V$ is a single orbit.
+\paragraph{A restriction at all scales.}
+If a minimizer has an atom of mass $b$ at $x$, its kernel potential $U$ is minimized there, by varying toward point masses and equality on the support. Along points tending to $x$ with limiting direction $u$, the difference quotient of $U$ tends to $-tb+\langle g,u\rangle$ for a vector $g$ independent of $u$: differentiate the part of the measure away from $x$ by dominated convergence, using the Lipschitz constant $t$. For opposite feasible directions the two limits sum to $-2tb<0$, contradicting minimality. On a cube only vertices can carry atoms. For large scales vertices alone cannot be optimal: if $R$ is the distance from the center to every vertex and $N$ is their number, the center potential $e^{-tR}$ of the uniform vertex law is less than its energy (at least $1/N$) whenever $tR>\log N$. The support in the intermediate and large-scale regimes remains open.
+\paragraph{Sources.} \href{https://doi.org/10.1093/qmath/haab003}{Tom Leinster and Emily Roff, \emph{The maximum entropy of a metric space}};
+\href{https://arxiv.org/abs/2610.38031}{Adam Dajani, \emph{Maximum Diversity and Support Transitions on Disks and Three-Dimensional Balls} (2026), final discussion}.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

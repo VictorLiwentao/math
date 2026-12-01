@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{First magnitude derivatives from vertices of orthogonal triangulations}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} Following Lemma 3.3.3, Gautam Aishwarya asks whether the equality of first magnitude derivatives for an axis-orthogonal simplex and its vertex set extends to bodies triangulated by such simplices.
+\begin{theorem}
+Let $F\subset\ell_1^d$ be finite and nonempty. Join pairs that differ in exactly one coordinate. If this graph is connected, every compact $K$ containing $F$ and contained in its axis-parallel bounding box has
+\[
+ \lim_{t\downarrow0}\frac{|tF|-1}{t}
+ =\lim_{t\downarrow0}\frac{|tK|-1}{t}
+ =\tfrac12\sum_{i=1}^d (\max_F x_i-\min_F x_i).
+\]
+In particular the conclusion holds for a connected finite triangulation by the axis-orthogonal simplices of the question.
+\end{theorem}
+\paragraph{A signed mass with prescribed marginals.}
+Start with any mass-one signed weight on $F$. For each coordinate $i$, the graph of its distinct levels, with an edge whenever an $i$-parallel edge of $F$ connects the two levels, is connected. Indeed any path in the full graph projects to a walk after deleting repetitions. Adding a multiple of $\delta_x-\delta_y$ on an $i$-edge transfers mass between those levels and leaves all other coordinate marginals unchanged. Edge differences of a connected graph span all zero-sum vectors (sum them along paths). We can therefore prescribe, simultaneously for every $i$, half the mass at each extremal level, with unit mass at the common level if the width is zero. Denote the resulting signed mass by $\nu$. Its total distance energy is the sum of the marginal energies; two half-masses at the endpoints of an interval of length $w$ have energy $w/2$. Thus $\sum_{x,y}\nu_x\nu_y\|x-y\|_1$ equals half the sum of widths.
+\paragraph{Squeeze.}
+At scale $t$, the variational formula for magnitude bounds $|tF|$ below by the reciprocal of $\sum\nu_x\nu_y e^{-t\|x-y\|_1}$. Taylor expansion gives the stated lower first derivative. Monotonicity under inclusion gives $|tF|\le|tK|\le|tB|$ for the bounding box $B$. Magnitude of an $\ell_1$ box is $\prod_i(1+tw_i/2)$ by the interval formula and product rule, giving the matching upper derivative. For a triangulation as in the question, the axis edges of each simplex contain a spanning star of its vertices. Their union is connected because the simplicial complex is connected; its vertices attain the coordinate extrema of the body. The theorem applies.
+\paragraph{Sources.}
+\href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), Lemma 3.3.3 and Section 4.1, p.~104};
+\href{https://doi.org/10.4171/DM/415}{Tom Leinster, \emph{The magnitude of metric spaces}, interval and product formulas}.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

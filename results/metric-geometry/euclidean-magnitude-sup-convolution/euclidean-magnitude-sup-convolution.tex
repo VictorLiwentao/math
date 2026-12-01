@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Sup-convolution fails for magnitude potentials in every proposed norm}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} After proving a supremal convolution identity for the potentials of intervals, Gautam Aishwarya proposed such an identity for convex bodies in $\ell_p$ and singled out the Euclidean norm for investigation. We test the Euclidean assertion on balls with positive radii.
+\begin{theorem}
+For any two unequal positive radii $R,S$ in $\RR^3$ and any $0<\lambda<1$, the multiplicative sup-convolution of their concentric ball potentials is strictly smaller than the potential of the Minkowski combination at every sufficiently distant point.
+\end{theorem}
+\paragraph{Potential of a ball.}
+The reproducing kernel $e^{-|x-y|}$ in dimension three has norm proportional to the $H^2$ Sobolev norm with energy $\int|(1-\Delta)h|^2$, by the Fourier transform. The magnitude potential minimizes this energy subject to being one on the ball. Uniqueness makes it radial. Outside radius $R$ the equation is $(1-\Delta)^2h=0$, with decay at infinity. For a radial solution, writing $u(r)=rh(r)$ gives $(1-d^2/dr^2)^2u=0$. The decaying solutions are $u=(A+Br)e^{-r}$. The value and first derivative agree at $R$ with the constant interior since a jump of either is incompatible with $H^2$. Solving gives
+\[
+ h_R(r)= e^{R-r}(1+R-R^2/r),\qquad r\ge R .
+\]
+This is positive and bounded above, on all of space, by $(1+R)e^{R-|x|}$, also on the interior where it equals one.
+\paragraph{The strict inequality.}
+Put $T=\lambda R+(1-\lambda)S$. For every $z=\lambda x+(1-\lambda)y$, the bound and the triangle inequality give
+\[
+ h_R(x)^\lambda h_S(y)^{1-\lambda}
+ \le e^{T-|z|}(1+R)^\lambda(1+S)^{1-\lambda}.
+\]
+The same upper bound applies after taking the supremum. The actual potential of the combination ball has prefactor $1+T-T^2/|z|$. Its limit $1+T$ strictly exceeds the geometric mean in the display by strict arithmetic--geometric mean. For example $R=1$, $S=3$, $\lambda=1/2$ and $|z|=32$ give $23/8>\sqrt8$ since $529>512$.
+\paragraph{Ruling out every other norm in the proposed range.}
+In fact there is no fixed $p\in[1,2]$ for which the asserted identity holds for all convex bodies in all dimensions. We give separate arguments at the taxicab endpoint and above it.
+
+Suppose first that $1<p\le2$ and the proposed identity holds in the plane. The identity as posed uses nonnegative potentials. Taking both bodies equal and allowing all $0<\lambda<1$ makes each potential $h$ log-concave. Every such potential belongs to $C_0(\RR^2)$: finite linear combinations of kernel translates do, and convergence in the reproducing-kernel Hilbert norm implies uniform convergence since $k(x,x)=1$. A nonnegative log-concave $C_0$ function equal to one somewhere is integrable. Indeed center at such a point and pick $R$ so the function is at most $1/2$ on the sphere of radius $R$. Along each ray log-concavity bounds it by $2^{-r/R}$ for $r\ge R$. Leinster and Meckes's Theorem 4.16 therefore identifies the magnitude of each body with the integral of its potential divided by the same normalizing constant. Pr\'ekopa--Leindler applied to the proposed identity would imply Madiman's magnitude Brunn--Minkowski inequality for this $p$. The companion rectangle proof gives a contradiction for each $1<p\le2$.
+
+For $p=1$, use symmetric line segments $S_L$ of taxicab length $L$ in the line $x_1+x_2=0$ in the plane. The induced metric is an interval, so the positive interval weighting $\mu_L$ (half mass at each endpoint plus half arclength) has total $1+L/2$. The ambient potential is
+\[
+ h_L(x)=\int_{S_L} e^{-\|x-y\|_1}\,d\mu_L(y)
+ \ \le (1+L/2)e^{-(x_1+x_2)} .
+\]
+At $z=(b,b)$ with $b>L/4$ equality holds, since $z$ lies coordinatewise above every point of $S_L$. For two distinct lengths $L,M$ and $T=\lambda L+(1-\lambda)M$, the potential of $S_T$ at sufficiently large $(b,b)$ is therefore $(1+T/2)e^{-2b}$. The sup-convolution there is at most $(1+L/2)^\lambda(1+M/2)^{1-\lambda}e^{-2b}$, strictly smaller.
+
+To turn this into a contradiction for bodies with nonempty interior, thicken each segment by the same square $\epsilon[-1,1]^2$. Their Minkowski combination is the corresponding thickening of $S_T$. For each length the magnitudes of the thickenings tend to $1+L/2$: the lower bound is inclusion of the segment, and the full-dimensional taxicab formula of Leinster and Meckes (Theorem 4.6) gives $1+(w_1+w_2)/2+\mathrm{area}/4$. Here the two coordinate widths tend to $L/2$ each and the area tends to zero. If $S\subset K$, the corresponding potentials satisfy $\|h_K-h_S\|_{\mathcal H}^2=|K|-|S|$, because $h_K-h_S$ vanishes on $S$ and $h_S$ lies in the closed span of kernel translates centered there. Thus the thickened potentials converge uniformly on the entire plane to their segment potentials. Under the proposed identity the potentials are nonnegative and uniformly bounded. Continuity of $(u,v)\mapsto u^\lambda v^{1-\lambda}$ uniformly on bounded nonnegative squares implies uniform convergence of the sup-convolutions as well (taking a supremum changes errors by at most the uniform error). The asserted identities for all positive thicknesses would imply the disproved segment identity. This contradiction exhausts the full proposed interval.
+\paragraph{Sources and scope.}
+\href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), pp.~102--104};
+\href{https://arxiv.org/abs/1507.02502}{Barcel\'o and Carbery, \emph{On the magnitudes of compact sets in Euclidean spaces}}. The ball potential is classical. For the full norm range see \href{https://arxiv.org/abs/1606.00095}{Leinster and Meckes, Theorems 4.6 and 4.16} and \href{https://github.com/VictorLiwentao/solved-problems/tree/main/results/metric-geometry/madiman-magnitude-brunn-minkowski}{the accompanying rectangle proof, including its general $\ell_p$ argument}.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

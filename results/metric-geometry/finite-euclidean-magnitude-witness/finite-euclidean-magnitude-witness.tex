@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{No finite set captures the first magnitude derivative of a Euclidean body}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} Gautam Aishwarya suggested that for a Euclidean convex body $K$ a suitably chosen finite subset might have its same first magnitude derivative $\Phi(K)$. In one dimension the two endpoints of an interval suffice.
+\begin{theorem}
+Let $K\subset\RR^d$ be compact with nonempty interior and $d\ge2$, with Euclidean distance. For every nonempty finite $F\subset K$ some point $x\in K$ satisfies $\Phi(F\cup\{x\})>\Phi(F)$. In particular
+\[
+ \liminf_{t\downarrow0}\frac{|tK|-1}{t}>\Phi(F).
+\]
+The conclusion holds in the affine hull if $K$ has nonempty relative interior there and affine dimension at least two.
+\end{theorem}
+\paragraph{Finite first variation.}
+For a finite Euclidean set $F$ let $D$ be its distance matrix and let $M(F)=\max_{\mathbf1^T w=1}w^TDw$. Euclidean distance on distinct points has strict negative type, so this is a strictly concave coercive quadratic on the mass-one hyperplane (with the singleton case immediate). Its maximizing weight $w$ is unique and $Dw=M(F)\mathbf1$ by the Lagrange multiplier and the mass constraint.
+For completeness, let $K_t=(e^{-td_{ij}})$ and $w_t$ be the normalized mass-one energy minimizer of $w^TK_t w$. On zero-sum directions $K_t/t$ as a quadratic form tends to the positive definite restriction of $-D$. The equations on that subspace, after dividing by $t$, therefore have bounded solutions converging to $w$: decompose $w_t=w_*+v_t$ with fixed mass-one $w_*$ and solve the projected equation $P(K_t/t)v_t=-P(K_t/t)w_*$, where $P$ projects off constants. The apparent constant term on the right is killed by $P$. Taylor expansion and inversion in $|tF|=1/(w_t^TK_tw_t)$ give $\Phi(F)=M(F)$.
+\paragraph{Enlarging any proposed witness.}
+Write $p(x)=\sum_{y\in F} w_y\|x-y\|$. It is real analytic on the connected set $\RR^d\setminus F$ and $p(x)=\|x\|+O(1)$ at infinity since $\sum w_y=1$. It cannot equal $M(F)$ on the interior of $K$ off $F$: the identity theorem for real analytic functions would make it constant on that connected set. Choose $x$ in the interior with $p(x)\ne M(F)$. The signed mass $(1-s)w+s\delta_x$ has distance energy with derivative $2(p(x)-M(F))$ at $s=0$. Taking sufficiently small $s$ of the proper sign increases energy strictly. The preceding identity for finite sets gives the first claim, and inclusion monotonicity of magnitude gives the second. Applying the argument in the affine hull proves the last assertion.
+\paragraph{Sources.} \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), pp.~104--105}; \href{https://arxiv.org/abs/2607.05349}{Roff and Willerton, first variation on finite spaces of strict negative type}; \href{https://arxiv.org/abs/2610.13958}{Pendyala, compact first variation}. The argument concerns finite witnesses; it does not decide the proposed identity between $\Phi(K)$ and an intrinsic volume.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

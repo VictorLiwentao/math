@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Conjecture.} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$. Aishwarya records the proposal as a personal communication in May 2015 and states it publicly in his 2021 dissertation (p.~12, also p.~102). We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
+\begin{theorem}
+In the Euclidean plane let $t=1/1000$, $\epsilon=1/100$, $Q=[-1,1]^2$,
+\[
+ A=[-(2-\epsilon),2-\epsilon]\times[-\epsilon,\epsilon],\qquad
+ B=[-\epsilon,\epsilon]\times[-(2-\epsilon),2-\epsilon].
+\]
+Then $(A+B)/2=Q$ and
+\[
+ \operatorname{Mag}(tQ)\le \frac{48000}{47905}
+ <\frac{100199}{100000}
+ \le\sqrt{\operatorname{Mag}(tA)\operatorname{Mag}(tB)} .
+\]
+For every $1<p\le2$ there are widths and scales giving the strict reverse inequality in $\ell_p^2$. The same counterexamples reverse the proposed maximum-diversity inequality.
+\end{theorem}
+Here $tA$ means ordinary dilation; it equivalently multiplies all distances by $t$. We use the finite signed weight definition of magnitude, taking the supremum over finite subsets for compact sets. All the norms used below have negative type, as also follows from the projection formulas.
+
+\paragraph{Distance-energy deficit of the square.}
+For any finite signed mass $\nu$ of total one on $Q$, put $E(\nu)=\iint|x-y|_2\,d\nu(x)d\nu(y)$. Write $\sigma$ for uniform probability on the circle. For $u=(\cos\theta,\sin\theta)$ set $h=|u_1|+|u_2|$, the square's support function. The projected mass is supported on $[-h,h]$. Its cumulative signed mass function $F(r)$ obeys
+\[
+ \iint|s-r|\,d\nu_u(s)d\nu_u(r)=2\int_{-h}^h F(r)(1-F(r))\,dr
+ =h-2\int_{-h}^h(F(r)-1/2)^2\,dr .
+\]
+The first equality counts the signed products on either side of each cut. The projected second moment $q(u)=\int\langle u,x\rangle^2d\nu(x)$ is a quadratic form in $u$. Integration by parts against the difference from half mass at each endpoint gives $q(u)-h^2=-2\int_{-h}^h r(F(r)-1/2)\,dr$. Cauchy--Schwarz bounds its square by $(8h^3/3)\int(F-1/2)^2$. Since $|z|_2=(\pi/2)\int|\langle u,z\rangle|d\sigma$, and $(\pi/2)\int h\,d\sigma=2$, we get
+\[
+ 2-E(\nu)\ge\frac{3\pi}{16\sqrt2}\int(h^2-q)^2\,d\sigma .
+\]
+Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. The integral is therefore at least $1/2-4/\pi^2$. Using $\pi>3$ and $\sqrt2<3/2$ yields $2-E(\nu)>1/48$, uniformly. In particular $E(\nu)\le95/48$.
+
+\paragraph{From energy to an explicit magnitude bound.}
+If $D$ is a finite distance matrix in $Q$ and $M=95/48$, the matrix $M\mathbf1\mathbf1^T-D$ is positive semidefinite: for weights of nonzero sum normalize to mass one and apply the preceding bound, and use continuity for zero sum. The entrywise exponential power series and Schur's product theorem give
+\[
+ (e^{-tD_{ij}})_{ij}\succeq e^{-tM}\mathbf1\mathbf1^T .
+\]
+Hence the similarity energy at mass one is at least $e^{-tM}$ and $\operatorname{Mag}(tQ)\le e^{tM}\le(1-tM)^{-1}$. Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
+
+\paragraph{Every exponent above one.}
+Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero and its a.e.\ second derivative
+\[
+ H''(r)=(p-1)|r|^{p-2}(1+|r|^p)^{1/p-2}
+\]
+is positive off zero, integrable, and has finite first absolute moment. Since $H'(\pm\infty)=\pm1$, $H(r)=\tfrac12\int|r-v|H''(v)\,dv$: the slopes agree and the additive constant is fixed by $H(r)-r\to0$ at positive infinity and evenness of $H''$. Homogenizing gives $\|(x_1,x_2)\|_p=\tfrac12\int |x_2-vx_1|H''(v)\,dv$, also when $x_1=0$. Normalize the directions $(-v,1)$ to unit length, absorb their lengths in the finite measure, and symmetrize antipodally. This gives $\|x\|_p=\int|\langle x,u\rangle|d\lambda_p(u)$ for a measure with full support on the circle. In particular $\int h\,d\lambda_p=\|e_1\|_p+\|e_2\|_p=2$.
+
+The same one-dimensional deficit gives $2-E_p(\nu)\ge c\int(h^2-q)^2d\lambda_p$ for an absolute $c>0$, since $h\le\sqrt2$. Restrictions of quadratic forms form a closed finite-dimensional subspace of $L^2(\lambda_p)$. It does not contain $h^2$: full support and continuity would imply equality everywhere, whereas $h^2=1+|\sin(2\theta)|$ has corners. Its squared distance to that subspace is strictly positive, independently of $\nu$. Thus $\sup_\nu E_p(\nu)\le2-\delta_p$ for some $\delta_p>0$. Choose $0<\epsilon<\min(1,\delta_p)$ and then $t>0$ so small that $\exp((2-\delta_p)t)<1+(2-\epsilon)t$. The same square, rectangle and interval comparisons complete the disproof.
+\paragraph{Sources and priority.}
+\href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), pp.~12, 83, 102 and reference [38], crediting Mokshay Madiman (2015)};
+\href{https://github.com/VictorLiwentao/solved-problems/tree/13ee6c96fe787df40363670d4ddbfb0923d9cfb8/results/metric-geometry/magnitude-first-variation}{Wentao Li, earlier draft on the projection-moment obstruction for first variation};
+\href{https://arxiv.org/abs/2610.13958}{Pendyala, scalar first variation and the exponential upper estimate}. The projection argument builds on the earlier draft. The present statements concern Minkowski combinations and include a direct proof and a fixed-scale numerical certificate.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

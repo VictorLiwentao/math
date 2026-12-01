@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Microscopic weightings on arbitrary compact Euclidean sets}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Problem.} Roff and Willerton develop a theory of microscopic weightings for finite metrics and work out the distribution on a three-ball. Their Section 6 asks how the construction extends to compact Euclidean sets. We use fixed support coordinates: a weighting of the scaled copy $tK$ is transported back by $tx\mapsto x$. This is the convention in their three-ball calculation and is necessary for comparing distributions on $K$.
+\begin{theorem}
+Every nonempty compact $K\subset\RR^d$ has a unique microscopic weighting in $H^{-(d+1)/2}(\RR^d)$ in fixed support coordinates. The transported weightings converge in norm with error $O_K(t)$. The limit has mass one and uniquely maximizes the continuous extension of signed distance energy to the mass-one affine space in the closure of the finite atomic weights on $K$. In particular every maximizing sequence of such signed masses converges to it in that norm.
+\end{theorem}
+\paragraph{The fixed space.}
+Set $s=(d+1)/2$, let $L$ be the real $H^{-s}$-closure of linear combinations of point masses on $K$, and fix $a\in K$. Its elements have compact support in $K$. Mass is continuous on $L$ by pairing with a smooth compactly supported cutoff $\chi$ identically one on a neighborhood of $K$. Write $L_0$ for its kernel. The affine space of mass one is $\delta_a+L_0$; atomic masses of exactly one are dense there by correcting the mass with $\delta_a$.
+Write $E_t$ for the bilinear energy of $e^{-t|x-y|}$. With the Fourier convention $\widehat{\delta_a}=e^{-ia\cdot\xi}$, its Fourier density is $C_d t(t^2+|\xi|^2)^{-s}$, with $C_d>0$ including transform constants. This follows from the Fourier transform of the Euclidean exponential kernel. For each fixed $t>0$ its energy norm is equivalent to $H^{-s}$ on $L$. Let $\mu_t$ minimize $E_t(\mu,\mu)$ over the mass-one affine space, and $m_t$ be the minimum. The Euler equations give $E_t(\mu_t,\delta_x)=m_t$ for every $x\in K$. Hence $w_t=\mu_t/m_t$ is the weighting, with mass and magnitude $1/m_t$; uniqueness follows by density of the atoms.
+\paragraph{Uniform Fourier estimates.}
+For $v,w\in L_0$ put $A_t(v,w)=E_t(v,w)/t$ and $b_t(v)=E_t(\delta_a,v)/t$. Define $A_0,b_0$ using the same Fourier integrals with multiplier $C_d|\xi|^{-2s}$, taking the real part of the integrand. For $0<|\xi|\le1$,
+\[
+ |\widehat v(\xi)|\le C_K\|v\|_{H^{-s}}|\xi|,\qquad
+ |\operatorname{Re}(e^{ia\cdot\xi}\widehat v(\xi))|
+       \le C_K\|v\|_{H^{-s}}|\xi|^2 .
+\]
+Indeed use duality with $\chi(x)(e^{-i(x-a)\cdot\xi}-1)$ and $\chi(x)(\cos((x-a)\cdot\xi)-1)$. The $H^s$ norms satisfy these bounds by Taylor expansion in $\xi$ on the fixed compact support, bounding an integer Sobolev norm of order at least $s$. The real part uses real distributions. In both Fourier integrals the low-frequency error is consequently bounded in operator norm by a constant times
+\[
+ \int_0^1 [1-(1+t^2/r^2)^{-s}]\,dr=O(t),
+\]
+since $d-1+2-2s=0$ and the integrand is at most $\min(1,st^2/r^2)$. Above radius one the relative multiplier error is $O(t^2)$ uniformly; Cauchy--Schwarz applies with weight $(1+|\xi|^2)^{-s}$, under which the transform of $\delta_a$ is square integrable. This proves boundedness of the limiting forms and $\|A_t-A_0\|+\|b_t-b_0\|=O_K(t)$. Coercivity is uniform for $0\le t\le1$ because the multiplier is at least $C_d(1+|\xi|^2)^{-s}$.
+\paragraph{Limit and characterization.}
+Write $\mu_t=\delta_a+v_t$. The minimizing equations read $A_t(v_t,h)=-b_t(h)$ for every $h\in L_0$. The limiting equation has a unique solution $v_0$ by bounded coercivity. Subtract the equations and test with $v_t-v_0$ to obtain $\|v_t-v_0\|_{H^{-s}}=O_K(t)$. Also
+\[
+ m_t=1+t[2b_t(v_t)+A_t(v_t,v_t)]=1+O_K(t).
+\]
+Consequently $w_t\to\delta_a+v_0$ with the claimed rate. For a finite atomic signed measure of mass one, $\nu=\delta_a+v$, direct Taylor expansion gives
+\[
+ \iint |x-y|\,d\nu(x)d\nu(y)=-2b_0(v)-A_0(v,v).
+\]
+The right side extends continuously to the whole affine space. Its deficit from its maximum equals $A_0(v-v_0,v-v_0)$ by the limiting equation. Density and coercivity yield the claimed uniqueness and convergence of maximizing sequences. The same proof gives $|tK|=1+tM(K)+O_K(t^2)$, with $M(K)$ the supremum of signed atomic distance energy. Finite signed Borel measures supported on $K$ can be approximated in energy by atomic masses by weak approximation at bounded total variation, so the supremum agrees with the usual one.
+\paragraph{Sources and conventions.}
+\href{https://arxiv.org/abs/2607.05349}{Roff and Willerton, Section 6.2--6.3, Definition 6.8 and Proposition 6.10 (2026)};
+\href{https://arxiv.org/abs/1308.5407}{Mark Meckes, \emph{Magnitude, diversity, capacities, and dimensions of metric spaces}, Fourier and weighting-space description};
+\href{https://arxiv.org/abs/2610.13958}{Pendyala, Theorem 3.1, scalar first variation};
+\href{https://jmlr.org/papers/v24/22-1153.html}{finite-data flat limits of Gaussian process regression, related interpolation theory}. The untransported physical supports shrink to the origin; the theorem concerns the distributions on the original compact set, which retain its geometry.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

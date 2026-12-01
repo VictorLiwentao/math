@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Which limits can information content have?}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{November 2026}
+\begin{document}\maketitle
+\paragraph{Question.} In Conjecture 8 of his 2023 dissertation, Dongbin Li asks for a normal approximation, with Kolmogorov error $O_\beta(n^{-1/2})$, when $X$ has a log-concave density $f$ on $\RR^n$ and the variance of $I=-\log f(X)$ equals $\beta n$.
+\begin{theorem}
+For every $0<\beta<1$ and all sufficiently large $n$ there are radial log-concave densities with $\operatorname{Var}I=\beta n$ exactly, for which the standardized information has Kolmogorov distance bounded away from zero from the standard normal. More generally the possible nondegenerate weak limits of $(I-\EE I)/\sqrt n$ are precisely the centered laws with density proportional to $\exp(-z^2/2-V(z))$, for a convex extended-real function $V$. The point mass at zero also occurs.
+\end{theorem}
+\paragraph{Exact variance counterexamples.}
+Give $X$ density proportional to $e^{-\|x\|_2}$ on the ball of radius $r$, zero outside. Up to a constant $I=R=\|X\|_2$. Polar coordinates identify $R$ as a $\mathrm{Gamma}(n,1)$ variable $T_n$ conditioned on $T_n\le r$. Write $Y_n=(T_n-n)/\sqrt n$. This is a standardized sum of independent exponentials, so $Y_n\Rightarrow G\sim N(0,1)$ and $\EE Y_n^4=3+6/n$. At $r=n+c\sqrt n$, the first two conditional moments converge by uniform integrability and the absence of an atom at $c$. The limiting variance $v(c)=\operatorname{Var}(G\mid G\le c)$ tends to $1$ as $c\to+\infty$ and $0$ as $c\to-\infty$. For the latter, when $c=-b<0$ the conditional probability of $c-G>s$ is at most $e^{-bs}$ by translating the normal density in the tail integral.
+Pick two fixed cutoffs $c_-<c_+$ bracketing $\beta$ in variance. Continuity in $r$ gives an intermediate cutoff with variance exactly $\beta n$. At every such cutoff $\PP(Y_n\le c_-)$ is eventually bounded below by some $p>0$, so the conditional mean of $Y_n$ is bounded in absolute value by $1/p$. The standardized information is supported below $M=(c_++1/p)/\sqrt\beta$, hence its distance to normal is at least $1-\PP(G\le M)>0$. All normalizations allow an invertible linear transformation to isotropic position.
+
+\paragraph{Necessity in the classification.}
+Write $f\propto e^{-U}$ with $\inf U=0$, choosing a lower semicontinuous convex representative. Values of $U$ at a sample point and $I$ differ by a constant. Put $g(s)=\operatorname{vol}\{U\le s\}^{1/n}$ for $s>0$. These volumes are finite, and Brunn--Minkowski makes $g$ positive and concave on $(0,\infty)$. For an independent standard exponential $E$, $S=U(X)+E$ has density proportional to $e^{-s}g(s)^n$ on $s>0$, by integrating the conditional exponential density. The centered, scaled versions of $S$ and $I$ differ in $L^2$ by $1/\sqrt n$. Write $p_n$ for the density of $(S-\EE S)/\sqrt n$ on its support interior. Its logarithm $l_n$ is concave. In the sense of distributional second derivatives there,
+\[
+ l_n''\le -\big(1+l_n'/\sqrt n\big)^2\,dz .
+\]
+Indeed $l_n(z)=C-\sqrt n\,z+n\log g(\EE S+\sqrt n\,z)$ and $(\log g)''\le -(g'/g)^2\,ds$ by concavity. The last inequality follows also by locally smoothing $g$ and passing to the limit.
+
+Suppose the centered variables converge weakly along some sequence of dimensions to a nondegenerate law. Closure of log-concavity gives a density on the interval of a nondegenerate one-dimensional limit. Almost-everywhere density convergence and the local uniform convergence theorem for concave functions on the interior of their domain give $l_n\to l=\log p$ uniformly on compact subintervals of the interior of the limiting support (Cule and Samworth, Proposition 2, cited below). On any strictly smaller compact interval, the secant slope bounds on a concave function then bound $|l_n'|$ by a common constant a.e. Testing the displayed inequality against a nonnegative smooth function supported there gives $l''\le-dz$. Thus $l(z)+z^2/2$ is concave on the support interior and extends as a log-concave factor, with zero density outside. The limiting mean is zero: the bound $\operatorname{Var}I\le n$ of Fradelizi, Madiman and Wang gives uniform integrability of the first moments. A degenerate limit must therefore be zero.
+
+\paragraph{Sufficiency.}
+First suppose $V$ is finite convex and $L$-Lipschitz. On $\RR^n$ give $X$ radial potential
+\[
+ U_n(x)=r+V((r-n)/\sqrt n),\qquad r=\|x\|_2 .
+\]
+For $\sqrt n>L$ this is a convex nondecreasing function of $r$, hence log-concave after exponentiation with a minus sign. The distribution of $(r-n)/\sqrt n$ is the law of $Y_n$ tilted by $e^{-V}$. The gamma moment generating function $e^{-u\sqrt n}(1-u/\sqrt n)^{-n}$ is bounded for large $n$ at each fixed real $u$. As $|V(y)|\le |V(0)|+L|y|$, exponential uniform integrability yields convergence of the tilted laws and their first two moments to the normal tilted by $e^{-V}$. The correction $V((r-n)/\sqrt n)/\sqrt n$ vanishes in $L^2$. Centering therefore realizes the centered target law.
+
+For a general proper lower semicontinuous convex $V$ with nonempty interior domain use $V_j(z)=\inf_y(V(y)+j|z-y|)$. For $j$ exceeding the magnitude of a slope of a supporting affine function, $V_j$ is finite, convex, $j$-Lipschitz, bounded below by that same affine function, and increases pointwise to $V$. Gaussian domination gives convergence of the normalized targets, including their first two moments. A diagonal choice (use $V_j$ for all dimensions between successive sufficiently large thresholds) realizes their centered limit. Uniform measures on convex bodies give the degenerate case.
+\paragraph{The extremal variance fraction.}
+There is nevertheless a CLT whenever $\operatorname{Var}I/n\to1$. More quantitatively, with $S$ as above and $G_{n+1}\sim\mathrm{Gamma}(n+1,1)$, the quadratic Wasserstein distance satisfies
+\[
+ W_2(S-\EE S,G_{n+1}-\EE G_{n+1})\le\sqrt{n-\operatorname{Var}I}.
+\]
+Here is a direct proof. The ratio of the density of $S$ to the unshifted gamma density is proportional to $(g(s)/s)^n$ on $s>0$, nonincreasing since $g$ is concave and nonnegative at its right limit at zero. Hence $\EE S\le n+1$ by the one-crossing criterion for stochastic order. Shift the gamma by $b=\EE S-(n+1)\le0$ to match means. Where the $S$ density exceeds the shifted gamma density one must have $s\ge0$ and $g(s)>C(s-b)$ for a positive constant $C$. This is an interval. If the two densities differ, equal mass and equal mean force negative differences on both sides of this interval, which consequently has two finite endpoints. Subtract from a convex test function its chord between these endpoints: the resulting function is nonpositive inside and nonnegative outside. Integration yields $S\preceq_{\rm cx}G_{n+1}+b$. Strassen's martingale coupling theorem gives a coupling with $\EE[G_{n+1}+b\mid S]=S$. Its mean squared discrepancy is the variance difference $(n+1)-(\operatorname{Var}I+1)$. This proves the bound. Divide by $\sqrt n$, use the independent exponential coupling of $S$ to $I$ and the usual gamma CLT. Thus the Gaussian limit holds at the upper endpoint, whereas the exact variance examples above rule it out at every fixed interior fraction.
+\paragraph{Scope and sources.} The exact cutoffs answer Conjecture 8; the limit classification describes the larger class without a prescribed variance. A Gaussian base gives a second version of the cutoff example: its squared radius divided by two has the gamma law with shape $n/2$. The same conditioning and continuity proof realizes every fixed $0<\beta<1/2$ with that base. The process question requires a distinct argument. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Dongbin Li, dissertation (2023), pp.~75--76};
+\href{https://arxiv.org/abs/1508.04093}{Fradelizi, Madiman and Wang, sharp varentropy and concentration};
+\href{https://doi.org/10.1214/09-EJS505}{Cule and Samworth, convergence of log-concave densities};
+\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Shuya Yu, dissertation (2026), Chapter 3, level-set profiles and comparison}.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
