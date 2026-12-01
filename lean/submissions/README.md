@@ -259,6 +259,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [madiman-euclidean](madiman-euclidean/comparator.json) | 2 | 48,650 | `da3745d5a9e8d4db7518579117a65881681a7c942fd16e384aca28a23ec2a7bb` |
 | [sharp-radius-density](sharp-radius-density/comparator.json) | 5 | 47,371 | `c7f20877e9e31a7a707fad2e9a47462caa8b1880b8f8b5a6d317264ec50cf9b6` |
 | [box-magnitude-inclusion-exclusion](box-magnitude-inclusion-exclusion/comparator.json) | 3 | 36,895 | `4ebcd26f23a4410ba14bc7d0c8297ede9727d134602054354016b8d615a9820e` |
+| [madiman-all-exponents](madiman-all-exponents/comparator.json) | 4 | 48,828 | `41f3d6281e60117e284c69fa28a33a6291371702417554665080f0da70873193` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

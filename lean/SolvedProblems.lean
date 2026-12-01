@@ -238,3 +238,4 @@ public import SolvedProblems.InformationFluctuationLimits
 public import SolvedProblems.MadimanEuclidean
 public import SolvedProblems.SharpRadiusDensity
 public import SolvedProblems.BoxFaceMagnitudeProfile
+public import SolvedProblems.MadimanAllExponents
