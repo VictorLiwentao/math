@@ -2,7 +2,7 @@
 
 [Search the catalogue](search.csv) · [Browse by field](../README.md#problem-archive) · [Original questions and scores](../docs/scores-and-sources.md) · [Lean proof scope](../lean/README.md#checked-declarations)
 
-The 301 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
+The 302 drafts are listed alphabetically by manuscript title. Each title opens the result page with the original question, proof and citation.
 
 **Lean** · ✓ Main marks a checked main theorem. ◐ Partial marks a checked lemma, example or certificate. — None means no Lean proof is listed.
 
@@ -40,6 +40,7 @@ The 301 drafts are listed alphabetically by manuscript title. Each title opens t
 | [A sum-closed permutation class without a logical limit law](finite-model-theory/sum-closed-permutation-limit-law/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/sum-closed-permutation-limit-law/sum-closed-permutation-limit-law.pdf) | — None |
 | [A test for representative generation with overlapping groups](learning-theory/overlapping-representation/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/overlapping-representation/overlapping-representation.pdf) | [✓ Main](../lean/SolvedProblems/RepresentativeGeneration.lean) |
 | [A totally nonseparable forecast score outside ratios of expectations](learning-theory/nonseparable-forecast-scores/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/nonseparable-forecast-scores/nonseparable-forecast-scores.pdf) | [✓ Main](../lean/SolvedProblems/NonseparableForecast.lean) |
+| [A triangle beats a square in entropy gain at every positive order](mathematical-statistics/triangle-cube-entropy-increment/README.md) | [Mathematical statistics](mathematical-statistics/README.md) | [PDF](mathematical-statistics/triangle-cube-entropy-increment/triangle-cube-entropy-increment.pdf) | — None |
 | [A two-observation forecast that cannot extend to dependent pairs](learning-theory/iid-forecast-extension/README.md) | [Learning theory](learning-theory/README.md) | [PDF](learning-theory/iid-forecast-extension/iid-forecast-extension.pdf) | [✓ Main](../lean/SolvedProblems/IndependentForecastExtension.lean) |
 | [A unique Tukey median outside the sample](mathematical-statistics/unique-tukey-median-off-sample/README.md) | [Mathematical statistics](mathematical-statistics/README.md) | [PDF](mathematical-statistics/unique-tukey-median-off-sample/unique-tukey-median-off-sample.pdf) | [✓ Main](../lean/SolvedProblems/EvenDimensionalTukeyMedians.lean) |
 | [A universal spectrum on uncoloured planar graphs](finite-model-theory/universal-planar-spectrum/README.md) | [Finite model theory](finite-model-theory/README.md) | [PDF](finite-model-theory/universal-planar-spectrum/universal-planar-spectrum.pdf) | [✓ Main](../lean/SolvedProblems/UniversalSpectrumLimits.lean) |

@@ -13,3 +13,5 @@ At order two, the exponentiated entropy gains are exactly $5/2$ for a triangle a
 Original question, Zhen Fu and Jiange Li (2025), unnumbered prediction after (1.2), cube branch. [Source](https://arxiv.org/abs/2510.09206v1)
 
 **Significance estimate 68/100.** One geometric example rules out the entire proposed low-order regime. The argument uses classical rearrangement and leaves the optimizer among log-concave laws open. Independent mathematical review, priority confirmation and Lean verification are pending.
+
+Myeongjin Kang previously addressed Fu and Li’s separate exponential prediction below order one. [Kang’s November 2026 preprint](https://mathdb.com/abs/2611.00031) · [Related research notes](../../../docs/research-notes/convolution-powers-and-annuli/)

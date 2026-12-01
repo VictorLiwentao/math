@@ -2,7 +2,7 @@
 
 [All drafts, A–Z](../results/README.md) · [Browse by field](../README.md#browse-the-collection) · [Lean proofs](../lean/README.md)
 
-The catalogue rates 301 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
+The catalogue rates 302 research drafts on a 1–100 scale. A full resolution of the Riemann hypothesis or of three-dimensional Navier–Stokes existence and smoothness sets the benchmark at **100/100**. The scores weigh the scope of the statement, what was already known and what the proposed argument adds. They are editorial judgments conditional on correctness and priority.
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
@@ -338,6 +338,7 @@ On November 20, 2026, Anthropic mathematician Levent Alpöge announced a propose
 
 | Research draft | Score / 100 | Year | Who posed the question | Reason for the score |
 | --- | ---: | ---: | --- | --- |
+| [A triangle beats a square in entropy gain at every positive order](../results/mathematical-statistics/triangle-cube-entropy-increment/) | 68 | 2025 | [Zhen Fu and Jiange Li](https://arxiv.org/abs/2510.09206v1) (unnumbered prediction after (1.2), cube branch) | One geometric example rules out the entire proposed low-order regime. The argument uses classical rearrangement and leaves the optimizer among log-concave laws open. |
 | [Positive random spherical interpolation weights are exponentially rare](../results/mathematical-statistics/random-cubature-weight-signs/) | 63 | 2024 | [Jordi Marzo](https://arxiv.org/abs/2504.04845) (UP24 Question 6.1, recorded in 2025) | Answers the positivity part of the question in both named sampling models using a covering obstruction. The sizes of negative weights are a separate issue. |
 | [The sharp order cutoff for relative Renyi comparisons under power-law tails](../results/mathematical-statistics/heavy-tail-renyi-obstruction/) | 82 | 2026 | [Shuya Yu](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf) (Section 5.1.4, Remark 12 and Section 5.1.5) | Determines the full finite-versus-infinite threshold, including its endpoint, under the stated shape hypotheses. Identifying the best finite envelope remains open. |
 | [The bulk-to-edge crossover for growing GUE Schatten norms](../results/mathematical-statistics/growing-schatten-soft-edge/) | 80 | 2026 | [Shuya Yu](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf) (Section 5.4.6, central growing-order variance question) | Answers the growing-order variance question by passing classical high-power trace and edge laws through the Schatten norm, with moment control. The spectral laws themselves are classical. |
