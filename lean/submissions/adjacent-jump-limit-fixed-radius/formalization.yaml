@@ -1,0 +1,151 @@
+version: v0.4
+project:
+  name: Adjacent jumps in 123-avoiding permutations at fixed and growing radii
+  description: For the actual counts of 123-avoiders with every adjacent jump at most m, the limiting
+    nth root exists, and the deficit from four is asymptotic to 16π²/m².
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05A05
+  - 60C05
+sources:
+- title: Adjacent jumps in 123-avoiding permutations at fixed and growing radii
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-adjacent-jump-limit
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/permutation-patterns/adjacent-jump-limit
+  relationship: formalizes
+- title: Nathaniel Nadler
+  location: https://arxiv.org/abs/2610.02526
+  relationship: background
+  note: Nathaniel Nadler (§9.4)
+status:
+  scope: The entire fixed-radius growth theorem in the section “The fixed-radius growth constant”,
+    including the existence of the growth constant for each m and both sharp asymptotic equivalents.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Counts the actual permutations, with no additional probability or spectral hypotheses.
+    The proof obtains upper and lower word counts, then interpolates from polynomially spaced jump
+    bounds; these choices yield the published constants. The prior signed-displacement and rank coding
+    results are included inside the independent target namespace.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Finite upper bound on the true permutation count
+    lean: BoundedJumpRadius.admissible_exponential_bound
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: Every admissible 123-avoider of length n encodes as a surviving path in a strip of floor((m+2)/2)+1
+      heights, giving an explicit exponential upper bound.
+  - source: Quarter-width upper strip for a balanced chunk
+    lean: BoundedJumpRadius.balanced_chunk_height
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: If each full block of both words has deviation at most εb, the walk at every interior position
+      is bounded by (1/2+ε)(m+1)/2+5b+1/2.
+  - source: Exact strip growth bounds
+    lean: BoundedJumpRadius.Strip.count_bounds
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: The sine eigenvector gives explicit two-sided counts of surviving four-letter words, from
+      each starting height at every time.
+  - source: Balance failure in the two binary words
+    lean: BoundedJumpRadius.Strip.unbalanced_bound
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: Among the 4^b possible blocks, the number violating either binary balance test is at most
+      4^b times 4 exp(−2ε²b).
+  - source: Balanced words returning to height one
+    lean: BoundedJumpRadius.Strip.return_growth
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: A weighted survivor lower bound grows geometrically and all terminal heights can close to
+      height one by a bounded number of balanced blocks.
+  - source: Fourth-order error in the strip cost
+    lean: BoundedJumpRadius.Strip.strip_log_error
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For width s at least three, log(4/λ_s) differs from π²/(4(s+1)²) by at most 3(π/2)⁴/(s+1)⁴.
+  - source: The logarithmic constant at quarter width
+    lean: BoundedJumpRadius.Strip.quarter_width_limit
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For every integer strip width asymptotic to a quarter of m, m² log(4/λ) tends to 4π².
+  - source: Cut inequality for actual bounded-jump counts
+    lean: BoundedJumpRadius.count_cut
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: Cutting a permutation into two standardized subpermutations costs at most a binary record
+      of length 2(m+1)+1.
+  - source: Existence of the fixed jump growth constant
+    lean: BoundedJumpRadius.radius_limit
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For each fixed m the nth roots of the actual counts converge to ρ(m).
+  - source: Explicit spectral upper bound
+    lean: BoundedJumpRadius.radius_upper
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: The radius is at most the largest eigenvalue of the strip of width floor((m+2)/2)+1.
+  - source: Strict exponential deficit
+    lean: BoundedJumpRadius.radius_lt_four
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For each fixed finite m the limiting growth constant is strictly below four.
+  - source: Positive growth at positive radius
+    lean: BoundedJumpRadius.radius_one_le
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For m at least one the growth constant is at least one.
+  - source: Monotonicity in the jump bound
+    lean: BoundedJumpRadius.radius_mono
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: The growth constants increase weakly in the allowed maximum jump.
+  - source: Uniform scaled lower deficit
+    lean: BoundedJumpRadius.coarse_deficit
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: Every c below 4π² is eventually a lower bound for m²(4−ρ(m)).
+  - source: Return words encode bounded-jump permutations
+    lean: BoundedJumpRadius.closed_count
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: Each fully balanced strip return gives a distinct 123-avoider after padding, whenever the
+      displayed half-window supply and jump inequalities hold.
+  - source: Exact logarithmic cost at fixed radii
+    lean: BoundedJumpRadius.fixed_radius_log_limit
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For the limiting nth-root growth ρ indexed by the jump bound m, m² log(4/ρ(m)) tends to
+      4π².
+  - source: Exact growth-rate deficit
+    lean: BoundedJumpRadius.fixed_radius_growth_deficit
+    module: SolvedProblems.BoundedJumpRadius
+    status: proved
+    note: For that same enumerative growth constant, m²(4−ρ(m)) tends to 16π².

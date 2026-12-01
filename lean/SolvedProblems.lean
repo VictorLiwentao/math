@@ -220,3 +220,4 @@ public import SolvedProblems.RandomDensityBounds
 public import SolvedProblems.CubicalFragmentSystem
 public import SolvedProblems.EvenDimensionalTukeyMedians
 public import SolvedProblems.EllipticalDepthReversal
+public import SolvedProblems.BoundedJumpRadius
