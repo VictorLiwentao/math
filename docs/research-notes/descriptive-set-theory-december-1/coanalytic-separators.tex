@@ -1,0 +1,41 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{A topological diagonal argument for complete coanalytic separators}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{December 1, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Jun Le Goh asked for a descriptive-set-theoretic proof of his theorem that every coanalytic separator of the well-founded trees from the unique-branch trees is complete coanalytic. We give a topological diagonal argument from coanalytic reduction and Saint Raymond's complete-pair theorem. The same argument applies to any complete pair of disjoint coanalytic sets.
+\end{abstract}
+\begin{theorem}
+Let $P,Q$ be disjoint coanalytic subsets of a Polish space $Z$ such that every pair of disjoint coanalytic subsets of Baire space continuously reduces to $(P,Q)$. If $C$ is coanalytic and $P\subseteq C\subseteq Z\setminus Q$, then $C$ is complete coanalytic under continuous reductions.
+\end{theorem}
+\begin{proof}
+Write $B=\omega^\omega$. We first specify a total \emph{Borel} evaluation map $e:B\times(B\times B)\to Z$ whose sections include all continuous maps $B\times B\to Z$. Identify $B\times B$ with $B$ by interleaving. In a compatible complete metric on $Z$, fix a countable dense sequence. A code gives one entry of this sequence for each finite input word. Evaluate the sequence of entries at the successive prefixes of the input, taking its limit if it is Cauchy, and returning a fixed default otherwise. This evaluation is Borel by the Cauchy criterion and Borel measurability of limits. Every continuous map has a code, since at a finite word of length $n$ one may approximate to $2^{-n}$ the value at its extension by zeros; continuity gives convergence along each branch. No parametrization of continuous maps by continuous total evaluation is asserted.
+
+Take any coanalytic $A\subseteq B$. In $B\times B$ put
+\[
+ U=\{(a,x):x\in A\},\qquad V=\{(a,x):e(a,(a,x))\in C\}.
+\]
+Both are coanalytic. By the classical reduction theorem for coanalytic sets choose disjoint coanalytic $U'\subseteq U$ and $V'\subseteq V$ having union $U\cup V$. Complete-pair universality gives a continuous $R:B\times B\to Z$ carrying $U'$ into $P$ and $V'$ into $Q$. Choose a real $r$ coding this continuous map, and set $f(x)=R(r,x)$. Thus $(r,x)\in V$ exactly when $f(x)\in C$.
+
+If $x\in A$ but $f(x)\notin C$, then $(r,x)\in U\setminus V$, hence lies in $U'$. This forces $f(x)\in P\subseteq C$. If $x\notin A$ but $f(x)\in C$, then $(r,x)\in V\setminus U$, hence lies in $V'$, forcing $f(x)\in Q$. Both discrepancies are impossible. Hence $A=f^{-1}(C)$.
+\end{proof}
+Apply Saint Raymond's 2007 theorem with $P$ the well-founded trees on $\omega$ and $Q$ the trees with exactly one infinite branch. Interchanging $P,Q$ and taking complements covers the dual analytic separator statement. The only uniform coding in the proof is by dense sequences and limits. The classical coanalytic reduction theorem can be obtained by comparing the well-founded-tree ranks of two coanalytic sets; its use here requires no determinacy assumption beyond ZFC.
+\paragraph{Sources and scope.}
+J. Saint Raymond, \href{https://doi.org/10.4064/fm194-3-4}{Complete pairs of coanalytic sets}, Fund. Math. 194 (2007), 267--281.
+J. L. Goh, \href{https://bpb-us-w2.wpmucdn.com/blog.nus.edu.sg/dist/1/16136/files/2022/09/goh_inseparable_slides_BEST.pdf}{Inseparable pairs and recursion theory}, already proves the separator theorem. His \href{https://arxiv.org/abs/2507.03972}{Shanghai Problem 5} (2025) specifically asks for a proof by descriptive set theory. This manuscript supplies that method. For coanalytic reduction see also A. S. Kechris, \emph{Classical Descriptive Set Theory}, section on reduction of coanalytic sets.
+
+\paragraph{Status.} Proposed proof of the requested method, pending independent review. Goh had already proved the theorem.
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The Borel rank of nowhere dense ideals with a sigma-compact base}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+If a topology on a countable set has an $F_\sigma$ base in the Cantor coding of subsets, its nowhere dense ideal is $F_{\sigma\delta}$. Finite sets meeting compact families of basic open sets give the upper bound. The rational line attains it.
+\end{abstract}
+\begin{theorem}
+Let $X$ be countable and $\mathcal B\subseteq2^X$ an $F_\sigma$ base for a topology $\tau$. Then $\mathrm{nwd}(\tau)$ is $\boldsymbol\Pi^0_3$ in $2^X$.
+\end{theorem}
+\begin{proof}
+Removing the empty basic open set preserves $F_\sigma$, since its complement is open in a metrizable space. Write the resulting base as $\bigcup_i K_i$ with $K_i$ compact in $2^X$. For each fixed $x\in X$, the sets $A$ with $x\notin\overline A$ form an $F_\sigma$ set. Indeed this says that some $U\in K_i$ contains $x$ and is disjoint from $A$. For fixed $i$ these conditions on $(A,U)$ are closed, and projection along the compact $K_i$ preserves closedness.
+
+Now $A$ is nowhere dense precisely when no basic open set lies inside $\overline A$. For fixed $i$, this requires the open subsets $\{U\in K_i:x\in U\}$, over all $x\notin\overline A$, to cover $K_i$. By compactness this is equivalent to the existence of a finite $F\subseteq X$ meeting every member of $K_i$ and satisfying $F\cap\overline A=\varnothing$. Which finite $F$ meet all of $K_i$ is independent of $A$. Each such $F$ yields a finite intersection of the $F_\sigma$ conditions computed above. Taking the countable union over $F$ gives an $F_\sigma$ condition. Taking the intersection over $i$ gives the claim.
+\end{proof}
+The countable base of $\mathbb Q$ is $F_\sigma$ as a family of sets. For sharpness take disjoint rational open intervals $(U_i)$ whose union is dense, for example $(j,j+1)\cap\mathbb Q$ for $j\in\mathbb Z$, reindexed by $\omega$. In each $U_i$ choose disjoint finite nonempty sets $F_{ij}$ so that $F_{ij}$ meets each of the first $j$ basic subintervals of $U_i$. The continuous map $(a_{ij})\mapsto\bigcup_{a_{ij}=1}F_{ij}$ has nowhere dense output exactly when every row has finite support. In the finite-row case one can shrink any open set inside some $U_i$ and avoid the finitely many chosen points there. An infinite row makes the image dense in $U_i$. The row-finite matrix set is the standard $\boldsymbol\Pi^0_3$-complete test set.
+\paragraph{Source.} C. Uzc\'ategui Aylwin, \href{https://doi.org/10.18273/revint.v37n1-2019009}{Ideals on countable sets: a survey with questions} (2019), Question 6.3. Theorem 6.2(ii) there gives a coanalytic upper bound for such bases; part (iii) records the sharp rank under additional topological hypotheses.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

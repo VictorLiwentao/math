@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{One binary front for simultaneous Ramsey homogeneity}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+A single binary coloring of a front can impose finitely many simultaneous front homogeneity requirements. Use two successive deciding blocks and compare their color vectors. The resulting homogeneous family is exactly the intersection of the prescribed families.
+\end{abstract}
+A front consists of finite increasing sequences, pairwise incomparable under initial segment, such that each infinite increasing sequence has an initial segment in the front. For a binary coloring of a front, an infinite $H$ is homogeneous precisely when the coloring is constant on every front member contained in $H$.
+\begin{theorem}
+For finitely many fronts and finite-valued colorings on $\omega$, there is a single front with a binary coloring for which $H$ is homogeneous exactly when it is homogeneous for each given coloring.
+\end{theorem}
+\begin{proof}
+On every infinite increasing sequence wait until all original front prefixes are seen and at least one element has been read. The minimal stopping segments form a front $B$, since the rule depends only on the segment read and always stops. Each $s\in B$ has a finite-valued vector $v(s)$ consisting of the original colors it saw. Constant original color vectors on $[H]^\omega$ are equivalent to constancy of $v$ on $B\restriction H$, since any finite member contained in $H$ can be extended to an infinite sequence there.
+
+The new front consists of $s^\frown t$ for successive $B$-blocks, that is, $s,t\in B$ and $\max s<\min t$. Its parsing is unique and every infinite sequence completes two blocks. Give the concatenation color one exactly when $v(s)=v(t)$. On any infinite $H$ there are infinitely many successive blocks. Two of them have equal vectors by the pigeonhole principle, so constantly zero is impossible. If $H$ is homogeneous, for any two blocks $s,s'\in B\restriction H$, take a common later block $t$ in $H$. Both comparisons have color one. Hence $v(s)=v(t)=v(s')$. Conversely, a constant vector gives color one on the new front. This proves equality of the homogeneous families.
+\end{proof}
+\paragraph{Source and boundary.} J. Greb\'ik and C. Uzc\'ategui, \href{https://doi.org/10.1017/jsl.2018.66}{Bases and Borel selectors for tall families}, JSL 84 (2019), Question 3.10. Also C. Uzc\'ategui Aylwin, \href{https://doi.org/10.18273/revint.v37n1-2019009}{Ideals on countable sets: a survey with questions} (2019), Example 10.14(a). The additional question there about arbitrary open colorings has no stopping guarantee, so the present construction addresses the front question.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

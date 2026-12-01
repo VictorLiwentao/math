@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Conditional convergence and divergent weight on one ideal member}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+An ideal with the rearrangement property admits a single small support on which a prescribed real series still converges conditionally and a prescribed divergent series of positive terms still diverges. The construction first chooses negative mass from the ideal, then transfers its availability into weights on positive indices. A rounding step keeps convergence in the original order.
+\end{abstract}
+\begin{theorem}
+Suppose $\mathcal I$ is an ideal on $\mathbb N$ with the rearrangement property (R). If $\sum a_n$ converges conditionally and $b_n\ge0$ with $\sum b_n=\infty$, there is $W\in\mathcal I$ with $\sum_{n\in W}a_n$ conditionally convergent and $\sum_{n\in W}b_n=\infty$.
+\end{theorem}
+\begin{proof}
+We use two equivalent forms of (R) due to Filip\'ow and Szuca. For every nonnegative divergent weight there is a member of the ideal on which its sum diverges. Also, for every conditionally convergent real series there is a member supporting a conditionally convergent subseries. For the first formulation zeros can be filled with a summable positive sequence, and weights can first be capped at one.
+
+After possibly reversing the sign of $a$, assume that the $b$-mass on $P=\{n:a_n\ge0\}$ diverges. Discard finitely many terms so that $|a_n|\le1$ and every finite interval in the tail has signed sum of absolute value less than one. Partition the tail into consecutive finite blocks $B_k$, stopping a block the first time its absolute mass reaches four. This is possible since $\sum |a_n|=\infty$. Then each block has absolute mass at most five, and negative mass $M_k=\sum_{B_k}a_n^-$ greater than one. Here $a^-=\max(0,-a)$. Let $\delta_k=\max_{B_k}|a_n|$, which tends to zero.
+
+Thin the weights to $0\le d_n\le b_n{\bf1}_P(n)$, and choose numbers $0<e_k\le1$ tending to zero, so that, writing $\beta_k=\sum_{B_k}d_n$,
+\[
+\sum_k e_k\beta_k=\infty,\qquad \sum_k\delta_k\beta_k<\infty .
+\]
+Indeed for $j=1,2,\ldots$ choose successive disjoint finite intervals of blocks so far out that $\sup\delta_k<2^{-j}$ there and the original $b$-mass on $P$ there is at least one. Retain exactly unit mass in the $j$-th interval and put $e_k=1/j$ there. On unused blocks set $d=0$ and $e_k=1/(k+1)$.
+
+On negative indices of $B_k$ put weight $e_k\beta_k a_n^-/5$. Its total diverges by $M_k>1$. The first form of (R) gives $N\in\mathcal I$ consisting of negative indices with
+\[
+x_k=\tfrac15\sum_{n\in N\cap B_k}a_n^-,\qquad q_k=e_kx_k,\qquad \sum_k q_k\beta_k=\infty .
+\]
+We have $0\le q_k\le e_k$. Apply (R) again to the weights $q_k d_n$ to find $L\in\mathcal I$, contained in $P$, with divergent sum of these weights. Blocks with $q_k\le2\delta_k$ contribute at most $2\sum_k\delta_k\beta_k$ and can be ignored.
+
+In each remaining block partition $L\cap B_k$ successively into packets of $a$-mass at most $q_k$, closing a packet only if its next term would violate the bound. Each term is at most $\delta_k<q_k/2$ and every closed packet except the last has mass greater than $q_k/2$. There are at most $1+10/q_k\le11/q_k$ packets. Retain one of largest $d$-mass (none for an empty block). Its $d$-mass is at least $(q_k/11)\sum_{L\cap B_k}d_n$. Hence the kept indices have infinite $b$-mass. Their positive $a$-mass $p_k$ in a block is at most $q_k$, including the convention $p_k=0$ on ignored blocks.
+
+Balance these packets using $N$. Maintain a nonpositive signed sum $r$ at the end of each block, starting with zero. If $r+p_k\le0$, take no negatives. Otherwise use negative terms from $N\cap B_k$ in their original order up to the first time their magnitudes total at least $r+p_k$. Enough mass is available since $r+p_k\le p_k\le q_k\le 5x_k$. The new endpoint in this case lies between $-\delta_k$ and zero. If balancing happens infinitely often, these endpoints tend to zero and on intervening blocks endpoints increase toward zero. If balancing happens only finitely often, endpoints eventually increase and are bounded above by zero. In either case the endpoints converge. Within block $k$ the total variation selected is at most $2p_k+\delta_k\to0$, so the subseries converges in its original order.
+
+The selected support $V\subseteq L\cup N$ lies in the ideal. If its $a$-subseries is conditional, take $W=V$. If it is absolutely convergent, choose $U\in\mathcal I$ supporting a conditionally convergent $a$-subseries by the second form of (R). Adding the absolutely convergent subseries on $V\setminus U$ preserves conditional convergence. Then $W=U\cup V$ retains infinite $b$-mass as required.
+\end{proof}
+\paragraph{Sources.} P. Klinga and A. Nowik, \href{https://doi.org/10.1007/s10474-017-0704-8}{Extendability to summable ideals} (2017). The simultaneous requirement is stated explicitly in C. Uzc\'ategui Aylwin, \href{https://doi.org/10.18273/revint.v37n1-2019009}{Ideals on countable sets: a survey with questions} (2019), Question 8.13. The equivalences used are Theorem 8.12 there, from R. Filip\'ow and P. Szuca, \href{https://doi.org/10.1016/j.jmaa.2009.07.029}{Rearrangement of conditionally convergent series on a small set} (2010).
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

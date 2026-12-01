@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{Continuum-sized classes without a Borel hypergraph}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+Arant, Kechris and Lutz ask whether uncountable equivalence classes suffice for Borel hypergraphability of an analytic equivalence relation. We construct in ZFC an analytic relation with only uncountable classes for which no Borel family of finite hyperedges generates connectedness, even if their sizes are unbounded. The construction makes each proposed edge predicate relatively open on tuples of distinct points from a perfect set before deciding which of two copies to join.
+\end{abstract}
+
+\section{The diagonal}
+Set $D=2^\omega$ and let $X=\omega^\omega\times\{0,1\}\times D$. Code Borel predicates on $\bigsqcup_{n\ge1}X^n$ by reals $c$ using the usual countable well-founded expression trees with basic clopen leaves, countable union and complement. Malformed codes or codes with an infinite descending branch are called invalid. Invalidity is analytic. Every Borel family of finite unordered edges can be represented by a valid code taking all enumerations of its edges. Write $H_c$ for the predicate of a valid code. Our analytic equivalence relation will never connect distinct first coordinates.
+
+For a valid $c$ we will choose a perfect nowhere dense $P_c\subseteq D$ and compute a bit $b_c$ which is one exactly when $H_c$ contains a finite tuple of distinct vertices $(c,i_j,x_j)$ with all $x_j\in P_c$ and with both tags $0,1$ present. Section 2 proves that these objects are determined by a unique calculation whose correctness is expressible arithmetically in $c$ and a real coding the calculation. This uniformity on valid codes is essential.
+
+In the $c$-fiber, group all vertices with last coordinate outside $P_c$ into one class. Inside the two copies of $P_c$, put the two tags in separate classes if $b_c=1$, and give their union a single class if $b_c=0$. On each invalid fiber use a single class. All classes have cardinality continuum, since $P_c$ is perfect nonempty and its complement has nonempty interior.
+
+This defines an analytic relation. For vertices in the same fiber, ask either for a witness of invalidity or for a real transcript satisfying the arithmetic recursion tests below and putting the two vertices in the same class by the rule above. In a valid fiber the transcript exists and gives unique answers. In an invalid fiber the first disjunct already makes every pair equivalent. In particular one never conjoins a universal well-foundedness check with the existential transcript.
+
+Suppose $H$ were a generating Borel family on $X$, and take a valid symmetric code $c$ for it. If $b_c=1$, one of its edges crosses two distinct classes. If $b_c=0$, vertices with different tags inside $P_c$ belong to one class but no edge inside that class crosses the tags. An edge leaving the class would itself violate the defining requirement on a generating hypergraph. Thus no chain of edges connects the tags. This rules out $H$ in both cases.
+
+\section{Making the edge test decidable from the transcript}
+For each arity, each mixed tag pattern and each equality pattern of the last coordinates consistent with distinct vertices, substitute $(c,i_j,z_{k_j})$ into $H_c$. The distinct coordinate variables are $z_1,\ldots,z_l$. This gives countably many Borel predicates $B$ on $D^l$. The substitutions are continuous and allowed to use the given real $c$.
+
+For every such predicate we calculate an open set $O$ and a countable sequence of closed nowhere dense sets covering $B\mathbin{\triangle}O$. Here are explicit recursion rules, which also give the required uniformity. Code an open set canonically by \emph{all} basic compact clopen boxes contained in it. Leaves are inverse images of basic clopen rectangles under the substitution, so have immediate clopen codes. At a countable union take the union of the opens and collect the exception lists. Normalize its open code by the finite subcover test for each basic box. At a complement replace $O$ by $D^l\setminus\overline O$ and add its boundary $\partial O$ to the earlier exceptional closed sets. Disjointness of an open set from a given basic box is a number-quantifier test on the open code. The boundary is closed nowhere dense and its complement has a computable-in-the-jump open description from that code. More explicitly its complement is $O\cup(D^l\setminus\overline O)$, to which the same normalization applies. Take the empty set in unused slots and use fixed pairings for the lists, including the lists at union nodes. These are arithmetic conditions on the node outputs taken together, and well-founded recursion gives their unique canonical values. For this description a closed set is coded by the normalized open code of its complement. Duplicates in an exception list cause no change.
+
+List all the exceptional closed sets from all the patterns in one sequence, remembering each arity. Inside $[0]\subset D$ construct a binary splitting tree of basic clopen cylinders. At stage $m$ refine each of the current cylinders into two disjoint nonempty subcylinders of length at least $m+1$. In addition, for each of the first $m$ exceptions of arity $l$, require every ordered product of $l$ \emph{distinct} new cylinders to miss that closed set. These finitely many requirements can be met: in the product of all new variables each forbidden inverse image under projection onto distinct coordinates is closed nowhere dense, since the projection is open. Choose disjoint initial sibling cylinders first, then shrink inside this open product. Keep a nonempty open gap in every parent between stages, for instance by reserving a third disjoint subcylinder at each split. Take the first finite list satisfying the requirements in a fixed enumeration. All the tests are arithmetic since a product of cylinders is compact and the complement of an exception is given as an open set.
+
+The intersection of the resulting finite unions is a perfect nowhere dense set $P_c$. Each tuple of pairwise distinct points eventually lies in pairwise distinct cylinders. It therefore avoids every listed exception of its arity. For each pattern, on the distinct tuples from $P_c$, the truth of $B$ equals membership in its recorded open set $O$. Existence of such a tuple in $O$ can be tested by asking for some finite stage and an ordered list of distinct cylinders at it whose product lies in $O$. Every cylinder in the splitting tree contains a path, and every distinct tuple in an open set has such a product neighborhood. Taking the disjunction over the countable pattern list gives exactly $b_c$, by a number-quantifier formula. The equality patterns cover the important case of opposite tags on the \emph{same} last coordinate. All operations after the node recursion are again deterministic arithmetic transcript conditions, as required.
+
+\paragraph{Source.} T. Arant, A. S. Kechris and P. Lutz, \href{https://arxiv.org/abs/2409.08624v1}{Borel graphable equivalence relations} (2024), section on hypergraphability; \href{https://doi.org/10.1016/j.aim.2025.110765}{journal version}, Question 4. Their positive results include all orbit relations of Polish group actions and show why non-Borel countable-class examples do not answer this question. The perfect-set construction here is the category fusion underlying Mycielski's theorem. The diagonal choice of the partition and the analytic treatment of invalid codes are what make it an obstruction for all Borel edge families at once.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}

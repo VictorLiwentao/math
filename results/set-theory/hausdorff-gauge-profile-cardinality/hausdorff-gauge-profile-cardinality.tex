@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\relint}{relint}
+\title{The cardinality of Hausdorff gauge profiles}
+\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\date{2026}
+\begin{document}\maketitle
+\begin{abstract}
+The range of the Hausdorff gauge profile on subsets of the real line has cardinality $2^{\mathfrak c}$ in ZFC. More precisely, a continuous Cantor family of gauges reads arbitrary subsets of Cantor space from unions of a fixed family of compact sets. The essential point is to make an entire union of unwanted fibers null at once.
+\end{abstract}
+\section{The question}
+A gauge is a positive continuous nondecreasing function on positive radii tending to zero at zero. Let $I(A)=\{h:\mathcal H^h(A)>0\}$, using Hausdorff outer measure so that arbitrary subsets $A$ are permitted. Slaman's Shanghai Problem 1(1) asks whether the range of $I$ is as large as the power set of the reals.
+\begin{theorem}
+There are compact sets $K_s\subseteq[0,1]$ and gauges $h_s$ for $s\in2^\omega$ such that
+\[
+0<\mathcal H^{h_s}(K_s)<\infty,\qquad
+\mathcal H^{h_s}\Big(\bigcup_{t\ne s}K_t\Big)=0.
+\]
+Consequently $S\mapsto I(\bigcup_{s\in S}K_s)$ embeds the inclusion order on $\mathcal P(2^\omega)$ into the inclusion order on gauge profiles. This yields $2^{\mathfrak c}$ distinct profiles.
+\end{theorem}
+\begin{proof}
+List all finite binary words once in length-lexicographic order as $u_0,u_1,\dots$. Partition the positive binary digit positions into successive blocks $B_j=(N_j,N_{j+1}]$, with $N_0=0$ and $|B_j|=2N_j+j+2$. For a branch $s$ put
+\[
+ F_s=\bigcup_{u_j\preceq s} B_j,\qquad a_s(n)=|F_s\cap[1,n]|.
+\]
+Let $K_s$ be the continuous binary-expansion image of all binary sequences zero outside $F_s$. This image is compact. Set $h_s(2^{-n})=2^{-a_s(n)}$ for $n\ge0$, interpolate linearly in radius, put $h_s(0)=0$, and extend constantly above radius one. The active blocks are infinite in number. Thus this is a gauge. Each dyadic evaluation depends on finitely many bits of $s$; convergence to zero is uniform in $s$ because by the end of a complete word length each branch has gained at least one new digit. In particular the gauges depend continuously on $s$ on $[0,1]$ in the uniform norm. If strict increase is desired, add $r$ to $h_s(r)$: on $[0,1]$, $r\le h_s(r)$, so all zero and finiteness conclusions persist.
+
+Give each active bit fair independent weight and push forward to $K_s$. This probability has no atoms. Each dyadic interval of length $2^{-n}$ has mass at most $2^{-a_s(n)}$, since its interior fixes the first $n$ digits. An interval of length $2^{-(n+1)}<r\le2^{-n}$ meets at most two such interiors and $h_s(r)\ge 2^{-a_s(n)-1}$. Thus every interval of length $r$ has mass at most $4h_s(r)$. Counting the occupied dyadic cylinders at level $n$ also covers $K_s$ with $2^{a_s(n)}$ closed intervals at total cost one. The mass estimate and these covers give $1/4\le\mathcal H^{h_s}(K_s)\le1$ with diameter-cost normalization.
+
+Fix $s$ and $m$. For every $t$ outside $[s\restriction m]$ all digits in $B_j$ vanish whenever $u_j=s\restriction k$ and $k\ge m$. At such a level the \emph{whole union} of those $K_t$ is covered by at most $2^{N_j}$ intervals of length $2^{-N_{j+1}}$: choose any initial $N_j$ bits and append the fixed zero block. Its cost is at most
+\[
+ 2^{N_j-a_s(N_{j+1})}\le 2^{N_j-|B_j|}\longrightarrow0 .
+\]
+The mesh tends to zero along these levels. The complement of the single branch $s$ is the countable union of the complements of its prefix neighborhoods, proving the null assertion by countable subadditivity. The restricted trace of the profile of $A_S=\bigcup_{t\in S}K_t$ on the named gauges is exactly $S$. Monotonicity gives the asserted order embedding. There are only $2^{\mathfrak c}$ subsets of the line, giving the matching upper bound.
+\end{proof}
+\paragraph{Scope and sources.}
+T. Slaman, Problem 1(1) in \href{https://arxiv.org/abs/2507.03972}{Open problems in computability theory and descriptive set theory} (June 2025 workshop). L. Harrington and T. Slaman, \href{https://math.berkeley.edu/~slaman/papers/gauge-profiles.html}{Gauge profiles and the Borel hierarchy} (November 2026), study the ranks of Borel representatives and the problem of preserving a profile on simpler subsets. The arbitrary unions in our proof need not be Borel; the cofinal Borel-rank question remains separate.
+
+\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\end{document}
