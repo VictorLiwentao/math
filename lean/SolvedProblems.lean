@@ -222,3 +222,4 @@ public import SolvedProblems.EvenDimensionalTukeyMedians
 public import SolvedProblems.EllipticalDepthReversal
 public import SolvedProblems.BoundedJumpRadius
 public import SolvedProblems.ProperMinorClosedMSO
+public import SolvedProblems.PolygonBoundaryAttainment

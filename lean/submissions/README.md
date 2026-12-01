@@ -243,6 +243,7 @@ Each reference in this group compiles independently with a checked proof body. T
 | [elliptical-spherical-depth-reversal](elliptical-spherical-depth-reversal/comparator.json) | 4 | 43,937 | `dc2245aaccc458bd8fa1f56d7235829dfcd8c9f0d5f778705864764524968a5a` |
 | [adjacent-jump-limit-fixed-radius](adjacent-jump-limit-fixed-radius/comparator.json) | 17 | 29,012 | `92d1a9172cda68ede8cf74a6ad4abd6f182411147e9d53b4be62e8d121b4deb6` |
 | [two-connected-graph-zero-one-law-proper-classes](two-connected-graph-zero-one-law-proper-classes/comparator.json) | 21 | 21,991 | `649c74aaf70efe78bb512f5f0babc597de6000c2c8f7547b4e64c0b199234b43` |
+| [polygon-boundary-energy](polygon-boundary-energy/comparator.json) | 7 | 49,880 | `1a57513e0549f33542e479505e44a3887693cd9be3957ac4c729b59a0e465819` |
 
 The checks used Lean and Mathlib v4.35.0, the NanoDa bundled with that Lean release, and con-ron v4.36.0-rc1 selected by Palomar for this toolchain. [Reproduce the checks](../README.md#reproduce-the-checks) · [Verifier revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/14aa8d6b3c2f14a8540605e37144560b9a00e7e7)
 

@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: Attainment and a convergent formula for signed distance energy on polygon boundaries
+  description: Every finite simple polygonal loop with noncollinear corners has a unique signed mass-one
+    boundary-energy maximizer. It decomposes into integrable arclength densities and vertex atoms.
+    The dyadic inverse-distance-matrix series computes its value with a geometric tail.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 31C20
+  - 52A10
+sources:
+- title: Attainment and a convergent formula for signed distance energy on polygon boundaries
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-polygon-boundary-energy
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/metric-geometry/polygon-boundary-energy
+  relationship: formalizes
+- title: Steven Finch
+  location: https://arxiv.org/abs/2611.31045
+  relationship: background
+  note: Steven Finch (§7, Question 9 and the attainment part of Question 8)
+status:
+  scope: Includes every nondegenerate bounded planar convex polygon in its cyclic extreme-vertex representation
+    and an explicit four-coordinate unit-square instance. Finite unions of disjoint simple polygonal
+    loops are also allowed. The value formula alone extends to every finite union of segments containing
+    a nonconstant edge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The hypotheses on the ordered vertices are geometric: distinct vertices, nonzero sides,
+    intersections only at endpoints, and genuine corners. The maximizing density is constructed from
+    a weak limit of the signed weights after proving their uniform total variation by second differences
+    and a strict corner contraction. The side decomposition follows from differentiating the distance
+    potential in arclength and a signed measure absolute-continuity argument. All energies and total
+    variation use actual Borel measures. The grid error uses the optimizer constructed by the proof.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Recovery of the signed boundary-energy supremum from the vertices
+    lean: PolygonEquilibrium.dyadic_series
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: For a finite union of planar segments with at least one nonconstant edge the nested dyadic
+      distance-matrix values increase to the supremum over all finite signed mass-one Borel measures
+      on the entire union. The nonnegative consecutive differences form a convergent series giving
+      its exact value.
+  - source: Exact finite distance-matrix formula
+    lean: PolygonEquilibrium.grid_matrix_formula
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: For every finite set of distinct Euclidean sites with at least two points, the ordinary
+      distance matrix is invertible and the inverse-matrix formula gives its unique signed mass-one
+      maximizer and value.
+  - source: Unconditional geometric estimate for every signed competitor
+    lean: PolygonEquilibrium.dyadic_bound
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: Every signed mass-one measure on the boundary is bounded above in energy by the finite grid
+      optimum plus twice the longest edge length times squared total variation times 2⁻ⁿ.
+  - source: Geometric tail at an attaining signed measure
+    lean: PolygonEquilibrium.geometric_tail
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: Any signed mass-one measure attaining the supremum gives the original two-sided geometric
+      estimate with its exact total-variation constant.
+  - source: A unique signed maximizing measure, its densities and atoms, and its geometric error bound
+    lean: PolygonEquilibrium.Polygon.boundary_maximizer
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: For a finite simple polygon with genuine corners, the constructed signed mass-one Borel
+      measure strictly beats every different admissible measure. Its values on every Borel set are
+      given by integrable densities on the open sides and its actual masses at the vertices. The supremum
+      error on the nth grid is at most twice the longest side times its squared total variation divided
+      by 2ⁿ.
+  - source: Uniform total variation of the exact dyadic equilibrium weights
+    lean: PolygonEquilibrium.Polygon.uniform_variation
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: All grids of a fixed polygon have equilibrium signed weights with a common finite total-variation
+      bound.
+  - source: The unit square is a valid instance
+    lean: PolygonEquilibrium.square_boundary
+    module: SolvedProblems.PolygonBoundaryAttainment
+    status: proved
+    note: The four integer-coordinate vertices and successor cycle satisfy the full polygon hypotheses
+      and their side union equals the coordinate unit-square boundary.
