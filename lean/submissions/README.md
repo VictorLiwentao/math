@@ -449,3 +449,7 @@ The three checked declarations construct the 45-point metric, prove its maximum 
 ## The cyclic tower reduction for all exponents
 
 The two targets establish the root–conjugacy equivalence and the exact number and masses of the invariant atoms on the explicit finite product. [Configuration](power-loci-finite-reduction/comparator.json) · [Verification record](power-loci-finite-reduction/verification.json)
+
+## Integral witnesses for every one-row and one-column Jack–Lax shape
+
+Ten declarations verify both normalized marked eigenfunctions in every positive weight, the common empty case, their symmetric cut-and-join equation and pure V₁ normalization. The witnesses are polynomials over ℤ[ε₁,ε₂]. [Configuration](jack-lax-integral-rows-and-columns/comparator.json) · [Verification record](jack-lax-integral-rows-and-columns/verification.json)

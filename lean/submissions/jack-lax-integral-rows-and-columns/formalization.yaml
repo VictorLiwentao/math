@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Integrality of Jack Lax eigenfunctions
+  description: For every single-row or single-column shape and both of its addable boxes, explicit
+    marked polynomials over ℤ[ε₁,ε₂] satisfy the normalized two-parameter Lax equations. Their symmetric
+    constant components are the row or transposed-row cycle-index Jack polynomials, with the normalized
+    cut-and-join eigenvalue, weighted scaling and pure V₁ coefficient.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E05
+  - 81R12
+sources:
+- title: Integrality of Jack Lax eigenfunctions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lax-eigenfunction-integrality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/af8c23aafbb9ad9bdc0af5da65e7e6117c3d3f34/results/algebraic-combinatorics/lax-eigenfunction-integrality
+  relationship: formalizes
+status:
+  scope: All weights, including the empty shape, and all marked coefficients. The two corner formulas,
+    weighted partial derivatives, and the eigen-equations hold over every commutative ring, without
+    division by either parameter or an integer.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The symmetric component is defined by the cycle-insertion recurrence; its equivalent
+    power-sum recursion, V₁ specialization, and twice-normalized Jack cut-and-join equation are proved.
+    The marked equations use the full raising, lowering and diagonal terms at every power of w. Polynomial
+    coefficient types use ℤ[ε₁,ε₂] as the base ring. The proof handles rows and columns only. The
+    general Mickler–Moll and Knop–Sahi identification and arbitrary mixed-shape integrality are outside
+    this package.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Weighted Jack derivatives
+    lean: JackLaxRow.weighted_jack
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: Every weighted power-sum derivative of the one-row cycle polynomial is the explicit falling-factorial
+      multiple of the lower-degree polynomial.
+  - source: Cycle-index recursion
+    lean: JackLaxRow.cycle_recursion
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: The row polynomial obeys the integral recurrence obtained by distinguishing one cycle.
+  - source: Jack cut-and-join equation
+    lean: JackLaxRow.symmetric_eigenvalue
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: The symmetric component is an eigenfunction of the actual twice-normalized Jack operator
+      with twice its one-row content sum.
+  - source: Pure V₁ normalization
+    lean: JackLaxRow.row_normalization
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: On setting the other power sums to zero the result is exactly V₁ⁿ.
+  - source: Change of coefficient ring
+    lean: JackLaxRow.map_jack
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: Every coefficient-ring homomorphism commutes with the row construction.
+  - source: Weighted scaling
+    lean: JackLaxRow.scale_jack
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: Scaling each input Vⱼ by tʲ scales the row polynomial by tⁿ.
+  - source: Outward marked corner
+    lean: JackLaxRow.right_normalized
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: The right-corner polynomial has the stated symmetric constant component and satisfies the
+      Lax eigen-equation with content nε₁.
+  - source: Downward marked corner
+    lean: JackLaxRow.bottom_normalized
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: The lower-corner polynomial on a nonempty row has its stated constant component and eigenvalue
+      ε₂.
+  - source: All one-row shapes
+    lean: JackLaxRow.integral_rows
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: The marked witnesses for both addable corners have bivariate integer coefficients, at every
+      weight.
+  - source: All one-column shapes
+    lean: JackLaxRow.integral_columns
+    module: SolvedProblems.JackLaxRows
+    status: proved
+    note: Parameter symmetry gives the conjugate column witnesses, with the two transposed contents
+      and the column Jack component.

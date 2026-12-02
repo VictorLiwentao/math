@@ -356,3 +356,4 @@ public import SolvedProblems.BernoulliTypePath
 public import SolvedProblems.JackLaxRetainedAlphabet
 public import SolvedProblems.MetricProductDiversity
 public import SolvedProblems.PowerLociFiniteReduction
+public import SolvedProblems.JackLaxRows
