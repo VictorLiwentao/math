@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={The sharp exponential rate for Shevelev\textquotesingle s three-weight permanent problem},pdfauthor={Wentao Li},pdfsubject={Weighted permanents and the exact minimum at the critical weight}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The sharp exponential rate for Shevelev's\\three-weight permanent problem}
+\author{Wentao Li\\[2pt]\small AI-assisted research note}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Shevelev asked for an exponentially stronger lower bound for the permanent of a matrix with weights \(1,1+a,1+b\) in every row and column. A sparse permanent inequality of Gurvits already gives such a bound. We evaluate the optimal exponential base over all positive triples and prove sharpness in the original class with three distinct occupied positions per line. At the transition where one weight equals the sum of the other two, a directed-cycle construction also gives the exact finite minimum in every order.
+\end{abstract}
+
+\section{The original question}
+Write \(\Lambda_n(x,y,z)\) for the matrices whose rows and columns each have the multiset of positive entries \(\{x,y,z\}\) and \(n-3\) zeros. Equal weights occupy distinct positions. Let \(m_n(x,y,z)\) be the least permanent in this class. Shevelev's Section 10, Problem (2) asks for a stronger lower estimate than Voorhoeve's \(\frac{81}{32}(4/3)^n\) for weights \(1,1+a,1+b\) in a specified range of small nonnegative \(a,b\) with \(a+b>0\) \cite{shev}. This is a question in a paper cited under Greenstein's Problem 3 on Minc's list \cite{lavi}.
+
+Put \(s=x+y+z\). Since \(A/s\) is doubly stochastic with three nonzeros per column, Gurvits's degree-sensitive inequality \cite{gurvits,laurent} gives
+\[
+ \per(A/s)\ge\prod_{j=1}^n g(\min(j,3))
+   =\tfrac12(4/9)^{n-2}, \qquad
+ g(1)=1,\quad g(k)=((k-1)/k)^{k-1}\quad(k\ge2).
+\]
+Consequently, throughout Shevelev's range and for every \(n\ge3\),
+\[
+ \boxed{\quad m_n(1,1+a,1+b)
+ \ \ge\ \frac{81}{32}(4/3)^n\bigl(1+(a+b)/3\bigr)^n .\quad}
+\]
+The factor multiplying Voorhoeve's bound grows exponentially for every fixed \(a+b>0\). This deduction uses a theorem published in 2008. We now determine how large the exponential base can be.
+
+\section{The optimal base}
+\begin{theorem}\label{thm:rate}
+For positive \(x,y,z\), label a largest weight \(z\) and set
+\(T=2(xy+yz+zx)-x^2-y^2-z^2\). Define
+\[
+ L=\begin{cases}
+       4xyz/T, & z<x+y,\\
+       z,      & z\ge x+y .
+    \end{cases}
+\]
+Then \(m_n(x,y,z)\ge L^n\) for every \(n\ge3\), and
+\(\lim_{n\to\infty}m_n(x,y,z)^{1/n}=L\).
+\end{theorem}
+For Shevelev's parameters the first case applies, and
+\[
+ L=\frac{4(1+a)(1+b)}{3+2(a+b)-(a-b)^2}.
+\]
+The denominator is positive. Subtracting \(4/3\) gives
+\(4(a+b+a^2+ab+b^2)/(3[3+2(a+b)-(a-b)^2])>0\).
+No larger base can give a uniform lower bound even with an arbitrary fixed positive prefactor.
+
+\paragraph{A lower bound for every support.}
+Each color occupies a permutation matrix. When colors have equal weights, the regular bipartite support of that weight splits into perfect matchings by repeated use of Hall's theorem. We may therefore label the colors \(w_1=x,w_2=y,w_3=z\). In the dominant case the matching of weight \(z\) contributes \(z^n\).
+
+For strict triangle inequalities put \(d_i=s-2w_i>0\). Then
+\(T=d_1d_2+d_2d_3+d_3d_1>0\). Set
+\[
+ p_i=\frac{d_jd_k}{T}\quad(\{i,j,k\}=\{1,2,3\}),\qquad
+ C=\frac{T^2}{2d_1d_2d_3}.
+\]
+They satisfy \(\sum p_i=1\), \(2Cp_jp_k=d_i\), and
+\(Cp_i(1-p_i)=(d_j+d_k)/2=w_i\).
+Replace each entry of color \(i\) by \(p_i\) to obtain a doubly stochastic matrix \(B\). Schrijver's weighted inequality \cite[Section 4]{schrijver} states
+\[
+ \per\big((B_{ij}(1-B_{ij}))_{ij}\big)\ \ge\ \prod_{i,j}(1-B_{ij}).
+\]
+After scaling by \(C^n\), this gives
+\(\per A\ge [C\prod_i(1-p_i)]^n=L^n\).
+For the last equality, multiply the three equations for \(w_i\) and use
+\(C^2p_1p_2p_3=T/4\).
+
+\paragraph{A matching upper bound from random permutations.}
+Take independent uniform permutation matrices \(P_1,P_2,P_3\) of order \(n\), initially allowing overlapping positions, and put \(M=\sum_i w_iP_i\).
+Expansion by color gives the exact identity
+\[
+ \E\per M=\sum_{k_1+k_2+k_3=n}
+       \frac{1}{n!}\prod_{i=1}^3\frac{(n-k_i)!}{k_i!}\,w_i^{k_i}.
+ \tag{1}
+\]
+Indeed there are \(n!\) choices of a permutation term and \(n!/\prod_i k_i!\) ways to assign its edges to the colors in those counts. The probability that \(P_i\) contains its \(k_i\) prescribed edges is \((n-k_i)!/n!\). Independence proves (1).
+
+For \(u_i=k_i/n\), the logarithm of the corresponding summand divided by \(n\) equals \(F(u)+O(\log(n+1)/n)\), uniformly up to the boundary, by Stirling's formula. Here \(0\log 0=0\) and
+\[
+ F(u)=\sum_{i=1}^3\{u_i\log w_i+(1-u_i)\log(1-u_i)-u_i\log u_i\}.
+\]
+The grid fills the closed probability simplex and contains only \(\binom{n+2}{2}\) points. Continuity thus gives \(\lim(\E\per M)^{1/n}=\exp(\max F)\).
+
+On any edge of the simplex the two entropy contributions cancel and \(F\) is a convex combination of two log weights. Its boundary maximum is \(\log z\). At any interior maximum the Lagrange equations give \(w_i=C'u_i(1-u_i)\) with a common \(C'>0\). Hence \(2C'u_ju_k=s-2w_i=d_i\). This excludes an interior maximum if \(z\ge x+y\). In the other case the equations force \(u_i\) proportional to \(1/d_i\) and hence \(u_i=p_i\). Conversely \(p\) is an interior candidate with \(\exp F(p)= C\prod_i(1-p_i)=4xyz/T\). It dominates the boundary because \(4xy-T=(x+y-z)^2>0\). This computes \(\exp(\max F)=L\) in both cases.
+
+It remains to force three distinct positions per line. Let \(D\) denote disjointness of the three permutations. Once \(j=1,2\) disjoint permutations have been chosen, their complement is an \((n-j)\)-regular bipartite graph. The van der Waerden bound on its normalized adjacency matrix gives conditional probability at least \((1-j/n)^n\) that the next permutation avoids the previous ones. Thus \(\Prb(D)\ge (1-1/n)^n(1-2/n)^n\), whose limit is \(e^{-3}>0\). Since the permanent is nonnegative,
+\[
+ m_n\le \E[\per M\mid D]\le \frac{\E\per M}{\Prb(D)} .
+\]
+Taking roots proves the upper bound along every order and completes Theorem~\ref{thm:rate}.
+
+\section{An exact minimum at the transition}
+\begin{theorem}\label{thm:finite}
+If \(z=x+y\), \(x,y>0\), and \(v=\min(x,y)\), then
+\[
+ m_n(x,y,z)=
+ \begin{cases}
+  2z^4+2v^4,&n=4,\\
+  2z^n,&n=3\ \text{or}\ n\ge5 .
+ \end{cases}
+\]
+\end{theorem}
+\paragraph{A cycle criterion for equality.}
+Permute columns to write \(A=z(I+B)\), where \(B\) is row stochastic and has zero diagonal. In the expansion of \(\per(I+B)\), a collection of vertex-disjoint directed cycles of \(B\) contributes its edge weight product. In \(\det(I-B)\) the same collection contributes with sign \((-1)^{\#\text{cycles}}\). The determinant is zero because the all-ones vector is fixed by \(B\). Hence the permanent is twice the total weight of collections with an even number of cycles. The empty collection contributes one. All arc weights are positive, so equality at \(2z^n\) is equivalent to the support of \(B\) having no two vertex-disjoint directed cycles.
+
+\paragraph{Odd orders and order four.}
+Let \(P\) be the cyclic shift, \(u=\max(x,y)\), and take \(A=zI+uP+vP^2\). On a directed cycle the forward steps are 1 or 2 and sum to a positive multiple of \(n\). Every cycle therefore uses at least \(\lceil n/2\rceil\) vertices. In odd orders this precludes two disjoint cycles. In order four, the only pair is the two disjoint cycles made of steps of size two. This construction gives \(2z^4+2v^4\).
+
+For the reverse bound in order four, the absent off-diagonal arcs of any such \(B\) form a derangement, since its support has two incoming and two outgoing arcs at every vertex. If the missing arcs are a pair of transpositions, the remaining arcs form a bidirected \(K_{2,2}\), which has two disjoint directed 2-cycles. If they are a 4-cycle, the two opposite pairs of vertices give two disjoint directed 2-cycles. In either case the collection has weight at least \((v/z)^4\), as required.
+
+\paragraph{An even-order construction.}
+We construct a simple loopless digraph with indegree and outdegree two and no two disjoint directed cycles in every even order \(n\ge6\). Such a digraph gives an admissible weighted matrix. Split its bipartite row--column incidence graph into two perfect matchings and assign them weights \(x/z\) and \(y/z\).
+
+In order six, on vertices \(0,\ldots,5\), take the arcs \(i\to i+1\bmod 6\) and \(i\to q_i\), with \(q=(2,5,4,0,1,3)\) in one-line notation. Any two disjoint cycles would include one of length at most three. There are no directed 2-cycles. The complete list of directed triangles and a topological order of each complement, directly from the two outgoing arcs at each vertex, is
+\[
+\begin{array}{c|cccc}
+ \text{triangle vertex set}&015&023&124&345\\
+ \text{order of remaining vertices}&234&415&530&012 .
+\end{array}
+\]
+Thus every triangle meets every other directed cycle.
+
+For the induction, suppose \(a,b,c,d\) are distinct vertices with arcs \(a\to b,\ a\to c,\ b\to c,\ b\to d\). In the seed use \((a,b,c,d)=(0,1,2,5)\). Preserve \(a\to b\). Delete the other three displayed arcs and, with two new vertices \(h,k\), insert
+\[
+ a\to h,\qquad b\to h,\quad b\to k,\qquad
+ h\to k,\quad h\to c,\qquad k\to c,\quad k\to d.
+\]
+All in- and outdegrees stay two. The same configuration is available again at \((a,b,h,k)\).
+
+Any pair of disjoint cycles in the enlarged graph would project to a pair in the original one. To see this, compress the portions of the cycles traversing the two new vertices. If both are used on separate passages, the passages must be \(a\to h\to c\) and \(b\to k\to d\), since they need distinct entrances and exits. Replace them by \(a\to c\) and \(b\to d\). In the single-passage case every entrance--exit pair has a direct old arc except \(a,d\). That exception requires \(a\to h\to k\to d\). Vertex \(b\) then lies on neither cycle, because its only outgoing arcs go to \(h,k\) and both of these already have predecessors on the passage. Replace the passage by \(a\to b\to d\). These replacements preserve both cycles and their vertex-disjointness. This proves the induction and the theorem.
+
+\paragraph{Attribution and verification.}
+The lower bound requested in 2013 follows directly from Gurvits. The sharp-rate calculation specializes Schrijver's inequality and an explicit first moment. The relation between lifted permanents and Bethe variational bounds is established work \cite{vontobel,lelarge}. I did not locate this piecewise formula stated for Shevelev's original class in the sources checked. Shevelev already evaluates the single-cycle candidate at the transition (journal Lemma 11); the even-order construction above supplies other supports that attain the lower bound. Priority for the explicit rate and the unrestricted finite minimum is unconfirmed. No independent review or Lean verification is claimed. The accompanying exact verifier expands the colored permanent directly, checks every coefficient of (1) for orders three through five, checks the cyclic construction through order fifteen, and verifies equality on the even-order construction through order twenty.
+
+\begin{thebibliography}{9}\small
+\bibitem{shev} V. Shevelev, \emph{Spectrum of Permanent's Values and Its Extremal Magnitudes in \(\Lambda_n^3\) and \(\Lambda_n(\alpha,\beta,\gamma)\)}, Journal of Optimization (2013), 289829, Section 10(2). \href{https://doi.org/10.1155/2013/289829}{Original paper}.
+\bibitem{lavi} Y. Lavi, \emph{Minc's list, Problem 3. Permanent values of 3-regular matrices}. \href{https://yair-lavi.com/mincs-list/problem-3/index.html}{Problem and cited literature}.
+\bibitem{gurvits} L. Gurvits, \emph{Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all}, Electronic Journal of Combinatorics 15 (2008), R66. \href{https://doi.org/10.37236/790}{Paper}.
+\bibitem{laurent} M. Laurent and A. Schrijver, \emph{On Leonid Gurvits's Proof for Permanents}, American Mathematical Monthly 117 (2010), 903--911. \href{https://homepages.cwi.nl/~monique/files/monthly903-911-schrijver.pdf}{Author PDF}.
+\bibitem{schrijver} A. Schrijver, \emph{Counting 1-Factors in Regular Bipartite Graphs}, Journal of Combinatorial Theory, Series B 72 (1998), 122--135. \href{https://ir.cwi.nl/pub/2154/2154D.pdf}{Author PDF}.
+\bibitem{vontobel} P. O. Vontobel, \emph{The Bethe Permanent of a Non-Negative Matrix}, IEEE Transactions on Information Theory 59 (2013), 1866--1901. \href{https://arxiv.org/abs/1107.4196}{Preprint}.
+\bibitem{lelarge} M. Lelarge, \emph{Counting Matchings in Irregular Bipartite Graphs and Random Lifts}, SODA (2017). \href{https://doi.org/10.1137/1.9781611974782.146}{Proceedings}.
+\end{thebibliography}
+\end{document}
