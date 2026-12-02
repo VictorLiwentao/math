@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Eleven fixed graph counts with NP-complete realizability
+  description: The original package proves the exact count-vector spectrum, bounded certificates,
+    and the quadratic-equation reduction for the eleven fixed patterns. The companion proves that
+    every realizable projected vector has a connected finite host of treedepth at most 29.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.DM
+  - math.CO
+  msc2020:
+  - 05C60
+  - 68Q17
+sources:
+- title: Eleven fixed graph counts with NP-complete realizability
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fixed-homomorphism-reconstruction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/794b21186681dc8c58eea86d5f3e121f0d1204d7/results/finite-model-theory/fixed-homomorphism-reconstruction
+  relationship: formalizes
+- title: Jan Böker, Louis Härtel, Nina Runde, Tim Seppelt and Christoph Standke
+  location: https://arxiv.org/abs/2310.09009v1
+  relationship: background
+  note: Jan Böker, Louis Härtel, Nina Runde, Tim Seppelt and Christoph Standke (§7, NP-completeness
+    for a class of constraint graphs)
+status:
+  scope: Equivalence between unrestricted and connected treedepth-at-most-29 hosts for every projection
+    of the eleven explicit graph patterns.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The graph has an actual connector adjacent only to the center-block apices. Triangle
+    coverage prevents its inclusion in all pattern homomorphisms. The explicit finite prefix forest
+    assigns height 1 to the connector, heights 2 through 15 to the 14 ranks in each center block,
+    and heights 16 through 29 to the ranks in its private blocks. Vertex words are distinct and every
+    graph edge joins comparable words. This is an embedding as a subgraph of a height-29 forest closure.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Equivalent bounded-depth connected host model
+    lean: BoundedHomCounts.ConnectedRealization.connected_depth29
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: For every projection of the eleven patterns, a vector has any finite simple realizing graph
+      exactly when it has a connected one of treedepth at most 29.
+  - source: Connected graph construction
+    lean: BoundedHomCounts.ConnectedRealization.joined_connected
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: Adding the connector produces a connected host for every finite input table, including the
+      empty table.
+  - source: Homomorphisms are preserved
+    lean: BoundedHomCounts.ConnectedRealization.preserves
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: The number of homomorphisms from every marked-star pattern is unchanged when the connector
+      is added to its row host.
+  - source: Depth-29 forest cover
+    lean: BoundedHomCounts.ConnectedRealization.bounded_depth
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: Every finite table host with the added connector embeds as a subgraph of the ancestor closure
+      of a height-29 forest.
+  - source: Undirected connector edges
+    lean: BoundedHomCounts.ConnectedRealization.touch_symm
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: Adjoining the connector defines a symmetric adjacency relation.
+  - source: Simple connector graph
+    lean: BoundedHomCounts.ConnectedRealization.touch_simple
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: The connector construction introduces no loop.
+  - source: Marker adjacency symmetry
+    lean: BoundedHomCounts.Marker.relation_symm
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: The ordinary fourteen-vertex marker has symmetric adjacency.
+  - source: Marker simplicity
+    lean: BoundedHomCounts.Marker.relation_irrefl
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: The ordinary fourteen-vertex marker has no loops.
+  - source: Block adjacency symmetry
+    lean: BoundedHomCounts.link_symm
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: The block construction has symmetric adjacency.
+  - source: Block simplicity
+    lean: BoundedHomCounts.link_irrefl
+    module: SolvedProblems.HomCountsAtDepth29
+    status: proved
+    note: No block-construction vertex has a loop.

@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: An octagon disproves cube minimality for maximum diversity
+  description: The normalized octagon and the square have area four. For every 0<t≤1/10 the octagon's
+    maximum diversity is at most exp(t√(7/2)), strictly below the square's exact value (1+t)². Equal-volume
+    full-dimensional compact convex counterexamples exist in every dimension at least two.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.PR
+  msc2020:
+  - 51F30
+  - 52A20
+sources:
+- title: An octagon disproves cube minimality for maximum diversity
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-taxicab-cube-diversity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/03cf5a5953d993d35c6eb77d3b3ee9ef796716a5/results/metric-geometry/taxicab-cube-diversity
+  relationship: formalizes
+- title: Gautam Aishwarya
+  location: https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487
+  relationship: background
+  note: Gautam Aishwarya (question after Theorem 3.2.40, p. 76)
+status:
+  scope: The energy is the integral of exp(−t‖x−y‖₁) against two independent draws from every Borel
+    probability law on the body. The square identity holds at every positive scale. Products with
+    ordinary intervals give the higher-dimensional examples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The plane polygon is the square of radius √(8/7) intersected with the taxicab ball
+    of radius (3/2)√(8/7). Volumes are Lebesgue volumes. The proof bounds mean distance with clipped
+    marginal coordinates, proves positivity of the square kernel using the Cauchy characteristic function,
+    and constructs the continuous-plus-endpoints equilibrium probability.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Exact plane theorem
+    lean: TaxicabCubeDiversity.octagon_square
+    module: SolvedProblems.TaxicabSquareDiversity
+    status: proved
+    note: Equal-area octagon and square satisfy the claimed exponential bound, strict comparison and
+      exact square value simultaneously throughout the scale interval.
+  - source: Square at all positive scales
+    lean: TaxicabCubeDiversity.square_exact
+    module: SolvedProblems.TaxicabSquareDiversity
+    status: proved
+    note: The maximum diversity of the square is (1+t)² for every t>0.
+  - source: All-dimensional volumes
+    lean: TaxicabCubeDiversity.equal_volume
+    module: SolvedProblems.TaxicabSquareDiversity
+    status: proved
+    note: The octagon product and cube in dimension n+2 both have volume 2^(n+2).
+  - source: Full-dimensional convex bodies
+    lean: TaxicabCubeDiversity.convex_bodies
+    module: SolvedProblems.TaxicabSquareDiversity
+    status: proved
+    note: Both explicitly described compact sets are convex and have nonempty interior.
+  - source: Higher-dimensional counterexamples
+    lean: TaxicabCubeDiversity.all_dimensions
+    module: SolvedProblems.TaxicabSquareDiversity
+    status: proved
+    note: For every dimension n+2 there is a positive scale at which the cube has strictly larger
+      maximum diversity than its equal-volume competitor.

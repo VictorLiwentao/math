@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: An isolated outer sphere for power-confined Riesz equilibrium
+  description: The manuscript’s Euler differential operator has nonnegative exterior mode coefficients
+    across the full parameter range, including s=0. From local C^{k+2} regularity, contact on the
+    radius support and the displayed differentiated exterior series, the outer support radius is isolated
+    and has strictly positive mass.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CA
+  - math.MG
+  msc2020:
+  - 31B10
+  - 31C15
+sources:
+- title: An isolated outer sphere for power-confined Riesz equilibrium
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-riesz-isolated-outer-sphere
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/riesz-isolated-outer-sphere
+  relationship: formalizes
+- title: Djalil Chafaï
+  location: https://coulomb.sciencesconf.org/data/pages/Chafai.pdf
+  relationship: background
+  note: Djalil Chafaï (closing open questions, also Womersley and Saff at UP24 (2024))
+status:
+  scope: Every real −2<s<d−5 and all stated admissible field exponents and strengths. Proves the radial
+    power multiplier, both coefficient sign formulas, the exterior lower bound from the field, the
+    repeated Rolle argument and the measure-theoretic atom.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The recurrence implements precisely D times the product of D+s+2i for i=0 through ceil((d−s−2)/2),
+    where D=r d/dr. The radius variable is real and the support is the genuine measure support. The
+    source analytic prerequisites are explicit hypotheses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Separation from the exterior expansion
+    lean: RieszOuterSphere.separation_from_expansion
+    module: SolvedProblems.RieszOuterSphere
+    status: proved
+    note: The contact potential with the stated local regularity and differentiated shell expansion
+      forces a genuine open support gap and positive mass at the outer radius.
+  - source: Euler operator multiplier
+    lean: RieszOuterSphere.operator_power
+    module: SolvedProblems.RieszOuterSphere
+    status: proved
+    note: Computes all Euler factors on arbitrary real powers for every positive radius.
+  - source: Riesz mode signs
+    lean: RieszOuterSphere.exterior_coefficient_nonnegative
+    module: SolvedProblems.RieszOuterSphere
+    status: proved
+    note: The full rising-factorial coefficient times the differential multiplier is nonnegative,
+      for every mode, including the annihilated low modes.
+  - source: Logarithmic mode signs
+    lean: RieszOuterSphere.logarithmic_coefficient_nonnegative
+    module: SolvedProblems.RieszOuterSphere
+    status: proved
+    note: The zero-exponent logarithmic-limit coefficient also has nonnegative transformed modes.

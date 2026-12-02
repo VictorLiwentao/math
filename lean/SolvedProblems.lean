@@ -328,3 +328,15 @@ public import SolvedProblems.SchattenEdgeMonotonicity
 public import SolvedProblems.PrimeCycleSumsets
 public import SolvedProblems.NowhereDenseCompleteness
 public import SolvedProblems.PermutationGridLogicalLaw
+public import SolvedProblems.DirectionalQuantileHullCanonical
+public import SolvedProblems.ShevelevPermanentSharp
+public import SolvedProblems.TaxicabSquareDiversity
+public import SolvedProblems.MarginalSchurExample
+public import SolvedProblems.RieszOuterSphere
+public import SolvedProblems.ExpectationDeficiencyUpper
+public import SolvedProblems.MovingSegmentMagnitude
+public import SolvedProblems.FixedRadiusHyperbolicUpper
+public import SolvedProblems.HermitianSchattenScale
+public import SolvedProblems.HomCountsAtDepth29
+public import SolvedProblems.SettlingScheduledEmbedding
+public import SolvedProblems.QuarticAggregationBall

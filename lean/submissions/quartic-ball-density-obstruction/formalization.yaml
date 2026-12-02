@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: Annular ground states throughout the quartic aggregation transition
+  description: Across the full conjectured intermediate range, the signed density supplied by inversion
+    of the unit-ball Riesz profile cannot be an actual probability with its claimed second moment.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 49K20
+  - 31B05
+  - 35Q92
+sources:
+- title: Annular ground states throughout the quartic aggregation transition
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-quartic-aggregation-annulus
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/quartic-aggregation-annulus
+  relationship: formalizes
+- title: Steven Damelin and Ruiwen Shu
+  location: https://arxiv.org/abs/2510.11662v1
+  relationship: background
+  note: Steven Damelin and Ruiwen Shu (Section 1.1)
+status:
+  scope: Both the mass and second moment are Lebesgue integrals on the actual d-dimensional Euclidean
+    ball. The proof computes the beta-integral moments by polar coordinates and combines their exact
+    recurrence with almost-everywhere nonnegativity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The dimension is represented by EuclideanSpace ℝ (Fin (k+2)) and the exponent interval
+    is the one in the manuscript. Lebesgue integrals or extended pair energies are evaluated on the
+    actual measure.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Ball-density moment obstruction
+    lean: QuarticAggregation.ball_candidate_impossible
+    module: SolvedProblems.QuarticAggregationBall
+    status: proved
+    note: For each exponent in the manuscript’s intermediate range and every positive multiplicative
+      constant, the ball candidate with its prescribed intercept and slope cannot be a nonnegative
+      probability density whose actual second moment equals its parameter.

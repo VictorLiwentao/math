@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: The sharp shattering rate for fixed-radius hyperbolic disks
+  description: For every positive displacement bound δ, the VC dimension of open or closed radius-at-most-R
+    balls on any uniformly δ-thick hyperbolic deck quotient is at most Cδ(1+R). On every parabolic
+    or axial cylinder of arbitrary period, all radii together have a universal VC bound; on the hyperbolic
+    plane the bound is four.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DG
+  - math.CO
+  msc2020:
+  - 53A35
+  - 51M10
+  - 68Q32
+sources:
+- title: The sharp shattering rate for fixed-radius hyperbolic disks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fixed-radius-hyperbolic-shattering
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/metric-geometry/fixed-radius-hyperbolic-shattering
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (Section
+    3.4, fixed large radii on quotients)
+status:
+  scope: For every positive displacement bound δ, the VC dimension of open or closed radius-at-most-R
+    balls on any uniformly δ-thick hyperbolic deck quotient is at most Cδ(1+R). On every parabolic
+    or axial cylinder of arbitrary period, all radii together have a universal VC bound; on the hyperbolic
+    plane the bound is four.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The quotient is by an arbitrary group of isometries of the ordinary hyperbolic upper
+    half-plane. Its metric is the actual infimum of lifted hyperbolic distances, with attainment proved.
+    The proof uses an explicit packing grid, degree-four sign traces, and Sauer–Shelah. On either
+    cyclic quotient the proof derives the exact three-translate minimum for unrestricted circumferences
+    from the hyperbolic distance formula.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Uniformly thick quotient upper bound
+    lean: QuotientBallTraces.thick_quotient_linear
+    module: SolvedProblems.FixedRadiusHyperbolicUpper
+    status: proved
+    note: For every positive displacement bound δ, the VC dimension of open or closed radius-at-most-R
+      balls on any uniformly δ-thick hyperbolic deck quotient is at most Cδ(1+R).
+  - source: Uniform cylinder bound
+    lean: QuotientBallTraces.cylinders_finite_vc
+    module: SolvedProblems.FixedRadiusHyperbolicUpper
+    status: proved
+    note: Every parabolic or axial cylinder, of every positive period, has ball VC dimension at most
+      1500 over all radii.
+  - source: Hyperbolic plane bound
+    lean: QuotientBallTraces.plane_vc_le_four
+    module: SolvedProblems.FixedRadiusHyperbolicUpper
+    status: proved
+    note: Every family of open disks, or every family of closed disks, on the hyperbolic plane has
+      VC dimension at most four.
+  - source: Deck quotient distance
+    lean: QuotientBallTraces.deck_project
+    module: SolvedProblems.FixedRadiusHyperbolicUpper
+    status: proved
+    note: The distance between projected points is precisely the infimum of hyperbolic distances between
+      their possible lifts.

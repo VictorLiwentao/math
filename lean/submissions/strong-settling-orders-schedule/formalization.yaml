@@ -1,0 +1,99 @@
+version: v0.4
+project:
+  name: Countable orders of strong settling times
+  description: Constructs one computable strict partial order containing an induced copy of every
+    countable order. Its computable sequence of linear extensions preserves comparisons and reverses
+    each eligible pair arbitrarily late. For c.e. rows realizing the finite responses and degree data,
+    this yields both comparability equivalences and the identity use bound throughout each copy.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03D25
+  - 03D30
+  - 06A06
+sources:
+- title: Countable orders of strong settling times
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-strong-settling-orders
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/computability/strong-settling-orders
+  relationship: formalizes
+- title: Barbara F. Csima and Richard A. Shore
+  location: https://www.math.uwaterloo.ca/~csima/papers/settlingtime.pdf
+  relationship: background
+  note: Barbara F. Csima and Richard A. Shore (Conj. 7.16 in the 2006 manuscript, published in 2007)
+status:
+  scope: The universal poset, its scheduling and the extraction of simultaneous strong/wtt embeddings
+    from explicit local responses. Existence of c.e. rows realizing those responses and computing
+    the prescribed degree remains a hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The construction uses finite truth tables of periodic sets as a computable presentation
+    of a universal strict order. Every countable input poset, including a noncomputable presentation,
+    receives an injective induced embedding. At each finite level, an allowed extra comparison is
+    inserted and a rank plus vertex label gives a linear extension. The proof uses the manuscript's
+    actual c.e. enumeration moduli, last-entry responses, bounded-use oracle computations and Mathlib
+    Turing degrees. The independent reference exceeds the registry line limit and is checked by the
+    local protected comparator.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Single-degree embedding from assigned rows
+    lean: StrongSettling.single_degree_from_rows
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: Local finite response conditions, growing markers, large settling times and the specified
+      common degree yield both comparability equivalences on every countable poset, with identity-bounded
+      use for comparable pairs.
+  - source: One computable universal partial order
+    lean: StrongSettling.Universal.computable_universal
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: Every countable partial order embeds injectively as an induced suborder of the same computable
+      strict order on natural numbers.
+  - source: Uniformly computable local orders
+    lean: StrongSettling.Universal.scheduled_effective
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: One computable function evaluates all local order comparisons.
+  - source: Linearity of each schedule
+    lean: StrongSettling.Universal.scheduled_total
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: Every two distinct vertices appear in one of the two strict orders at a given level.
+  - source: Negative comparisons scheduled arbitrarily late
+    lean: StrongSettling.Universal.reverse_often
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: Whenever x is outside the weak predecessor relation to y, levels with y before x occur arbitrarily
+      late.
+  - source: Finite prefix eventually stabilizes
+    lean: StrongSettling.Enumeration.stable_prefix
+    module: SolvedProblems.SettlingScheduledEmbedding
+    status: proved
+    note: Every finite prefix of an increasing computable binary enumeration is eventually observed
+      in full.

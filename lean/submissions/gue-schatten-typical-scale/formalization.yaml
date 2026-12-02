@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Sharp fixed-order deviations for GUE Schatten norms
+  description: For every Hermitian matrix and every fixed real p>0, an upper bound for its scaled
+    spectral radius and a positive lower bound for its average scaled squared eigenvalues give positive,
+    dimension-independent two-sided bounds on its Schatten norm divided by √n·n^(1/p).
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.ST
+  msc2020:
+  - 60B20
+  - 15B52
+sources:
+- title: Sharp fixed-order deviations for GUE Schatten norms
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-gue-schatten-deviation
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/gue-schatten-deviation
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Sections 5.4.2–5.4.3, equations (5.13) and (5.15))
+status:
+  scope: For every Hermitian matrix and every fixed real p>0, an upper bound for its scaled spectral
+    radius and a positive lower bound for its average scaled squared eigenvalues give positive, dimension-independent
+    two-sided bounds on its Schatten norm divided by √n·n^(1/p).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The matrix is genuinely complex Hermitian, with Mathlib’s real eigenvalues and arbitrary
+    dimension n>0. The assumptions are the deterministic spectral bounds used on the manuscript’s
+    typical event. No concentration or Gaussian input is postulated.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Moment comparison
+    lean: SchattenScale.moment_bounds
+    module: SolvedProblems.HermitianSchattenScale
+    status: proved
+    note: An explicit pointwise inequality controls the normalized p-moment between an expression
+      in the cap and second moment and the p-th power of the cap.
+  - source: Schatten normalization
+    lean: SchattenScale.normalize
+    module: SolvedProblems.HermitianSchattenScale
+    status: proved
+    note: The normalized Schatten norm computed from the real eigenvalues of a complex Hermitian matrix
+      is exactly its normalized spectral p-moment to the power 1/p.
+  - source: Preliminaries on the typical spectral event
+    lean: SchattenScale.typical_scale
+    module: SolvedProblems.HermitianSchattenScale
+    status: proved
+    note: For every Hermitian matrix and every fixed real p>0, an upper bound for its scaled spectral
+      radius and a positive lower bound for its average scaled squared eigenvalues give positive,
+      dimension-independent two-sided bounds on its Schatten norm divided by √n·n^(1/p).

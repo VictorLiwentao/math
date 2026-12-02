@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: A directional quantile criterion for random-hull concentration
+  description: For every origin-symmetric Euclidean probability law with a continuous everywhere-positive
+    Lebesgue density, the iid convex hull concentrates between arbitrary small relative dilations
+    of the floating body if and only if every pair of scaled directional tail quantiles has ratio
+    converging uniformly to one.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 60D05
+  - 62G30
+sources:
+- title: A directional quantile criterion for random-hull concentration
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-directional-quantiles-random-hulls
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/directional-quantiles-random-hulls
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 9, extending the multivariate Gnedenko law)
+status:
+  scope: Both directions of the displayed theorem, with directional quantiles constructed from the
+    sampling law.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Uses Euclidean unit directions, the actual finite product law, the convex hull of its
+    observations, and the intersection of all directional quantile halfspaces. Upper quantiles are
+    constructed by continuity of each projected CDF and satisfy its exact defining tail identity.
+    The supremum condition is stated in equivalent uniform-epsilon form. A near-maximal determinant
+    frame and a finite net replace the John ellipsoid normalization in the source proof.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Upper-tail directional quantiles
+    lean: DirectionalQuantileHull.upperQuantile_spec
+    module: SolvedProblems.DirectionalQuantileHullCanonical
+    status: proved
+    note: For every unit direction and 0<p<1 the chosen quantile has exact upper-tail probability
+      p.
+  - source: Main theorem, both implications
+    lean: DirectionalQuantileHull.positive_density_criterion
+    module: SolvedProblems.DirectionalQuantileHullCanonical
+    status: proved
+    note: Two-sided random-hull concentration is equivalent to the uniform directional quantile-ratio
+      condition under the original symmetry and positive continuous density hypotheses.

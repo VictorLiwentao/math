@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Conditional curvature tests for iterated marginals
+  description: For the smooth two-variable potential y²/2+x sin(ky)+x² the true marginal Hessian at
+    zero stays above 3/2 while the averaged pointwise Schur complement falls below any prescribed
+    bound. Both exact formulas and the uniform hidden Hessian bound are proved.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 60E15
+  - 62H99
+sources:
+- title: Conditional curvature tests for iterated marginals
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-iterated-marginal-hessian
+  location: https://github.com/VictorLiwentao/solved-problems/tree/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/iterated-marginal-hessian
+  relationship: formalizes
+- title: Shuya Yu
+  location: https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf
+  relationship: background
+  note: Shuya Yu (Section 5.2, questions after Theorem 5.2.2)
+status:
+  scope: The manuscript’s complete explicit counterexample, with the actual Lebesgue-integral marginal,
+    the genuine second and mixed derivatives, and integration under the standard-normal fiber.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The one-dimensional visible and hidden Hessians use iterated derivatives. The cumulant-generating-function
+    proof explicitly identifies the Lebesgue marginal including its Gaussian normalization, and evaluates
+    the trigonometric moments using the standard normal characteristic function.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Unbounded Schur underestimate
+    lean: MarginalSchurExample.arbitrary_underestimate
+    module: SolvedProblems.MarginalSchurExample
+    status: proved
+    note: The true curvature is greater than 3/2 while the averaged Schur bound is smaller than any
+      preassigned real B for some k≥1.
+  - source: True marginal curvature
+    lean: MarginalSchurExample.marginal_second
+    module: SolvedProblems.MarginalSchurExample
+    status: proved
+    note: The second derivative of the negative log Lebesgue integral is 2−(1−exp(−2k²))/2 at x=0.
+  - source: Averaged Schur curvature
+    lean: MarginalSchurExample.averaged_schur
+    module: SolvedProblems.MarginalSchurExample
+    status: proved
+    note: The mean of the actual Hessian Schur complement is 2−(k²/2)(1+exp(−2k²)).
+  - source: Strong hidden convexity
+    lean: MarginalSchurExample.hidden_strongly_convex
+    module: SolvedProblems.MarginalSchurExample
+    status: proved
+    note: The hidden second derivative is at least 1/2 when k≥1 and |x|<1/(2k²).
