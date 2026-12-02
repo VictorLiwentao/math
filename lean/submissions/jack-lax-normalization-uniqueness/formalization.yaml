@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Integrality of Jack Lax eigenfunctions
+  description: At the specialization (α,−1), α≥0, end-of-row contents are strictly ordered on every
+    partition. For a finite eigenbasis indexed by diagram and corner, equality of eigenvalue and symmetric
+    constant term then determines the marked vector, given the manuscript’s eigenbasis and independent
+    symmetric-constant hypotheses.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E05
+  - 81R12
+sources:
+- title: Integrality of Jack Lax eigenfunctions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lax-eigenfunction-integrality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c5629ae017c2fc359e4fbd50367cf231743fa257/results/algebraic-combinatorics/lax-eigenfunction-integrality
+  relationship: formalizes
+status:
+  scope: All finite index sets, every nonnegative real α and all weakly decreasing partition lists;
+    the underlying fixed-eigenspace linear algebra also holds over any field.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The content formula is the actual α·column−row specialization. The finite basis and
+    its diagonal action, constant-term map and linearly independent Jack constants are explicit hypotheses
+    matching the cited spectral theorem. The diagonal argument allows repeated contents for different
+    diagrams. The general Jack eigenbasis, its independent symmetric constants, and the Knop–Sahi
+    identification are external hypotheses here. Arbitrary-shape coefficient integrality is outside
+    this package.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Lengths along a Young diagram
+    lean: JackLaxUniqueness.row_antitone
+    module: SolvedProblems.JackLaxSpectralUniqueness
+    status: proved
+    note: The zero-extended row-length function of every weakly decreasing list is antitone.
+  - source: Distinct addable contents
+    lean: JackLaxUniqueness.endContent_strict
+    module: SolvedProblems.JackLaxSpectralUniqueness
+    status: proved
+    note: For α≥0, the content of a row endpoint strictly decreases with its row index, including
+      the new bottom row.
+  - source: Constant-term injectivity on one eigenspace
+    lean: JackLaxUniqueness.normalized_eigenvectors
+    module: SolvedProblems.JackLaxSpectralUniqueness
+    status: proved
+    note: In a finite eigenbasis with distinct contents within each diagram and independent diagram-wise
+      constants, equal eigenvalue and equal constant image imply equality.
+  - source: Positive-parameter Jack normalization
+    lean: JackLaxUniqueness.jack_normalization_unique
+    module: SolvedProblems.JackLaxSpectralUniqueness
+    status: proved
+    note: The uniqueness conclusion specializes to the manuscript’s α·column−row contents on decreasing
+      Young diagrams under the explicit spectral basis and constant-term hypotheses.

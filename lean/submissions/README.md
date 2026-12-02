@@ -453,3 +453,7 @@ The two targets establish the root–conjugacy equivalence and the exact number 
 ## Integral witnesses for every one-row and one-column Jack–Lax shape
 
 Ten declarations verify both normalized marked eigenfunctions in every positive weight, the common empty case, their symmetric cut-and-join equation and pure V₁ normalization. The witnesses are polynomials over ℤ[ε₁,ε₂]. [Configuration](jack-lax-integral-rows-and-columns/comparator.json) · [Verification record](jack-lax-integral-rows-and-columns/verification.json)
+
+## Uniqueness from the fixed eigenvalue and symmetric Jack constant
+
+Four declarations prove the strict ordering of row-end contents and the injectivity of the symmetric constant-term map on each fixed eigenspace, including repeated eigenvalues across different diagrams. The spectral basis and its independent Jack constants are stated as hypotheses. [Configuration](jack-lax-normalization-uniqueness/comparator.json) · [Verification record](jack-lax-normalization-uniqueness/verification.json)
