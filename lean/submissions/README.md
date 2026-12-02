@@ -397,3 +397,7 @@ All four targets passed the repository comparator and the isolated three-kernel 
 ## The finite-hypergraph diagonal and class-size argument
 
 All three targets passed the ordinary comparator and independent kernel replay. Con-ron verified 554 declarations. The equivalence-relation theorem is axiom-free. [Configuration](uncountable-hypergraph-diagonal/comparator.json) · [Verification record](uncountable-hypergraph-diagonal/verification.json)
+
+## The six-arm Oja kernel on a geodesic graph
+
+The ten target theorems compute the ordered-triple expectation and prove the diffuse offset estimates used in the counterexample. The isolated Lean, NanoDa and Con-Ron runs accepted the exported proof, with Con-Ron verifying 11,912 declarations. [Configuration](oja-six-arm-kernel/comparator.json) · [Verification record](oja-six-arm-kernel/verification.json)

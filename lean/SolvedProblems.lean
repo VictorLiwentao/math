@@ -343,3 +343,4 @@ public import SolvedProblems.QuarticAggregationBall
 public import SolvedProblems.MicklerTraceFinite
 public import SolvedProblems.CoulterDoFinite
 public import SolvedProblems.UncountableHypergraphDiagonal
+public import SolvedProblems.OjaSixArmDiffuse

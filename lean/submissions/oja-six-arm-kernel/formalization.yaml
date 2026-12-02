@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: Metric Oja depth can rise along a geodesic from its unique center
+  description: The actual degree-three Gram kernel for six uniformly sampled branch bases, its exact
+    216-triple expectation, a coordinatewise collapsed gap from the first hub, and reversal at the
+    far endpoint for δ=1/100. Diffuse three-arm observations yield a uniform square-root gain and
+    strict intermediate comparison angles.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.ST
+  msc2020:
+  - 62G35
+  - 05C12
+sources:
+- title: Metric Oja depth can rise along a geodesic from its unique center
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-oja-depth-on-geodesic-graphs
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8e2abe4d24dcea739ff80d64e451f2717fd2efa6/results/metric-geometry/oja-depth-on-geodesic-graphs
+  relationship: formalizes
+status:
+  scope: The six-base computation and quantified, positive-offset estimates for the perturbation argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Six arms have core segment lengths 1 and 101/100, with equally weighted uniform samples
+    from short pendant intervals. Distances and integrals on independent graph observations define
+    the loss and the cosine CDF. The global stochastic order for the atomless law on the compact graph
+    and its strict comparison of minimizers remain to be verified.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Collapsed expectation
+    lean: OjaSixArm.collapsed_formula
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: The ordered 216-triple average splits into the repeated-label cubic and the two 60-triple
+      mixed Gram contributions.
+  - source: Value at the first hub
+    lean: OjaSixArm.collapsed_hub
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: When the six base radii equal one, the exact expected loss is 192/216.
+  - source: Exact cubic lower bound
+    lean: OjaSixArm.cubic
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: The repeated-label contribution at radii 1−s and 1+s expands to the claimed cubic.
+  - source: Strict collapsed minimizer
+    lean: OjaSixArm.collapsed_growth
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: All other candidate radii with ρ>1 and r+ρ≥2 have strictly greater collapsed loss.
+  - source: Reversal for δ=1/100
+    lean: OjaSixArm.collapsed_reversal
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: The far hub has smaller collapsed loss than the intermediate base with radii 0 and 2.
+  - source: Three arms at the first hub
+    lean: OjaSixArm.three_distinct_at_hub
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: Arbitrary three pendant offsets on different arms have zero mixed Gram kernel at the first
+      hub.
+  - source: Uniform diffuse gain
+    lean: OjaSixArm.distinct_arm_growth
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: For three different unaffected arms, displacement by s increases the zero kernel to at least
+      √(48s) uniformly in all radii ≥1.
+  - source: Same-arm cosine
+    lean: OjaSixArm.same_angle
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: Two observations in the same radial direction have comparison cosine +1.
+  - source: Strict interior comparison angle
+    lean: OjaSixArm.different_away
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: Two observations on distinct unaffected arms, with nonnegative offsets and base radius ρ>1,
+      have cosine strictly between −1 and +1.
+  - source: Pendant split mass
+    lean: OjaSixArm.split_pendant_mass
+    module: SolvedProblems.OjaSixArmDiffuse
+    status: proved
+    note: The mass lower bound after splitting a single pendant into its inner and outer portions
+      is at least 1/6.
