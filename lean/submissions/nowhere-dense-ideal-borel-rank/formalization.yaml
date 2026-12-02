@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: The Borel rank of nowhere dense ideals with a sigma-compact base
+  description: Proves the F-sigma-delta upper bound in the general countable topology and the matching
+    Pi-zero-three completeness of the nowhere dense ideal on the rational line.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.GN
+  msc2020:
+  - 03E15
+  - 54H05
+sources:
+- title: The Borel rank of nowhere dense ideals with a sigma-compact base
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-nowhere-dense-ideal-borel-rank
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/nowhere-dense-ideal-borel-rank
+  relationship: formalizes
+- title: Carlos Uzcátegui Aylwin
+  location: https://doi.org/10.18273/revint.v37n1-2019009
+  relationship: background
+  note: Carlos Uzcátegui Aylwin (Question 6.3)
+status:
+  scope: The full primary theorem and the sharpness claim. A separate proof reduces each F-sigma-delta
+    subset of Baire space to row-finite Boolean matrices, establishing the completeness benchmark
+    internally.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The base is an arbitrary F-sigma set of codes in the Cantor product, with its decoded
+    family a basis for the given topology. The proof uses compact fibers and finite hitting sets.
+    Sharpness uses distinct finite blocks of rational points in pairwise disjoint open unit intervals,
+    together with an explicit continuous row-finite reduction.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: F-sigma-delta rank bound
+    lean: NowhereDenseBorelRank.nowhere_dense_FsigmaDelta
+    module: SolvedProblems.NowhereDenseCompleteness
+    status: proved
+    note: For every countable topological space with an F-sigma family of basic open sets in Cantor
+      coding, the family of nowhere dense subsets is F-sigma-delta.
+  - source: Continuous row-finite reduction
+    lean: NowhereDenseBorelRank.row_finite_reduces_rational
+    module: SolvedProblems.NowhereDenseCompleteness
+    status: proved
+    note: A continuous map from Boolean matrices to subsets of the rationals has nowhere dense output
+      exactly when each input row has finite support.
+  - source: Pi-zero-three completeness on the rationals
+    lean: NowhereDenseBorelRank.rational_Pi03_complete
+    module: SolvedProblems.NowhereDenseCompleteness
+    status: proved
+    note: The rational nowhere dense ideal itself is F-sigma-delta, and every such subset of Baire
+      space continuously reduces to it.

@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: A sum-closed permutation class without a logical limit law
+  description: Starting with every recurrent permutation, the constructed sum-closed class has a finite
+    growth rate and fails the two-order first-order limit law. A sentence of depth two witnesses nonconvergence;
+    every sentence of depth at most one has a fixed zero-or-one probability on all nonempty lengths.
+    The two cited numerical grid estimates are hypotheses.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.LO
+  msc2020:
+  - 05A05
+  - 03C13
+  - 05A16
+sources:
+- title: A sum-closed permutation class without a logical limit law
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sum-closed-permutation-limit-law
+  location: https://github.com/VictorLiwentao/solved-problems/tree/953500a98776892039ef599c32ff492c16b93451/results/finite-model-theory/sum-closed-permutation-limit-law
+  relationship: formalizes
+- title: Samuel Braunfeld and Matthew Kukla
+  location: https://arxiv.org/abs/2111.06307
+  relationship: background
+  note: Samuel Braunfeld and Matthew Kukla (Question 5.3)
+status:
+  scope: Actual generalized gridding matrices; the exact paper construction including the recurrent
+    base and its post-peak level equality; native Mathlib first-order structures, sentences, uniform
+    probability and the minimal quantifier depth on the same constructed class.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The base contains every recurrent permutation and its entire level immediately after
+    each peak equals that of the recurrent class. The language is Mathlib’s first-order language with
+    equality, strict position order and strict value order. The witness is the finite position domain
+    with its actual value permutation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The exact sum-closed construction and first-order failure
+    lean: PermutationLimit.sumClosed_logical_gap
+    module: SolvedProblems.PermutationGridLogicalLaw
+    status: proved
+    note: The actual base includes all recurrent permutations and agrees level-for-level just after
+      every peak. Its sum closure has growth 17w/2 and fails the native two-order logical limit law,
+      first at depth two, assuming the two numerical matrix estimates.
+  - source: Exact retained base levels
+    lean: PermutationLimit.retained_with_recurrent
+    module: SolvedProblems.PermutationGridLogicalLaw
+    status: proved
+    note: The full recurrent base may be included at all stages, with exact equality at the levels
+      just after peaks and the required uniform and peak bounds.
+  - source: Every rank-one sentence stabilizes
+    lean: PermutationLimit.TwoOrders.rank_one_uniform
+    module: SolvedProblems.PermutationGridLogicalLaw
+    status: proved
+    note: Whenever each length is represented, every sentence of depth at most one has the same probability,
+      zero or one, at all positive lengths.
+  - source: The witnessing sentence
+    lean: PermutationLimit.TwoOrders.firstSentence_models
+    module: SolvedProblems.PermutationGridLogicalLaw
+    status: proved
+    note: Mathlib satisfaction of the explicit sentence is exactly existence of a common minimum of
+      the position and value orders.
+  - source: Actual quantifier depth
+    lean: PermutationLimit.TwoOrders.firstSentence_rank
+    module: SolvedProblems.PermutationGridLogicalLaw
+    status: proved
+    note: The first-minimum sentence has quantifier depth exactly two.

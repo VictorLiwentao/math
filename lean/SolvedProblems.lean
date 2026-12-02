@@ -325,3 +325,6 @@ public import SolvedProblems.QuarticAggregationVirial
 public import SolvedProblems.RieszLogarithmicAnnulus
 public import SolvedProblems.PaletteRamseyFinite
 public import SolvedProblems.SchattenEdgeMonotonicity
+public import SolvedProblems.PrimeCycleSumsets
+public import SolvedProblems.NowhereDenseCompleteness
+public import SolvedProblems.PermutationGridLogicalLaw

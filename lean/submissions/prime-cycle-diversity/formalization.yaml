@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Consecutive residues minimize magnitude and maximum diversity of sumsets
+  description: For every prime cycle at unit graph scale, consecutive arcs uniquely minimize signed
+    magnitude and maximum diversity at each positive cardinality, up to translation. Using arcs for
+    both summands minimizes both invariants of their sumset.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 51F30
+  - 11B13
+sources:
+- title: Consecutive residues minimize magnitude and maximum diversity of sumsets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-prime-cycle-diversity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/03cf5a5953d993d35c6eb77d3b3ee9ef796716a5/results/metric-geometry/prime-cycle-diversity
+  relationship: formalizes
+- title: Gautam Aishwarya
+  location: https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487
+  relationship: background
+  note: Gautam Aishwarya (Section 3.2.5, question after Proposition 3.2.47)
+status:
+  scope: All primes, all nonempty subsets of ZMod p, both finite-set invariants, including the small
+    cycles and the equality classification for fixed cardinality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Similarity is exp(−1) raised to the undirected cycle distance. The magnitude is the
+    total of a real weighting whose potential equals one at every site. Maximum diversity is the reciprocal
+    infimum of probability energy. Arc translates and sumsets use modular addition. The proof compares
+    periodic gap weightings to the cycle kernel, whose coercivity is proved for all primes.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Signed weighting characterization
+    lean: PrimeCycleDiversity.magnitude_weighting
+    module: SolvedProblems.PrimeCycleSumsets
+    status: proved
+    note: A unit-potential signed weighting exists for every subset, and every such weighting has
+      total mass equal to its magnitude.
+  - source: Sharp fixed-cardinality comparisons
+    lean: PrimeCycleDiversity.fixed_cardinality_invariants
+    module: SolvedProblems.PrimeCycleSumsets
+    status: proved
+    note: Every nonempty subset has both invariants at least those of its canonical interval; equality
+      in each comparison characterizes modular translates of the interval.
+  - source: The prime-cycle sumset theorem
+    lean: PrimeCycleDiversity.sumset_extremality
+    module: SolvedProblems.PrimeCycleSumsets
+    status: proved
+    note: For any two nonempty subsets, replacing each by the canonical interval of the same cardinality
+      weakly decreases both the magnitude and maximum diversity of their sumset.
