@@ -425,3 +425,7 @@ The full existential statement quantifies over every Borel finite-arity edge fam
 ## All normalized Jack–Lax eigenfunction equations through weight five
 
 Three Lean comparator targets check label exhaustiveness, the 45 normalized polynomial identities over arbitrary commutative rings, and the exact number of labels. The independent Con-Ron replay verified 4,388 declarations. [Configuration](jack-lax-integrality-through-five/comparator.json) · [Verification record](jack-lax-integrality-through-five/verification.json)
+
+## Submodularity for positive-semidefinite wedge branches
+
+The four comparator targets establish the full positive-semidefinite implication in the matrix formulation, using normalized probability weights and a proved variational characterization. [Configuration](wedge-submodularity-positive-semidefinite/comparator.json) · [Verification record](wedge-submodularity-positive-semidefinite/verification.json)

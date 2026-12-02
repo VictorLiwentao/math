@@ -350,3 +350,4 @@ public import SolvedProblems.DisconnectedRieszMetric
 public import SolvedProblems.BernoulliBlockAvoidance
 public import SolvedProblems.UncountableClassesNoBorelHypergraph
 public import SolvedProblems.JackLaxThroughFive
+public import SolvedProblems.WedgeSubmodularity

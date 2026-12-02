@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: When maximum diversity is submodular on wedge sums
+  description: For arbitrary finite pointed branches whose similarity matrices are positive semidefinite
+    and positive at the basepoint, the maximum reciprocal energy of a probability distribution is
+    submodular in the set of branches. The proof includes every cross-branch contribution through
+    the common basepoint.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 51F99
+  - 49K35
+sources:
+- title: When maximum diversity is submodular on wedge sums
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-wedge-submodularity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0348ec2cb7bccd86b9d113bced2d07cb41fae1d2/results/metric-geometry/wedge-submodularity
+  relationship: formalizes
+status:
+  scope: Establishes the positive-semidefinite implication for abstract wedge similarities with multiplicative
+    off-branch entries, including exponential similarities of metric branches. It permits all branch
+    dimensions and every pair of branch subsets, including the empty subset.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The exact assumptions are a unit base diagonal, positive similarity to the base, symmetry
+    at the base and a nonnegative full quadratic form on every real branch vector. They hold for the
+    exponential kernels in the manuscript at any scale satisfying its positivity hypothesis. The proof
+    uses a direct exchange of branch and base weights. The separately stated counterexample without
+    the semidefiniteness hypothesis requires the explicit metric and its three exact diversity values.
+    The source’s scalar minimization identity is not a target of this package.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Positive-semidefinite branches
+    lean: WedgeQuadratic.psd_submodular
+    module: SolvedProblems.WedgeSubmodularity
+    status: proved
+    note: The four-term submodular inequality holds for maximum reciprocal probability energy of every
+      pair of branch subsets, under the manuscript’s whole-branch positive-semidefinite hypothesis.
+  - source: Variational representation
+    lean: WedgeQuadratic.variational_duality
+    module: SolvedProblems.WedgeSubmodularity
+    status: proved
+    note: The supremum of the reciprocal normalized energy equals the supremum of the unconstrained
+      nonnegative quadratic objective.
+  - source: Wedge energy decomposition
+    lean: WedgeQuadratic.wedge_block_energy
+    module: SolvedProblems.WedgeSubmodularity
+    status: proved
+    note: The formula expands into base, within-branch and ordered off-branch contributions with the
+      actual multiplicative cross-branch similarities.
+  - source: Removal of the common basepoint
+    lean: WedgeQuadratic.schur_psd
+    module: SolvedProblems.WedgeSubmodularity
+    status: proved
+    note: The positive-semidefinite branch matrices imply positive semidefiniteness of the corresponding
+      Schur complements.
