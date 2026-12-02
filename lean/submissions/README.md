@@ -433,3 +433,7 @@ The four comparator targets establish the full positive-semidefinite implication
 ## The marked Cherednik operator and integral power-sum identities
 
 Five theorems establish the all-degree operator intertwining, augmented-monomial integrality and the Laurent intersection. The independent replay accepted 8,494 declarations. [Configuration](jack-lax-integrality-ingredients/comparator.json) · [Verification record](jack-lax-integrality-ingredients/verification.json)
+
+## A simultaneous binary joint-type path with a conditional complexity bound
+
+Four declarations check exact conditional type counts, finite common codebooks and the resulting infinite word. Con-Ron verified the 9,126-declaration export. [Configuration](prescribed-bernoulli-dimension-witness-type-path/comparator.json) · [Verification record](prescribed-bernoulli-dimension-witness-type-path/verification.json)

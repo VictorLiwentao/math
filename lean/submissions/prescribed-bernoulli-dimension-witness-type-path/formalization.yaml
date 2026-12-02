@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: A prescribed Bernoulli random witnesses every admissible distance
+  description: Given a sequence of prescribed binary blocks, feasible integer joint counts, and explicit
+    capacity bounds, constructs a single infinite input sequence that satisfies every joint table,
+    belongs blockwise to deterministically constructed small codebooks, and has simultaneous conditional
+    description-length lower bounds.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.IT
+  msc2020:
+  - 03D32
+  - 68Q30
+  - 94A17
+sources:
+- title: A prescribed Bernoulli random witnesses every admissible distance
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-prescribed-bernoulli-dimension-witness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/2eaf8539b67923354fc9ed399bea7ab9b08806c6/results/computability/prescribed-bernoulli-dimension-witness
+  relationship: formalizes
+status:
+  scope: 'The joint-type graph is concrete: vertices are binary words and every row has the proved
+    exact binomial-product degree. A greedy multicover lemma produces many distinct neighbors for
+    every observed word simultaneously; an executable exhaustive search selects one common codebook
+    from the integer data. The final theorem combines these objects with the counting estimate for
+    conditional programs.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The selected codebook depends on the observed block through its count of ones; its
+    exact size is specified, and it serves every word with that count. The final theorem has no hypotheses
+    assuming an input path or a successful cover. The numerical capacity inequalities record the sufficient
+    greedy bounds proved here. The main distance and dimension conclusions still require finding rate-optimal
+    counts and capacities, deriving the unconditional prefix-complexity rate using both coordinates,
+    Bernoulli-random block estimates, and ruling out closer sequences.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: One infinite path with joint tables and incompressibility
+    lean: BernoulliJointType.prescribed_type_path
+    module: SolvedProblems.BernoulliTypePath
+    status: proved
+    note: The actual binary input prefixes are concatenations of chosen codebook words, every table
+      is realized exactly, and the program lower bound holds at every endpoint.
+  - source: Executable selection of the common codebook
+    lean: BernoulliJointType.canonicalCover_exists
+    module: SolvedProblems.BernoulliTypePath
+    status: proved
+    note: The deterministic exhaustive search succeeds under the stated integer degree and budget
+      inequalities.
+  - source: Exact-sized type-class multicover
+    lean: BernoulliJointType.binary_type_multicover
+    module: SolvedProblems.BernoulliTypePath
+    status: proved
+    note: One set of precisely L input words guarantees k distinct neighbors of every observed word
+      of the specified weight.
+  - source: Exact degree of a joint-type row
+    lean: BernoulliJointType.card_candidates
+    module: SolvedProblems.BernoulliTypePath
+    status: proved
+    note: The neighborhood size is the product of two binomial coefficients for positions inside and
+      outside the observed support.

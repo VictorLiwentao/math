@@ -352,3 +352,4 @@ public import SolvedProblems.UncountableClassesNoBorelHypergraph
 public import SolvedProblems.JackLaxThroughFive
 public import SolvedProblems.WedgeSubmodularity
 public import SolvedProblems.JackLaxIntegrality
+public import SolvedProblems.BernoulliTypePath
