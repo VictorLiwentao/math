@@ -441,3 +441,7 @@ Four declarations check exact conditional type counts, finite common codebooks a
 ## Zero-tail specialization of the Cherednik operator
 
 Six target declarations check zero deletion in the full polynomial operator and its action on marked power-sum inputs over every field. The independent Con-Ron replay accepted 8,136 declarations. [Configuration](jack-lax-zero-tail-specialization/comparator.json) · [Verification record](jack-lax-zero-tail-specialization/verification.json)
+
+## Strict supermultiplicativity of maximum diversity
+
+The three checked declarations construct the 45-point metric, prove its maximum diversity is 128/9, and bound the growth of its even powers by the factor (135/128)^k. The sealed comparison passed both Lean kernels, and Con-Ron replayed 16,287 declarations. [Configuration](metric-products-maximum-diversity/comparator.json) · [Verification record](metric-products-maximum-diversity/verification.json)

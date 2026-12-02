@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Maximum diversity is not multiplicative on metric products
+  description: An explicit 45-point, two-distance metric space has maximum diversity 128/9, while
+    its square with the sum metric has maximum diversity at least 640/3. The normalized maximum diversity
+    of its 2k-fold sum-metric product is at least (135/128)^k.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 51F99
+  - 05C50
+  - 94A15
+sources:
+- title: Maximum diversity is not multiplicative on metric products
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-metric-products-maximum-diversity
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7aed44da92e9456724dc53c6ed26887898d36a6e/results/metric-geometry/metric-products-maximum-diversity
+  relationship: formalizes
+status:
+  scope: The manuscript’s complete finite-metric existence theorem and quantitative exponential bound,
+    with the given 9-copy pentagon witness.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Maximum diversity is the inverse infimum of the exponential similarity energy over
+    all nonnegative probability vectors. The 45-site space is equipped with a Lean MetricSpace with
+    nonzero distances log 8 and 2 log 8. Its square and all powers use actual sum metrics. The proof
+    verifies the lower bound for arbitrary weights and calculates the correlated pentagon code’s energy.
+    The manuscript does not claim an exact value for the square’s maximum diversity. The theorem proves
+    its stated lower bound.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Strict supermultiplicativity on a finite two-distance metric space
+    lean: MetricProductDiversity.product_counterexample
+    module: SolvedProblems.MetricProductDiversity
+    status: proved
+    note: The 45-point witness has both prescribed nonzero distances, and its square strictly exceeds
+      the independent optimum. The 2k-fold normalized diversity grows at least as (135/128)^k.
+  - source: Exact one-factor maximum diversity
+    lean: MetricProductDiversity.site_diversity_exact
+    module: SolvedProblems.MetricProductDiversity
+    status: proved
+    note: The maximum diversity of the exponential-distance kernel on the 45-site space is exactly
+      128/9.
+  - source: Pentagon square code bound
+    lean: MetricProductDiversity.pair_diversity_bound
+    module: SolvedProblems.MetricProductDiversity
+    status: proved
+    note: A uniform code on five label pairs, independently spread across their copies, gives squared-space
+      diversity at least 640/3.

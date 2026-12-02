@@ -354,3 +354,4 @@ public import SolvedProblems.WedgeSubmodularity
 public import SolvedProblems.JackLaxIntegrality
 public import SolvedProblems.BernoulliTypePath
 public import SolvedProblems.JackLaxRetainedAlphabet
+public import SolvedProblems.MetricProductDiversity
