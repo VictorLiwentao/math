@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: A circle metric with disconnected Riesz minimizing exponents
+  description: Proves the manuscript’s clipped-distance construction gives a genuine metric with explicit
+    bi-Lipschitz bounds, on every bounded metric space satisfying the stated height-profile hypotheses.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CA
+  msc2020:
+  - 31C20
+  - 43A35
+sources:
+- title: A circle metric with disconnected Riesz minimizing exponents
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-disconnected-riesz-exponents
+  location: https://github.com/VictorLiwentao/solved-problems/tree/bc16904c1d2b08660202aa817baa3f41f96d4c89/results/metric-geometry/disconnected-riesz-exponents
+  relationship: formalizes
+status:
+  scope: For a positive monotone height profile on [0,D] with slope bounded by L, minimum at least
+    m, and maximum at most 2m, the new distance is min(Ld,h(d)). Its ratio to the input distance lies
+    between min(L,m/D)>0 and L.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: This is the manuscript's metric-transform step, in its stated linear-clipping form,
+    generalized from the angular metric to any bounded metric. The original and resulting metric structures
+    are explicit distinct parameters in the distance bounds. The alternating minimizing and nonminimizing
+    Riesz exponents for a single circle metric require the Fourier, integrability and energy arguments.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Clipped radial triangle inequality
+    lean: DisconnectedRieszMetric.cutoff_triangle
+    module: SolvedProblems.DisconnectedRieszMetric
+    status: proved
+    note: A scalar triangle c≤a+b remains a triangle after clipping the monotone height by the linear
+      profile.
+  - source: Two-sided radial bounds
+    lean: DisconnectedRieszMetric.cutoff_bounds
+    module: SolvedProblems.DisconnectedRieszMetric
+    status: proved
+    note: The new profile is between min(L,m/D) times the old distance and L times the old distance
+      for every s∈[0,D].
+  - source: Genuine bi-Lipschitz metric
+    lean: DisconnectedRieszMetric.cutoff_metric
+    module: SolvedProblems.DisconnectedRieszMetric
+    status: proved
+    note: For each bounded input metric and admissible height the formalization constructs an actual
+      metric structure and proves the formula and explicit comparison constants.

@@ -409,3 +409,7 @@ Four declarations identify the compiled real ordered-ring sentence with failure 
 ## Optimal weights on the three corners
 
 The comparator checks the exact three-corner energy deficit and its sharp equality case for arbitrary normalized weights. [Configuration](reuleaux-three-corner-deficit/comparator.json) · [Verification record](reuleaux-three-corner-deficit/verification.json)
+
+## The clipped metric construction
+
+The protected comparison checks the clipped triangle inequality, the explicit two-sided radial estimates, and existence of the corresponding MetricSpace structure. [Configuration](disconnected-riesz-metric/comparator.json) · [Verification record](disconnected-riesz-metric/verification.json)

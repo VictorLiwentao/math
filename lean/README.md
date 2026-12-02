@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**246 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 36 further drafts. The 330 comparator configurations check 1157 distinct declarations across 1172 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**246 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 37 further drafts. The 331 comparator configurations check 1160 distinct declarations across 1175 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 At revision `c2e757595`, both aggregate modules built and a fresh axiom audit covered all 961 distinct indexed declarations. The three-kernel checks cover 279 configurations. One was replayed in this audit and 278 matched earlier accepted results for the same sources. [Verification record](verification/2026-12-02-indexed-proofs.json)
 
@@ -41,6 +41,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [A circle metric with disconnected Riesz minimizing exponents](../results/metric-geometry/disconnected-riesz-exponents/) | [Partial](SolvedProblems/DisconnectedRieszMetric.lean) | Proves the manuscript’s clipped-distance construction gives a genuine metric with explicit bi-Lipschitz bounds, on every bounded metric space satisfying the stated height-profile hypotheses. [Statement](Statements/DisconnectedRieszMetric.lean) | The alternating minimizing and nonminimizing Riesz exponents for a single circle metric require the Fourier, integrability and energy arguments. |
 | [Deciding uniform closedness of sparse ReLU networks](../results/learning-theory/relu-closedness-decision/) | [Partial](SolvedProblems/ReluAlgebraicSample.lean) | For every finite architecture with masked edges and biases, arbitrary depth, widths and vector outputs, an explicit ordered-ring sentence holds exactly when the realizable output tables on a given finite rational or algebraically named sample fail to be closed. [Statement](Statements/ReluAlgebraicSample.lean) | The table result gives a computable reduction. A verified real-closed-field decision procedure, extracting algebraic witnesses, and the uniform-topology result on a cube are outside this package. |
 | [Metric Oja depth can rise along a geodesic from its unique center](../results/metric-geometry/oja-depth-on-geodesic-graphs/) | [Partial](SolvedProblems/OjaSixArmDiffuse.lean) | The actual degree-three Gram kernel for six uniformly sampled branch bases, its exact 216-triple expectation, a coordinatewise collapsed gap from the first hub, and reversal at the far endpoint for δ=1/100. Diffuse three-arm observations yield a uniform square-root gain and strict intermediate comparison angles. [Statement](Statements/OjaSixArmKernel.lean) | The global stochastic order for the atomless law on the compact graph and its strict comparison of minimizers remain to be verified. |
 | [Continuum-sized classes without a Borel hypergraph](../results/set-theory/uncountable-classes-no-borel-hypergraph/) | [Partial](SolvedProblems/UncountableHypergraphDiagonal.lean) | Proves the diagonal contradiction both when a cross-tag hyperedge exists and when it does not. Provides a class-size embedding for each fiber. [Statement](Statements/UncountableHypergraphDiagonal.lean) | This companion leaves construction of the uniform analytic partition table to the separate fusion and Borel transcript argument. |
@@ -336,7 +337,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 330 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 331 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
