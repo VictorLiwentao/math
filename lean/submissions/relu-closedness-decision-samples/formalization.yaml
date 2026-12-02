@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Deciding uniform closedness of sparse ReLU networks
+  description: For every finite architecture with masked edges and biases, arbitrary depth, widths
+    and vector outputs, an explicit ordered-ring sentence holds exactly when the realizable output
+    tables on a given finite rational or algebraically named sample fail to be closed.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.OC
+  - cs.LG
+  msc2020:
+  - 68T07
+  - 03C10
+sources:
+- title: Deciding uniform closedness of sparse ReLU networks
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-relu-closedness-decision
+  location: https://github.com/VictorLiwentao/solved-problems/tree/850bfa84b22cb3a7d487d262293f98f44ea998dd/results/learning-theory/relu-closedness-decision
+  relationship: formalizes
+status:
+  scope: Constructs the sentence, compiles every masked affine and ReLU operation, and proves that
+    its ordinary real semantics captures the topological closure of the range. A finite sample may
+    be empty, contain repetitions or include any finite number of outputs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Learns arbitrary real weights and biases on permitted edges. The quantified approximants
+    and the excluded limit table use the same architecture. Rational samples enter directly as literals;
+    algebraic inputs use finite rational polynomials and rational intervals certified to specify a
+    unique real root. The table result gives a computable reduction. A verified real-closed-field
+    decision procedure, extracting algebraic witnesses, and the uniform-topology result on a cube
+    are outside this package.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Algebraic sample coordinates
+    lean: ReluClosedness.Architecture.algebraic_sample_correct
+    module: SolvedProblems.ReluAlgebraicSample
+    status: proved
+    note: If each input coordinate has a valid isolating name, the closed sentence is true precisely
+      for a nonclosed range of output tables.
+  - source: Finite-sample closure criterion
+    lean: ReluClosedness.Architecture.finite_sample_nonclosed_iff
+    module: SolvedProblems.ReluAlgebraicSample
+    status: proved
+    note: Under any real variable assignment, the compiled sample formula recognizes a limit table
+      that no network parameter realizes.
+  - source: Rational sample coordinates
+    lean: ReluClosedness.Architecture.rational_sample_correct
+    module: SolvedProblems.ReluAlgebraicSample
+    status: proved
+    note: The rational-input constructor needs no name witnesses and produces a parameter-free formula.
+  - source: Sparse network compilation
+    lean: ReluClosedness.Architecture.compile_correct
+    module: SolvedProblems.ReluAlgebraicSample
+    status: proved
+    note: For all real assignments, the compiled expressions evaluate coordinatewise to the exact
+      original real network predictions.
