@@ -421,3 +421,7 @@ Three declarations give simultaneous conditional description-length lower bounds
 ## An analytic equivalence relation with continuum-sized classes and no generating Borel hypergraph
 
 The full existential statement quantifies over every Borel finite-arity edge family. The proof constructs the analytic relation, proves a Cantor-space bijection for every class, and excludes a generating family by measurable simultaneous fusion and universal well-founded Borel coding. [Configuration](uncountable-classes-no-borel-hypergraph/comparator.json) · [Verification record](uncountable-classes-no-borel-hypergraph/verification.json)
+
+## All normalized Jack–Lax eigenfunction equations through weight five
+
+Three Lean comparator targets check label exhaustiveness, the 45 normalized polynomial identities over arbitrary commutative rings, and the exact number of labels. The independent Con-Ron replay verified 4,388 declarations. [Configuration](jack-lax-integrality-through-five/comparator.json) · [Verification record](jack-lax-integrality-through-five/verification.json)
