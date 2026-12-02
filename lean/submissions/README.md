@@ -405,3 +405,7 @@ The ten target theorems compute the ordered-triple expectation and prove the dif
 ## Sparse ReLU networks on finite algebraic and rational samples
 
 Four declarations identify the compiled real ordered-ring sentence with failure of topological closedness for an arbitrary sparse architecture on a finite sample. The ordinary comparator and the isolated Lean, NanoDa and Con-Ron checks accepted the solution. The independent replay checked 11,070 declarations. [Configuration](relu-closedness-decision-samples/comparator.json) · [Verification record](relu-closedness-decision-samples/verification.json)
+
+## Optimal weights on the three corners
+
+The comparator checks the exact three-corner energy deficit and its sharp equality case for arbitrary normalized weights. [Configuration](reuleaux-three-corner-deficit/comparator.json) · [Verification record](reuleaux-three-corner-deficit/verification.json)

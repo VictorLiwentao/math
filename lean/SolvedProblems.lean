@@ -345,3 +345,4 @@ public import SolvedProblems.CoulterDoFinite
 public import SolvedProblems.UncountableHypergraphDiagonal
 public import SolvedProblems.OjaSixArmDiffuse
 public import SolvedProblems.ReluAlgebraicSample
+public import SolvedProblems.ReuleauxThreeCornerDeficit
