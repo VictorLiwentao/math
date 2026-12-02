@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Tableau sums for deformed Jucys–Murphy operators
+  description: Checks every coefficient of the tableau-sum identity at ranks zero through three, with
+    the symbolic Jack parameter α=1+b. The 53 comparisons include every matching of each of those
+    ranks and both tableaux of shape (2,1).
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05E05
+  - 05A19
+sources:
+- title: Tableau sums for deformed Jucys–Murphy operators
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-coulter-do-tableau-sums
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a215ea756a843aa9a138d87c5680a44f9dd1334/results/algebraic-combinatorics/coulter-do-tableau-sums
+  relationship: formalizes
+status:
+  scope: Exact integer coefficient lists in the indeterminate b with explicit nonzero denominator
+    tests. Computes the output-charge predecessor weights, corner interpolation, and inverse characteristic
+    coefficients of the normalized Jack vectors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The operator uses charge on the output matching, the distinguished label 2k−1 in one-based
+    indexing, and all smaller swaps. The implementation enumerates matchings by pairing the least
+    remaining label with each possible partner. The Jack table is checked for power-sum normalization,
+    monomial triangularity, orthogonality under α^length·zρ, and nonzero norms. Arbitrary ranks, the
+    concrete matching-to-Lax correspondence, and the general ordered symmetric-polynomial consequence
+    remain outside these theorems. The separate bridge from the coefficient arrays to Mathlib rational
+    functions is still being built.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Exact tableau sums through rank three
+    lean: CoulterDoFinite.tableau_sum_coefficients
+    module: SolvedProblems.CoulterDoFinite
+    status: proved
+    note: For every listed rank, partition and basis matching, the two cross-multiplied polynomials
+      have identical integer coefficients.
+  - source: Integral Jack normalization through rank three
+    lean: CoulterDoFinite.jack_normalization_orthogonality
+    module: SolvedProblems.CoulterDoFinite
+    status: proved
+    note: The power-sum coefficient, triangular conditions, nonzero norms and pairwise orthogonality
+      all hold symbolically.
+  - source: Fifteen perfect matchings in rank three
+    lean: CoulterDoFinite.rank_three_pairings
+    module: SolvedProblems.CoulterDoFinite
+    status: proved
+    note: The canonical recursive pairing enumeration on six labels has exactly fifteen entries.
+  - source: Both tableaux of the middle shape
+    lean: CoulterDoFinite.middle_tableaux
+    module: SolvedProblems.CoulterDoFinite
+    status: proved
+    note: The interpolation recursion produces two distinct branches for shape (2,1).

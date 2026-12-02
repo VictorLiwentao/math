@@ -389,3 +389,7 @@ The pinned Palomar verifier sets a limit of 1,000 lines and 100 KiB per challeng
 ## Jack Lax trace obstruction in degree three
 
 The ordinary repository comparator and an independently compiled reference both passed. Lean and NanoDa accepted the exported declarations. Con-ron verified 2,194 declarations. The receipt records the axiom dependencies of each of the seven targets. [Configuration](mickler-trace-counterexamples/comparator.json) · [Verification record](mickler-trace-counterexamples/verification.json)
+
+## Coulter–Do tableau sums through rank three
+
+All four targets passed the repository comparator and the isolated three-kernel check. Con-ron verified 1,867 declarations. The rank-three matching count uses no axioms. [Configuration](coulter-do-tableau-sums-finite/comparator.json) · [Verification record](coulter-do-tableau-sums-finite/verification.json)
