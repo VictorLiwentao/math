@@ -13,7 +13,7 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 
 ## Manuscripts scoring above 80
 
-All 20 manuscripts scoring strictly above 80 in the 307-draft catalogue have a checked main theorem. The links open the Lean proofs. The full table below records each manuscript's hypotheses, additional theorems and remaining claims.
+Of the 22 manuscripts scoring strictly above 80 in the 317-draft catalogue, 20 have a checked main theorem, 0 have a partial proof, and 2 have no indexed proof. The table lists the main results.
 
 | Score | Verified main results |
 | --- | --- |
@@ -24,6 +24,8 @@ All 20 manuscripts scoring strictly above 80 in the 307-draft catalogue have a c
 | 83 | [Shortest-interval scoring on Gaussian mixtures](SolvedProblems/FiniteGaussianIntervalScores.lean) · [Entropy of differences of log-concave integers](SolvedProblems/IntegerDifferenceMajorization.lean) · [Simplex counterexample for magnitude](SolvedProblems/ProbabilitySimplexWidthCounterexample.lean) · [Ellipsoid equality cases](SolvedProblems/MagnitudeFirstVariationClassification.lean) · [Diameter-disk selection counterexamples](SolvedProblems/DiskSelectionCounterexamples.lean) |
 | 82 | [Projective completeness of profinite group truth](SolvedProblems/ProfiniteProjectiveCompleteness.lean), with the [degree of a computable tower](SolvedProblems/ProfiniteComputableTruthDegree.lean) · [Infinite VC dimension of unit balls](SolvedProblems/PinchedHyperbolicBalls.lean) · [Sharp relative Rényi cutoff](SolvedProblems/RenyiPowerCutoff.lean) · [Triangle identification by Tukey depth](SolvedProblems/TriangleDepthIdentification.lean) · [Banach-space magnitude classification](SolvedProblems/BanachMagnitudeClassification.lean) |
 | 81 | [Shortest-interval elicitation complexity](SolvedProblems/ShortestIntervalIdentification.lean) · [Unique off-sample Tukey medians](SolvedProblems/EvenDimensionalTukeyMedians.lean) · [Wet-part bounds for random hulls](SolvedProblems/WetHullLogarithmic.lean) · [Adjacent-box magnitude counterexample](SolvedProblems/BoxMagnitudeCut.lean) |
+
+High-scoring manuscripts awaiting a main proof include [Continuum-sized classes without a Borel hypergraph](../results/set-theory/uncountable-classes-no-borel-hypergraph/) (score 83, no indexed proof) and [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) (score 82, no indexed proof).
 
 ## Original 192-draft milestone
 
