@@ -437,3 +437,7 @@ Five theorems establish the all-degree operator intertwining, augmented-monomial
 ## A simultaneous binary joint-type path with a conditional complexity bound
 
 Four declarations check exact conditional type counts, finite common codebooks and the resulting infinite word. Con-Ron verified the 9,126-declaration export. [Configuration](prescribed-bernoulli-dimension-witness-type-path/comparator.json) · [Verification record](prescribed-bernoulli-dimension-witness-type-path/verification.json)
+
+## Zero-tail specialization of the Cherednik operator
+
+Six target declarations check zero deletion in the full polynomial operator and its action on marked power-sum inputs over every field. The independent Con-Ron replay accepted 8,136 declarations. [Configuration](jack-lax-zero-tail-specialization/comparator.json) · [Verification record](jack-lax-zero-tail-specialization/verification.json)

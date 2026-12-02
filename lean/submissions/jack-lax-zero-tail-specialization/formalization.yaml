@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Integrality of Jack Lax eigenfunctions
+  description: Setting arbitrary tail coordinates to zero in the first Cherednik operator discards
+    precisely their summands on every polynomial. On a marked power times a polynomial in the retained
+    total power sums, the surviving operator equals the full specialized Nazarov–Sklyanin Lax action.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E05
+  - 81R12
+sources:
+- title: Integrality of Jack Lax eigenfunctions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lax-eigenfunction-integrality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5c6bef7abc0e5da30d44e22da6bd5b4905b98e95/results/algebraic-combinatorics/lax-eigenfunction-integrality
+  relationship: formalizes
+status:
+  scope: Every field, finite alphabet size, subset of deleted tails, marked degree, finite list of
+    power sums, and polynomial in those sums. The three Lax terms, including all derivatives, appear
+    explicitly.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The zero-tail map is an actual multivariate-polynomial algebra homomorphism. The divided
+    terms are computed using the distinguished-variable swap and a polynomial quotient, and the retained
+    power sums explicitly contain the marked variable and exactly the surviving tails. The Knop–Sahi
+    nonsymmetric Jack integrality and normalization and the all-shape eigenfunction identification
+    are outside this package.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Exact divided difference
+    lean: JackLaxMarked.divided_identity
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: The polynomial quotient multiplied by the coordinate difference equals the numerator on
+      every polynomial.
+  - source: Surviving quotients
+    lean: JackLaxMarked.zero_divided
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: Zero substitution commutes with the divided difference at each retained tail.
+  - source: The operator under deletion
+    lean: JackLaxMarked.specialize_cherednik
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: Deleted summands vanish and all other first-Cherednik summands specialize exactly.
+  - source: Retained total power sum
+    lean: JackLaxMarked.delete_power
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: Every positive-index total power sum specializes to the explicit retained-alphabet sum.
+  - source: Retained symmetric input
+    lean: JackLaxMarked.delete_power_polynomial
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: Deleting tails in an arbitrary power-sum polynomial agrees with direct substitution of the
+      retained sums.
+  - source: Retained-alphabet intertwiner
+    lean: JackLaxMarked.deleted_intertwining
+    module: SolvedProblems.JackLaxRetainedAlphabet
+    status: proved
+    note: The induced first Cherednik operator has the full Lax action on every marked power times
+      a retained power-sum polynomial.
