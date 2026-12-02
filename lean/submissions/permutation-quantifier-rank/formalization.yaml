@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: A proper permutation class without a first-order convergence law
+  description: In the full first-order language of equality and the two strict permutation orders,
+    the first-minimum event is expressible with quantifier rank two and cannot be expressed with smaller
+    rank.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03C13
+  - 05A05
+sources:
+- title: A proper permutation class without a first-order convergence law
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-permutation-limit-counterexample
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/finite-model-theory/permutation-limit-counterexample
+  relationship: formalizes
+- title: Samuel Braunfeld and Matthew Kukla
+  location: https://arxiv.org/abs/2111.06307v1
+  relationship: background
+  note: Samuel Braunfeld and Matthew Kukla (Q5.4)
+status:
+  scope: Unconditional quantifier-rank optimality, using the permutations 12 and 21 as separating
+    witnesses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Every closed formula is built from equality, the two binary orders, implication, falsity
+    and quantification. The semantics uses actual positions and values of a word. The lower bound
+    holds even when equivalence is required only on genuine permutations.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Constancy in rank one
+    lean: PermutationLimit.Logic.rank_one_constant
+    module: SolvedProblems.PermutationQuantifierRank
+    status: proved
+    note: Every sentence of rank at most one agrees on any two nonempty permutations.
+  - source: Rank and semantics
+    lean: PermutationLimit.Logic.firstMinimumSentence_spec
+    module: SolvedProblems.PermutationQuantifierRank
+    status: proved
+    note: The displayed sentence has rank two and expresses the shared minimum of the position and
+      value orders.
+  - source: Optimality on permutations
+    lean: PermutationLimit.Logic.firstMinimumSentence_minimal
+    module: SolvedProblems.PermutationQuantifierRank
+    status: proved
+    note: No closed sentence of rank below two defines the event on all permutations.

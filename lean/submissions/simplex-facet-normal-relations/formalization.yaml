@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: Cycle relations in sample-facet normals
+  description: Classifies all universal fixed-coefficient relations among oriented sample-facet normals
+    as simplicial cycles. Every noncycle is almost surely nonzero under any absolutely continuous
+    joint law. In every dimension d ≥ 2, a fixed subset of fewer than d simplex facets spans the sum
+    of the remaining normals for every sample.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.MG
+  msc2020:
+  - 62G35
+  - 52B11
+sources:
+- title: Cycle relations in sample-facet normals
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-simplex-facet-normal-relations
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/simplex-facet-normal-relations
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 27, formula (4))
+status:
+  scope: Sorted faces of an arbitrary sample in finite-dimensional real coordinates. The proper-span
+    counterexample holds pointwise, hence almost surely for every iid sample with a Lebesgue density.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Strictly increasing embeddings index faces. Each normal is an actual signed determinant
+    of the affine coordinate matrix with one coordinate omitted. The boundary coefficients are the
+    alternating oriented deletion sums. The probability law acts on the joint product of all real
+    coordinates.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Classification of universal relations
+    lean: SimplexFacetNormal.universal_iff_cycle
+    module: SolvedProblems.SimplexFacetNormalRelations
+    status: proved
+    note: A fixed real combination vanishes at every configuration precisely when its simplicial boundary
+      is zero.
+  - source: Almost-sure nonvanishing
+    lean: SimplexFacetNormal.noncycle_ae
+    module: SolvedProblems.SimplexFacetNormalRelations
+    status: proved
+    note: For any Lebesgue-absolutely-continuous joint sample law a fixed noncycle gives a nonzero
+      normal combination almost surely.
+  - source: Counterexample in every dimension
+    lean: SimplexFacetNormal.fixed_span_counterexample
+    module: SolvedProblems.SimplexFacetNormalRelations
+    status: proved
+    note: In each d ≥ 2 a fixed set of fewer than d facet indices spans the sum over the complementary
+      indices, with proper span, on every configuration of d+1 observations.

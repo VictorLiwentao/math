@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: Randomness deficiency of the best extension of a finite word
+  description: On arbitrarily long all-zero words, the unconditional a priori estimate exceeds the
+    minimum expectation deficiency by at least log₂ n minus a constant. The estimate uses the fair-coin
+    product measure and a universal lower semicomputable tree semimeasure.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.CC
+  msc2020:
+  - 03D32
+  - 68Q30
+sources:
+- title: Randomness deficiency of the best extension of a finite word
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-finite-prefix-randomness-deficiency
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/finite-prefix-randomness-deficiency
+  relationship: formalizes
+- title: Andrei Romashchenko, Alexander Shen and Marius Zimand
+  location: https://doi.org/10.1145/3510382.3510389
+  relationship: background
+  note: Andrei Romashchenko, Alexander Shen and Marius Zimand (Question 25)
+status:
+  scope: Proves the all-zero optimality assertion in the main theorem, for every expectation-bounded
+    test with a positive uniform floor, a property of universal tests.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The minimum logarithmic deficiency is expressed as the base-two logarithm of the infimum
+    of the test over extensions. The unit-mass measure on the computable all-zero branch supplies
+    an absolute lower bound on its universal tree semimeasure. Integration over the disjoint first-one
+    cylinders and divergence of the harmonic series give arbitrarily long witnesses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The all-zero lower bound on the error
+    lean: FiniteWordDeficiency.zero_word_logarithmic_gap
+    module: SolvedProblems.ZeroWordDeficiency
+    status: proved
+    note: For arbitrarily large n, the excess of max(0,n−KA(0ⁿ)) over the logarithmic minimum extension
+      test is at least log₂ n minus a fixed constant.
+  - source: Expectation budget on disjoint cylinders
+    lean: FiniteWordDeficiency.shell_budget
+    module: SolvedProblems.ZeroWordDeficiency
+    status: proved
+    note: The sum over n of the infimum over extensions of 0ⁿ times 2^(−n−1) is at most one.
+  - source: Positive universal mass along the zero path
+    lean: FiniteWordDeficiency.zero_path_mass
+    module: SolvedProblems.ZeroWordDeficiency
+    status: proved
+    note: Universality over all lower semicomputable tree semimeasures gives a positive common lower
+      bound for the masses of 0ⁿ.

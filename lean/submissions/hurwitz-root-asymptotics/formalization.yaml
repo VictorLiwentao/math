@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: The first correction to the large-genus roots of deformed monotone Hurwitz polynomials
+  description: For every permutation of two or three letters, the connected monotone Hurwitz polynomial
+    has the predicted simple roots at every genus. In degree three the two-term expansion is an exact
+    polynomial identity at every positive compatible length.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05E05
+sources:
+- title: The first correction to the large-genus roots of deformed monotone Hurwitz polynomials
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-hurwitz-root-asymptotics
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ccd7c5af43e57e7758d49febfcf4bbdc26c1ffc6/results/algebraic-combinatorics/hurwitz-root-asymptotics
+  relationship: formalizes
+- title: Xavier Coulter, Norman Do and Ellena Moskovsky
+  location: https://arxiv.org/abs/2308.04015v1
+  relationship: background
+  note: Xavier Coulter, Norman Do and Ellena Moskovsky (Conj. 3.15)
+status:
+  scope: Every two-letter and three-letter profile, with actual monotone transposition factorizations
+    and all genera. In degree three, three times the polynomial is (2ʳ−1−f)X(1+X), where f is the
+    fixed-point count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The polynomial sums X to the number of distinct larger endpoints over the actual transposition
+    words. Orbit reachability defines transitivity. In degree three, cyclic coordinates identify the
+    three transpositions with reflections, and the proof gives a common recurrence for the two possible
+    hive sizes. The two-letter model has one transposition. The exact identity includes all six permutations
+    in degree three and the all-genus conclusion includes the short three-cycle words at genus zero.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Degree-two connected polynomials
+    lean: HurwitzTwo.all_genera
+    module: SolvedProblems.HurwitzSmallProfiles
+    status: proved
+    note: For each two-letter permutation and every genus, the sum over its transitive words equals
+      X.
+  - source: The exact two-term expansion in degree three
+    lean: HurwitzThree.exact_polynomial
+    module: SolvedProblems.HurwitzSmallProfiles
+    status: proved
+    note: At every positive factorization length, three times the connected polynomial of the compatible
+      target is (2ʳ−1−f)X(1+X).
+  - source: The complete degree-three root assertion
+    lean: HurwitzThree.all_genera
+    module: SolvedProblems.HurwitzSmallProfiles
+    status: proved
+    note: For all six permutations and every genus, the polynomial factors as a positive scalar times
+      X(X+1).
+  - source: Profile dependence through the true fixed-point count
+    lean: HurwitzThree.target_fixed
+    module: SolvedProblems.HurwitzSmallProfiles
+    status: proved
+    note: The correction parameter f in the expansion equals the number of letters fixed by the target
+      permutation.
+  - source: Transpositions in cyclic coordinates
+    lean: HurwitzThree.reflection_table
+    module: SolvedProblems.HurwitzSmallProfiles
+    status: proved
+    note: The three reflection maps used for the enumeration are the three different transpositions
+      on the three-letter label set.

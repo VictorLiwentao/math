@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Two prescribed targets for rearranging relative density
+  description: The finite independent-level model has the stated exact two-mark tie probability for
+    all nonempty splits. Along every sequence of pairs with limiting interior proportion the probability
+    stays uniformly positive, and the marked outcome approximates the prescribed target with error
+    at most 1/N.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.PR
+  msc2020:
+  - 03E17
+  - 03E35
+  - 60C05
+sources:
+- title: Two prescribed targets for rearranging relative density
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-two-target-relative-density
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/two-target-relative-density
+  relationship: formalizes
+- title: Christina Brech, Jörg Brendle and Márcio Telles
+  location: https://arxiv.org/abs/2410.21102
+  relationship: background
+  note: Christina Brech, Jörg Brendle and Márcio Telles (Q56). David Valderrama (2025, Q4.5).
+status:
+  scope: The finite probabilistic ingredients for concentration near either prescribed target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'There are four outcomes per point: below level, equal level with either mark, and
+    above level. They have probabilities 1−r,r/4,r/4,r/2. Finite configurations use the product of
+    these masses; the disjoint tie configurations specify one of the two marks on each side of the
+    split and no other high coordinates. The scale is r=2^(−floor(log₂(b))). The target-error bound
+    uses the normalized lower weights after division by the largest level weight.'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Normalization of independent configuration weights
+    lean: TwoTargetTie.mass_total
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: The product masses of all length-n words sum to one.
+  - source: Nonnegativity of the finite law
+    lean: TwoTargetTie.mass_nonneg
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: Each word receives nonnegative mass when the geometric tail parameter lies in the unit interval.
+  - source: Exact tie probability
+    lean: TwoTargetTie.exact_law
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: For a and c positive the event has probability ac(r/4)²(1−r)^(a+c−2).
+  - source: Uniform finite lower bound
+    lean: TwoTargetTie.tie_lower_bound
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: At the dyadic scale for b=a+c the tie event has probability at least (a/b)(c/b)/256.
+  - source: Positive limiting probability near an interior split
+    lean: TwoTargetTie.positive_probability
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: If b grows without bound and a/b tends to an interior p, a positive constant eventually
+      bounds the tie probabilities from below.
+  - source: Target approximation on the tie
+    lean: TwoTargetTie.target_accuracy
+    module: SolvedProblems.TwoTargetTie
+    status: proved
+    note: When at most N lower normalized contributions each have weight at most N⁻², the resulting
+      conditional ratio differs from the prescribed top split by at most 1/N.

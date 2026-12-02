@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: How many different empirical Shannon entropies are there?
+  description: For every N≥2 the logarithm of the exact empirical Shannon entropy spectrum differs
+    from the logarithm of the cumulative prime-partition count by a number in [0, 8 N^(1/3) log(2N)].
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11P82
+  - 94A17
+  - 05A17
+sources:
+- title: How many different empirical Shannon entropies are there?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-empirical-entropy-spectrum
+  location: https://github.com/VictorLiwentao/solved-problems/tree/72a72c835bb669863c6f85bc4128aa1a25bc249e/results/number-theory/empirical-entropy-spectrum
+  relationship: formalizes
+- title: Bradley K. Moon and Noah A. Rosenberg
+  location: https://cs.uwaterloo.ca/journals/JIS/VOL29/Rosenberg/rosen5.html
+  relationship: background
+  note: Bradley K. Moon and Noah A. Rosenberg (unrestricted question) and Shoshana S. Elgart and Noah
+    A. Rosenberg (leading constant and fixed-group bounds, §§3–5)
+status:
+  scope: The complete unrestricted combinatorial comparison in the first assertion of Theorem 1, including
+    an explicit constant, the big-O statement and correctness of the integer entropy code.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The sample is a Mathlib partition of N into positive unordered counts. The spectrum
+    counts distinct values of the real-valued Shannon sum using natural logs. Q counts all prime partitions
+    of all weights through N, including the empty partition. The upper bound records the large parts,
+    the low-prime exponents of the remaining code, and a single prime partition of weight at most
+    N. The lower bound pads prime partitions with ones.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Effective unrestricted comparison
+    lean: EmpiricalEntropy.log_gap
+    module: SolvedProblems.EmpiricalEntropyGap
+    status: proved
+    note: For all N≥2, the logarithmic spectrum-count difference is nonnegative and at most 8 N^(1/3)
+      log(2N).
+  - source: Unrestricted comparison order
+    lean: EmpiricalEntropy.log_gap_bigO
+    module: SolvedProblems.EmpiricalEntropyGap
+    status: proved
+    note: As N tends to infinity, the logarithmic difference is O(N^(1/3) log(2N)).
+  - source: Exact integer code for Shannon entropy
+    lean: EmpiricalEntropy.entropy_eq_iff
+    module: SolvedProblems.EmpiricalEntropyGap
+    status: proved
+    note: Two partitions at the same positive sample size have equal Shannon entropies precisely when
+      the products of t^t over their parts coincide.
+  - source: Cumulative prime-partition lower bound
+    lean: EmpiricalEntropy.prime_lower
+    module: SolvedProblems.EmpiricalEntropyGap
+    status: proved
+    note: The number of unordered prime partitions of weights at most N is at most the exact entropy
+      spectrum count at positive N.
+  - source: Counting the three records
+    lean: EmpiricalEntropy.record_upper
+    module: SolvedProblems.EmpiricalEntropyGap
+    status: proved
+    note: For positive k,N with N≤k³, the spectrum is bounded by Q(N) times (N+1)^k (N²+1)^(k+1).

@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Computing microscopic weights from a singular distance matrix
+  description: For every finite metric partition with constant row distance multisets and an invertible
+    projected quotient distance matrix, the unique full weighting at all sufficiently small positive
+    scales converges to the unique class totals divided by the class sizes.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 51F99
+  - 15A18
+sources:
+- title: Computing microscopic weights from a singular distance matrix
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-microscopic-weighting-distance-test
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/microscopic-weighting-distance-test
+  relationship: formalizes
+- title: Emily Roff and Simon Willerton
+  location: https://arxiv.org/abs/2607.05349v2
+  relationship: background
+  note: Emily Roff and Simon Willerton (Examples 3.10–3.11 and Remark 3.12(2))
+status:
+  scope: Arbitrary finite nonempty classes, all signs of the real weights, and potentially singular
+    full distance matrices. Includes the two-class formula and both singular-curve examples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A dependent sum represents the disjoint union of classes. Within each target class
+    a permutation identifies the row distance multisets. The kernel condition says that a zero-mass
+    vector with constant distance image is zero, which is injectivity and hence invertibility of the
+    projected operator on the finite-dimensional zero-mass space.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem
+    lean: MicroscopicDistanceTest.microscopic_distance_test
+    module: SolvedProblems.MicroscopicDistanceTest
+    status: proved
+    note: The full similarity weighting is eventually unique and converges pointwise to the lifted
+      class totals.
+  - source: Intrinsic determination
+    lean: MicroscopicDistanceTest.unique_totals
+    module: SolvedProblems.MicroscopicDistanceTest
+    status: proved
+    note: Total mass one and equal weighted distance across all rows uniquely determine the class
+      totals from the original distance matrix.
+  - source: Uniqueness of finite-scale weighting
+    lean: MicroscopicDistanceTest.similarity_nonsingular
+    module: SolvedProblems.MicroscopicDistanceTest
+    status: proved
+    note: Every finite metric has nonsingular full similarity matrix at all sufficiently small positive
+      scales.
+  - source: Two-class formula
+    lean: MicroscopicDistanceTest.two_class_totals
+    module: SolvedProblems.MicroscopicDistanceTest
+    status: proved
+    note: For unit cross-distance the totals are (1-B)/(2-A-B) and (1-A)/(2-A-B).
+  - source: Singular curves
+    lean: MicroscopicDistanceTest.singular_curve_weights
+    module: SolvedProblems.MicroscopicDistanceTest
+    status: proved
+    note: Substituting the class sizes and within-class means gives the five- and seven-point per-point
+      weight formulas on the manuscript's two singular curves.

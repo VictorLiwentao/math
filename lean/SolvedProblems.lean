@@ -303,3 +303,13 @@ public import SolvedProblems.ProperEscapeCompletion
 public import SolvedProblems.NegativeActiveSupport
 public import SolvedProblems.LogConcaveProcessInformation
 public import SolvedProblems.MagnitudeTreeDimension
+public import SolvedProblems.EmpiricalEntropyGap
+public import SolvedProblems.SimultaneousRamseyFronts
+public import SolvedProblems.SimplexFacetNormalRelations
+public import SolvedProblems.MicroscopicDistanceTest
+public import SolvedProblems.ZeroWordDeficiency
+public import SolvedProblems.PermutationQuantifierRank
+public import SolvedProblems.HurwitzSmallProfiles
+public import SolvedProblems.TwoTargetTie
+public import SolvedProblems.MeromorphicEuclideanFinite
+public import SolvedProblems.ColoredCombEnumeration

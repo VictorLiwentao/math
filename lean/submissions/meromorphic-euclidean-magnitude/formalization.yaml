@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Meromorphic magnitude and weighting for arbitrary compact Euclidean sets
+  description: For every nonempty finite Euclidean configuration, the coefficients of its signed point-mass
+    weighting and their sum admit meromorphic continuations to the whole complex plane, analytic at
+    zero with mass one. Every weighted-sum map into a complex normed space preserves the continuation,
+    including the fixed-coordinate Sobolev realization.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 51F99
+  - 46E35
+sources:
+- title: Meromorphic magnitude and weighting for arbitrary compact Euclidean sets
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-meromorphic-euclidean-magnitude
+  location: https://github.com/VictorLiwentao/solved-problems/tree/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/meromorphic-euclidean-magnitude
+  relationship: formalizes
+- title: Heiko Gimperlein, Magnus Goffeng and Nikoletta Louca
+  location: https://arxiv.org/abs/2201.11363
+  relationship: background
+  note: Heiko Gimperlein, Magnus Goffeng and Nikoletta Louca (Section 7.2 and Theorem 7.3, following
+    Gimperlein and Goffeng (2017))
+status:
+  scope: For every nonempty finite Euclidean configuration, the coefficients of its signed point-mass
+    weighting and their sum admit meromorphic continuations to the whole complex plane, analytic at
+    zero with mass one. Every weighted-sum map into a complex normed space preserves the continuation,
+    including the fixed-coordinate Sobolev realization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: For a finite set of Euclidean sites the complex matrix entries are exp(−z dist). Subtracting
+    an anchor row and dividing by z gives an entire system whose zero-scale determinant is nonzero
+    by strict negativity of the distance form on nonzero zero-mass signed atoms. The numerator determinants
+    and common denominator are entire. On the positive real axis the scalar agrees with the repository
+    magnitude supremum over all finite signed tests on the set, and the Hilbert-valued family satisfies
+    the fixed-coordinate weighting equations.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The regularized system is invertible on the nonnegative ray
+    lean: EuclideanMeromorphic.system_det_nonzero
+    module: SolvedProblems.MeromorphicEuclideanFinite
+    status: proved
+    note: For an arbitrary injective finite Euclidean configuration and anchor, the regularized distance-kernel
+      system has nonzero determinant at every nonnegative real scale.
+  - source: Strict negativity of Euclidean distance energy
+    lean: MicroscopicWeight.strictly_negative
+    module: SolvedProblems.MeromorphicEuclideanFinite
+    status: proved
+    note: Every nonzero finitely supported real signed distribution of total mass zero has strictly
+      negative distance energy.
+  - source: Meromorphic continuation of finite signed point-mass weightings
+    lean: EuclideanMeromorphic.finite_distribution_continuation
+    module: SolvedProblems.MeromorphicEuclideanFinite
+    status: proved
+    note: For every nonempty finite configuration the site coefficients and their sum are globally
+      meromorphic, and analytic at zero where their sum equals one. At positive real scales the coefficients
+      are real and solve every exponential interpolation equation, and their sum equals the repository
+      magnitude. The weighted sum is meromorphic and analytic at zero in every normed complex vector
+      realization of the sites, including fixed-coordinate Sobolev space.

@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: A colored-comb basis for the full weighted partition poset
+  description: For every label and positive color count, the root-restricted combs equal the signed
+    enumeration of set partitions decorated with unrestricted combs. Over every field their postorder
+    classes form the claimed reduced-cohomology basis on two labels.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.AT
+  msc2020:
+  - 05E45
+  - 06A11
+sources:
+- title: A colored-comb basis for the full weighted partition poset
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-colored-comb-cohomology
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/colored-comb-cohomology
+  relationship: formalizes
+- title: Rafael S. González D’León
+  location: https://arxiv.org/abs/1408.5415
+  relationship: background
+  note: Rafael S. González D’León (Conjecture 5.11. Also Conjecture 6.3.4 of the 2014 dissertation)
+status:
+  scope: The new counting identity for arbitrary label and color counts, and the conjectured cohomology
+    basis for two labels with any positive number of colors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Normalized colored trees carry the original labelled leaves. A sign-reversing involution
+    joins two ordered blocks at a largest-color root or splits that root. Its fixed objects are the
+    single admissible trees. For two labels, Lean classifies the actual weighted-partition poset above
+    its minimum as an antichain of merge colors. Indicator cochains for the postorder merges give
+    a basis after quotienting zero-cochains by the image of the augmentation coboundary.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Root-restricted colored-comb enumeration
+    lean: ColoredComb.signed_count
+    module: SolvedProblems.ColoredCombEnumeration
+    status: proved
+    note: For all n and k+1 colors, the number of partitions of n distinct labels into an odd number
+      of comb-decorated blocks is the number of admissible full combs plus the corresponding even-block
+      count.
+  - source: The basis conjecture for any color count on two labels
+    lean: ColoredComb.Two.two_leaf_comb_basis
+    module: SolvedProblems.ColoredCombEnumeration
+    status: proved
+    note: Over every field, the reduced degree-zero cohomology of the full two-label weighted-partition
+      poset with its minimum removed has a basis indexed by exactly the admissible two-leaf trees.
+      Each basis vector is the class of its postorder merge vertex.
+  - source: The order complex on two labels
+    lean: ColoredComb.Two.vertex_le_iff
+    module: SolvedProblems.ColoredCombEnumeration
+    status: proved
+    note: Two elements of the actual two-label weighted-partition poset above its minimum are comparable
+      exactly when equal, so its order complex has no edges.
