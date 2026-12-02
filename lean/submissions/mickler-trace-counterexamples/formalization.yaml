@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: Two counterexamples to trace identities for Jack Lax eigenfunctions
+  description: At parameters (−1,4), the stated witness has zero trace in all three parent blocks
+    of the normalized Lax eigenbasis. Applying the proposed differential operator gives trace coefficients
+    1/3 at V₂V₃ and −1/3 at V₁V₄, violating its required zero-trace condition.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E05
+  - 33D52
+sources:
+- title: Two counterexamples to trace identities for Jack Lax eigenfunctions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-mickler-trace-counterexamples
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c2193e80bea42e5fb01614bf8b74817a17453107/results/algebraic-combinatorics/mickler-trace-counterexamples
+  relationship: formalizes
+status:
+  scope: The complete degree-three computation at the specified rational parameters, including the
+    Jack lines, all seven normalized eigenvectors, the input domain and the two obstructing output
+    coefficients.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Weighted power-sum monomials carry a distinguished variable. Lax entries count repeated
+    parts with multiplicity. The proof constructs the seven hatted vectors using the other addable
+    corners in each of the three partitions and checks each top normalization and eigenvalue. The
+    passage from this regular specialization to the rational-function identity, the source’s abstract
+    trace-map identification, and the separate degree-seven good-pair counterexample remain to be
+    formalized.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Triangular Jack normalization
+    lean: MicklerTraceFinite.jack_triangular
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: The three degree-three Jack lines have explicit triangular expansions in augmented monomials.
+  - source: Jack scalar product
+    lean: MicklerTraceFinite.jack_orthogonal
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: The three lines are pairwise orthogonal for the scalar product with power-sum weights 384,
+      32 and 12.
+  - source: Hatted eigenbasis
+    lean: MicklerTraceFinite.normalized_projectors
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: Each addable-corner projector has a nonzero top coefficient and the prescribed content eigenvalue.
+  - source: Degree-three source space
+    lean: MicklerTraceFinite.theta_in_domain
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: Explicit rational coordinates reconstruct the witness, with zero sum in each parent block.
+  - source: Equation (442)
+    lean: MicklerTraceFinite.differential_on_witness
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: The coefficients of the proposed operator on the witness are 1, 2/3, −1/3 and −4/3 at the
+      four stated monomials.
+  - source: Necessary trace test
+    lean: MicklerTraceFinite.forbidden_trace
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: The two output trace coefficients are exactly 1/3 and −1/3.
+  - source: Failure of the zero-trace condition
+    lean: MicklerTraceFinite.proposed_operator_fails
+    module: SolvedProblems.MicklerTraceFinite
+    status: proved
+    note: The proposed degree-three operator fails the zero-trace requirement on its stated source
+      space at the specialization.

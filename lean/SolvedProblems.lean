@@ -340,3 +340,4 @@ public import SolvedProblems.HermitianSchattenScale
 public import SolvedProblems.HomCountsAtDepth29
 public import SolvedProblems.SettlingScheduledEmbedding
 public import SolvedProblems.QuarticAggregationBall
+public import SolvedProblems.MicklerTraceFinite

@@ -385,3 +385,7 @@ The pinned Palomar verifier sets a limit of 1,000 lines and 100 KiB per challeng
 | [shortest-path-homomorphisms](shortest-path-homomorphisms/comparator.json) | 2,198 | 100,913 |
 | [three-gaps-in-graph-limit-laws](three-gaps-in-graph-limit-laws/comparator.json) | 1,287 | 55,858 |
 | [type-d-interlacing](type-d-interlacing/comparator.json) | 1,914 | 99,594 |
+
+## Jack Lax trace obstruction in degree three
+
+The ordinary repository comparator and an independently compiled reference both passed. Lean and NanoDa accepted the exported declarations. Con-ron verified 2,194 declarations. The receipt records the axiom dependencies of each of the seven targets. [Configuration](mickler-trace-counterexamples/comparator.json) · [Verification record](mickler-trace-counterexamples/verification.json)
