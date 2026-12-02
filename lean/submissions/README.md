@@ -417,3 +417,7 @@ The protected comparison checks the clipped triangle inequality, the explicit tw
 ## Incompressible paths through binary block lists
 
 Three declarations give simultaneous conditional description-length lower bounds along a single infinite path. The independent Con-Ron replay verified 7,565 declarations. [Configuration](prescribed-bernoulli-dimension-witness-blocks/comparator.json) · [Verification record](prescribed-bernoulli-dimension-witness-blocks/verification.json)
+
+## An analytic equivalence relation with continuum-sized classes and no generating Borel hypergraph
+
+The full existential statement quantifies over every Borel finite-arity edge family. The proof constructs the analytic relation, proves a Cantor-space bijection for every class, and excludes a generating family by measurable simultaneous fusion and universal well-founded Borel coding. [Configuration](uncountable-classes-no-borel-hypergraph/comparator.json) · [Verification record](uncountable-classes-no-borel-hypergraph/verification.json)

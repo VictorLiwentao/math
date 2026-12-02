@@ -348,3 +348,4 @@ public import SolvedProblems.ReluAlgebraicSample
 public import SolvedProblems.ReuleauxThreeCornerDeficit
 public import SolvedProblems.DisconnectedRieszMetric
 public import SolvedProblems.BernoulliBlockAvoidance
+public import SolvedProblems.UncountableClassesNoBorelHypergraph
