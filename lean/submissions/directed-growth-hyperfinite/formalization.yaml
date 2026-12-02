@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Linear directed growth with nonhyperfinite connectedness
+  description: Every bounded-degree simple Borel graph on a standard Borel space embeds as the connectedness
+    relation on a Borel section of a source-free, sink-free directed Borel graph. Both directed ball
+    bounds and degree bounds have the manuscript's constants. Hyperfiniteness pulls back to the section.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E15
+  - 05C20
+sources:
+- title: Linear directed growth with nonhyperfinite connectedness
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-directed-growth-hyperfinite
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/directed-growth-hyperfinite
+  relationship: formalizes
+- title: Wei Dai
+  location: https://arxiv.org/abs/2507.03972
+  relationship: background
+  note: Wei Dai (Problem 44)
+status:
+  scope: Full boxed directed graph construction theorem and the preservation of failure of hyperfiniteness
+    from the input graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The directed balls are the vertices reachable with at most r arrows, in each direction
+    independently. All degree and ball upper bounds give actual finite covering sets. The section
+    is a measurable embedding, and the proof gives both directions of the equivalence of undirected
+    connectedness, under the original Borel, simple, and degree hypotheses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Linear-growth Borel lift
+    lean: DirectedGrowthSection.directed_section
+    module: SolvedProblems.DirectedGrowthSection
+    status: proved
+    note: The Borel lift has the prescribed degree bounds, no sources or sinks, both linear ball bounds,
+      and exactly recovers input connectedness on a Borel section.
+  - source: Hyperfiniteness restricts to the section
+    lean: DirectedGrowthSection.hyperfinite_section
+    module: SolvedProblems.DirectedGrowthSection
+    status: proved
+    note: A hyperfinite connectedness relation would induce an increasing Borel exhaustion by finite
+      equivalence relations on any injectively embedded section.

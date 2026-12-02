@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: The three-corner transition on the Reuleaux triangle
+  description: For every positive distance exponent below the exact stated threshold, the uniform
+    three-corner law on the unit Reuleaux triangle fails to maximize energy. An explicit four-point
+    probability on the actual triangle has strictly greater energy.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CA
+  msc2020:
+  - 31A15
+  - 52A10
+sources:
+- title: The three-corner transition on the Reuleaux triangle
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-reuleaux-equilibrium-transition
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/reuleaux-equilibrium-transition
+  relationship: formalizes
+- title: Ryan Matzke
+  location: https://arxiv.org/abs/2504.04845
+  relationship: background
+  note: Ryan Matzke (UP24 Question 3.1, recorded in 2025)
+status:
+  scope: The full subcritical interval, all probability competitors permitted, both measures realized
+    as Borel measures on the complex plane. Also gives the exact energy of every mixture of the corner
+    law and arc-midpoint atom.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The triangle is the intersection of the unit disks about zero and the unit complex
+    numbers of arguments plus and minus pi/6. Its arc midpoint is 1. The energy is the iterated distance-power
+    integral, and the threshold is log 2 / log(2 cos(pi/12)).
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Subcritical nonoptimality
+    lean: ReuleauxEquilibrium.subcritical_competitor
+    module: SolvedProblems.ReuleauxCornerCompetitor
+    status: proved
+    note: Produces a probability measure assigning zero mass to the exterior and strictly beating
+      the corner law for every 0<t<t0.
+  - source: Corner-to-midpoint perturbation
+    lean: ReuleauxEquilibrium.energy_formula
+    module: SolvedProblems.ReuleauxCornerCompetitor
+    status: proved
+    note: Computes the actual double integral of every probability mixture, including the unperturbed
+      uniform corner law.

@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: A colored-comb basis for the full weighted partition poset
+  description: For all n+2 labels and any coefficient field, the root restriction with one color gives
+    the empty family and this is a basis for the degree-n reduced cohomology of the weighted partition
+    poset above its bottom.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.AT
+  msc2020:
+  - 05E45
+  - 06A11
+sources:
+- title: A colored-comb basis for the full weighted partition poset
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-colored-comb-cohomology
+  location: https://github.com/VictorLiwentao/solved-problems/tree/6e0f579a5ba544674675974e522c15531034025f/results/algebraic-combinatorics/colored-comb-cohomology
+  relationship: formalizes
+- title: Rafael S. González D’León
+  location: https://arxiv.org/abs/1408.5415
+  relationship: background
+  note: Rafael S. González D’León (Conjecture 5.11. Also Conjecture 6.3.4 of the 2014 dissertation)
+status:
+  scope: The claimed basis for one color and every n≥2 labels, with vanishing computed directly from
+    simplicial coboundaries.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Simplices are strict chains of the actual weighted-partition poset with its minimum
+    removed. The coboundary is the standard alternating sum of face restrictions, including augmentation.
+    Longer simplices are absent, and every top cochain is a coboundary; the quotient hence computes
+    top reduced cohomology over each field.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: The one-color basis for all label counts
+    lean: ColoredComb.OneColor.one_color_basis
+    module: SolvedProblems.ColoredCombOneColor
+    status: proved
+    note: The empty family of admissible colored combs indexes a basis of the actual top reduced cohomology.
+  - source: Vanishing of top reduced cohomology
+    lean: ColoredComb.OneColor.cohomology_vanishes
+    module: SolvedProblems.ColoredCombOneColor
+    status: proved
+    note: The quotient by simplicial coboundaries has one element.
+  - source: Dimension bound
+    lean: ColoredComb.OneColor.no_higher_simplex
+    module: SolvedProblems.ColoredCombOneColor
+    status: proved
+    note: There are no strict chains of n+2 vertices after the bottom has been removed on n+2 labels.
+  - source: Explicit top coboundary surjectivity
+    lean: ColoredComb.OneColor.coboundary_onto
+    module: SolvedProblems.ColoredCombOneColor
+    status: proved
+    note: Each top cochain is the alternating simplicial coboundary of a cochain supported on last
+      faces.

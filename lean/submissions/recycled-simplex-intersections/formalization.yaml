@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: When a fourth sample triangle retains a unique intersection
+  description: Eight iid standard Gaussian observations in three dimensions have positive probability
+    of forming four distinct nondegenerate triangles such that the first three meet at one off-sample
+    point contained in the fourth. In Nagy's proposed seven-point pattern the four triangles almost
+    surely have empty intersection under every jointly absolutely continuous sample law.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62H11
+  - 60D05
+sources:
+- title: When a fourth sample triangle retains a unique intersection
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-recycled-simplex-intersections
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/recycled-simplex-intersections
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 26, overlapping data groups)
+status:
+  scope: Both conclusions of the manuscript's displayed theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: A sample is an array of real coordinates. Closed triangles use nonnegative barycentric
+    coordinates, the Gaussian measure is the product of 24 standard normal coordinates, and the positive-probability
+    event contains an open set. Both incidence patterns are fixed exactly as in the source.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Displayed theorem, Gaussian construction
+    lean: RecycledSimplex.gaussian_retention
+    module: SolvedProblems.RecycledSimplexIntersections
+    status: proved
+    note: The interior of the specified four-triangle retention event has strictly positive iid Gaussian
+      measure.
+  - source: Displayed theorem, Nagy's four triples
+    lean: RecycledSimplex.seven_point_empty
+    module: SolvedProblems.RecycledSimplexIntersections
+    status: proved
+    note: Groups 123, 145, 267 and 347 have no common point almost surely for every seven-point law
+      absolutely continuous with respect to Lebesgue measure.

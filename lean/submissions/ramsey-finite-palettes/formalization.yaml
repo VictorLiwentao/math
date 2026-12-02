@@ -1,0 +1,85 @@
+version: v0.4
+project:
+  name: The number of colors matters for Ramsey finiteness on a fixed set
+  description: Finite two-sorted incidence structures amalgamate freely over closed common bases with
+    the line intersection bound preserved. Each mixed set has at least two allowed colors, and all
+    mixed choices extend simultaneously. The monochromatic-pair property yields the same palette for
+    one- and two-term Boolean sums.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E25
+  - 05D10
+  - 03C50
+sources:
+- title: The number of colors matters for Ramsey finiteness on a fixed set
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-ramsey-finite-palettes
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5d53765401c9ed1f80fbd689660949ce29089e45/results/set-theory/ramsey-finite-palettes
+  relationship: formalizes
+- title: Joshua Brot, Mengyang Cao and David Fernández-Bretón
+  location: https://arxiv.org/abs/1910.11025
+  relationship: background
+  note: Joshua Brot, Mengyang Cao and David Fernández-Bretón (Q5.1(5) in v1, Q5.1(4) in the final
+    version).
+status:
+  scope: The free-amalgamation construction and positive passage from Ramsey pairs to Boolean symmetric
+    differences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Finite point and line carriers have their common names identified along their intersection.
+    Glued incidence is exactly the union of the two original incidences. Closedness separately enforces
+    shared points of two distinct old lines and old sets of more than r points on a new line. Old
+    colorings and incidence agree on the base. The two-term conclusion uses an infinite family of
+    finite sets and symmetric differences of distinct members.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Free amalgamation on finite incidence structures
+    lean: PaletteRamsey.free_amalgamation
+    module: SolvedProblems.PaletteRamseyFinite
+    status: proved
+    note: The glued structure restricts correctly to both finite sides, preserves closedness and the
+      r-point line-intersection bound, and extends both compatible colorings.
+  - source: Two available mixed colors
+    lean: PaletteRamsey.two_choices
+    module: SolvedProblems.PaletteRamseyFinite
+    status: proved
+    note: Each mixed set admits two distinct colors permitted by every incident line.
+  - source: Simultaneous independent mixed choices
+    lean: PaletteRamsey.extend_colors
+    module: SolvedProblems.PaletteRamseyFinite
+    status: proved
+    note: Any assignment of permitted colors on mixed r-sets extends both original colorings.
+  - source: Boolean one- and two-term homogeneous families
+    lean: PaletteRamsey.pairs_to_two_summands
+    module: SolvedProblems.PaletteRamseyFinite
+    status: proved
+    note: An infinite monochromatic-pair witness gives an infinite family whose members and distinct
+      pairwise symmetric differences all share one color, for the identical palette.

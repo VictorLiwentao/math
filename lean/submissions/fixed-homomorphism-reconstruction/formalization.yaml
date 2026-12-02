@@ -1,0 +1,125 @@
+version: v0.4
+project:
+  name: Eleven fixed graph counts with NP-complete realizability
+  description: For the manuscript’s eleven concrete uncoloured patterns, a finite graph realizes the
+    prescribed quadratic input if and only if there are natural numbers x and y satisfying ax²+by=c.
+    Every projection of the family has an exact finite-table characterization and a certificate with
+    at most k(⌊log₂(M+1)⌋+1) rows, every multiplicity and coordinate at most M. The patterns are connected
+    and have at most 84 vertices.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.DM
+  - math.CO
+  msc2020:
+  - 05C60
+  - 68Q17
+sources:
+- title: Eleven fixed graph counts with NP-complete realizability
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-fixed-homomorphism-reconstruction
+  location: https://github.com/VictorLiwentao/solved-problems/tree/794b21186681dc8c58eea86d5f3e121f0d1204d7/results/finite-model-theory/fixed-homomorphism-reconstruction
+  relationship: formalizes
+- title: Jan Böker, Louis Härtel, Nina Runde, Tim Seppelt and Christoph Standke
+  location: https://arxiv.org/abs/2310.09009v1
+  relationship: background
+  note: Jan Böker, Louis Härtel, Nina Runde, Tim Seppelt and Christoph Standke (§7, NP-completeness
+    for a class of constraint graphs)
+status:
+  scope: Exact graph-count spectrum, quantitative binary certificate for all projected inputs, both
+    directions of the explicit Manders–Adleman reduction, rigidity of the concrete marker, connectedness
+    and size of all eleven patterns.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The marker has the manuscript’s thirteen adjacency rows, an additional universal vertex,
+    and its six marked positions. A checked 188-node search tree eliminates incompatible images by
+    adjacency and covers every remaining branch, with a soundness theorem and a kernel-computed certificate.
+    Arbitrary hosts and all uncoloured graph homomorphisms are quantified. An explicit graph construction
+    realizes each natural-number table in the converse. The minimum-support argument distinguishes
+    subset sums, clips individual entries and converts multiplicities back into graph copies. Projecting
+    or repeating coordinates is supported.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Moment characterization for a rigid marker
+    lean: HomCounts.spectrum
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: For any triangle-covered connected rigid finite marker with separated marked positions,
+      a common finite host exists exactly for the finite sums of the specified nonconstant monomials.
+  - source: Exact count spectrum for the fixed patterns
+    lean: HomCounts.Quadratic.fixed_spectrum
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: The concrete fourteen-vertex marker gives an exact finite row-table characterization for
+      every list of selected patterns.
+  - source: Quadratic-equation reduction
+    lean: HomCounts.Quadratic.quadratic_reduction
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: All eleven target counts are realized by one finite simple graph exactly when ax²+by=c has
+      a nonnegative integer solution.
+  - source: Bounded certificates for all projections
+    lean: HomCounts.Quadratic.short_certificate
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: A finite host exists exactly when a table of at most k(⌊log₂(M+1)⌋+1) rows with multiplicities
+      and coordinates at most M reconstructs the specified counts.
+  - source: Rigidity of the concrete marker
+    lean: HomCounts.Marker.rigid
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: Every endomorphism of the fourteen-vertex marker is the identity.
+  - source: Connectedness of the patterns
+    lean: HomCounts.Quadratic.pattern_connected
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: Each of the eleven concrete uncoloured input patterns is connected.
+  - source: Pattern size bound
+    lean: HomCounts.Quadratic.pattern_size
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: Each of the eleven concrete input patterns has at most 84 vertices.
+  - source: Symmetry of the marker
+    lean: HomCounts.Marker.relation_symm
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: The adjacency relation on the concrete marker is symmetric.
+  - source: Simplicity of the marker
+    lean: HomCounts.Marker.relation_irrefl
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: No vertex of the concrete marker has a loop.
+  - source: Symmetry of the block construction
+    lean: HomCounts.link_symm
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: The intra-block edges and inter-block bridges define a symmetric relation.
+  - source: Simplicity of the block construction
+    lean: HomCounts.link_irrefl
+    module: SolvedProblems.FixedHomomorphismCounts
+    status: proved
+    note: The intra-block edges and inter-block bridges exclude loops.

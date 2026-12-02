@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: The sharp separation exponent for smooth neural set encoders
+  description: For every positive size limit N, Gaussian sum features with uniform directions and
+    independent uniform bias obey the claimed lower Lᵖ estimate with exponent N for all bounded padded
+    multisets and every p ≥ 1. One fixed finite direction and bias bank attains the same bound.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.LG
+  - math.FA
+  msc2020:
+  - 68T07
+  - 41A05
+sources:
+- title: The sharp separation exponent for smooth neural set encoders
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-smooth-multiset-exponent
+  location: https://github.com/VictorLiwentao/solved-problems/tree/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/smooth-multiset-exponent
+  relationship: formalizes
+- title: Yair Davidson and Nadav Dym
+  location: https://arxiv.org/abs/2406.06984
+  relationship: background
+  note: Yair Davidson and Nadav Dym (Theorem 3.3 and Section 7, ICLR 2025)
+status:
+  scope: All bias intervals of positive length, finite positive input dimensions, bounded input sets,
+    repetitions, the empty multiset and unequal sizes are covered. A stronger random theorem allows
+    every full-support directional probability. The matching cost is the minimum sum of Euclidean
+    distances after padding both arrays to size N with a bounded blank.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proved feature is exactly the sum of exp(−(a·x−b)²) over the original unpadded
+    inputs. The random law uses normalized angular Haar measure and independent normalized Lebesgue
+    measure on the given interval. The lower-bound constant is independent of input cardinalities,
+    locations, and p. A bounded blank is used only to define the matching distance. An independent
+    sign-polynomial argument gives the one-dimensional moment matching theorem even at collisions.
+    The package verifies the Gaussian case of the estimate following Davidson and Dym, Theorem 3.3,
+    https://arxiv.org/abs/2406.06984
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Random Gaussian moment estimate
+    lean: SmoothMultiset.gaussian_uniform
+    module: SolvedProblems.GaussianMultisetSeparation
+    status: proved
+    note: The true Lᵖ norm of the random Gaussian sum difference is bounded below by a positive constant
+      times the Nth power of matching cost, for sphere-uniform directions and independent uniform
+      bias.
+  - source: Full-support laws
+    lean: SmoothMultiset.gaussian_random
+    module: SolvedProblems.GaussianMultisetSeparation
+    status: proved
+    note: The same random estimate holds for every full-support probability on the unit sphere.
+  - source: Finite deterministic bank
+    lean: SmoothMultiset.gaussian_finite
+    module: SolvedProblems.GaussianMultisetSeparation
+    status: proved
+    note: One fixed finite bank contains a Gaussian feature separating each admissible pair to the
+      Nth power of its matching cost.
+  - source: Power sums control matched locations
+    lean: SmoothMultiset.matched_moment_bound
+    module: SolvedProblems.GaussianMultisetSeparation
+    status: proved
+    note: On any bounded real interval, the first N power-sum differences bound the Nth power of the
+      distance of every pair in one simultaneous permutation.
+  - source: Gaussian interpolation
+    lean: SmoothMultiset.gaussian_reproduces
+    module: SolvedProblems.GaussianMultisetSeparation
+    status: proved
+    note: Every specified power function on at most k+1 distinct nodes in a bounded interval is reproduced
+      by k+1 shifted Gaussian features with uniformly bounded coefficients.

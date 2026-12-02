@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: Computing microscopic weights from a singular distance matrix
+  description: For every finite metric, the general signed permutation-moment decision procedure computes
+    whether the actual weighting has a finite limit and, if so, determines every microscopic weight.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  msc2020:
+  - 51F99
+  - 15A18
+sources:
+- title: Computing microscopic weights from a singular distance matrix
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-microscopic-weighting-distance-test
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/microscopic-weighting-distance-test
+  relationship: formalizes
+- title: Emily Roff and Simon Willerton
+  location: https://arxiv.org/abs/2607.05349v2
+  relationship: background
+  note: Emily Roff and Simon Willerton (Examples 3.10–3.11 and Remark 3.12(2))
+status:
+  scope: No symmetry or projected-distance invertibility assumption. The denominator has a nonzero
+    moment before N!, including when permutation costs have ties.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The costs sum distances along permutation columns, with the j-th term omitted for numerator
+    j. The proof identifies both full determinant and Cramer numerators as exponential sums and derives
+    the two directions using their Taylor coefficients.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Nonsymmetric finite decision procedure
+    lean: MicroscopicMomentDecision.finite_moment_decision
+    module: SolvedProblems.MicroscopicMomentDecision
+    status: proved
+    note: The full similarity inverse applied to ones tends to a candidate vector if and only if every
+      lower numerator moment vanishes and the order-r numerator–denominator ratios equal its entries.

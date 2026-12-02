@@ -313,3 +313,15 @@ public import SolvedProblems.HurwitzSmallProfiles
 public import SolvedProblems.TwoTargetTie
 public import SolvedProblems.MeromorphicEuclideanFinite
 public import SolvedProblems.ColoredCombEnumeration
+public import SolvedProblems.RecycledSimplexIntersections
+public import SolvedProblems.DirectedGrowthSection
+public import SolvedProblems.DirectionalQuantileHullNecessity
+public import SolvedProblems.ColoredCombOneColor
+public import SolvedProblems.MicroscopicMomentDecision
+public import SolvedProblems.ReuleauxCornerCompetitor
+public import SolvedProblems.FixedHomomorphismCounts
+public import SolvedProblems.GaussianMultisetSeparation
+public import SolvedProblems.QuarticAggregationVirial
+public import SolvedProblems.RieszLogarithmicAnnulus
+public import SolvedProblems.PaletteRamseyFinite
+public import SolvedProblems.SchattenEdgeMonotonicity

@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Annular ground states throughout the quartic aggregation transition
+  description: Every global minimizer of the true quartic aggregation energy on Euclidean space has
+    finite energy, satisfies the pair-distance moment identity, and is atomless for nonpositive repulsive
+    exponent.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - math.PR
+  msc2020:
+  - 49K20
+  - 31B05
+  - 35Q92
+sources:
+- title: Annular ground states throughout the quartic aggregation transition
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-quartic-aggregation-annulus
+  location: https://github.com/VictorLiwentao/solved-problems/tree/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/quartic-aggregation-annulus
+  relationship: formalizes
+- title: Steven Damelin and Ruiwen Shu
+  location: https://arxiv.org/abs/2510.11662v1
+  relationship: background
+  note: Steven Damelin and Ruiwen Shu (Section 1.1)
+status:
+  scope: For d≥2 and −d<b<4, the fourth moment of the distance between two independent samples equals
+    the b-th moment. At b=0 the fourth moment equals one. For −d<b≤0, every single point has mass
+    zero. The attractive and repulsive terms are proved integrable before the equality is derived.
+    The proof constructs a finite uniform-ball competitor and differentiates the original interaction
+    energy along spatial dilations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The measure ranges over all Borel probabilities on Euclidean d-space and is globally
+    minimizing against every competing probability. The energy integrates the original kernel shifted
+    by its scalar minimum, with the correct infinite cost at zero in the singular range. The proved
+    parameter range contains the entire conjectured transition interval.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Finite energy of global minimizers
+    lean: QuarticAggregation.minimizer_finite_energy
+    module: SolvedProblems.QuarticAggregationVirial
+    status: proved
+    note: In the original range −d<b<4, every global minimizer has finite pair energy, as shown by
+      comparison with the uniform unit ball. The normalized-cost finiteness lemma only needs b>−d.
+  - source: Fourth and repulsive pair moments
+    lean: QuarticAggregation.minimizer_pair_moment_identity
+    module: SolvedProblems.QuarticAggregationVirial
+    status: proved
+    note: For −d<b<4, a minimizing probability satisfies the exact fourth-to-b-th pair moment identity,
+      including b=0.
+  - source: No atoms under logarithmic or inverse-power repulsion
+    lean: QuarticAggregation.singular_minimizer_atomless
+    module: SolvedProblems.QuarticAggregationVirial
+    status: proved
+    note: For −d<b≤0, a minimizing probability assigns zero mass to every singleton.

@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: A directional quantile criterion for random-hull concentration
+  description: For centrally symmetric, absolutely continuous Euclidean probability laws with exact
+    upper-tail quantiles, concentration of the iid convex hull around the quantile body forces the
+    ratio q_u(a/n)/q_u(b/n) to converge uniformly to one for every 0<a<b.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 60D05
+  - 62G30
+sources:
+- title: A directional quantile criterion for random-hull concentration
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-directional-quantiles-random-hulls
+  location: https://github.com/VictorLiwentao/solved-problems/tree/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/directional-quantiles-random-hulls
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 9, extending the multivariate Gnedenko law)
+status:
+  scope: The implication from assertion (1) to assertion (2) in the main theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Uses the actual finite iid product law, the convex hull of its observations, origin-centered
+    dilations, the intersection of directional quantile halfspaces, and the exact marginal CDF identity
+    defining each upper-tail quantile. The proof uses only absolute continuity and central symmetry
+    once these quantiles are supplied. The conclusion states uniform convergence in explicit epsilon
+    form.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Main theorem, (1) implies (2)
+    lean: DirectionalQuantileHull.quantile_ratio_necessary
+    module: SolvedProblems.DirectionalQuantileHullNecessity
+    status: proved
+    note: Two-sided dilation concentration forces uniform convergence of each pair of directional
+      quantile ratios to one.
