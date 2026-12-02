@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: The canonical identification integral can reward a false forecast
+  description: An explicit strictly elicitable diffeomorphism on a two-dimensional convex set of three-outcome
+    laws satisfies condition (12) of Frongillo and Kash. Its canonical field has report Jacobian minus
+    the identity at truth, yet two paths give different integrals and a straight-path score strictly
+    rewards a false report.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - stat.TH
+  - cs.LG
+  msc2020:
+  - 62C05
+  - 91B06
+sources:
+- title: The canonical identification integral can reward a false forecast
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-canonical-identification-integral
+  location: https://github.com/VictorLiwentao/solved-problems/tree/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/canonical-identification-integral
+  relationship: formalizes
+- title: Rafael Frongillo and Ian A. Kash
+  location: https://proceedings.mlr.press/v40/Frongillo15.html
+  relationship: background
+  note: Rafael Frongillo and Ian A. Kash (Conjecture 19)
+status:
+  scope: The necessary direction of Conjecture 19 as explicitly stated, the path-dependence and straight-segment
+    interpretations of formula (13), and the correction using the differential of the inverse coordinate
+    map.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The source states “Let Γ satisfy condition (12)” and refers to formula (13). Lean
+    verifies smoothness, the two-dimensional affine hulls, and intersections with zero-dimensional
+    affine subspaces for the level sets. The original probabilities weight an outcome score and an
+    outcome field built from the Fréchet derivative. Starting at zero, the straight score is strictly
+    larger for (63/256,1/4) than for the truth (1/4,1/4) at law (3/16,1/4). Proposition 18, unlike
+    the wording of Conjecture 19, also prints a rank n−k hypothesis. Lean verifies the derivative
+    has rank two at these reports. Original source, condition (12), Proposition 18, and Conjecture
+    19: https://proceedings.mlr.press/v40/Frongillo15.pdf#page=10'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Failure of the necessity claim in Conjecture 19
+    lean: CanonicalForecast.counterexample
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: The explicit forecast is strictly elicited by a squared-distance score, has singleton fibers
+      and normalized expected-field Jacobian, and the expected straight-path candidate strictly prefers
+      a specified legal false report to the truth.
+  - source: The geometric hypotheses in the source
+    lean: CanonicalForecast.condition_twelve
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: The forecast is smooth near the law domain. The affine spans of the law and report sets
+      have dimension two, and every fiber is the intersection of the law set with a zero-dimensional
+      affine subspace.
+  - source: Three-outcome probabilities
+    lean: CanonicalForecast.probability
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: Every point of the specified distribution domain gives three nonnegative masses summing
+      to one.
+  - source: Incompatible canonical integrals on a rectangle
+    lean: CanonicalForecast.path_dependence
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: The two rectilinear paths from (0,0) to (1/8,1/4) have unequal expected integrals of the
+      canonical identification field at the same three-outcome law.
+  - source: Identification at the unique truthful report
+    lean: CanonicalForecast.identifies
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: At all allowed reports and all allowed laws, the expected identification vector vanishes
+      exactly at the truthful forecast.
+  - source: The missing inverse-map metric factor
+    lean: CanonicalForecast.corrected_derivative
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: For every tangent vector, the derivative of the expected quadratic score is twice the dot
+      product of the inverse differential applied to the tangent vector and to the canonical field.
+  - source: The separate rank issue in Proposition 18
+    lean: CanonicalForecast.jacobian_rank
+    module: SolvedProblems.CanonicalIdentificationIntegral
+    status: proved
+    note: The forecast derivative in the two-dimensional probability coordinates has rank two at every
+      inverse report.

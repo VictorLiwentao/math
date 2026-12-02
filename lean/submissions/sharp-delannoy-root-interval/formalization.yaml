@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: The sharp root interval for the Delannoy transformation
+  description: The Delannoy transformation preserves real-rootedness on every input with roots in
+    [−C,0] precisely for 0 ≤ C ≤ 1 + √2.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.CA
+  msc2020:
+  - 05A15
+  - 26C10
+sources:
+- title: The sharp root interval for the Delannoy transformation
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-sharp-delannoy-root-interval
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/algebraic-combinatorics/sharp-delannoy-root-interval
+  relationship: formalizes
+- title: Jianxi Mao and Lijie Wang
+  location: https://arxiv.org/abs/2607.01572
+  relationship: background
+  note: Jianxi Mao and Lijie Wang (Section 4, question following the cubic counterexample)
+status:
+  scope: Every real polynomial and every nonnegative interval radius. At each larger radius, all sufficiently
+    high powers of the linear factor give counterexamples. Below the threshold every positive-degree
+    image has simple negative roots.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The triangle coefficients count literal east, north and diagonal lattice paths to (n−k,k).
+    The interior proof finds alternating signs on a circle and the endpoint follows by a limit. Sharpness
+    uses the monotonicity of the modulus of a real-rooted polynomial on a vertical ray and explicit
+    scaling limits of transformed powers. This gives the eventual binomial counterexamples by a different
+    argument from the manuscript’s real-root count.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Sharp interval for Delannoy preservation
+    lean: SharpDelannoy.preservation_iff
+    module: SolvedProblems.SharpDelannoyInterval
+    status: proved
+    note: For each nonnegative C, every real polynomial that splits with roots in [−C,0] has a splitting
+      Delannoy image exactly when C ≤ 1 + √2.
+  - source: Simple negative roots in the strict interior
+    lean: SharpDelannoy.strict_polynomial
+    module: SolvedProblems.SharpDelannoyInterval
+    status: proved
+    note: For every positive-degree input whose roots lie in a strictly smaller interval, the transformed
+      polynomial factors with its original leading coefficient and pairwise distinct, strictly negative
+      real roots.
+  - source: Sharpness for powers of one linear factor
+    lean: SharpDelannoy.eventually_nonreal
+    module: SolvedProblems.SharpDelannoyInterval
+    status: proved
+    note: For each c > 1 + √2 the Delannoy transform of (X+c)ⁿ fails to split over the reals for every
+      sufficiently large n.
+  - source: Lattice-path coefficients
+    lean: SharpDelannoy.count_coeff
+    module: SolvedProblems.SharpDelannoyInterval
+    status: proved
+    note: The kth coefficient of row n is the number of east, north and diagonal paths in grade n
+      with vertical coordinate k.
+  - source: Delannoy lattice endpoints
+    lean: SharpDelannoy.pathCount_exact
+    module: SolvedProblems.SharpDelannoyInterval
+    status: proved
+    note: For k ≤ n the words counted in matrix position (n,k) are precisely the paths ending at (n−k,k).

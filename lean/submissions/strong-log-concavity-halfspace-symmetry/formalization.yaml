@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Halfspace symmetry does not imply central symmetry under strong log-concavity
+  description: For every dimension d ≥ 2 and order k ≥ 2, an everywhere-positive real analytic density
+    on real d-space has log-Hessian bounded above by −I/2, matches every standard Gaussian mixed moment
+    of total degree at most k, gives mass one half to every closed halfspace whose boundary passes
+    through zero, and admits no center of reflection symmetry.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 60E05
+sources:
+- title: Halfspace symmetry does not imply central symmetry under strong log-concavity
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-strong-log-concavity-halfspace-symmetry
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/strong-log-concavity-halfspace-symmetry
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 5, the proposed density regularity conditions)
+status:
+  scope: The entire unconditional existence theorem, including the analytic and curvature hypotheses,
+    finiteness and equality of the actual mixed moments, equality of the angular law, and failure
+    of reflection symmetry of the Borel probability around every candidate center.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The reference measure is the product of independent scalar standard Gaussians. The
+    curvature inequality tests the second derivative of log-density in every direction against the
+    squared Euclidean length. The proof selects an odd trigonometric perturbation by finite-dimensional
+    rank-nullity, subtracts its doubled dilation to preserve every Borel cone, and checks a uniform
+    second-derivative bound before taking a positive amplitude. Its first moments force any reflection
+    center to be zero and an odd test function rules out zero. The proof uses an alternative explicit
+    family to the manuscript's spherical harmonics.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Strong log-concavity and halfspace symmetry
+    lean: AnalyticHalfspaceLaws.analytic_gaussian_counterexample
+    module: SolvedProblems.AnalyticHalfspaceSymmetry
+    status: proved
+    note: In every dimension d ≥ 2 and at every order k ≥ 2 there is a strictly positive analytic
+      probability density with log-Hessian at most −I/2, standard Gaussian moments through k, half-mass
+      central halfspaces, standard Gaussian cone probabilities and no center of symmetry.
+  - source: An analytic moment-annihilating perturbation
+    lean: AnalyticHalfspaceLaws.selected_factor
+    module: SolvedProblems.AnalyticHalfspaceSymmetry
+    status: proved
+    note: A nonzero odd real analytic factor with bounded directional derivatives annihilates every
+      mixed moment up to the prescribed coordinatewise orders and has zero weighted integral on every
+      doubling-invariant region.
+  - source: A uniform log-Hessian bound
+    lean: AnalyticHalfspaceLaws.log_curvature
+    module: SolvedProblems.AnalyticHalfspaceSymmetry
+    status: proved
+    note: A small positive perturbation amplitude keeps the analytic density strictly positive and
+      gives the desired directional upper bound for the second derivative of its logarithm.
+  - source: Exact preservation of cone masses
+    lean: AnalyticHalfspaceLaws.dilDiff_region
+    module: SolvedProblems.AnalyticHalfspaceSymmetry
+    status: proved
+    note: Subtracting the normalized doubled dilation from an integrable perturbation makes its integral
+      vanish over every region fixed by doubling.

@@ -285,3 +285,13 @@ public import SolvedProblems.FiniteSampleMagnitude
 public import SolvedProblems.ResistanceQueryUpper
 public import SolvedProblems.FlatTorusComparisons
 public import SolvedProblems.SharpBallBodyRange
+public import SolvedProblems.TwoDominationMatching
+public import SolvedProblems.SquareDupinParallelograms
+public import SolvedProblems.SharpDelannoyInterval
+public import SolvedProblems.SquaredDelannoyTriangle
+public import SolvedProblems.CanonicalIdentificationIntegral
+public import SolvedProblems.HomothetBallShattering
+public import SolvedProblems.FlatTorusBallVC
+public import SolvedProblems.AnalyticHalfspaceSymmetry
+public import SolvedProblems.TestingTukeyContourSmoothness
+public import SolvedProblems.TukeyRegionProbabilityContents

@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: Two matching bounds for double coverage
+  description: Graffiti.pc 392b holds in the strengthened form using the union of both correction
+    sets. For 392c, four pentagons give a connected 23-vertex graph with double domination number
+    13 against a proposed upper bound of 12, and the deficit grows without bound even with just one
+    minimum-degree and one cut vertex.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C70
+sources:
+- title: Two matching bounds for double coverage
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-two-domination-matching
+  location: https://github.com/VictorLiwentao/solved-problems/tree/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/two-domination-matching
+  relationship: formalizes
+- title: Ermelinda DeLaViña’s Graffiti.pc
+  location: https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html
+  relationship: background
+  note: Ermelinda DeLaViña’s Graffiti.pc (January 2010, entries 392b and 392c)
+status:
+  scope: Both catalogue conjectures with their original graph hypotheses, the strengthened 392b inequality,
+    and the exact family calculations disproving 392c.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The construction is a concrete finite simple graph on two hubs, one leaf, and k disjoint
+    pentagons with nonadjacent marks. The code minimizes over all vertex sets satisfying two-neighbor
+    domination. It maximizes over all sets of actual adjacent vertex pairs, in arbitrary orientations,
+    with disjoint endpoints outside the minimum-degree vertices. The cut predicate uses Mathlib connectivity
+    of the graph induced after deleting the vertex. The core edge encoding is proved equivalent to
+    matchings on the original graph with the minimum-degree vertex removed. For 392b the proof constructs
+    the required coloring after fixing the minimum-degree vertices and the vertices with one degree-two
+    neighbor. A maximum cut assigns the remaining colors. A minimum bipartite vertex cover satisfies
+    Hall’s condition on both sides, giving an actual matching outside the fixed set without assuming
+    a matching formula or the desired bound.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Counterexample to Graffiti.pc 392c
+    lean: PentagonDomination.graffiti392c
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: The explicit four-pentagon graph is connected, has order 23, requires 13 vertices for two-domination,
+      and has claimed upper bound 12.
+  - source: Unbounded counterexample family
+    lean: PentagonDomination.unbounded_gap
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: For each natural deficit d there is a connected graph in the family with exactly one minimum-degree
+      vertex and one cut vertex, whose required size exceeds the proposed bound by more than d.
+  - source: Two-domination number
+    lean: PentagonDomination.gamma_formula
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: Every graph with k≥2 pentagons has two-domination number 3k+1.
+  - source: Matching number after deleting the minimum-degree vertices
+    lean: PentagonDomination.maximum_matching
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: For every k≥2, the maximum cardinality of a matching avoiding the minimum-degree vertices
+      is 2k+2.
+  - source: Undirected pentagon family
+    lean: PentagonDomination.edge_symmetry
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: Every encoded adjacency is symmetric for every choice of the family parameter.
+  - source: Simplicity of the pentagon family
+    lean: PentagonDomination.edge_irrefl
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: The graph has no loops at any hub, leaf, or pentagon vertex.
+  - source: Graffiti.pc 392b
+    lean: DoubleCoverage.graffiti392b
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: For every connected finite simple graph on more than two vertices, the two-domination number
+      is at most the minimum-degree vertex count plus the maximum matching number after deleting those
+      vertices plus the number of vertices with exactly one degree-two neighbor.
+  - source: Strengthened 392b bound
+    lean: DoubleCoverage.strengthened
+    module: SolvedProblems.TwoDominationMatching
+    status: proved
+    note: 'Fixing the union F of the two specified classes suffices: the two-domination number is
+      at most |F| plus the maximum matching size outside F.'

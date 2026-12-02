@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: A square Dupin floating body for a smooth compactly supported density
+  description: Every nondegenerate planar parallelogram is the quarter-depth region of a smooth, compactly
+    supported probability density. Every exterior supporting halfplane has mass exactly one quarter,
+    including the full cone of supporting normals at each vertex.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.MG
+  msc2020:
+  - 62H05
+  - 52A10
+sources:
+- title: A square Dupin floating body for a smooth compactly supported density
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-square-dupin-region
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/square-dupin-region
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 18, strict convexity of Dupin floating bodies)
+status:
+  scope: The manuscript’s sole numbered theorem for all invertible affine images of the square, with
+    an explicit four-patch density and affine change of variables.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The ambient plane is the product of two real coordinate lines with Lebesgue volume.
+    Region quantifies over all nonzero real normal vectors and closed halfplanes through the query
+    point. Supporting requires a nonzero normal, an upper bound on the entire body, and attainment.
+    An invertible linear map followed by translation parametrizes all nondegenerate parallelograms.
+    The witness is nonnegative, infinitely differentiable, compactly supported, and integrates to
+    one.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Parallelogram realization
+    lean: DupinSquare.every_parallelogram
+    module: SolvedProblems.SquareDupinParallelograms
+    status: proved
+    note: A single smooth compactly supported probability density realizes the prescribed parallelogram
+      and all its supporting halfplane masses.
+  - source: Quarter-depth region of the four-patch law
+    lean: DupinSquare.region_square
+    module: SolvedProblems.SquareDupinParallelograms
+    status: proved
+    note: The region equals the closed coordinate square.
+  - source: Supporting masses of the square
+    lean: DupinSquare.dupin_square
+    module: SolvedProblems.SquareDupinParallelograms
+    status: proved
+    note: Every supporting cap of the explicit law has probability one quarter.

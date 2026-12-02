@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Identical Tukey regions can have different probability contents
+  description: In every dimension d ≥ 2, a pair of strictly positive smooth probability densities
+    and all their convex mixtures have identical Tukey depth. As the common level approaches one half
+    from below, the ratio of the two probabilities of that region tends to (2d−1)!!. The region probabilities
+    differ at every sufficiently central level and the mixtures attain their convex combinations.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 60E07
+sources:
+- title: Identical Tukey regions can have different probability contents
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-probability-content-tukey-regions
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/probability-content-tukey-regions
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 10, probability contents of depth regions)
+status:
+  scope: The entire manuscript theorem, including the unconditional construction and identification
+    of both Nagy laws, arbitrary dimension, all mixture weights, the actual one-sided limit over depth
+    levels and the exact limiting ratio.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: One law averages products of Cauchy densities over a shared positive stable scale.
+    The other takes independent copies of the resulting scalar marginal. The proof constructs the
+    stable scale with a reciprocal squared half-Gaussian, proves its exact Laplace transform by change
+    of variables, derives the standard Cauchy characteristic function by Fourier inversion, and identifies
+    both stated multidimensional characteristic functions. Explicit positive smooth densities give
+    an exact density ratio at zero via Gaussian moments. Characteristic-function uniqueness gives
+    both directional dilation laws. Coordinate normals attain the same depth for the two measures,
+    hence for all their mixtures. Continuity of the densities and a local inverse of the strictly
+    increasing marginal CDF yield the ratio limit over all levels tending to one half.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Unequal contents of identical depth regions
+    lean: StableRegionLaws.probability_content_nonuniqueness
+    module: SolvedProblems.TukeyRegionProbabilityContents
+    status: proved
+    note: Actual smooth strictly positive probability densities with a common Tukey depth in every
+      dimension d ≥ 2 have a ratio of common depth-region probabilities converging to (2d−1)!!; all
+      mixtures preserve this depth and interpolate the region masses.
+  - source: The common depth of every mixture
+    lean: StableRegionLaws.all_mixture_depths
+    module: SolvedProblems.TukeyRegionProbabilityContents
+    status: proved
+    note: For the two explicitly constructed laws and every convex pair of weights, Tukey depth at
+      a point x equals the one-dimensional marginal CDF at minus its maximum coordinate norm.
+  - source: Directional marginals of the shared-scale law
+    lean: StableRegionLaws.shared_projection
+    module: SolvedProblems.TukeyRegionProbabilityContents
+    status: proved
+    note: Every projection of the first law is the dilation of the scalar stable marginal by the sum
+      of the absolute normal coordinates.
+  - source: Directional marginals of the independent-coordinate law
+    lean: StableRegionLaws.independent_projection
+    module: SolvedProblems.TukeyRegionProbabilityContents
+    status: proved
+    note: Every projection of the second law is the dilation of the same scalar law by the square
+      of the sum of square roots of the absolute normal coordinates.

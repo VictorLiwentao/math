@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: A quadratic VC bound for balls on every flat torus
+  description: For each full-rank Euclidean lattice in every finite dimension d, all open or all closed
+    metric balls of arbitrary real radii in the flat quotient torus have VC dimension at most 16(d+1)².
+    The same holds at any fixed radius.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  - stat.ML
+  msc2020:
+  - 52C07
+  - 68Q32
+sources:
+- title: A quadratic VC bound for balls on every flat torus
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-flat-torus-ball-vc-bound
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/flat-torus-ball-vc-bound
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (conjecture
+    following Lemma 3.9)
+status:
+  scope: The quotient, projection, and distance are the actual quotient objects of real Euclidean
+    space by a discrete full-rank integer submodule. The dimension and rank are arbitrary, and ball
+    centers, sample points and radii may vary freely.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Shortest representatives satisfy the supporting inequalities of the closed Dirichlet–Voronoi
+    cell. The proof bounds the number of allowable shifts by 4^d through reduction of the lattice
+    modulo four. Every ball query is the existential projection of finitely many Euclidean ball queries,
+    with both implications checked including ties. The Euclidean VC bound and the Sauer–Shelah theorem
+    bound the number of resulting dichotomies. This counting argument proves the manuscript’s numerical
+    constant independently of its volume and hyperplane-arrangement arguments. Bhusal et al., conjecture
+    following Lemma 3.9, https://arxiv.org/abs/2611.13337
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Quadratic VC bound for every flat torus
+    lean: FlatTorusVC.flat_torus_ball_bound
+    module: SolvedProblems.FlatTorusBallVC
+    status: proved
+    note: Any sample realizing every labeling by quotient-metric balls has size at most 16(d+1)²,
+      for either open or closed balls.
+  - source: Fixed-radius ball classes
+    lean: FlatTorusVC.fixed_radius_bound
+    module: SolvedProblems.FlatTorusBallVC
+    status: proved
+    note: For any real radius and either ball convention, the same upper bound holds when only centers
+      may vary.
+  - source: Uniform finite list of lattice shifts
+    lean: FlatTorusVC.candidate_card
+    module: SolvedProblems.FlatTorusBallVC
+    status: proved
+    note: The allowable shifts satisfying the supporting inequalities of three times the Voronoi cell
+      number at most 4^d.
+  - source: Ties and both boundary conventions
+    lean: FlatTorusVC.lift_membership
+    module: SolvedProblems.FlatTorusBallVC
+    status: proved
+    note: Membership in each quotient ball is equivalent to membership for some Euclidean representative
+      shifted by a candidate lattice vector.

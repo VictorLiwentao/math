@@ -1,0 +1,76 @@
+version: v0.4
+project:
+  name: All rows of the squared Delannoy triangle have simple negative zeros
+  description: The ordinary square of the Delannoy matrix has a monic row polynomial of degree n with
+    exactly n distinct, strictly negative real roots for every n.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.CA
+  msc2020:
+  - 05A15
+  - 26C10
+sources:
+- title: All rows of the squared Delannoy triangle have simple negative zeros
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-delannoy-square-real-zeros
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/algebraic-combinatorics/delannoy-square-real-zeros
+  relationship: formalizes
+- title: Jianxi Mao and Lijie Wang
+  location: https://arxiv.org/abs/2607.01572
+  relationship: background
+  note: Jianxi Mao and Lijie Wang (Conjecture 4.1, Delannoy clause)
+status:
+  scope: Every natural row index, including the empty root family in row zero. This proves the Delannoy
+    part of Mao and Wang’s Conjecture 4.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Lean models the row polynomial as the Delannoy transform of the nth row and proves
+    that each coefficient is the ordinary matrix-product entry for genuine lattice path counts. Independent
+    central phase and exterior amplitude sign estimates produce n ordered disjoint sign-change intervals
+    and an exact monic factorization.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Simple negative roots in every row
+    lean: SquaredDelannoy.square_rows
+    module: SolvedProblems.SquaredDelannoyTriangle
+    status: proved
+    note: For every n the row polynomial of the squared triangle is a product of n monic linear factors
+      at a strictly decreasing sequence of negative real roots.
+  - source: Ordinary matrix product of path counts
+    lean: SquaredDelannoy.square_coeff
+    module: SolvedProblems.SquaredDelannoyTriangle
+    status: proved
+    note: The kth coefficient of the nth transformed row equals the sum over j ≤ n of the two Delannoy
+      path counts D(n−j,j) D(j−k,k), with the second entry zero outside its row.
+  - source: Delannoy lattice endpoints
+    lean: SquaredDelannoy.pathCount_exact
+    module: SolvedProblems.SquaredDelannoyTriangle
+    status: proved
+    note: For k ≤ n the words counted in matrix position (n,k) are precisely the lattice paths ending
+      at (n−k,k).

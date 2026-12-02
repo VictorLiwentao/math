@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: When can a sample detect a nonunique minimizing halfspace?
+  description: No measurable randomized test based on n i.i.d. observations can consistently distinguish
+    unique from nonunique minimizing halfplanes at an off-median point, even for positive continuous
+    planar densities with Gaussian tails.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G10
+  - 62G35
+sources:
+- title: When can a sample detect a nonunique minimizing halfspace?
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-testing-tukey-contour-smoothness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/testing-tukey-contour-smoothness
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 7, detecting rough points)
+status:
+  scope: The unrestricted impossibility theorem at the fixed origin, with actual product laws, off-median
+    queries and two-sided Gaussian density bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The proof constructs normalized planar Gaussian laws with explicit summable positive
+    bumps, proves that uniqueness of the minimizing direction is equivalent to infinitely many active
+    bits, and proves continuity of every bounded randomized acceptance probability under independent
+    sampling. The Baire argument then precludes pointwise consistency.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Statistical impossibility with Gaussian tails
+    lean: TukeyTesting.no_iid_test
+    module: SolvedProblems.TestingTukeyContourSmoothness
+    status: proved
+    note: No pointwise consistent measurable randomized test of uniqueness exists over the stated
+      class.
+  - source: Off-median queries
+    lean: TukeyTesting.origin_offMedian
+    module: SolvedProblems.TestingTukeyContourSmoothness
+    status: proved
+    note: For every parameter, one can move the query to give a strictly larger infimum of directional
+      halfplane probabilities.
+  - source: Identification of minimizing directions
+    lean: TukeyTesting.unique_origin
+    module: SolvedProblems.TestingTukeyContourSmoothness
+    status: proved
+    note: The constructed law has a unique minimizing direction at zero exactly for infinitely many
+      active bits, with all directions sharing the same normalizing factor.
+  - source: Continuity of the randomized i.i.d. experiment
+    lean: TukeyTesting.acceptance_cont
+    module: SolvedProblems.TestingTukeyContourSmoothness
+    status: proved
+    note: Each arbitrary measurable randomized test has continuous acceptance probability under the
+      actual product sampling laws.

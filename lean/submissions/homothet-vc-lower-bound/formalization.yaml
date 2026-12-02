@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: Balls of every norm in dimension d shatter at least d plus one points
+  description: In every positive dimension d, positive homothets of any compact convex body with nonempty
+    interior strictly shatter d+1 distinct points, with parameters arbitrarily near one reference
+    copy. Every norm has the resulting ball VC lower bound, and Euclidean balls attain it. In dimension
+    zero, positive homothets cannot strictly shatter one point.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  - stat.ML
+  msc2020:
+  - 52A20
+  - 68Q32
+sources:
+- title: Balls of every norm in dimension d shatter at least d plus one points
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-homothet-vc-lower-bound
+  location: https://github.com/VictorLiwentao/solved-problems/tree/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/homothet-vc-lower-bound
+  relationship: formalizes
+- title: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch
+  location: https://arxiv.org/abs/2611.13337
+  relationship: background
+  note: Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (open
+    existence question after Theorem 3.7)
+status:
+  scope: Arbitrary compact convex full-dimensional bodies in real finite-dimensional normed spaces
+    of positive dimension, without a symmetry assumption. Both open and closed norm balls are covered,
+    and the paper’s unstated dimension-zero edge case is checked separately.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: 'The proof uses the actual Minkowski functional, its almost-everywhere differentiability
+    from Rademacher’s theorem, and an explicit linear system for translation and radius. The augmented
+    normals span because the Euler identity approximates the gauge at both v and −v using the uniform
+    bound on nearby derivatives. There is no assumption that the selected boundary normals span. Strict
+    inclusion is membership in the interior of the genuine affine image and strict exclusion is outside
+    its closure. An elementary linear-dependence argument proves the Euclidean upper bound. The zero-dimensional
+    compact convex body is the singleton Euclidean space itself. Bhusal et al., question following
+    Theorem 3.7: https://arxiv.org/abs/2611.13337'
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Strict shattering near a single copy
+    lean: HomothetVC.positive_dimension
+    module: SolvedProblems.HomothetBallShattering
+    status: proved
+    note: For every d > 0 and every compact convex body with interior in real Euclidean d-space, there
+      are d+1 distinct probes. Every grouping into inside/outside has a strictly separating positive
+      homothet arbitrarily near one reference copy.
+  - source: Ball VC dimension of arbitrary norms
+    lean: HomothetVC.norm_balls_lower
+    module: SolvedProblems.HomothetBallShattering
+    status: proved
+    note: In every positive-dimensional finite-dimensional real normed space, either open or closed
+      balls shatter a set of size one more than the vector-space dimension.
+  - source: Sharpness of the uniform lower bound
+    lean: HomothetVC.euclidean_exact
+    module: SolvedProblems.HomothetBallShattering
+    status: proved
+    note: For each positive d and each open/closed convention the Euclidean ball class shatters d+1
+      distinct points and cannot shatter more than d+1.
+  - source: Counterexample to an unrestricted dimension-zero interpretation
+    lean: HomothetVC.dimension_zero
+    module: SolvedProblems.HomothetBallShattering
+    status: proved
+    note: The entire zero-dimensional Euclidean space is a compact convex body with interior, and
+      none of its one-point samples can be shattered by its positive homothets.
