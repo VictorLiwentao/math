@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
+\geometry{margin=1.05in}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Integrality of the Jack eigenfunctions of the Nazarov--Sklyanin Lax operator}
+\author{Wentao Li\\\small Research note prepared with OpenAI Codex}
+\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Mickler and Moll conjectured that each coefficient of a normalized Jack Lax eigenfunction in the marked-variable and power-sum basis is a polynomial over the integers in both deformation parameters. We prove their Conjecture 4.2 by keeping one distinguished variable in the Knop--Sahi specialization of an integral nonsymmetric Jack polynomial. The first Cherednik operator survives this specialization and becomes the Lax operator. Transposition symmetry then removes the only possible parameter denominator.
+\end{abstract}
+For a partition $\lambda$ of $n$ and an addable box $s$ with zero-based coordinates $(j,i)$ (column first), let $[s]=j\varepsilon_1+i\varepsilon_2$. Use the normalization of Mickler and Moll [1]: $L\psi_\lambda^s=[s]\psi_\lambda^s$ and $\psi_\lambda^s|_{w=0}=j_\lambda$. Their Theorem 1.4 characterizes these polynomials, where $j_\lambda$ is the homogeneous integral Jack function.
+\begin{theorem}
+For every $\lambda,s$, in the expansion $\psi_\lambda^s=\sum_{\nu,l}\chi_{\lambda,\nu}^{s,l}V_\nu w^l$ one has $\chi_{\lambda,\nu}^{s,l}\in\mathbb Z[\varepsilon_1,\varepsilon_2]$ for all $\nu,l$.
+\end{theorem}
+\paragraph{One variable left unspecialized.}
+First put $(\varepsilon_1,\varepsilon_2)=(\alpha,-1)$. Suppose the addable box $s$ follows a row of length $j$, with $j=0$ allowed for a new row. Then $i=\#\{h:\lambda_h>j\}$. Choose a weak composition $\eta$ whose first entry is $j$ and whose positive entries rearrange to $\lambda$. If $j=0$, simply prepend a zero to the nonzero parts. Append zero entries as needed. Let $m\ge1$ be at least the last index with $\eta_i>0$ and take a total of $N$ variables with $N-m\ge n$ and $N-m\ge m$. The case $n=0$ is immediate. Put $x_1=w$, set $x_2,\ldots,x_m$ to zero, and write $X=(x_{m+1},\ldots,x_N)$. In Knop and Sahi's integral normalization set
+\[
+ G(w,X)=F_\eta(w,0,\ldots,0,X;\alpha).
+\]
+By their Theorem 4.11(a), $G$ is symmetric in $X$ and is a $\mathbb Z[\alpha]$-linear combination of $w^l\widetilde m_\nu(X)$, with $\widetilde m_\nu=(\prod_j m_j(\nu)!)m_\nu$. In fact the coefficients here are in $\mathbb N[\alpha]$. By their Theorem 4.10, $G(0,X)=J_\lambda(X;\alpha)$ with precisely the integral normalization of [1, Eq. (1.7)].
+
+Each $\widetilde m_\nu$ belongs to $\mathbb Z[p_1,p_2,\ldots]$. Indeed it sums monomials obtained by assigning pairwise different variable indices to the \emph{labelled} parts of $\nu$. Inclusion--exclusion on equalities of these indices expresses it integrally in products of power sums. Use the total power sums $P_j=p_j(X)+w^j$. Replacing each $p_j(X)$ by $P_j-w^j$ expresses $G$ as a polynomial $g(w,P)$ over $\mathbb Z[\alpha]$. There are enough tail variables that $p_1(X),\ldots,p_n(X)$ are algebraically independent in characteristic zero; the same holds for $w,P_1,\ldots,P_n$. All identities in this degree can therefore be read in the abstract power-sum ring.
+
+\paragraph{The eigenvalue.}
+For Knop and Sahi's first Cherednik operator [2, Section 3] one has
+\[
+ \xi_1=\alpha x_1\partial_{x_1}+\sum_{h>1}
+          \frac{x_h}{x_1-x_h}(1-s_{1h}),\qquad
+ \xi_1 F_\eta=(\alpha\eta_1-\#\{h>1:\eta_h>\eta_1\})F_\eta .
+\]
+The $h$-th divided difference of a polynomial is a polynomial. Thus for $2\le h\le m$ its contribution vanishes on specialization because of the exterior factor $x_h$. The other summands commute with setting those variables to zero. On the remaining alphabet the operator induced on $w^d H(P)$ is
+\[
+ (\alpha-1)d\,w^d H+
+ \sum_{j=1}^{d}w^{d-j}P_jH+
+ \sum_{j\ge1}\alpha j\,w^{d+j}\partial_{P_j}H .
+\]
+Here the derivative of $P_j$ supplies the last sum. The swaps leave $H(P)$ fixed and act on $w^d$, producing $\sum_{j=1}^d w^{d-j}(P_j-w^j)H$. This is exactly $L_{\alpha,-1}$ of [1, Eq. (1.5)] with $V_j=P_j$. In particular $g$ has eigenvalue $\alpha j-i$ for the chosen box and constant $w$-coefficient $J_\lambda(P;\alpha)$.
+
+These two conditions determine $g$ even if the same eigenvalue occurs for another diagram. For positive $\alpha$ the eigenbasis of [1, Theorem 1.4] in degree $n$ has at most one vector of a given eigenvalue per diagram, since the addable contents in each diagram are distinct. Its constant terms for different diagrams are independent Jack functions. Thus $g=\psi_\lambda^s(w,V;\alpha,-1)$. The identity extends over $\mathbb Q(\alpha)$, as the normalized eigenfunction is the rational solution of its defining linear system at a generic parameter. This proves one-parameter integrality and gives the concrete formula
+\[
+ \psi_\lambda^s\big(w,\,V_j=p_j(X)+w^j;\,\alpha,-1\big)
+       =F_\eta(w,0,\ldots,0,X;\alpha).
+\]
+
+\paragraph{Both deformation parameters.}
+Set $t=-\varepsilon_2$, $\alpha=\varepsilon_1/t$. Homogeneity in the conventions of [1, Eq. (1.7)] gives
+\[
+ \psi_\lambda^s(w,V;\varepsilon_1,\varepsilon_2)
+   =t^n\psi_\lambda^s(w,V/t;\alpha,-1),
+ \qquad (V/t)_j=V_j/t .
+\]
+For clarity, the constant term on the right is $t^n J_\lambda(V/t;\alpha)=j_\lambda$. In the Lax operator the diagonal parameter scales by $t$, multiplication by $V_j$ scales by $t$ in the new variables, and the lowering coefficient $-\varepsilon_1\varepsilon_2$ scales by $t^2$ while $\partial_{V_j}$ contributes $t^{-1}$. Thus the eigenvalue scales by $t$ as required, which proves the identity by uniqueness. Each coefficient consequently belongs to $\mathbb Z[\varepsilon_1,\varepsilon_2,\varepsilon_2^{-1}]$. Transpose the diagram and box and interchange the two parameters. Under this operation the normalized eigenfunction is unchanged by [1, Section 4.2]. Applying the same argument to the transpose puts the coefficient in $\mathbb Z[\varepsilon_1,\varepsilon_1^{-1},\varepsilon_2]$ as well. Uniqueness of Laurent monomial expansions gives the intersection $\mathbb Z[\varepsilon_1,\varepsilon_2]$. This proves the conjecture.
+
+\paragraph{Sources and priority.}
+Mickler and Moll posed integrality in the November 2022 preprint; it is Conjecture 4.2 in the 2023 journal version. They proved the extreme marked-variable coefficients. Knop and Sahi's augmented-monomial integrality and their full zero-specialization theorem are inputs to the argument. The general relation between Cherednik operators at infinity and Lax operators also predates the conjecture [3]. The identification with the one-variable specialization and the resulting proof of the stated coefficient assertion are the claims of this note. Independent review is pending.
+\begin{thebibliography}{9}
+\bibitem{MM} R. Mickler and A. Moll, \emph{Spectral Theory of the Nazarov--Sklyanin Lax Operator}, SIGMA 19 (2023), 063, Theorem 1.4 and Conjecture 4.2. \url{https://doi.org/10.3842/SIGMA.2023.063}. Original version: \url{https://arxiv.org/abs/2211.01586v1}.
+\bibitem{KS} F. Knop and S. Sahi, \emph{A recursion and a combinatorial formula for Jack polynomials}, Invent. Math. 128 (1997), 9--22, Corollary 3.2 and Theorems 4.10 and 4.11(a). \url{https://arxiv.org/abs/q-alg/9610016}.
+\bibitem{NS} M. Nazarov and E. Sklyanin, \emph{Cherednik operators and Ruijsenaars--Schneider model at infinity}. \url{https://arxiv.org/abs/1703.02794}.
+\end{thebibliography}
+\end{document}

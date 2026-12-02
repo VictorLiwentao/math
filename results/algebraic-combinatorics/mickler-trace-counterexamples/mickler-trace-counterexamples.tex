@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,microtype,hyperref}
+\geometry{margin=1.1in}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Two counterexamples to proposed trace identities for Jack Lax eigenfunctions}
+\author{Wentao Li\\\small Research note prepared with OpenAI Codex}
+\date{December 2, 2026}
+\begin{document}\maketitle
+\noindent
+\textbf{Result.} Equation (442), the main assertion of Ryan Mickler's Conjecture 6.12 in \emph{Jack Littlewood--Richardson coefficients and the Nazarov--Sklyanin Lax operator} (2023), is false. Its proposed operator sends an element of $Z^0_3$ outside $X^0_4$. A single trace detects the failure over the field of rational functions in the deformation parameters. Independently, an explicit good pair disproves the general factorization in Conjecture 6.14: its two sides have coefficients zero and sixteen at $wV_3^2$.
+
+\paragraph{Setup.} Write $H=\mathbb F[V_1,V_2,\ldots][w]$ in the notation of [1]. The source defines $\widetilde\rho_n=\rho(F(w^n))$ in Eq. (440). From the target in Definition 6.1, Definition 6.4, or directly Eq. (430), all the $x_\gamma$-traces of $\widetilde\rho_n\zeta$ vanish for $\zeta\in Z^0_n$. In particular, Eq. (205) gives the necessary test
+\[
+ \Omega(\widetilde\rho_n\zeta)=0,\qquad
+ \Omega(f)=\pi_0 L(wf)=\sum_\gamma x_\gamma(f)\,\widehat j_\gamma .
+\]
+Here $\pi_0$ takes the constant term in $w$. The Lax formula gives $\Omega(w^d H(V))=V_{d+1}H(V)$ for $d\ge0$: the multiplication term that lowers $w^{d+1}$ all the way to $w^0$ is the only surviving summand.
+
+Mickler's proposed differential operator is
+\[
+ T_n=\frac{1}{n\hbar}\sum_{k\ge1}\beta(w,w^k)V_{-k}
+     =\frac1n\sum_{k\ge1}k(V_{k+1}-V_1w^k)\partial_{V_k}.
+\]
+The second expression uses $V_{-k}=\hbar k\partial_{V_k}$ and Lemma 4.3, which identifies $\beta(w,f)=\pi_0 L(wf)-V_1 f$. Conjecture 6.12 asserts $T_n\zeta=\widetilde\rho_n\zeta$ for $\zeta\in Z^0_n$.
+
+\paragraph{Counterexample.}
+Take $\zeta=\theta^{2,2}=\theta(w^2,w^2)$. Proposition 4.24, Eq. (316), places it in $Z^0_3$. By Eqs. (282)--(283), its constant term is $V_3$ and its positive part is $w\beta(w,w)$. Hence $\zeta=V_3+wV_2-w^2V_1$. Substitution gives
+\[
+ T_3\zeta=V_4+\tfrac23wV_3-\tfrac13w^2V_2-\tfrac43w^3V_1.
+\]
+Applying the necessary test yields
+\[
+ \Omega(T_3\zeta)=\tfrac13(V_2V_3-V_1V_4)\ne0 .
+\]
+The two terms are distinct monomials in independent power sums. This contradicts the required equality. The source proves the formula on the subspace with no $w$-dependence in Lemma 6.10; the witness has nonzero $w$-terms. This argument addresses Eq. (442) directly. This leaves the separate monomial identity (443) undecided.
+\section*{A good pair for which equation (446) fails}
+In Conjecture 6.14 Mickler predicts $\beta(x,y)=\rho(F(\partial\Pi(x,y)))\theta(x,y)$ whenever $\partial\Pi(x,y)$ is good in the sense of Definition 6.8. Use the parameters $(\varepsilon_1,\varepsilon_2)=(-1,4)$ in the conventions of [1, Eqs. (21)--(24)]. Then $\hbar=4$ and the Jack parameter is $4$. Take
+\[
+ x=w^2,\qquad y=w^2V_1^3 .
+\]
+Set $G=-w^3V_1^3$ and $T=V_1^3(V_3+wV_2-w^2V_1)$. Here $G$ is the derivator of $\Pi$ on $(x,y)$ in the convention of Eq. (192), since $\Pi$ lowers a positive $w$-power by one and kills constants. The normalization $F$ is invariant under a change of the overall sign of $G$. The second expression is $\theta(x,y)$ by Lemma 4.19. By Lemma 4.2 and the truncated shift $L'(w^a)=\sum_{j=1}^a w^{a-j}V_j$,
+\[
+ \beta(x,y)=V_1^3(V_4+wV_3-w^2V_2-w^3V_1).
+\]
+Its coefficient at $wV_3^2$ is zero.
+
+We give the exact calculation of that coefficient on the right. Index the hatted eigenbasis in degree $d$ by $(\mu,s)$ with $|\mu|=d$ and $s$ addable. As in Definition 3.19, normalize each eigenvector to have $w^d$-coefficient one. Write $g_{\mu,s},t_{\mu,s}$ for the coordinates of $G,T$ in this basis in degree six. Then $d_\mu=\sum_s g_{\mu,s}$ is the $z_\mu$-trace of $G$, and $\sum_s t_{\mu,s}=0$. Put $R_{\lambda,u}=[wV_3^2]\widehat\psi^u_\lambda$ in degree seven. Equations (408), (418), and (431) give the contribution from $\mu$ as
+\[
+ C_\mu=\frac1{d_\mu}\sum_{s\ne u}g_{\mu,s}t_{\mu,u}
+          (R_{\mu+s,u}-R_{\mu+u,s}).
+\]
+Indeed on a difference of two hatted vectors with parent $\mu$ the elementary map is exactly the corresponding difference of vectors with parents $\mu+s$ and $\mu+u$. Applying it to $T$ uses the zero sum of its coordinates in that block.
+
+\begin{center}
+\begin{tabular}{lrr}
+$\mu$ & $d_\mu$ & $C_\mu$\\ \hline
+$(1^6)$ & $32/63$ & $0$\\
+$(2,1^4)$ & $-64/315$ & $64/105$\\
+$(2,2,1,1)$ & $-7776/9625$ & $-384/385$\\
+$(2,2,2)$ & $704/7875$ & $0$\\
+$(3,1,1,1)$ & $256/375$ & $0$\\
+$(3,2,1)$ & $128/2079$ & $11392/693$\\
+$(3,3)$ & $1792/43875$ & $0$\\
+$(4,1,1)$ & $-6784/3375$ & $0$\\
+$(4,2)$ & $124416/193375$ & $-48/455$\\
+$(5,1)$ & $19456/12285$ & $32/585$\\
+$(6)$ & $-8192/13923$ & $0$\\ \hline
+Total && $16$
+\end{tabular}
+\end{center}
+All eleven traces are nonzero. This verifies goodness in every block at this specialization and hence at a generic parameter. The nonzero discrepancy at a point where the expressions are defined disproves the rational-function identity.
+
+\paragraph{Reproducing the table.}
+The companion \texttt{verify.py} constructs the table from the power-sum basis using rational arithmetic. For clarity, the following instructions fix all choices in that calculation. Start with augmented monomials expressed in power sums by inclusion--exclusion over set partitions of their labelled parts. Gram--Schmidt in increasing lexicographic order of the decreasing partitions, using $\langle p_\nu,p_\nu\rangle=4^{\ell(\nu)}z_\nu$, gives Jack polynomials up to scale (lexicographic order refines dominance). For each addable corner $s$ use
+\[
+ v_{\mu,s}=\prod_{u\ne s}(L-c(u))J_\mu,\qquad
+ \widehat\psi^s_\mu=v_{\mu,s}/[w^{|\mu|}]v_{\mu,s},\qquad
+ c(u)=4\operatorname{col}_0(u)-\operatorname{row}_0(u).
+\]
+The coordinates here use English partition diagrams with zero-based row and column. In the basis $w^lV_\nu$ the matrix is given by
+\[
+ L(w^l H)=3l w^l H+\sum_{j=1}^l w^{l-j} V_j H
+                    +4\sum_{j\ge1}j w^{l+j}\partial_{V_j}H .
+\]
+Solve the resulting degree-six change-of-basis system for $G,T$, and use the $wV_3^2$ row in degree seven. The script checks the eigenvector equations, all top coefficients used as divisors, the linear system, and every goodness condition before comparing the two sides.
+
+The two counterexamples address different assertions. Equation (442) fails on its stated domain. The counterexample to (446) has total input degree seven and falls just beyond the degree-six verification reported by the author. Both computations concern the proposed extensions of the trace results in [1]; those results supply identities used in these proofs.
+\begin{thebibliography}{9}
+\bibitem{Mic} R. Mickler, \emph{Jack Littlewood--Richardson coefficients and the Nazarov--Sklyanin Lax operator}, Conjectures 6.12 and 6.14, Eqs. (205), (282)--(283), (316), (408), (430), (440), (442). \url{https://arxiv.org/abs/2306.11115}.
+\end{thebibliography}
+\end{document}

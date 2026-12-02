@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,geometry,hyperref}
+\geometry{margin=1.05in}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Failure of log-concavity in positive degrees of Bergman-fan cohomology}
+\author{Wentao Li\\\small Research note prepared with OpenAI Codex}
+\date{December 2, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every $K\ge1$ a single connected rank-seven matroid has non-log-concave refined Hodge--Poincar\'e polynomials in every homological degree from $0$ through $K$. The bad coefficient is the quadratic coefficient in every degree. The construction adjoins parallel copies of an element to the published rank-seven example of B\'erczi, Coron, Eur and Li. Their example already refutes Binder and Vecchi's Conjecture 1.5 in degree zero. The contribution here is the simultaneous transfer to positive degrees and an explicit bound on the number of copies.
+\end{abstract}
+For a loopless matroid $M$ on $E$, use the ordinary fine Bergman fan in $N_E=\mathbb Z^E/\mathbb Z\mathbf1$, the ray Stanley--Reisner ring $R$, and the rational Koszul complex $K_E$ on the character space of this ambient lattice. Following Binder and Vecchi, write
+\[
+ H^i_M(x)=\sum_{j}\dim_{\mathbb Q}H_i(K_E)_j\,x^{j-i}.
+\]
+In particular $H^0_M$ is the ordinary Chow polynomial. The ambient lattice is part of this definition.
+\begin{lemma}
+Let $M_m$ be obtained from $M$ by adjoining $m$ parallel copies of one nonloop. For every $i\ge0$,
+\[
+ H^i_{M_m}(x)=\sum_{h=0}^{i}\binom m{i-h} H^h_M(x).
+\]
+\end{lemma}
+\begin{proof}
+Embed $N_E$ by repeating the coordinate of the chosen element in each new coordinate. Forgetting the added coordinates splits this embedding. Every flat lifts by adjoining all copies precisely when it contains the original element. The chains of proper nonempty flats, and their ray generators (indicator vectors modulo $\mathbf1$), are therefore identified. The larger ambient lattice adds $m$ independent characters vanishing on every ray. In the structure map to $R$ a character $u$ acts by $\sum_\rho \langle u,v_\rho\rangle x_\rho$. The new complex is consequently $K_E\otimes\bigwedge^\bullet\mathbb Q^m$ with zero differential on the exterior factor. An exterior generator increases the internal and homological degrees by one each. The exponent $j-i$ is preserved. Taking homology gives the formula.
+\end{proof}
+\begin{theorem}
+Let $N$ be the connected rank-seven matroid of Example 1.5 of B\'erczi--Coron--Eur--Li. For every $K\ge1$, adjoining $m=10^{68}K$ parallel copies of any element of $N$ gives a connected loopless rank-seven matroid for which
+\[
+ ([x^2]H^i_{N_m})^2 < ([x]H^i_{N_m})([x^3]H^i_{N_m})
+ \qquad(0\le i\le K).
+\]
+In particular, each polynomial in this range has a nonreal zero.
+\end{theorem}
+\begin{proof}
+The cited example has $n=86\,106\,728$ elements. Its first three positive-degree Chow coefficients are
+\begin{align*}
+a&=903598313047527539740873361127,\\
+b&=153726837006487614300883187864409,\\
+c&=27088208064732157450346837429873287.
+\end{align*}
+They satisfy $101^2b^2<100^2 ac$. Write $L=\sum_{j=1}^6\binom{n}{j}$ and $D=\binom{L+1}{2}$. Every nonempty proper flat is spanned by an independent subset of size at most six. Hence $L$ bounds the number of ray variables and $D$ bounds $\dim R_2$. The chain group in homological degree $h$ and internal degree $h+2$ has dimension at most $D\binom{n-1}h$. The same bound holds for its homology and hence for $[x^2]H_N^h$.
+
+Fix $1\le i\le K$. Divide $H^i_{N_m}$ by $\binom mi$. The contribution of $H_N^0$ is exactly one copy of its Chow polynomial. All other coefficients are nonnegative. Put $s=i/(m-i+1)$. For $1\le h\le i$ the ratio $\binom m{i-h}/\binom mi$ is a product of $h$ factors each at most $s$. Thus the extra contribution to the quadratic coefficient is at most
+\[
+ D((1+s)^{n-1}-1)\le 2D(n-1)s .
+\]
+The inequality uses $(n-1)s\le1/2$ and $e^u-1\le 2u$ for $0\le u\le1/2$. Indeed $s\le1/(10^{68}-1)$, and direct integer arithmetic gives
+\[
+ 2(n-1)\le10^{68}-1,\qquad 200D(n-1)\le (10^{68}-1)b.
+\]
+The normalized quadratic coefficient is at most $101b/100$. Its two neighbors are at least $a$ and $c$. This proves the strict inequality. For $i=0$ use the published coefficients directly. Newton's inequalities imply log-concavity for any real-rooted polynomial with nonnegative coefficients, proving the root assertion. Parallel extension preserves rank and connectivity here: each new element lies in a two-element circuit with its original, and the original matroid is connected.
+\end{proof}
+\paragraph{Scope.} The magnitude $10^{68}$ is a sufficient uniform bound. The construction uses parallel classes. The positive-degree conclusion for simple matroids is a different question. The source of the degree-zero example and its priority is B\'erczi, Coron, Eur and Shiyue Li.
+\begin{thebibliography}{9}
+\bibitem{BV} K. Binder and L. Vecchi, \emph{Augmented singular cohomology, uniform matroids, and real-rootedness}, Conjecture 1.5 and Definitions 2.4 and 2.9 (2026). \url{https://arxiv.org/abs/2609.15946}.
+\bibitem{BCEL} G. B\'erczi, B. Coron, C. Eur and S. Li, \emph{Chow polynomials and chain polynomials of matroids are not log-concave}, Theorem C and Example 1.5 (2026). \url{https://arxiv.org/abs/2610.17135}.
+\end{thebibliography}
+\end{document}
