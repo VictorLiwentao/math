@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Integrality of Jack Lax eigenfunctions
+  description: The actual first Cherednik operator on a marked finite alphabet gives the full one-parameter
+    Lax differential action on every marked power times a power-sum polynomial. Labelled distinct-index
+    monomials expand integrally in power sums, and the two one-axis integral Laurent localizations
+    intersect in the ordinary integer polynomial ring.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.RT
+  msc2020:
+  - 05E05
+  - 81R12
+sources:
+- title: Integrality of Jack Lax eigenfunctions
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-lax-eigenfunction-integrality
+  location: https://github.com/VictorLiwentao/solved-problems/tree/60e23e7ac64431fb18037763960af7fc56767b8d/results/algebraic-combinatorics/lax-eigenfunction-integrality
+  relationship: formalizes
+status:
+  scope: Three all-degree proof ingredients for the coefficient conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The divided differences are polynomial quotients of the actual swapped coordinates;
+    the integral change of basis is universal over commutative rings, and the parameter localizations
+    use signed integer exponent pairs. The all-degree normalized nonsymmetric Jack specialization,
+    its identification with the normalized Lax eigenfunction, and transpose symmetry for that family
+    remain.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Power-sum chain rule
+    lean: JackLaxMarked.marked_chain
+    module: SolvedProblems.JackLaxIntegrality
+    status: proved
+    note: The derivative with respect to the marked variable differentiates each finite total power
+      sum with the correct index factor.
+  - source: Polynomial divided differences
+    lean: JackLaxMarked.divided_on_marked
+    module: SolvedProblems.JackLaxIntegrality
+    status: proved
+    note: The swapped-coordinate polynomial quotient acting on a marked power equals the sum of powers
+      times the invariant power-sum input.
+  - source: Marked Cherednik intertwining
+    lean: JackLaxMarked.intertwining
+    module: SolvedProblems.JackLaxIntegrality
+    status: proved
+    note: The first Cherednik operator on a marked power and polynomial in the total power sums equals
+      the diagonal, lowering and differential Lax terms.
+  - source: Augmented-monomial integrality
+    lean: JackLaxAugmented.expansion_evaluates
+    module: SolvedProblems.JackLaxIntegrality
+    status: proved
+    note: The labelled sum over distinct variable indices has one universal integral polynomial in
+      the ordinary power sums.
+  - source: Integral Laurent intersection
+    lean: JackLaxIntegral.intersection
+    module: SolvedProblems.JackLaxIntegrality
+    status: proved
+    note: The two integral one-axis parameter Laurent localizations intersect precisely in the ordinary
+      integral bivariate polynomial ring.

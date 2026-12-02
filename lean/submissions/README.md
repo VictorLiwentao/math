@@ -429,3 +429,7 @@ Three Lean comparator targets check label exhaustiveness, the 45 normalized poly
 ## Submodularity for positive-semidefinite wedge branches
 
 The four comparator targets establish the full positive-semidefinite implication in the matrix formulation, using normalized probability weights and a proved variational characterization. [Configuration](wedge-submodularity-positive-semidefinite/comparator.json) · [Verification record](wedge-submodularity-positive-semidefinite/verification.json)
+
+## The marked Cherednik operator and integral power-sum identities
+
+Five theorems establish the all-degree operator intertwining, augmented-monomial integrality and the Laurent intersection. The independent replay accepted 8,494 declarations. [Configuration](jack-lax-integrality-ingredients/comparator.json) · [Verification record](jack-lax-integrality-ingredients/verification.json)

@@ -1,0 +1,5 @@
+module
+public import SolvedProblems.JackLaxMarkedCherednik
+public import SolvedProblems.JackLaxAugmentedPowers
+public import SolvedProblems.JackLaxLaurentIntersection
+
