@@ -445,3 +445,7 @@ Six target declarations check zero deletion in the full polynomial operator and 
 ## Strict supermultiplicativity of maximum diversity
 
 The three checked declarations construct the 45-point metric, prove its maximum diversity is 128/9, and bound the growth of its even powers by the factor (135/128)^k. The sealed comparison passed both Lean kernels, and Con-Ron replayed 16,287 declarations. [Configuration](metric-products-maximum-diversity/comparator.json) · [Verification record](metric-products-maximum-diversity/verification.json)
+
+## The cyclic tower reduction for all exponents
+
+The two targets establish the root–conjugacy equivalence and the exact number and masses of the invariant atoms on the explicit finite product. [Configuration](power-loci-finite-reduction/comparator.json) · [Verification record](power-loci-finite-reduction/verification.json)

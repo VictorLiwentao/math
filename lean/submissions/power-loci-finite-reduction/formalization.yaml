@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: The power loci of Lebesgue automorphisms are complete analytic
+  description: For each n at least two and two ergodic mass-preserving event-algebra automorphisms,
+    constructs a transformation on n copies of an n-level tower. It has an n-th root exactly when
+    the two inputs are conjugate. Its invariant algebra has exactly n atoms of mass 1/n.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.LO
+  msc2020:
+  - 37A05
+  - 03E15
+sources:
+- title: The power loci of Lebesgue automorphisms are complete analytic
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-square-roots-lebesgue-automorphisms
+  location: https://github.com/VictorLiwentao/solved-problems/tree/88c7ccc4c5a03cc7d572259768f96459d1fc26c2/results/set-theory/square-roots-lebesgue-automorphisms
+  relationship: formalizes
+status:
+  scope: The forward and reverse implications range over all mass-preserving order automorphisms of
+    the finite product event algebra. The construction specializes to the square case n=2 and to every
+    higher finite exponent.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The single exceptional component forces any root to give a conjugacy or an impossible
+    internal root. The construction identifies conjugacies of cyclic towers with conjugacies of their
+    bases and counts all invariant atoms. The literal Lebesgue interval identification, weak-topology
+    continuity and the Foreman–Weiss analytic-hardness input are separate from this finite-product
+    companion.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Root–conjugacy equivalence for all finite exponents at least two
+    lean: PowerLoci.power_reduction_iff
+    module: SolvedProblems.PowerLociFiniteReduction
+    status: proved
+    note: One copy of the cyclic tower on the first ergodic input and n−1 copies on the second form
+      a transformation with an n-th root exactly when the original inputs are conjugate.
+  - source: Number and mass of the ergodic components
+    lean: PowerLoci.reduction_components
+    module: SolvedProblems.PowerLociFiniteReduction
+    status: proved
+    note: For normalized input mass the invariant atoms of the constructed transformation are indexed
+      by Fin n and have mass 1/n each.

@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**249 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 38 further drafts. The 339 comparator configurations check 1189 distinct declarations across 1204 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**249 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 39 further drafts. The 340 comparator configurations check 1191 distinct declarations across 1206 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 At revision `c2e757595`, both aggregate modules built and a fresh axiom audit covered all 961 distinct indexed declarations. The three-kernel checks cover 279 configurations. One was replayed in this audit and 278 matched earlier accepted results for the same sources. [Verification record](verification/2026-12-02-indexed-proofs.json)
 
@@ -13,7 +13,7 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 
 ## Manuscripts scoring above 80
 
-Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 21 have a checked main theorem, 0 have a partial proof, and 1 have no indexed proof. The table lists the main results.
+Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 21 have a checked main theorem, 1 have a partial proof, and 0 have no indexed proof. The table lists the main results.
 
 | Score | Verified main results |
 | --- | --- |
@@ -25,7 +25,7 @@ Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 21 h
 | 82 | [Projective completeness of profinite group truth](SolvedProblems/ProfiniteProjectiveCompleteness.lean), with the [degree of a computable tower](SolvedProblems/ProfiniteComputableTruthDegree.lean) · [Infinite VC dimension of unit balls](SolvedProblems/PinchedHyperbolicBalls.lean) · [Sharp relative Rényi cutoff](SolvedProblems/RenyiPowerCutoff.lean) · [Triangle identification by Tukey depth](SolvedProblems/TriangleDepthIdentification.lean) · [Banach-space magnitude classification](SolvedProblems/BanachMagnitudeClassification.lean) |
 | 81 | [Shortest-interval elicitation complexity](SolvedProblems/ShortestIntervalIdentification.lean) · [Unique off-sample Tukey medians](SolvedProblems/EvenDimensionalTukeyMedians.lean) · [Wet-part bounds for random hulls](SolvedProblems/WetHullLogarithmic.lean) · [Adjacent-box magnitude counterexample](SolvedProblems/BoxMagnitudeCut.lean) |
 
-High-scoring manuscripts awaiting a main proof include [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) (score 82, no indexed proof).
+High-scoring manuscripts awaiting a main proof include [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) (score 82, partial proof).
 
 ## Original 192-draft milestone
 
@@ -41,6 +41,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) | [Partial](SolvedProblems/PowerLociFiniteReduction.lean) | For each n at least two and two ergodic mass-preserving event-algebra automorphisms, constructs a transformation on n copies of an n-level tower. It has an n-th root exactly when the two inputs are conjugate. Its invariant algebra has exactly n atoms of mass 1/n. [Statement](Statements/PowerLociFiniteReduction.lean) | The literal Lebesgue interval identification, weak-topology continuity and the Foreman–Weiss analytic-hardness input are separate from this finite-product companion. |
 | [Maximum diversity is not multiplicative on metric products](../results/metric-geometry/metric-products-maximum-diversity/) | [Main theorem](SolvedProblems/MetricProductDiversity.lean) | An explicit 45-point, two-distance metric space has maximum diversity 128/9, while its square with the sum metric has maximum diversity at least 640/3. The normalized maximum diversity of its 2k-fold sum-metric product is at least (135/128)^k. [Statement](Statements/MetricProductDiversity.lean) | The manuscript does not claim an exact value for the square’s maximum diversity. The theorem proves its stated lower bound. |
 | [When maximum diversity is submodular on wedge sums](../results/metric-geometry/wedge-submodularity/) | [Main theorem](SolvedProblems/WedgeSubmodularity.lean) | For arbitrary finite pointed branches whose similarity matrices are positive semidefinite and positive at the basepoint, the maximum reciprocal energy of a probability distribution is submodular in the set of branches. The proof includes every cross-branch contribution through the common basepoint. [Statement](Statements/WedgeSubmodularity.lean) | The separately stated counterexample without the semidefiniteness hypothesis requires the explicit metric and its three exact diversity values. The source’s scalar minimization identity is not a target of this package. |
 | [Integrality of Jack Lax eigenfunctions](../results/algebraic-combinatorics/lax-eigenfunction-integrality/) | [Partial](SolvedProblems/JackLaxRetainedAlphabet.lean) | For every partition of weight at most five and each addable box, an explicit marked power-sum polynomial has bivariate integer coefficients and satisfies the normalized Nazarov–Sklyanin eigenvalue equation. Its constant marked term equals the supplied normalized symmetric Jack polynomial, whose cut-and-join equation is independently verified. [Statement](Statements/JackLaxThroughFive.lean) The actual first Cherednik operator on a marked finite alphabet gives the full one-parameter Lax differential action on every marked power times a power-sum polynomial. Labelled distinct-index monomials expand integrally in power sums, and the two one-axis integral Laurent localizations intersect in the ordinary integer polynomial ring. [Statement](Statements/JackLaxIntegrality.lean) Setting arbitrary tail coordinates to zero in the first Cherednik operator discards precisely their summands on every polynomial. On a marked power times a polynomial in the retained total power sums, the surviving operator equals the full specialized Nazarov–Sklyanin Lax action. [Statement](Statements/JackLaxRetainedAlphabet.lean) | The Knop–Sahi nonsymmetric Jack integrality and normalization and the all-shape eigenfunction identification are outside this package. |
@@ -341,7 +342,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 339 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 340 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 
