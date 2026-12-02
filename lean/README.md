@@ -4,6 +4,8 @@
 
 **229 of 317 drafts have at least one main result proved end to end.** Partial proofs cover 11 further drafts. The 279 comparator configurations check 961 distinct declarations across 973 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
+At revision `c2e757595`, both aggregate modules built and a fresh axiom audit covered all 961 distinct indexed declarations. The three-kernel checks cover 279 configurations. One was replayed in this audit and 278 matched earlier accepted results for the same sources. [Verification record](verification/2026-12-02-indexed-proofs.json)
+
 | Coverage | What a reader can verify |
 | --- | --- |
 | Partial | A named theorem checks a specified lemma, special case, or certificate. The entry identifies the remaining mathematical step. |
