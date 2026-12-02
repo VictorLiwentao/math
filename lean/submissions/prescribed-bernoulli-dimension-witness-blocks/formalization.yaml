@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: A prescribed Bernoulli random witnesses every admissible distance
+  description: Proves the conditional lower bound in the manuscript’s block construction. For arbitrary
+    fixed side data, every stage may offer any nonempty finite list of distinct equal-length binary
+    words. One infinite binary sequence simultaneously avoids all sufficiently short descriptions
+    of every endpoint prefix.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  - cs.IT
+  msc2020:
+  - 03D32
+  - 68Q30
+sources:
+- title: A prescribed Bernoulli random witnesses every admissible distance
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-prescribed-bernoulli-dimension-witness
+  location: https://github.com/VictorLiwentao/solved-problems/tree/c4ec45d380f6b191b4326ffd6a9c4cffdfd7c157/results/computability/prescribed-bernoulli-dimension-witness
+  relationship: formalizes
+status:
+  scope: For each endpoint n, with Pₙ the product of the first n list sizes, any binary program p
+    producing the selected prefix under the conditional decoder satisfies Pₙ < 2^(|p|+1)(n+1)(n+2).
+    Proves the bound for every n by finite counting, a telescoping union bound, and coherent extension
+    of the prefix choices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The conditional machine is arbitrary and receives a separate binary side string at
+    each endpoint, including a prescribed prefix of Y. The conclusion produces an actual infinite
+    binary sequence whose prefixes exactly equal the concatenations of the selected blocks. No random-oracle
+    or incompressibility hypothesis is imposed. Bernoulli-random type estimates, unconditional complexity
+    convergence and the entropy obstruction to closer competitors are needed for the main nearest-witness
+    theorem.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Binary program length lower bound
+    lean: BernoulliBlockAvoidance.conditional_prefix_lower_bound
+    module: SolvedProblems.BernoulliBlockAvoidance
+    status: proved
+    note: For every conditional decoder and side sequence, one infinite bitstream meets the endpoint
+      cardinality versus program-length inequality for every description.
+  - source: Consistent word choices at all lengths
+    lean: BernoulliBlockAvoidance.exists_word_path
+    module: SolvedProblems.BernoulliBlockAvoidance
+    status: proved
+    note: Under any fixed endpoint decoders, simultaneous avoidance holds for the first floor(Pₙ/((n+1)(n+2)))
+      descriptions of each concatenation.
+  - source: Finite counting bound
+    lean: BernoulliBlockAvoidance.avoided_at_length
+    module: SolvedProblems.BernoulliBlockAvoidance
+    status: proved
+    note: At every finite horizon, there is a mixed-radix word avoiding every designated short description
+      at every earlier level.

@@ -347,3 +347,4 @@ public import SolvedProblems.OjaSixArmDiffuse
 public import SolvedProblems.ReluAlgebraicSample
 public import SolvedProblems.ReuleauxThreeCornerDeficit
 public import SolvedProblems.DisconnectedRieszMetric
+public import SolvedProblems.BernoulliBlockAvoidance

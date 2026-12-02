@@ -413,3 +413,7 @@ The comparator checks the exact three-corner energy deficit and its sharp equali
 ## The clipped metric construction
 
 The protected comparison checks the clipped triangle inequality, the explicit two-sided radial estimates, and existence of the corresponding MetricSpace structure. [Configuration](disconnected-riesz-metric/comparator.json) · [Verification record](disconnected-riesz-metric/verification.json)
+
+## Incompressible paths through binary block lists
+
+Three declarations give simultaneous conditional description-length lower bounds along a single infinite path. The independent Con-Ron replay verified 7,565 declarations. [Configuration](prescribed-bernoulli-dimension-witness-blocks/comparator.json) · [Verification record](prescribed-bernoulli-dimension-witness-blocks/verification.json)
