@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Continuum-sized classes without a Borel hypergraph
+  description: Proves the diagonal contradiction both when a cross-tag hyperedge exists and when it
+    does not. Provides a class-size embedding for each fiber.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.LO
+  msc2020:
+  - 03E15
+  - 54H05
+sources:
+- title: Continuum-sized classes without a Borel hypergraph
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-uncountable-classes-no-borel-hypergraph
+  location: https://github.com/VictorLiwentao/solved-problems/tree/99e62d8c28d58b17d602c95f0fe08a05bc39fe08/results/set-theory/uncountable-classes-no-borel-hypergraph
+  relationship: formalizes
+status:
+  scope: Arbitrary families of finite ordered hyperedges on Baire space times two copies of Cantor
+    space, with connectivity defined by the reflexive transitive closure of shared hyperedges.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The same-coordinate mixed-tag case is included. No uniform bound on edge size is used.
+    This companion leaves construction of the uniform analytic partition table to the separate fusion
+    and Borel transcript argument.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Diagonal obstruction to any proposed family
+    lean: HypergraphDiagonal.own_fiber_obstruction
+    module: SolvedProblems.UncountableHypergraphDiagonal
+    status: proved
+    note: When the recorded bit says exactly whether a mixed finite edge lies inside the selected
+      set, neither value can yield a generating hypergraph. The proof handles all finite arities,
+      including arbitrarily large hyperedges.
+  - source: Equivalence in all fibers
+    lean: HypergraphDiagonal.relation_equivalence
+    module: SolvedProblems.UncountableHypergraphDiagonal
+    status: proved
+    note: A table may select an independent subset and mixed-edge bit for every code, or leave a fiber
+      indiscrete. The resulting relation is an equivalence.
+  - source: Cantor-sized lower bound on every class
+    lean: HypergraphDiagonal.continuum_classes
+    module: SolvedProblems.UncountableHypergraphDiagonal
+    status: proved
+    note: If the selected set and its complement each contain an injective copy of Cantor space, so
+      does every class in the associated relation.

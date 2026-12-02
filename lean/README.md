@@ -2,7 +2,7 @@
 
 [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**246 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 33 further drafts. The 326 comparator configurations check 1138 distinct declarations across 1153 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**246 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 34 further drafts. The 327 comparator configurations check 1141 distinct declarations across 1156 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 At revision `c2e757595`, both aggregate modules built and a fresh axiom audit covered all 961 distinct indexed declarations. The three-kernel checks cover 279 configurations. One was replayed in this audit and 278 matched earlier accepted results for the same sources. [Verification record](verification/2026-12-02-indexed-proofs.json)
 
@@ -13,7 +13,7 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 
 ## Manuscripts scoring above 80
 
-Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 20 have a checked main theorem, 0 have a partial proof, and 2 have no indexed proof. The table lists the main results.
+Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 20 have a checked main theorem, 1 have a partial proof, and 1 have no indexed proof. The table lists the main results.
 
 | Score | Verified main results |
 | --- | --- |
@@ -25,7 +25,7 @@ Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 20 h
 | 82 | [Projective completeness of profinite group truth](SolvedProblems/ProfiniteProjectiveCompleteness.lean), with the [degree of a computable tower](SolvedProblems/ProfiniteComputableTruthDegree.lean) · [Infinite VC dimension of unit balls](SolvedProblems/PinchedHyperbolicBalls.lean) · [Sharp relative Rényi cutoff](SolvedProblems/RenyiPowerCutoff.lean) · [Triangle identification by Tukey depth](SolvedProblems/TriangleDepthIdentification.lean) · [Banach-space magnitude classification](SolvedProblems/BanachMagnitudeClassification.lean) |
 | 81 | [Shortest-interval elicitation complexity](SolvedProblems/ShortestIntervalIdentification.lean) · [Unique off-sample Tukey medians](SolvedProblems/EvenDimensionalTukeyMedians.lean) · [Wet-part bounds for random hulls](SolvedProblems/WetHullLogarithmic.lean) · [Adjacent-box magnitude counterexample](SolvedProblems/BoxMagnitudeCut.lean) |
 
-High-scoring manuscripts awaiting a main proof include [Continuum-sized classes without a Borel hypergraph](../results/set-theory/uncountable-classes-no-borel-hypergraph/) (score 83, no indexed proof) and [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) (score 82, no indexed proof).
+High-scoring manuscripts awaiting a main proof include [Continuum-sized classes without a Borel hypergraph](../results/set-theory/uncountable-classes-no-borel-hypergraph/) (score 83, partial proof) and [The power loci of Lebesgue automorphisms are complete analytic](../results/set-theory/square-roots-lebesgue-automorphisms/) (score 82, no indexed proof).
 
 ## Original 192-draft milestone
 
@@ -41,6 +41,7 @@ The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [C
 
 | Note | Lean proof | Declaration and scope | Remaining steps |
 | --- | --- | --- | --- |
+| [Continuum-sized classes without a Borel hypergraph](../results/set-theory/uncountable-classes-no-borel-hypergraph/) | [Partial](SolvedProblems/UncountableHypergraphDiagonal.lean) | Proves the diagonal contradiction both when a cross-tag hyperedge exists and when it does not. Provides a class-size embedding for each fiber. [Statement](Statements/UncountableHypergraphDiagonal.lean) | This companion leaves construction of the uniform analytic partition table to the separate fusion and Borel transcript argument. |
 | [Tableau sums for deformed Jucys–Murphy operators](../results/algebraic-combinatorics/coulter-do-tableau-sums/) | [Partial](SolvedProblems/CoulterDoFinite.lean) | Checks every coefficient of the tableau-sum identity at ranks zero through three, with the symbolic Jack parameter α=1+b. The 53 comparisons include every matching of each of those ranks and both tableaux of shape (2,1). [Statement](Statements/CoulterDoFinite.lean) | Arbitrary ranks, the concrete matching-to-Lax correspondence, and the general ordered symmetric-polynomial consequence remain outside these theorems. The separate bridge from the coefficient arrays to Mathlib rational functions is still being built. |
 | [Two counterexamples to trace identities for Jack Lax eigenfunctions](../results/algebraic-combinatorics/mickler-trace-counterexamples/) | [Partial](SolvedProblems/MicklerTraceFinite.lean) | At parameters (−1,4), the stated witness has zero trace in all three parent blocks of the normalized Lax eigenbasis. Applying the proposed differential operator gives trace coefficients 1/3 at V₂V₃ and −1/3 at V₁V₄, violating its required zero-trace condition. [Statement](Statements/MicklerTraceFinite.lean) | The passage from this regular specialization to the rational-function identity, the source’s abstract trace-map identification, and the separate degree-seven good-pair counterexample remain to be formalized. |
 | [Sharp fixed-order deviations for GUE Schatten norms](../results/mathematical-statistics/gue-schatten-deviation/) | [Partial](SolvedProblems/HermitianSchattenScale.lean) | For every Hermitian matrix and every fixed real p>0, an upper bound for its scaled spectral radius and a positive lower bound for its average scaled squared eigenvalues give positive, dimension-independent two-sided bounds on its Schatten norm divided by √n·n^(1/p). [Statement](Statements/HermitianSchattenScale.lean) | The GUE probability of the spectral event, deviation exponent and variance bounds remain outside this package. |
@@ -333,7 +334,7 @@ lake build SolvedProblems Challenge Statements
 python3 check_proofs.py
 ```
 
-The script runs Lake Comparator on all 326 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
+The script runs Lake Comparator on all 327 configurations, replays the proof export with Lean’s kernel and NanoDa, and asks Lean for each theorem’s transitive axiom dependencies. For a con-ron replay, pass `--con-ron /path/to/con-ron`. Palomar publishes the checker revision and digest it uses for each Lean release. [Check script](check_proofs.py) · [Palomar checker revisions](https://github.com/PalomarRegistry/PalomarSubmission/blob/main/checker-revisions.json)
 
 On Lean 4.35.0, Lean’s kernel, NanoDa, and Palomar’s selected con-ron v4.36.0-rc1 accepted the proof export. Of the original 24 theorems, 20 use all three permitted axioms. `BusyBeaver.record_split` and `PromiseMass.cyclicSpectrum` use only `propext` and `Quot.sound`. `ParkingExcedances.signedCertificate` and `LastGuess.singletonTelltale` are axiom-free.
 

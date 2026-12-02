@@ -393,3 +393,7 @@ The ordinary repository comparator and an independently compiled reference both 
 ## Coulter–Do tableau sums through rank three
 
 All four targets passed the repository comparator and the isolated three-kernel check. Con-ron verified 1,867 declarations. The rank-three matching count uses no axioms. [Configuration](coulter-do-tableau-sums-finite/comparator.json) · [Verification record](coulter-do-tableau-sums-finite/verification.json)
+
+## The finite-hypergraph diagonal and class-size argument
+
+All three targets passed the ordinary comparator and independent kernel replay. Con-ron verified 554 declarations. The equivalence-relation theorem is axiom-free. [Configuration](uncountable-hypergraph-diagonal/comparator.json) · [Verification record](uncountable-hypergraph-diagonal/verification.json)
