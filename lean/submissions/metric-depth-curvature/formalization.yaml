@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Constant curvature characterizes universal convexity of metric depth regions on Hadamard manifolds
+  description: Universal geodesic convexity of all upper comparison-depth regions is equivalent to
+    convexity at level one half for every equal two-point law and to geodesic convexity of every strict
+    distance-comparison cell. Euclidean spaces satisfy all three conditions.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.ST
+  msc2020:
+  - 51F99
+  - 62G35
+sources:
+- title: Constant curvature characterizes universal convexity of metric depth regions on Hadamard
+    manifolds
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-metric-depth-curvature
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/metric-geometry/metric-depth-curvature
+  relationship: formalizes
+- title: Stanislav Nagy
+  location: https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf
+  relationship: background
+  note: Stanislav Nagy (Problem 15, transfer of depth properties to non-Euclidean spaces)
+status:
+  scope: The general metric-space characterization in the manuscript, including the equal two-point
+    witness. The proof also covers every real inner-product space in its Euclidean specialization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Depth is the infimum of the probabilities of closed distance-comparison cells containing
+    a point. Geodesic convexity quantifies over every constant-speed minimizing path on the unit interval.
+    The equivalence works even without a global geodesic existence hypothesis. In a real inner-product
+    space the strict cells are affine halfspaces, and equality in the triangle inequality locates
+    each point of a minimizing geodesic on the straight segment.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: General characterization of universal geodesic convexity
+    lean: MetricDepthCells.cell_characterization
+    module: SolvedProblems.MetricDepthCells
+    status: proved
+    note: All probability laws and levels, all equally weighted two-point laws at one half, and all
+      strict cells give equivalent universal convexity tests.
+  - source: Euclidean space form
+    lean: MetricDepthCells.euclidean_regions
+    module: SolvedProblems.MetricDepthCells
+    status: proved
+    note: For every real inner-product space, every upper comparison-depth region of a Borel probability
+      law is geodesically convex.

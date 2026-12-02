@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Negative signed equilibrium density can lie inside the positive optimizer’s support
+  description: Finch’s exclusion assertion fails on the explicit seven-point configuration and on
+    a compact smooth union of seven circles in Euclidean 17-space. Genuine finite signed-measure and
+    probability optimizers have densities of opposite sign over an entire component.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 31C20
+  - 51K05
+sources:
+- title: Negative signed equilibrium density can lie inside the positive optimizer’s support
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-negative-density-active-support
+  location: https://github.com/VictorLiwentao/solved-problems/tree/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/negative-density-active-support
+  relationship: formalizes
+- title: Steven Finch
+  location: https://arxiv.org/abs/2611.31045
+  relationship: background
+  note: Steven Finch (§7, Question 5)
+status:
+  scope: Both the finite counterexample and the smooth counterexample are proved end to end. The strict
+    optimization statements quantify over all finite signed Borel measures of mass one and all probability
+    measures. The sign discrepancy holds on the whole third component, including every open neighborhood
+    meeting it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Uses ordinary ambient Euclidean distance, the exact seven integer-coordinate points,
+    and normalized Euclidean surface area on each orthogonal circle of explicit radius 10⁻¹⁰. Lean
+    verifies rational distance enclosures and approximate inverse bounds using kernel computation.
+    The finite potential solutions are proved to exist with exact mass and rigorous weight intervals.
+    Signed strict negative type yields uniqueness for all measure competitors. Explicit full-range,
+    nonzero-speed smooth parametrizations certify the circular geometry. The 1,370-line independent
+    reference exceeds the registry limit and uses the local protected comparator.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Seven-point counterexample to Finch’s exclusion assertion
+    lean: FinchDistance.seven_point_counterexample
+    module: SolvedProblems.NegativeActiveSupport
+    status: proved
+    note: The seven given integer-coordinate points have a unique signed mass-one strict maximizer
+      and a unique probability strict maximizer. At their third point the signed mass belongs to (−0.009,−0.008)
+      and the probability mass belongs to (0.0016,0.0017).
+  - source: Negative signed density occurs on the support of the positive optimizer
+    lean: FinchDistance.smooth_counterexample
+    module: SolvedProblems.NegativeActiveSupport
+    status: proved
+    note: On the union of seven explicitly embedded circles in R¹⁷ both authentic measure-optimization
+      problems have unique strict maximizers. The entire third circle carries constant strictly negative
+      signed density and strictly positive probability density with respect to normalized arclength.
+      Every open neighborhood meeting this circle has the asserted strict mass signs on its intersection.
+  - source: Compact smooth geometry of the witness
+    lean: FinchDistance.smooth_geometry
+    module: SolvedProblems.NegativeActiveSupport
+    status: proved
+    note: The embedding has compact image. Each component of this disjoint union is the full range
+      of an infinitely differentiable regular round-circle parametrization of constant positive speed.
+  - source: Certified finite distance weights and support
+    lean: FinchDistance.weights_exist
+    module: SolvedProblems.NegativeActiveSupport
+    status: proved
+    note: Both potential systems, their numerical bounds and the inactive-row strict inequality follow
+      from explicit rational certificates robust under all stated entrywise distance errors.

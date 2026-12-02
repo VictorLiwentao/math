@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Magnitude cannot recover taxicab embedding dimension
+  description: The unit path and star with m edges have the same exponential-kernel magnitude at every
+    positive scale, while their least taxicab embedding dimensions are one and ceiling(m/2) for m
+    ≥ 2. The dimension discrepancy realizes any prescribed nonnegative integer.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 51F30
+  - 05C12
+sources:
+- title: Magnitude cannot recover taxicab embedding dimension
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-magnitude-tree-embedding-dimension
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/magnitude-tree-embedding-dimension
+  relationship: formalizes
+- title: Gautam Aishwarya
+  location: https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487
+  relationship: background
+  note: Gautam Aishwarya (Section 4.1, p. 105, embedding-dimension conjecture)
+status:
+  scope: Explicit finite shortest-path distances on all m+1 vertices, including the hub. Proves the
+    exact singleton of signed weighting totals and classifies all admissible ambient taxicab dimensions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Finite magnitude uses the row equations for the exponential similarity matrix and arbitrary
+    real weightings. Taxicab embeddings preserve every pairwise distance in real coordinates. The
+    path indices are consecutive natural numbers; a separate vertex represents the star hub.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Common magnitude formula
+    lean: MagnitudeTreeDimension.all_scale_magnitude
+    module: SolvedProblems.MagnitudeTreeDimension
+    status: proved
+    note: Both sets of signed weighting totals are the singleton containing 1 + m(1−exp(−t))/(1+exp(−t)).
+  - source: Path embedding dimension
+    lean: MagnitudeTreeDimension.path_dimension
+    module: SolvedProblems.MagnitudeTreeDimension
+    status: proved
+    note: For every path with at least one edge, a taxicab embedding into dimension k exists exactly
+      when k ≥ 1.
+  - source: Star embedding dimension
+    lean: MagnitudeTreeDimension.star_dimension
+    module: SolvedProblems.MagnitudeTreeDimension
+    status: proved
+    note: The m-leaf star embeds into taxicab dimension k exactly when ceiling(m/2) ≤ k.
+  - source: Unbounded failure of dimension recovery
+    lean: MagnitudeTreeDimension.unbounded_ambiguity
+    module: SolvedProblems.MagnitudeTreeDimension
+    status: proved
+    note: For each gap, two unit trees of the same order have identical magnitude at all positive
+      scales and least taxicab dimensions differing by this gap.

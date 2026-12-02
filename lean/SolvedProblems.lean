@@ -295,3 +295,11 @@ public import SolvedProblems.FlatTorusBallVC
 public import SolvedProblems.AnalyticHalfspaceSymmetry
 public import SolvedProblems.TestingTukeyContourSmoothness
 public import SolvedProblems.TukeyRegionProbabilityContents
+public import SolvedProblems.EmpiricalEntropyFixed
+public import SolvedProblems.MetricDepthCells
+public import SolvedProblems.SampleHullUniformConsistency
+public import SolvedProblems.QuadraticChartGeneralization
+public import SolvedProblems.ProperEscapeCompletion
+public import SolvedProblems.NegativeActiveSupport
+public import SolvedProblems.LogConcaveProcessInformation
+public import SolvedProblems.MagnitudeTreeDimension

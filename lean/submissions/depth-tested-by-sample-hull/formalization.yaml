@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: Depth tested by the convex hull of the same sample
+  description: For compact nonempty convex testing bodies, the uniform depth difference is bounded
+    by the Lévy–Prokhorov error plus a boundary-band term determined by the original law. For iid
+    observations of compact support whose convex hull has null boundary under every translation, the
+    empirical depth formed from the same sample and its hull converges almost surely to the population
+    depth uniformly over all queries.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.ST
+  - math.PR
+  msc2020:
+  - 62G35
+  - 52A22
+sources:
+- title: Depth tested by the convex hull of the same sample
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-depth-tested-by-sample-hull
+  location: https://github.com/VictorLiwentao/solved-problems/tree/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/depth-tested-by-sample-hull
+  relationship: formalizes
+- title: Ilya Molchanov and Stanislav Nagy
+  location: https://arxiv.org/abs/2610.26108
+  relationship: background
+  note: Ilya Molchanov and Stanislav Nagy (Section 7, Figure 6, and Section 8 on data-driven testing
+    bodies)
+status:
+  scope: The entire first theorem, including its deterministic inequality and almost-sure compact-hull
+    conclusion, in nontrivial finite-dimensional real inner-product spaces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: Translative depth is defined using the supremum over all translates that exclude the
+    query. The hypotheses use the actual Hausdorff and Lévy–Prokhorov distances. A separating unit
+    normal moves the competing translate while keeping the query excluded. The reverse estimate compares
+    the original law on the deep interior with the perturbed-law translate, so both estimates use
+    only the original law’s translated boundary bands. The sample is a sequence of measurable functions
+    with identical laws and pairwise independence, which suffices for iid samples. The proof derives
+    weak empirical convergence by the strong law, density in the support, Hausdorff convergence of
+    the sample hull, and uniform decay of translated boundary-band masses.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Simultaneous perturbation estimate
+    lean: EmpiricalHullDepth.uniform_stability
+    module: SolvedProblems.SampleHullUniformConsistency
+    status: proved
+    note: The supremum over all query points of the absolute depth difference is bounded by s+b_K(2r+s+ε)
+      for all ε>0.
+  - source: Exclusion-preserving alignment of translates
+    lean: EmpiricalHullDepth.align
+    module: SolvedProblems.SampleHullUniformConsistency
+    status: proved
+    note: An excluding translate of one compact convex body has a competing excluding translate of
+      the other, with bidirectional pointwise distance at most twice the original Hausdorff bound.
+  - source: Almost-sure uniform consistency
+    lean: EmpiricalHullDepth.iid_compact_hull
+    module: SolvedProblems.SampleHullUniformConsistency
+    status: proved
+    note: The empirical measure and finite testing hull of the same observations give depths converging
+      uniformly almost surely under compact support and the translated-boundary null condition.
+  - source: Empirical law convergence
+    lean: EmpiricalHullDepth.empirical_weak
+    module: SolvedProblems.SampleHullUniformConsistency
+    status: proved
+    note: Pairwise independent, identically distributed observations in a separable metric Borel space
+      have empirical laws converging almost surely in Lévy–Prokhorov distance.

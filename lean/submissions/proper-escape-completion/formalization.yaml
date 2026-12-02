@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: Unbounded deep linear completion trajectories escape in norm
+  description: Every unbounded global full-rank orbit of the finite-temperature depth-N matrix gradient
+    flow tends to infinity in Frobenius norm. Every orbit grows at most on the order of (1+t)^(N/2).
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - cs.LG
+  msc2020:
+  - 37N30
+  - 15A18
+sources:
+- title: Unbounded deep linear completion trajectories escape in norm
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-proper-escape-completion
+  location: https://github.com/VictorLiwentao/solved-problems/tree/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/proper-escape-completion
+  relationship: formalizes
+- title: Rodrigo Treviño
+  location: https://arxiv.org/abs/2610.05551
+  relationship: background
+  note: Rodrigo Treviño (Section 12.4, question 1)
+status:
+  scope: All widths d ≥ 2, integer depths N > 2, and inverse temperatures β > 0. Includes repeated
+    positive singular values and potential limits of corank one. The almost-everywhere corollary explicitly
+    takes the prior global-evolution and unboundedness assertions as hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The flow uses the ordinary Fréchet derivative paired against matrix perturbations by
+    the Frobenius product, the diagonal sensing loss, the singular-value entropy expressed through
+    roots of the Gram characteristic polynomial, and the source metric given by Mathlib continuous
+    functional calculus. The parameterization retains physical time and the theorem assumes unboundedness
+    over all nonnegative times. The supplementary growth bound is derived by differentiating the sum
+    of the fractional Gram eigenvalues even at repeated eigenvalues. The 1,970-line standalone reference
+    uses the local protected comparator and exceeds the current registry line limit.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Proper escape of every unbounded trajectory
+    lean: CompletionEscape.proper_escape
+    module: SolvedProblems.ProperEscapeCompletion
+    status: proved
+    note: For every width d ≥ 2, depth N > 2 and β > 0, any global full-rank solution of the specified
+      matrix gradient equation that is unbounded on nonnegative time tends to infinity in Frobenius
+      norm.
+  - source: Polynomial upper growth bound
+    lean: CompletionEscape.polynomial_growth
+    module: SolvedProblems.ProperEscapeCompletion
+    status: proved
+    note: Every global full-rank solution satisfies ‖W(t)‖_F ≤ C(1+t)^(N/2) for some C > 0 and all
+      t ≥ 1.
+  - source: Transfer of the almost-everywhere result
+    lean: CompletionEscape.almost_everywhere_escape
+    module: SolvedProblems.ProperEscapeCompletion
+    status: proved
+    note: For a measured family of initial data, almost-everywhere global full-rank evolution and
+      almost-everywhere unboundedness imply almost-everywhere escape in Frobenius norm.
+  - source: Exact spectral form of the model clock
+    lean: CompletionEscape.mobility_eq
+    module: SolvedProblems.ProperEscapeCompletion
+    status: proved
+    note: In any positive singular frame the original sum of fractional matrix powers, defined with
+      Mathlib’s continuous functional calculus, equals the operator used to prove dissipation and
+      the growth estimate.

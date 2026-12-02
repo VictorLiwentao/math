@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: An infinite log-concave process with non-Gaussian information fluctuations
+  description: An infinite log-concave process has information variance divided by prefix dimension
+    tending to 1/4. At increasing block endpoints its standardized information converges weakly to
+    a bounded nonconstant law convolved with an independent nondegenerate Gaussian. The limit has
+    variance one and differs from every Gaussian.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.ST
+  msc2020:
+  - 60F05
+  - 60G07
+  - 94A17
+sources:
+- title: An infinite log-concave process with non-Gaussian information fluctuations
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-log-concave-process-information
+  location: https://github.com/VictorLiwentao/solved-problems/tree/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/log-concave-process-information
+  relationship: formalizes
+- title: Dongbin Li
+  location: https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69
+  relationship: background
+  note: Dongbin Li (Conjecture 9, Section 3.3)
+status:
+  scope: The displayed existence theorem gives a counterexample to Dongbin Li’s Conjecture 9. The
+    Lean theorem covers every finite selection of distinct coordinates, every positive prefix length,
+    the variance ratio and the nonnormal subsequential limit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The countable real coordinates are grouped into independent finite rows. A block starts
+    with a truncated Gaussian latent variable. Given its value, the dependent coordinates have independent
+    uniform laws on intervals of affine width. A deterministic interleaving of exponential and uniform
+    noise coordinates regulates the variance at every prefix. The finite projections may omit the
+    latent coordinate and select the other coordinates injectively in any order. The endpoint statistic
+    is the centered negative logarithm of the actual prefix Lebesgue density divided by its own standard
+    deviation.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: An infinite log-concave process need not have Gaussian information fluctuations
+    lean: ProcessInformation.process_counterexample
+    module: SolvedProblems.LogConcaveProcessInformation
+    status: proved
+    note: There is one law on a countable product of real coordinates with log-concave Lebesgue densities
+      for all finite coordinate selections. The information variance divided by the prefix length
+      tends to 1/4. Along block endpoints, the standardized law converges to a unit-variance non-Gaussian
+      convolution of a compactly supported nonconstant law and a nondegenerate Gaussian.
