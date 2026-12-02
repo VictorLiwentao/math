@@ -457,3 +457,7 @@ Ten declarations verify both normalized marked eigenfunctions in every positive 
 ## Uniqueness from the fixed eigenvalue and symmetric Jack constant
 
 Four declarations prove the strict ordering of row-end contents and the injectivity of the symmetric constant-term map on each fixed eigenspace, including repeated eigenvalues across different diagrams. The spectral basis and its independent Jack constants are stated as hypotheses. [Configuration](jack-lax-normalization-uniqueness/comparator.json) · [Verification record](jack-lax-normalization-uniqueness/verification.json)
+
+## Oscillation of the Cantor magnitude series
+
+The checker compares convergence of the defining series, its exact functional equation, the bounds at both scales, and nonexistence of a finite ratio limit. [Configuration](cantor-magnitude-oscillation/comparator.json) · [Verification record](cantor-magnitude-oscillation/verification.json)

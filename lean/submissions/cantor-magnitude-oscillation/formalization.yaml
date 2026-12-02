@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Two similar Cantor sets whose union has no uniform measure
+  description: Proves the ratio of the given Cantor magnitude series at scales 100x and x fails to
+    converge, with explicit bounds along both geometric subsequences.
+  authors:
+  - Wentao Li
+  responsible_maintainers:
+  - Wentao Li
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CA
+  msc2020:
+  - 28A80
+  - 51F99
+sources:
+- title: Two similar Cantor sets whose union has no uniform measure
+  authors:
+  - Wentao Li
+  type: research draft
+  id: Li2026-cantor-union-uniform-measure
+  location: https://github.com/VictorLiwentao/solved-problems/tree/20d83cbfe8bb86accc61a0365419b4ae7b03e829/results/metric-geometry/cantor-union-uniform-measure
+  relationship: formalizes
+status:
+  scope: The power series F(x)=1+Σ₂ⁿ tanh(x/10000ⁿ) is absolutely summable at nonnegative scales.
+    Its scale identity implies F(100x)/F(x)≤1.39 at x=10000ⁿ, but F(100x)/F(x)≥1.43 at x=100·10000ⁿ.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6 (Codex)
+    framework: OpenAI Codex
+    tool_setup: Pinned Lean 4 and Mathlib v4.35.0.
+    prompting_notes: The repository owner requested high-impact formalizations with exact hypotheses,
+      index entries and kernel verification.
+fidelity:
+  divergences: The base 10000, dilation 100 and exact exponential formula for each gap match the manuscript.
+    The proof gives disjoint numerical bounds directly, so it does not require identifying the two
+    limiting constants. The geometric realization as the magnitude of the Cantor set, convergence
+    of the individual maximizing probabilities and the gluing criterion for their union are separate
+    arguments.
+review:
+  status: self-assessed
+  notes: The target statements were compared with the versioned manuscript. Independent human review
+    is pending.
+alignment:
+  statements:
+  - source: Convergence of the magnitude series
+    lean: CantorMagnitudeOscillation.summable_terms
+    module: SolvedProblems.CantorMagnitudeOscillation
+    status: proved
+    note: The nonnegative gap series converges for every x≥0.
+  - source: Exact scale identity
+    lean: CantorMagnitudeOscillation.scale_identity
+    module: SolvedProblems.CantorMagnitudeOscillation
+    status: proved
+    note: F(10000x)=2F(x)-1+tanh(10000x).
+  - source: Explicit ratio separation
+    lean: CantorMagnitudeOscillation.separated_ratios
+    module: SolvedProblems.CantorMagnitudeOscillation
+    status: proved
+    note: On the two scale sequences the ratio is bounded above by 1.39 and below by 1.43 respectively.
+  - source: Nonexistent magnitude ratio limit
+    lean: CantorMagnitudeOscillation.no_ratio_limit
+    module: SolvedProblems.CantorMagnitudeOscillation
+    status: proved
+    note: There is no real limit of F(100x)/F(x) at infinity.
