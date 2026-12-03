@@ -1,0 +1,51 @@
+name: Research release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &release_paths
+      - '.github/workflows/research-release.yml'
+      - 'scripts/reproduce_release.py'
+      - 'lean/**'
+      - 'results/**/*.tex'
+      - 'results/**/*.pdf'
+  pull_request:
+    paths: *release_paths
+
+permissions:
+  contents: read
+
+jobs:
+  papers:
+    runs-on: ubuntu-24.04
+    container: debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+    steps:
+      - name: Install the Debian 13 PDF toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates python3 lmodern texlive-latex-base texlive-latex-recommended texlive-pictures texlive-fonts-recommended
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/build_catalogue.py --check
+      - run: python3 scripts/reproduce_release.py --all-pdfs
+
+  proofs:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap zstd
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o lean.tar.zst
+          echo '7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Compare the statements, replay the proofs, and audit the axioms
+        run: python3 scripts/reproduce_release.py --lean-only --fetch-cache
