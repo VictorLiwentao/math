@@ -8,4 +8,4 @@ A Banach space of negative type has finite magnitude on every compact subset exa
 
 Original question, Tom Leinster and Mark Meckes (2021), ambient-space strengthening of Theorems 2.1 and 3.1. [Source](https://arxiv.org/abs/2112.12889)
 
-**Significance estimate 82/100.** Classifies all ambient spaces in this class and gives Hilbert ellipsoid examples. The original existence question already had an answer in ℓ1. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 82/100.** Classifies all ambient spaces in this class and gives Hilbert ellipsoid examples. The original existence question already had an answer in ℓ1. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/BanachMagnitudeClassification.lean). Independent mathematical review and priority confirmation are pending.

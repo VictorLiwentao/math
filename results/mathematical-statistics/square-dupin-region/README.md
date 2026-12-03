@@ -10,4 +10,4 @@ Four density patches surrounding the empty square reduce the cap mass to a recip
 
 Original question by Stanislav Nagy (2019), Problem 18, strict convexity of Dupin floating bodies. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 59/100.** Answers the strict-convexity question in the bounded smooth setting. The elementary construction distinguishes the stronger supporting-line condition from an ordinary flat depth contour. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 59/100.** Answers the strict-convexity question in the bounded smooth setting. The elementary construction distinguishes the stronger supporting-line condition from an ordinary flat depth contour. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SquareDupinParallelograms.lean). Independent mathematical review and priority confirmation are pending.

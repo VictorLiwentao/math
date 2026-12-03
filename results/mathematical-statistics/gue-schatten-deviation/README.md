@@ -8,4 +8,4 @@ For every fixed real Schatten order at least one, matching exponential upper and
 
 Original question, Shuya Yu (2026), Sections 5.4.2–5.4.3, equations (5.13) and (5.15). [Source](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf)
 
-**Significance estimate 79/100.** Gives a finite-size relative-deviation exponent throughout the fixed-order range, including the crossover between the two costs. Constants may depend on the order. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 79/100.** Gives a finite-size relative-deviation exponent throughout the fixed-order range, including the crossover between the two costs. Constants may depend on the order. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/HermitianSchattenScale.lean). Independent mathematical review and priority confirmation are pending.

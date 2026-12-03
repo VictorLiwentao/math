@@ -8,4 +8,4 @@ The sharp universal population contamination threshold is (5 − √21)/2 for cl
 
 Original question, Vida Zamanifarizhandi and Joni Virta (2024), Section 2, robustness of metric lens depth. [Source](https://arxiv.org/abs/2411.11580)
 
-**Significance estimate 77/100.** Identifies exact robustness limits in general metric spaces and quantifies the cost of boundary ties. Euclidean sample breakdown had been studied previously. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 77/100.** Identifies exact robustness limits in general metric spaces and quantifies the cost of boundary ties. Euclidean sample breakdown had been studied previously. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/LensMedianBreakdown.lean). Independent mathematical review and priority confirmation are pending.

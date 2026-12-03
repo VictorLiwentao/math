@@ -8,4 +8,4 @@ An analytic equivalence relation has continuum-sized classes but no generating B
 
 Original question, Tyler Arant, Alexander S. Kechris and Patrick Lutz (2024), Question 4. [Source](https://arxiv.org/abs/2409.08624v1)
 
-**Significance estimate 83/100.** The example gives a ZFC obstruction beyond ordinary Borel graphability and rules out every finite edge size at once. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 83/100.** The example gives a ZFC obstruction beyond ordinary Borel graphability and rules out every finite edge size at once. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/UncountableClassesNoBorelHypergraph.lean). Independent mathematical review and priority confirmation are pending.

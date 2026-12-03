@@ -10,4 +10,4 @@ Original question, Dušan Pokorný, Petra Laketa and Stanislav Nagy (2022), Sect
 
 The source distinguishes a unique median from a median segment. The later problem list asks explicitly about random samples. [GeMS Problem 24](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf) · [Exact certificate](verify.py)
 
-**Significance estimate 81/100.** Disproves the proposed convex-hull description of lower-dimensional sample medians and answers the associated existence question under smooth sampling. An exact rational certificate accompanies the proof. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 81/100.** Disproves the proposed convex-hull description of lower-dimensional sample medians and answers the associated existence question under smooth sampling. An exact rational certificate accompanies the proof. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/EvenDimensionalTukeyMedians.lean). Independent mathematical review and priority confirmation are pending.

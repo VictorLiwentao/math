@@ -10,4 +10,4 @@ The angular law stays uniform while mass moves between radial shells. The exampl
 
 Original question by Stanislav Nagy (2019), Problem 5, the proposed density regularity conditions. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 61/100.** Rules out the listed regularity assumptions simultaneously. The obstruction uses the classical distinction between angular and central symmetry. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 61/100.** Rules out the listed regularity assumptions simultaneously. The obstruction uses the classical distinction between angular and central symmetry. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/AnalyticHalfspaceSymmetry.lean). Independent mathematical review and priority confirmation are pending.

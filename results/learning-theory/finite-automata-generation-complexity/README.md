@@ -14,7 +14,7 @@ A transition table with order $k$ states reads addresses drawn from $k^k$ possib
 
 ## Proof and priority
 
-The PDF gives the full argument. The checker compares 745 address pairs and exhausts 21,845 short address words. It independently computes exact maximum lengths and counts for up to seven addresses. Independent mathematical review and Lean formalization are pending.
+The PDF gives the full argument. The checker compares 745 address pairs and exhausts 21,845 short address words. It independently computes exact maximum lengths and counts for up to seven addresses. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/AutomataGenerationComplexity.lean). Independent mathematical review and priority confirmation are pending.
 
 The source supplies the reset rule, the upper bound by products, and the criterion using finite intersections. Its lower bound with a comparator that reads fixed binary addresses loses strength when the family has superexponentially many members in the state budget. The new lookup encoding handles precisely that regime. The 2025 preprint predates the ICML formulation. Ang and Shallit’s two-language result concerns the shortest shared word. [Preprint](https://arxiv.org/abs/2511.05759) · [Ang and Shallit](https://arxiv.org/abs/0910.1528)
 

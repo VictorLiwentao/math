@@ -1,7 +1,20 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr,tikz}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Perpendicular rectangles disprove the magnitude Brunn--Minkowski conjecture},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A rectangle counterexample for magnitude}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{1}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,9 +24,11 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\begin{document}\maketitle
-\paragraph{Conjecture.} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$. Aishwarya records the proposal as a personal communication in May 2015 and states it publicly in his 2021 dissertation (p.~12, also p.~102). We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
+\date{Revised December 3, 2026}
+\begin{document}
+\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
+\begin{abstract}Two perpendicular rectangles have a square as their Minkowski midpoint. At scale $1/1000$ the magnitude of this square is strictly smaller than the geometric mean of the two rectangle magnitudes, reversing Madiman's proposed inequality. We separate the values by rational bounds. The same obstruction gives counterexamples for every $1<p\le2$ and for maximum diversity. A mismatch between the support function of a square and a quadratic form gives the strict gap.\end{abstract}
+\section{Question and main result} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$. Aishwarya records the proposal as a personal communication in May 2015 and states it publicly in his 2021 dissertation (p.~12, also p.~102). We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
 \begin{theorem}
 In the Euclidean plane let $t=1/1000$, $\epsilon=1/100$, $Q=[-1,1]^2$,
 \[
@@ -28,9 +43,23 @@ Then $(A+B)/2=Q$ and
 \]
 For every $1<p\le2$ there are widths and scales giving the strict reverse inequality in $\ell_p^2$. The same counterexamples reverse the proposed maximum-diversity inequality.
 \end{theorem}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.90cm,y=0.90cm,font=\small]
+  \foreach \x/\a/\b/\name in {0/1.99/.01/A,5/.01/1.99/B,10/1/1/Q}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[gray!35,thin] (-2.04,0)--(2.04,0) (0,-2.04)--(0,2.04);
+      \filldraw[fill=inklink!14,draw=inklink,line width=.45pt] (-\a,-\b) rectangle (\a,\b);
+      \node at (0,-2.38) {$\name$};
+    \end{scope}}
+\end{tikzpicture}
+\caption{The rectangles and their Minkowski midpoint at the same scale, before dilation by $t$. Each long half-width is $1.99$ and each short half-width is $0.01$. The square has half-width one.}
+\end{figure}
 Here $tA$ means ordinary dilation; it equivalently multiplies all distances by $t$. We use the finite signed weight definition of magnitude, taking the supremum over finite subsets for compact sets. All the norms used below have negative type, as also follows from the projection formulas.
 
-\paragraph{Distance-energy deficit of the square.}
+\section{Why the square loses distance energy}
+The midpoint operation averages the two half-widths coordinate by coordinate. Thus both half-widths of $(A+B)/2$ are one. A segment in either rectangle will supply a lower bound; the difficulty is an upper bound on the square that works even for signed weights.
+
 For any finite signed mass $\nu$ of total one on $Q$, put $E(\nu)=\iint|x-y|_2\,d\nu(x)d\nu(y)$. Write $\sigma$ for uniform probability on the circle. For $u=(\cos\theta,\sin\theta)$ set $h=|u_1|+|u_2|$, the square's support function. The projected mass is supported on $[-h,h]$. Its cumulative signed mass function $F(r)$ obeys
 \[
  \iint|s-r|\,d\nu_u(s)d\nu_u(r)=2\int_{-h}^h F(r)(1-F(r))\,dr
@@ -42,14 +71,14 @@ The first equality counts the signed products on either side of each cut. The pr
 \]
 Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. The integral is therefore at least $1/2-4/\pi^2$. Using $\pi>3$ and $\sqrt2<3/2$ yields $2-E(\nu)>1/48$, uniformly. In particular $E(\nu)\le95/48$.
 
-\paragraph{From energy to an explicit magnitude bound.}
+\section{A rational certificate at one scale}
 If $D$ is a finite distance matrix in $Q$ and $M=95/48$, the matrix $M\mathbf1\mathbf1^T-D$ is positive semidefinite: for weights of nonzero sum normalize to mass one and apply the preceding bound, and use continuity for zero sum. The entrywise exponential power series and Schur's product theorem give
 \[
  (e^{-tD_{ij}})_{ij}\succeq e^{-tM}\mathbf1\mathbf1^T .
 \]
-Hence the similarity energy at mass one is at least $e^{-tM}$ and $\operatorname{Mag}(tQ)\le e^{tM}\le(1-tM)^{-1}$. Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
+Hence the similarity energy at mass one is at least $e^{-tM}$ and $\operatorname{Mag}(tQ)\le e^{tM}\le(1-tM)^{-1}$. Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
 
-\paragraph{Every exponent above one.}
+\section{The remaining exponents}
 Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero and its a.e.\ second derivative
 \[
  H''(r)=(p-1)|r|^{p-2}(1+|r|^p)^{1/p-2}
@@ -57,10 +86,17 @@ Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero a
 is positive off zero, integrable, and has finite first absolute moment. Since $H'(\pm\infty)=\pm1$, $H(r)=\tfrac12\int|r-v|H''(v)\,dv$: the slopes agree and the additive constant is fixed by $H(r)-r\to0$ at positive infinity and evenness of $H''$. Homogenizing gives $\|(x_1,x_2)\|_p=\tfrac12\int |x_2-vx_1|H''(v)\,dv$, also when $x_1=0$. Normalize the directions $(-v,1)$ to unit length, absorb their lengths in the finite measure, and symmetrize antipodally. This gives $\|x\|_p=\int|\langle x,u\rangle|d\lambda_p(u)$ for a measure with full support on the circle. In particular $\int h\,d\lambda_p=\|e_1\|_p+\|e_2\|_p=2$.
 
 The same one-dimensional deficit gives $2-E_p(\nu)\ge c\int(h^2-q)^2d\lambda_p$ for an absolute $c>0$, since $h\le\sqrt2$. Restrictions of quadratic forms form a closed finite-dimensional subspace of $L^2(\lambda_p)$. It does not contain $h^2$: full support and continuity would imply equality everywhere, whereas $h^2=1+|\sin(2\theta)|$ has corners. Its squared distance to that subspace is strictly positive, independently of $\nu$. Thus $\sup_\nu E_p(\nu)\le2-\delta_p$ for some $\delta_p>0$. Choose $0<\epsilon<\min(1,\delta_p)$ and then $t>0$ so small that $\exp((2-\delta_p)t)<1+(2-\epsilon)t$. The same square, rectangle and interval comparisons complete the disproof.
-\paragraph{Sources and priority.}
-\href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), pp.~12, 83, 102 and reference [38], crediting Mokshay Madiman (2015)};
-\href{https://github.com/VictorLiwentao/solved-problems/tree/13ee6c96fe787df40363670d4ddbfb0923d9cfb8/results/metric-geometry/magnitude-first-variation}{Wentao Li, earlier draft on the projection-moment obstruction for first variation};
-\href{https://arxiv.org/abs/2610.13958}{Pendyala, scalar first variation and the exponential upper estimate}. The projection argument builds on the earlier draft. The present statements concern Minkowski combinations and include a direct proof and a fixed-scale numerical certificate.
+\section{Relation to previous work}
+Aishwarya records both the conjecture and the positive $p=1$ result \cite[Theorem~3.2.38]{aish}. We use the projection-moment obstruction from an earlier first-variation argument \cite{li}. For the exponential magnitude bound and the scalar first variation, see also Pendyala \cite{pend}. Here the strict inequality holds at a specified positive scale.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section{Formal statement and verification}
+The target \texttt{euclidean\_counterexample} asserts midpoint equality and the three rational inequalities for both magnitude and maximum diversity. Lean represents planar points by complex numbers. For the lower estimate its proof assigns equal positive mass to the four corners of each rectangle. The written argument uses an inscribed interval instead. The target \texttt{all\_exponents} quantifies over real $1<p\le2$ and permits the width and scale to depend on $p$. The bundled Python calculation checks only the final rational comparison.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L90}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/MadimanAllExponents.lean#L816}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MadimanAllExponents.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/madiman-all-exponents/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{aish} G. Aishwarya. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Some information-theoretic notions of size in the metric setting}. Ph.D. dissertation, University of Delaware (2021), pp.~12, 83, 102 and reference 38, crediting M. Madiman (May 2015).
+\bibitem{li} W. Li. \href{https://github.com/VictorLiwentao/solved-problems/tree/13ee6c96fe787df40363670d4ddbfb0923d9cfb8/results/metric-geometry/magnitude-first-variation}{Ellipsoids are the equality cases in the first-variation bound for magnitude}. Earlier research draft, projection-moment argument (2026).
+\bibitem{pend} V. S. Pendyala. \href{https://arxiv.org/abs/2610.13958}{Thirteen results in magnitude theory}. arXiv:2610.13958 (2026).
+\end{thebibliography}
 \end{document}

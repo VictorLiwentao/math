@@ -10,4 +10,4 @@ Original question, Stanislav Nagy (2025), Problem 28. [Source](https://gems.karl
 
 The proof pairs the midpoint and half-difference of the sampled endpoints to obtain the positive spherical result. [Earlier counterexamples for a different depth](https://doi.org/10.1007/s11222-023-10216-4)
 
-**Significance estimate 75/100.** Separates elliptical and spherical symmetry for a basic depth axiom. The counterexample persists after smoothing. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 75/100.** Separates elliptical and spherical symmetry for a basic depth axiom. The counterexample persists after smoothing. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SphericalDepthMonotonicity.lean). Independent mathematical review and priority confirmation are pending.

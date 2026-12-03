@@ -10,4 +10,4 @@ Original question, Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller a
 
 The Voronoi-cell count is independent of aspect ratio. The optimal order remains open.
 
-**Significance estimate 73/100.** Proves the proposed arbitrary-lattice bound without a restriction on the shape of the lattice. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 73/100.** Proves the proposed arbitrary-lattice bound without a restriction on the shape of the lattice. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FlatTorusBallVC.lean). Independent mathematical review and priority confirmation are pending.

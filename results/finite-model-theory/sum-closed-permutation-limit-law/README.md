@@ -14,7 +14,7 @@ Start with sparse levels and insert carefully capped peaks using the Pantone–V
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent review and Lean formalization are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/PermutationGridLogicalLaw.lean). Independent mathematical review and priority confirmation are pending.
 
 Braunfeld and Kukla asked separately about general proper classes in Question 5.4. The sum-closed class here has an ordinary exponential growth rate, which rules out using oscillation of that rate as the argument. The construction uses Pantone and Vatter’s 2026 grid estimates. Falgas-Ravry, Markström, Räty and Skerman study limiting probabilities for small classes. [Grid estimates](https://arxiv.org/abs/2610.30369v1) · [Small classes](https://arxiv.org/abs/2610.34328)
 

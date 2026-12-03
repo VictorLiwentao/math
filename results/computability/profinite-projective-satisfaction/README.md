@@ -8,4 +8,4 @@ At every finite projective level a single pure group sentence defines a complete
 
 Original question, André Nies (2019), slide 34, repeated as Shanghai Problem 17 in 2025. [Source](https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf)
 
-**Significance estimate 82/100.** Sharpens a general projective upper bound at every level, with hardness already on metabelian groups of bounded exponent. The classification of finer degrees remains open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 82/100.** Sharpens a general projective upper bound at every level, with hardness already on metabelian groups of bounded exponent. The classification of finer degrees remains open. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/ProfiniteProjectiveCompleteness.lean). Independent mathematical review and priority confirmation are pending.

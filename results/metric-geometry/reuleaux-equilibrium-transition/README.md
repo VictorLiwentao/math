@@ -8,4 +8,4 @@ The Riesz distance-power equilibrium changes from having a nonatomic part to the
 
 Original question, Ryan Matzke (2024), UP24 Question 3.1, recorded in 2025. [Source](https://arxiv.org/abs/2504.04845)
 
-**Significance estimate 59/100.** Gives a complete discrete-versus-continuous transition for the curved body singled out in the question. It leaves the subthreshold distribution implicit. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 59/100.** Gives a complete discrete-versus-continuous transition for the curved body singled out in the question. It leaves the subthreshold distribution implicit. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/ReuleauxThreeCornerDeficit.lean). Independent mathematical review and priority confirmation are pending.

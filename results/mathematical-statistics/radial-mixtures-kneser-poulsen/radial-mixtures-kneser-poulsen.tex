@@ -1,7 +1,20 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Radial mixtures under contractions of their centers},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Radial mixtures under contractions}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{1}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,9 +24,11 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Radial mixtures under contractions of their centers}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\begin{document}\maketitle
-\paragraph{Problem.} Can moving possible signals closer increase the entropy observed after adding radial noise? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera asked this in 2022. The Gaussian comparison for arbitrary contractions in every dimension is due to Aishwarya and Li. We give a geometric criterion valid for arbitrary radial nonincreasing noise, even for different noise profiles at different signals.
+\date{Revised December 3, 2026}
+\begin{document}
+\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
+\begin{abstract}Contracting the centers of a planar mixture of integrable decreasing radial profiles increases every excess-mass integral and preserves total mass. For common independent noise this holds for arbitrary planar signal laws under a $1$-Lipschitz map. In higher dimensions we require a contracting motion in two extra dimensions. The geometric step characterizes the set functions whose integrals over ball coverage increase along every such motion. Entropy inequalities follow by testing the resulting majorization order.\end{abstract}
+\section{Question and main result} Can moving possible signals closer increase the entropy observed after adding radial noise? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera ask in Question~1 (2022) for sufficient hypotheses, including radial symmetry or unconditionality, for an entropy comparison. We address the radial setting. The Gaussian comparison for arbitrary contractions in every dimension is due to Aishwarya and Li. We give a geometric criterion valid for arbitrary radial nonincreasing noise, even for different noise profiles at different signals.
 \begin{theorem}
 Suppose two finite configurations $(x_i),(y_i)$ in $\RR^d$ are joined, after the standard embedding into $\RR^{d+2}$, by a piecewise analytic motion with all pairwise distances nonincreasing. For integrable nonnegative radial nonincreasing profiles $g_i$, define
 \[
@@ -27,7 +42,7 @@ We prove the more general characterization below. A set function $H$ on subsets 
 \]
 for $i\ne j$ outside $A$. Write $J(p)=\int H(\{i:z\in B(p_i,r_i)\})\,dz$. For fixed dimension $d\ge1$, exactly the supermodular functions have $J(y)\ge J(x)$ for every choice of radii and every such contraction. Here $J$ uses $d$-dimensional volume at the endpoints.
 
-\paragraph{Weighted walls.}
+\section{Supermodularity and the moving walls}
 Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is the linear combination, with coefficients $c_T$, of the volumes of the intersections indexed by nonempty $T$. Work first in dimension $D=d+2$ and add a common offset $s\ge0$ to all squared radii. Denote the resulting functional at motion time $t$ by $J_D(t,s)$. Put $\pi_i(z)=|z-p_i(t)|^2-r_i^2$. On the hyperplane $L_{ij}=\{\pi_i=\pi_j\}$ put $A(z)=\{k\notin\{i,j\}:\pi_k(z)\le\pi_i(z)\}$. For distinct centers the intersection version of Csik\'os's motion formula (Bezdek and Connelly, Theorem 2) gives
 \[
  \frac{\partial J_D}{\partial t}
@@ -37,7 +52,7 @@ Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is th
 \]
 Indeed in the intersection for $T\supseteq\{i,j\}$ the farthest-point wall is the part with $\pi_i\le s$ and $\pi_k\le\pi_i$ for $k\in T\setminus\{i,j\}$. Its total coefficient is $\sum_{U\subseteq A(z)}c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z))$. Neither the hyperplane nor this coefficient depends on $s$. One may first use generic squared radii to avoid coincident bisectors; approximation gives the final volume inequalities for all radii since boundaries have measure zero. For generic radii ties of three powers along a whole wall are absent for a.e.\ motion time, by Fubini in the radii. Coincident centers on a time interval can be handled directly: within each intersection retain only the smallest concentric ball. With distinct radii a discarded ball cannot have greatest power on a wall where the smaller concentric ball is also present. Thus all terms with distinct active centers still sum by the same rule, and pairs with identical centers have zero distance derivative. Isolated collisions are harmless by continuity. On smooth pieces the intersection volumes are locally absolutely continuous in time (bound the symmetric difference by the swept shells of the moving balls); piecewise analytic motions here are taken smooth up to the ends of each piece, or by endpoint limits.
 
-\paragraph{Removing two dimensions.}
+\section{Recovering endpoint volumes}
 For supermodular $H$ every integral in the formula is nonnegative and nondecreasing in $s$. Because $d'_{ij}\le0$, the endpoint difference $J_D(1,s)-J_D(0,s)$ is nondecreasing in $s$ after integration along the path. At an endpoint the centers all lie in $\RR^d$. Slice in the two extra coordinates and use polar area $\pi\,du$ at squared radius $u$. If $J_d(q,v)$ uses squared radii $r_i^2+v$ and an empty ball when this is negative, then
 \[
  J_D(q,s)=\pi\int_{-\infty}^{s} J_d(q,v)\,dv .
@@ -52,23 +67,30 @@ For the planar statement an explicit motion in $\RR^2\oplus\RR^2$ is
 \]
 Each squared pair distance is the convex combination of the endpoint squared distances with weights $(1+\cos\theta)/2,(1-\cos\theta)/2$. The same assertion applies in any dimension when a motion in two extra dimensions exists.
 
-\paragraph{Radial profiles and entropies.}
+\section{From balls to noise distributions}
 Use nonnegative finite sums of weighted ball indicators at each center and take $H(S)=(\sum_{i\in S}a_i-b)_+$, which is supermodular for $a_i\ge0$. Duplicated centers travel together. Approximate arbitrary radial nonincreasing integrable profiles from below by such sums; monotone convergence proves the claim. For a common noise density $g$ and an arbitrary signal $X$, approximate $X$ almost surely by finitely valued $X_m$. The densities $\EE g(\cdot-X_m)$ converge in $L^1$ by continuity of translation in $L^1$ and dominated convergence, also after a Lipschitz map. The hinge integrals are $L^1$-continuous.
 Equal mass and the hinge inequalities imply the usual convex integral comparisons (represent a convex test by affine functions and positive mixtures of hinges, truncating at both ends). Thus all finite positive R\'enyi orders, including Shannon when finite, decrease on contraction. The order-infinity result follows from the largest threshold of positive hinge integral, and order zero from $\int\min(F,b)/b\uparrow |\{F>0\}|$ as $b\downarrow0$. For concave powers $0<p<1$ one can integrate $\min(F,b)$ against $b^{p-2}db$; for convex powers $p>1$ use the hinges against that weight.
 
-\paragraph{Transmission.}
+\subsection*{Information and capacity for a finite signal alphabet}
 For signal probabilities $a_i$ and bounded radial log-concave noise density $f$, the Sibson information of order $\alpha>0$, $\alpha\ne1$, is
 \[
  \frac{\alpha}{\alpha-1}\log\int\left(\sum_i a_i f(z-x_i)^\alpha\right)^{1/\alpha}dz .
 \]
 Apply the conclusion to profiles $a_i f^\alpha$ with exponent $1/\alpha$; the prefactor has the correct sign in both ranges. At $\alpha=1$ subtract the unchanged conditional noise entropy. At $\alpha=\infty$ integrate the superlevel unions of $\max_{i:a_i>0} f(z-x_i)$; the union inequality follows from the supermodular test $H(S)=-\mathbf1_{S\ne\varnothing}$. Optimizing over priors gives the same comparison for capacity. A fixed-prior order-zero defined by the right limit inherits the inequality as well. These statements do not presume the unresolved geometric conjecture for arbitrary higher-dimensional contractions.
 
-\paragraph{Primary sources.}
-\href{https://arxiv.org/abs/2210.12842}{Aishwarya et al., Question 1 (2022; published 2023)};
-\href{https://arxiv.org/abs/math/0108098}{Bezdek and Connelly, particularly Theorem 2 and the dimension-lift argument};
-\href{https://doi.org/10.1007/s10998-008-8121-4}{Bezdek and Connelly, weighted Kneser--Poulsen conjecture, Boolean flowers and compatible positive sums (2008)};
-\href{https://arxiv.org/abs/2409.03664}{Aishwarya and Li, Gaussian noise (2024; published 2025)};
-\href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Dongbin Li, Conjecture 10 (2023)}. The geometric inference extends the established wall formula. Priority for the set-function characterization and the radial mixture consequence requires specialist review.
+\section{Relation to previous work}
+Question~1 in \cite{problem} asks for sufficient hypotheses. The plane needs no assumption on the signal beyond independence from a common radial noise. Gaussian noise in arbitrary dimension is treated in \cite{gauss}. For general dimensions our proof uses a contracting motion in two extra dimensions. The weighted-wall identity draws on \cite{walls,weights}. For the information-theoretic formulation see also \cite[Conjecture~10]{dong}.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section{Formal statement and verification}
+The targets \texttt{planar\_profiles} and \texttt{planar\_independent} assert majorization for finite configurations and for arbitrary planar signals with a common independent radial noise law. In the latter, the radial noise integrates to one and the two pushforward laws are identified with their densities. The formal profile is antitone on strictly positive radii, so integrable singularities near zero are allowed. The two other targets cover the lifted-motion theorem and the supermodularity characterization. The formal argument differentiates smooth approximations to intersection indicators and passes to the limit. The written proof uses the classical wall formula. The information and capacity inequalities in the preceding section are written corollaries. The four comparator targets end at majorization and the geometric characterization.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L102}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/RadialMixtureMajorization.lean#L1289}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/RadialMixtureMajorization.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/radial-mixtures-kneser-poulsen/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{problem} G. Aishwarya, I. Alam, D. Li, S. Myroshnychenko and O. Zatarain-Vera. \href{https://doi.org/10.1112/mtk.12210}{Entropic exercises around the Kneser--Poulsen conjecture}. Mathematika (2023), Question 1; first posted in 2022.
+\bibitem{walls} K. Bezdek and R. Connelly. \href{https://arxiv.org/abs/math/0108098}{Pushing disks apart: The Kneser--Poulsen conjecture in the plane}. Discrete and Computational Geometry 28 (2002), 239--255, Theorem 2.
+\bibitem{weights} K. Bezdek and R. Connelly. \href{https://doi.org/10.1007/s10998-008-8121-4}{On the weighted Kneser--Poulsen conjecture}. Periodica Mathematica Hungarica (2008).
+\bibitem{gauss} G. Aishwarya and D. Li. \href{https://arxiv.org/abs/2409.03664}{The Kneser--Poulsen phenomena for entropy}. arXiv:2409.03664 (2024).
+\bibitem{dong} D. Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{A study of information content in linear and metric spaces}. Ph.D. dissertation, University of Delaware (2023), Conjecture 10.
+\end{thebibliography}
 \end{document}

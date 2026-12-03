@@ -10,4 +10,12 @@ The construction modifies projected probabilities only for halfplanes that canno
 
 Original question by Stanislav Nagy (2019), Problem 1, finite-expectation question. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 86/100.** Resolves an explicit remaining characterization question after the general conjecture had been disproved. Finite variance and arbitrarily many matching moments still permit exact nonuniqueness. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 86/100.** Resolves an explicit remaining characterization question after the general conjecture had been disproved. Finite variance and arbitrarily many matching moments still permit exact nonuniqueness.
+
+## Formal statement and verification
+
+The formal theorem compares every depth value and every coordinate moment of total degree at most the chosen order. Its baseline uses three smooth patches and a polynomial tail.
+
+[Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L52) · [Reference theorem](../../../lean/Statements/FiniteMomentDepthNonuniqueness.lean#L1487) · [Lean proof](../../../lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean) · [Comparator targets](../../../lean/submissions/finite-moment-tukey-nonuniqueness/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
+
+Independent mathematical review and priority confirmation are pending.

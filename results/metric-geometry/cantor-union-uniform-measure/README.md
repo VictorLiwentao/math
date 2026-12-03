@@ -8,4 +8,4 @@ Two separated similar Cantor sets each possess a limiting maximum-diversity meas
 
 Original question, Tom Leinster and Emily Roff (2019), Section 10(1), unions and their uniform measure. [Source](https://arxiv.org/abs/1908.11184)
 
-**Significance estimate 66/100.** Gives a counterexample even when the components have identical shape up to scaling. The periodic Cantor magnitude formula has classical antecedents. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 66/100.** Gives a counterexample even when the components have identical shape up to scaling. The periodic Cantor magnitude formula has classical antecedents. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/CantorMagnitudeOscillation.lean). Independent mathematical review and priority confirmation are pending.

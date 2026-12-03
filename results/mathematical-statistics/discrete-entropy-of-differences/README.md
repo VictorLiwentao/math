@@ -8,4 +8,4 @@ Subtracting an independent copy of a log-concave integer-valued variable increas
 
 Original question, Jiange Li, credited by Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-B, equation (63). [Source](https://arxiv.org/abs/2610.15716)
 
-**Significance estimate 83/100.** Resolves the discrete difference question for arbitrary log-concave masses through an order comparison stronger than Shannon entropy. The positive-sum question remains open in the cited source. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 83/100.** Resolves the discrete difference question for arbitrary log-concave masses through an order comparison stronger than Shannon entropy. The positive-sum question remains open in the cited source. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/IntegerDifferenceMajorization.lean). Independent mathematical review and priority confirmation are pending.

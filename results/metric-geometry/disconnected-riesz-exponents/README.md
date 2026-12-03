@@ -8,4 +8,4 @@ For one rotation-invariant circle metric, uniform measure minimizes Riesz energy
 
 Original question, Peter Grabner (2024), UP24 Question 5.1, recorded in 2025. [Source](https://arxiv.org/abs/2504.04845)
 
-**Significance estimate 67/100.** Refutes universal monotonicity with an explicit rotation-invariant metric on the circle. The standard geodesic and chordal distances are separate cases. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 67/100.** Refutes universal monotonicity with an explicit rotation-invariant metric on the circle. The standard geodesic and chordal distances are separate cases. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/DisconnectedRieszMetric.lean). Independent mathematical review and priority confirmation are pending.

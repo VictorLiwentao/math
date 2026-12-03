@@ -10,4 +10,4 @@ The product laws force parabolic level curves. Their unique affine extensions me
 
 Original question by Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner (2017), extension question following Proposition 6. [Original source](https://proceedings.mlr.press/v65/casalaina-martin17a.html)
 
-**Significance estimate 78/100.** Resolves a general extension question from COLT with a smooth example on three outcomes. The obstruction already appears at the level of identification. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 78/100.** Resolves a general extension question from COLT with a smooth example on three outcomes. The obstruction already appears at the level of identification. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/IndependentForecastExtension.lean). Independent mathematical review and priority confirmation are pending.

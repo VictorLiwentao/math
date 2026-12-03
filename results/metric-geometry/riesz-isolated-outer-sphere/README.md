@@ -8,4 +8,4 @@ For Riesz exponents below d − 5, the outermost sphere carries positive mass an
 
 Original question, Djalil Chafaï (2022), closing open questions, also Womersley and Saff at UP24 (2024). [Source](https://coulomb.sciencesconf.org/data/pages/Chafai.pdf)
 
-**Significance estimate 68/100.** Proves an outer support gap across a range of long-range interactions. The one-sphere threshold is known and the number of inner components remains open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 68/100.** Proves an outer support gap across a range of long-range interactions. The one-sphere threshold is known and the number of inner components remains open. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/RieszOuterSphere.lean). Independent mathematical review and priority confirmation are pending.

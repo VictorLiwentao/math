@@ -1,7 +1,20 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Every small-scale magnitude limit occurs on a compact L1 space},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Small-scale magnitude in compact L1 spaces}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{1}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -9,25 +22,32 @@
 \newcommand{\EE}{\mathbb E}
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\relint}{relint}
-\title{Every small-scale magnitude limit occurs on a compact L1 space}
+\title{Every small-scale magnitude limit occurs on a compact $L_1$ space}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
-\paragraph{Question.} Kali\v{s}nik and Le\v{s}nik ask after Corollary 3.11 of their arXiv v2 whether every nonempty compact tractable subspace of $L_1$ has the one-point property. This asks about scaling one fixed space, whereas Hausdorff continuity allows the finite samples to change their shape.
+\date{Revised December 3, 2026}
+\begin{document}
+\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
+\begin{abstract}For each $L>1$ we construct one countable compact subset of $L_1$ whose magnitude tends to $L$ as the metric shrinks. It has one accumulation point and finite magnitude at every positive scale. Each fixed nonempty finite sample has limit one. The example answers a question of Kali\v{s}nik and Le\v{s}nik about the one-point property. The gap arises because the finite samples witnessing the lower bound grow while the scale is held fixed.\end{abstract}
+\section{Question and main result} Kali\v{s}nik and Le\v{s}nik ask after Corollary 3.11 in the \href{https://arxiv.org/abs/2506.21128v2}{second preprint version} of \cite{kl} whether every nonempty compact tractable subspace of $L_1$ has the one-point property. This asks about scaling one fixed space, whereas Hausdorff continuity allows the finite samples to change their shape.
+For a metric space $(K,d)$, write $tK=(K,td)$. Its magnitude at scale $t$ is the supremum, over nonempty finite samples of distinct sites $v_i$ and real weights $w_i$ with positive denominator, of
+\[
+ \frac{(\sum_i w_i)^2}{\sum_{i,j}w_iw_j e^{-t d(v_i,v_j)}} .
+\]
+For our $L_1$ metric this is the usual positive-definite magnitude. A nonempty space has the one-point property when this quantity tends to one as $t\downarrow0$. The singleton test always gives a lower bound of one.
 \begin{theorem}
 For every real $L>1$ there is a countable compact set $K\subset L_1$, with just one accumulation point, such that $\operatorname{Mag}(tK)<\infty$ at every $t>0$ and
 \[
  \lim_{t\downarrow0}\operatorname{Mag}(tK)=L.
 \]
-Every individual finite subset has limit one. In particular a compact tractable $L_1$ space can have small-scale magnitude exactly $5/4$.
+Every nonempty finite subset has limit one. In particular a compact tractable $L_1$ space can have small-scale magnitude exactly $5/4$.
 \end{theorem}
-\paragraph{Construction.}
+\section{A compact set with private intervals}
 Fix $c=2\sqrt{L-1}>0$. Use a measure space consisting of two disjoint unit intervals $A,B$, plus countably many disjoint private intervals. At level $n$ partition each of $A,B$ into $n$ equal intervals with indicator vectors $a_i,b_j$, suppressing $n$ in this notation. For each $i,j,k\in\{1,\ldots,n\}$ let $p_{ijk}$ indicate a private interval of length $c/n^2$ used nowhere else, including other levels. Take the zero function and at every level the indicators
 \[
  a_i,\qquad b_j,\qquad a_i+b_j+p_{ijk}.
 \]
 Their $L^1$ norms are at most $2/n+c/n^2$. This gives compactness and the asserted accumulation behavior. A countable disjoint union of intervals defines a standard $\sigma$-finite $L_1$ space and embeds linearly isometrically in $L_1[0,1]$ by rescaling each interval into a disjoint subinterval with the compensating density factor. We do all indicator calculations before this embedding.
-\paragraph{A finite norm interpolation certificate.}
+\section{An interpolant bounds every finite sample}
 Treat the original indicators $v$ as points in $H=L^2$. Then $d(v,w)=\|v-w\|_H^2$. With $s_v=\langle v,\mathbf1_A\rangle$, $r_v=\langle v,\mathbf1_B\rangle$, every constructed point satisfies
 \[
  \|v\|_H^2=s_v+r_v+c s_v r_v .
@@ -43,8 +63,8 @@ This vector is in $L^2$: $d_{n,t}\le C_{c,t}/n^2$ by Taylor's formula and the to
  \big(1+tc\,s_vr_v+\langle\ell_t,Pv\rangle\big).
 \]
 For a combined point $s_v=r_v=1/n$, the parenthesis is exactly $e^{tc/n^2}$. For a single marker or the origin it is one. Thus $h_t(v)=e^{t\|v\|^2}$ at every site.
-Here are the norm and limiting constant. For two real orthonormal coordinates extended to complex variables $z,w$, an entire function $f(z,w)=\sum f_{ij}z^iw^j$ has squared feature-functional norm $\sum|f_{ij}|^2 i!j!/(2t)^{i+j}$. Equivalently this is $\EE|f(Z/\sqrt{2t},W/\sqrt{2t})|^2$ for independent standard complex Gaussians of density $e^{-|z|^2}/\pi$, by monomial orthogonality. Hence the squared norm of $e^{t(s+r)}(1+tc\,sr)$ is finite for each $t$ and tends to $\EE|1+cZW/2|^2=1+c^2/4$. Dominated convergence follows from the Gaussian density and the at-most-linear real exponent after scaling. The private-coordinate term is a tensor product with squared norm $\|e^{t(s+r)}\|^2\|\ell_t\|^2/(2t)=O_c(t^3)$ near zero, and is orthogonal to the first term. Orthogonal projection extends this certificate to the full feature space. We have proved finite magnitude at every scale and an upper limit of $1+c^2/4$. Every closed ball of $K$ is compact with finite magnitude by monotonicity, proving tractability. Any finite sample occupies finite total measure; subtracting half the indicator of its union puts its indicator vectors on a single sphere of radius $\rho$. Expansion of the exponential Gram matrix then gives $\operatorname{Mag}(tF)\le e^{2t\rho^2}$.
-\paragraph{A signed test surviving arbitrarily small scale.}
+Here are the norm and limiting constant. For two real orthonormal coordinates extended to complex variables $z,w$, an entire function $f(z,w)=\sum f_{ij}z^iw^j$ has squared feature-functional norm $\sum|f_{ij}|^2 i!j!/(2t)^{i+j}$. Equivalently this is $\EE|f(Z/\sqrt{2t},W/\sqrt{2t})|^2$ for independent standard complex Gaussians of density $e^{-|z|^2}/\pi$, by monomial orthogonality. Hence the squared norm of $e^{t(s+r)}(1+tc\,sr)$ is finite for each $t$ and tends to $\EE|1+cZW/2|^2=1+c^2/4$. Dominated convergence follows from the Gaussian density and the at-most-linear real exponent after scaling. The private-coordinate term is a tensor product with squared norm $\|e^{t(s+r)}\|^2\|\ell_t\|^2/(2t)=O_c(t^3)$ near zero, and is orthogonal to the first term. Orthogonal projection extends this certificate to the full feature space. We have proved finite magnitude at every scale and an upper limit of $1+c^2/4$. Every closed ball of $K$ is compact with finite magnitude by monotonicity, proving tractability. Any nonempty finite sample occupies finite total measure; subtracting half the indicator of its union puts its indicator vectors on a single sphere of radius $\rho$. Expansion of the exponential Gram matrix then gives $\operatorname{Mag}(tF)\le e^{2t\rho^2}$.
+\section{A signed test at fixed scale}
 For each level form the vector
 \[
  W_n=\sum_{i,j}\left[\frac1n\sum_k\phi(a_i+b_j+p_{ijk})-\phi(a_i)-\phi(b_j)+\phi(0)\right].
@@ -55,9 +75,17 @@ Every interpolating functional has $L(\phi(0))=1$ and
  L(W_n)=n^2\left[e^{t(2/n+c/n^2)}-2e^{t/n}+1\right]\longrightarrow t^2+ct .
 \]
 On a finite set the squared norm of the least-norm interpolant is exactly its magnitude, by inverting the similarity matrix after diagonal conjugation. Projecting this interpolant on the two orthogonal tests therefore gives $\operatorname{Mag}(tK)\ge1+L(W_n)^2/\|W_n\|^2$. Let $n\to\infty$ at each fixed $t$ to obtain $\operatorname{Mag}(tK)\ge1+(t+c)^2/4$. Its lower limit agrees with the upper limit calculated above. Exchanging the limits in $n$ and $t$ would lose the gap.
-\paragraph{Sources.}
-\href{https://arxiv.org/abs/2506.21128v2}{S. Kali\v{s}nik and D. Le\v{s}nik, Section 3, question following Corollary 3.11 (first posted 2025)};
-\href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, finite-dimensional $L_1$ theorem};
-\href{https://arxiv.org/abs/2312.14497}{E. Roff and M. Yoshinaga, small-scale limits of finite metric spaces}. The constructed space uses infinitely many finite levels in a single $L_1$ space.
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section{Relation to previous work}
+Leinster and Meckes prove the one-point property for compact sets in finite-dimensional $L_1$ settings \cite{lm}. Here the growing finite levels belong to a single infinite-dimensional ambient space. Roff and Yoshinaga study small-scale phenomena for finite metric spaces \cite{ry}. The fixed-sample limit in Theorem~1 separates our construction from a finite-space counterexample.
+
+\section{Formal statement and verification}
+The reference theorem \texttt{small\_scale\_gap} quantifies over all real $L>1$ and includes compactness, the unique accumulation point, bounded signed energy ratios on every closed ball at every positive scale, and the limit for each nonempty finite sample. Its proof constructs Bernoulli events with private atoms and takes $c=\sqrt{2(L-1)}$. In that construction the limit is $1+c^2/2$. The interval construction above has limit $1+c^2/4$. The two arguments establish the same existence theorem using different witnesses. The accompanying rational Gram-matrix check concerns the interval construction only.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L29}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/CompactTractableMagnitudeGap.lean#L770}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/CompactTractableMagnitudeGap.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/compact-tractable-one-point-gap/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{kl} S. Kali\v{s}nik and D. Le\v{s}nik. \href{https://doi.org/10.1112/blms.70380}{Tractable metric spaces and magnitude continuity}. arXiv:2506.21128v2, question following Corollary 3.11 (2025); published in the Bulletin of the London Mathematical Society (2026).
+\bibitem{lm} T. Leinster and M. Meckes. \href{https://doi.org/10.1090/proc/16433}{Spaces of extremal magnitude}. Proceedings of the American Mathematical Society, DOI 10.1090/proc/16433.
+\bibitem{ry} E. Roff and M. Yoshinaga. \href{https://arxiv.org/abs/2312.14497}{The small-scale limit of magnitude and the one-point property}. Bulletin of the London Mathematical Society 57 (2025), 1841--1855.
+\end{thebibliography}
 \end{document}

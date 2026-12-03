@@ -8,6 +8,6 @@ Unit paths and stars have the same magnitude function at every scale. Their mini
 
 Original question, Gautam Aishwarya (2021), Section 4.1, p. 105, embedding-dimension conjecture. [Source](https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487)
 
-**Significance estimate 54/100.** Decides the stated recoverability conjecture by combining classical tree facts. The proof has a short geometric certificate. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 54/100.** Decides the stated recoverability conjecture by combining classical tree facts. The proof has a short geometric certificate. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/MagnitudeTreeDimension.lean). Independent mathematical review and priority confirmation are pending.
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)

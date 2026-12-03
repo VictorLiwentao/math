@@ -8,4 +8,4 @@ For every Bernoulli-random target, each admissible distance to a lower-dimension
 
 Original question, Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick (2023), Question 5.3(1). [Source](https://arxiv.org/abs/2307.11690)
 
-**Significance estimate 71/100.** Resolves the prescribed Bernoulli witness question throughout the admissible interval and for every bias. The authors had proved the full-dimension endpoint. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 71/100.** Resolves the prescribed Bernoulli witness question throughout the admissible interval and for every bias. The authors had proved the full-dimension endpoint. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/BernoulliTypePath.lean). Independent mathematical review and priority confirmation are pending.

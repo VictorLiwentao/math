@@ -10,4 +10,4 @@ A signed three-vertex quadratic form selects the extremizing vectors. A second-v
 
 Original question by Stanislav Nagy (2019), mixed induced matrix-norm question, also GeMS 2025 Problem 23. [Original source](https://www.sciencedirect.com/science/article/pii/S0167715219300586)
 
-**Significance estimate 76/100.** Resolves the all-exponent matrix question and proves a stronger positive result in the norm range. The consequence for individual scatter-depth models depends on the model. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 76/100.** Resolves the all-exponent matrix question and proves a stronger positive result in the norm range. The consequence for individual scatter-depth models depends on the model. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/GeodesicInducedNorm.lean). Independent mathematical review and priority confirmation are pending.

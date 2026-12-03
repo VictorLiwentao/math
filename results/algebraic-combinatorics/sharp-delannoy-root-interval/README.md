@@ -10,4 +10,4 @@ Original question, Jianxi Mao and Lijie Wang (2026), Section 4, question followi
 
 The sharpness argument bounds the total number of real roots with their multiplicities on all three real intervals. [Original question](https://arxiv.org/abs/2607.01572)
 
-**Significance estimate 68/100.** Answers the authors’ preservation question for an entire class of intervals and proves the endpoint optimal. The separate Delannoy matrix-square question concerns different input polynomials. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 68/100.** Answers the authors’ preservation question for an entire class of intervals and proves the endpoint optimal. The separate Delannoy matrix-square question concerns different input polynomials. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SharpDelannoyInterval.lean). Independent mathematical review and priority confirmation are pending.

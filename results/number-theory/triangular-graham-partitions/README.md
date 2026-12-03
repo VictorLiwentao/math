@@ -14,4 +14,4 @@ There are enough different representations that the logarithm of their number gr
 
 The manuscript also gives a general quantitative theorem. For a fixed positive rational reciprocal sum and an admissible polynomial of degree $d$, repetitions allowed, every sufficiently large weight has a representation with $O(\log n)$ indices. Counting representations of all lengths gives $\exp(\Theta(n^{1/(d+1)}))$.
 
-**Significance estimate 72/100.** The proof establishes the full published conjecture and gives matching upper and lower bounds on the growth exponent. Its scope is a specific partition model. A priority search found no earlier proof. Independent review and Lean verification are pending.
+**Significance estimate 72/100.** The proof establishes the full published conjecture and gives matching upper and lower bounds on the growth exponent. Its scope is a specific partition model. A priority search found no earlier proof. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TriangularGrahamCutoff.lean). Independent mathematical review and priority confirmation are pending.

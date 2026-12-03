@@ -14,7 +14,7 @@ For each target and each starting time, a finite witness must separate the targe
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent review and Lean formalization are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/Displacement.lean). Independent mathematical review and priority confirmation are pending.
 
 The source gives an impossibility example using exact enumerations. Angluin’s classical criterion treats arbitrary positive presentation order. Kleinberg and Wei study partial enumeration with a different identification goal. The theorem here is information-theoretic and assumes every target element occurs exactly once. [COLT version, Appendix D.1](https://proceedings.mlr.press/v336/mehrotra26a.html) · [Angluin](https://doi.org/10.1016/S0019-9958(80)90285-5) · [Kleinberg and Wei](https://arxiv.org/abs/2511.05295)
 

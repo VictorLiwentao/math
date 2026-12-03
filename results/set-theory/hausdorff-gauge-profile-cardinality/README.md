@@ -8,4 +8,4 @@ In ZFC, subsets of the line realize the full power-set order on a continuum of H
 
 Original question, Theodore Slaman (2025), Problem 1(1). [Source](https://arxiv.org/abs/2507.03972)
 
-**Significance estimate 79/100.** The construction attains the maximum cardinality, separates whole unions of compact sets, and dispenses with cardinal arithmetic assumptions. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 79/100.** The construction attains the maximum cardinality, separates whole unions of compact sets, and dispenses with cardinal arithmetic assumptions. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/HausdorffGaugeProfiles.lean). Independent mathematical review and priority confirmation are pending.

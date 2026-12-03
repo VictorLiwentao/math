@@ -10,4 +10,4 @@ Dyadic edge grids give a series for the maximum with a geometric tail and a poly
 
 Original question by Steven Finch (2026), §7, Question 9 and the attainment part of Question 8. [Original source](https://arxiv.org/abs/2611.31045)
 
-**Significance estimate 68/100.** Proves attainment and describes the optimizer for every polygon. The value is a convergent series, with finiteness already implied by comparison with a ball. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 68/100.** Proves attainment and describes the optimizer for every polygon. The value is a convergent series, with finiteness already implied by comparison with a ball. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/PolygonBoundaryAttainment.lean). Independent mathematical review and priority confirmation are pending.

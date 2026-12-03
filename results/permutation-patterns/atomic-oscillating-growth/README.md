@@ -14,7 +14,7 @@ Arrange finite permutation blocks in an infinite direct sum. The prefix formed s
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent review and Lean formalization are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/AtomicGrowth.lean). Independent mathematical review and priority confirmation are pending.
 
 Pantone and Vatter prove oscillation for a class with infinitely many maximal elements. Their Proposition 6.6 explains why their example lacks joint embedding. The grid classes and the coefficient estimate in their Proposition 6.3 are inputs here. Their questions about well-quasi-order and finite bases are separate.
 

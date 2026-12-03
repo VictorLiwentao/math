@@ -8,4 +8,4 @@ Magnitude is Hausdorff-continuous along compact convex bodies of fixed finite af
 
 Original question, Mark Meckes (2019), second bullet immediately preceding Conjecture 10. [Source](https://arxiv.org/abs/1904.08923)
 
-**Significance estimate 77/100.** Settles the fixed-dimensional question raised by Meckes. A stronger proposal covering general negative-type spaces was previously disproved. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 77/100.** Settles the fixed-dimensional question raised by Meckes. A stronger proposal covering general negative-type spaces was previously disproved. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/MovingSegmentMagnitude.lean). Independent mathematical review and priority confirmation are pending.

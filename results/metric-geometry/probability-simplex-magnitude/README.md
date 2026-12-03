@@ -8,4 +8,4 @@ An explicit compact convex family of probability vectors has infinite first Holm
 
 Original question, Mark Meckes (2022), Conjecture 1.5 and Proposition 2.3. [Source](https://doi.org/10.4153/S0008439522000728)
 
-**Significance estimate 83/100.** Disproves the necessity direction of a published equivalence. The construction retains convexity and explains exactly which added coordinate defeats the conjecture. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 83/100.** Disproves the necessity direction of a published equivalence. The construction retains convexity and explains exactly which added coordinate defeats the conjecture. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean). Independent mathematical review and priority confirmation are pending.

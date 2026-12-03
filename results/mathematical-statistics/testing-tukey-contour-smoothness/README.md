@@ -10,4 +10,4 @@ The impossibility uses the density of both types of minima in a function space. 
 
 Original question by Stanislav Nagy (2019), Problem 7, detecting rough points. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 74/100.** Answers the testing question both on the general density class and on a regular subclass. Pointwise impossibility is stronger than failure of a uniform rate. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 74/100.** Answers the testing question both on the general density class and on a regular subclass. Pointwise impossibility is stronger than failure of a uniform rate. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TestingTukeyContourSmoothness.lean). Independent mathematical review and priority confirmation are pending.

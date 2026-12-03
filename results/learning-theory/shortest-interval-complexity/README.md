@@ -10,4 +10,4 @@ A perturbation preserves all identification moments and the old interval’s mas
 
 Original question by Rafael Frongillo and Ian A. Kash (2018), discussion of the smallest prediction interval, also §6 of the Biometrika version. [Original source](https://arxiv.org/abs/1506.07212v2)
 
-**Significance estimate 81/100.** Determines the identifiable complexity in the published question and rules out finite reports even near a normal law. It addresses the one-observation identifiable class. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 81/100.** Determines the identifiable complexity in the published question and rules out finite reports even near a normal law. It addresses the one-observation identifiable class. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/ShortestIntervalIdentification.lean). Independent mathematical review and priority confirmation are pending.

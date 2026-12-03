@@ -10,4 +10,4 @@ Original question, Xiongtao Dai and Sara López-Pintado (2021), Section 3, discu
 
 The statistical obstruction concerns uniform approximation of the full comparison class. The manuscript also gives a sufficient condition using analytic geometry.
 
-**Significance estimate 76/100.** Identifies a limitation of curvature-based regularity for nearest-site classification and gives an analytic sufficient condition. The obstruction already works on a surface. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 76/100.** Identifies a limitation of curvature-based regularity for nearest-site classification and gives an analytic sufficient condition. The obstruction already works on a surface. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/HyperbolicPlaneComparisons.lean). Independent mathematical review and priority confirmation are pending.
