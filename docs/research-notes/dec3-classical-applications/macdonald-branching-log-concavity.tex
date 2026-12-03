@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\setlength{\emergencystretch}{1.5em}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{Log-concavity of the weighted Rogers evaluations in a Macdonald branching kernel}
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Suvrit Sra's inequality (B.10) asks for a strengthened Tur\'an inequality for the normalized Rogers polynomials at one. We give a direct recurrence proof at every degree for all $0<q,t<1$ by bounding a ratio recurrence by its larger fixed point. The inequality also follows from an older theorem of Ryszard Szwarc. It gives total positivity of order two on the rectangles of the rank-three Macdonald branching kernel in Remark B.5 of Sra's preprint.
+\end{abstract}
+Let $(a;q)_m=\prod_{i=0}^{m-1}(1-aq^i)$ and let $\Delta_m=P_{(m)}(1,1;q,t)$ in the monic Macdonald normalization. Put
+\[
+ g_m=\frac{(qt;q)_m}{(t^2;q)_m},\qquad H_m=g_m\Delta_m,\qquad
+ \omega_m=\frac{g_{m-1}g_{m+1}}{g_m^2}.
+\]
+\begin{theorem}
+For all $0<q,t<1$ and $m\ge1$, $H_m^2\ge H_{m-1}H_{m+1}$. Equivalently, $\Delta_m^2\ge\omega_m\Delta_{m-1}\Delta_{m+1}$.
+\end{theorem}
+\begin{proof}
+All quantities $H_m$ are positive. If $t\ge q$, equation (B.9) in \cite{sra} gives $\omega_m\le1$ and Proposition A.1 there gives the result. Suppose $0<t<q<1$. Rogers' recurrence in Proposition A.1 of \cite{sra} is
+\[
+ \Delta_0=1,\quad \Delta_1=2,\quad
+ \Delta_m=2\Delta_{m-1}
+ -\frac{(1-t^2 q^{m-2})(1-q^{m-1})}{(1-tq^{m-1})(1-tq^{m-2})}\Delta_{m-2}.
+\]
+Write $z_m=q^{m-2}$, $h(z)=(1-tq^2 z)/(1-t^2qz)$, and
+$b(z)=h(z)(1-qz)/(1-tz)$. Multiplying the recurrence by $g_m$ and dividing by $H_{m-1}$ gives, for $m\ge2$,
+\[
+ R_m=2h(z_m)-b(z_m)/R_{m-1},\qquad R_m=H_m/H_{m-1}.
+\]
+At $z_1=1/q$ we have $b(z_1)=0$ and $R_1=2h(z_1)$. For $0<z\le1/q$ let $U(z)$ be the larger fixed point of $r\mapsto 2h(z)-b(z)/r$. Explicitly, with $K=(q-t)(1-qt)>0$,
+\[
+ U(z)=h(z)+\sqrt{h(z)^2-b(z)}
+ =\frac{1-tq^2z+S(z)}{1-t^2qz},\qquad
+ S(z)=\sqrt{Kz\,\frac{1-tq^2z}{1-tz}}.
+\]
+The denominators are positive, since $t<q$. We show $U'(z)\ge0$ throughout this interval. The quotient $(1-tq^2z)/(1-tz)$ is increasing and at least one. Hence $S'(z)\ge S(z)/(2z)$ and $S(z)\ge\sqrt{Kz}$. Multiplying $U'$ by $(1-t^2qz)^2$ gives
+\begin{align*}
+ (1-t^2qz)S'(z)+t^2qS(z)-qt(q-t)
+ &\ge \tfrac12\sqrt{K/z}(1+t^2qz)-qt(q-t)\\
+ &\ge \tfrac12\sqrt{Kq}(1+t^2)-qt(q-t)\ge0 .
+\end{align*}
+The middle inequality uses that $(1+t^2qz)/\sqrt z$ decreases for $z\le1/q$. For the last, $1-qt\ge q(q-t)$ and $1+t^2\ge2t$.
+
+Now $R_1=U(z_1)$, so $R_1\ge U(z_2)$. Whenever $R_{m-1}\ge U(z_m)$, the recurrence gives $R_m\ge U(z_m)$, since $b\ge0$ and the recurrence map is increasing. It also gives $R_m\le R_{m-1}$: the quadratic $r^2-2h(z_m)r+b(z_m)$ is nonnegative at and above its larger root. Finally $U(z_m)\ge U(z_{m+1})$, which completes the induction. Positivity and the decreasing adjacent ratios give the claimed log-concavity.
+\end{proof}
+\section*{Relation to an earlier theorem}
+There is a shorter deduction from Szwarc's Theorem 2 \cite{sz}. Let $C_m$ denote the continuous $q$-ultraspherical polynomial with parameter $t$. Then $C_m(1)=w_m\Delta_m$, where $w_m=(t;q)_m/(q;q)_m$. At $z=(\sqrt{t}+1/\sqrt{t})/2>1$ the generating function gives
+\[
+ C_m(z)=t^{-m/2}\frac{(t^2;q)_m}{(q;q)_m}.
+\]
+Indeed the two factors in the Rogers product telescope there and the $q$-binomial theorem gives this coefficient. Szwarc's exterior Tur\'an sign for $C_m(z)/C_m(1)$ says its reciprocal $L_m=C_m(1)/C_m(z)$ is strictly log-concave. But
+\[
+ H_m=t^{-m/2}\frac{1-tq^m}{1-t}L_m.
+\]
+The geometric factor does not change log-concavity, and $(1-tq^m)^2-(1-tq^{m-1})(1-tq^{m+1})=tq^{m-1}(1-q)^2>0$. Thus the classical theorem implies even strictness in (B.10). Sra explicitly asked the branching question in 2026. The earlier theorem supplies the underlying inequality under this change of normalization.
+
+For positive sequences, log-concavity gives nonnegative two-by-two minors of the Toeplitz kernel $H_{i-j}$ wherever the four entries lie in its range. Row and column rescalings preserve the sign of these minors. This proves the branching-kernel assertion in Remark B.5 of \cite{sra}. The distinct Hall inequalities (B.6) and (B.7) are not consequences established in this argument.
+\begin{thebibliography}{1}
+\bibitem{sra} S. Sra, \emph{On majorization inequalities for normalized Jack and Macdonald polynomials}, October 8, 2026. See Proposition A.1, Remark B.5, (B.9)--(B.10), and open problem (2) in Section 7. \href{https://suvrit.github.io/papers/jackratio/jackratio-v1.pdf}{Original manuscript}.
+\bibitem{sz} R. Szwarc, \emph{Positivity of Tur\'an determinants for orthogonal polynomials}, Theorem 2, \href{https://arxiv.org/abs/0710.3389}{arXiv:0710.3389}; \href{https://www.math.uni.wroc.pl/~szwarc/ps/turan.pdf}{author's copy}.
+\end{thebibliography}
+\end{document}

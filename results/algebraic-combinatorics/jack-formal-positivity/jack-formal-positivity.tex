@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Om}{\Omega}\newcommand{\one}{\mathbf1}
+\title{Formal positivity for normalized Jack differences under majorization}
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}
+\date{December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For every fixed nonnegative vector, the difference of the normalized Jack polynomials of two partitions of the same weight ordered by dominance is a quotient of polynomials in the Jack parameter with nonnegative real coefficients. The proof establishes a strictness criterion for numerical Jack majorization, including the faces of the orthant, and uses univariate coefficient positivity. By an existing reduction this proves both the CGS and the KT formal-positivity conjectures of Chen and Sahi, in the formulations of Chen, Khare and Sahi.
+\end{abstract}
+\section{Statement}
+Write $\Om_\lambda^n(x;\tau)=P_\lambda(x;\tau)/P_\lambda(1^n;\tau)$ for the monic Jack polynomial of a partition with at most $n$ parts. The parameter $\tau$ equals $1/\alpha$ in Macdonald's convention. Write $\lambda\succeq_w\mu$ if every initial part sum of $\lambda$ is at least the corresponding sum of $\mu$, padding with zeros, and $\lambda\succeq\mu$ if in addition the weights coincide. Put
+\[
+ K=\{p/q:p,q\in\mathbb R_{\ge0}[\tau],\ q\ne0\}.
+\]
+\begin{theorem}\label{th}
+For arbitrary partitions of length at most $n$,
+\begin{align*}
+\lambda\succeq\mu &\iff
+  \Om^n_\lambda(x;\tau)-\Om^n_\mu(x;\tau)\in K\quad\text{for every }x\in[0,\infty)^n,\\
+\lambda\succeq_w\mu &\iff
+  \Om^n_\lambda(\one+x;\tau)-\Om^n_\mu(\one+x;\tau)\in K\quad\text{for every }x\in[0,\infty)^n .
+\end{align*}
+\end{theorem}
+Each evaluation has its own certificate. Chen and Sahi posed the two questions in 2024 \cite{CS}. Chen, Khare and Sahi's Theorem 3.4 \cite{CKS} proves that the forward implication of the first assertion settles both complete four-way equivalences in their Conjectures 1 and 2, including their endpoint and restricted-test-set statements. We prove that implication below. The numerical comparisons were established by McSwiggen and Sahi \cite{MS}. Our argument uses their work to control equality.
+\section{Strictness on the positive orthant}
+Fix $\tau>0$. For $n\ge2$, a strictly positive vector $x$ with at least two different entries, and distinct $\lambda\succeq\mu$, we claim that
+\begin{equation}\label{strict}
+ \Om_\lambda^n(x;\tau)>\Om_\mu^n(x;\tau).
+\end{equation}
+Use the type-$A$ hypergeometric function $f(s)=F_{\tau,s}(\log x)$, where $\rho=\frac12\sum_{i<j}(e_i-e_j)$. Equations (2.18)--(2.19) of \cite{MS} give spectral permutation symmetry and $f(\eta+\tau\rho)=\Om_\eta^n(x;\tau)$. Theorem 3.2 of \cite{kernel} and symmetrization give
+\[
+ f(s)=\int e^{\langle s,y\rangle}\,d\nu(y)
+\]
+for a finite, nonzero, positive, compactly supported measure. Indeed, translation in the spectral parameter in that theorem just weights each measure by a strictly positive exponential. Equivalently, apply the theorem on the trace-zero subspace and put back the central factor $e^{(\sum s_i)(\sum \log x_i)/n}$, which translates the measure by $(\sum\log x_i)\one/n$. The central factor follows either from the defining joint eigenvalue equations or their sum in the central direction. Averaging $\nu$ over coordinate permutations preserves $f$.
+
+The support of this averaged measure contains a nonscalar vector. Otherwise $f(s)$ would depend only on $\sum s_i$. But $P_{(1,1)}=e_2$ and $P_{(2)}=\sum_i x_i^2+\frac{2\tau}{1+\tau}e_2$ give
+\[
+ \Om_{(2)}^n-\Om_{(1,1)}^n
+ = \frac{(n/2)\sum_{i<j}(x_i-x_j)^2}{P_{(2)}(1^n;\tau)\binom n2}>0 .
+\]
+If $y$ is a nonscalar point of the support, differences of its permuted copies span $\one^\perp$. Indeed, move two unequal entries into any two specified positions and transpose them. Thus for every $0\ne v\perp\one$ some support point has $\langle v,y\rangle\ne0$, giving
+\[
+ D_v^2 f(s)=\int \langle v,y\rangle^2 e^{\langle s,y\rangle}\,d\nu(y)>0.
+\]
+So $f$ is strictly convex on each fixed-sum hyperplane. The decreasing vectors $\lambda+\tau\rho$ and $\mu+\tau\rho$ are ordered by majorization and are not permutations of one another. The convex-hull characterization of majorization and strict Jensen applied to a convex combination of distinct permutations give \eqref{strict}. If $x$ is scalar, homogeneity instead gives equality at equal weight.
+\section{Faces of the orthant}
+Suppose $x$ has $0<m<n$ positive coordinates, forming $z\in(0,\infty)^m$. Dominance implies $\ell(\lambda)\le\ell(\mu)$. By stability, a shape of length exceeding $m$ vanishes at $x$. A surviving shape has strictly positive evaluation, for example by the positive tableau expansion at $\tau>0$. If both shapes survive, stability and the Jack evaluation formula \cite[Ch.~VI, \S10]{mac} give
+\[
+ \Om_\eta^n(x;\tau)=A_\eta\Om_\eta^m(z;\tau),\qquad
+ A_\eta=\prod_{(i,j)\in\eta}
+ \frac{m+\alpha(j-1)-(i-1)}{n+\alpha(j-1)-(i-1)},\qquad \alpha=1/\tau.
+\]
+For distinct $\lambda\succeq\mu$, pass from $\mu$ to $\lambda$ by successively moving a box to a higher row through partitions (the unit-transfer characterization of dominance). Each transfer increases its column weakly and decreases its row strictly. All intermediate shapes fit in $m$ rows, and $c\mapsto(m+c)/(n+c)$ is positive and strictly increasing on the contents encountered. Thus $A_\lambda>A_\mu$. The positive-orthant comparison in rank $m$ now gives strict positivity of the difference, including for scalar $z$ and for $m=1$. If just $\lambda$ survives, the difference is also positive. If neither survives, it vanishes for every $\tau$. At $x=0$, equal-weight evaluations coincide by homogeneity.
+
+Consequently at each fixed $x$ the difference is either identically zero or strictly positive on the entire open parameter axis. Its rational dependence and absence of poles there follow from the Jack tableau and evaluation formulas.
+\section{A coefficient certificate}
+\begin{lemma}
+A rational function without poles and strictly positive on $(0,\infty)$ belongs to $K$.
+\end{lemma}
+\begin{proof}
+Choose relatively prime real numerator and denominator. Both have constant sign on the positive axis, and have the same sign. For either polynomial, make the common sign positive and remove the initial power of $\tau$. The polynomial $p$ so obtained has positive constant and leading coefficients. Its degree-$d$ homogenization $H(X,Y)$ is positive on the closed segment $X+Y=1$, $X,Y\ge0$, including its endpoints. P\'olya's coefficient theorem now applies. For completeness, if $H=\sum a_jX^jY^{d-j}$, the coefficient of $X^kY^{N-k}$ in $(X+Y)^{N-d}H$ divided by $\binom Nk$ is
+\[
+ \sum_{j=0}^d a_j\frac{(k)_{\underline j}(N-k)_{\underline{d-j}}}{(N)_{\underline d}}
+ =H(k/N,1-k/N)+O_H(N^{-1})
+\]
+uniformly in $0\le k\le N$. This follows by expanding the fixed falling factorials. The segment minimum of $H$ is positive, so all coefficients are positive for large $N$. Apply a common sufficiently large power of $(1+\tau)$ to numerator and denominator and restore the monomial factors. The resulting fraction lies in $K$.
+\end{proof}
+Apply the lemma to each nonzero difference. The identically zero case uses $0/1$. The reduction already cited completes Theorem~\ref{th}. The proof gives pointwise formal positivity in the parameter. Uniform representations in a cone of symmetric polynomials in $x$ have different quantifiers.
+\begin{thebibliography}{9}
+\bibitem{CS} H. Chen and S. Sahi, \emph{Interpolation polynomials, binomial coefficients, and symmetric function inequalities}, Conjecture 1, \href{https://arxiv.org/abs/2403.02490v1}{original 2024 version}; \href{https://arxiv.org/abs/2403.02490v6}{2026 revision}.
+\bibitem{CKS} H. Chen, A. Khare and S. Sahi, \emph{Majorization via positivity of Jack and Macdonald polynomial differences}, Conjectures 1--2 and Theorem 3.4, \href{https://arxiv.org/abs/2509.19649}{arXiv:2509.19649} (2025).
+\bibitem{MS} C. McSwiggen and S. Sahi, \emph{Majorization inequalities from logarithmic convexity}, \href{https://arxiv.org/abs/2605.12680}{arXiv:2605.12680} (2026).
+\bibitem{kernel} C. McSwiggen and S. Sahi, \emph{The Opdam--Cherednik kernel is the Laplace transform of a positive measure}, \href{https://arxiv.org/abs/2606.15185}{arXiv:2606.15185} (2026).
+\bibitem{mac} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition, Oxford University Press, 1995.
+\bibitem{sra} S. Sra, \emph{On majorization inequalities for normalized Jack and Macdonald polynomials}, \href{https://suvrit.github.io/papers/jackratio/}{author's preprint} (2026), Theorem 1.1.
+\end{thebibliography}
+\end{document}

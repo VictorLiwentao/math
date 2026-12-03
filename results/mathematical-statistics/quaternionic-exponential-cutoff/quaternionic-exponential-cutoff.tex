@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.76in,bottom=0.78in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{A quaternionic matrix with a product Laplace transform cannot have a simple scalar pole}
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The largest quaternionic Hermitian lift dimension for every separated-stage law in (1.1)--(1.3) of the November 2026 Evidence Press manuscript is one. This answers its quaternionic dimension question for the original class. The obstruction is a scalar variance inequality forced by the four real components of one quaternionic off-diagonal entry. It also rules out nontrivial quaternionic dimensions for the entire finite-$q$ determinant product, even at parameters that admit complex matrix lifts in all dimensions.
+\end{abstract}
+\section{A necessary differential inequality}
+For a quaternionic Hermitian matrix let $\operatorname{tr}$ denote the real trace (the sum of its real diagonal entries); the pairing of two Hermitian matrices is $\operatorname{Re}\operatorname{tr}(SW)$. Thus each of the $d$ real eigenvalues is counted once. A lift of a scalar probability Laplace transform $\phi$ has $W\succeq0$ and
+\[
+ \mathbb E e^{-\operatorname{Re}\operatorname{tr}(SW)}
+ =\prod_{j=1}^d \phi(\lambda_j(S)),\qquad S\succeq0.
+\]
+This fixes the product itself in the change of field, as in Proposition 6A.9 of \cite{source}.
+\begin{lemma}
+If such a lift exists in dimension at least two, then at every interior point $s$ of the interval of finiteness of the scalar Laplace integral, $L=\log\phi$ satisfies
+\[
+                    (L'(s))^2\ \ge\ 2 L''(s).
+\]
+Equivalently, $\phi^{-1/2}$ is convex on that interval.
+\end{lemma}
+\begin{proof}
+Compress to two coordinates, using tests supported on their subspace. Write
+\[
+ W=\begin{pmatrix}X&Z\\\overline Z&Y\end{pmatrix}.
+\]
+In any fixed quaternionic orthonormal basis its two diagonal entries are independent copies of the scalar law, by testing at diagonal nonnegative matrices in that basis and uniqueness of the two-variable Laplace transform. Hence the scalar tilt by $e^{-s(X+Y)}/\phi(s)^2$ is defined throughout the indicated interval. In every fixed basis the two diagonal entries are then independent with tilted mean $-L'(s)$ and variance $L''(s)$.
+
+For each $u\in\{1,\mathbf i,\mathbf j,\mathbf k\}$ the Hermitian matrix with upper entry $u$, lower entry $\bar u$ and zero diagonal has eigenvalues $1,-1$. Its pairing with $W$ is $2\operatorname{Re}(\bar uZ)$, a difference of the two diagonal entries in its eigenbasis. Under the tilt this difference has mean zero and variance $2L''(s)$. Summing the four component second moments gives $\mathbb E_s|Z|^2=2L''(s)$. Positivity gives $|Z|^2\le XY$ pointwise, and diagonal independence gives $\mathbb E_s XY=(L'(s))^2$. Differentiation gives the convexity equivalence.
+\end{proof}
+If $\phi(s)\to\infty$ as $s\downarrow-a$ for finite $a>0$, convexity of $\phi^{-1/2}$ would extend it with value zero at that endpoint. The chord from the endpoint to any fixed interior point then implies $\phi(-a+\varepsilon)\ge C\varepsilon^{-2}$ for small positive $\varepsilon$. In particular a simple pole excludes every dimension $d\ge2$.
+\section{Sharp cutoff}
+\begin{theorem}
+Let $0<a_1<\cdots<a_m<b_0$, let $\mu$ be any probability law on $[b_0,\infty)$, and allow $m=0$. Set
+\[
+ \phi(s)=\prod_{i=1}^m\frac{a_i}{a_i+s}\int\frac{b}{b+s}\,d\mu(b).
+\]
+The largest quaternionic lift dimension is one.
+\end{theorem}
+\begin{proof}
+If $m\ge1$, the other slow factors and the integral have finite strictly positive limits at $-a_1$, by the rate gap. Thus $\phi$ has a simple pole there. If $m=0$, let $U$ have the given mixture of exponential laws. Then $\mathbb EU=\mathbb E[1/b]>0$ and $\mathbb EU^2=2\mathbb E[1/b^2]$, so $\operatorname{Var}(U)\ge(\mathbb EU)^2$. This violates the lemma at zero. The lower bound on rates makes zero an interior point. Dimension one is realized by the original scalar law.
+\end{proof}
+The same proof allows repetitions among all rates strictly above a unique slowest rate. If there is just one slow stage and the fast rates may accumulate at it from above, the integral multiplied by $\varepsilon$ tends to zero at $s=-a_1+\varepsilon$ by dominated convergence, so the same boundary obstruction still applies. A repeated slowest pole is a genuinely different input from the original (1.1). For instance, the sum of two exponentials of the same rate has transform $(1+s/a)^{-2}$ and admits quaternionic Wishart lifts in every dimension.
+\section[The finite-q product]{The finite-$q$ product}
+For $0<q<1$ and $0\le t<1$, consider Sra's scalar probability transform
+\[
+ \phi_{q,t}(s)=\prod_{r\ge0}\frac{1+tq^rs}{1+q^r s}.
+\]
+The scalar law in Section 3 of \cite{sra} is a sum of independent Bernoulli--exponential terms with scales $q^r$, so its Laplace integral is finite for $s>-1$ and equals this product there. Equivalently the moment generating products converge by $\sum q^r<\infty$. At $s=-1$ the $r=0$ denominator has a simple zero, its numerator is $1-t>0$, and the tail product converges to a finite positive number. Hence its quaternionic product lift exists precisely in dimension one for every parameter above. At $q=1/2,t=1/4$ the product telescopes to $[(1+s)(1+s/2)]^{-1}$. Its scalar squared mean is $9/4$ while twice the variance is $5/2$, already violating the two-by-two condition at zero.
+
+The complex $q$-Gindikin result has an earlier public proof in \cite{source}. The real symmetric cutoff is a separate question. The quaternionic conclusion above concerns the fixed scalar transform and uses no conjectural complex result.
+\begin{thebibliography}{2}
+\bibitem{source} Anonymous, \emph{Exact total positivity from separated exponential rates: a matrix dimension theorem and the $q$-Gindikin conjecture}, November 4, 2026, equations (1.1)--(1.5), Sections 6A.5 and 9. \href{https://doi.org/10.5281/zenodo.23941702}{Version 0.2.0-candidate}; \href{https://www.evidencepress.org/releases/separated-rates-exact-polya-order/}{original question}.
+\bibitem{sra} S. Sra, \emph{The Macdonald $(q,t)$-permanent II: Probability laws and their regions of validity}, October 29, 2026, Section 3. \href{https://suvrit.github.io/papers/macperm2/}{Author's version}.
+\end{thebibliography}\end{document}

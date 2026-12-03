@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[left=0.97in,right=0.97in,top=0.76in,bottom=0.78in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{A finite test for the closed-walk sums of a Hermitian matrix}
+\author{Wentao Li\\\small Research note prepared with assistance from OpenAI Codex}\date{December 3, 2026}
+\begin{document}\maketitle
+Sra's Problem 6.2 \cite{sra} asks which complex Hermitian positive semidefinite matrices have nonnegative closed-walk sums at every occupation vector. The answer uses just the simple cycles. It is a determinantal specialization of Bernardoff's earlier criterion for multiaffine polynomials \cite{bern}. We include a direct matrix proof to make the test usable without computing a power series.
+\begin{theorem}
+For each nonempty subset $S$ of the index set of a Hermitian matrix $K$, form
+\[
+ c_S=\sum_{\sigma\text{ a single cycle on }S}\prod_{i\in S}K_{i,\sigma(i)} .
+\]
+Every coefficient of $-\log\det(I-\operatorname{diag}(z)K)$ is nonnegative if and only if every $c_S\ge0$. These coefficients are precisely Sra's closed-walk sums. Under the contraction hypotheses of his Theorem 5.4 this characterizes infinite divisibility of the coefficient laws.
+\end{theorem}
+The reverse of a cycle has the conjugate weight, so $c_S$ is real. Put $z^S=\prod_{i\in S}z_i$ and let $D_V$ be the determinant on a principal index set $V$, with $D_\emptyset=1$. Trace expansion of the logarithm shows that its squarefree coefficient at $z^S$ is $c_S$: every cycle is counted at each starting point, and division by its length cancels that multiplicity. This proves necessity.
+
+For sufficiency use the signed expansion of a determinant into disjoint cycles. For $i\in V$ it gives
+\[
+ D_V=D_{V\setminus\{i\}}-\sum_{i\in S\subseteq V} c_S z^S D_{V\setminus S}.
+\]
+We show by induction on $|V|$ that $D_{V\setminus\{i\}}/D_V$ has nonnegative formal coefficients. In the identity above, divide by $D_{V\setminus\{i\}}$. Each ratio $D_{V\setminus S}/D_{V\setminus\{i\}}$ factors into one-vertex deletion ratios on smaller sets, and so has nonnegative coefficients by induction. Thus $D_V/D_{V\setminus\{i\}}=1-H$ with $H$ coefficientwise nonnegative and with zero constant term. The reciprocal is $\sum_{k\ge0}H^k$, as required, including the singleton base case. Telescoping along deletions now expresses $-\log D_V$ as a sum of terms $-\log(1-H)=\sum_{k\ge1}H^k/k$. All coefficients are nonnegative.
+
+There are $2^{|V|}-1$ tests, independent of walk lengths. The test aggregates cycles with the same vertex set; it does not impose a separate sign on the real part of every individual cycle. Equivalently, each $c_S$ is the squarefree coefficient of the log reciprocal of a real multiaffine polynomial. Bernardoff's Theorem 2 gives this same finite criterion in its general polynomial form, predating the 2026 question.
+\begin{thebibliography}{2}
+\bibitem{sra} S. Sra, \emph{The Macdonald $(q,t)$-permanent II: Probability laws and their regions of validity}, Problem 6.2 and Theorem 5.4, \href{https://suvrit.github.io/papers/macperm2/}{author's version}, October 29, 2026.
+\bibitem{bern} P. Bernardoff, \emph{Which negative multinomial distributions are infinitely divisible?}, Bernoulli 9 (2003), 877--893, Theorem 2. \href{https://doi.org/10.3150/bj/1066418882}{doi:10.3150/bj/1066418882}.
+\end{thebibliography}\end{document}

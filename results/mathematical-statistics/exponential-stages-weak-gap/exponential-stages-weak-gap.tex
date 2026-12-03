@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\title{The exact P\'olya frequency order with coincident slow rates and a vanishing gap}
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a sum of $m$ exponential stages and a final exponential stage of random rate strictly above the largest slow rate almost surely, the exact P\'olya frequency order and the largest complex Hermitian lift dimension are $m+1$ when the final rate is nonconstant. Coincident slow rates and accumulation of the fast law at the largest slow rate are allowed simultaneously. This settles the joint extension left open in Section 6A of the November 2026 source. Vanishing to half the multiplicity of the top slow rate eliminates its entire singular block from the quadratic form.
+\end{abstract}
+\section{Statement}
+Let $E_a(x)=ae^{-ax}\mathbf1_{x>0}$, $0<a_1\le\cdots\le a_m=a$, and let $\mu$ be a probability measure satisfying $\mu((a,\infty))=1$. Set
+\[
+ f=E_{a_1}*\cdots*E_{a_m}*\int E_b\,d\mu(b),\qquad
+ W_r(x)=\det[D^i(-D)^j f(x)]_{i,j=0}^{r-1}.
+\]
+A density is $PF_s$ if all translation minors of size at most $s$ are nonnegative at strictly increasing input and output nodes. A complex Hermitian lift in dimension $d$ is a positive semidefinite random matrix whose Laplace transform is $\prod_{i=1}^d\widehat f(\lambda_i(S))$, where $\widehat f$ is the scalar Laplace transform.
+\begin{theorem}
+All four conclusions of Theorem 1 of \cite{source} hold with coincident rates and the above almost sure gap. For non-point $\mu$ the exact order and largest lift dimension are $m+1$; $W_r(x)>0$ for $1\le r\le m+1$ and $W_{m+2}(x)<0$ at every $x>0$. In the admissible dimensions the lift has continuous, strictly positive density on the positive definite cone. For $m\ge1$ each translation minor of size at most $m+1$ is strictly positive precisely when $x_i>y_i$ for all $i$. For a point mass the order is infinite, and lifts exist in every dimension with almost sure rank $\min(d,m+1)$.
+\end{theorem}
+The source treats distinct rates under the weak gap (Proposition 6A.4) and coincident rates under uniform separation (Proposition 6A.7). It explicitly leaves their conjunction open. Its complex $q$-Gindikin application was already established there.
+\section{Eliminating the highest pole}
+We may assume the support of $\mu$ accumulates at $a$ from above, since otherwise Proposition 6A.7 applies. In particular its support is infinite. Write $h$ for the multiplicity of $a$, $l=\lceil h/2\rceil$, $A=\prod_i a_i$, $\epsilon=(-1)^m$, and $k=\lceil m/2\rceil$. Here $k$ counts the occurrences of sign $-\epsilon$ in the alternating list $+, -, +,\ldots,(-1)^{m-1}$. When $m$ is even $k=m/2$, and when $m$ is odd $k=(m+1)/2$.
+Fix $x>0$. On the space $\mathcal P_{r-1}$ of polynomials of degree below $r$, use the quadratic form
+\[
+ Q_r(p)=[p(-D)^2 f](x),\qquad V=\{p:p(u)=(u-a)^l v(u)\}.
+\]
+For a fixed $b>a$, the convolution with $E_b$ has rational transform $Ab/[(s+b)\prod_i(s+a_i)]$. Partial fractions give terms $x^j e^{-\alpha x}$ at each slow rate $\alpha$ of multiplicity $h_\alpha$, for $0\le j<h_\alpha$, and the fast term $\epsilon B(b)e^{-bx}$, where $B(b)=Ab/\prod_i(b-a_i)>0$. On $V$ the factor $p^2$ has a zero of order at least $h$ at $a$, so the entire slow block at $a$ disappears before integration. For $\alpha<a$ every partial-fraction coefficient is bounded in $b>a$: it is a fixed linear combination of derivatives at $s=-\alpha$ of $b/(s+b)$, with fixed coefficients from the other slow factors. The remaining fast contribution on $V$ is
+\[
+ T(p)=\int p(b)^2 e^{-bx} B(b)\,d\mu(b).
+\]
+It is finite, since $(b-a)^{2l}$ cancels the pole of order $h$ and the exponential controls infinity. It is strictly positive for each nonzero $p$, since $\mu$ has infinite support. This establishes the restricted form by integration of the partial fractions. For explicit justification of differentiation under the mixture, the fixed-$b$ convolution extends holomorphically to $\Re x>0$ by the simplex formula
+\[
+ Ab x^m \int_{\Delta_m}\exp\{-x(\textstyle\sum_{i=1}^m a_i t_i+b t_{m+1})\}\,dt,
+\]
+where $t_i\ge0$, $\sum t_i=1$ and the coordinate-simplex volume is $1/m!$. On $\Re x\ge\delta>0$ in a compact set, integration in $t_{m+1}$ bounds the $b$ factor uniformly by a constant times $b\int_0^1e^{-\delta bv}dv$. Holomorphic convergence and Cauchy's formula justify every derivative used here.
+
+The lower slow blocks give a form $C$ on the jets at $\alpha<a$. In increasing order they have together exactly the inertia of the first $m-h$ signs of the alternating list above, by Lemma 6A.6 of \cite{source}. To see why it still applies, the highest coefficient at a lower node is a nonzero fixed real multiple of $\int b/(b-\alpha)d\mu$. Its sign is unchanged from a fixed fast rate. The jet matrix has constant nonzero anti-diagonal and zeros below it, so the lower entries do not affect its inertia. Multiplication by $(u-a)^l$ is invertible on every lower jet. The jet map from $V$ is onto by Hermite interpolation for $r=m+1,m+2$, since $r-l\ge m-h$. The last $h$ positions of the full alternating list contain $l$ occurrences of $-\epsilon$. Consequently $C$ has exactly $k-l$ eigenvalues of sign $-\epsilon$, with any remaining ambient dimensions contributing zeros.
+
+On $V$ we have $Q_r=C+\epsilon T$. A subspace of $V$ of dimension $(r-l)-(k-l)=r-k$ has $\epsilon C\ge0$. Strict positivity of $T$ makes $\epsilon Q_r$ positive definite on that subspace. This is the dimension estimate that remains valid when the separate residues at $a$ diverge.
+\section{Strict signs and the lift}
+Induct on $m$. At $m=0$ the base is the completely monotone mixture in \cite{source}, Theorem 1 (or directly a positive mixture and the strict two-moment Cauchy--Schwarz inequality for a non-point rate law). Removing one copy of $a$ preserves the weak gap for the shorter list. Induction or the uniformly separated case therefore gives lifts with strictly positive continuous densities through dimension $m$ for that shorter convolution. Reinserting $E_a$ adds an independent rank-one complex Gaussian outer product to the lift. By Section 3.2 and (3.6) of \cite{source}, this gives $W_r(x)>0$ through $r=m$. The requisite inversion regularity follows from Section 2.1 there: $DF_j=a_j(F_{j-1}-F_j)$ for successive convolutions, the fast-law moments are bounded by $n!a^{-n}$, and derivatives through order $m-1$ vanish at zero. At infinity all derivatives through order $m$ decay, from the recurrence and exponential bounds for the convolutions (all rates are bounded below by $a_1>0$).
+
+Let $H_r=[(-D)^{i+j} f(x)]_{0\le i,j<r}$, the matrix of $Q_r$. We have $W_r=(-1)^{r(r-1)/2}\det H_r$. Hence the successive pivots up to $H_m$ have signs $+, -, +,\ldots,(-1)^{m-1}$ and $H_m$ has $k$ eigenvalues of sign $-\epsilon$. Compression gives at least $k$ such eigenvalues in each of $H_{m+1},H_{m+2}$. The preceding dimension estimate supplies at least $r-k$ of sign $\epsilon$ in both cases, so both counts are exact. Relative to $H_m$, both new pivots have sign $\epsilon$. The determinant sign relation gives $W_{m+1}(x)>0$ and $W_{m+2}(x)<0$. This finishes the new inertia step for each $x>0$.
+
+For clarity, the remaining implications use the established results of \cite{source}: Lemma 3 and (3.4)--(3.6) turn the positive initial Wronskians into the strictly positive lift density in dimension $m+1$ and close the induction. Sections 3.3 and 5.1 give the translation-minor statements. Section 5 uses the negative next Wronskian to exclude the next order and dimension. Larger dimensions are excluded by compression. The point-mass case is a sum of $m+1$ independent rank-one Gaussian outer products and is covered by the original theorem.
+\begin{thebibliography}{1}
+\bibitem{source} Anonymous, \emph{Exact total positivity from separated exponential rates: a matrix dimension theorem and the $q$-Gindikin conjecture}, release 0.2.0-candidate, November 4, 2026. Theorem 1, Sections 2--5 and 6A, in particular the question after Proposition 6A.7. \href{https://doi.org/10.5281/zenodo.23941702}{Versioned release}; \href{https://www.evidencepress.org/releases/separated-rates-exact-polya-order/}{research page}.
+\end{thebibliography}
+\end{document}

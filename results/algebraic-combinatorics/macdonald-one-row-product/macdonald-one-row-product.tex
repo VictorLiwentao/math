@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\title{The one-row Macdonald product inequality at all parameters}
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{December 3, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We prove the product comparison for consecutive normalized one-row Macdonald polynomials for all degrees and all alphabets in the range $q<t$, left open in Sra's Section 7. The proof shows log-concavity of the partial sums of the normalizing coefficients and monotonicity of a different series that records the effect of spreading the alphabet. Together with Sra's $t\le q$ theorem this yields the comparison throughout the parameter square and, by the Pieri rule, the associated one-row dominance covers.
+\end{abstract}
+Write $F_\lambda(x)=P_\lambda(x;q,t)/P_\lambda(1^n;q,t)$.
+\begin{theorem}
+For $0<q,t<1$, $n,d\ge2$, and $x_i>0$,
+\[
+ F_{(d)}(x)\ge F_{(1)}(x)F_{(d-1)}(x).
+\]
+Equality holds exactly on the diagonal. The same statement holds with right side $F_{(d-1,1)}(x)$.
+\end{theorem}
+The two comparisons are equivalent by the positive two-term Pieri formula (A.8) of \cite{sra}. Part (4) of its open-problems section asks for the product comparison when $q<t$. We prove it in this range; Theorem A.2 there supplies the other half.
+\section{Log-concavity after summation}
+For a finite difference of nonnegative alphabets $A-B$ define $h_j$ by $\sum h_jz^j=\prod_{b\in B}(1-bz)/\prod_{a\in A}(1-az)$, with $h_0=1,h_j=0$ for $j<0$. Write $s_{(p,r)}=h_p h_r-h_{p+1}h_{r-1}$ for $p\ge r\ge0$.
+\begin{lemma}\label{schur}
+Suppose $A$ consists of a number $c$ and entries $a_i$, with $c\ge a_i\ge b_i\ge0$, and $B$ consists of the $b_i$. Then $s_{(p,r)}(A-B)\ge0$ for all $p\ge r\ge0$.
+\end{lemma}
+\begin{proof}
+Sweep a level $u$ from the largest entry down to zero. An entry $a$ is replaced by $(a-u)_+$, on either side of the difference. Between successive levels all active entries increase at unit speed with respect to $v=-u$. Their number on the positive side minus their number on the negative side, denoted $R$, is at least one as soon as $c$ is active. This follows by matching every active negative entry to its active positive partner. Inactive zeros do not affect the series.
+
+Differentiating the generating product gives $\dot h_j=(R+j-1)h_{j-1}$ for $j\ge1$. Indeed if the product is $H(z)$, its derivative under common translation of the active variables is $RzH+z^2H'$. Hence, by differentiating the two-by-two determinant,
+\[
+ \dot s_{(p,r)}
+ =(R+p-1)s_{(p-1,r)}+(R+r-2)s_{(p,r-1)} .
+\]
+The first summand is omitted when $p=r$, since its determinant is zero. The second is omitted at $r=0$, with the usual one-row identity for $p>0$. The remaining coefficients are nonnegative for $R\ge1$. Induction in $p+r$, continuity at activation levels, and the initial zero values of every positive degree prove the claim.
+\end{proof}
+Put $W(z)=(tz;q)_\infty/(z;q)_\infty$, $h_j=[z^j]W(z)^n$, and $S_j=\sum_{i=0}^j h_i$. The $q$-binomial theorem gives $h_j>0$. The generating function for $S$ is $W(z)^n/(1-z)$. Apply Lemma~\ref{schur} to its finite products: the extra variable is $c=1$, and there are $n$ pairs $(q^k,tq^k)$ at each index $k$. Passing coefficientwise to the limit gives
+\begin{equation}\label{lc}
+ S_j^2\ge S_{j-1}S_{j+1}\qquad(j\ge1).
+\end{equation}
+\section{The effect of the alphabet}
+Homogeneity reduces to $\sum_i x_i=n$, so $F_{(1)}=1$. Set $Q_d(x)=[z^d]\prod_i W(x_i z)$, a scalar multiple of the one-row $P$; thus $F_{(d)}(x)=Q_d(x)/h_d$. Expanding the logarithm gives
+\[
+ \frac{\prod_i W(x_i z)}{W(z)^n}
+ =\exp\left(\sum_{k\ge1} b_k z^k\right),\qquad
+ b_k=\frac{1-t^k}{1-q^k}\frac{\sum_i x_i^k-n}{k}.
+\]
+Here $b_1=0$. For $q<t$, $(1-t^k)/(1-q^k)$ is increasing in $k$: put $t=q^\theta$, $0<\theta<1$. This ratio is the secant slope $(1-y^\theta)/(1-y)$ of the strictly concave function $y^\theta$ between $y=q^k$ and $1$, so it increases as $y$ decreases. The second factor is nonnegative and increasing for integers $k\ge1$ since $u\mapsto\sum_i x_i^u$ is convex, and the secants from zero have increasing slope. Off the diagonal the latter function is strictly convex, so $b_k$ increases strictly from $k=1$ onwards.
+
+Write $B(z)=\exp(\sum b_kz^k)-1=\sum_{j\ge1}B_j z^j$, with $B_0=0$. Then $B_j$ is nondecreasing, since the nonnegative coefficients of each positive convolution power of $\sum b_kz^k$ are nondecreasing (extend them by zero to the left). Off the diagonal $B_j-B_{j-1}>0$ for $j\ge2$, already from the first power. With $d_k=B_k-B_{k-1}$ we obtain
+\[
+ \frac{Q_d(x)}{h_d}=1+\sum_{k=1}^d d_k\,\frac{S_{d-k}}{h_d}.
+\]
+For each fixed $k\ge1$, the ratio on the right increases weakly with $d\ge k$. Indeed \eqref{lc} makes the adjacent ratios $S_j/S_{j-1}$ nonincreasing, and, for $d\ge2$,
+\[
+ \frac{S_{d-1}}{S_{d-2}}\ge\frac{h_d}{h_{d-1}},
+\]
+by the same inequality at $d-1$ after writing $h_j=S_j-S_{j-1}$. Therefore $S_{d-k}/S_{d-1-k}\ge h_d/h_{d-1}$ whenever $1\le k<d$. The new term $d_d S_0/h_d$ is strictly positive off the diagonal. This proves the product inequality and its equality statement in the entire remaining range. Rectangular translation also gives (A.5) of \cite{sra} there. The comparison for arbitrary pairs of partitions is a separate problem.
+\begin{thebibliography}{2}
+\bibitem{sra} S. Sra, \emph{On majorization inequalities for normalized Jack and Macdonald polynomials}, October 8, 2026, Section 7(4), Theorem A.2 and (A.2)--(A.8). \href{https://suvrit.github.io/papers/jackratio/}{Original preprint}.
+\bibitem{mac} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition, Oxford University Press, 1995, Chapters I and VI.
+\end{thebibliography}
+\end{document}
