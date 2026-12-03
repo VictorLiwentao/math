@@ -359,3 +359,4 @@ public import SolvedProblems.PowerLociFiniteReduction
 public import SolvedProblems.JackLaxRows
 public import SolvedProblems.JackLaxSpectralUniqueness
 public import SolvedProblems.CantorMagnitudeOscillation
+public import SolvedProblems.DecemberRelease
