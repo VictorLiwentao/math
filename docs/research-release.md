@@ -14,6 +14,8 @@ These are the five highest-scoring manuscripts in the catalogue. Each paper give
 
 ## What the kernels checked
 
+GitHub Actions runs the PDF builds and the proof checks on a fresh runner when a release source, proof, or toolchain changes. The first run is public. [Workflow](../.github/workflows/research-release.yml) · [Run for this edition](https://github.com/VictorLiwentao/solved-problems/actions/runs/47230379572)
+
 The short statement file imports mathlib alone. It defines the five propositions directly, including the signed-weight supremum for magnitude, the halfplane infimum for depth, and the excess-mass integrals for majorization. A separate module derives each proposition from the research proofs. The original comparator references are more extensive and contain proofs themselves. The short statements give readers a second way to inspect what was proved. [Statements](../lean/Statements/DecemberRelease.lean) · [Derivations](../lean/SolvedProblems/DecemberRelease.lean)
 
 The five original comparator packages cover 24 named targets. Each replay compares the reference and solution, checks the allowed axioms, and passes the solution through Lean’s default kernel, nanoda, and con-ron. The five additional derivations build in Lean and have a separate axiom audit. The three permitted axioms are propositional extensionality, classical choice, and quotient soundness. [Verification record and file hashes](../lean/verification/2026-12-03-research-release.json) · [Full comparator transcripts](../lean/verification/2026-12-03-transcripts/)
