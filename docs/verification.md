@@ -25,6 +25,8 @@ B^2 - AC = -1177338341095610033551509654796761547971187113984
 
 The negative sign certifies a failure of the Laguerre inequality. The proof explains why that single witness settles the universal conjecture. For general theorems such as type-D interlacing, the scripts compare finite examples with the statement and the PDF supplies the proof for all parameters. Each note describes what its own check covers.
 
+For the five December papers, the release record identifies each kernel, checked theorem and comparison with the original question. It also gives the command that reproduces all 83 revised PDFs. [December research release](research-release.md)
+
 ## Rebuilding a PDF
 
 The PDF and its matching LaTeX source sit together. With a TeX installation providing pdfLaTeX, latexmk, Latin Modern, and the packages listed in the source, run the build from the note’s directory. The surface map-graph note builds with the following commands.

@@ -1,8 +1,8 @@
 # Lean formalizations
 
-[All drafts](../results/README.md) · [Python verification](../docs/verification.md)
+[December release and kernel replays](../docs/research-release.md) · [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
-**249 of 321 drafts have at least one main result proved end to end.** Partial proofs cover 40 further drafts. The 343 comparator configurations check 1209 distinct declarations across 1224 target entries. A draft can have several main results, so the table names the statement covered in each case.
+**249 of 325 drafts have at least one main result proved end to end.** Partial proofs cover 40 further drafts. The 343 comparator configurations check 1209 distinct declarations across 1224 target entries. A draft can have several main results, so the table names the statement covered in each case.
 
 At revision `c2e757595`, both aggregate modules built and a fresh axiom audit covered all 961 distinct indexed declarations. The three-kernel checks cover 279 configurations. One was replayed in this audit and 278 matched earlier accepted results for the same sources. [Verification record](verification/2026-12-02-indexed-proofs.json)
 
@@ -13,7 +13,7 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 
 ## Manuscripts scoring above 80
 
-Of the 22 manuscripts scoring strictly above 80 in the 321-draft catalogue, 21 have a checked main theorem, 1 have a partial proof, and 0 have no indexed proof. The table lists the main results.
+Of the 22 manuscripts scoring strictly above 80 in the 325-draft catalogue, 21 have a checked main theorem, one has a partial proof. The table lists the main results.
 
 | Score | Verified main results |
 | --- | --- |
