@@ -9,3 +9,7 @@ An explicit compact convex family of probability vectors has infinite first Holm
 Original question, Mark Meckes (2022), Conjecture 1.5 and Proposition 2.3. [Source](https://doi.org/10.4153/S0008439522000728)
 
 **Significance estimate 83/100.** Disproves the necessity direction of a published equivalence. The construction retains convexity and explains exactly which added coordinate defeats the conjecture. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean). Independent mathematical review and priority confirmation are pending.
+
+## Formal statement and proof
+
+One compact convex set violates necessity. The finite-volume upper bound in the source continues to apply. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L52) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean#L418) · [Release and reproduction instructions](../../../docs/research-release-2.md)

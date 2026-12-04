@@ -21,6 +21,65 @@ PAPERS = {
 }
 
 
+SECOND_PACKAGES = {
+    "information-fluctuation-limits": [
+        "information-extremal-variance",
+        "information-limit-classification",
+        "information-limit-realization",
+        "information-fluctuation-limits",
+    ],
+    "probability-simplex-magnitude": [
+        "probability-simplex-interpolation",
+        "probability-simplex-magnitude",
+    ],
+    "discrete-entropy-of-differences": [
+        "discrete-entropy-of-differences-sharpness",
+        "discrete-entropy-of-differences-all-orders",
+        "discrete-entropy-of-differences",
+    ],
+    "uncountable-classes-no-borel-hypergraph": [
+        "uncountable-hypergraph-diagonal",
+        "uncountable-classes-no-borel-hypergraph",
+    ],
+    "magnitude-first-variation": [
+        "magnitude-first-variation-classification",
+    ],
+    "diameter-disk-selection": [
+        "diameter-disk-selection",
+        "diameter-disk-fifth-origin",
+        "diameter-disk-fifth-maximum",
+    ],
+    "shortest-interval-positive-scores": [
+        "shortest-interval-positive-scores",
+    ],
+    "banach-compact-infinite-magnitude": [
+        "banach-dimensional-classification",
+        "banach-compact-infinite-magnitude",
+    ],
+    "profinite-projective-satisfaction": [
+        "profinite-graph-interpretation",
+        "profinite-projective-completeness",
+        "profinite-vietoris-completeness",
+        "profinite-computable-truth-degree",
+    ],
+    "square-roots-lebesgue-automorphisms": [
+        "power-loci-finite-reduction",
+    ],
+}
+
+READER_TARGETS = {
+    "DecemberRelease": [
+        "smallScaleMagnitude", "finiteMomentDepth", "closedBallDensity", "rectangleReversal",
+        "planarRadialContraction",
+    ],
+    "SecondResearchRelease": [
+        "informationGap", "simplexCounterexample", "differenceMajorization", "noBorelHypergraph",
+        "ellipsoidEquality", "diameterDiskMaximum", "noGaussianMixtureScore", "finiteDimensionCriterion",
+        "Towers.profiniteHardness", "rootReduction",
+    ],
+}
+
+
 def rebuild(folder, write, editorial=True):
     source = folder / (folder.name + ".tex")
     committed = source.with_suffix(".pdf")
@@ -48,21 +107,21 @@ def rebuild(folder, write, editorial=True):
         print(hashlib.sha256(product).hexdigest(), committed.relative_to(ROOT), flush=True)
 
 
-def audit_reader_statements():
-    names = ["smallScaleMagnitude", "finiteMomentDepth", "closedBallDensity", "rectangleReversal",
-             "planarRadialContraction"]
-    targets = ["DecemberRelease." + name + "_proved" for name in names]
-    cmds = ["import SolvedProblems.DecemberRelease", *("#print axioms " + name for name in targets)]
+def audit_reader_statements(module, transcript_dir):
+    targets = [f"{module}.{name}_proved" for name in READER_TARGETS[module]]
+    cmds = [f"import SolvedProblems.{module}", *("#print axioms " + name for name in targets)]
     out = subprocess.check_output(["lake", "env", "lean", "--stdin"], cwd=LEAN, text=True, input="\n".join(cmds) + "\n")
     dependencies = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out))
     for name in targets:
         if name not in dependencies or set(dependencies[name].split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
             raise SystemExit(f"Unexpected axiom report for {name}\n{out}")
+    if transcript_dir:
+        (transcript_dir / "reader-axioms.txt").write_text(out)
     print(out, end="")
 
 
-def fetch_mathlib_cache(configs):
-    pending = ["SolvedProblems.DecemberRelease"]
+def fetch_mathlib_cache(configs, reader):
+    pending = [f"SolvedProblems.{reader}"] if reader else []
     for config in configs:
         spec = json.loads((LEAN / config).read_text())
         pending.extend([spec["solution_module"], spec["challenge_module"]])
@@ -84,23 +143,34 @@ def fetch_mathlib_cache(configs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("papers", nargs="*", metavar="SLUG", help="default: all five papers")
+    parser.add_argument("papers", nargs="*", metavar="SLUG", help="default: all papers in the selected edition")
+    parser.add_argument("--edition", choices=["first", "second"], default="first")
     parser.add_argument("--write-pdfs", action="store_true", help="replace PDFs after editing TeX")
     proofs = parser.add_mutually_exclusive_group()
     proofs.add_argument("--lean", action="store_true", help="also build the reader statements and replay all selected targets")
     parser.add_argument("--all-pdfs", action="store_true", help="also reproduce the 78 PDFs revised for proof status")
     proofs.add_argument("--lean-only", action="store_true", help="run only the Lean builds, axiom audit and comparators")
     parser.add_argument("--fetch-cache", action="store_true", help="fetch the pinned mathlib artifacts needed for the Lean check")
+    proofs.add_argument("--comparators-only", action="store_true", help="replay selected comparator packages without the reader audit")
+    proofs.add_argument("--reader-only", action="store_true", help="build and audit the selected edition's reader statements")
+    parser.add_argument("--transcripts", type=Path, metavar="DIRECTORY", help="save the raw output of each proof check")
     args = parser.parse_args()
-    if args.fetch_cache and not (args.lean or args.lean_only):
-        parser.error("--fetch-cache requires --lean or --lean-only")
-    if args.lean_only and (args.all_pdfs or args.write_pdfs):
-        parser.error("--lean-only cannot be combined with PDF options")
-    selected = args.papers or list(PAPERS)
+    proof_only = args.lean_only or args.comparators_only or args.reader_only
+    packages = SECOND_PACKAGES if args.edition == "second" else {s: [p] for s, p in PAPERS.items()}
+    reader = "SecondResearchRelease" if args.edition == "second" else "DecemberRelease"
+    if args.transcripts:
+        if not (args.lean or proof_only):
+            parser.error("--transcripts requires a Lean check")
+        args.transcripts.mkdir(parents=True, exist_ok=True)
+    if args.fetch_cache and not (args.lean or proof_only):
+        parser.error("--fetch-cache requires a Lean check")
+    if proof_only and (args.all_pdfs or args.write_pdfs):
+        parser.error("proof-only checks cannot be combined with PDF options")
+    selected = args.papers or list(packages)
     for slug in selected:
-        if slug not in PAPERS:
-            parser.error(f"Unknown paper {slug}. Choose from {', '.join(PAPERS)}.")
-    if not args.lean_only:
+        if slug not in packages:
+            parser.error(f"Unknown paper {slug}. Choose from {', '.join(packages)}.")
+    if not proof_only:
         for slug in selected:
             folder, = (ROOT / "results").glob("*/" + slug)
             rebuild(folder, args.write_pdfs)
@@ -110,18 +180,29 @@ def main():
             record = json.loads((LEAN / "verification/2026-12-03-research-release.json").read_text())
             for name in record["status_corrected_pdfs"]:
                 rebuild((ROOT / name).parent, args.write_pdfs, editorial=False)
-    if args.lean or args.lean_only:
-        configs = [Path("submissions", PAPERS[slug], "comparator.json") for slug in selected]
+    if args.lean or proof_only:
+        configs = [] if args.reader_only else [Path("submissions", key, "comparator.json")
+                                                for slug in selected for key in packages[slug]]
         if args.fetch_cache:
-            fetch_mathlib_cache(configs)
-        subprocess.run(["lake", "build", "SolvedProblems.DecemberRelease"], cwd=LEAN, check=True)
-        audit_reader_statements()
+            fetch_mathlib_cache(configs, None if args.comparators_only else reader)
+        if not args.comparators_only:
+            subprocess.run(["lake", "build", f"SolvedProblems.{reader}"], cwd=LEAN, check=True)
+            audit_reader_statements(reader, args.transcripts)
         prefix = subprocess.check_output(["lean", "--print-prefix"], cwd=LEAN, text=True).strip()
         for config in configs:
             spec = json.loads((LEAN / config).read_text())
             subprocess.run(["lake", "build", spec["challenge_module"], spec["solution_module"]], cwd=LEAN, check=True)
-            subprocess.run([sys.executable, "check_proofs.py", "--config", config, "--con-ron", Path(prefix, "bin", "con-ron")],
-                           cwd=LEAN, check=True)
+            command = [sys.executable, "check_proofs.py", "--config", config,
+                       "--con-ron", Path(prefix, "bin", "con-ron")]
+            print(f"Comparing {config.parent.name}", flush=True)
+            if args.transcripts:
+                log = args.transcripts / (config.parent.name + ".txt")
+                with log.open("wb") as handle:
+                    result = subprocess.run(command, cwd=LEAN, stdout=handle, stderr=subprocess.STDOUT)
+                print(log.read_text(), end="", flush=True)
+                result.check_returncode()
+            else:
+                subprocess.run(command, cwd=LEAN, check=True)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) with assistance from OpenAI GPT-6.2 Astra and OpenAI Codex. Each draft credits the original question. Independent review of the arguments and their priority is pending.
 
-[**Five papers with reproducible proofs**](docs/research-release.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
+**Reproducible research releases** · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
 
 <a name="browse-the-collection"></a>
 <a name="problems-and-results-by-field"></a>

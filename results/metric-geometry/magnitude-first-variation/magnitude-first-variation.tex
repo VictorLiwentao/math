@@ -1,11 +1,28 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Ellipsoids are the equality cases in the first-variation bound for magnitude},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape First variation of magnitude}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
-\title{Ellipsoids are the equality cases in the first-variation bound for magnitude}\author{Wentao Li}\date{Research draft, November 2026}
+\title{Ellipsoids are the equality cases in the first-variation bound for magnitude}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}\date{Revised December 2026}
 \begin{document}\maketitle
 \begin{abstract}
 Meckes conjectured that the right derivative of magnitude at zero equals half the first intrinsic volume for every Euclidean convex body. We show that equality holds precisely for ellipsoids, including the lower-dimensional cases in their affine hulls. The obstruction is compatibility of the first two moments of the one-dimensional projections of a signed measure. For an equilateral triangle of circumradius one, the deficit is at least $\pi/(8\sqrt3)-3/16>0$.
 \end{abstract}
+
+The first intrinsic volume is normalized so that the conjectured derivative is $V_1(K)/2$. The scalar identification of the derivative with maximal signed distance energy and the positive ellipsoid examples are prior results. The question here is when the upper bound is an equality. The counterexample is the filled triangle, with its interior included.
+
 \section{The statement and its antecedents}
 Use the Euclidean distance on the entire compact convex body $K$, including its interior. Write $V_1$ for the first intrinsic volume in the convention $V_1([0,L])=L$. Write $\operatorname{Mag}(tK)$ for magnitude with distances multiplied by $t$. Meckes \cite[Conjecture 5]{m} proposed equality for every convex body and proved it for odd-dimensional balls. Pendyala \cite[Theorem 3.1]{p} identified the derivative with signed maximal distance energy. Carando, Galicer and Pinasco \cite[Theorem 2.1]{cgp} previously determined that energy on ellipsoids. Finch independently posed the planar perimeter question in November 2026 \cite[Section 7, Question 8]{finch}. Since $V_1$ in the plane is half the perimeter, the same theorem answers his question, with equality precisely for filled ellipses. The new direction below is rigidity of the projection upper bound, giving strict failure outside ellipsoids.
 \begin{theorem}
@@ -54,8 +71,13 @@ For the triangle with vertices at angles $0,2\pi/3,4\pi/3$ on the unit circle, $
  \ \ge\ \frac{\pi}{\sqrt3}\int m(u)^2\,du .
 \]
 Here $c_2=\pi/2$ and $m$ is orthogonal to every linear form by threefold rotational symmetry. For $0\le\theta\le\pi/3$, $m=(1/2)\cos(\theta+\pi/3)$, and symmetry repeats the squared integral six times. Its spherical average is $1/8-3\sqrt3/(16\pi)$. Substitution gives a positive deficit $\pi/(8\sqrt3)-3/16$, uniformly over all signed measures.
-\paragraph{Priority and review.} The 2019 preprint and 2020 journal paper pose the conjecture. The energy upper bound, the positive ellipsoid case and the magnitude-energy derivative are established antecedents. We found no earlier strict counterexample or equality classification in the sources checked. Independent review and formal verification are pending.
-\paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+\paragraph{Priority and review.} The 2019 preprint and 2020 journal paper pose the conjecture. The energy upper bound, the positive ellipsoid case and the magnitude-energy derivative are established antecedents. We found no earlier strict counterexample or equality classification in the sources checked.
+
+\section*{Formal correspondence}
+The target compares the small-scale difference quotient with maximal signed distance energy, bounds that energy by half the first intrinsic volume, and characterizes equality by a translate of the image of a closed Euclidean unit ball under a linear map. A singular map is allowed, which covers lower-dimensional ellipsoids. The triangle target supplies a separate positive quantitative gap. The numerical check illustrates the projection calculation on finite inputs.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L79}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/MagnitudeFirstVariationClassification.lean#L1709}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/magnitude-first-variation-classification/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{3}
 \bibitem{m} M. W. Meckes. \href{https://arxiv.org/abs/1904.08923}{On the magnitude and intrinsic volumes of a convex body in Euclidean space}. Mathematika 66 (2020), 343--355.
 \bibitem{cgp} D. Carando, D. Galicer and D. Pinasco. \href{https://arxiv.org/abs/1312.0678}{Energy integrals and metric embedding theory}. International Mathematics Research Notices (2015), 7417--7435.

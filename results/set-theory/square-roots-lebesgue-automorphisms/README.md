@@ -9,3 +9,7 @@ For every integer n at least two, deciding existence of an n-th root is complete
 Original question, Jonathan L. F. King (2000), Q1 on Borelness, strengthened by Riley Thornton in 2025 (Problem 43). [Source](https://doi.org/10.4064/cm-84/85-2-521-547)
 
 **Significance estimate 82/100.** This answers King’s 2000 Borelness question and Thornton’s square-root conjecture. The reduction from ergodic conjugacy works for every power in the full automorphism group. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/PowerLociFiniteReduction.lean). Independent mathematical review and priority confirmation are pending.
+
+## Formal statement and proof
+
+Lean checks the root–conjugacy equivalence and equal-mass components. Complete analytic complexity is a conclusion of the written proof. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L124) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/PowerLociFiniteReduction.lean#L56) · [Release and reproduction instructions](../../../docs/research-release-2.md)

@@ -11,3 +11,7 @@ The gap for the triangle of circumradius one is at least $\pi/(8\sqrt3)-3/16$. E
 Original question by Mark W. Meckes (2019), Conjecture 5, published in Mathematika in 2020. [Original source](https://arxiv.org/abs/1904.08923)
 
 **Significance estimate 83/100.** Disproves a seven-year-old conjecture and classifies equality on every Euclidean convex body. The positive ellipsoid case follows from earlier energy formulas. The written proof awaits independent mathematical review and Lean verification. The priority assessment is provisional.
+
+## Formal statement and proof
+
+The derivative identity and positive ellipsoid case have earlier sources. The equality classification and strict triangle witness are the claims under review. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L79) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/MagnitudeFirstVariationClassification.lean#L1709) · [Release and reproduction instructions](../../../docs/research-release-2.md)

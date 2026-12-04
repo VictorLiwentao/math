@@ -1,9 +1,22 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={First-order truth in profinite groups reaches every projective level},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape First-order truth in profinite groups}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -13,12 +26,15 @@
 \DeclareMathOperator{\relint}{relint}
 \title{First-order truth in profinite groups reaches every projective level}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
 \begin{abstract}
 Andr\'e Nies asked how complicated the class of profinite groups satisfying one first-order sentence can be. In the space of surjective towers of finite groups every finite projective level has a complete example, on both sides of the hierarchy. The hardness reductions take values in metabelian groups of exponent dividing 30. In particular one computable tower has first-order theory of exactly the many-one degree of full second-order arithmetic truth. The construction represents vertices and edges by index-two centralizers and vertex sets by single group elements.
 \end{abstract}
+
+A finite stage records a multiplication table and its bonding homomorphism. A neighborhood fixes finitely many such observations. Quantifiers in the group sentence range over all coherent paths. For each chosen projective level one sentence must work uniformly for all input sets at that level. The sentence is allowed to vary with the level.
+
 
 \section{The question and the coding}
 Nies posed the question in his Kazan talk (2019, slide 34) and again as Problem 17 at the Shanghai workshop (2025). Use a sequence of finite group tables on initial segments of the natural numbers, with specified surjective bonding homomorphisms. Give this space the topology of agreement on finite initial segments. We evaluate a pure group sentence on the abstract group of \emph{all} coherent sequences, the profinite inverse limit. Every countably based profinite group admits such a presentation. Every sentence defines a projective set: elements are reals satisfying an arithmetic coherence condition, and group equations are checked coordinatewise.
@@ -67,5 +83,14 @@ G. Barmpalias et al., \href{https://arxiv.org/abs/2507.03972}{Open problems in c
 For the related graph encoding in the isomorphism problem see A. Nies, \href{https://arxiv.org/abs/1604.00609}{The complexity of isomorphism between countably based profinite groups}. The argument here needs arbitrary vertex subsets represented by individual group elements, plus a uniform upper bound away from the constructed examples.
 For universal sets see Y. N. Moschovakis, \emph{Descriptive Set Theory}, 2nd ed., Chs. 3--4.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/ProfiniteProjectiveCompleteness.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+The short statement isolates the hardness direction on the existential side of the hierarchy. It defines group terms, sentences, truth on an inverse limit, and continuity by local agreement on finite observations. The proof translates the package's syntax to this syntax. The full comparator targets additionally cover the dual levels, the projective upper bounds, metabelian witnesses, concrete closed-subgroup presentations, and both reductions in the computable truth-degree result.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondReleaseTowers.lean#L66}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProfiniteProjectiveCompleteness.lean#L21}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/profinite-projective-completeness/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} A. Nies. \href{https://www.cs.auckland.ac.nz/~nies/talks/Nies_Profinite_Groups_Kazan.pdf}{\emph{The remarkable expressivity of first-order logic for profinite groups}}. Kazan, 2019, slide~34.
+\bibitem{ref2} G. Barmpalias et al.. \href{https://arxiv.org/abs/2507.03972}{\emph{Open Problems in Computability Theory and Descriptive Set Theory}}. arXiv:2507.03972 (2025).
+\bibitem{ref3} A. Nies. \href{https://arxiv.org/abs/1604.00609}{\emph{The complexity of isomorphism between countably based profinite groups}}. arXiv:1604.00609 (2016).
+\end{thebibliography}
 \end{document}

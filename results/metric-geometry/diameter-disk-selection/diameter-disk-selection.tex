@@ -1,16 +1,33 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={No point need lie in half of the random diameter disks},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The maximum coverage of diameter disks}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
 \newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
 \newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
 \title{No point need lie in half of the random diameter disks}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
 \begin{abstract}There is a positive, analytic, strongly log-concave density on the plane for which every point belongs to fewer than half of the disks with two independent sample points as diameter endpoints, in probability. The origin is the unique maximizer and its coverage probability can be computed exactly. There are finite point sets with the same strict failure.\end{abstract}
 
-\paragraph{Question.} Problem 29 in Stanislav Nagy's \gemsnew{} asks if every probability distribution admits a point of spherical depth at least $1/2$. \href{https://www.csa.iisc.ac.in/~gsat/papers/journal_selection_lemma.pdf}{Ashok, Govindarajan and Rajgopal, Section 5.1} gave bounds for finite diameter balls. Distinguish this universal selection question from monotonicity under elliptical symmetry (Problem 28).
+The half-disk threshold is missed by exactly $1/194400000$. Evaluating the density at a symmetric point would only bound its depth there. To refute a selection statement one must also exclude every other query point. The global-maximum argument is therefore essential, even with an exact rational calculation at the origin.
+
+
+\section{Question} Problem 29 in Stanislav Nagy's \gemsnew{} asks if every probability distribution admits a point of spherical depth at least $1/2$. \href{https://www.csa.iisc.ac.in/~gsat/papers/journal_selection_lemma.pdf}{Ashok, Govindarajan and Rajgopal, Section 5.1} gave bounds for finite diameter balls. Distinguish this universal selection question from monotonicity under elliptical symmetry (Problem 28).
 \begin{theorem}There is a smooth planar probability with $\sup_x \Prb((X-x)\cdot(Y-x)\le0)<1/2$, where $X,Y$ are independent with this law.\end{theorem}
 \begin{proof}
 Write $\phi$ for the standard bivariate Gaussian density, put $h(x)=\mathrm{Re}((x_1+ix_2)^5) e^{-|x|^2}$, with the real part taken \emph{after} the fifth power, and let $f_\epsilon=\phi(1+\epsilon h)$. The angular average of $h$ vanishes on each circle, so the mass is one. For small nonzero $\epsilon$ the density is positive with $\nabla^2\log f_\epsilon\preceq-\tfrac12 I$, since $h$ and its first two derivatives are bounded. It is real analytic and invariant under rotations of angle $2\pi/5$.
@@ -24,10 +41,18 @@ The angle of $X$ has density $(1+A\cos5\theta)/(2\pi)$, where $A=\epsilon\,\E[R^
 \]
 The strict gap is in the supremum over the entire plane.
 \end{proof}
-\paragraph{An explicit maximum.} One may take $\epsilon=1/1000$. Here are bounds fixing all smallness constants. Put $\psi=\phi h$. For every unit directional derivative $D$, the $L^1$ norms of $\psi,D\psi,D^2\psi$ are respectively below $1,4,27$. Indeed against $(2\pi)^{-1}e^{-3r^2/2}$ their pointwise majorants are $r^5$, $5r^4+3r^6$ and $20r^3+33r^5+9r^7$. The integral of $r^j$ against this weight is $(2/3)^{j/2}\Gamma(1+j/2)/3$. For $\phi$ itself the three bounds $1,1,2$ suffice (with weak inequalities). The product expansion therefore changes the depth by at most $2\epsilon+\epsilon^2$, and any unit directional second derivative by at most $74\epsilon+86\epsilon^2$. On $|x|\le1/2$ the Gaussian depth Hessian is at most $-(3/8)e^{-1/8}I$; on its complement the Gaussian gap from the peak is at least $(1-e^{-1/8})/2$. Both margins survive these perturbations, allowing twice the function error when comparing two points. The density is strongly log-concave for this choice as well: the same directional product bounds for $h$ give $|h|<1$, $|Dh|<10$ and $|D^2h|<100$, using $\sup r^j e^{-r^2}=(j/(2e))^{j/2}$. Finally $A/\epsilon=(2/3)^{7/2}\Gamma(7/2)/2$. Substitution gives the exact maximum
+\section{An explicit maximum} One may take $\epsilon=1/1000$. Here are bounds fixing all smallness constants. Put $\psi=\phi h$. For every unit directional derivative $D$, the $L^1$ norms of $\psi,D\psi,D^2\psi$ are respectively below $1,4,27$. Indeed against $(2\pi)^{-1}e^{-3r^2/2}$ their pointwise majorants are $r^5$, $5r^4+3r^6$ and $20r^3+33r^5+9r^7$. The integral of $r^j$ against this weight is $(2/3)^{j/2}\Gamma(1+j/2)/3$. For $\phi$ itself the three bounds $1,1,2$ suffice (with weak inequalities). The product expansion therefore changes the depth by at most $2\epsilon+\epsilon^2$, and any unit directional second derivative by at most $74\epsilon+86\epsilon^2$. On $|x|\le1/2$ the Gaussian depth Hessian is at most $-(3/8)e^{-1/8}I$; on its complement the Gaussian gap from the peak is at least $(1-e^{-1/8})/2$. Both margins survive these perturbations, allowing twice the function error when comparing two points. The density is strongly log-concave for this choice as well: the same directional product bounds for $h$ give $|h|<1$, $|Dh|<10$ and $|D^2h|<100$, using $\sup r^j e^{-r^2}=(j/(2e))^{j/2}$. Finally $A/\epsilon=(2/3)^{7/2}\Gamma(7/2)/2$. Substitution gives the exact maximum
 \[
  \boxed{\displaystyle\frac{97\,199\,999}{194\,400\,000}}.
 \]
-\paragraph{Finite sets.} For completeness, take empirical laws $P_n$ of independent samples from the density. Almost surely $P_n^{\otimes2}$ converges weakly to $P^{\otimes2}$. If $x_n\to x$ the disk-event probabilities at $x_n$ converge to $S_f(x)$: the joint laws including the deterministic $x_n$ converge weakly and the polynomial equality defining the event boundary has zero limiting probability. If $|x_n|\to\infty$, tightness gives probabilities tending to zero, since disks with both endpoints in a fixed ball all lie in a ball of twice its radius. Choosing approximate maximizing points and passing to subsequences shows $\limsup_n\sup_x S_{P_n}(x)\le\sup_x S_f(x)$. Excluding equal indices changes probabilities by at most $1/n$. Large samples therefore give finite point sets in general position for which fewer than half of the unordered-pair disks cover any one point.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/DiskSelectionCounterexamples.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section{Finite sets} For completeness, take empirical laws $P_n$ of independent samples from the density. Almost surely $P_n^{\otimes2}$ converges weakly to $P^{\otimes2}$. If $x_n\to x$ the disk-event probabilities at $x_n$ converge to $S_f(x)$: the joint laws including the deterministic $x_n$ converge weakly and the polynomial equality defining the event boundary has zero limiting probability. If $|x_n|\to\infty$, tightness gives probabilities tending to zero, since disks with both endpoints in a fixed ball all lie in a ball of twice its radius. Choosing approximate maximizing points and passing to subsequences shows $\limsup_n\sup_x S_{P_n}(x)\le\sup_x S_f(x)$. Excluding equal indices changes probabilities by at most $1/n$. Large samples therefore give finite point sets in general position for which fewer than half of the unordered-pair disks cover any one point.
+\section*{Formal correspondence}
+The depth is measured with the product law of two independent planar endpoints and the closed-disk dot-product test. The fifth-harmonic packages compute the coverage at the origin, bound the Hessian of the log-density, and prove that equality with the global maximum occurs only at the origin. A separate package gives a finite counterexample in general position with distinct endpoints counted as unordered pairs. These are two sampling conventions.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L88}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FifthHarmonicDiskSelection.lean#L42}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/diameter-disk-fifth-maximum/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} S. Nagy. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{\emph{GeMS project: some open problems}}. Updated problem list, 2025, Problem~29.
+\bibitem{ref2} P. Ashok, S. Govindarajan and N. Rajgopal. \href{https://www.csa.iisc.ac.in/~gsat/papers/journal_selection_lemma.pdf}{\emph{Selection lemmas for various geometric objects}}. International Journal of Computational Geometry and Applications 26 (2016), 67--87.
+\end{thebibliography}
 \end{document}

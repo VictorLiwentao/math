@@ -1,18 +1,35 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amsthm,amssymb,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Scoring shortest prediction intervals}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \title{Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
+\date{Revised December 2026}
 \begin{document}\maketitle
 \begin{abstract}For every coverage $0<\alpha<1$, no finite-expectation scoring function strictly elicits the shortest interval on the class of everywhere positive smooth densities on the line. The impossibility already holds for finite Gaussian mixtures having a unique shortest interval. It rules out arbitrary measurable scores, including nonsmooth scores, by comparing intervals at distributions approximable from two different optimal reports.\end{abstract}
 
-\paragraph{Question.} Jonas Brehmer and Tilmann Gneiting asked about strictly positive densities after Theorem 3.8 of their \href{https://arxiv.org/abs/2007.05709}{2020 preprint} (Bernoulli, 2021). Their counterexample used a gap in a density. See also Remark 4.17 of \href{https://arxiv.org/abs/1910.07912}{Fissler, Frongillo, Hlavinov\'a and Rudloff}. Here $\alpha$ denotes the mass to be covered. We assume finite expectations for every allowed interval report at each law in the domain. The authors singled out mixtures of finitely many Gaussian components. We give the argument for this domain as well.
+Fix the target coverage before choosing a score. Strict consistency would require the true interval to beat every different interval in expectation for every law in the class. The argument works inside the domain where the shortest interval is unique, so a tie between truthful reports cannot account for the impossibility.
+
+
+\section{Question} Jonas Brehmer and Tilmann Gneiting asked about strictly positive densities after Theorem 3.8 of their \href{https://arxiv.org/abs/2007.05709}{2020 preprint} (Bernoulli, 2021). Their counterexample used a gap in a density. See also Remark 4.17 of \href{https://arxiv.org/abs/1910.07912}{Fissler, Frongillo, Hlavinov\'a and Rudloff}. Here $\alpha$ denotes the mass to be covered. We assume finite expectations for every allowed interval report at each law in the domain. The authors singled out mixtures of finitely many Gaussian components. We give the argument for this domain as well.
 \begin{theorem}
 No score $S(I,y)$ measurable in $y$ with finite expectations strictly elicits the unique minimum-length interval of mass at least $\alpha$ on the class of strictly positive $C^\infty$ densities having such a unique interval. The conclusion already holds on the subclass of finite Gaussian mixtures with a unique shortest interval.
 \end{theorem}
@@ -49,9 +66,17 @@ Put $L=B_l-A$, $R=B_r-A$ on $W$. For $a<b$ in $W$, take $P=G_{[a,b]}$ with densi
 \]
 At Lebesgue points $a$ of $L$ and $b$ of $R$, differentiation at $s=a$ gives $f(a)(L(a)-R(b))$ because $t'(a)=f(a)/f(b)$. The truthful report minimizes the score, so this vanishes. Thus $L(a)=R(b)$ for every ordered pair of such Lebesgue points. Taking a common $b$ above two given left points shows $L$ is constant almost everywhere; taking a left point below any given right point gives the same constant for $R$. The displayed difference is consequently zero for all nearby exact-coverage intervals under the Gaussian, by equality of probability in the two integration strips. Only the centered interval is shortest. This contradicts strictness.
 \end{proof}
-\paragraph{Reduction to finite Gaussian mixtures.}
+\section{Reduction to finite Gaussian mixtures}
 Only the limiting-law comparison used a law outside the Gaussian mixture class. We justify it within that class, with the reports held exactly fixed. Fix $I=[a,b]$, a compact smooth density $P$ from the comparison and $0<t<1$. Approximate its density by finite Gaussian mixtures $p_n$ in $L^1$ and uniformly together with the first derivative. To do so first convolve $P$ with a Gaussian of variance $\epsilon^2\downarrow0$. For each fixed bandwidth replace the mixing law on the compact support by finitely many masses in a fine partition. Translation continuity in $L^1$ and uniform continuity of the kernel and its first derivative make all three errors arbitrarily small. The resulting $p_n$ are uniformly bounded, and dominated by a constant times a fixed centered Gaussian: on a compact neighborhood of the mixing support use uniform boundedness, and outside that neighborhood use the Gaussian tail bound uniformly over centers in the support and $0<\epsilon\le1$.
 
 For $f_n=(1-t)p_n+t g_{m_n,\sigma_n}$, choose the Gaussian parameters near those of $G_I$ to enforce $\int_I f_n=\alpha$ and $f_n(b)-f_n(a)=0$. The parameter map $ (m,\sigma)\mapsto(\int_I g_{m,\sigma},\,g_{m,\sigma}(b)-g_{m,\sigma}(a))$ is locally invertible there. By symmetry the first component has zero mean derivative and nonzero scale derivative; the second has zero scale derivative and nonzero mean derivative. The target tends to its value at $G_I$ since $P(I)=\alpha$ and $P$ maximizes the window mass at $I$ among windows of its length, hence has equal endpoint densities there. The inverse function theorem gives convergence of the parameters. The limiting window mass at width $b-a$ has a strict global maximum at $a$, with strictly negative second derivative there: the $P$ part has nonpositive second derivative at a maximum and the centered Gaussian part has negative second derivative. The approximating window masses converge uniformly by $L^1$ convergence, and their second derivatives converge uniformly by the derivative approximation. On a small neighborhood this gives strict concavity with a stationary point exactly at $a$. Off the neighborhood the limiting maximum has a positive gap because window masses tend to zero at infinity. Thus $I$ is exactly the unique shortest report for all large $n$. Its competitors' scores are integrable against the common Gaussian envelope, so dominated convergence transfers the inequality to $(1-t)P+tG_I$. Repeating with $J$ and then taking $t\downarrow0$ proves the required comparison. The rest of the proof uses only integrals and Gaussian truths and applies verbatim.
-\paragraph{Status.} Independent mathematical and priority review is pending.
+\section*{Formal correspondence}
+The formal domain is a finite mixture of affine normal densities with nonnegative weights summing to one and positive inverse scales. For each law having a unique minimum-width report of the prescribed mass, a strictly proper score would have finite expected loss at every positive-width report. The contradiction quantifies over arbitrary score functions satisfying these conditions. The pinned-report approximation and the impossibility on the larger smooth-density class are also comparator targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L103}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FiniteGaussianIntervalScores.lean#L2039}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/shortest-interval-positive-scores/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} J. Brehmer and T. Gneiting. \href{https://arxiv.org/abs/2007.05709}{\emph{Scoring Interval Forecasts: Equal-Tailed, Shortest, and Modal Interval}}. arXiv:2007.05709 (2020).
+\bibitem{ref2} T. Fissler, R. Frongillo, J. Hlavinová and B. Rudloff. \href{https://arxiv.org/abs/1910.07912}{\emph{Forecast Evaluation of Quantiles, Prediction Intervals, and other Set-Valued Functionals}}. arXiv:1910.07912 (2019).
+\end{thebibliography}
 \end{document}

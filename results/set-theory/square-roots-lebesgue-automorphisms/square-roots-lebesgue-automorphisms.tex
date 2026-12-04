@@ -1,9 +1,22 @@
 \documentclass[11pt]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The power loci of Lebesgue automorphisms are complete analytic},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Roots of Lebesgue automorphisms}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -13,12 +26,17 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The power loci of Lebesgue automorphisms are complete analytic}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
+\usepackage{tikz}
 \begin{document}\maketitle
 \begin{abstract}
 We reduce isomorphism of two ergodic probability-preserving automorphisms to the existence of a square root of a single automorphism with two ergodic components. It follows that the square-root locus on the Lebesgue probability space is complete analytic. For every higher exponent the same reduction gives complete analytic complexity of the power locus. The square case uses a double tower, which retains the isomorphism type of its base while obstructing an internal square root.
+The Lean formalization covers the algebraic reduction. The topological argument is given in the text.
 \end{abstract}
+
+King's Q1 asks whether the set of squares is Borel. Thornton's Problem~43 in the Shanghai collection proposes the stronger classification as complete analytic. The ambient group is the full group of Lebesgue probability-preserving automorphisms modulo null sets. The constructed outputs have several ergodic components even when the two input transformations are ergodic.
+
 \section{The reduction}
 Let $\mathcal A=\operatorname{Aut}([0,1],\lambda)$ with its usual weak Polish topology, identifying maps modulo null sets. Thornton records in Shanghai Problem 43 the conjecture that $\{T\in\mathcal A:\exists S\in\mathcal A\ S^2=T\}$ is $\boldsymbol\Sigma^1_1$-complete. The question of deciding which transformations admit square roots is attributed there to Halmos.
 \begin{theorem}
@@ -26,6 +44,22 @@ The square-root locus is complete analytic under continuous reductions from Bair
 \end{theorem}
 \begin{proof}
 For $T$ ergodic define the tower $D(T)$ on two equal levels by $(x,0)\mapsto(x,1)$ and $(x,1)\mapsto(Tx,0)$. Its square is $T$ on each level, and $D(T)$ is ergodic because every invariant set is invariant under the square on both levels and the levels are exchanged. The invariant measure algebra of $D(T)^2$ consists exactly of unions of these two levels. Any automorphism commuting with $D(T)$ preserves that algebra and induces a permutation of its two atoms. A square root would commute with $D(T)$, but its induced permutation would square to the transposition of the levels, which is impossible. Moreover $D(T)\cong D(U)$ exactly when $T\cong U$: a conjugacy must map a level to a level and conjugate the square there. A base conjugacy extends on both levels.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=.72cm,>=stealth,every node/.style={font=\small}]
+\foreach \y/\base in {1/T,0/U}{
+  \node[draw,rounded corners,inner sep=4pt] (a\base) at (0,\y*1.7) {$X_0$};
+  \node[draw,rounded corners,inner sep=4pt] (b\base) at (2,\y*1.7) {$X_1$};
+  \draw[->] (a\base.east) to[bend left=14] node[above] {$\mathrm{id}$} (b\base.west);
+  \draw[->] (b\base.west) to[bend left=14] node[below] {$\base$} (a\base.east);
+  \node[anchor=east] at (-.44,\y*1.7) {$D(\base)$};}
+\end{tikzpicture}
+\caption{Each row is one ergodic tower. Two steps act on either level by
+the base transformation. A square root of the disjoint union must exchange
+the rows, and its restriction then conjugates the two towers.}
+\end{figure}
 
 Send $(T,U)$ to $V=D(T)\sqcup D(U)$ on two equally weighted components. The four levels have a fixed identification with the quarters of a Lebesgue interval. The map is continuous: inverse images of a measurable test set on each quarter are fixed restrictions and rescaled inverse images under $T$ or $U$, so their distances in the measure algebra vary continuously. A square root of $V$ permutes the two atoms of its invariant measure algebra because it commutes with $V$. If it fixes both, its restriction to either is an impossible internal root. If it swaps them, its restriction gives a conjugacy between $D(T)$ and $D(U)$. Conversely suppose $J:D(T)\to D(U)$ is such a conjugacy. Send the first component to the second by $J$, and the second back by $D(T)J^{-1}$. The square is $V$.
 
@@ -46,5 +80,16 @@ Give one copy of $D_n(T)$ and $n-1$ copies of $D_n(U)$ equal weights and take th
 \paragraph{Sources.}
 R. Thornton, Problem 43 in \href{https://arxiv.org/abs/2507.03972}{Open problems in computability theory and descriptive set theory} (2025). M. Foreman, D. J. Rudolph and B. Weiss, \href{https://annals.math.princeton.edu/2011/173-3/p07}{The conjugacy problem in ergodic theory}, Ann. of Math. 173 (2011), 1529--1586, main theorem and its conjugacy corollary. The hardness input is their theorem. The output in the reduction is nonergodic; the argument concerns the locus on the full automorphism group specified in Problem 43. For a different Polish group, A. Hill, \href{https://sites.math.unt.edu/~hill/Complexityofsquares.pdf}{The complexity of squares in the group of isometries of the Baire space} (2012), established a descriptive complexity obstruction for powers. The transformation group in Thornton's conjecture is the Lebesgue automorphism group.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/PowerLociFiniteReduction.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+The checked equivalence uses mass-preserving order automorphisms on a finite product of event algebras. An $n$-th root exists exactly when the two ergodic inputs are conjugate. The second target counts the fixed atoms and gives their masses. Continuity in the weak topology on Lebesgue transformations, the external completeness theorem for conjugacy, and passage to the complete analytic power locus are steps in the written argument. Formal coverage is partial.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L124}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/PowerLociFiniteReduction.lean#L56}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/power-loci-finite-reduction/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} J. L. F. King. \href{https://doi.org/10.4064/cm-84/85-2-521-547}{\emph{The generic transformation has roots of all orders}}. Colloquium Mathematicum 84/85 (2000), 521--547, Q1.
+\bibitem{ref2} G. Barmpalias et al.. \href{https://arxiv.org/abs/2507.03972}{\emph{Open Problems in Computability Theory and Descriptive Set Theory}}. arXiv:2507.03972 (2025).
+\bibitem{ref3} M. Foreman and B. Weiss. \href{https://arxiv.org/abs/1705.04414}{\emph{Measure Preserving Diffeomorphisms of the Torus are Unclassifiable}}. arXiv:1705.04414 (2017).
+\bibitem{ref4} M. Foreman, D. Rudolph and B. Weiss. \href{https://annals.math.princeton.edu/2011/173-3/p07}{\emph{The conjugacy problem in ergodic theory}}. Annals of Mathematics 173 (2011), 1529--1586.
+\bibitem{ref5} A. Hill. \href{https://sites.math.unt.edu/~hill/Complexityofsquares.pdf}{\emph{The complexity of squares in the group of isometries of the Baire space}}. 2012.
+\end{thebibliography}
 \end{document}

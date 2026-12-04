@@ -1,6 +1,6 @@
 # Lean formalizations
 
-[December release and kernel replays](../docs/research-release.md) · [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
+[Papers 1–5](../docs/research-release.md) · [Papers 6–15 and kernel replays](../docs/research-release-2.md) · [All drafts](../results/README.md) · [Python verification](../docs/verification.md)
 
 **249 of 325 drafts have at least one main result proved end to end.** Partial proofs cover 40 further drafts. The 343 comparator configurations check 1209 distinct declarations across 1224 target entries. A draft can have several main results, so the table names the statement covered in each case.
 

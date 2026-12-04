@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=18mm,top=18mm,bottom=17mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A probability simplex disproves the intrinsic-volume criterion for magnitude},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape A compact probability simplex}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,10 +25,17 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A probability simplex disproves the intrinsic-volume criterion for magnitude}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\pdftrailerid{}
-\begin{document}\maketitle
-\paragraph{Question.} Meckes's Conjecture 1.5 predicts that a compact convex subset of $L_1$ has finite magnitude if and only if its first Holmes--Thompson intrinsic volume is finite. We give a counterexample to necessity.
+\date{Revised December 2026}
+
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}\maketitle
+\begin{abstract}
+Meckes asked whether finite magnitude characterizes finite first Holmes--Thompson intrinsic volume for compact convex subsets of $L_1$. We construct a compact convex subset of the probability simplex in $\ell_1$ with infinite first intrinsic volume and magnitude at most $e^{2t}$ at scale $t$. The extra probability coordinate places the Hilbert representatives on a common sphere, while the remaining coordinates retain a divergent sum of widths.
+\end{abstract}
+
+The sufficient direction was already proved in Corollary~1.4 of the source. For the converse, the example has to satisfy compactness, convexity and finite magnitude at the same time. An unbounded sequence of finite sections certifies divergence of the intrinsic volume of that same compact set.
+
+\section{Question} Meckes's Conjecture 1.5 predicts that a compact convex subset of $L_1$ has finite magnitude if and only if its first Holmes--Thompson intrinsic volume is finite. We give a counterexample to necessity.
 \begin{theorem}
 In $\ell_1(\{0,1,2,\ldots\})$ put $a_i=1/i$ for $i\ge1$ and
 \[
@@ -22,14 +43,14 @@ In $\ell_1(\{0,1,2,\ldots\})$ put $a_i=1/i$ for $i\ge1$ and
 \]
 Then $K$ is compact and convex, $\mu_1^{L_1}(K)=\infty$, and $1\le\operatorname{Mag}(tK)\le e^{2t}$ for all $t>0$. In particular it even has the one-point property.
 \end{theorem}
-\paragraph{Probability vectors give a uniform magnitude bound.}
+\section{Probability vectors give a uniform magnitude bound}
 For a finite set $F$ in a positive definite space denote its similarity matrix at scale $t$ by $Z_{xy}=\exp(-t d(x,y))$. Its magnitude is $\mathbf1^T Z^{-1}\mathbf1$, the reciprocal of the minimum signed energy $c^T Zc$ under $\sum c_x=1$. Compact magnitude is the supremum over finite subsets. Finite subsets of $L_1$ are strictly positive definite for this kernel.
 Every $x\in K$ is a nonnegative sequence of sum one. Map it to the Hilbert space $\ell_2(\mathbb N_0;L^2(0,1))$ by $u_x(i,s)=\mathbf1_{0<s<x_i}$. Then $\|u_x\|^2=1$ and $\|u_x-u_y\|^2=\|x-y\|_1$. Hence
 \[
  Z_{xy}=e^{-2t}\exp(2t\langle u_x,u_y\rangle).
 \]
 The Gram matrix $G=(\langle u_x,u_y\rangle)$ has positive semidefinite entrywise powers by the Schur product theorem. Expanding the exponential, $Z-e^{-2t}\mathbf1\mathbf1^T$ is positive semidefinite. Every signed mass-one vector therefore has energy at least $e^{-2t}$. This proves the bound even for an arbitrary family of probability vectors when interpreted on its finite subsets.
-\paragraph{Intrinsic volume and compactness.}
+\section{Intrinsic volume and compactness}
 The vertices converge to $e_0$. Their closed convex hull is compact: for every $\epsilon>0$ approximate the vertices by a finite $\epsilon$-net, approximate their convex hull by the convex hull of that net, and use completeness. For the affine span $F_N$ of the first $N$ moving vertices and $e_0$, write coordinates $s_j=x_j$, $1\le j\le N$, with $x_0=1-\sum s_j$. The induced norm on differences is $\sum_j|s_j|+|\sum_j s_j|$. The section contains the simplex $S_N=\operatorname{conv}(0,a_1e_1,\ldots,a_Ne_N)$ in these coordinates.
 For a norm $\|v\|=\sum_j|\ell_j(v)|$ on a finite-dimensional real space, Meckes's Proposition 2.3 at $m=1$ gives $\mu_1(C)=2\sum_j\operatorname{length}(\ell_j(C))$. Indeed each nonzero linear form supplies its unit direction and its Euclidean norm as weight in the generating measure; the projected width times that weight is the range of the form. This includes the additional linear form $\sum_j s_j$ on $F_N$. Thus
 \[
@@ -37,9 +58,9 @@ For a norm $\|v\|=\sum_j|\ell_j(v)|$ on a finite-dimensional real space, Meckes'
  =2\left(\max_{1\le i\le N}a_i+\sum_{i=1}^N a_i\right).
 \]
 Taking the supremum over $N$ proves divergence. This calculation uses the intrinsic norm of the affine slice.
-\paragraph{Relation to the earlier simplex.}
+\section{Relation to the earlier simplex}
 \href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, Theorem 2.1} proved that the simplex with vertices $0,a_ie_i$ has infinite magnitude when $\sum a_i=\infty$. The coordinate that records the unused probability reverses that conclusion. In fact the change can be arbitrarily small in Lipschitz distance: attach the coordinate $\epsilon(1-\sum x_i)$, $0<\epsilon\le1$. This changes any distance by a factor in $[1,1+\epsilon]$. In the interval-indicator embedding above, put a center of constant value $c=(1-1/\epsilon)/2$ on the added coordinate's interval $(0,\epsilon)$ and zero elsewhere. The squared distance to that center equals $\sum x_i+(1-2c)\epsilon(1-\sum x_i)+\epsilon c^2=1+\epsilon c^2$. The same Gram expansion gives finite magnitude at every scale. The limit with the added coordinate removed is the earlier infinite-magnitude simplex.
-\paragraph{An exact finite-dimensional comparison.}
+\section{An exact finite-dimensional comparison}
 For the standard probability simplex on $m$ coordinates the same construction gives
 \[
  \frac{m}{1+(m-1)e^{-2t}}\le\operatorname{Mag}(t\Delta_{m-1})
@@ -48,5 +69,14 @@ For the standard probability simplex on $m$ coordinates the same construction gi
 The lower bound uses the $m$ mutually distance-two vertices. For the upper bound subtract from every indicator vector the constant $1/m$ on all $m$ coordinate intervals; its squared radius becomes $1-1/m$. Both bounds have slope $2(1-1/m)$ at zero, while the intrinsic width prediction $\mu_1/4$ equals $m/2$ for $m\ge2$. The ratio tends to zero. This is an additional quantitative comparison for finite sections. The Euclidean first-variation conjecture was already addressed elsewhere in this catalogue.
 \paragraph{Source.}
 \href{https://doi.org/10.4153/S0008439522000728}{M. W. Meckes, \emph{Magnitude and Holmes--Thompson intrinsic volumes of convex bodies}, Conjecture 1.5, Corollary 1.4 and Proposition 2.3 (published online 2022)}. The known sufficient direction of Corollary 1.4 and the one-point property it supplies still hold. Choice of any null sequence $0<a_i\le1$ with divergent sum gives the same counterexample.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+The formal witness is the closed convex hull of the pinned probability vectors. Lean computes intrinsic volume from finite-dimensional affine sections using twice the sum of their coordinate widths. It bounds all finite signed similarity-energy ratios and obtains the small-scale limit by squeezing between one and $e^{2t}$. The interpolation package also checks the effect of the extra coordinate, including the generalization to a divergent null sequence of weights.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L52}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean#L418}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/probability-simplex-magnitude/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ref1} M. W. Meckes. \href{https://arxiv.org/abs/2206.02600}{\emph{Magnitude and Holmes-Thompson intrinsic volumes of convex bodies}}. arXiv:2206.02600 (2022).
+\bibitem{ref2} T. Leinster and M. Meckes. \href{https://arxiv.org/abs/2112.12889}{\emph{Spaces of extremal magnitude}}. arXiv:2112.12889 (2021).
+\end{thebibliography}
 \end{document}

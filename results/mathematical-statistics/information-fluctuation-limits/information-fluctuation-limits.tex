@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Which limits can information content have?},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Limits of information content}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,18 +25,24 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Which limits can information content have?}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
-\paragraph{Question.} In Conjecture 8 of his 2023 dissertation, Dongbin Li asks for a normal approximation, with Kolmogorov error $O_\beta(n^{-1/2})$, when $X$ has a log-concave density $f$ on $\RR^n$ and the variance of $I=-\log f(X)$ equals $\beta n$.
+\begin{abstract}
+A fixed positive fraction of the maximal information variance does not force a normal limit. For every $0<\beta<1$, we construct log-concave laws with information variance exactly $\beta n$ and a persistent discrepancy from the Gaussian distribution. On the $\sqrt n$ scale the nondegenerate limits are precisely the mean-zero laws with density proportional to $\exp(-z^2/2-V(z))$, where $V$ is convex and may take the value $+\infty$. When the variance fraction tends to one, the Gaussian limit does hold.
+\end{abstract}
+
+The variance condition in the question is an equality in each dimension. A sequence whose variance fraction merely approaches $\beta$ would leave this question unanswered. The cutoff parameter in the first argument is therefore adjusted separately in each dimension. For the classification the scale is $\sqrt n$ throughout; in the counterexample the comparison is made after standardizing to variance one.
+
+\section{Question} In Conjecture 8 of his 2023 dissertation, Dongbin Li asks for a normal approximation, with Kolmogorov error $O_\beta(n^{-1/2})$, when $X$ has a log-concave density $f$ on $\RR^n$ and the variance of $I=-\log f(X)$ equals $\beta n$.
 \begin{theorem}
 For every $0<\beta<1$ and all sufficiently large $n$ there are radial log-concave densities with $\operatorname{Var}I=\beta n$ exactly, for which the standardized information has Kolmogorov distance bounded away from zero from the standard normal. More generally the possible nondegenerate weak limits of $(I-\EE I)/\sqrt n$ are precisely the centered laws with density proportional to $\exp(-z^2/2-V(z))$, for a convex extended-real function $V$. The point mass at zero also occurs.
 \end{theorem}
-\paragraph{Exact variance counterexamples.}
+\section{Exact variance counterexamples}
 Give $X$ density proportional to $e^{-\|x\|_2}$ on the ball of radius $r$, zero outside. Up to a constant $I=R=\|X\|_2$. Polar coordinates identify $R$ as a $\mathrm{Gamma}(n,1)$ variable $T_n$ conditioned on $T_n\le r$. Write $Y_n=(T_n-n)/\sqrt n$. This is a standardized sum of independent exponentials, so $Y_n\Rightarrow G\sim N(0,1)$ and $\EE Y_n^4=3+6/n$. At $r=n+c\sqrt n$, the first two conditional moments converge by uniform integrability and the absence of an atom at $c$. The limiting variance $v(c)=\operatorname{Var}(G\mid G\le c)$ tends to $1$ as $c\to+\infty$ and $0$ as $c\to-\infty$. For the latter, when $c=-b<0$ the conditional probability of $c-G>s$ is at most $e^{-bs}$ by translating the normal density in the tail integral.
 Pick two fixed cutoffs $c_-<c_+$ bracketing $\beta$ in variance. Continuity in $r$ gives an intermediate cutoff with variance exactly $\beta n$. At every such cutoff $\PP(Y_n\le c_-)$ is eventually bounded below by some $p>0$, so the conditional mean of $Y_n$ is bounded in absolute value by $1/p$. The standardized information is supported below $M=(c_++1/p)/\sqrt\beta$, hence its distance to normal is at least $1-\PP(G\le M)>0$. All normalizations allow an invertible linear transformation to isotropic position.
 
-\paragraph{Necessity in the classification.}
+\section{Necessity in the classification}
 Write $f\propto e^{-U}$ with $\inf U=0$, choosing a lower semicontinuous convex representative. Values of $U$ at a sample point and $I$ differ by a constant. Put $g(s)=\operatorname{vol}\{U\le s\}^{1/n}$ for $s>0$. These volumes are finite, and Brunn--Minkowski makes $g$ positive and concave on $(0,\infty)$. For an independent standard exponential $E$, $S=U(X)+E$ has density proportional to $e^{-s}g(s)^n$ on $s>0$, by integrating the conditional exponential density. The centered, scaled versions of $S$ and $I$ differ in $L^2$ by $1/\sqrt n$. Write $p_n$ for the density of $(S-\EE S)/\sqrt n$ on its support interior. Its logarithm $l_n$ is concave. In the sense of distributional second derivatives there,
 \[
  l_n''\le -\big(1+l_n'/\sqrt n\big)^2\,dz .
@@ -31,7 +51,7 @@ Indeed $l_n(z)=C-\sqrt n\,z+n\log g(\EE S+\sqrt n\,z)$ and $(\log g)''\le -(g'/g
 
 Suppose the centered variables converge weakly along some sequence of dimensions to a nondegenerate law. Closure of log-concavity gives a density on the interval of a nondegenerate one-dimensional limit. Almost-everywhere density convergence and the local uniform convergence theorem for concave functions on the interior of their domain give $l_n\to l=\log p$ uniformly on compact subintervals of the interior of the limiting support (Cule and Samworth, Proposition 2, cited below). On any strictly smaller compact interval, the secant slope bounds on a concave function then bound $|l_n'|$ by a common constant a.e. Testing the displayed inequality against a nonnegative smooth function supported there gives $l''\le-dz$. Thus $l(z)+z^2/2$ is concave on the support interior and extends as a log-concave factor, with zero density outside. The limiting mean is zero: the bound $\operatorname{Var}I\le n$ of Fradelizi, Madiman and Wang gives uniform integrability of the first moments. A degenerate limit must therefore be zero.
 
-\paragraph{Sufficiency.}
+\section{Sufficiency}
 First suppose $V$ is finite convex and $L$-Lipschitz. On $\RR^n$ give $X$ radial potential
 \[
  U_n(x)=r+V((r-n)/\sqrt n),\qquad r=\|x\|_2 .
@@ -39,7 +59,7 @@ First suppose $V$ is finite convex and $L$-Lipschitz. On $\RR^n$ give $X$ radial
 For $\sqrt n>L$ this is a convex nondecreasing function of $r$, hence log-concave after exponentiation with a minus sign. The distribution of $(r-n)/\sqrt n$ is the law of $Y_n$ tilted by $e^{-V}$. The gamma moment generating function $e^{-u\sqrt n}(1-u/\sqrt n)^{-n}$ is bounded for large $n$ at each fixed real $u$. As $|V(y)|\le |V(0)|+L|y|$, exponential uniform integrability yields convergence of the tilted laws and their first two moments to the normal tilted by $e^{-V}$. The correction $V((r-n)/\sqrt n)/\sqrt n$ vanishes in $L^2$. Centering therefore realizes the centered target law.
 
 For a general proper lower semicontinuous convex $V$ with nonempty interior domain use $V_j(z)=\inf_y(V(y)+j|z-y|)$. For $j$ exceeding the magnitude of a slope of a supporting affine function, $V_j$ is finite, convex, $j$-Lipschitz, bounded below by that same affine function, and increases pointwise to $V$. Gaussian domination gives convergence of the normalized targets, including their first two moments. A diagonal choice (use $V_j$ for all dimensions between successive sufficiently large thresholds) realizes their centered limit. Uniform measures on convex bodies give the degenerate case.
-\paragraph{The extremal variance fraction.}
+\section{The extremal variance fraction}
 There is nevertheless a CLT whenever $\operatorname{Var}I/n\to1$. More quantitatively, with $S$ as above and $G_{n+1}\sim\mathrm{Gamma}(n+1,1)$, the quadratic Wasserstein distance satisfies
 \[
  W_2(S-\EE S,G_{n+1}-\EE G_{n+1})\le\sqrt{n-\operatorname{Var}I}.
@@ -50,5 +70,14 @@ Here is a direct proof. The ratio of the density of $S$ to the unshifted gamma d
 \href{https://doi.org/10.1214/09-EJS505}{Cule and Samworth, convergence of log-concave densities};
 \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Shuya Yu, dissertation (2026), Chapter 3, level-set profiles and comparison}.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/InformationLimitClassification.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+The written construction conditions a radial gamma variable on a ball, chooses the cutoff by continuity, and detects the discrepancy using the missing upper tail. In Lean the radial density is chosen by a temperature parameter. For each variance fraction there is a single threshold $M$ and a positive CDF gap at $M$ that works across all positive dimensions. Four packages treat that counterexample, both directions of the weak-limit classification, the realization of its targets, and the endpoint transport estimate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L28}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/InformationFluctuationLimits.lean#L474}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/information-fluctuation-limits/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Dongbin Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{\emph{A study of information content in linear and metric spaces}}. University of Delaware dissertation, 2023, Conjecture~8.
+\bibitem{ref2} M. Fradelizi, M. Madiman and L. Wang. \href{https://arxiv.org/abs/1508.04093}{\emph{Optimal Concentration of Information Content For Log-Concave Densities}}. arXiv:1508.04093 (2015).
+\bibitem{ref3} M. Cule and R. Samworth. \href{https://doi.org/10.1214/09-EJS505}{\emph{Theoretical properties of the log-concave maximum likelihood estimator of a multidimensional density}}. Electronic Journal of Statistics 4 (2010), 254--270.
+\end{thebibliography}
 \end{document}

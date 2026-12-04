@@ -29,8 +29,28 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/build_catalogue.py --check
       - run: python3 scripts/reproduce_release.py --all-pdfs
+      - run: python3 scripts/reproduce_release.py --edition second
 
   proofs:
+    name: Proofs / ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: first release
+            args: --lean-only
+          - group: second release statements
+            args: --edition second --reader-only
+          - group: information and prediction
+            args: --edition second --comparators-only information-fluctuation-limits shortest-interval-positive-scores
+          - group: magnitude
+            args: --edition second --comparators-only probability-simplex-magnitude magnitude-first-variation banach-compact-infinite-magnitude
+          - group: entropy and selection
+            args: --edition second --comparators-only discrete-entropy-of-differences diameter-disk-selection
+          - group: equivalence relations and roots
+            args: --edition second --comparators-only uncountable-classes-no-borel-hypergraph square-roots-lebesgue-automorphisms
+          - group: profinite groups
+            args: --edition second --comparators-only profinite-projective-satisfaction
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
@@ -48,4 +68,13 @@ jobs:
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
       - name: Compare the statements, replay the proofs, and audit the axioms
-        run: python3 scripts/reproduce_release.py --lean-only --fetch-cache
+        env:
+          CHECK_ARGS: ${{ matrix.args }}
+          LEAN_NUM_THREADS: 2
+        run: python3 scripts/reproduce_release.py --fetch-cache --transcripts "$RUNNER_TEMP/replay-logs" $CHECK_ARGS
+      - name: Save the raw verification transcripts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: transcripts-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/replay-logs/*.txt
+          if-no-files-found: error
