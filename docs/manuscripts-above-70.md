@@ -120,7 +120,7 @@ Each title page gives the latest revision date and links to the original PDF. Ei
 
 ## Reproduction
 
-The [preceding edition’s build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47443977648/job/145428598003) and its [PDF fingerprints](https://github.com/VictorLiwentao/solved-problems/blob/a034e9718af395ef2b54f2c31682c9eb773668cb/docs/manuscripts-above-70.json) are archived.
+The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47449738268/job/145448172714) reproduced all 87 dated PDFs byte for byte and passed all 49 companion Python checks. The [preceding edition’s build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47443977648/job/145428598003) and its [PDF fingerprints](https://github.com/VictorLiwentao/solved-problems/blob/a034e9718af395ef2b54f2c31682c9eb773668cb/docs/manuscripts-above-70.json) are archived.
 
 The build selects papers from the catalogue, runs pdfLaTeX twice in an empty directory for each paper, and compares the PDF bytes. It checks that every bibliography entry was cited, every citation resolves, and no formula or line produces an overfull box. It also runs each available companion Python check (49 in this edition). Use the pinned Debian 13 toolchain in the [release workflow](../.github/workflows/research-release.yml).
 
