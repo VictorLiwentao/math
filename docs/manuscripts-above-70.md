@@ -4,6 +4,8 @@ Wentao Li · December 4, 2026
 
 The table links the original question, the revised manuscript and the available Lean evidence for each of the 87 papers. It includes the 45 papers in the earlier editions. When a paper has scores for multiple claims, its highest score determines inclusion. A score estimates significance conditional on correctness and priority.
 
+Each title page gives the latest revision date and links to the original PDF. Eight use the date printed on the first manuscript. The other 79 label the first Git commit date in Chicago time as “Original PDF archived.” For later editions, retain the original date and its link and update the last-revised date when the manuscript changes.
+
 **60** manuscripts have a main theorem in Lean, **20** have supporting results in Lean, and **7** have written proofs only. Each PDF identifies the scope of its verification. Independent mathematical review and priority confirmation are pending.
 
 [Scores 80–87](#score-80-to-87) · [Scores 75–79](#score-75-to-79) · [Scores 71–74](#score-71-to-74) · [Reproduction](#reproduction)
@@ -118,7 +120,7 @@ The table links the original question, the revised manuscript and the available 
 
 ## Reproduction
 
-The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47443977648/job/145428598003) reproduced all 87 PDF fingerprints at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/2afc840139632fbb4baf89ccb2d404e27093ee41). All 49 companion Python checks passed.
+The [preceding edition’s build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47443977648/job/145428598003) and its [PDF fingerprints](https://github.com/VictorLiwentao/solved-problems/blob/a034e9718af395ef2b54f2c31682c9eb773668cb/docs/manuscripts-above-70.json) are archived.
 
 The build selects papers from the catalogue, runs pdfLaTeX twice in an empty directory for each paper, and compares the PDF bytes. It checks that every bibliography entry was cited, every citation resolves, and no formula or line produces an overfull box. It also runs each available companion Python check (49 in this edition). Use the pinned Debian 13 toolchain in the [release workflow](../.github/workflows/research-release.yml).
 
