@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Sharp fixed-order deviations for GUE Schatten norms},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Fixed-order GUE deviations}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,9 +25,12 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Sharp fixed-order deviations for GUE Schatten norms}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
+\begin{abstract}
+For each fixed $1\le p<\infty$ we give matching upper and lower exponential bounds for relative deviations of the Schatten $p$-norm of a Gaussian Hermitian matrix. Above $p=2$ the upper tail can be realized by a single large entry. Lean verifies the deterministic estimate used to identify the typical norm scale.
+\end{abstract}
 \paragraph{Question.} In Section 5.4 of her dissertation, Yu asks for the exponent governing concentration of the Schatten norms of the Gaussian unitary ensemble. We determine the upper-deviation exponent up to constants over the entire relative-deviation interval for every fixed finite real $p\ge1$.
 \begin{theorem}
 Let $G$ be the standard Gaussian in the real Hilbert space of complex Hermitian $n\times n$ matrices with Hilbert--Schmidt norm. Put $F=\|G\|_{S_p}$ and $M=\EE F$. For $0<\epsilon<1$ let
@@ -28,9 +45,9 @@ There exist positive $c_p,C_p$ such that
 \]
 In particular $\operatorname{Var}F\asymp_p n^{2/p-1}$. Constants are for fixed $p$; the simultaneous growing-$p$ soft-edge regime is a distinct question.
 \end{theorem}
-\paragraph{Preliminaries.}
+\section{Preliminaries}
 With probability at least $0.95$ one has $\|G\|_{\rm op}\le C\sqrt n$ and $c n\le\|G\|_{HS}\le Cn$, increasing constants as needed. The operator bound follows by a fixed-radius net of the complex unit sphere (size $e^{O(n)}$) and scalar Gaussian tails for its quadratic forms; integration gives $\EE\|G\|_{\rm op}^k\le C_k n^{k/2}$ for every fixed $k$. The Hilbert--Schmidt norm is chi with $n^2$ degrees of freedom. On the displayed event, $F\asymp_p S:=n^{1/2+1/p}$. For $p\ge2$ the lower bound follows from $F\ge n^{1/p-1/2}\|G\|_{HS}$, and for $p\le2$ use $\sum|\lambda_i|^p\ge\|G\|_{\rm op}^{p-2}\sum\lambda_i^2$. The upper bound uses $F\le n^{1/p}\|G\|_{\rm op}$. These bounds also yield $\EE F\asymp_p S$.
-\paragraph{Concentration near a typical matrix.}
+\section{Concentration near a typical matrix}
 For $p\le2$, $F$ is $n^{1/p-1/2}$-Lipschitz in the Hilbert--Schmidt norm by the triangle inequality for Schatten norms. Gaussian concentration gives the asserted upper bound. For $p>2$, put $U=F^p$, let $m$ be a median of $U$, and note $m\asymp_p S^p$. For a reference matrix $A$ with $\|A\|_{\rm op}\le C\sqrt n$ and any perturbation $H$ of Hilbert--Schmidt norm $r$, the Hoffman--Wielandt eigenvalue matching inequality and the scalar mean-value estimate give
 \[
  |\operatorname{tr}|A+H|^p-\operatorname{tr}|A|^p|
@@ -43,7 +60,7 @@ Indeed $\big||a+b|^p-|a|^p\big|\le C_p(|a|^{p-1}|b|+|b|^p)$ and $\|b\|_p\le\|b\|
 \]
 Integration gives $\EE|U-m|^j\le C_{p,j}n^{pj/2}$ for fixed $j\ge1$. For all $U\ge0$,
 $|U^{1/p}-m^{1/p}|\le m^{1/p-1}|U-m|$, since $z^{1/p}\ge z$ for $0\le z\le1$ and $z^{1/p}\le z$ for $z\ge1$. Thus $\operatorname{Var}F\le C_p(S/n)^2$ and $|M-m^{1/p}|\le C_p S/n$. For $\epsilon\ge C_p/n$, a deviation of $F$ of size $\epsilon M$ implies a deviation of $U$ of size $c_p\epsilon S^p$. Choosing $r$ a sufficiently small multiple of $\min(n\epsilon,\sqrt n(n\epsilon)^{1/p})$ gives the stated exponent. Smaller $\epsilon$ is absorbed by the prefactor.
-\paragraph{Two lower bounds.}
+\section{Two lower bounds}
 Write $G=R\Theta$ in polar coordinates. Here $R$ and $\Theta$ are independent, $R$ is chi with $n^2$ degrees of freedom, $\EE R\asymp n$ and $\operatorname{Var}R\asymp1$. The upper variance bound already obtained, also valid for $p\le2$ by Gaussian Poincar\'e, gives $F\ge M(1-C_p/n)$ with probability at least $0.9$. At the same time $R\le(\EE R)(1+C/n)$ with probability at least $0.9$. Hence a set of directions of probability at least $0.8$ has $\|\Theta\|_{S_p}\ge(M/\EE R)(1-C'_p/n)$. On these directions it suffices to have $R>(\EE R)(1+C''_p(\epsilon+1/n))$, for sufficiently large $n$. The chi density $c_D r^{D-1}e^{-r^2/2}$ for $D=n^2$ gives probability at least $c_p\exp[-C_p(1+n^2\epsilon^2)]$: integrate on a unit interval above this threshold, using that the density at its mode is bounded below and the negative log-density has second derivative $1+(D-1)/r^2\le2$ above the mode. Finitely many small $n$ are covered by adjusting constants. This proves the Gaussian lower bound. Independence gives in addition $\operatorname{Var} F\ge \operatorname{Var}(R)(\EE\|\Theta\|_{S_p})^2\ge c_p (M/n)^2$.
 For $p>2$ take the upper-left $(n-1)$ principal submatrix $A$ and the last diagonal Gaussian $g$, which are independent. Convexity of the Schatten norm under block pinching gives $F^p\ge\operatorname{tr}|A|^p+|g|^p$ (average $G$ with its conjugate by the diagonal sign flip). By eigenvalue interlacing, $0\le U-\operatorname{tr}|A|^p\le 2\|G\|_{\rm op}^p$: integrate positive and negative eigenvalue counting functions against $p t^{p-1}$. The preceding moment bounds and $|M^p-m|\le C_p n^{p/2}$ give $\EE\operatorname{tr}|A|^p\ge M^p-C_p n^{p/2}$. Applying the same deviation estimate in dimension $n-1$ shows $\operatorname{tr}|A|^p\ge M^p-C'_p n^{p/2}$ with probability at least $1/2$. For $n\epsilon\ge1$ it consequently suffices to have $|g|\ge C_p\sqrt n(n\epsilon)^{1/p}$, which costs at most $C_p n^{1+2/p}\epsilon^{2/p}$ in the negative logarithm. Below this range the radial bound suffices. Taking the better of the two lower bounds completes the proof.
 \paragraph{Sources and significance.}
@@ -51,5 +68,10 @@ For $p>2$ take the upper-left $(n-1)$ principal submatrix $A$ and the last diago
 \href{https://arxiv.org/abs/1510.07284}{G. Paouris, P. Valettas and J. Zinn, Gaussian vector norms};
 \href{https://arxiv.org/abs/1810.01558}{F. Augeri, nonlinear deviations for Wigner matrices};
 \href{https://doi.org/10.1007/s00440-014-0579-3}{R. Adamczak and P. Wolff, concentration of non-Lipschitz functions}. Fixed-order trace limit theorems and large-deviation principles already identify important regimes. Here one argument gives matching finite-$n$ bounds from the fluctuation scale to relative error one for all real Schatten orders $p\ge1$ held fixed.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/HermitianSchattenScale.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal correspondence}
+Under a spectral cap and a lower bound for the sum of squared eigenvalues, Lean bounds the normalized Schatten norm above and below by constants independent of the dimension. These are conditional deterministic inequalities for Hermitian matrices. The Gaussian event supplying the hypotheses, the concentration inequality and the two lower bounds on the upper-tail probability, and the variance calculation are manuscript arguments.
+
+\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L55}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/HermitianSchattenScale.lean#L61}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/gue-schatten-typical-scale/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \end{document}

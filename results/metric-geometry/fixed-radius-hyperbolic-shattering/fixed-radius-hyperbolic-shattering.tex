@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The sharp shattering rate for fixed-radius hyperbolic disks},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Fixed-radius hyperbolic disks}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,10 +25,13 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp shattering rate for fixed-radius hyperbolic disks}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
-\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337}{Bhusal, Do, Merkurjev, Miller and Wojtowytsch (2026), Section 3.4}, ask how large the VC dimension of balls of a fixed large radius in a constant-curvature quotient can be. The \href{https://github.com/VictorLiwentao/solved-problems/tree/bd4dd58/results/metric-geometry/hyperbolic-quotient-ball-capacity}{earlier surface construction} uses a radius depending on each incidence graph. Here the radius is specified in advance, and we give matching uniform bounds.
+\begin{abstract}
+Let $V(R)$ be the largest achievable shattering dimension of radius-$R$ disks, taking the supremum over complete hyperbolic surfaces. We bound $V(R)$ above and below by constant multiples of $1+R$. The formal results cover the upper bound under a uniform displacement hypothesis and the cylinder and plane estimates.
+\end{abstract}
+\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337v1}{Do, Bhusal, Miller, Merkurjev and Wojtowytsch (2026), Section 3.4}, ask how large the VC dimension of balls of a fixed large radius in a constant-curvature quotient can be. The \href{https://github.com/VictorLiwentao/solved-problems/tree/bd4dd58/results/metric-geometry/hyperbolic-quotient-ball-capacity}{earlier surface construction} uses a radius depending on each incidence graph. Here the radius is specified in advance, and we give matching uniform bounds.
 \begin{theorem}For $R>0$ let $V(R)$ be the supremum over complete hyperbolic surfaces of curvature $-1$ without boundary of the VC dimension of radius-$R$ balls. There are universal constants $c,C>0$ such that
 $ c(1+R)\le V(R)\le C(1+R)$. The upper bound includes the class of all radii at most $R$. Closed orientable surfaces with injectivity radius uniformly bounded below suffice for the lower bound. Either open or closed balls may be used.
 \end{theorem}
@@ -32,5 +49,10 @@ Fix a compact hyperbolic block with two geodesic boundary cuffs of length one (f
 
 Take $k=\lceil R/(2\ell)\rceil$. For all sufficiently large $R$ take $n=\lfloor R/(8D)\rfloor$. Then included distances are strictly below $R$ and excluded distances exceed $R$. All surfaces can be made from a fixed finite list of pants with fixed positive cuff lengths. Any closed geodesic crossing a cuff traverses a collar of uniformly positive width; a simple closed geodesic disjoint from the pants cuffs is itself a cuff. The systole and hence injectivity radius are uniformly bounded below. For bounded $R>0$ one can shatter one point on a surface of diameter greater than $R$; closed surfaces of arbitrarily large diameter follow from long chains of the same blocks capped at either end. Adjust $c$ to cover this range. \end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/FixedRadiusHyperbolicUpper.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal correspondence}
+For each positive lower bound on deck displacement, Lean bounds the number of shattered probes by $C(1+R)$ for all balls of radius at most $R$. The comparator also checks a uniform bound on axial and parabolic cylinders and a plane bound. The passage between thick and thin regions on an arbitrary surface and the lower construction on closed surfaces remain manuscript arguments. The source asks the broader question for manifolds of constant curvature.
+
+\href{https://arxiv.org/abs/2611.13337v1}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L120}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FixedRadiusHyperbolicUpper.lean#L435}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/fixed-radius-hyperbolic-shattering/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \end{document}

@@ -20,8 +20,12 @@ The same examples also give a tight quadratic lower bound for **exact planarity*
 
 ## Verification and priority
 
-The Python script inverts whole grounded graph Laplacians over the rationals and checks every pair in 44 paired networks. The probability argument in the manuscript covers arbitrary orders and adaptive randomized algorithms. The draft awaits independent mathematical review and Lean formalization.
+The Python script inverts whole grounded graph Laplacians over the rationals and checks every pair in 44 paired networks. The probability argument in the manuscript covers arbitrary orders and adaptive randomized algorithms. The formal lower and upper bounds are linked below. Independent mathematical review is pending.
 
 A search for subsequent work on designated-pair adjacency in the effective-resistance query model located the authors' preprint and conference paper. The classical quadratic lower bound for reconstructing a whole tree from distances has a different output requirement. No earlier resolution of the specified-edge question was located. [Reyzin and Srivastava, ALT 2007](https://doi.org/10.1007/978-3-540-75225-7_24)
 
 **Significance estimate: 78/100.** The proof closes a linear-versus-quadratic gap for the simplest local adjacency decision and reaches the full-reconstruction query scale on sparse inputs. The result concerns a specific exact-measurement oracle. [Scoring scale](../../../docs/scores-and-sources.md)
+
+## Formal statement and proof
+
+Lean checks the randomized lower bound for a designated pair and the deterministic quadratic upper bound. The planarity corollary is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L95) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/ResistanceAdjacencyTheorem.lean#L48) · [Release and verification](../../../docs/research-release-4.md)
