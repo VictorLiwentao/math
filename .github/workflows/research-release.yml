@@ -31,6 +31,7 @@ jobs:
       - run: python3 scripts/reproduce_release.py --all-pdfs
       - run: python3 scripts/reproduce_release.py --edition second
       - run: python3 scripts/reproduce_release.py --edition third
+      - run: python3 scripts/reproduce_release.py --edition fourth
 
   proofs:
     name: Proofs / ${{ matrix.group }}
@@ -64,6 +65,16 @@ jobs:
             args: --edition third --comparators-only box-magnitude-inclusion-exclusion compact-euclidean-microscopic-weighting
           - group: amorphous sets and Schatten limits
             args: --edition third --comparators-only projective-amorphous-powers growing-schatten-soft-edge
+          - group: fourth release statements
+            args: --edition fourth --reader-only
+          - group: finite samples and weighting
+            args: --edition fourth --comparators-only finite-sample-magnitude-discontinuity finite-magnitude-collapse meromorphic-euclidean-magnitude
+          - group: spectra, gauges and convex measures
+            args: --edition fourth --comparators-only gue-schatten-deviation hausdorff-gauge-profile-cardinality sharp-ball-body-range
+          - group: forecasting and resistance queries
+            args: --edition fourth --comparators-only iid-forecast-extension resistance-adjacency
+          - group: selection and hyperbolic disks
+            args: --edition fourth --comparators-only rado-prime-ideal fixed-radius-hyperbolic-shattering
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:

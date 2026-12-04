@@ -115,13 +115,31 @@ THIRD_PACKAGES = {
     ],
 }
 
+FOURTH_PACKAGES = {
+    "finite-sample-magnitude-discontinuity": ["finite-sample-magnitude-discontinuity"],
+    "finite-magnitude-collapse": ["finite-magnitude-collapse"],
+    "meromorphic-euclidean-magnitude": ["meromorphic-euclidean-magnitude"],
+    "gue-schatten-deviation": ["gue-schatten-typical-scale"],
+    "hausdorff-gauge-profile-cardinality": ["hausdorff-gauge-profile-cardinality"],
+    "sharp-ball-body-range": ["sharp-ball-body-range"],
+    "iid-forecast-extension": ["iid-forecast-extension"],
+    "resistance-adjacency": ["resistance-adjacency-quadratic-lower", "resistance-adjacency-quadratic-upper"],
+    "rado-prime-ideal": ["rado-prime-ideal", "rado-prime-ideal-atoms"],
+    "fixed-radius-hyperbolic-shattering": ["fixed-radius-hyperbolic-shattering"],
+}
+
 EDITIONS = {
+    "fourth": ("FourthResearchRelease", FOURTH_PACKAGES),
     "first": ("DecemberRelease", {s: [p] for s, p in PAPERS.items()}),
     "second": ("SecondResearchRelease", SECOND_PACKAGES),
     "third": ("ThirdResearchRelease", THIRD_PACKAGES),
 }
 
 READER_TARGETS = {
+    "FourthResearchRelease": [
+        "finiteStars", "sparseCollapse", "finiteContinuation", "spectralScale", "profileCardinality",
+        "ballBodyRange", "forecastExtension", "resistanceQueries", "radoSelection", "thickSurfaceBound",
+    ],
     "ThirdResearchRelease": [
         "renyiCutoff", "triangleIdentification", "torusShattering", "offSampleMedian",
         "wetLogarithmic", "unidentifiableLength", "boxDefect", "microscopicStability",
