@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=25mm,bottom=24mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -8,6 +8,17 @@
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Balls on hyperbolic surfaces can realize every finite labeling},pdfdisplaydoctitle=true}
 \pdftrailerid{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip 0.4em
+    {\small\@date\par}
+  \end{center}
+  \vskip 0.7em}
+\makeatother
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Balls on hyperbolic surfaces}
@@ -32,24 +43,39 @@
 For each finite labeling problem we construct a closed hyperbolic surface on which balls of a common radius realize all labelings. The proof begins with graph distances one and two and separates the corresponding surface distances by using short geodesic cuffs.
 \end{abstract}
 
-\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337v1}{Do et al. (2026), Section 3.4}, ask how large ball VC dimension can be on complete constant-curvature quotients. Their Theorem 3.8 gives the small-radius regime. Here all curvatures equal $-1$ exactly.
+\section{Balls below and above the injectivity scale}
+A family of balls strictly shatters probes $p_1,\ldots,p_m$ if, for every subset of the probes, some ball contains its members in its interior and leaves the other probes strictly outside. Do et al. prove that the VC dimension of the ball families in their Theorem~3.8 is $d+1$ when the radius bound is less than one third of the injectivity radius of a complete $d$-dimensional constant-curvature manifold~\cite[\S3.4]{do}. They ask how large it can be on quotients beyond that regime. We vary the topology while keeping curvature identically $-1$.
+
 \begin{theorem}For every $m$ there is a closed orientable hyperbolic surface on which balls of one common radius strictly shatter $m$ points. There is also one complete hyperbolic surface on which balls of unrestricted radii have infinite VC dimension.\end{theorem}
+\section{Transferring strict inequalities from a graph}
 \begin{proof}Make a finite connected simple graph with probe vertices $p_i$, $1\le i\le m$, and vertices $q_S$ for all subsets of the probes. Add precisely the incidence edges between those two classes, and one auxiliary vertex adjacent to every other vertex. Distances from $q_S$ to $p_i$ in the graph are one on incidences and two otherwise.
-For each graph vertex of degree $b$ take a hyperbolic genus-one surface with $b$ labeled geodesic boundaries of common length $\ell$. Construct it by a pants decomposition with internal cuff lengths one. Glue corresponding labeled boundaries by orientation-reversing isometries along the graph edges. The result is a closed hyperbolic surface. Each glued cuff has a disjoint collar of half-width $w=\operatorname{arcsinh}(1/\sinh(\ell/2))$, by the hyperbolic collar lemma. Choose a representative in the remaining core of each vertex surface. Representatives can be chosen so the distance inside each chamber from its representative to a point of any outer collar rim is bounded uniformly as $\ell\downarrow0$ for this finite graph. Here are details. In a pair of pants the common perpendicular between cuffs of lengths $a,b$ has length $s$ satisfying
+For each graph vertex of degree $b$ take a hyperbolic genus-one surface with $b$ labeled geodesic boundaries of common length $\ell$. Construct it by a pants decomposition with internal cuff lengths one. Glue corresponding labeled boundaries by orientation-reversing isometries along the graph edges. The result is a closed hyperbolic surface. Each glued cuff has a disjoint collar of half-width $w=\operatorname{arcsinh}(1/\sinh(\ell/2))$, by the hyperbolic collar lemma~\cite[Chapter~4]{buser}. Choose a representative in the remaining core of each vertex surface. Representatives can be chosen so the distance inside each chamber from its representative to a point of any outer collar rim is bounded uniformly as $\ell\downarrow0$ for this finite graph. Here are details. In a pair of pants the common perpendicular between cuffs of lengths $a,b$ has length $s$ satisfying
 \[
  \cosh s=\frac{\cosh(c/2)+\cosh(a/2)\cosh(b/2)}{\sinh(a/2)\sinh(b/2)},
 \]
-where $c$ is the third length. Subtracting $w$ for each endpoint cuff of length $\ell$ leaves a bounded length by this formula. The rims have circumference $\ell\cosh w=O(1)$ and internal cuffs have length one. The resulting seam network joins all required rims by paths of bounded length; any excursion into an unrelated collar may be replaced by a bounded arc of its rim. Fix a representative on this network. These are the usual collar and right-angled hexagon formulas for hyperbolic pants (Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces}). The metric-graph limit of degenerating hyperbolic surfaces belongs to classical degeneration theory; see \href{https://arxiv.org/abs/1406.7772}{Odaka}. The application here is transfer of strict incidence labels.
+where $c$ is the third length. Subtracting $w$ for each endpoint cuff of length $\ell$ leaves a bounded length by this formula. The rims have circumference $\ell\cosh w=O(1)$ and internal cuffs have length one. The resulting seam network joins all required rims by paths of bounded length; any excursion into an unrelated collar may be replaced by a bounded arc of its rim. Fix a representative on this network. The right-angled hexagon identity and collar coordinates are classical~\cite[Chapters~2--4]{buser}. Odaka studies the resulting metric-graph limits~\cite{odaka}. For shattering we need the following two estimates at the same value of $\ell$; no limiting space enters the classifier.
+
 Adjacent representatives can therefore be joined with length at most $2w+C$ for a fixed $C$. Conversely collapse each core to its graph vertex, and map each collar to an edge of length $2w$ by its signed normal coordinate. This map is length-nonincreasing since the collar metric is $dt^2+\ell^2\cosh^2(t)\,d\theta^2$, with period one for $\theta$. Nonadjacent representatives are thus at distance at least $4w$. For sufficiently small $\ell$ radius $3w$ gives the desired strict labels.
-For one complete surface take one such gadget per $m$, with an additional boundary cuff of length one in the auxiliary chamber. The collar argument for the small cuffs and the core upper bounds still apply. Attach the gadgets by these ports to an infinite chain of fixed pants of cuff length one, using the third cuff of each pair of pants for a port, and cap the initial end by a one-holed torus. An excursion out of a gadget can only return at the same auxiliary chamber: the collapse map extends by sending its exterior to the auxiliary vertex. Distinct successive cuffs along the fixed chain have a uniform positive separation. A finite-length path cannot escape through infinitely many pants, and any finite subchain with its attached gadgets has compact closure, giving completeness. The radii may grow from gadget to gadget.\end{proof}
+\smallskip\noindent\emph{An infinite collection of gadgets.} For one complete surface take one such gadget per $m$, with an additional boundary cuff of length one in the auxiliary chamber. The collar argument for the small cuffs and the core upper bounds still apply. Attach the gadgets by these ports to an infinite chain of fixed pants of cuff length one, using the third cuff of each pair of pants for a port, and cap the initial end by a one-holed torus. An excursion out of a gadget can only return at the same auxiliary chamber: the collapse map extends by sending its exterior to the auxiliary vertex. Distinct successive cuffs along the fixed chain have a uniform positive separation. A finite-length path cannot escape through infinitely many pants, and any finite subchain with its attached gadgets has compact closure, giving completeness. The radii may grow from gadget to gadget.\end{proof}
+\section{A genus obstruction}
 \begin{theorem}On any closed orientable smooth surface of genus $g$, if balls shatter $m\ge3$ points, then $(m-3)(m-4)\le12g$.\end{theorem}
 \begin{proof}For every pair choose a ball containing the pair and excluding all other probes. Enlarge its radius slightly to make all inequalities strict. Connect the center to both selected points by paths shorter than this enlarged radius. On the surface approximate this finite collection, fixing endpoints, by piecewise smooth paths in general position, retaining the strict length bound. For instance use polygonal paths on a sufficiently fine smooth triangulation and make their finitely many segments transverse in charts. Their union, subdivided at intersections and all marked points, is a finite embedded weighted graph. Intrinsic graph distances cannot undercut surface distances. Thus each pair still has a center strictly nearer both its members than any third probe. Components without probes may be discarded.
-Assign each graph vertex to its nearest probe, breaking ties by a fixed probe order. Every assigned cell is connected: a shortest path to its assigned probe keeps the same assignment by triangle inequalities and the tie convention. Along paths from a witnessing center to the selected probes only these two labels can occur (take shortest paths and subtract the distance traveled from the strict inequalities). Thus their two cells are adjacent. Contracting the cells gives a $K_m$ minor, which embeds in the surface. Euler's edge bound $m(m-1)/2\le3m-6+6g$ gives the claim. This is the Voronoi-minor argument used for graph balls, applied after an embedded finite approximation; see \href{https://doi.org/10.1007/s00493-020-4423-3}{Bousquet and collaborators on packing and covering balls in minor-free graphs}.\end{proof}
+Assign each graph vertex to its nearest probe, breaking ties by a fixed probe order. Every assigned cell is connected: a shortest path to its assigned probe keeps the same assignment by triangle inequalities and the tie convention. Along paths from a witnessing center to the selected probes only these two labels can occur (take shortest paths and subtract the distance traveled from the strict inequalities). Thus their two cells are adjacent. Contracting the cells gives a $K_m$ minor, which embeds in the surface. Euler's edge bound $m(m-1)/2\le3m-6+6g$ gives the claim. This is the Voronoi-minor argument used for graph balls, applied after an embedded finite approximation; see Bousquet et al.~\cite{graph}.\end{proof}
 
 
+\clearpage
 \section*{Formal correspondence}
-The formal graph has distances one on incidences and two on nonincidences, so radius $3/2$ separates them. The package also checks the cut-transfer implication and collar and distance estimates. Assembling the hyperbolic pieces into closed surfaces and the infinite construction are manuscript arguments. Here the surface and its common radius may depend on the number of probes.
+The separation at radius $3/2$ in the incidence graph is \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicBallCapacity.lean#L366}{\texttt{graph\_fixed\_radius}}. The implication from chamber distance bounds to strict labels is \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicBallCapacity.lean#L184}{\texttt{collar\_transfer}}. The package also verifies local collar and distance estimates. Building and gluing the actual hyperbolic surfaces, including the infinite chain, uses the geometric arguments above.
 
 \href{https://arxiv.org/abs/2611.13337v1}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L108}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicBallCapacity.lean#L366}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/hyperbolic-quotient-ball-capacity/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{99}
+\bibitem{do} D. Do, G. Bhusal, K. Miller, E. Merkurjev and S. Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. 2026 preprint, \href{https://arxiv.org/abs/2611.13337v1}{arXiv:2611.13337v1}.
+
+\bibitem{buser} P. Buser. \emph{Geometry and Spectra of Compact Riemann Surfaces}. Birkh\"auser, 2010 reprint of the 1992 edition. \href{https://doi.org/10.1007/978-0-8176-4992-0}{doi:\nolinkurl{10.1007/978-0-8176-4992-0}}.
+
+\bibitem{odaka} Y. Odaka. Tropical geometric compactification of moduli, I: $M_g$ case. 2014 preprint, revised 2018, \href{https://arxiv.org/abs/1406.7772v3}{arXiv:1406.7772v3}.
+
+\bibitem{graph} N. Bousquet, W. Cames van Batenburg, L. Esperet, G. Joret, W. Lochet, C. Muller and F. Pirot. Packing and covering balls in graphs excluding a minor. \emph{Combinatorica} 41 (2021), 299--318. \href{https://doi.org/10.1007/s00493-020-4423-3}{doi:\nolinkurl{10.1007/s00493-020-4423-3}}.
+\end{thebibliography}
 \end{document}

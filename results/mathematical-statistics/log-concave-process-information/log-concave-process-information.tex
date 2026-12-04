@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=25mm,bottom=24mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -8,6 +8,17 @@
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={An infinite log-concave process with non-Gaussian information fluctuations},pdfdisplaydoctitle=true}
 \pdftrailerid{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip 0.4em
+    {\small\@date\par}
+  \end{center}
+  \vskip 0.7em}
+\makeatother
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Information fluctuations of a log-concave process}
@@ -31,10 +42,14 @@
 \begin{abstract}
 We construct one log-concave process whose information variance divided by prefix length tends to $1/4$. Along a sparse sequence of prefixes, the normalized information has a non-Gaussian limit. Controlling incomplete blocks makes the variance assertion hold at every prefix.
 \end{abstract}
-\paragraph{Question.} Dongbin Li's Conjecture 9 asks whether the information of successive coordinate projections of a log-concave probability on $\RR^{\mathbb N}$ obeys a central limit theorem as soon as its variance divided by the number of coordinates tends to a positive constant.
+\section{Information content and the central-limit question}
+Let $f_n$ be the joint density of the first $n$ coordinates of a random sequence $X$. Its information content is the random variable $I_n=-\log f_n(X_1,\ldots,X_n)$. For a log-concave density in $n$ dimensions, Fradelizi, Madiman and Wang bound the variance of this variable by $n$~\cite{fmw}. Thus linear variance is a natural scale. Dongbin Li asked whether a positive limit of $\operatorname{Var}(I_n)/n$ forces $(I_n-\mathbb E I_n)/\sqrt{\operatorname{Var}(I_n)}$ to converge in law to a standard normal~\cite[\S3.3, Conjecture~9]{li}. Li proved this for independent coordinates~\cite[Proposition~3.3.1]{li}.
+
 \begin{theorem}
 There is such a process, all of whose finite coordinate projections have densities, with $\operatorname{Var} I_n/n\to 1/4$. Along a subsequence its standardized information tends to the convolution of a Gaussian and an independent bounded nonconstant variable, scaled to variance one. That limit is non-Gaussian.
 \end{theorem}
+The construction has two kinds of coordinates. A single bounded random variable controls the widths of many conditional uniform distributions and leaves a bounded fluctuation at the scale of the entire block. Independent coordinates pay exactly the variance needed to keep the slope fixed as each new pair is revealed.
+
 \section{One block}
 For an integer $m\ge1$ let $c=1/16$, $a=c/\sqrt m$. The first coordinate $Z$ has density proportional to $e^{-z^2/2}$ on $[-1,1]$. Given $Z$, draw the $Y_j$ independently and uniformly from $[0,1+aZ]$. Independently draw variables $W_j$ on $\RR$ with densities proportional to $\exp(-|w|^{1/b_j})$, with $b_j$ specified below. The ordering is $Z,Y_1,W_1,\ldots,Y_m,W_m$. Write
 \[
@@ -45,7 +60,7 @@ In fact $|v_j-v_{j-1}|<1/4$: put $D=a/(1-a)\le1/(15\sqrt m)$. Then $|L|\le D$, $
 \section{Log-concavity and variance at every coordinate}
 After revealing $j$ uniform variables the joint log-density contributed by $Z,Y_1,\dots,Y_j$ is a constant plus $-z^2/2-j\log(1+az)$ on the convex set $|z|\le1$, $0\le y_i\le1+az$. Its second derivative in $z$ is at most $-1+ma^2/(1-a)^2<0$. Multiplication by the independent power-exponential densities preserves log-concavity. Up to constants the information after $j$ full pairs is $H+jL+\sum_{i\le j}|W_i|^{1/b_i}$. Its variance telescopes to $v_0+j/2$. Immediately before $W_j$ the variance differs from this by $b_j$. Hence the difference between prefix variance and one quarter of prefix length is bounded by an absolute constant for every block and every prefix.
 \section{One process}
-Concatenate independent blocks of lengths $1+2m_k$, $m_k=2^{2^k}$ for $k\ge1$. This defines a probability measure on the countable product. Every prefix has log-concave density by the preceding computation; every finite coordinate marginal inherits this by integration. For clarity, finite-dimensional log-concavity also gives the usual measure inequality on the product: for compact sets $A,B$ apply it to their first $n$ coordinate images and then let $n$ increase. The inverse images of the projected compact sets decrease to the sets themselves, also for $(1-\lambda)A+\lambda B$. Inner regularity gives the log-concave measure criterion. The total variance is the sum of independent block contributions. Its discrepancy from $n/4$ is $O(k)$ in the $k$th block, and $k/n\to0$ even at its start.
+Concatenate independent blocks of lengths $1+2m_k$, $m_k=2^{2^k}$ for $k\ge1$. This defines a probability measure on the countable product. Every prefix has log-concave density by the preceding computation; every finite coordinate marginal inherits this by Pr\'ekopa\textquotesingle{}s marginalization theorem~\cite[Theorem~3.3]{sw}. For clarity, finite-dimensional log-concavity also gives the usual measure inequality on the product: for compact sets $A,B$ apply it to their first $n$ coordinate images and then let $n$ increase. The inverse images of the projected compact sets decrease to the sets themselves, also for $(1-\lambda)A+\lambda B$. Inner regularity gives the log-concave measure criterion. The total variance is the sum of independent block contributions. Its discrepancy from $n/4$ is $O(k)$ in the $k$th block, and $k/n\to0$ even at its start.
 \section{Nonnormal subsequence}
 At the end of block $k$, put $m=m_k$ and divide centered information by $\sqrt m$. All earlier blocks have variance $o(m)$, since $\sum_{i<k}m_i=o(m_k)$. Also
 \[
@@ -53,12 +68,19 @@ At the end of block $k$, put $m=m_k$ and divide centered information by $\sqrt m
 \]
 in distribution, indeed uniformly as functions of $Z$, by Taylor expansion on $[-1,1]$. The total variance of the $m$ independent gamma terms divided by $m$ is
 $\tfrac12-(v_m-v_0)/m\to \tfrac12-c^2\operatorname{Var}Z>0$. Their uniform third moment bound gives the Lyapunov central limit theorem. Independence from $Z$ passes to the limit via products of characteristic functions. The Gaussian convolution so obtained cannot be normal: dividing its characteristic function by the nonvanishing Gaussian factor would make the bounded, nonconstant $cZ$ Gaussian. The endpoint variance divided by $m$ tends to $1/2$, so standardization changes the limit only by a constant factor.
-\paragraph{Source.} \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Dongbin Li, \emph{A Study of Information Content in Linear and Metric Spaces} (2023), Conjecture 9, p.~76}. Li proves the independent-coordinate case there. Dependence within the growing blocks is essential to the present example.
+In particular the variance condition holds even between the endpoints used to disprove convergence. It is this all-prefix estimate that allows the same law to answer the process version of the question.
 
-
+\clearpage
 \section*{Formal correspondence}
-The formal construction supplies a single probability law on sequences. Its finite-prefix information variances grow with limiting slope $1/4$, while a subsequence of standardized information laws converges to a non-Gaussian limit. The reader statement displays the variance condition and the subsequential limit together. Dongbin Li states the central-limit question in Section 3.3, Conjecture 9.
+The single law, its densities for interleaved prefixes, the variance limit and the non-Gaussian limit appear together in \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/LogConcaveProcessInformation.lean#L18}{\texttt{process\_counterexample}}. The formal prefix at a block boundary includes all earlier blocks. This is the consistency condition needed to interpret the finite-dimensional laws as information about one process.
 
 \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L38}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/LogConcaveProcessInformation.lean#L18}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/log-concave-process-information/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{99}
+\bibitem{fmw} M. Fradelizi, M. Madiman and L. Wang. Optimal concentration of information content for log-concave densities. In \emph{High Dimensional Probability VII}, pp.~45--60, 2016. \href{https://doi.org/10.1007/978-3-319-40519-3_3}{doi:\nolinkurl{10.1007/978-3-319-40519-3_3}}.
+
+\bibitem{li} D. Li. \emph{A Study of Information Content in Linear and Metric Spaces}. Ph.D. dissertation, University of Delaware, 2023. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{University repository}.
+
+\bibitem{sw} A. Saumard and J. A. Wellner. Log-concavity and strong log-concavity: a review. \emph{Statistics Surveys} 8 (2014), 45--114. \href{https://doi.org/10.1214/14-SS107}{doi:\nolinkurl{10.1214/14-SS107}}.
+\end{thebibliography}
 \end{document}

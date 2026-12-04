@@ -20,10 +20,10 @@ The second theorem transfers all finite-template compactness principles of a fin
 
 ## Verification and priority
 
-The checker builds and independently verifies 22,095 deletion marginals modulo two across all ordered posets with one through five vertices. It also checks that each of the two possible uniform directions violates a four-point constraint. The eight-page manuscript supplies the integral argument and the forcing proof.
+The checker builds and independently verifies 22,095 deletion marginals modulo two across all ordered posets with one through five vertices. It also checks that each of the two possible uniform directions violates a four-point constraint. The manuscript supplies the integral argument and the forcing proof.
 
 The source search covered the 2017 compactness paper, the CSP dichotomy paper, Tardif’s 2026 paper, the September 2026 question and later records. I found no earlier proof of this direction. Independent proof and priority review are pending. [Rorabaugh, Tardif and Wehlau](https://lmcs.episciences.org/2663) · [Kátay, Tóth and Vidnyánszky](https://arxiv.org/abs/2310.00514) · [Tardif](https://lmcs.episciences.org/18764)
 
 ## Formal statement and proof
 
-Invariant signed-charge averaging and a finite-support obstruction for 2-SAT. The symmetric-model construction and transfer to pure ZF are in the manuscript. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L96) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/AffineCompactPositive.lean#L45) · [Release and verification](../../../docs/research-release-5.md)
+The formal positive theorem constructs the invariant charge and yields an affine solution under homogeneous Ramsey-expansion hypotheses. A separate theorem gives the finite-support obstruction for 2-SAT. Transfer to pure ZF is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L96) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/AffineCompactPositive.lean#L45) · [Release and verification](../../../docs/research-release-5.md)

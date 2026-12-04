@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=25mm,bottom=24mm]{geometry}
 
 \usepackage{amsmath,amsthm,amssymb,microtype}
 \usepackage[T1]{fontenc}
@@ -8,6 +8,17 @@
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A totally nonseparable forecast score outside ratios of expectations},pdfdisplaydoctitle=true}
 \pdftrailerid{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip 0.4em
+    {\small\@date\par}
+  \end{center}
+  \vskip 0.7em}
+\makeatother
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape A nonseparable forecast score}
@@ -26,20 +37,46 @@
 \begin{document}\maketitle
 \begin{abstract}A smooth two-coordinate forecast on three outcomes has individually elicitable coordinates and a strictly proper score that fails to separate on every open subset. One coordinate is not an invertible link of any ratio of expectations. This disproves the necessity in Frongillo and Kash's Conjecture 14.\end{abstract}
 
-\paragraph{Source.} \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Rafael Frongillo and Ian A. Kash, Vector-Valued Property Elicitation, COLT 2015}, Definition 12 and Conjecture 14. A score is maximized in expectation, and a scalar link in the conjecture is invertible.
-\begin{theorem}There is a $C^\infty$ counterexample with convex distribution and report domains, and a polynomial strictly proper score.\end{theorem}
-\begin{proof}
-Let $x=p_1,y=p_2,p_3=1-x-y$. Use the open convex domain $0<y<1/4$, $0<x<1/4+y/16$. Report $(r,s)$ where $s=y$ and $r+yr^2=x$. The left side increases strictly with $r>0$; its values at $0$ and $1/4$ delimit the stated domain. The report space is the rectangle $(0,1/4)^2$ with smooth inverse $h(r,s)=(r+sr^2,s)$. Write $Z=(\mathbf1_{\omega=1},\mathbf1_{\omega=2})$.
-The separate scalar scores $rZ_1-r^2/2-r^3Z_2/3$ and $2sZ_2-s^2$ are strictly proper: their expected derivatives have a unique downward zero at the truthful coordinate. Jointly, put $S=2h\cdot Z-\|h\|^2$. Expected regret equals the squared distance between the proposed $h$ and $(x,y)$, with equality only at truth.
+\section{The characterization question}
+A score $S(q,\omega)$ strictly elicits a property $\Gamma$ on a class of laws if $\mathbb E_p S(q,\omega)$ has the unique maximizer $q=\Gamma(p)$ for every law $p$ in the class. The familiar quadratic score elicits a mean by making expected regret equal squared error~\cite{gr}. Frongillo and Kash ask when several individually elicitable quantities admit a joint score that couples the reports on every open subset of their range~\cite[Definition~12]{fk}. For two reports this means that even locally one cannot write the score as a sum of a term in each report.
 
-On outcome 3 the mixed $r,s$ derivative is $-6r^2-8sr^3$, strictly negative throughout. A sum of functions of separate coordinates has zero mixed rectangular difference on every subrectangle, even if the summands are nonsmooth. The strict mixed derivative rules this out locally at every point. There are only two coordinates, so this gives total nonseparability in the authors' sense.
-Finally, the level line of the first coordinate has equation $x-r^2y-r=0$. Expectations on these three outcomes are affine in $(x,y)$. For the invertible link of a ratio of two such forms all level-line coefficient vectors must belong to their common span of dimension at most two: the equation at each value is numerator minus a scalar times denominator. The affine form cannot vanish identically since the ratio varies and its denominator is defined. Each level contains an open line segment, so the line equation is unique up to scale. But the triples $(1,-r^2,-r)$ for three distinct positive $r$ are independent by the Vandermonde determinant. Even a separate denominator fails for this coordinate.
-\end{proof}
-One may split the third outcome into two outcomes of arbitrary conditional proportions. The same construction then has positive-dimensional joint fibers, and fixing those proportions recovers the obstruction to any ratio representation.
+Their Conjecture~14 predicts that such a differentiable score exists exactly when every coordinate is an invertible link of a ratio of expectations, with a common denominator~\cite[Conjecture~14]{fk}. The obstruction below is geometric. Three distinct level lines of our first report have linearly independent coefficient vectors; level lines of any ratio of two affine forms lie in a two-dimensional span.
+
+\begin{theorem}
+There is a three-outcome forecast on an open convex class of laws with two individually elicitable coordinates and a polynomial, totally nonseparable, strictly proper score. Its first coordinate cannot be an invertible link of a ratio of expectations.
+\end{theorem}
+
+\section{Reports and scores}
+Write $p=(x,y,1-x-y)$ and use the convex domain $0<y<1/4$, $0<x<1/4+y/16$. Define the truthful report $(r,s)$ by $s=y$ and $r+yr^2=x$. For fixed $y$ the left side increases strictly from $0$ to $1/4+y/16$ on $0\le r\le1/4$. The inverse map from the open report square to the probability coordinates is therefore
+\[
+ h(r,s)=(r+sr^2,s).
+\]
+Its Jacobian has determinant $1+2sr>0$, so the truth map is smooth. Let $Z=(\mathbf1_{\omega=1},\mathbf1_{\omega=2})$. Each report is individually elicitable. For a proposed first coordinate $u$, the derivative of the expected score $u Z_1-u^2/2-u^3 Z_2/3$ is $x-u-yu^2$. It changes sign exactly once, at $r$. For the second coordinate the expected score $2v y-v^2$ is uniquely maximized at $s=y$.
+
+Use the joint score $S(q,\omega)=2h(q)\cdot Z(\omega)-\|h(q)\|^2$. Completing the square gives the identity
+\[
+ \mathbb E_p[S((r,s),\omega)-S(q,\omega)]
+ =\|h(q)-(x,y)\|^2 .
+\]
+Injectivity of $h$ gives strict propriety. On outcome three, $Z=0$ and $\partial_r\partial_s S=-6r^2-8sr^3<0$ everywhere on the report square. Its integral over any nondegenerate axis-parallel subrectangle is a nonzero rectangular difference. An additive score has zero rectangular difference even if its proposed summands are nonsmooth. Every nonempty open report set contains such a subrectangle.
+
+\section{The level-line obstruction}
+Suppose the first report were an invertible link of $A(x,y)/B(x,y)$, where the denominator is defined and nonzero on the domain. Both $A$ and $B$ are affine because expectations are affine in the three outcome probabilities. At level $r$, the equation $A-c_r B=0$ vanishes on an open segment of the line
+\[
+ x-r^2y-r=0 .
+\]
+It cannot vanish identically: that would make the ratio, and hence the report, constant. Two nonzero affine forms vanishing on the same open line segment are proportional. Thus all triples $(1,-r^2,-r)$ would belong to the span of the coefficient vectors of $A$ and $B$. For three distinct $r$ in the report interval their determinant is a Vandermonde determinant up to sign, hence nonzero. This proves the theorem.
+
+The obstruction also survives splitting outcome three into two outcomes with arbitrary conditional proportions. The score ignores that split. Fixing the proportions restricts any proposed ratio on the enlarged model to a ratio on the original three outcomes.
 
 \section*{Formal correspondence}
-The comparator checks the probability parametrization, strict propriety, smoothness, failure of separability on every open set, and the obstruction to representing the first coordinate as an invertible link of a ratio of expectations. The three-outcome construction disproves the necessity direction in Conjecture 14 under the link convention of the original paper.
+Three declarations correspond to the three tests in the proof. \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L97}{\texttt{proper\_scores}} gives the proper scores, \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L140}{\texttt{nowhere\_separable}} rules out a decomposition on every open set, and \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L178}{\texttt{no\_ratio}} excludes the linked ratio. The last statement concerns the first component alone, so it also excludes a common denominator for the two components.
 
 \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L88}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L178}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/nonseparable-forecast-scores/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{99}
+\bibitem{fk} R. Frongillo and I. A. Kash. Vector-valued property elicitation. In \emph{Proceedings of the 28th Conference on Learning Theory}, PMLR 40 (2015), 710--727. \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Proceedings}.
+
+\bibitem{gr} T. Gneiting and A. E. Raftery. Strictly proper scoring rules, prediction, and estimation. \emph{Journal of the American Statistical Association} 102 (2007), 359--378. \href{https://doi.org/10.1198/016214506000001437}{doi:\nolinkurl{10.1198/016214506000001437}}.
+\end{thebibliography}
 \end{document}

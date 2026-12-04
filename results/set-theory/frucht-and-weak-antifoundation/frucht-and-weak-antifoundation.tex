@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 
 \usepackage{amsmath,amssymb,microtype}
-\usepackage[a4paper,hmargin=19mm,vmargin=19mm]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=25mm,bottom=24mm]{geometry}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
@@ -9,6 +9,17 @@
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Frucht's theorem and weak forms of anti-foundation},pdfdisplaydoctitle=true}
 \pdftrailerid{}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip 0.4em
+    {\small\@date\par}
+  \end{center}
+  \vskip 0.7em}
+\makeatother
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Graph automorphisms and weak anti-foundation}
@@ -28,33 +39,45 @@
 Over ZF with Foundation deleted, Frucht's theorem implies that every extensional accessible pointed digraph has an extensional, isomorphism-extensional representative. This reverses the entire chain of three implications asked about by Chen and Ju. The proof supplies the graph labels for their construction from a single set-sized application of Frucht's theorem.
 \end{abstract}
 
-\paragraph{Statement.} Write FT for the assertion that every group is the automorphism group of a simple graph. A pointed digraph is accessible if every vertex is reached by a finite directed path from its point. A decoration is a root-preserving map taking each successor set onto the successor set of the image. Extensionality means distinct vertices have different successor sets. Isomorphism-extensionality means their rooted descendant graphs are nonisomorphic. The principle $\mathrm{CWFAFA}_2$ asserts that every extensional accessible pointed digraph receives a decoration from an accessible pointed digraph having both properties. Restricting targets to canonical membership pictures gives $\mathrm{WFAFA}_2$. Dropping extensionality of the source in the latter gives $\mathrm{WFAFA}'_2$.
+\section{Pointed graphs and the implication problem}
+Pointed graphs give descriptions of membership without presupposing well-foundedness; Aczel develops this viewpoint in his treatment of non-well-founded sets~\cite{aczel}. Here both source and target of a decoration are graphs. We use Chen and Ju's definitions of their weak representation principles~\cite[\S7]{chen}.
 
-\paragraph{Theorem.} In $\mathrm{ZF}-\mathrm{Foundation}$,
+\noindent Write FT for the assertion that every group is the automorphism group of a simple graph. A pointed digraph is accessible if every vertex is reached by a finite directed path from its point. A decoration is a root-preserving map taking each successor set onto the successor set of the image. Extensionality means distinct vertices have different successor sets. Isomorphism-extensionality means their rooted descendant graphs are nonisomorphic. The principle $\mathrm{CWFAFA}_2$ asserts that every extensional accessible pointed digraph receives a decoration from an accessible pointed digraph having both properties. Restricting targets to canonical membership pictures gives $\mathrm{WFAFA}_2$. Dropping extensionality of the source in the latter gives $\mathrm{WFAFA}'_2$.
+
+\paragraph{Main theorem.} In $\mathrm{ZF}-\mathrm{Foundation}$,
 \[
  \mathrm{FT}\ \longleftrightarrow\ \mathrm{CWFAFA}_2\ \longleftrightarrow\
  \mathrm{WFAFA}_2\ \longleftrightarrow\ \mathrm{WFAFA}'_2 .
 \]
-Chen and Ju prove the implications from left to right starting at $\mathrm{CWFAFA}_2$, and $\mathrm{WFAFA}'_2\Rightarrow\mathrm{FT}$. We prove $\mathrm{FT}\Rightarrow\mathrm{CWFAFA}_2$.
+Chen and Ju~\cite[\S\S7--8]{chen} prove the implications from left to right starting at $\mathrm{CWFAFA}_2$, and $\mathrm{WFAFA}'_2\Rightarrow\mathrm{FT}$. We prove $\mathrm{FT}\Rightarrow\mathrm{CWFAFA}_2$.
 
-\paragraph{A set of reusable labels.} For any set $V$, FT furnishes an indexed family $(R_v)_{v\in V}$ of pairwise nonisomorphic rigid connected pointed simple graphs (Chen and Ju, Theorem~1). Form their tagged disjoint union, introduce a new point $r$, and join $r$ to just the specified point of each piece. The resulting pointed graph $S$ is rigid. Indeed, removing $r$ recovers the components and their distinguished attachment points. Their types force each component to be preserved and rigidity then fixes it pointwise. The attachment points give an injection $i:V\to S$.
+\section{One set of labels for all finite stages}
+Chen and Ju use a global weak representation hypothesis in their construction~\cite[Theorem~17]{chen}. To use a set-sized hypothesis here, one must supply labels for vertices that are introduced only later. Finite expressions over the initial graph provide such a set before the expansion begins.
+
+\noindent For any set $V$, FT furnishes an indexed family $(R_v)_{v\in V}$ of pairwise nonisomorphic rigid connected pointed simple graphs by the rigid-family consequence of FT~\cite[Theorem~1]{chen}. Form their tagged disjoint union, introduce a new point $r$, and join $r$ to just the specified point of each piece. The resulting pointed graph $S$ is rigid. Indeed, removing $r$ recovers the components and their distinguished attachment points. Their types force each component to be preserved and rigidity then fixes it pointwise. The attachment points give an injection $i:V\to S$.
 
 Form a set $U$ of finite expressions starting with distinct leaf symbols for the elements of $S$ and for natural numbers, and a constructor $[F]$ for each finite set $F$ of already constructed expressions. Take the union over finite construction depths. Technically leaf and constructor records use distinct tags. Equality of constructor records is equality of finite sets of children. This is an ordinary recursion on $\omega$ even if the external sets indexing the leaves are ill-founded. The constructor codes ordered pairs by the Kuratowski formula and hence codes tagged tuples and unordered pairs within $U$. We use these codes below. Regard $U$ as a structure with the two leaf sorts, $S$-adjacency and its point on the first sort, zero and successor on the second, and the child relation from constructors to their arguments. Every automorphism is trivial, by rigidity on the leaves and induction on expression depth.
 
 For every $x\in U$ there is a uniformly specified unpointed connected simple graph $C_x$, with at least two vertices, all its vertices coded in $U$, such that $C_x\cong C_y$ implies $x=y$. Here are details ensuring that the vertex codes require no further choices. Add a unary predicate marking $x$ to the preceding fixed finite signature. Make one coloured node per element, and for each true relation tuple make a relation node and an occurrence node for each position, joining the occurrence to the relation node and the appropriate element. Use relation and position colours. Add a unique anchor adjacent to all these nodes. Subdivide every edge once with a new colour. The resulting connected skeleton is bipartite. At each skeleton vertex attach a pendant odd cycle whose length encodes its colour. Each odd simple cycle is a marker, and its attachment is its unique vertex with a neighbour outside that cycle. Thus isomorphisms recover the coloured skeleton, then the marked structure. Every node, including each subdivision and cycle position, has a distinct finite tagged record over $U$ and fixed integers. In particular the assignment $x\mapsto C_x$ is a function produced by Separation and Replacement. We identify the target vertices with their codes via $i$.
 
-\paragraph{The expansion.} Let $G$ be the target. Let $W$ be its vertices with well-founded descendant relation, using the subset definition of well-foundedness, and put $I=V(G)\setminus W$. There is no edge from $W$ to $I$. Every $u\in I$ has a successor in $I$: if all successors are well-founded, so is their union below $u$ (equivalently apply well-founded ranks to the successors). If $I$ is empty, well-founded extensional collapse already gives the required property. Otherwise the root lies in $I$ and every vertex of $I$ is accessible there.
+\section{Expanding the ill-founded part} Let $G$ be the target. Let $W$ be its vertices with well-founded descendant relation, using the subset definition of well-foundedness, and put $I=V(G)\setminus W$. There is no edge from $W$ to $I$. Every $u\in I$ has a successor in $I$: if all successors are well-founded, so is their union below $u$ (equivalently apply well-founded ranks to the successors). If $I$ is empty, well-founded extensional collapse already gives the required property. Otherwise the root lies in $I$ and every vertex of $I$ is accessible there.
 
 Use the $U$ just built for $V(G)$. Start with one tagged root $x$ mapped to the root of $G$. Expand each newly introduced vertex once, in successive finite stages. For $u=\pi(x)$ and every successor $c$ of $u$ in $I$, introduce private children $b(x,c)$ and $d(x,c,q)$ for all $q\in V(C_x)$, mapping them all to $c$. For each edge $e$ of $C_x$ and each successor $z$ of $c$ in $I$, add $s(x,c,e,z)$ mapping to $z$, with incoming edges from precisely the two $d(x,c,q)$ with $q\in e$. These are distinct tagged records, hence again elements of the original $U$. The root uses its own tag. Include the $s$-vertices among the new vertices to be expanded. Finite-stage recursion and union provide a set $K$. All vertices are accessible, all edges respect the projection, and the $b$-vertices ensure the successor-surjectivity required of a decoration. Each vertex has a child of indegree one identifying it as parent, so $K$ is extensional.
 
 At a vertex $x$, join different children in an auxiliary simple graph if they share a child, and discard isolated vertices. The only vertices with two parents are the $s$-vertices. An adjacent pair in the auxiliary graph consists of two $d$-vertices made for this very $x$ and the same $c$, since each $d$ has just its named parent. Pre-existing children of $x$ when $x$ is itself a $d$ are $s$-vertices and hence isolated in this test. For each $c$ the auxiliary edges are exactly those of $C_x$, since $c$ has a successor and $C_x$ is connected of order at least two. Thus the auxiliary components are a nonempty family of copies of $C_x$. This construction is intrinsic to the rooted descendant graph. An isomorphism between the descendants rooted at $x$ and $y$ gives $C_x\cong C_y$, whence $x=y$. This decoding and the expansion are those of Chen and Ju's Theorem~17. The reusable set of labels above removes its global or dependent-choice hypothesis.
 
-\paragraph{Restoring well-founded vertices.} Adjoin a single tagged copy of $W$ with its original edges. Add $x\to w$ exactly when $\pi(x)\to w$ in $G$. Extending $\pi$ by the identity on $W$ gives a decoration. Finite paths in $I$ lift using the private $b$-children, so every restored vertex is accessible. Each $K$-vertex still has a private child and its $K$-descendants form a nonempty subset without a terminal member. The well-founded vertices are therefore intrinsically exactly $W$. Isomorphic rooted descendant graphs at $K$-vertices restrict on deleting $W$ to isomorphic rooted graphs in $K$. Within $W$ the usual well-founded extensional collapse distinguishes vertices. This proves both required extensionality properties. All recursions after the initial choice of one indexed family were defined by functions.\hfill$\square$
+\section{Restoring well-founded vertices} Adjoin a single tagged copy of $W$ with its original edges. Add $x\to w$ exactly when $\pi(x)\to w$ in $G$. Extending $\pi$ by the identity on $W$ gives a decoration. Finite paths in $I$ lift using the private $b$-children, so every restored vertex is accessible. Each $K$-vertex still has a private child and its $K$-descendants form a nonempty subset without a terminal member. The well-founded vertices are therefore intrinsically exactly $W$. Isomorphic rooted descendant graphs at $K$-vertices restrict on deleting $W$ to isomorphic rooted graphs in $K$. Within $W$ the usual well-founded extensional collapse distinguishes vertices. This proves both required extensionality properties. All recursions after the initial choice of one indexed family were defined by functions.\hfill$\square$
 
-\paragraph{Source and priority.} J. Chen and D. Ju, \emph{Frucht's theorem and other set-theoretic principles below the axiom of choice and the axiom of foundation}, §§2, 7--8, \url{https://arxiv.org/abs/2607.23891v2}. The equivalence above addresses their second open-question bullet. The stronger injective representation principle $\mathrm{FAFA}_2$ is outside the claim.
-\paragraph{Formal correspondence.}
-The formal theorem derives the accessible pointed representation, including both extensionality conditions, from graph representation of groups. The reverse implications are due to Chen and Ju. The interpretation over ZF without Foundation is a manuscript argument. Lean\textquotesingle{}s axiom report records classical choice in the metatheory.
+This supplies the implication asked for in the second open-question bullet of \cite[\S8]{chen}. The representation is allowed to decorate several vertices by the same target vertex. The stronger injective principle $\mathrm{FAFA}_2$ demands additional information.
+
+\section*{Formal correspondence}
+The forward implication is \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/WeakFruchtConjecture.lean#L21}{\texttt{frucht\_implies\_cwf}}. Its conclusion includes accessibility, extensionality and isomorphism-extensionality, together with a root-preserving decoration onto the specified successor sets. Chen and Ju supply the reverse implications. The axiom report includes classical choice in Lean\textquotesingle{}s metatheory. Checking the interpretation over ZF without Foundation also requires the set-theoretic construction above.
 
 \href{https://arxiv.org/abs/2607.23891v2}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L142}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/WeakFruchtConjecture.lean#L21}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/frucht-and-weak-antifoundation-implication/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{99}
+\bibitem{aczel} P. Aczel. \emph{Non-Well-Founded Sets}. CSLI Lecture Notes 14, CSLI Publications, Stanford, 1988.
+
+\bibitem{chen} J. Chen and D. Ju. Frucht\textquotesingle{}s theorem and other set-theoretic principles below the axiom of choice and the axiom of foundation. 2026 preprint, \href{https://arxiv.org/abs/2607.23891v2}{arXiv:2607.23891v2}.
+\end{thebibliography}
 \end{document}
