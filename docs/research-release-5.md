@@ -29,6 +29,8 @@ Ten manuscripts in descending order of catalogue score, with ties ordered alphab
 
 ## Verification record
 
+**December 4 manuscript revision.** A clean build reproduced the revised ten PDFs byte for byte and ran the companion checks for forecast scores, affine compactness and Jack eigenfunctions. Each bibliography entry is cited in the text. [Revised PDF hashes](research-release-5/manuscript-revision.json) · [Clean PDF build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47352132316/job/145107014682) · [Manuscript revision](https://github.com/VictorLiwentao/solved-problems/commit/7a3d5f5ed62513453a16e308fccf4f47ff128c2a)
+
 The first edition and its proof transcripts are archived at the revision below. All 25 jobs passed at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/3340fbd385be4ad53e5a46eeea242dcdfe1f0534). That build reproduced the ten first-edition PDFs byte for byte. Eighteen comparator packages covering 75 distinct declarations passed Lean’s default kernel, nanoda and con-ron. The ten reader derivations also passed their axiom audit. The record gives the SHA-256 of each PDF, each formal configuration, and each transcript. [Hosted run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47336940964) · [Verification record](research-release-5/verification.json) · [Raw transcripts](research-release-5/transcripts/)
 
 ## Reproduce the release
