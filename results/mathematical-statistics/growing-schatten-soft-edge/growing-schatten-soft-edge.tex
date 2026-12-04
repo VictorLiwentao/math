@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The bulk-to-edge crossover for growing GUE Schatten norms},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Growing Schatten norms at the spectral edge}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,10 +25,18 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The bulk-to-edge crossover for growing GUE Schatten norms}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
-\paragraph{Question.} Shuya Yu asks in Section 5.4.6 of her dissertation when the GUE Schatten norm leaves its bulk fluctuation regime as the order grows. We derive its variance crossover from classical high-trace theorems.
+\begin{abstract}
+For the Gaussian unitary ensemble, the manuscript tracks the fluctuations of the Schatten $p$-norm as the real order $p$ increases with matrix size $n$. The scale $p\asymp n^{2/3}$ separates a bulk Gaussian law from a statistic of the two spectral edges. Beyond this scale the larger of the two edge extremes determines the limiting norm fluctuation.
+
+The Lean result concerns monotonicity of the limiting statistic.
+\end{abstract}
+
+The critical power is already present in the classical high-trace theorems. Passing from a trace to its $p$-th root changes the variance normalization. The proof must also handle real orders, both spectral edges, and the rare events that can affect the first two moments after taking the root.
+
+\section{Question} Shuya Yu asks in Section 5.4.6 of her dissertation when the GUE Schatten norm leaves its bulk fluctuation regime as the order grows. We derive its variance crossover from classical high-trace theorems.
 \begin{theorem}
 Let $G$ be standard Gaussian in the Hilbert--Schmidt space of Hermitian $n\times n$ matrices, and $F_p=(\operatorname{tr}|G|^p)^{1/p}$. Let $p=p_n\to\infty$ be real. If $p=o(n^{2/3})$, then
 \[
@@ -28,26 +50,32 @@ If $p/n^{2/3}\to\lambda\in(0,\infty]$, then $n^{1/6}(F_p-2\sqrt n)$ converges in
 \]
 Here $A_i^\pm$ are two independent Airy$_2$ point configurations, ordered from the top. In particular the variance has order $n^{-1/3}$ in these edge regimes.
 \end{theorem}
-\paragraph{Inputs and normalization.}
+\section{Inputs and normalization}
 Put $r_i=|\lambda_i(G)|/(2\sqrt n)$, $T_s=\sum r_i^s$, $M=\max r_i$. For even $m\to\infty$ with $m=o(n^{2/3})$, the Sinai--Soshnikov high-power theorem gives $\EE T_m\asymp n m^{-3/2}$, and convergence of all centered moments to those of a nondegenerate centered Gaussian. For $m\sim c n^{2/3}$ even, $\sup_n\EE T_m<\infty$ by Soshnikov's Theorem 2 (for varying critical constants sandwich powers on either side of one by two fixed critical exponents). At the two edges, the two point processes in coordinates $2n^{2/3}(r_i-1)$, separated by eigenvalue sign, converge jointly to independent Airy processes and their extreme points converge. These are classical inputs.
 We will use $\sup_n\EE|n^{2/3}(-\log M)_+|^j<\infty$ for each fixed $j$. The Ledoux--Rider lower-edge deviation bound applied to the largest algebraic eigenvalue gives $\PP(M<1-u)\le C\exp(-cn^2u^3)$ for $0<u\le1/2$. On $M<1/2$ use $M\ge R/(2n)$, $R=\|G\|_{HS}\sim\chi_{n^2}$. The moments of $(-\log(R/(2n)))_+$ are uniformly bounded (integrate the chi density, or use its bounded inverse moments for sufficiently large $n$). Cauchy--Schwarz with the exponentially small exceptional probability proves the assertion.
-\paragraph{Transfer from even powers.}
+\section{Transfer from even powers}
 Choose $m$ even with $|p-m|\le1$. For $h(x)=x^p-x^m$ on $x\ge0$ and $m\ge8$, elementary differentiation gives
 \[
  |h(x)|\le C m^{-1}(x^{m/2}+x^{2m}),\qquad
  |h'(x)|\le C (x^{m/2-1}+x^{2m}).
 \]
 Indeed integrate the order derivative $\log(x)x^s$ or $(1+s\log x)x^{s-1}$ between $m$ and $p$; the spare powers on either side of $x=1$ absorb $m|\log x|$. Thus $a=\EE T_p\asymp n p^{-3/2}$ below the crossover. For every fixed $k\ge2$, Gaussian rotation (integrate the derivative along $G\cos u+G'\sin u$ for an independent copy) bounds the centered $L^k$ norm of $\sum h(r_i)$ by $C_k\|\|\nabla\sum h(r_i)\|\|_{L^k}$. The squared gradient is $(4n)^{-1}\sum h'(r_i)^2$ almost everywhere. Jensen's inequality bounds its $k/2$ moment by $C_k n^{-1}\EE\sum (r_i^{k(m/2-1)}+r_i^{2km})$. Each real power is bounded by the sum of the adjacent even powers, so this is $O_k(p^{-3/2})$. The centered real and even traces consequently differ by $o(1)$ in every fixed $L^k$.
-\paragraph{Taking the root below the crossover.}
+\section{Taking the root below the crossover}
 Here $a\to\infty$. Write $D=T_p-a$ and $U=p a[(T_p/a)^{1/p}-1]$. On $|D|\le a/2$, Taylor's theorem gives $|U-D|\le C D^2/a$. On $D>a/2$, $0\le U\le D$ by concavity. On $D<-a/2$, the inequality $1-e^{-x}\le x$ gives $|U|\le a[\log a+p(-\log M)_+]$. Since $p=O(n^{2/3})$, the random term in brackets has all moments bounded apart from the deterministic $\log a$. The centered trace moments give $\PP(|D|>a/2)=O_k(a^{-k})$ for every fixed $k$. Cauchy--Schwarz now gives $\|U-D\|_2=o(1)$. Multiplication by $2\sqrt n\,a^{1/p-1}/p$ proves both conclusions, since $p^{-3/p}$ is bounded above and below.
-\paragraph{At the crossover.}
+\section{At the crossover}
 For $p/n^{2/3}\to\lambda>0$ finite, on every bounded interval of edge coordinates $r_i^p$ converges uniformly to $e^{\lambda A/2}$. Negative coordinates below $-L$ contribute at most $e^{-c_\lambda L}T_{p/2}$, whose expectation is uniformly bounded by the even critical moment estimate. Upper coordinates above $L$ can be discarded with probability tending to zero as $L\to\infty$ by tightness of the largest point. This proves distributional convergence of $T_p$ to the positive finite sum in the theorem, by truncation (the same tail bounds pass to the limit). Since $F_p=2\sqrt n\, e^{(\log T_p)/p}$, the asserted distribution follows. For convergence of moments, the positive part of $p(T_p^{1/p}-1)$ is bounded by $(\log_+ T_p)\max(1,T_p^{1/p})$, which has bounded fourth moment for large $p$ because $\sup\EE T_p<\infty$. The negative part is at most $p(-\log M)_+$. This proves uniform integrability.
-\paragraph{Beyond the crossover.}
+\section{Beyond the crossover}
 For any fixed $L>0$ and eventually $p\ge q=L n^{2/3}$, one has $2\sqrt n\,M\le F_p\le F_q$. The extreme eigenvalue limit gives the lower law $V_\infty$ and the upper law is $V_L$. On a common Airy realization, $V_L\downarrow V_\infty$ by the sequence norm limit, using finiteness of the exponential sum for one positive $L$. The distribution squeeze at continuity points gives the result. The same bounds give uniform fourth moments for the rescaled variables using the fixed-$L$ estimate for the upper side and the logarithmic bound for the lower side. Each limiting variable has unbounded upper support since it dominates $A_1^+$, and thus strictly positive variance.
 \paragraph{Sources.}
 \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.4.6};
 \href{https://arxiv.org/abs/math-ph/9907013}{A. Soshnikov, \emph{Universality at the edge of the spectrum of Wigner random matrices}, Sections 1--2, including the Sinai--Soshnikov theorem and the two edges};
 \href{https://arxiv.org/abs/0902.3870}{F. Bornemann, asymptotic independence of GUE extremes};
 \href{https://arxiv.org/abs/0912.5040}{M. Ledoux and B. Rider, small deviations for beta ensembles}. The spectral laws and the critical power for traces are due to earlier authors. Here they yield the norm variance and the real-order transition asked for by Yu.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SchattenEdgeMonotonicity.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+For any nonempty configuration whose exponential sum is finite at $s>0$, Lean proves that the log-partition expression at $t\ge s$ is no larger than its value at $s$. This is the deterministic monotonicity step on a realization of the two edges. The Gaussian trace limit, Airy convergence, and moment estimates required for the variance statements are analytic and probabilistic inputs to the written proof.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L144}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/SchattenEdgeMonotonicity.lean#L12}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/growing-schatten-soft-edge-monotonicity/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Original source}
+Shuya Yu. \emph{Volume, Entropy, and Concentration in Convex Geometry and High-Dimensional Probability}. University of Delaware dissertation (2026), Section~5.4.6. The subcritical trace input is restated in A. Soshnikov, \href{https://arxiv.org/abs/math-ph/9907013}{\emph{Universality at the edge of the spectrum of Wigner random matrices}}, Section~2, p.~13 of the preprint. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Original text}.
 \end{document}

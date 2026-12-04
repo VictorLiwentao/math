@@ -1,18 +1,37 @@
 \documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
-\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Projective type and self-surjections of power sets},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Finite powers of amorphous power sets}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdfauthor={Wentao Li},pdftitle={Projective type and self-surjections of power sets}}
+
+
+
 \title{Projective type and self-surjections of power sets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $A$ be amorphous. In ZF, a positive finite power of $\mathcal P(A)$ admits a noninjective self-surjection if and only if $A$ is of projective type in the sense of Truss. In that case every positive finite power does. This gives an affirmative answer to Question 6.1 and a negative answer to Question 6.2 of Hu, Mao and Shen. The forward implication uses a countable language recording a single map; no enumeration of $A$ is required.
+
+The formal proof treats the finite-support interpretation and supporting lemmas in membership models.
 \end{abstract}
+
+The finite power is the set of $k$-tuples of subsets of a single amorphous set. The question is whether increasing $k$ can first create a surjection having a collision. For a fixed $A$, the classification in ZF would make all positive $k$ agree. The finite-support permutation interpretation admits a separate formal statement with an explicit group of permutations.
+
 \section{Statement and coding}
 An amorphous set is infinite with only finite and cofinite subsets. A set is dually Dedekind infinite if it has a noninjective self-surjection. Projective type means that $A$ admits a nondegenerate, locally homogeneous, locally finite pregeometry, as defined in [1, Section 3]. Degenerate means that the closure of every nonempty finite set is the union of the closures of its individual points.
 \paragraph{Theorem (ZF).} For an amorphous $A$, the following are equivalent: (i) $A$ is of projective type; (ii) $\mathcal P(A)$ is dually Dedekind infinite; (iii) $\mathcal P(A)^k$ is dually Dedekind infinite for some positive finite $k$. In (iii) one may equivalently say every positive finite $k$.
@@ -37,7 +56,12 @@ K=2^{k(1+|C|)}q^q
 points, independently of $s$ or its finite-part sizes. For any map with this bound one has $g^{K+K!}=g^K$, by the pigeonhole principle applied on each orbit. Surjectivity of $g^K$ gives $g^{K!}=\mathrm{id}$, contradicting its noninjectivity. This excludes degeneracy, proving the theorem.
 \section{The two original questions}
 Question 6.1 is the case $k=1$ of the new implication. For Question 6.2, already for any single amorphous set $A$ and positive $n$, dual Dedekind infinity of $\mathcal P(A)^{n+1}$ forces projective type, whence dual Dedekind infinity of $\mathcal P(A)^n$. Thus the proposed family cannot exist. Both conclusions use the same theorem.
-\paragraph{Sources.} [1] Y. Hu, R. Mao and G. Shen, \emph{Amorphous sets and dual Dedekind finiteness} (2025 preprint, 2026 journal), \url{https://arxiv.org/abs/2510.13508}, \href{https://doi.org/10.1016/j.apal.2026.103723}{journal version}. Their Theorem 3.2 gives one direction and Section 6 asks both questions. The original projective-type notion is due to J. K. Truss, \href{https://www.sciencedirect.com/science/article/pii/016800729400024W}{\emph{The structure of amorphous sets}} (1995).
+\section*{Formal correspondence}
+The reader statement gives the some-power/every-power equivalence for subsets with finite point support under a permutation group. The comparator proves the stronger equivalence with projective geometry in that interpretation. Other targets verify specific internal statements about images and coordinates in membership models. The transfer from an arbitrary amorphous set in pure ZF to the hypotheses used in the necessity argument is part of the manuscript. The general ZF conclusion has partial formal coverage.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L137}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ProjectivePermutation.lean#L14}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/projective-amorphous-powers-equivalence/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\section*{References} [1] Y. Hu, R. Mao and G. Shen, \emph{Amorphous sets and dual Dedekind finiteness} (2025 preprint, 2026 journal), \url{https://arxiv.org/abs/2510.13508}, \href{https://doi.org/10.1016/j.apal.2026.103723}{journal version}. Their Theorem 3.2 gives one direction and Section 6 asks both questions. The original projective-type notion is due to J. K. Truss, \href{https://www.sciencedirect.com/science/article/pii/016800729400024W}{\emph{The structure of amorphous sets}} (1995).
 [2] A. C. Walczak-Typke, \href{https://doi.org/10.2178/jsl/1129642121}{\emph{The first-order structure of weakly Dedekind-finite sets}} (2005).
 [3] A. Pillay, \href{https://www3.nd.edu/~apillay/pdf/lecturenotes_modeltheory.pdf}{\emph{Lecture notes: Model theory}}; A. Chernikov, \href{https://www.math.ucla.edu/~chernikov/teaching/StabilityTheory285D/StabilityNotes.pdf}{\emph{Lecture notes on stability theory}}. The application of the countable block model to the self-surjection is the proposed converse. Independent proof and priority review is pending.
 \end{document}

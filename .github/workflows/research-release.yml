@@ -30,6 +30,7 @@ jobs:
       - run: python3 scripts/build_catalogue.py --check
       - run: python3 scripts/reproduce_release.py --all-pdfs
       - run: python3 scripts/reproduce_release.py --edition second
+      - run: python3 scripts/reproduce_release.py --edition third
 
   proofs:
     name: Proofs / ${{ matrix.group }}
@@ -51,6 +52,18 @@ jobs:
             args: --edition second --comparators-only uncountable-classes-no-borel-hypergraph square-roots-lebesgue-automorphisms
           - group: profinite groups
             args: --edition second --comparators-only profinite-projective-satisfaction
+          - group: third release statements
+            args: --edition third --reader-only
+          - group: divergence and identification
+            args: --edition third --comparators-only heavy-tail-renyi-obstruction shortest-interval-complexity
+          - group: halfspace depth
+            args: --edition third --comparators-only triangle-tukey-characterization unique-tukey-median-off-sample
+          - group: curvature and random hulls
+            args: --edition third --comparators-only unit-balls-pinched-curvature wet-part-good-sample-sizes
+          - group: boxes and variational stability
+            args: --edition third --comparators-only box-magnitude-inclusion-exclusion compact-euclidean-microscopic-weighting
+          - group: amorphous sets and Schatten limits
+            args: --edition third --comparators-only projective-amorphous-powers growing-schatten-soft-edge
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:

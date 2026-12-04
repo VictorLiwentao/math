@@ -1,6 +1,6 @@
 # Research release · Papers 6–15
 
-Wentao Li · December 2026
+Wentao Li · December 2026 · [Next ten papers](research-release-3.md)
 
 These ten manuscripts follow the five in the first release. Rank uses the highest recorded catalogue score and breaks ties by title in alphabetical order. The catalogue scores are editorial estimates of mathematical significance. Nine papers have a main result represented in Lean. For the paper on roots of Lebesgue automorphisms, Lean verifies the reduction underlying the complexity classification. [First five papers](research-release.md) · [Full catalogue](../results/README.md)
 

@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Microscopic weightings on arbitrary compact Euclidean sets},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Microscopic weightings on compact sets}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,16 +25,22 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Microscopic weightings on arbitrary compact Euclidean sets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 2026}
 \begin{document}\maketitle
-\paragraph{Problem.} Roff and Willerton develop a theory of microscopic weightings for finite metrics and work out the distribution on a three-ball. Their Section 6 asks how the construction extends to compact Euclidean sets. We use fixed support coordinates: a weighting of the scaled copy $tK$ is transported back by $tx\mapsto x$. This is the convention in their three-ball calculation and is necessary for comparing distributions on $K$.
+\begin{abstract}
+Let $K$ be a nonempty compact subset of $\mathbb R^d$. Transport the weighting of $tK$ back to $K$ before sending $t$ to zero. The manuscript gives a limit in $H^{-(d+1)/2}$ with norm error $O_K(t)$ and characterizes it by maximization of the completed signed distance energy. The limiting distribution need not be a measure.
+\end{abstract}
+
+Roff and Willerton use the dilation isometry explicitly for the three-ball in Section~6.3. We make it part of the formulation for every compact set. Thus a test function probes the same points of $K$ at each scale. In these coordinates a limiting weighting can retain information about where mass is distributed on $K$.
+
+\section{Problem} Roff and Willerton develop a theory of microscopic weightings for finite metrics and work out the distribution on a three-ball. Their Section 6 asks how the construction extends to compact Euclidean sets. We use fixed support coordinates: a weighting of the scaled copy $tK$ is transported back by $tx\mapsto x$. This is the convention in their three-ball calculation and is necessary for comparing distributions on $K$.
 \begin{theorem}
 Every nonempty compact $K\subset\RR^d$ has a unique microscopic weighting in $H^{-(d+1)/2}(\RR^d)$ in fixed support coordinates. The transported weightings converge in norm with error $O_K(t)$. The limit has mass one and uniquely maximizes the continuous extension of signed distance energy to the mass-one affine space in the closure of the finite atomic weights on $K$. In particular every maximizing sequence of such signed masses converges to it in that norm.
 \end{theorem}
-\paragraph{The fixed space.}
+\section{The fixed space}
 Set $s=(d+1)/2$, let $L$ be the real $H^{-s}$-closure of linear combinations of point masses on $K$, and fix $a\in K$. Its elements have compact support in $K$. Mass is continuous on $L$ by pairing with a smooth compactly supported cutoff $\chi$ identically one on a neighborhood of $K$. Write $L_0$ for its kernel. The affine space of mass one is $\delta_a+L_0$; atomic masses of exactly one are dense there by correcting the mass with $\delta_a$.
 Write $E_t$ for the bilinear energy of $e^{-t|x-y|}$. With the Fourier convention $\widehat{\delta_a}=e^{-ia\cdot\xi}$, its Fourier density is $C_d t(t^2+|\xi|^2)^{-s}$, with $C_d>0$ including transform constants. This follows from the Fourier transform of the Euclidean exponential kernel. For each fixed $t>0$ its energy norm is equivalent to $H^{-s}$ on $L$. Let $\mu_t$ minimize $E_t(\mu,\mu)$ over the mass-one affine space, and $m_t$ be the minimum. The Euler equations give $E_t(\mu_t,\delta_x)=m_t$ for every $x\in K$. Hence $w_t=\mu_t/m_t$ is the weighting, with mass and magnitude $1/m_t$; uniqueness follows by density of the atoms.
-\paragraph{Uniform Fourier estimates.}
+\section{Uniform Fourier estimates}
 For $v,w\in L_0$ put $A_t(v,w)=E_t(v,w)/t$ and $b_t(v)=E_t(\delta_a,v)/t$. Define $A_0,b_0$ using the same Fourier integrals with multiplier $C_d|\xi|^{-2s}$, taking the real part of the integrand. For $0<|\xi|\le1$,
 \[
  |\widehat v(\xi)|\le C_K\|v\|_{H^{-s}}|\xi|,\qquad
@@ -32,8 +52,8 @@ Indeed use duality with $\chi(x)(e^{-i(x-a)\cdot\xi}-1)$ and $\chi(x)(\cos((x-a)
  \int_0^1 [1-(1+t^2/r^2)^{-s}]\,dr=O(t),
 \]
 since $d-1+2-2s=0$ and the integrand is at most $\min(1,st^2/r^2)$. Above radius one the relative multiplier error is $O(t^2)$ uniformly; Cauchy--Schwarz applies with weight $(1+|\xi|^2)^{-s}$, under which the transform of $\delta_a$ is square integrable. This proves boundedness of the limiting forms and $\|A_t-A_0\|+\|b_t-b_0\|=O_K(t)$. Coercivity is uniform for $0\le t\le1$ because the multiplier is at least $C_d(1+|\xi|^2)^{-s}$.
-\paragraph{Limit and characterization.}
-Write $\mu_t=\delta_a+v_t$. The minimizing equations read $A_t(v_t,h)=-b_t(h)$ for every $h\in L_0$. The limiting equation has a unique solution $v_0$ by bounded coercivity. Subtract the equations and test with $v_t-v_0$ to obtain $\|v_t-v_0\|_{H^{-s}}=O_K(t)$. Also
+\section{Limit and characterization}
+Write $\mu_t=\delta_a+v_t$. The minimizing equations read $A_t(v_t,h)=-b_t(h)$ for every $h\in L_0$. The limiting equation has a unique solution $v_0$ by bounded coercivity. The quantitative estimate in the formal correspondence below applies here. Subtract the equations and test with $v_t-v_0$ to obtain $\|v_t-v_0\|_{H^{-s}}=O_K(t)$. Also
 \[
  m_t=1+t[2b_t(v_t)+A_t(v_t,v_t)]=1+O_K(t).
 \]
@@ -48,5 +68,11 @@ The right side extends continuously to the whole affine space. Its deficit from 
 \href{https://arxiv.org/abs/2610.13958}{Pendyala, Theorem 3.1, scalar first variation};
 \href{https://jmlr.org/papers/v24/22-1153.html}{finite-data flat limits of Gaussian process regression, related interpolation theory}. The untransported physical supports shrink to the origin; the theorem concerns the distributions on the original compact set, which retain its geometry.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section*{Formal correspondence}
+Lean checks the subtraction of the Euler equations. If the coercivity constant is $c>0$, the bilinear error at the limiting solution $v_0$ is bounded by $\eta\|v_0\|\|h\|$, and the load error by $\varepsilon\|h\|$, then $\|v_t-v_0\|\le(\eta\|v_0\|+\varepsilon)/c$. This estimate applies once existence and the bounds on the forms have been established. The compact-support Fourier bounds, existence of the limiting solution, and normalization by $m_t$ are in the written proof.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/MicroscopicStabilityClaim.lean#L13}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/MicroscopicWeightingStability.lean#L9}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/microscopic-weighting-coercive-stability/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Original source}
+Emily Roff and Simon Willerton. \emph{The microscopic weighting on a metric space}. arXiv:2607.05349v2 (2026), Definition~6.8 and Proposition~6.10. \href{https://arxiv.org/abs/2607.05349v2}{Original text}.
 \end{document}

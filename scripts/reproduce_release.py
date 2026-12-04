@@ -67,7 +67,66 @@ SECOND_PACKAGES = {
     ],
 }
 
+THIRD_PACKAGES = {
+    "heavy-tail-renyi-obstruction": [
+        "heavy-tail-renyi-obstruction",
+        "renyi-sharp-power-cutoff",
+    ],
+    "triangle-tukey-characterization": [
+        "triangle-tukey-characterization",
+    ],
+    "unit-balls-pinched-curvature": [
+        "unit-balls-pinched-curvature",
+        "unit-balls-pinched-curvature-hyperbolic",
+    ],
+    "unique-tukey-median-off-sample": [
+        "unique-tukey-median-off-sample-even",
+    ],
+    "wet-part-good-sample-sizes": [
+        "wet-part-two-circles",
+        "wet-part-natural-density",
+        "wet-part-logarithmic-density",
+    ],
+    "shortest-interval-complexity": [
+        "shortest-interval-complexity",
+    ],
+    "box-magnitude-inclusion-exclusion": [
+        "box-magnitude-inclusion-exclusion",
+        "box-five-dimensional-trial",
+        "box-four-dimensional-common-face",
+        "box-inclusion-exclusion-counterexample",
+    ],
+    "compact-euclidean-microscopic-weighting": [
+        "microscopic-weighting-coercive-stability",
+    ],
+    "projective-amorphous-powers": [
+        "projective-amorphous-powers",
+        "projective-amorphous-powers-equivalence",
+        "projective-amorphous-powers-extraction",
+        "projective-amorphous-powers-indiscernibles",
+        "projective-amorphous-powers-pregeometry",
+        "projective-amorphous-powers-sufficiency",
+        "projective-amorphous-powers-support",
+        "projective-amorphous-powers-zf-coordinate",
+        "projective-amorphous-powers-zf-ordered-images",
+    ],
+    "growing-schatten-soft-edge": [
+        "growing-schatten-soft-edge-monotonicity",
+    ],
+}
+
+EDITIONS = {
+    "first": ("DecemberRelease", {s: [p] for s, p in PAPERS.items()}),
+    "second": ("SecondResearchRelease", SECOND_PACKAGES),
+    "third": ("ThirdResearchRelease", THIRD_PACKAGES),
+}
+
 READER_TARGETS = {
+    "ThirdResearchRelease": [
+        "renyiCutoff", "triangleIdentification", "torusShattering", "offSampleMedian",
+        "wetLogarithmic", "unidentifiableLength", "boxDefect", "microscopicStability",
+        "supportedPowers", "edgeMonotonicity",
+    ],
     "DecemberRelease": [
         "smallScaleMagnitude", "finiteMomentDepth", "closedBallDensity", "rectangleReversal",
         "planarRadialContraction",
@@ -144,7 +203,7 @@ def fetch_mathlib_cache(configs, reader):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("papers", nargs="*", metavar="SLUG", help="default: all papers in the selected edition")
-    parser.add_argument("--edition", choices=["first", "second"], default="first")
+    parser.add_argument("--edition", choices=EDITIONS, default="first")
     parser.add_argument("--write-pdfs", action="store_true", help="replace PDFs after editing TeX")
     proofs = parser.add_mutually_exclusive_group()
     proofs.add_argument("--lean", action="store_true", help="also build the reader statements and replay all selected targets")
@@ -156,8 +215,7 @@ def main():
     parser.add_argument("--transcripts", type=Path, metavar="DIRECTORY", help="save the raw output of each proof check")
     args = parser.parse_args()
     proof_only = args.lean_only or args.comparators_only or args.reader_only
-    packages = SECOND_PACKAGES if args.edition == "second" else {s: [p] for s, p in PAPERS.items()}
-    reader = "SecondResearchRelease" if args.edition == "second" else "DecemberRelease"
+    reader, packages = EDITIONS[args.edition]
     if args.transcripts:
         if not (args.lean or proof_only):
             parser.error("--transcripts requires a Lean check")

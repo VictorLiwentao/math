@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=18mm,top=18mm,bottom=17mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A unique Tukey median outside the sample},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape An off-sample halfspace median}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,11 +25,17 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A unique Tukey median outside the sample}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\pdftrailerid{}
-\begin{document}\maketitle
+\date{Revised December 2026}
 
-\paragraph{Question.} \href{https://arxiv.org/abs/2209.11445}{Pokorn\'y, Laketa and Nagy (2022 preprint), Section 3}, ask what can happen in higher dimensions when the sample halfspace median is unique. Their Example 3 has an entire segment of maximizers. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy, GeMS Problem 24}, also asks about sampling from a distribution with a density. We exhibit an open set violating the data-point conclusion with $n>d+2$. This also disproves the conjecture in Problem 24 that a lower-dimensional median equals the convex hull of its sampled members: here the median has no sampled members.
+\begin{document}\maketitle
+\begin{abstract}
+Fifteen points in four dimensions can have a unique halfspace median of depth $5/15$ that is distinct from every observation. This occurs on an open set of samples of positive Gaussian probability. An exact finite certificate records the geometry of the construction, and the phenomenon extends to all even dimensions at least four.
+\end{abstract}
+
+A nonsingleton median region could contain points outside the sample while retaining an observed maximizer. Here the maximizer itself is unique. Openness is what turns a specially constructed sample into a positive-probability event for independent Gaussian data.
+
+
+\section{Question} \href{https://arxiv.org/abs/2209.11445}{Pokorn\'y, Laketa and Nagy, \emph{Another Look at Halfspace Depth} (2022), Section~3}, ask what can happen in higher dimensions when the sample halfspace median is unique. Their Example 3 has an entire segment of maximizers. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy, GeMS Problem 24}, also asks about sampling from a distribution with a density. We exhibit an open set violating the data-point conclusion with $n>d+2$. This also disproves the conjecture in Problem 24 that a lower-dimensional median equals the convex hull of its sampled members: here the median has no sampled members.
 \begin{theorem}There is a nonempty open set of ordered samples of fifteen points in $\RR^4$ whose maximum empirical Tukey depth is $5/15$ and whose only maximizer is outside the sample. This event has positive probability for an independent standard Gaussian sample, including when restricted to general position.\end{theorem}
 \begin{proof}Write $\RR^4=E\oplus F$ with two coordinate planes. Take the vertices $v_0=(1,0)$, $v_1=(0,1)$, $v_2=(-1,-1)$ of a centered triangle. Use three points $A_i=(v_i,0)$, three $B_j=(0,v_j)$, and nine $G_{ij}=(v_i,v_j)$. We will perturb all fifteen points independently. Near this reference configuration the two affine triangle planes have a unique intersection $x$ depending continuously on the sample: the four edge directions of the two triangles form a basis. The barycentric coordinates of $x$ in both triangles remain strictly positive. The point $x$ stays away from all observations.
 
@@ -28,7 +48,11 @@ The open neighborhood has positive probability under the product Gaussian densit
 \begin{theorem}In every even dimension $d\ge4$ there is an open set of samples with a unique non-data median. More precisely, put $q=d/2+1$. The construction takes $q(q+2)$ observations and the maximum depth count is $q+2$.\end{theorem}
 \begin{proof}Use the $q$ vertices $v_i$ of a centered full-dimensional simplex in each of the two $(q-1)$-planes, together with their complete Cartesian grid as above. Again the two simplex planes intersect transversely at an interior point $x$ of both simplices, also after small perturbations. The same sign count uses $q$ cyclic diagonals. If the two normal components are nonzero and no diagonal vanishes identically, at least $q$ grid entries and two simplex entries are positive. If some diagonal vanishes identically, the grid consists of the ordered differences of the $t_i$. Let $m_1,\dots,m_k$ be the multiplicities of their distinct values. There are $\sum_{i<j}m_i m_j$ positive differences. For multiplicities $(q-1,1)$ there are $q-1$ positive differences, and the centered vector has no zeros, so the two simplices add $q$ strict positives. Otherwise there are at least $q$ positive differences. For $q=3$ the only remaining case has three distinct values. For $q\ge4$, maximizing $\sum m_i^2$ with fixed sum $q$ and $m_i\le q-2$ gives at most $(q-2)^2+4$ by moving units from smaller to larger entries. Thus the difference count is at least $2(q-2)\ge q$. The two simplices add at least two positives in this case. For a pure normal there are at least $q+1$ strict positives off the annihilated simplex, and its convex hull ensures one further weak positive after perturbation. Compactness gives the uniform lower bound exactly as before.
 For the upper bound outside either plane, the $q$ normal forms defined by the permutations of the evaluation vector $(q-1,-1,\ldots,-1)$ sum to zero and span the annihilator. Each has just $q+1$ positive off-plane points. Projection under perturbation preserves the spanning and sign properties. These halfspaces confine the deepest region to the unique intersection, and a slight tilt selecting one simplex vertex gives the asserted count there.\end{proof}
-\paragraph{Exact certificate.} The accompanying \texttt{verify.py} checks an integer sample in affine general position by determinants. For every deletion of four observations it certifies that the origin is in the convex hull of the survivors. Separation then gives the halfspace lower bound. Six explicit supporting directions confine every point of depth at least five to the origin, and a seventh attains the upper bound there.
+\section{Exact certificate} The accompanying \texttt{verify.py} checks an integer sample in affine general position by determinants. For every deletion of four observations it certifies that the origin is in the convex hull of the survivors. Separation then gives the halfspace lower bound. Six explicit supporting directions confine every point of depth at least five to the origin, and a seventh attains the upper bound there.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/EvenDimensionalTukeyMedians.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal correspondence}
+The short statement writes empirical depth as the minimum count in a closed halfspace, divided by the sample size. The open event has positive probability for fifteen independent draws with four independent standard normal coordinates. The full theorem also gives general position and the construction in higher even dimensions. The supplied exact-arithmetic program checks the finite certificate used in the written example.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L64}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/EvenDimensionalTukeyMedians.lean#L714}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/unique-tukey-median-off-sample-even/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \end{document}
