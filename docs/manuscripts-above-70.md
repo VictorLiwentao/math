@@ -118,6 +118,8 @@ The table links the original question, the revised manuscript and the available 
 
 ## Reproduction
 
+The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47443977648/job/145428598003) reproduced all 87 PDF fingerprints at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/2afc840139632fbb4baf89ccb2d404e27093ee41). All 49 companion Python checks passed.
+
 The build selects papers from the catalogue, runs pdfLaTeX twice in an empty directory for each paper, and compares the PDF bytes. It checks that every bibliography entry was cited, every citation resolves, and no formula or line produces an overfull box. It also runs each available companion Python check (49 in this edition). Use the pinned Debian 13 toolchain in the [release workflow](../.github/workflows/research-release.yml).
 
 ```sh
