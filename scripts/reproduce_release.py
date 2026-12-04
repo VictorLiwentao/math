@@ -128,7 +128,49 @@ FOURTH_PACKAGES = {
     "fixed-radius-hyperbolic-shattering": ["fixed-radius-hyperbolic-shattering"],
 }
 
+FIFTH_PACKAGES = {
+    "log-concave-process-information": [
+        "log-concave-process-information",
+    ],
+    "fixed-dimension-magnitude-continuity": [
+        "fixed-dimension-magnitude-moving-segments",
+    ],
+    "lens-median-breakdown": [
+        "lens-median-breakdown",
+    ],
+    "nonseparable-forecast-scores": [
+        "nonseparable-forecast-scores",
+    ],
+    "affine-compactness": [
+        "affine-compactness-positive-full",
+        "affine-compactness-obstruction",
+    ],
+    "hyperbolic-quotient-ball-capacity": [
+        "hyperbolic-quotient-ball-capacity",
+    ],
+    "halfspace-vc-smooth-surfaces": [
+        "halfspace-vc-smooth-surfaces-hyperbolic",
+        "halfspace-vc-smooth-surfaces",
+    ],
+    "finite-choice-frucht": [
+        "finite-choice-frucht-principles",
+        "finite-choice-frucht",
+    ],
+    "frucht-and-weak-antifoundation": [
+        "frucht-and-weak-antifoundation-implication",
+        "frucht-and-weak-antifoundation",
+    ],
+    "lax-eigenfunction-integrality": [
+        "jack-lax-normalization-uniqueness",
+        "jack-lax-integrality-ingredients",
+        "jack-lax-integral-rows-and-columns",
+        "jack-lax-zero-tail-specialization",
+        "jack-lax-integrality-through-five",
+    ],
+}
+
 EDITIONS = {
+    "fifth": ("FifthResearchRelease", FIFTH_PACKAGES),
     "fourth": ("FourthResearchRelease", FOURTH_PACKAGES),
     "first": ("DecemberRelease", {s: [p] for s, p in PAPERS.items()}),
     "second": ("SecondResearchRelease", SECOND_PACKAGES),
@@ -136,6 +178,10 @@ EDITIONS = {
 }
 
 READER_TARGETS = {
+    "FifthResearchRelease": [
+        "informationProcess", "movingSegments", "lensBreakdown", "forecastScores", "affineAverage",
+        "graphBalls", "planeComparisons", "finiteChoice", "weakFrucht", "jackUniqueness",
+    ],
     "FourthResearchRelease": [
         "finiteStars", "sparseCollapse", "finiteContinuation", "spectralScale", "profileCardinality",
         "ballBodyRange", "forecastExtension", "resistanceQueries", "radoSelection", "thickSurfaceBound",

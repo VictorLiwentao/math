@@ -23,7 +23,7 @@ jobs:
       - name: Install the Debian 13 PDF toolchain
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates python3 lmodern texlive-latex-base texlive-latex-recommended texlive-pictures texlive-fonts-recommended
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-sympy lmodern texlive-latex-base texlive-latex-recommended texlive-pictures texlive-fonts-recommended
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
@@ -32,6 +32,7 @@ jobs:
       - run: python3 scripts/reproduce_release.py --edition second
       - run: python3 scripts/reproduce_release.py --edition third
       - run: python3 scripts/reproduce_release.py --edition fourth
+      - run: python3 scripts/reproduce_release.py --edition fifth
 
   proofs:
     name: Proofs / ${{ matrix.group }}
@@ -75,6 +76,18 @@ jobs:
             args: --edition fourth --comparators-only iid-forecast-extension resistance-adjacency
           - group: selection and hyperbolic disks
             args: --edition fourth --comparators-only rado-prime-ideal fixed-radius-hyperbolic-shattering
+          - group: fifth release statements
+            args: --edition fifth --reader-only
+          - group: information processes and lens depth
+            args: --edition fifth --comparators-only log-concave-process-information lens-median-breakdown
+          - group: moving segments and forecast scores
+            args: --edition fifth --comparators-only fixed-dimension-magnitude-continuity nonseparable-forecast-scores
+          - group: choice principles and Frucht
+            args: --edition fifth --comparators-only affine-compactness finite-choice-frucht frucht-and-weak-antifoundation
+          - group: surface balls and halfspaces
+            args: --edition fifth --comparators-only hyperbolic-quotient-ball-capacity halfspace-vc-smooth-surfaces
+          - group: Jack Lax eigenfunctions
+            args: --edition fifth --comparators-only lax-eigenfunction-integrality
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
