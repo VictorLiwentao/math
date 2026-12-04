@@ -2,7 +2,7 @@
 
 Wentao Li · December 2026
 
-Ten manuscripts in descending order of catalogue score, with ties ordered alphabetically by title. Five have a main theorem in Lean. Five have supporting results in Lean. Each paper links its mathematical statement, proof and formal verification targets.
+Ten manuscripts in descending order of catalogue score, with ties ordered alphabetically by title. Five have a main theorem in Lean. Five have supporting results in Lean. The December 4 revision adds bibliographies and identifies where each proof uses earlier work. The PDFs in the table open the revised manuscripts.
 
 [Papers 1–5](research-release.md) · [6–15](research-release-2.md) · [16–25](research-release-3.md) · [26–35](research-release-4.md) · [All papers](../results/README.md)
 
@@ -29,7 +29,7 @@ Ten manuscripts in descending order of catalogue score, with ties ordered alphab
 
 ## Verification record
 
-All 25 jobs passed at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/3340fbd385be4ad53e5a46eeea242dcdfe1f0534). The clean build reproduced the ten committed PDFs byte for byte. Eighteen comparator packages covering 75 distinct declarations passed Lean’s default kernel, nanoda and con-ron. The ten reader derivations also passed their axiom audit. The record gives the SHA-256 of each PDF, each formal configuration, and each transcript. [Hosted run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47336940964) · [Verification record](research-release-5/verification.json) · [Raw transcripts](research-release-5/transcripts/)
+The first edition and its proof transcripts are archived at the revision below. All 25 jobs passed at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/3340fbd385be4ad53e5a46eeea242dcdfe1f0534). That build reproduced the ten first-edition PDFs byte for byte. Eighteen comparator packages covering 75 distinct declarations passed Lean’s default kernel, nanoda and con-ron. The ten reader derivations also passed their axiom audit. The record gives the SHA-256 of each PDF, each formal configuration, and each transcript. [Hosted run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47336940964) · [Verification record](research-release-5/verification.json) · [Raw transcripts](research-release-5/transcripts/)
 
 ## Reproduce the release
 
