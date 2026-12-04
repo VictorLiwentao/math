@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,16 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Which limits can information content have?}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 A fixed positive fraction of the maximal information variance does not force a normal limit. For every $0<\beta<1$, we construct log-concave laws with information variance exactly $\beta n$ and a persistent discrepancy from the Gaussian distribution. On the $\sqrt n$ scale the nondegenerate limits are precisely the mean-zero laws with density proportional to $\exp(-z^2/2-V(z))$, where $V$ is convex and may take the value $+\infty$. When the variance fraction tends to one, the Gaussian limit does hold.
 \end{abstract}
 
-The variance condition in the question is an equality in each dimension. A sequence whose variance fraction merely approaches $\beta$ would leave this question unanswered. The cutoff parameter in the first argument is therefore adjusted separately in each dimension. For the classification the scale is $\sqrt n$ throughout; in the counterexample the comparison is made after standardizing to variance one.
+The variance condition in the question is an equality in each dimension. A sequence whose variance fraction merely approaches $\beta$ would leave this question unanswered. The cutoff parameter in the first argument is therefore adjusted separately in each dimension. For the classification the scale is $\sqrt n$ throughout; in the counterexample the comparison is made after standardizing to variance one. Consistency of marginals across dimensions would be an additional hypothesis.
 
-\section{Question} In Conjecture 8 of his 2023 dissertation, Dongbin Li asks for a normal approximation, with Kolmogorov error $O_\beta(n^{-1/2})$, when $X$ has a log-concave density $f$ on $\RR^n$ and the variance of $I=-\log f(X)$ equals $\beta n$.
+\section{Question} In Conjecture~8 of his 2023 dissertation~\cite{ref1}, Dongbin Li asks for a normal approximation, with Kolmogorov error $O_\beta(n^{-1/2})$, when $X$ has a log-concave density $f$ on $\RR^n$ and the variance of $I=-\log f(X)$ equals $\beta n$.
 \begin{theorem}
 For every $0<\beta<1$ and all sufficiently large $n$ there are radial log-concave densities with $\operatorname{Var}I=\beta n$ exactly, for which the standardized information has Kolmogorov distance bounded away from zero from the standard normal. More generally the possible nondegenerate weak limits of $(I-\EE I)/\sqrt n$ are precisely the centered laws with density proportional to $\exp(-z^2/2-V(z))$, for a convex extended-real function $V$. The point mass at zero also occurs.
 \end{theorem}
@@ -65,9 +78,9 @@ There is nevertheless a CLT whenever $\operatorname{Var}I/n\to1$. More quantitat
  W_2(S-\EE S,G_{n+1}-\EE G_{n+1})\le\sqrt{n-\operatorname{Var}I}.
 \]
 Here is a direct proof. The ratio of the density of $S$ to the unshifted gamma density is proportional to $(g(s)/s)^n$ on $s>0$, nonincreasing since $g$ is concave and nonnegative at its right limit at zero. Hence $\EE S\le n+1$ by the one-crossing criterion for stochastic order. Shift the gamma by $b=\EE S-(n+1)\le0$ to match means. Where the $S$ density exceeds the shifted gamma density one must have $s\ge0$ and $g(s)>C(s-b)$ for a positive constant $C$. This is an interval. If the two densities differ, equal mass and equal mean force negative differences on both sides of this interval, which consequently has two finite endpoints. Subtract from a convex test function its chord between these endpoints: the resulting function is nonpositive inside and nonnegative outside. Integration yields $S\preceq_{\rm cx}G_{n+1}+b$. Strassen's martingale coupling theorem gives a coupling with $\EE[G_{n+1}+b\mid S]=S$. Its mean squared discrepancy is the variance difference $(n+1)-(\operatorname{Var}I+1)$. This proves the bound. Divide by $\sqrt n$, use the independent exponential coupling of $S$ to $I$ and the usual gamma CLT. Thus the Gaussian limit holds at the upper endpoint, whereas the exact variance examples above rule it out at every fixed interior fraction.
-\paragraph{Scope and sources.} The exact cutoffs answer Conjecture 8; the limit classification describes the larger class without a prescribed variance. A Gaussian base gives a second version of the cutoff example: its squared radius divided by two has the gamma law with shape $n/2$. The same conditioning and continuity proof realizes every fixed $0<\beta<1/2$ with that base. The process question requires a distinct argument. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{Dongbin Li, dissertation (2023), pp.~75--76};
-\href{https://arxiv.org/abs/1508.04093}{Fradelizi, Madiman and Wang, sharp varentropy and concentration};
-\href{https://doi.org/10.1214/09-EJS505}{Cule and Samworth, convergence of log-concave densities};
+\paragraph{Scope and sources.} The exact cutoffs answer Conjecture 8; the limit classification describes the larger class without a prescribed variance. A Gaussian base gives a second version of the cutoff example: its squared radius divided by two has the gamma law with shape $n/2$. The same conditioning and continuity proof realizes every fixed $0<\beta<1/2$ with that base. The process question requires a distinct argument. Dongbin Li, dissertation (2023), pp.~75--76~\cite{ref1};
+Fradelizi, Madiman and Wang, sharp varentropy and concentration~\cite{ref2};
+Cule and Samworth, convergence of log-concave densities~\cite{ref3};
 \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Shuya Yu, dissertation (2026), Chapter 3, level-set profiles and comparison}.
 
 \section*{Formal correspondence}
@@ -77,7 +90,7 @@ The written construction conditions a radial gamma variable on a ball, chooses t
 
 \begin{thebibliography}{9}
 \bibitem{ref1} Dongbin Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{\emph{A study of information content in linear and metric spaces}}. University of Delaware dissertation, 2023, Conjecture~8.
-\bibitem{ref2} M. Fradelizi, M. Madiman and L. Wang. \href{https://arxiv.org/abs/1508.04093}{\emph{Optimal Concentration of Information Content For Log-Concave Densities}}. arXiv:1508.04093 (2015).
+\bibitem{ref2} Matthieu Fradelizi, Mokshay Madiman and Liyao Wang. Optimal Concentration of Information Content for Log-Concave Densities. \emph{Progress in Probability} (2016), 45--60. \href{https://arxiv.org/abs/1508.04093}{arXiv:1508.04093}; \href{https://doi.org/10.1007/978-3-319-40519-3_3}{doi:\nolinkurl{10.1007/978-3-319-40519-3_3}}.
 \bibitem{ref3} M. Cule and R. Samworth. \href{https://doi.org/10.1214/09-EJS505}{\emph{Theoretical properties of the log-concave maximum likelihood estimator of a multidimensional density}}. Electronic Journal of Statistics 4 (2010), 254--270.
 \end{thebibliography}
 \end{document}

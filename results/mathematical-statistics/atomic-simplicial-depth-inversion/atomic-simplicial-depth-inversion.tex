@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Recovering every purely atomic law from simplicial depth by slicing}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\paragraph{Question and convention.} \href{https://doi.org/10.1002/sam.11618}{Laketa and Nagy (2023)} study reconstruction for data and atomic laws under additional conditions. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy, Problem 25}, asks about all probability laws. We prove identification within the class of all purely atomic laws. Throughout, sample the vertices independently with replacement; the convex hull is closed and retains its lower-dimensional faces, including singletons.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Recovering every purely atomic law from simplicial depth by slicing}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}Let $X_1,\ldots,X_k$ be independent observations from a countably supported law on $\mathbb R^d$. The function giving the probability that their closed convex hull contains a specified point determines the law, for every $k\geq1$. Summing one-sided jumps of this function on lines recovers coverage under projection. Iterating recovers the distribution function of every one-dimensional projection, including when the atoms are dense.\end{abstract}
+
+\paragraph{Question and convention.} Laketa and Nagy (2023)~\cite{r1} study reconstruction for data and atomic laws under additional conditions. Nagy, Problem 25~\cite{r2}, asks about all probability laws. We prove identification within the class of all purely atomic laws. Throughout, sample the vertices independently with replacement; the convex hull is closed and retains its lower-dimensional faces, including singletons.
+
+\paragraph{What a jump measures.} On a line, the left jump of coverage by a closed interval counts its left endpoint, even for a singleton. Atomicity makes the set of possible endpoints countable on each slice. Summing the jumps removes one spatial dimension while preserving exactly the information needed to repeat the operation.
+
 \begin{theorem}Let $P$ be a countably supported probability law on $\RR^d$ and fix $k\ge1$. The function $g(x)=\PP(x\in\conv(X_1,\ldots,X_k))$ determines $P$ within the class of countably supported probability laws. In particular this holds for ordinary simplicial depth $k=d+1$. The reconstruction requires neither the atoms nor their number as inputs.\end{theorem}
 \begin{proof}Write $C=\conv(X_1,\ldots,X_k)$. Only countably many different compact polytopes $C$ occur, regardless of the closure of the support. Fix a projection along a unit vector $v$ and $z\in v^\perp$. For each possible polytope the section on $z+\RR v$ is empty or a closed bounded interval, possibly a singleton. If its endpoints in the nonempty case are $L,R$, then for every $t$
 \[
@@ -30,8 +53,20 @@ Here a sum of nonnegative numbers is its supremum over finite subsums, so this d
 \[
  \sum_{s\le t}J_u(s)=\PP(\min_i\langle u,X_i\rangle\le t)=1-(1-F_u(t))^k .
 \]
-This recovers each projected distribution function by a nonnegative $k$th root. The Cram\'er--Wold theorem finishes the proof. When $d=1$ only the final jump calculation is needed.\end{proof}
+This recovers each projected distribution function by a nonnegative $k$th root. The Cram\'er--Wold theorem~\cite{r3} finishes the proof. When $d=1$ only the final jump calculation is needed.\end{proof}
+\paragraph{A two-atom inversion.} On the line, put mass $a$ at $0$ and $1-a$ at $1$, with $0<a<1$. For two draws the closed interval covers $0$ with probability $2a-a^2$, any interior point with probability $2a(1-a)$, and $1$ with probability $1-a^2$. Thus the two left jumps are $2a-a^2$ and $(1-a)^2$. The first jump recovers $a=1-\sqrt{1-(2a-a^2)}$. In particular, an observed depth need not itself be the mass of an atom.
+
 \paragraph{Limit of the method.} For a general random interval the same jumps capture only the atomic part of its left-endpoint distribution. For example if $X$ is uniform on $[0,1]$ and $k\ge2$, the interval is nonempty almost surely but the left-endpoint law has no atoms. This explains precisely where the argument for the atomic class stops.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/AtomicSimplicialInversion.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+For every finite dimension and every positive sample size, the probability that the closed convex hull of independent draws covers each query point determines any countably supported Borel probability law. Identification among general Borel laws with a diffuse component is outside the manuscript's atomic theorem.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/AtomicSimplicialInversion.lean#L289}{\texttt{atomic\_identification}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/AtomicSimplicialInversion.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/atomic-simplicial-depth-inversion/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{3}
+\bibitem{r1} Petra Laketa and Stanislav Nagy. Simplicial depth: Characterization and reconstruction. \emph{Statistical Analysis and Data Mining: The ASA Data Science Journal} 16 (2023), 358--373. \href{https://doi.org/10.1002/sam.11618}{doi:\nolinkurl{10.1002/sam.11618}}.
+\bibitem{r2} Stanislav Nagy. GeMS Project: Some Open Problems. \emph{Updated problem list} (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\bibitem{r3} H. Cramér and H. Wold. Some Theorems on Distribution Functions. \emph{Journal of the London Mathematical Society} s1-11 (1936), 290--294. \href{https://doi.org/10.1112/jlms/s1-11.4.290}{doi:\nolinkurl{10.1112/jlms/s1-11.4.290}}.
+\end{thebibliography}
 \end{document}

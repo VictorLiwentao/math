@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,14 +11,62 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A quadratic VC bound for balls on every flat torus}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\paragraph{Conjecture.} \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026), following Lemma 3.9}, bound the standard lattice case and conjecture a quadratic bound uniform over lattices.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A quadratic VC bound for balls on every flat torus}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\usepackage{tikz}
+\begin{document}
+\maketitle
+\begin{abstract}On every $d$-dimensional flat torus, the VC dimension of all open or closed metric balls is at most $16(d+1)^2$. The bound is uniform over all full-rank lattices and all radii. A volume comparison bounds the number of relevant Euclidean lifts of each probe by $4^d$. After lifting, ball membership is determined by an arrangement of affine hyperplanes in dimension $d+1$.\end{abstract}
+
+\paragraph{Conjecture.} Do et al. (2026), following Lemma 3.9~\cite{r1}, bound the standard lattice case and conjecture a quadratic bound uniform over lattices.
+
+\paragraph{Counting lifts in a fundamental domain.} A ball in a flat torus is tested by minimizing Euclidean distance over lattice translates. Counting sign patterns directly would introduce infinitely many comparisons. The packing estimate reduces the tests at each probe to a uniformly bounded finite family before the sign-pattern estimate is applied.
+
 \begin{theorem}For every full-rank lattice $\Lambda\subset\RR^d$, open or closed metric balls of arbitrary radii in $\RR^d/\Lambda$ have VC dimension at most $16(d+1)^2$.\end{theorem}
 \begin{proof}Let $V$ be the closed Voronoi cell of the origin. It is centrally symmetric and convex, and its translates tile space with disjoint interiors. Choose representatives $x_i,c\in V$ for each probe and the prospective center. Some closest lift $x_i+\lambda$ to $c$ satisfies $c-x_i-\lambda\in V$. Thus $\lambda\in V-V-V=3V$. There are at most $4^d$ candidates in $\Lambda\cap3V$, since their translates of $\operatorname{int}V$ are disjoint subsets of $4V$. This one list works for every probe and center, including in the presence of ties.
-Lift the ball parameters to $(c,t)$ with $t=r^2-|c|^2$. Each test for $w=x_i+\lambda$ becomes the affine inequality $2\langle c,w\rangle+t\ge |w|^2$. Membership of probe $i$ is the disjunction of its tests. For a finite sample, perturb the radius infinitesimally upward for closed balls and downward for open balls so all comparisons are strict; for the empty trace one may take $t$ sufficiently negative. Avoid the finitely many exact ties among all tests. Dichotomies on $m$ probes are consequently bounded by the number of chambers of $N=m4^d$ hyperplanes in dimension $D=d+1$. This is at most $\sum_{j=0}^D\binom Nj\le(eN/D)^D$ when $N\ge D$, by the standard hyperplane arrangement bound (induct on the last hyperplane). At $m=16D^2$, the exponent $\log_2(eN/D)=2d+\log_2(16eD)<16D$, giving fewer than $2^m$ chambers. The same bound holds for any subclass of fixed-radius balls.\end{proof}
+Lift the ball parameters to $(c,t)$ with $t=r^2-|c|^2$. Each test for $w=x_i+\lambda$ becomes the affine inequality $2\langle c,w\rangle+t\ge |w|^2$. Membership of probe $i$ is the disjunction of its tests. For a finite sample, perturb the radius infinitesimally upward for closed balls and downward for open balls so all comparisons are strict; for the empty trace one may take $t$ sufficiently negative. Avoid the finitely many exact ties among all tests. Dichotomies on $m$ probes are consequently bounded by the number of chambers of $N=m4^d$ hyperplanes in dimension $D=d+1$. This is at most $\sum_{j=0}^D\binom Nj\le(eN/D)^D$ when $N\ge D$, by the standard hyperplane arrangement bound~\cite{r2} (induct on the last hyperplane). At $m=16D^2$, the exponent $\log_2(eN/D)=2d+\log_2(16eD)<16D$, giving fewer than $2^m$ chambers. The same bound holds for any subclass of fixed-radius balls.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/FlatTorusBallVC.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.73]
+  \draw[thick] (-2,-2) rectangle (2,2);
+  \fill[blue!8] (-1.5,-1.5) rectangle (1.5,1.5);
+  \foreach \t in {-1.5,-.5,.5,1.5}{
+    \draw[black!55] (\t,-1.5)--(\t,1.5);
+    \draw[black!55] (-1.5,\t)--(1.5,\t);}
+  \foreach \x in {-1,0,1}{\foreach \y in {-1,0,1}{\fill (\x,\y) circle (2pt);}}
+  \node[right] at (2.1,1.95) {$4V$};
+  \node[right] at (2.1,1.0) {$\bullet\quad\lambda\in\Lambda\cap 3V$};
+\end{tikzpicture}
+\caption{The packing step for $\Lambda=\mathbb Z^2$. The dots are all admissible lattice translates. Their Voronoi cells have disjoint interiors and fit inside the outer square. The volume comparison in the proof uses this inclusion for an arbitrary lattice.}
+\end{figure}
+
+\section*{Formal verification}
+For each full-rank Euclidean lattice in every finite dimension d, all open or all closed metric balls of arbitrary real radii in the flat quotient torus have VC dimension at most 16(d+1)\textsuperscript{2}. The same holds at any fixed radius. The stated manuscript bound, both ball conventions and the fixed-radius corollary are covered.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/FlatTorusBallVC.lean#L344}{\texttt{flat\_torus\_ball\_bound}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/FlatTorusBallVC.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/flat-torus-ball-vc-bound/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{2}
+\bibitem{r1} Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.13337}{arXiv:2611.13337}.
+\bibitem{r2} Thomas Zaslavsky. Facing up to arrangements: face-count formulas for partitions of space by hyperplanes. \emph{Memoirs of the American Mathematical Society} 1 (1975). \href{https://doi.org/10.1090/memo/0154}{doi:\nolinkurl{10.1090/memo/0154}}.
+\end{thebibliography}
 \end{document}

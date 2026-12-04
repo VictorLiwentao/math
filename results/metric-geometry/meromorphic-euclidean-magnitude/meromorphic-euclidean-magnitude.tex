@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,13 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Meromorphic magnitude and weighting for arbitrary compact Euclidean sets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 For a nonempty compact Euclidean set the magnitude and its weighting admit meromorphic continuation in the scale and are holomorphic near zero. The proof isolates the mass-zero energy and uses an analytic family of compact perturbations. The formal result treats finite sets.
 \end{abstract}
 \paragraph{Problem.} Gimperlein, Goffeng and Louca study Taylor expansions of magnitude and of its weighting at zero, with hypotheses on a domain and its distance operator. We obtain a convergent expansion at zero and meromorphic continuation on the entire complex plane for every nonempty compact Euclidean set, including fractals.
+
+\paragraph{The singularity at zero scale.} At zero scale the kernel is constant, so it vanishes as a quadratic form on mass-zero data. The expansion isolates the first nontrivial mass-zero term before applying operator inversion. This separation is needed even when the original compact set is finite.
+
 \begin{theorem}
 For any nonempty compact $K\subset\RR^d$, the magnitude $t\mapsto|tK|$ and its weighting transported to the fixed set $K$ are meromorphic on $\mathbb C$ and holomorphic near $0$. The weighting takes values in $H^{-(d+1)/2}(\RR^d)$ and $|0K|=1$ in the continuation.
 \end{theorem}
@@ -48,14 +64,20 @@ Consequently its Fourier transform is bounded by $C_z(1+|\xi|)^{-d-2}$, with loc
 \section{Continuation}
 Analytic Fredholm theory gives a meromorphic $A_z^{-1}$ on $\mathbb C$, holomorphic near zero. Set $v_z=-A_z^{-1} b_z$ and $m_z=1+z[2b_z(v_z)+A_z(v_z,v_z)]$. For $t>0$, $A_t$ is positive and boundedly invertible by the Fourier formula and fixed compact support. The mass-one minimizer of the $e^{-t|x-y|}$ energy is $\delta_a+v_t$ by the Euler equation, and its energy is $m_t>0$. Its potential is constant $m_t$ on $K$ (test with $\delta_x-\delta_a$). The weighting is $(\delta_a+v_t)/m_t$, with mass $1/m_t$. These expressions are meromorphic globally and holomorphic near zero since $m_0=1$. In particular the convergent Taylor series of magnitude there determines its positive-scale values by continuation.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/2201.11363}{H. Gimperlein, M. Goffeng and N. Louca (2022), Corollaries 4.4 and 4.8 and Section 7.2, especially Theorem 7.3};
-\href{https://arxiv.org/abs/1706.06839}{Gimperlein and Goffeng, Outlook B and D};
-\href{https://arxiv.org/abs/1308.5407}{M. Meckes, weighting-space and Fourier formulas};
-\href{https://arxiv.org/abs/2607.05349}{E. Roff and S. Willerton, Section 6}. The existing analytic Fredholm criterion and the continuation away from zero for compact Euclidean submanifolds with continuous boundary belong to Gimperlein, Goffeng and Louca. We verify compactness directly on arbitrary closed supports and remove the zero-scale singularity for the full weighting.
+H. Gimperlein, M. Goffeng and N. Louca (2022), Corollaries 4.4 and 4.8 and Section 7.2, especially Theorem 7.3~\cite{r1};
+Gimperlein and Goffeng, Outlook B and D~\cite{r2};
+M. Meckes, weighting-space and Fourier formulas~\cite{r3};
+E. Roff and S. Willerton, Section 6~\cite{r4}. The existing analytic Fredholm criterion and the continuation away from zero for compact Euclidean submanifolds with continuous boundary belong to Gimperlein, Goffeng and Louca. We verify compactness directly on arbitrary closed supports and remove the zero-scale singularity for the full weighting.
 
 \section*{Formal correspondence}
 For finitely many distinct Euclidean sites, Lean obtains meromorphic scalar weights and total mass, regularity at zero, and the positive-scale interpolation equations. The finite weights can also be summed against any fixed vectors in a complex normed space. Passage to an arbitrary compact support requires the Sobolev and analytic Fredholm arguments above. Section 7.2 of the source provides the comparison theorem. Its separately numbered Problem 1 concerns invertibility of the uncompressed distance operator.
 
 \href{https://arxiv.org/abs/2201.11363}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L47}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/MeromorphicEuclideanFinite.lean#L13}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/meromorphic-euclidean-magnitude/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{4}
+\bibitem{r1} Heiko Gimperlein, Magnus Goffeng and Nikoletta Louca. The magnitude and spectral geometry. \emph{American Journal of Mathematics} 148 (2026), 1151--1198. \href{https://arxiv.org/abs/2201.11363}{arXiv:2201.11363}; \href{https://doi.org/10.1353/ajm.2026.a997142}{doi:\nolinkurl{10.1353/ajm.2026.a997142}}.
+\bibitem{r2} Heiko Gimperlein and Magnus Goffeng. On the magnitude function of domains in Euclidean space. \emph{American Journal of Mathematics} 143 (2021), 939--967. \href{https://arxiv.org/abs/1706.06839}{arXiv:1706.06839}; \href{https://doi.org/10.1353/ajm.2021.0023}{doi:\nolinkurl{10.1353/ajm.2021.0023}}.
+\bibitem{r3} Mark W. Meckes. Magnitude, Diversity, Capacities, and Dimensions of Metric Spaces. \emph{Potential Analysis} 42 (2014), 549--572. \href{https://arxiv.org/abs/1308.5407}{arXiv:1308.5407}; \href{https://doi.org/10.1007/s11118-014-9444-3}{doi:\nolinkurl{10.1007/s11118-014-9444-3}}.
+\bibitem{r4} Emily Roff and Simon Willerton. The microscopic weighting on a metric space. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2607.05349}{arXiv:2607.05349}.
+\end{thebibliography}
 \end{document}

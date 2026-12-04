@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdftitle={Cardinal comparability and choice at the first uncountable ordinal},pdfauthor={Wentao Li}}
@@ -9,7 +9,26 @@
 \newcommand{\NS}{\mathrm{NS}_{\omega_1}}
 \title{Cardinal comparability and choice at the first uncountable ordinal}
 \author{Wentao Li}
-\date{Research draft prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{microtype}
+\usepackage{lmodern}
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,6 +37,9 @@ We give a relative consistency proof in pure ZF. Every uncountable set can conta
 
 \section{The separation}
 In ZF, a set is countable if it injects into $\omega$. Write $W_{\aleph_1}$ for comparability of every cardinal with $\aleph_1$. Equivalently, every uncountable set admits an injection from $\omega_1$. Write $\mathrm{AC}_{\aleph_1}^{\aleph_0}$ for choice from an $\aleph_1$-sized family of denumerable sets.
+
+\paragraph{Comparability and simultaneous choice.} Producing a copy of the first uncountable ordinal inside an individual set leaves open how to select elements from an indexed family. The construction exploits this gap by arranging that each candidate global choice function conflicts with its support. Interpreting the construction in pure set theory requires the separate transfer argument.
+
 \begin{theorem}\label{main}
 Relative to the consistency of ZF, pure ZF is consistent with the conjunction of $W_{\aleph_1}$, regularity of $\aleph_1$, and failure of $\mathrm{AC}_{\aleph_1}^{\aleph_0}$. One may additionally require failure of choice on an $\aleph_1$-sized family of finite sets, witnessed by sets of size five. Each construction also gives a permutation model in which dependent choice holds.
 \end{theorem}
@@ -112,7 +134,12 @@ This is injectively boundable in Pincus's sense. The ordinal bound $\omega$ is a
 
 In either construction the remaining requirements have a joint boundable existential witness. Take as parameters a carrier $A$ and an ordinal $\kappa$. Require that $\kappa$ is uncountable, each smaller ordinal is countable, and every map into $\kappa$ from a smaller ordinal has bounded range. Require also that there exists a $\kappa$-indexed disjoint family of denumerable subsets of $A$ covering it, with no selector. In the second construction use finite sets of the specified size instead; multiplying each by $\omega$ gives the denumerable family. Tests of countability, the indexing function, potential selectors and the maps witnessing singularity are bounded in the increasing power-set hierarchy over $A\cup\kappa$ by $\omega+20$ stages. The ordinal predicate can equivalently be expressed by the ordinary bounded transitivity and membership-order tests on $\kappa$. By Pincus's transfer theorem for finite conjunctions of injectively boundable statements, the assertions hold together in a model of pure ZF \cite{pincus,mad}. This completes Theorem~\ref{main}.
 
-Jech's classical constructions separate cardinal comparability from several choice principles; his Chapter 8, Exercise 4 treats a countable family of denumerable sets at comparability with $\aleph_0$ \cite{jech}. Howard and Tachtsis distinguish failure at larger index cardinals and for larger sets at the first uncountable index in Remark 8.1 \cite{ht}. Both constructions concern the first uncountable index. The denumerable-row construction admits full choice for a well-ordered family of finite sets in the permutation model: with a common support $E$ fixing every index, each induced action of $K_E$ on a finite fiber factors through finitely many rows by Lemma~\ref{rows} applied to its finitely many points. Each remaining $\Sinf$ acts trivially, since it has no nontrivial finite quotient \cite[Chapter 8, Exercise 4]{jech}. Thus each point of every fiber is fixed by $K_E$, and a ground choice function has support $E$. The perfect-group construction separates the finite-set principle at this same index cardinal. Independent proof and priority review are pending.
+Jech's classical constructions separate cardinal comparability from several choice principles; his Chapter 8, Exercise 4 treats a countable family of denumerable sets at comparability with $\aleph_0$ \cite{jech}. Howard and Tachtsis distinguish failure at larger index cardinals and for larger sets at the first uncountable index in Remark 8.1 \cite{ht}. Both constructions concern the first uncountable index. The denumerable-row construction admits full choice for a well-ordered family of finite sets in the permutation model: with a common support $E$ fixing every index, each induced action of $K_E$ on a finite fiber factors through finitely many rows by Lemma~\ref{rows} applied to its finitely many points. Each remaining $\Sinf$ acts trivially, since it has no nontrivial finite quotient \cite[Chapter 8, Exercise 4]{jech}. Thus each point of every fiber is fixed by $K_E$, and a ground choice function has support $E$. The perfect-group construction separates the finite-set principle at this same index cardinal. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal verification}
+For every fixed k at least five, the full product of alternating groups on k letters with nonstationary row supports has cardinal comparison with $\omega_1$ and the Erdős--Dushnik--Miller graph dichotomy, but has neither a selector for its k-element rows nor a selector for its denumerable enlarged rows. Dependent-choice chains on internal carriers have one common support. The Pincus transfer to material pure ZF and the auxiliary construction with infinite symmetric groups are outside the targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/AlternatingRowSeparation.lean#L1181}{\texttt{fixed\_size\_separation}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/AlternatingRowSeparation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/choice-at-omega-one-every-finite-size/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{ht} P. Howard and E. Tachtsis. \href{https://doi.org/10.4064/fm250514-20-7}{Three forms of the Erdős--Dushnik--Miller theorem}. Fund. Math. 272 (2026), 171--203, Section 8, Question 4.

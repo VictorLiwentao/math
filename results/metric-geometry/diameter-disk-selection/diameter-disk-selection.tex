@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
 \definecolor{inklink}{HTML}{154972}
@@ -17,17 +17,29 @@
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
 \newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
-\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\newcommand{\gemsnew}{2025 GeMS update~\cite{ref1}}
 \title{No point need lie in half of the random diameter disks}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}There is a positive, analytic, strongly log-concave density on the plane for which every point belongs to fewer than half of the disks with two independent sample points as diameter endpoints, in probability. The origin is the unique maximizer and its coverage probability can be computed exactly. There are finite point sets with the same strict failure.\end{abstract}
 
 The half-disk threshold is missed by exactly $1/194400000$. Evaluating the density at a symmetric point would only bound its depth there. To refute a selection statement one must also exclude every other query point. The global-maximum argument is therefore essential, even with an exact rational calculation at the origin.
 
-
-\section{Question} Problem 29 in Stanislav Nagy's \gemsnew{} asks if every probability distribution admits a point of spherical depth at least $1/2$. \href{https://www.csa.iisc.ac.in/~gsat/papers/journal_selection_lemma.pdf}{Ashok, Govindarajan and Rajgopal, Section 5.1} gave bounds for finite diameter balls. Distinguish this universal selection question from monotonicity under elliptical symmetry (Problem 28).
+\section{Question} Problem 29 in Stanislav Nagy's \gemsnew{} asks if every probability distribution admits a point of spherical depth at least $1/2$. Ashok, Govindarajan and Rajgopal, Section 5.1~\cite{ref2} gave bounds for finite diameter balls. Distinguish this universal selection question from monotonicity under elliptical symmetry (Problem 28).
 \begin{theorem}There is a smooth planar probability with $\sup_x \Prb((X-x)\cdot(Y-x)\le0)<1/2$, where $X,Y$ are independent with this law.\end{theorem}
 \begin{proof}
 Write $\phi$ for the standard bivariate Gaussian density, put $h(x)=\mathrm{Re}((x_1+ix_2)^5) e^{-|x|^2}$, with the real part taken \emph{after} the fifth power, and let $f_\epsilon=\phi(1+\epsilon h)$. The angular average of $h$ vanishes on each circle, so the mass is one. For small nonzero $\epsilon$ the density is positive with $\nabla^2\log f_\epsilon\preceq-\tfrac12 I$, since $h$ and its first two derivatives are bounded. It is real analytic and invariant under rotations of angle $2\pi/5$.

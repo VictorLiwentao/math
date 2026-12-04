@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[T1]{fontenc}
@@ -24,7 +24,20 @@
 \newcommand{\UU}{\mathcal U}
 \title{Rado selection and the Boolean prime ideal theorem in ZF}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{microtype}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -39,6 +52,8 @@ Rado's selection lemma (RL) takes as input a family $\mathcal A$ of nonempty fin
  \quad D\subseteq E\quad\text{and}\quad c|_D=c_E|_D .
 \]
 This is the usual selection lemma of Rado \cite{rado}, Form 99 in Howard--Rubin. One can equivalently use a family indexed by an arbitrary set $J$, tagging each answer $x$ to query $j$ by $(j,x)$ to make the answer sets distinct. The Boolean prime ideal theorem (BPI) asserts that each nontrivial Boolean algebra admits a homomorphism to the two-element Boolean algebra.
+
+\paragraph{The order of the choices.} Rado's premise supplies compatible finite-domain data in the form stated below. The argument must extract a common global object without first choosing an ordering for every finite set. This explains why the construction uses unordered samples and why the axiom audit of the formal statement is relevant.
 
 \begin{theorem}\label{main}
 Over pure ZF, RL and BPI are equivalent. Over ZFA, BPI is equivalent to RL together with the assertion that every set of atoms is linearly orderable.
@@ -101,7 +116,6 @@ The reader statement spells out local choices, global agreement, and Boolean val
 
 \href{https://api.zbmath.org/v1/document/0359.02066}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L106}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/RadoZFSet.lean#L33}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/rado-prime-ideal/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\clearpage
 \begin{thebibliography}{12}
 \bibitem{rado} R. Rado. \href{https://doi.org/10.4153/CJM-1949-031-1}{Axiomatic treatment of rank in infinite sets}. Canad. J. Math. 1 (1949), 337--343.
 \bibitem{how84} P. Howard. \href{https://doi.org/10.1002/malq.19840300902}{Rado's selection lemma does not imply the Boolean prime ideal theorem}. Z. Math. Logik Grundlag. Math. 30 (1984), 129--132.

@@ -1,34 +1,55 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
-\geometry{margin=1.08in}
+\geometry{a4paper,hmargin=23mm,top=21mm,bottom=21mm}
 \hypersetup{colorlinks=true,urlcolor=blue}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \title{The diagram-containment rule for products of Jack Lax eigenfunctions}
 \author{Wentao Li\\\small Research note prepared with OpenAI Codex}
-\date{December 2, 2026}
-\begin{document}\maketitle
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The diagram-containment rule for products of Jack Lax eigenfunctions}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 Ryan Mickler conjectured that a product of two Jack Lax eigenfunctions can have a nonzero component only at a diagram containing both input diagrams. We prove Conjecture 4.14 by embedding the polynomial algebra with one marked variable in a finite-variable polynomial ring. The Lax operator becomes the first Cherednik operator. In this realization the creation formula of Knop and Sahi makes multiplication by any coordinate add one box to the underlying diagram.
 \end{abstract}
 
-Let $H=\mathbb F[V_1,V_2,\ldots,w]$, graded by $\deg V_j=j$ and $\deg w=1$, and let $Z_\mu$ be the cyclic span of the homogeneous Jack function $j_\mu$ under the Nazarov--Sklyanin Lax operator $L$. The spectral theorem of Mickler and Moll [2, Theorem 1.4] decomposes $H_d=\bigoplus_{|\mu|=d}Z_\mu$. Mickler's [1, Definition 2.9] uses these same cyclic spaces and his Eq. (21) fixes the following parameter convention.
+Let $H=\mathbb F[V_1,V_2,\ldots,w]$, graded by $\deg V_j=j$ and $\deg w=1$, and let $Z_\mu$ be the cyclic span of the homogeneous Jack function $j_\mu$ under the Nazarov--Sklyanin Lax operator $L$. The spectral theorem of Mickler and Moll \cite[Theorem 1.4]{MM} decomposes $H_d=\bigoplus_{|\mu|=d}Z_\mu$. Mickler's \cite[Definition 2.9]{M} uses these same cyclic spaces and his Eq. (21) fixes the following parameter convention.
+
+\paragraph{Passing through finite rank.} Only finitely many degrees can occur in the product of two homogeneous inputs. Taking enough variables embeds that entire degree range and allows the nonsymmetric Jack raising operation to be used. Injectivity in the relevant degrees is what carries the finite-variable exclusion of a diagram back to the Lax space.
+
 \begin{theorem}
 For any partitions $\mu,\nu$,
 \[
  Z_\mu Z_\nu\subseteq
  \bigoplus_{\substack{|\gamma|=|\mu|+|\nu|\\\gamma\supseteq\mu,\ \gamma\supseteq\nu}} Z_\gamma.
 \]
-Here containment is inclusion of Young diagrams. This proves [1, Conjecture 4.14, Eq. (254)].
+Here containment is inclusion of Young diagrams. This proves \cite[Conjecture 4.14, Eq. (254)]{M}.
 \end{theorem}
 \paragraph{Adding one box in finite rank.}
-Work first over $K=\mathbb Q(\alpha)$ with $N$ variables. In $R=K[x_1,\dots,x_N]$ let $D_\lambda$ be the span of the monic nonsymmetric Jack polynomials $E_\eta$ whose weak compositions $\eta$ rearrange to $\lambda$, padded with zeros. They form a basis of $R$ by [3, Theorem 2.1]. By [3, Lemma 2.3], $D_\lambda$ is permutation-invariant and contains the symmetric Jack polynomial $J_\lambda$. It is invariant under each Cherednik operator $\xi_i$ by [3, Corollary 3.2].
+Work first over $K=\mathbb Q(\alpha)$ with $N$ variables. In $R=K[x_1,\dots,x_N]$ let $D_\lambda$ be the span of the monic nonsymmetric Jack polynomials $E_\eta$ whose weak compositions $\eta$ rearrange to $\lambda$, padded with zeros. They form a basis of $R$ by \cite[Theorem 2.1]{KS}. By \cite[Lemma 2.3]{KS}, $D_\lambda$ is permutation-invariant and contains the symmetric Jack polynomial $J_\lambda$. It is invariant under each Cherednik operator $\xi_i$ by \cite[Corollary 3.2]{KS}.
 \begin{lemma}
 For each variable $x_i$, the image $x_i D_\lambda$ is contained in the sum of $D_\kappa$ over diagrams $\kappa$ obtained from $\lambda$ by adding one box.
 \end{lemma}
 \begin{proof}
-Write $\tau=s_{N-1}\cdots s_1$ and $\Phi=x_N\tau$. By [3, Corollary 4.2],
+Write $\tau=s_{N-1}\cdots s_1$ and $\Phi=x_N\tau$. By \cite[Corollary 4.2]{KS},
 \[
  \Phi E_{(a_1,\ldots,a_N)}=E_{(a_2,\ldots,a_N,a_1+1)}.
 \]
@@ -37,9 +58,9 @@ Increasing a part by one and reordering adds exactly one box, including when tha
 Iterating the lemma on monomials shows that for every $f\in R$, all diagram components of $fD_\lambda$ contain $\lambda$. Applying this once to each factor shows that every component of $D_\mu D_\nu$ contains both diagrams.
 
 \paragraph{Embedding the cyclic spaces.}
-Put $(\varepsilon_1,\varepsilon_2)=(-1,\alpha)$ in the convention of [1]. Write $d=|\mu|+|\nu|$ and take $N\ge d+1$. Define the algebra map $I$ by $I(w)=x_1$ and $I(V_j)=P_j=\sum_{i=1}^N x_i^j$. It is injective through degree $d$: the first $d$ power sums in $x_2,\ldots,x_N$ are algebraically independent by the Newton identities, and replacing each by its sum with $x_1^j$ is an invertible change of variables after adjoining $x_1$.
+Put $(\varepsilon_1,\varepsilon_2)=(-1,\alpha)$ in the convention of \cite{M}. Write $d=|\mu|+|\nu|$ and take $N\ge d+1$. Define the algebra map $I$ by $I(w)=x_1$ and $I(V_j)=P_j=\sum_{i=1}^N x_i^j$. It is injective through degree $d$: the first $d$ power sums in $x_2,\ldots,x_N$ are algebraically independent by the Newton identities, and replacing each by its sum with $x_1^j$ is an invertible change of variables after adjoining $x_1$.
 
-In these coordinates $I L=\xi_1 I$. Indeed [3, Section 3] gives
+In these coordinates $I L=\xi_1 I$. Indeed \cite[Section 3]{KS} gives
 \[
  \xi_1=\alpha x_1\partial_{x_1}+
  \sum_{i=2}^N\frac{x_i}{x_1-x_i}(1-s_{1i}).
@@ -50,15 +71,20 @@ $\sum_{j=1}^a x_1^{a-j}(P_j-x_1^j)h(P)$, by the difference of two $a$th powers. 
  (\alpha-1)a w^a h+\sum_{j=1}^a w^{a-j}P_j h+
  \alpha\sum_{j\ge1}j w^{a+j}\partial_{P_j}h .
 \]
-This is the Lax action [1, Definition 2.4, Eq. (34)]. By [1, Eq. (21)], $I j_\lambda=J_\lambda(x;\alpha)\in D_\lambda$. Consequently $I Z_\lambda\subseteq D_\lambda$, since $D_\lambda$ is $\xi_1$-invariant.
+This is the Lax action \cite[Definition 2.4, Eq. (34)]{M}. By \cite[Eq. (21)]{M}, $I j_\lambda=J_\lambda(x;\alpha)\in D_\lambda$. Consequently $I Z_\lambda\subseteq D_\lambda$, since $D_\lambda$ is $\xi_1$-invariant.
 
-For $u\in Z_\mu$ and $v\in Z_\nu$, decompose $uv=\sum_\gamma h_\gamma$ in the Lax cyclic spaces. The decomposition remains direct under $I$, and $Ih_\gamma\in D_\gamma$. The lemma applied to $I(u)I(v)$ forces $Ih_\gamma=0$ for each forbidden diagram, so $h_\gamma=0$ by injectivity. The cyclic decomposition used here holds over $K$: the direct-sum and spanning assertions in bounded degree are matrix rank statements in the rational parameter $\alpha$, and [2, Theorem 1.4] gives them for positive real $\alpha$.
+For $u\in Z_\mu$ and $v\in Z_\nu$, decompose $uv=\sum_\gamma h_\gamma$ in the Lax cyclic spaces. The decomposition remains direct under $I$, and $Ih_\gamma\in D_\gamma$. The lemma applied to $I(u)I(v)$ forces $Ih_\gamma=0$ for each forbidden diagram, so $h_\gamma=0$ by injectivity. The cyclic decomposition used here holds over $K$: the direct-sum and spanning assertions in bounded degree are matrix rank statements in the rational parameter $\alpha$, and \cite[Theorem 1.4]{MM} gives them for positive real $\alpha$.
 
 \paragraph{Restoring both parameters.}
-In [1] put $t=-\varepsilon_1$ and $\alpha=\varepsilon_2/t$. Use the algebra isomorphism $S_t h(w,V)=h(w,V/t)$ after extending scalars. The general Lax operator satisfies $L_{-t,t\alpha}S_t=tS_t L_{-1,\alpha}$. This follows term by term: the diagonal coefficient is $t(\alpha-1)$, multiplication by $V_j$ contributes a factor $t$ in the new coordinates, and the derivative coefficient $\alpha t^2$ loses one factor $t$ under the chain rule. Also $j_\lambda(-t,t\alpha)=t^{|\lambda|}S_t J_\lambda$ by [1, Eq. (21)]. Thus $S_t$ takes each one-parameter cyclic space onto the corresponding two-parameter space. Since $S_t$ preserves products, the selection rule follows over the original field. \qed
+In \cite{M} put $t=-\varepsilon_1$ and $\alpha=\varepsilon_2/t$. Use the algebra isomorphism $S_t h(w,V)=h(w,V/t)$ after extending scalars. The general Lax operator satisfies $L_{-t,t\alpha}S_t=tS_t L_{-1,\alpha}$. This follows term by term: the diagonal coefficient is $t(\alpha-1)$, multiplication by $V_j$ contributes a factor $t$ in the new coordinates, and the derivative coefficient $\alpha t^2$ loses one factor $t$ under the chain rule. Also $j_\lambda(-t,t\alpha)=t^{|\lambda|}S_t J_\lambda$ by \cite[Eq. (21)]{M}. Thus $S_t$ takes each one-parameter cyclic space onto the corresponding two-parameter space. Since $S_t$ preserves products, the selection rule follows over the original field. \qed
 
 \paragraph{Sources and scope.}
 The finite-variable one-box property above is a direct consequence of classical Jack polynomial results. The application is to Mickler's distinguished-variable Lax multiplication and its diagram selection rule. The rule constrains the support of all products; it does not determine the coefficients of the allowed diagrams.
+
+\section*{Verification}
+The results above are written proofs. This manuscript has no accompanying Lean theorem. The accompanying \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/results/algebraic-combinatorics/jack-lax-product-selection/verify.py}{Python script} checks finite instances.
+Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \bibitem{M} R. Mickler, \emph{Jack Littlewood--Richardson coefficients and the Nazarov--Sklyanin Lax operator}, Conjecture 4.14 (2023). \url{https://arxiv.org/abs/2306.11115}.
 \bibitem{MM} R. Mickler and A. Moll, \emph{Spectral theory of the Nazarov--Sklyanin Lax operator}, SIGMA 19 (2023), 063. \url{https://doi.org/10.3842/SIGMA.2023.063}.

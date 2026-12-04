@@ -1,4 +1,4 @@
-"""Rebuild the December research release in isolation and compare the committed PDFs."""
+"""Reproduce research manuscripts and replay the Lean checks for individual editions."""
 import argparse
 import hashlib
 import json
@@ -203,7 +203,7 @@ READER_TARGETS = {
 }
 
 
-def rebuild(folder, write, editorial=True):
+def rebuild(folder, write, editorial=True, check_citations=False):
     source = folder / (folder.name + ".tex")
     committed = source.with_suffix(".pdf")
     env = {**os.environ, "SOURCE_DATE_EPOCH": "1796256000", "FORCE_SOURCE_DATE": "1", "TZ": "UTC"}
@@ -222,6 +222,14 @@ def rebuild(folder, write, editorial=True):
                     if "undefined" in line.lower() or "Overfull " in line or "Rerun to get" in line]
         if editorial and warnings:
             raise SystemExit(f"{source.name}\n" + "\n".join(warnings))
+        if check_citations:
+            aux = (out / source.with_suffix(".aux").name).read_text()
+            cited = {key for group in re.findall(r"\\citation\{([^}]+)\}", aux)
+                     for key in group.split(",")}
+            entries = set(re.findall(r"\\bibcite\{([^}]+)\}", aux))
+            if not entries or cited != entries:
+                raise SystemExit(f"{source.name}: uncited entries {sorted(entries - cited)}, "
+                                 f"missing entries {sorted(cited - entries)}")
         product = (out / committed.name).read_bytes()
         if write:
             committed.write_bytes(product)
@@ -271,6 +279,8 @@ def main():
     parser.add_argument("--write-pdfs", action="store_true", help="replace PDFs after editing TeX")
     proofs = parser.add_mutually_exclusive_group()
     proofs.add_argument("--lean", action="store_true", help="also build the reader statements and replay all selected targets")
+    parser.add_argument("--score-above", type=int, metavar="N",
+                        help="rebuild every paper whose highest catalogue score exceeds N and check its citations")
     parser.add_argument("--all-pdfs", action="store_true", help="also reproduce the 78 PDFs revised for proof status")
     proofs.add_argument("--lean-only", action="store_true", help="run only the Lean builds, axiom audit and comparators")
     parser.add_argument("--fetch-cache", action="store_true", help="fetch the pinned mathlib artifacts needed for the Lean check")
@@ -288,6 +298,24 @@ def main():
         parser.error("--fetch-cache requires a Lean check")
     if proof_only and (args.all_pdfs or args.write_pdfs):
         parser.error("proof-only checks cannot be combined with PDF options")
+    if args.score_above is not None:
+        if args.papers or args.edition != "first" or args.lean or proof_only or args.all_pdfs:
+            parser.error("--score-above selects its own manuscripts and runs PDF checks")
+        if not 0 <= args.score_above <= 100:
+            parser.error("--score-above expects a score between 0 and 100")
+        catalogue = json.loads((ROOT / "catalogue.json").read_text())
+        selected = [row for row in catalogue["drafts"]
+                    if max(row["significance"]["scores"]) > args.score_above]
+        finite_checks = 0
+        for row in sorted(selected, key=lambda r: (-max(r["significance"]["scores"]), r["title"].casefold())):
+            slug = row["draft_url"].rsplit("/", 1)[-1]
+            folder, = (ROOT / "results").glob("*/" + slug)
+            rebuild(folder, args.write_pdfs, check_citations=True)
+            if (folder / "verify.py").is_file():
+                subprocess.run([sys.executable, "verify.py"], cwd=folder, check=True)
+                finite_checks += 1
+        print(f"{len(selected)} manuscripts with a score above {args.score_above}, {finite_checks} companion checks.")
+        return
     selected = args.papers or list(packages)
     for slug in selected:
         if slug not in packages:

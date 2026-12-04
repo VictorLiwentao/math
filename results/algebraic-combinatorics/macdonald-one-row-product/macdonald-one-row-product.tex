@@ -1,10 +1,31 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \title{The one-row Macdonald product inequality at all parameters}
-\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{December 3, 2026}
-\begin{document}\maketitle
+\author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{microtype}
+\usepackage{lmodern}
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The one-row Macdonald product inequality}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 We prove the product comparison for consecutive normalized one-row Macdonald polynomials for all degrees and all alphabets in the range $q<t$, left open in Sra's Section 7. The proof shows log-concavity of the partial sums of the normalizing coefficients and monotonicity of a different series that records the effect of spreading the alphabet. Together with Sra's $t\le q$ theorem this yields the comparison throughout the parameter square and, by the Pieri rule, the associated one-row dominance covers.
 \end{abstract}
@@ -17,6 +38,9 @@ For $0<q,t<1$, $n,d\ge2$, and $x_i>0$,
 Equality holds exactly on the diagonal. The same statement holds with right side $F_{(d-1,1)}(x)$.
 \end{theorem}
 The two comparisons are equivalent by the positive two-term Pieri formula (A.8) of \cite{sra}. Part (4) of its open-problems section asks for the product comparison when $q<t$. We prove it in this range; Theorem A.2 there supplies the other half.
+
+\paragraph{The missing parameter range.} Sra's comparison covers one ordering of the two Macdonald parameters. The remaining ordering changes the behavior of the series coefficients. The proof separates the normalization at the constant alphabet from the effect of spreading the variables, so that each factor can be controlled in the needed direction. The normalization and the Pieri convention used here follow Macdonald~\cite[Chapter VI]{mac}.
+
 \section{Log-concavity after summation}
 For a finite difference of nonnegative alphabets $A-B$ define $h_j$ by $\sum h_jz^j=\prod_{b\in B}(1-bz)/\prod_{a\in A}(1-az)$, with $h_0=1,h_j=0$ for $j<0$. Write $s_{(p,r)}=h_p h_r-h_{p+1}h_{r-1}$ for $p\ge r\ge0$.
 \begin{lemma}\label{schur}
@@ -54,6 +78,11 @@ For each fixed $k\ge1$, the ratio on the right increases weakly with $d\ge k$. I
  \frac{S_{d-1}}{S_{d-2}}\ge\frac{h_d}{h_{d-1}},
 \]
 by the same inequality at $d-1$ after writing $h_j=S_j-S_{j-1}$. Therefore $S_{d-k}/S_{d-1-k}\ge h_d/h_{d-1}$ whenever $1\le k<d$. The new term $d_d S_0/h_d$ is strictly positive off the diagonal. This proves the product inequality and its equality statement in the entire remaining range. Rectangular translation also gives (A.5) of \cite{sra} there. The comparison for arbitrary pairs of partitions is a separate problem.
+
+\section*{Verification}
+The results above are written proofs. This manuscript has no accompanying Lean theorem. The accompanying \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/results/algebraic-combinatorics/macdonald-one-row-product/verify.py}{Python script} checks finite instances.
+Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{2}
 \bibitem{sra} S. Sra, \emph{On majorization inequalities for normalized Jack and Macdonald polynomials}, October 8, 2026, Section 7(4), Theorem A.2 and (A.2)--(A.8). \href{https://suvrit.github.io/papers/jackratio/}{Original preprint}.
 \bibitem{mac} I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition, Oxford University Press, 1995, Chapters I and VI.

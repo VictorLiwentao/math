@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,12 +25,28 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp norm range for Ball bodies of convex measures}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 
 \begin{abstract}Bobkov asked whether integrability suffices to extend the norm range of Ball's radial construction for symmetric convex measures. A missing tail on an oblique ray produces a fractional-power cusp and disproves the extension throughout its proposed open range.\end{abstract}
-\paragraph{Original question.} In \href{https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf}{S. G. Bobkov, \emph{Convex bodies and norms associated to convex measures}, Section 2}, Theorem 2.1 proves convexity for $0<p\le n-1-1/\kappa$. Following (2.5) the author asks if $p<n-1/\kappa$ suffices, specifically mentioning $p=n$. We answer this question about the radial functional. Section 6 of that paper concerns a different construction using strips.
+\paragraph{Original question.} In S. G. Bobkov, \emph{Convex bodies and norms associated to convex measures}, Section 2~\cite{r1}, Theorem 2.1 proves convexity for $0<p\le n-1-1/\kappa$. Following (2.5) the author asks if $p<n-1/\kappa$ suffices, specifically mentioning $p=n$. We answer this question about the radial functional. Section 6 of that paper concerns a different construction using strips.
+
+\paragraph{Integrability versus the triangle inequality.} Finiteness of the radial integral defines a homogeneous candidate in every direction. Convexity of its unit ball requires an additional comparison between directions. In the counterexample the loss of a tail under a small tilt is large enough to violate that comparison although every radial integral remains finite.
+
 \begin{theorem}Let $n\ge2$, $\beta>n$, $\kappa=-1/(\beta-n)$ and $\beta-1<p<\beta$. Some even, full-dimensional $\kappa$-concave probability measure has a density $f$ with finite positive radial integrals in every nonzero direction for which
 \[
  N_p(v)=\left(p\int_0^\infty r^{p-1} f(rv)\,dr\right)^{-1/p}
@@ -59,7 +75,7 @@ It is positive and convex; its power $-\beta$ decays exponentially along every r
  I(t)=\frac43-\frac2{10}+\frac{2}{3\cdot10^3}=\frac{567}{500}.
 \]
 This follows by integrating $r(1+r)^{-5/2}$ and using $1+1/t=100$. Squaring gives $N_2(e_1)=\sqrt{3/8}<5/8$ and $N_2(e_1+te_2)=\sqrt{250/567}>13/20>5/8+1/99$. Thus three explicit vectors witness the failure of the triangle inequality.
-\paragraph{Priority context.} \href{https://arxiv.org/abs/2603.14134}{\emph{Convexity of Radial Mean Bodies via an Extension of Ball's Bodies}} treats log-concave functions and negative exponents. Here the exponent is positive and the density has a negative concavity parameter.
+\paragraph{Priority context.} \emph{Convexity of Radial Mean Bodies via an Extension of Ball's Bodies}~\cite{r2} treats log-concave functions and negative exponents. Here the exponent is positive and the density has a negative concavity parameter.
 
 
 \section*{Formal correspondence}
@@ -67,4 +83,8 @@ For $n\ge2$, $\beta\ge n$ and $p>\beta-1$, the formal construction supplies a co
 
 \href{https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L71}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/SharpBallBodyRange.lean#L46}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/sharp-ball-body-range/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{2}
+\bibitem{r1} S. G. Bobkov. Convex bodies and norms associated to convex measures. \emph{Probability Theory and Related Fields 147, 303--332} (2010). \href{https://www-users.cse.umn.edu/~bobko001/papers/2010_PTRF_Norms.pdf}{Source}.
+\bibitem{r2} Dylan Langharst. Convexity of Radial Mean Bodies via an Extension of Ball's Bodies. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2603.14134}{arXiv:2603.14134}.
+\end{thebibliography}
 \end{document}

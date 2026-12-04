@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amsthm,amssymb,microtype}
 \usepackage[T1]{fontenc}
@@ -22,14 +22,28 @@
 \newcommand{\R}{\mathbb R}
 \title{The shortest prediction interval has infinite identifiable elicitation complexity}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Revised December 2026}
-\begin{document}\maketitle
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}No finite number of one-observation identification equations can recover the length of the shortest interval of prescribed probability. The impossibility holds in arbitrarily small smooth, strongly log-concave perturbations of a standard Gaussian. Even an arbitrary final link and a choice of endpoints supply no escape.\end{abstract}
 
 Suppose that a report is determined by $d$ expectations after a single observation. Any two laws with all $d$ equations zero at the same report must also give the same value after applying a link to that report. A perturbation of the standard Gaussian preserves those equations and changes the shortest interval's length. The argument works for each finite $d$.
 
+\paragraph{What a dimensional lower bound excludes.} Fix any finite collection of identification equations. The construction varies a smooth density while holding these equations fixed at the chosen report. A change in the required interval length then defeats every link from that report, even a discontinuous link.
 
-\section{Question} Rafael Frongillo and Ian A. Kash identify the complexity of the smallest prediction interval as open in their \href{https://arxiv.org/abs/1506.07212v2}{2018 preprint, discussion}, and again in \href{https://arxiv.org/abs/1506.07212v3}{Section 6 of the Biometrika version}. Their identifiable complexity uses a single observation and finitely many real-valued moment conditions. Previous direct scoring obstructions appear in \href{https://arxiv.org/abs/1910.07912}{Fissler, Frongillo, Hlavinov\'a and Rudloff, Theorem 4.16}. Their Proposition 4.20 uses a function-valued identification condition. The modal interval studied by \href{https://arxiv.org/abs/1804.07742}{Dearborn and Frongillo} instead fixes the width.
+\section{Question} Rafael Frongillo and Ian A. Kash identify the complexity of the smallest prediction interval as open in their 2018 preprint, discussion~\cite{r1}, and again in Section 6 of the Biometrika version. Their identifiable complexity uses a single observation and finitely many real-valued moment conditions. Previous direct scoring obstructions appear in Fissler, Frongillo, Hlavinov\'a and Rudloff, Theorem 4.16~\cite{r2}. Their Proposition 4.20 uses a function-valued identification condition. The modal interval studied by Dearborn and Frongillo~\cite{r3} instead fixes the width.
 \begin{theorem}Fix $0<\alpha<1$. Even on smooth positive densities with $(\log f)''<-1/2$, no finite-dimensional strictly identifiable report followed by any link yields the shortest $\alpha$-interval length. The same conclusion holds for the interval itself and hence for the identifiable elicitation complexity.\end{theorem}
 \begin{proof}
 Suppose $T$ works and let $f$ be the standard normal density. At $r=T(f)$, write the identification coordinates as $v_j(y)$, $1\le j\le k$. Their expectations at $f$ are zero, finite Lebesgue integrals. Since $f$ is bounded below locally, $v_j$ are locally integrable. Write $I=[a,b]$ for the centered interval of $f$-mass $\alpha$ and $L=b-a$. The normal density has its unique maximum-mass window at this centered location for fixed length $L$, so $L$ is its shortest feasible length.
@@ -48,6 +62,9 @@ The reader statement permits an arbitrary report type and link. Each equation ta
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L105}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ShortestIntervalIdentification.lean#L559}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/shortest-interval-complexity/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Rafael Frongillo and Ian A. Kash. \emph{Elicitation Complexity of Statistical Properties}. arXiv:1506.07212v2 (2018), concluding discussion of the smallest confidence interval. \href{https://arxiv.org/abs/1506.07212v2}{Original text}.
+\begin{thebibliography}{3}
+\bibitem{r1} Rafael Frongillo and Ian A. Kash. Elicitation Complexity of Statistical Properties. \emph{Preprint} (2015). \href{https://arxiv.org/abs/1506.07212v2}{arXiv:1506.07212v2}; \href{https://arxiv.org/abs/1506.07212v3}{arXiv:1506.07212v3}.
+\bibitem{r2} Tobias Fissler, Rafael Frongillo, Jana Hlavinová and Birgit Rudloff. Forecast evaluation of quantiles, prediction intervals, and other set-valued functionals. \emph{Electronic Journal of Statistics} 15 (2021), 1034--1084. \href{https://arxiv.org/abs/1910.07912}{arXiv:1910.07912}; \href{https://doi.org/10.1214/21-EJS1808}{doi:\nolinkurl{10.1214/21-EJS1808}}.
+\bibitem{r3} Krisztina Dearborn and Rafael Frongillo. On the Indirect Elicitability of the Mode and Modal Interval. \emph{Preprint} (2018). \href{https://arxiv.org/abs/1804.07742}{arXiv:1804.07742}.
+\end{thebibliography}
 \end{document}

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{On-manifold centers can shatter arbitrarily many points on an almost flat graph}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\paragraph{Question.} Theorem 3.12 of \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026)} allows centers outside the data graph. The question immediately following it restricts both centers and data to the graph, with ambient Euclidean distance.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={On-manifold centers can shatter arbitrarily many points on an almost flat graph}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}For every $n$ there is a smooth graph of intrinsic dimension four on which ambient unit balls with centers on the graph shatter $n$ points. All the probes can have unit norm and all the centers can lie in a prescribed neighborhood of the origin. For each fixed finite $k$, the graph can be made arbitrarily close to a plane in the $C^k$ norm. The ambient dimension grows with $n$.\end{abstract}
+
+\paragraph{Question.} Theorem 3.12 of Do et al. (2026)~\cite{r1} allows centers outside the data graph. The question immediately following it restricts both centers and data to the graph, with ambient Euclidean distance.
+
+\paragraph{Why a small deformation suffices.} The unperturbed distances used in the construction sit at the unit threshold. Moving the graph a small amount can therefore prescribe which side of the threshold a probe lies on. The strict inequalities need hold at only finitely many center--probe pairs for each prescribed sample size.
+
 \begin{theorem}Given $n\ge1$, finite $k$, and $\eta>0$, some compactly supported smooth $f:\RR^4\to\RR^n$ of $C^k$ norm below $\eta$ has $n$ unit-norm points on its graph strictly shattered by ambient unit balls centered on the graph. All witnessing centers may lie in any prescribed neighborhood of zero.\end{theorem}
 \begin{proof}Fix orthogonal two-planes in the base. In the first choose $n$ distinct unit directions $u_i$ and in the second $2^n$ distinct unit directions $v_\sigma$ indexed by all sign vectors. Choose a small fixed $s>0$ and put $r=\sqrt{1-s^2-(n+1)\epsilon^2}$. At the base probes $ru_i$ prescribe heights $\epsilon e_i$, and at the centers $sv_\sigma$ prescribe heights $\epsilon\sigma$. Orthogonality gives exactly
 \[
@@ -24,5 +47,25 @@
 For fixed $s,n$ all these base locations stay separated as $\epsilon\downarrow0$. Disjoint smooth cutoff functions of a fixed support radius therefore realize the values with all derivatives through order $k$ bounded by $C(n,s,k)\epsilon$.
 It remains to normalize the probes while preserving those distances. Translate all prescribed heights by $w=t{\bf1}$, choosing the positive solution of $nt^2+2t\epsilon=s^2+n\epsilon^2$. Then $r^2+|w+\epsilon e_i|^2=1$ for all $i$ and $|w|\le\sqrt{s^2+n\epsilon^2}$. Accomplish the common translation by adding $w$ times a smooth compactly supported cutoff equal to one on the base ball of radius two, of $C^k$ norm at most $C_k$. First take $s$ sufficiently small for the requested norm and center neighborhood. Then take $\epsilon$ sufficiently small for the disjoint cutoffs. This makes the entire norm small and places every center within the requested neighborhood while preserving all signs.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/GraphCenteredBallShattering.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Reading the signs.} Let $x_i$ be the $i$th probe and $c_\sigma$ the center for a sign vector $\sigma$. For two probes the four choices give the following normalized signed distances. The displayed entries are $(\lVert c_\sigma-x_i\rVert^2-1)/(2\epsilon^2)$.
+\[
+\begin{array}{c|rr|l}
+\sigma & i=1 & i=2 & \text{probes in the ball} \\ \hline
+(+,+)&-1&-1&x_1,x_2\\
+(+,-)&-1& 1&x_1\\
+(-,+)& 1&-1&x_2\\
+(-,-)& 1& 1&\text{none}
+\end{array}
+\]
+The formula in the proof gives the same independent sign test in every column for arbitrary $n$. The common vertical translation changes the norms of the probes and preserves every entry of this table.
+
+\section*{Formal verification}
+For each positive n, every finite k and arbitrary positive norm and neighborhood bounds, a compactly supported smooth graph from real four-space to real n-space has n unit probes strictly shattered by Euclidean unit balls with centers on the graph near zero. The formalized bounds imply the statement for every prescribed neighborhood of zero and for both open and closed unit balls.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/GraphCenteredBallShattering.lean#L349}{\texttt{graph\_centered\_ball\_shattering}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/GraphCenteredBallShattering.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/graph-centered-ball-shattering/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{1}
+\bibitem{r1} Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.13337}{arXiv:2611.13337}.
+\end{thebibliography}
 \end{document}

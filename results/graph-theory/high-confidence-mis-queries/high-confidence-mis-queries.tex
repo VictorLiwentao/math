@@ -1,19 +1,37 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={High-confidence graph reconstruction with maximal independent set queries}}
 \title{High-confidence graph reconstruction with maximal independent set queries}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
 \begin{document}
 \maketitle
+\begin{abstract}For randomized nonadaptive reconstruction of a labeled graph on $n$ vertices with maximum degree $\Delta$, each query returns an arbitrary maximal independent set of the chosen induced subgraph. At inverse-polynomial failure probability the optimal query count is of order $\min\{n^2,\Delta^2\log n\}$. The lower bound hides a pair whose adjacency the oracle can mask whenever a blocking vertex is present.\end{abstract}
 \section{The model and the bound}
 A query names a subset $Q$ of the vertices of an unknown labelled simple graph. The oracle returns an arbitrary maximal independent set of $G[Q]$. The degree upper bound $\Delta$ is known. A nonadaptive learner fixes the randomized query schedule before receiving answers. The worst-case budget and the success guarantee must hold for every graph of maximum degree at most $\Delta$ and every legal oracle.
 
 Michel and Scott ask in Problem 5.2 whether $O(\Delta^2\log(n/\Delta))$ randomized nonadaptive queries suffice with high probability \cite{ms}. We use inverse-polynomial failure, the convention in the upper-bound paper \cite[footnote 1]{kost}.
+
+\paragraph{What a nonadaptive query must expose.} A schedule is fixed before any maximal independent set is returned. To force a distinction it must expose a hidden pair despite the blocking vertices and the oracle's freedom to choose a maximal set. The lower bound accounts for both the randomness of a schedule and the required failure probability.
 
 \paragraph{Theorem.} Fix $a>0$. For $1\le\Delta\le n-1$, the optimal number of nonadaptive queries with failure at most $n^{-a}$ is
 \[
@@ -54,7 +72,13 @@ All pair queries reconstruct deterministically in $N$ queries. For the other upp
 
 If the maximum degree is promised to equal $\Delta$, the same lower bound holds. For $\Delta\ge2$, augment an arbitrary $(n-1)$-vertex input of degree at most $\Delta-1$ by a new vertex adjacent to a prescribed $\Delta$ old vertices. Simulate each augmented query by querying only its old vertices and adding the new vertex to the answer whenever it is queried and has no neighbour in the answer. This gives a legal maximal independent set. Recovery of the augmented graph recovers the original one with the same budget. For $\Delta\ge2$ the displayed orders for $(n-1,\Delta-1)$ and $(n,\Delta)$ agree up to constants. The matching argument covers exact degree one.
 
-\paragraph{Priority.} The upper bound, the bounded-error lower bound in the sparse regime, and the original problem are prior work. Aldridge used positive correlation to bound the probability that a single item is disguised in nonadaptive group testing \cite{aldridge}. Here we charge each query over unordered pairs and construct two graphs sharing maximal independent answers. The proposed new part is the two-graph lower bound with error exponential in $-t/\Delta^2$ up to the degree tail and pair-query cutoff. It does not settle the sharp complexity at constant error across the intermediate degrees. Independent proof and priority review is pending.
+\paragraph{Priority.} The upper bound, the bounded-error lower bound in the sparse regime, and the original problem are prior work. Aldridge used positive correlation to bound the probability that a single item is disguised in nonadaptive group testing \cite{aldridge}. Here we charge each query over unordered pairs and construct two graphs sharing maximal independent answers. The proposed new part is the two-graph lower bound with error exponential in $-t/\Delta^2$ up to the degree tail and pair-query cutoff. It does not settle the sharp complexity at constant error across the intermediate degrees. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal verification}
+Randomized nonadaptive learners seeking exact recovery of a labeled graph of maximum degree at most $\Delta$ from maximal-independent-set queries have a quantitative error lower bound. For each fixed $a>0$, no uniform $O(\Delta^2\log(n/\Delta))$ query bound achieves failure probability $n^{-a}$. The matching algorithm and the separately stated sparse-regime estimate are outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/MISQueries.lean#L628}{\texttt{randomized\_lower}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/MISQueries.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/high-confidence-mis-queries/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{ms} L. Michel and A. Scott. \emph{Lower bounds for graph reconstruction with maximal independent set queries}. 2024 preprint, 2025 journal publication, Theorem 1.3 and Problem 5.2. \href{https://arxiv.org/abs/2404.03472}{Preprint}; \href{https://doi.org/10.1016/j.tcs.2025.115121}{journal}.
 \bibitem{kost} C. Konrad, C. O'Sullivan and V. Traistaru. \emph{Graph Reconstruction via MIS Queries}. ITCS 2025. \href{https://doi.org/10.4230/LIPIcs.ITCS.2025.66}{Proceedings}; \href{https://arxiv.org/abs/2401.05845}{preprint}.

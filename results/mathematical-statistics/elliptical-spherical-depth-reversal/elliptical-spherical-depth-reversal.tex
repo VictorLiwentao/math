@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Spherical depth can increase away from an elliptical center}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy (2025), Problem 28}, asks whether $S(x)=\PP((X-x)\cdot(Y-x)\le0)$ is nonincreasing on each ray from an elliptical center, for independent identically distributed endpoints. \href{https://doi.org/10.1007/s11222-023-10216-4}{Geenens, Nieto-Reyes and Francisci (2023)} give counterexamples for lens depth under central symmetry. Our model is elliptically symmetric and the event concerns the diameter disk.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Spherical depth can increase away from an elliptical center}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}For spherical depth, a point is tested for membership in the ball having two independent observations as its diameter. We construct a positive analytic, elliptically symmetric planar density whose depth increases between two points on the same ray from its center. Under rotational symmetry the depth is nonincreasing along every ray in dimension at least two, even for laws with atoms.\end{abstract}
+
+\paragraph{Question.} Nagy (2025), Problem 28~\cite{r1}, asks whether $S(x)=\PP((X-x)\cdot(Y-x)\le0)$ is nonincreasing on each ray from an elliptical center, for independent identically distributed endpoints. Geenens, Nieto-Reyes and Francisci (2023)~\cite{r2} give counterexamples for lens depth under central symmetry. Our model is elliptically symmetric and the event concerns the diameter disk.
+
+\paragraph{The symmetry seen by a diameter disk.} A nonsingular linear change of coordinates preserves central symmetry and turns a spherical density into an elliptical one. It can change whether an angle is obtuse and hence whether its vertex lies in a given diameter disk. This makes the distinction between rotational and elliptical symmetry relevant even along a single ray.
+
 \begin{theorem}Some positive real-analytic elliptically symmetric planar density centered at zero satisfies $S(2x)>S(x)$ for a nonzero $x$.\end{theorem}
 \begin{proof}
 Let $a=10^{-4}$, $U=\cos\Theta$ for $\Theta$ uniform on $[0,2\pi]$, and let $R$ independently equal $a$ or $1$ with equal probability. First place the endpoints on the line with horizontal coordinates distributed as $RU$. At $x=(a,a)$ and $2x$ no two inner endpoints cover the query, since both horizontal differences have the same sign. At $x$ two outer endpoints must straddle $a$ horizontally, of probability at most $1/2$. With one inner endpoint $aU$ and one outer endpoint $V$ (an independent copy of $U$), coverage at $x$ requires
@@ -37,5 +60,14 @@ Assume $c\ge r$ by exchangeability. The display is
 $t^2(c^{2-d}+r^{2-d})+(c^2-r^2)(r^{2-d}-c^{2-d})>0$.
 For $0<t<|c-r|$ one ball covers surely and the other never does. Both miss for $t>c+r$. At the positive joining points the same values follow by continuity of cap probabilities. When a length vanishes, the ball with center zero has a nonincreasing indicator and a point drawn at a positive radius has zero chance of hitting a fixed query. If both vanish, coverage is the indicator of $t=0$. At zero the closed-ball convention can only increase the limiting probability (including the case $c=r$). Averaging proves the assertion.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SphericalDepthMonotonicity.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+A \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/EllipticalDepthReversal.lean}{positive analytic elliptical counterexample} and radial monotonicity of diameter-ball depth for every spherically symmetric probability law in every dimension d $\ge$ 2. The counterexample uses an explicit analytic radial approximation. The spherical theorem averages over the Euclidean unit ball and includes the origin, atoms at the origin, zero-radius endpoint balls, and positive-radius tangencies.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/SphericalDepthMonotonicity.lean#L546}{\texttt{spherically\_nonincreasing}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/SphericalDepthMonotonicity.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/elliptical-spherical-depth-monotonicity/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{2}
+\bibitem{r1} Stanislav Nagy. GeMS Project: Some Open Problems. \emph{Updated problem list} (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\bibitem{r2} Gery Geenens, Alicia Nieto-Reyes and Giacomo Francisci. Statistical depth in abstract metric spaces. \emph{Statistics and Computing} 33 (2023). \href{https://doi.org/10.1007/s11222-023-10216-4}{doi:\nolinkurl{10.1007/s11222-023-10216-4}}.
+\end{thebibliography}
 \end{document}

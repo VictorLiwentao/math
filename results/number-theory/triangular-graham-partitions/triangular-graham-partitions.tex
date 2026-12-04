@@ -1,15 +1,37 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.85in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \title{Triangular Graham partitions beyond the last exception}
-\author{Wentao Li}\date{Research draft, November 2026}
+\author{Wentao Li}\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Triangular Graham partitions beyond the last exception}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}Every integer $n\ge645$ is a sum of triangular numbers $T_k=k(k+1)/2$ for which the reciprocals of the indices sum to one. The value 644 has no such partition. This proves Conjecture 1 of Byungchan Kim. Recursively splitting eight marked indices gives overlapping intervals of admissible weights and a construction with $O(\log n)$ indices. The number of admissible partitions at weight $n$ is $\exp(\Theta(n^{1/3}))$.
 \end{abstract}
 Call a finite multiset of positive indices a partition of weight $\sum T_k$ and reciprocal mass $\sum 1/k$. Indices may repeat, as in Kim's definition \cite{kim}. Write $G_t(n)$ for the number of such multisets of weight $n$ and mass one. The 2026 proof of Erd\H{o}s Problem 283 already gives existence above an unspecified threshold, even for distinct indices and prescribed positive rational mass \cite{price}. The assertions below give Kim's exact threshold with repetitions, short witnesses, and a growth estimate.
+
+\paragraph{How the finite and infinite steps fit together.} An exact integer recurrence establishes a starting interval and checks the last excluded weight. The splitting operation then propagates an entire interval, with an invariant guaranteeing overlap at every scale. This second step is what makes the cutoff a statement about every larger integer.
+
 \begin{theorem}The largest $n$ with $G_t(n)=0$ is $644$. For every $n\ge645$ a witness with $O(\log(2+n))$ indices can be constructed in polynomial time in the bit length of $n$.
 \end{theorem}
 \section*{Extending a finite interval}
@@ -47,10 +69,17 @@ The counting argument extends to every polynomial covered by the prior existence
 
 For the count, apply Martin at mass $\alpha/2$ as in the triangular proof. If the cutoff is $L$, fix once and for all an integer $h>L$ and apply Martin at mass $h\alpha/2$, multiplying every resulting denominator by $h$. The selectable sets now have $\gg X$ indices bounded by $hX$. The same split at ratio two gives distinct multisets of total $f$-weight at most $C X^{d+1}$. Choose $X$ of order $n^{1/(d+1)}$ so that this is at most $n/2$. At their common weight append a fixed correction of mass $\alpha/2$ using \cite{price}. For the upper bound $f(k)\ge c k^d$ on the allowed indices, so the logarithm of the unconstrained product is at most $C't^{-1/d}\sum_{j\ge1}j^{-1-1/d}$. Choose $t=n^{-d/(d+1)}$. All constants can depend on the cutoff.\end{proof}
 
-Kim's concluding discussion also asks about growth. The theorem determines its stretched-exponential order. A leading constant for $\log G_t(n)$ is a finer question. A search found no earlier proof of Kim's Conjecture 1. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/TriangularGrahamCutoff.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+Kim's concluding discussion also asks about growth. The theorem determines its stretched-exponential order. A leading constant for $\log G_t(n)$ is a finer question. A search found no earlier proof of Kim's Conjecture 1. Independent mathematical review and priority confirmation are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\section*{Formal verification}
+The largest integer with no triangular Graham partition is exactly 644. Every n$\ge$645 admits positive indices whose triangular weights sum to n and whose reciprocals sum to one, with at most 7409+12$\lfloor$$\log_2$ n$\rfloor$ indices. Polynomial bit-complexity, the stretched-exponential asymptotics of the number of partitions, and the general polynomial-weight theorem remain outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/TriangularGrahamCutoff.lean#L523}{\texttt{last\_exception}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/TriangularGrahamCutoff.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/triangular-graham-partitions/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{2}
 \bibitem{kim} B. Kim. \href{https://hrj.episciences.org/7434}{A reinforcement learning based algorithm to find a triangular Graham partition}. Hardy--Ramanujan J. 43 (2020), 91--98. Submitted in 2020, accepted in 2021. \href{https://github.com/math-bkim/tri_GP_finder/blob/master/Tri_GP_Table.csv}{Author's witness table}.
 \bibitem{martin} G. Martin. \href{https://arxiv.org/abs/math/9804045}{Dense Egyptian fractions}. Trans. Amer. Math. Soc. 351 (1999), 3641--3657.
 \bibitem{price} GPT-5.5 Pro and L. Price. \href{https://github.com/Shashi456/erdos-formalizations/tree/286f856aa3fc08957b80950fd18a45aab8d045ea/Erdos/P283}{Polynomial Egyptian sums, written proof and formalization}, May 2026. See also \href{https://www.erdosproblems.com/283}{Erd\H{o}s Problem 283}.
-\end{thebibliography}\end{document}
+\end{thebibliography}
+\end{document}

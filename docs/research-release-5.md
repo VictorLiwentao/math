@@ -1,5 +1,7 @@
 # Research release · Papers 36–45
 
+The [December 4 manuscript index](manuscripts-above-70.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
+
 Wentao Li · December 2026
 
 Ten manuscripts in descending order of catalogue score, with ties ordered alphabetically by title. Five have a main theorem in Lean. Five have supporting results in Lean. The December 4 revision adds bibliographies and identifies where each proof uses earlier work. The PDFs in the table open the revised manuscripts.

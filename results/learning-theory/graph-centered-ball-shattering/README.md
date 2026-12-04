@@ -6,7 +6,7 @@ In fixed intrinsic dimension four, a smooth graph can carry n points strictly sh
 
 [Proof (PDF)](graph-centered-ball-shattering.pdf) · [LaTeX](graph-centered-ball-shattering.tex) · [Cite](citation.bib)
 
-Original question, Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller and Stephan Wojtowytsch (2026), Section 3.5, question following Theorem 3.12. [Source](https://arxiv.org/abs/2611.13337)
+Original question, Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch (2026), Section 3.5, question following Theorem 3.12. [Source](https://arxiv.org/abs/2611.13337)
 
 The codimension grows with n. The metric is the ordinary ambient Euclidean distance. [Exact finite check](verify.py)
 

@@ -1,13 +1,34 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Om}{\Omega}\newcommand{\one}{\mathbf1}
 \title{Formal positivity for normalized Jack differences under majorization}
 \author{Wentao Li\\\small Research draft prepared with assistance from OpenAI Codex}
-\date{December 3, 2026}
-\begin{document}\maketitle
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{microtype}
+\usepackage{lmodern}
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Formal positivity of normalized Jack differences}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 For every fixed nonnegative vector, the difference of the normalized Jack polynomials of two partitions of the same weight ordered by dominance is a quotient of polynomials in the Jack parameter with nonnegative real coefficients. The proof establishes a strictness criterion for numerical Jack majorization, including the faces of the orthant, and uses univariate coefficient positivity. By an existing reduction this proves both the CGS and the KT formal-positivity conjectures of Chen and Sahi, in the formulations of Chen, Khare and Sahi.
 \end{abstract}
@@ -16,6 +37,9 @@ Write $\Om_\lambda^n(x;\tau)=P_\lambda(x;\tau)/P_\lambda(1^n;\tau)$ for the moni
 \[
  K=\{p/q:p,q\in\mathbb R_{\ge0}[\tau],\ q\ne0\}.
 \]
+
+\paragraph{Which variable the certificate concerns.} Fix a vector in the nonnegative orthant and retain the Jack parameter as an indeterminate. The claimed certificate is a quotient of two polynomials in that one parameter, both with nonnegative real coefficients. Their coefficients may depend on the vector. Controlling zeros on boundary faces is essential because numerical nonnegativity alone need not produce such a quotient. Sra~\cite{sra} studies related majorization inequalities for normalized Jack and Macdonald polynomials.
+
 \begin{theorem}\label{th}
 For arbitrary partitions of length at most $n$,
 \begin{align*}
@@ -70,6 +94,11 @@ Choose relatively prime real numerator and denominator. Both have constant sign 
 uniformly in $0\le k\le N$. This follows by expanding the fixed falling factorials. The segment minimum of $H$ is positive, so all coefficients are positive for large $N$. Apply a common sufficiently large power of $(1+\tau)$ to numerator and denominator and restore the monomial factors. The resulting fraction lies in $K$.
 \end{proof}
 Apply the lemma to each nonzero difference. The identically zero case uses $0/1$. The reduction already cited completes Theorem~\ref{th}. The proof gives pointwise formal positivity in the parameter. Uniform representations in a cone of symmetric polynomials in $x$ have different quantifiers.
+
+\section*{Verification}
+The results above are written proofs. This manuscript has no accompanying Lean theorem. The accompanying \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/results/algebraic-combinatorics/jack-formal-positivity/verify.py}{Python script} checks finite instances.
+Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \bibitem{CS} H. Chen and S. Sahi, \emph{Interpolation polynomials, binomial coefficients, and symmetric function inequalities}, Conjecture 1, \href{https://arxiv.org/abs/2403.02490v1}{original 2024 version}; \href{https://arxiv.org/abs/2403.02490v6}{2026 revision}.
 \bibitem{CKS} H. Chen, A. Khare and S. Sahi, \emph{Majorization via positivity of Jack and Macdonald polynomial differences}, Conjectures 1--2 and Theorem 3.4, \href{https://arxiv.org/abs/2509.19649}{arXiv:2509.19649} (2025).

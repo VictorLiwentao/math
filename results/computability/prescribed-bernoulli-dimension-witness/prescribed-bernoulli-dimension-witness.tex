@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -13,14 +13,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A prescribed Bernoulli random witnesses every admissible distance}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A prescribed Bernoulli random witnesses every admissible distance}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 Goh, Miller, Soskova and Westrick asked whether an arbitrarily prescribed Bernoulli random sequence can witness every admissible distance from a sequence of lower effective dimension to its nearest sequence of the given higher dimension. We give an affirmative answer to Question 5.3(1). A binary joint distribution fixes the required distance. Its source frequency and conditional entropy give two complementary ways to exclude every closer competitor.
 \end{abstract}
 \section{Statement}
 Let $H$ be binary entropy in bits and use its inverse on $[0,1/2]$. Let $A_t$ be the sequences of effective Hausdorff dimension $t$, where $\dim X=\liminf_n K(X\restriction n)/n$ and $K$ is prefix complexity. Write $d(X,Y)$ for the upper asymptotic density of disagreements, and $d(X,A)$ for the infimum of such distances.
+
+\paragraph{Why prescribing the target is stronger.} The Bernoulli-random sequence is supplied before constructing a sequence of lower effective dimension. Blockwise joint counts prescribe their distance. A separate complexity lower bound is needed to ensure that no sequence of the target dimension lies closer than the prescribed one.
+
 \begin{theorem}
 Let $0\le s\le t\le1$, $p=H^{-1}(t)$, and let $Y$ be any Bernoulli $p$-Martin-L\"of random sequence. For every
 \[
@@ -68,7 +88,15 @@ Otherwise choose by continuity $q\in[q_0,q_1]$ where $H(V\mid U)=t-s$. Then $I(U
 
 With both marginal biases $q,p$ fixed, conditional entropy is strictly concave in the disagreement on the nondegenerate feasible interval and is uniquely maximized by independent coordinates at $e_*=p+q-2pq\ge p>d$. It follows that at a feasible $e<d$ the conditional entropy is strictly below its value $t-s$ at $d$. Finally, given $X\restriction n$, two integer off-diagonal counts and the index in the resulting conditional type suffice to describe $Z\restriction n$. Along the chosen subsequence this bounds its complexity rate by $s+H(Z\mid X)<t$, a contradiction. In both cases $Y$ itself has dimension $t$ and lies at the required distance, completing the proof.
 
-\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, \href{https://arxiv.org/abs/2307.11690}{Redundancy of information: lowering dimension}, Question 5.3(1), Theorems 1.4 and 6.2 (2023 preprint; \href{https://doi.org/10.1016/j.jcss.2025.103732}{journal version}). The method of types and type-covering arguments are classical in rate--distortion theory. Question 5.3(2), which prescribes a codeword on the other side, is separate.
+\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, Redundancy of information: lowering dimension~\cite{r1}, Question 5.3(1), Theorems 1.4 and 6.2 (2023 preprint; journal version). The method of types and type-covering arguments are classical in rate--distortion theory. Question 5.3(2), which prescribes a codeword on the other side, is separate.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/BernoulliTypePath.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+Proves the conditional lower bound in the manuscript's block construction. For arbitrary fixed side data, every stage may offer any nonempty finite list of distinct equal-length binary words. One infinite binary sequence simultaneously avoids all sufficiently short descriptions of every endpoint prefix. Given a sequence of prescribed binary blocks, feasible integer joint counts, and explicit capacity bounds, constructs a single infinite input sequence that satisfies every joint table, belongs blockwise to deterministically constructed small codebooks, and has simultaneous conditional description-length lower bounds. The main distance and dimension conclusions still require finding rate-optimal counts and capacities, deriving the unconditional prefix-complexity rate using both coordinates, Bernoulli-random block estimates, and ruling out closer sequences.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/BernoulliTypePath.lean#L684}{\texttt{prescribed\_type\_path}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/BernoulliTypePath.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/prescribed-bernoulli-dimension-witness-type-path/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{1}
+\bibitem{r1} Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick. Redundancy of information: Lowering effective dimension. \emph{Journal of Computer and System Sciences} 157 (2026), 103732. \href{https://arxiv.org/abs/2307.11690}{arXiv:2307.11690}; \href{https://doi.org/10.1016/j.jcss.2025.103732}{doi:\nolinkurl{10.1016/j.jcss.2025.103732}}.
+\end{thebibliography}
 \end{document}

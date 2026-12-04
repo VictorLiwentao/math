@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -8,8 +8,26 @@
 \newcommand{\N}{\mathbb N}
 \title{Eleven fixed graph counts with NP-complete realizability}
 \author{Wentao Li}
-\date{Research draft, November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Eleven fixed graph counts with NP-complete realizability}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,6 +36,8 @@ For an explicit family of eleven connected, simple, uncoloured graphs, it is NP-
 
 \section{The decision problem}
 Write $\N=\{0,1,\ldots\}$ and $\Hom(F,G)$ for the number of vertex maps taking edges of $F$ to edges of $G$. All graphs below are finite, undirected, simple and uncoloured. Given pairs $(F_i,h_i)$ from a fixed family of allowed patterns and integers in binary, the witness is any graph $G$ with $\Hom(F_i,G)=h_i$ for every $i$. Each pattern may be omitted, or specified more than once. The latter specifications must agree.
+
+\paragraph{Why a short certificate is needed.} The requested pattern counts are written in binary. A realizing graph can consequently be too large to use as an NP certificate. A table of multiplicities replaces the graph, and both the sizes of its entries and the cost of checking the counts must be measured in the bit length of the instance.
 
 \begin{theorem}\label{main}
 There exists an explicit family of eleven connected patterns, each of order at most 84, for which homomorphism-count reconstructibility is NP-complete. Hardness holds even when all eleven patterns are always specified.
@@ -100,9 +120,14 @@ Each chain has a path decomposition with its 14-vertex blocks as bags in sequenc
 \end{proof}
 
 \paragraph{Priority and scope.}
-The binary NP-completeness question is explicitly posed in the conclusion of \cite{bh}. We use their quadratic-hardness strategy. The exact realization lemma and its certificate supply an upper bound on all inputs to this fixed family, including partial specifications. For unary counts, \cite[Remark 16]{g} lists NP-completeness for some class as open, while the stated Theorem 13 of \cite{bh} already asserts bounded-treewidth hardness with fixed target counts. Combined with the unary witness bound, the latter statement implies the broad existential unary classification. Theorem~\ref{unary} gives a direct connected, bounded-pathwidth construction. We make no separate priority claim for the broad unary classification. A literature search found no earlier binary NP-completeness result for an explicit fixed family. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/HomCountsAtDepth29.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+The binary NP-completeness question is explicitly posed in the conclusion of \cite{bh}. We use their quadratic-hardness strategy. The exact realization lemma and its certificate supply an upper bound on all inputs to this fixed family, including partial specifications. For unary counts, \cite[Remark 16]{g} lists NP-completeness for some class as open, while the stated Theorem 13 of \cite{bh} already asserts bounded-treewidth hardness with fixed target counts. Combined with the unary witness bound, the latter statement implies the broad existential unary classification. Theorem~\ref{unary} gives a direct connected, bounded-pathwidth construction. We make no separate priority claim for the broad unary classification. A literature search found no earlier binary NP-completeness result for an explicit fixed family. Independent mathematical review and priority confirmation are pending.
 
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\section*{Formal verification}
+For the manuscript's eleven concrete uncoloured patterns, a finite graph realizes the prescribed quadratic input if and only if there are natural numbers x and y satisfying $ax^2+by=c$. Every projection of the family has an exact finite-table characterization and a certificate with at most $k(\lfloor\log_2(M+1)\rfloor+1)$ rows, every multiplicity and coordinate at most M. The patterns are connected and have at most 84 vertices. The original package proves the exact count-vector spectrum, bounded certificates, and the quadratic-equation reduction for the eleven fixed patterns. The companion proves that every realizable projected vector has a connected finite host of treedepth at most 29. The full machine-model NP-completeness classification and the separate unary bounded-pathwidth construction remain outside these packages. \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/FixedHomomorphismCounts.lean}{Earlier count-vector and certificate proof}.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/HomCountsAtDepth29.lean#L830}{\texttt{connected\_depth29}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/HomCountsAtDepth29.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/fixed-homomorphism-reconstruction-connected-hosts/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{bh} J. B\"oker, L. H\"artel, N. Runde, T. Seppelt and C. Standke.

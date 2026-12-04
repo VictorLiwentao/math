@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=18mm,top=18mm,bottom=17mm]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=26mm,bottom=26mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,17 +25,31 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A unique Tukey median outside the sample}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 Fifteen points in four dimensions can have a unique halfspace median of depth $5/15$ that is distinct from every observation. This occurs on an open set of samples of positive Gaussian probability. An exact finite certificate records the geometry of the construction, and the phenomenon extends to all even dimensions at least four.
 \end{abstract}
 
 A nonsingleton median region could contain points outside the sample while retaining an observed maximizer. Here the maximizer itself is unique. Openness is what turns a specially constructed sample into a positive-probability event for independent Gaussian data.
 
+\paragraph{From a finite example to positive probability.} An exact point configuration alone can have probability zero under a continuous sampling law. To obtain the probabilistic conclusion the relevant incidence and separation inequalities must persist on an open set of samples. The certificate and the stability argument serve these two distinct steps.
 
-\section{Question} \href{https://arxiv.org/abs/2209.11445}{Pokorn\'y, Laketa and Nagy, \emph{Another Look at Halfspace Depth} (2022), Section~3}, ask what can happen in higher dimensions when the sample halfspace median is unique. Their Example 3 has an entire segment of maximizers. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy, GeMS Problem 24}, also asks about sampling from a distribution with a density. We exhibit an open set violating the data-point conclusion with $n>d+2$. This also disproves the conjecture in Problem 24 that a lower-dimensional median equals the convex hull of its sampled members: here the median has no sampled members.
+\section{Question} Pokorn\'y, Laketa and Nagy, \emph{Another Look at Halfspace Depth} (2022), Section~3~\cite{r1}, ask what can happen in higher dimensions when the sample halfspace median is unique. Their Example 3 has an entire segment of maximizers. Nagy, GeMS Problem 24~\cite{r2}, also asks about sampling from a distribution with a density. We exhibit an open set violating the data-point conclusion with $n>d+2$. This also disproves the conjecture in Problem 24 that a lower-dimensional median equals the convex hull of its sampled members: here the median has no sampled members.
 \begin{theorem}There is a nonempty open set of ordered samples of fifteen points in $\RR^4$ whose maximum empirical Tukey depth is $5/15$ and whose only maximizer is outside the sample. This event has positive probability for an independent standard Gaussian sample, including when restricted to general position.\end{theorem}
 \begin{proof}Write $\RR^4=E\oplus F$ with two coordinate planes. Take the vertices $v_0=(1,0)$, $v_1=(0,1)$, $v_2=(-1,-1)$ of a centered triangle. Use three points $A_i=(v_i,0)$, three $B_j=(0,v_j)$, and nine $G_{ij}=(v_i,v_j)$. We will perturb all fifteen points independently. Near this reference configuration the two affine triangle planes have a unique intersection $x$ depending continuously on the sample: the four edge directions of the two triangles form a basis. The barycentric coordinates of $x$ in both triangles remain strictly positive. The point $x$ stays away from all observations.
 
@@ -55,4 +69,8 @@ The short statement writes empirical depth as the minimum count in a closed half
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L64}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/EvenDimensionalTukeyMedians.lean#L714}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/unique-tukey-median-off-sample-even/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{2}
+\bibitem{r1} Dušan Pokorný, Petra Laketa and Stanislav Nagy. Another look at halfspace depth: flag halfspaces with applications. \emph{Journal of Nonparametric Statistics} 36 (2024), 165--181. \href{https://arxiv.org/abs/2209.11445}{arXiv:2209.11445}; \href{https://doi.org/10.1080/10485252.2023.2236721}{doi:\nolinkurl{10.1080/10485252.2023.2236721}}.
+\bibitem{r2} Stanislav Nagy. GeMS Project: Some Open Problems. \emph{Updated problem list} (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\end{thebibliography}
 \end{document}

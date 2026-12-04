@@ -1,16 +1,38 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
-\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
-\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{r1}}
+\newcommand{\gemsnew}{2025 GeMS update~\cite{r2}}
 \title{When can a sample detect a nonunique minimizing halfspace?}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={When can a sample detect a nonunique minimizing halfspace?}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}There is no pointwise consistent binary test for uniqueness of the minimizing halfspace at a fixed point over all positive continuous planar densities. Both answers occur densely in a function-space model. On the subclass with real-analytic directional halfspace probabilities, a single consistent test works without knowing a curvature or separation constant.\end{abstract}
 
-\paragraph{Question.} Problem 7 of \gems{} asks whether a sample detects a rough point on a Tukey contour, using the unique-minimizer criterion of Problem 6. We consider an off-median point and tests whose probability of giving the correct binary answer tends to one for each fixed distribution. No uniformity over distributions is required.
+\paragraph{Question.} Problem~7 in both editions of the GeMS list~\cite{r1,r2} asks whether a sample detects a rough point on a Tukey contour, using the unique-minimizer criterion of Problem 6. We consider an off-median point and tests whose probability of giving the correct binary answer tends to one for each fixed distribution. No uniformity over distributions is required.
+
+\paragraph{Why finite samples can hide a tie.} A tie among minimizing halfplanes is a property of the whole directional probability function. A small change in density can break a tie while producing very little change in the law of a fixed sample. The impossibility argument must handle this for one candidate testing procedure across arbitrarily large sample sizes.
+
 \begin{theorem}Such a test does not exist on the class of strictly positive continuous planar densities, even with Gaussian tails.\end{theorem}
 \begin{proof}
 At zero let $\theta$ index the unit normal of the halfplane with angular sector $[\theta-\pi/2,\theta+\pi/2]$. Every sufficiently small $C^1$ function $g$ on the circle with $g(\theta+\pi)=-g(\theta)$ can be realized so this halfplane has probability $1/2+g(\theta)$. Indeed take angular density $1/(2\pi)+g'(s-\pi/2)/2$. The derivative of its semicircle integral is $g'(\theta)$ and antipodal sums fix the integration constant. Realize this as a positive continuous planar density by adding to the standard normal a term $b(r)g'(s-\pi/2)/2$, with $b$ smooth supported in an annulus and $\int rb(r)\,dr=1$. Small $C^1$ norm ensures positivity. The map from $g$ to the law is continuous in total variation.
@@ -19,5 +41,15 @@ Functions with a unique minimum are dense: if a minimum occurs at $\theta_*$, ad
 For any proposed test the probability of answering affirmatively at sample size $n$ is continuous in $g$, by the product total-variation bound $n\|P-Q\|_{\rm TV}$. This holds also with randomized tests. Pointwise consistency would make the indicator of uniqueness a pointwise limit of continuous real functions. A Baire-one real function on an open subset of a Banach space has a dense set of continuity points, whereas our indicator has none. This is a contradiction.
 \end{proof}
 \paragraph{An attainable regime.} Suppose the directional halfplane mass $m(\theta)$ at the point is real analytic. Let $\widehat m_n$ be its empirical counterpart. Take all directions with empirical mass within $n^{-1/4}$ of its empirical infimum and answer affirmatively if their circular diameter is at most $1/\log(n+2)$. The uniform empirical error is $o_{\Prb}(n^{-1/4})$ by the VC bound for halfplanes. On the event of error at most $n^{-1/4}/2$, the approximate set contains all true minimizers and lies within the population sublevel set at height $2n^{-1/4}$ above the minimum. If there are two separated minimizers the test eventually distinguishes them. At a unique analytic minimum, Taylor expansion and compactness give $m(\theta)-\min m\ge c\,\mathrm{dist}(\theta,\theta_*)^k$ for some finite positive integer $k$ and $c>0$. The approximate set's diameter is then $O(n^{-1/(4k)})$, below the test threshold eventually. A constant $m$ has all directions minimizing and is also classified correctly. The analytic condition is on the directional probability at the specified point.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/TestingTukeyContourSmoothness.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal verification}
+No measurable randomized test based on n i.i.d. observations can consistently distinguish unique from nonunique minimizing halfplanes at an off-median point, even for positive continuous planar densities with Gaussian tails. The separate affirmative regime on the subclass with analytic directional halfplane probabilities is outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/TestingTukeyContourSmoothness.lean#L608}{\texttt{no\_iid\_test}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/TestingTukeyContourSmoothness.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/testing-tukey-contour-smoothness/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{2}
+\bibitem{r1} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{r2} Stanislav Nagy. GeMS Project: Some Open Problems. \emph{Updated problem list} (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\end{thebibliography}
 \end{document}

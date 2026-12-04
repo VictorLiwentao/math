@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,13 +25,28 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Microscopic weightings on arbitrary compact Euclidean sets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
-\begin{document}\maketitle
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 Let $K$ be a nonempty compact subset of $\mathbb R^d$. Transport the weighting of $tK$ back to $K$ before sending $t$ to zero. The manuscript gives a limit in $H^{-(d+1)/2}$ with norm error $O_K(t)$ and characterizes it by maximization of the completed signed distance energy. The limiting distribution need not be a measure.
 \end{abstract}
 
 Roff and Willerton use the dilation isometry explicitly for the three-ball in Section~6.3. We make it part of the formulation for every compact set. Thus a test function probes the same points of $K$ at each scale. In these coordinates a limiting weighting can retain information about where mass is distributed on $K$.
+
+\paragraph{Putting weightings in a common space.} The weighting on $tK$ lives on a different set for every positive $t$. Pulling it back to $K$ makes a norm limit meaningful. Separating total mass from mass-zero variations then turns convergence of the weightings into stability of a quadratic variational problem.
 
 \section{Problem} Roff and Willerton develop a theory of microscopic weightings for finite metrics and work out the distribution on a three-ball. Their Section 6 asks how the construction extends to compact Euclidean sets. We use fixed support coordinates: a weighting of the scaled copy $tK$ is transported back by $tx\mapsto x$. This is the convention in their three-ball calculation and is necessary for comparing distributions on $K$.
 \begin{theorem}
@@ -63,16 +78,20 @@ Consequently $w_t\to\delta_a+v_0$ with the claimed rate. For a finite atomic sig
 \]
 The right side extends continuously to the whole affine space. Its deficit from its maximum equals $A_0(v-v_0,v-v_0)$ by the limiting equation. Density and coercivity yield the claimed uniqueness and convergence of maximizing sequences. The same proof gives $|tK|=1+tM(K)+O_K(t^2)$, with $M(K)$ the supremum of signed atomic distance energy. Finite signed Borel measures supported on $K$ can be approximated in energy by atomic masses by weak approximation at bounded total variation, so the supremum agrees with the usual one.
 \paragraph{Sources and conventions.}
-\href{https://arxiv.org/abs/2607.05349}{Roff and Willerton, Section 6.2--6.3, Definition 6.8 and Proposition 6.10 (2026)};
-\href{https://arxiv.org/abs/1308.5407}{Mark Meckes, \emph{Magnitude, diversity, capacities, and dimensions of metric spaces}, Fourier and weighting-space description};
-\href{https://arxiv.org/abs/2610.13958}{Pendyala, Theorem 3.1, scalar first variation};
-\href{https://jmlr.org/papers/v24/22-1153.html}{finite-data flat limits of Gaussian process regression, related interpolation theory}. The untransported physical supports shrink to the origin; the theorem concerns the distributions on the original compact set, which retain its geometry.
+Roff and Willerton, Section 6.2--6.3, Definition 6.8 and Proposition 6.10 (2026)~\cite{r1};
+Mark Meckes, \emph{Magnitude, diversity, capacities, and dimensions of metric spaces}, Fourier and weighting-space description~\cite{r2};
+Pendyala, Theorem 3.1, scalar first variation~\cite{r3};
+finite-data flat limits of Gaussian process regression, related interpolation theory~\cite{r4}. The untransported physical supports shrink to the origin; the theorem concerns the distributions on the original compact set, which retain its geometry.
 
 \section*{Formal correspondence}
 Lean checks the subtraction of the Euler equations. If the coercivity constant is $c>0$, the bilinear error at the limiting solution $v_0$ is bounded by $\eta\|v_0\|\|h\|$, and the load error by $\varepsilon\|h\|$, then $\|v_t-v_0\|\le(\eta\|v_0\|+\varepsilon)/c$. This estimate applies once existence and the bounds on the forms have been established. The compact-support Fourier bounds, existence of the limiting solution, and normalization by $m_t$ are in the written proof.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/MicroscopicStabilityClaim.lean#L13}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/MicroscopicWeightingStability.lean#L9}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/microscopic-weighting-coercive-stability/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Emily Roff and Simon Willerton. \emph{The microscopic weighting on a metric space}. arXiv:2607.05349v2 (2026), Definition~6.8 and Proposition~6.10. \href{https://arxiv.org/abs/2607.05349v2}{Original text}.
+\begin{thebibliography}{4}
+\bibitem{r1} Emily Roff and Simon Willerton. The microscopic weighting on a metric space. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2607.05349}{arXiv:2607.05349}; \href{https://arxiv.org/abs/2607.05349v2}{arXiv:2607.05349v2}.
+\bibitem{r2} Mark W. Meckes. Magnitude, Diversity, Capacities, and Dimensions of Metric Spaces. \emph{Potential Analysis} 42 (2014), 549--572. \href{https://arxiv.org/abs/1308.5407}{arXiv:1308.5407}; \href{https://doi.org/10.1007/s11118-014-9444-3}{doi:\nolinkurl{10.1007/s11118-014-9444-3}}.
+\bibitem{r3} Venkata Siddharth Pendyala. Thirteen Results in Magnitude Theory. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.13958}{arXiv:2610.13958}.
+\bibitem{r4} Toni Karvonen and Chris J. Oates. Maximum likelihood estimation in Gaussian process regression is ill-posed. \emph{Journal of Machine Learning Research} 24 (2023), 1--47. \href{https://jmlr.org/papers/v24/22-1153.html}{Source}.
+\end{thebibliography}
 \end{document}

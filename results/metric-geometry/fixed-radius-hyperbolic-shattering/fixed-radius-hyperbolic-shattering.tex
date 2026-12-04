@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,13 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp shattering rate for fixed-radius hyperbolic disks}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 Let $V(R)$ be the largest achievable shattering dimension of radius-$R$ disks, taking the supremum over complete hyperbolic surfaces. We bound $V(R)$ above and below by constant multiples of $1+R$. The formal results cover the upper bound under a uniform displacement hypothesis and the cylinder and plane estimates.
 \end{abstract}
-\paragraph{Question.} \href{https://arxiv.org/abs/2611.13337v1}{Do, Bhusal, Miller, Merkurjev and Wojtowytsch (2026), Section 3.4}, ask how large the VC dimension of balls of a fixed large radius in a constant-curvature quotient can be. The \href{https://github.com/VictorLiwentao/solved-problems/tree/bd4dd58/results/metric-geometry/hyperbolic-quotient-ball-capacity}{earlier surface construction} uses a radius depending on each incidence graph. Here the radius is specified in advance, and we give matching uniform bounds.
+\paragraph{Question.} Do, Bhusal, Miller, Merkurjev and Wojtowytsch (2026), Section 3.4~\cite{r1}, ask how large the VC dimension of balls of a fixed large radius in a constant-curvature quotient can be. The \href{https://github.com/VictorLiwentao/solved-problems/tree/bd4dd58/results/metric-geometry/hyperbolic-quotient-ball-capacity}{earlier surface construction} uses a radius depending on each incidence graph. Here the radius is specified in advance, and we give matching uniform bounds.
+
+\paragraph{Why the radius is prescribed.} A different radius for every shattering witness gives no rate as a function of radius. Here the lower construction has to fit inside the prescribed distance budget. Conversely, the upper bound has to hold uniformly over surfaces, including ones whose injectivity radii are very small.
+
 \begin{theorem}For $R>0$ let $V(R)$ be the supremum over complete hyperbolic surfaces of curvature $-1$ without boundary of the VC dimension of radius-$R$ balls. There are universal constants $c,C>0$ such that
 $ c(1+R)\le V(R)\le C(1+R)$. The upper bound includes the class of all radii at most $R$. Closed orientable surfaces with injectivity radius uniformly bounded below suffice for the lower bound. Either open or closed balls may be used.
 \end{theorem}
@@ -39,7 +55,7 @@ $ c(1+R)\le V(R)\le C(1+R)$. The upper bound includes the class of all radii at 
 
 Choose a fixed surface Margulis threshold $\epsilon>0$ for injectivity radius. If there is a point $z$ of injectivity radius $\ge\epsilon$ within $3R+1$ of $a$, fix a lift of $z$. Choose lifts of the probes within $4R+1$ of that lift and of the witnessing centers within $5R+1$. For a lifted probe $p$, a deck translate $g p$ within $R$ of the center has $d(\tilde z,g\tilde z)\le10R+2$. The orbit of $\tilde z$ is $2\epsilon$-separated. Comparing disjoint radius-$\epsilon$ disks with the disk of radius $10R+2+\epsilon$, using area $2\pi(\cosh r-1)$, bounds the number of candidate transformations by $M\le C_0 e^{10R}$.
 
-Otherwise the connected ball $B(a,3R+1)$ lies in a single thin component. By the \href{https://people.dm.unipi.it/martelli/Geometric_topology.pdf}{hyperbolic thick--thin theorem}, its fundamental group maps to a cyclic subgroup of the deck group. Lift that component to the corresponding cyclic cover. Distances at threshold $R$ to the probes are tested correctly there: any short downstairs minimizing segment stays in the component and lifts consistently, and any short path upstairs projects. In a parabolic cylinder use the upper half-plane strip with horizontal coordinate in $[0,L)$; the distance formula minimizes the absolute horizontal displacement. In a hyperbolic cylinder use axial Fermi coordinates $(s,t)$ with $s$ taken modulo $L$. The distance satisfies $\cosh d=\cosh t_1\cosh t_2\cosh(s_1-s_2)-\sinh t_1\sinh t_2$. In either case only the three translates $-1,0,1$ need testing after choosing strip representatives. The trivial cover needs just one.
+Otherwise the connected ball $B(a,3R+1)$ lies in a single thin component. By the hyperbolic thick--thin theorem~\cite{r2}, its fundamental group maps to a cyclic subgroup of the deck group. Lift that component to the corresponding cyclic cover. Distances at threshold $R$ to the probes are tested correctly there: any short downstairs minimizing segment stays in the component and lifts consistently, and any short path upstairs projects. In a parabolic cylinder use the upper half-plane strip with horizontal coordinate in $[0,L)$; the distance formula minimizes the absolute horizontal displacement. In a hyperbolic cylinder use axial Fermi coordinates $(s,t)$ with $s$ taken modulo $L$. The distance satisfies $\cosh d=\cosh t_1\cosh t_2\cosh(s_1-s_2)-\sinh t_1\sinh t_2$. In either case only the three translates $-1,0,1$ need testing after choosing strip representatives. The trivial cover needs just one.
 
 In the hyperboloid model each candidate test is a linear inequality in the three center coordinates together with $\cosh r$. Thus on $m$ points the number of traces is at most $1+\sum_{i=0}^4\binom{mM}{i}$, increasing $M$ to at least three if necessary. For a finite trace perturb the last coordinate outward for closed tests or inward for open tests to avoid all equality hyperplanes. One extra trace allows for the empty set; upper bounds can enlarge the parameter domain. The chamber bound follows by successively adding hyperplanes. Hence $2^m\le 1+(1+mM)^4$, implying $m\le C(1+R)$ since $\log M=O(1+R)$ and $\log m=o(m)$. For a nonorientable surface, lift every probe to both points in the orientation double cover. A downstairs trace is read from a single upstairs ball by accepting a probe if either lift lies in that ball. With upstairs VC bound $v$, Sauer's lemma gives $2^m\le\sum_{j\le v}\binom{2m}j$, so $m=O(v)$.
 
@@ -55,4 +71,8 @@ For each positive lower bound on deck displacement, Lean bounds the number of sh
 
 \href{https://arxiv.org/abs/2611.13337v1}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L120}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FixedRadiusHyperbolicUpper.lean#L435}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/fixed-radius-hyperbolic-shattering/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{2}
+\bibitem{r1} Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.13337v1}{arXiv:2611.13337v1}; \href{https://arxiv.org/abs/2611.13337}{arXiv:2611.13337}.
+\bibitem{r2} Bruno Martelli. An Introduction to Geometric Topology. \emph{Version 4, University of Pisa} (2025). \href{https://people.dm.unipi.it/martelli/Geometric_topology.pdf}{Source}.
+\end{thebibliography}
 \end{document}

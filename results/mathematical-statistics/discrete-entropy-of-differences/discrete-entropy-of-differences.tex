@@ -25,17 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A sharp one-bit bound for differences of log-concave integers}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}\maketitle
 \begin{abstract}
 If $X$ and $X'$ are independent copies of a log-concave integer law on consecutive sites, the law of $X-X'$ majorizes the vector obtained by replacing each mass $p_i$ by two masses $p_i/2$. This single comparison bounds the increase in every R\'enyi entropy by $\log 2$, including Shannon entropy and the endpoint orders. The universal constant is optimal.
 \end{abstract}
 
-The logarithm is natural, so the additive constant $\log 2$ equals one bit. A split mass vector is the law of an independent fair bit appended to $X$. Comparing the largest partial sums to those of this vector yields all of the entropy inequalities from the same order relation. Consecutive support is part of the hypothesis and permits an infinite interval.
+The logarithm is natural, so the additive constant $\log 2$ equals one bit. A split mass vector is the law of an independent fair bit appended to $X$. Comparing the largest partial sums to those of this vector yields all of the entropy inequalities from the same order relation. Consecutive support is part of the hypothesis and permits an infinite interval. Splitting an atom of mass $p$ into two atoms of mass $p/2$ is exactly the operation that appending such a bit performs.
 
-\section{Question} For independent copies $X,X'$ of an integer-valued log-concave law, Han, Zhan, Zhou and Zhu ask whether $H(X-X')-H(X)\le\log2$. We prove a majorization that yields this inequality at every entropy order.
+\section{Question} For independent copies $X,X'$ of an integer-valued log-concave law, Han, Zhan, Zhou and Zhu~\cite{ref1} ask whether $H(X-X')-H(X)\le\log2$. We prove a majorization that yields this inequality at every entropy order.
 \begin{theorem}
 Let $p$ be a log-concave probability mass on a consecutive interval of integers (finite or infinite). The law of $D=X-X'$ majorizes the probability vector in which each $p_i/2$ occurs twice. Consequently $H_\alpha(D)\le H_\alpha(X)+\log2$ for every R\'enyi order $0\le\alpha\le\infty$, including Shannon entropy. The additive constant is sharp at every order.
 \end{theorem}
@@ -56,8 +68,8 @@ For a log-concave density on the line the same threshold experiment with a real 
 \]
 The right side is the mass of the $s$ highest-density units of length, by interval superlevel sets. Hence the difference density majorizes the density formed by placing half the decreasing rearrangement of $f$ on each half-line, using $f^\downarrow(|x|)/2$. Its entropy is $h_\alpha(X)+\log2$. One-sided exponential inputs attain equality for all orders, including $0<\alpha<1$. This also follows by tensorization for products of independent one-dimensional laws at every positive order. The arbitrary dependent higher-dimensional problem below order one is separate.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/2610.15716}{Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-B, equation (63), and VIII-A, crediting Jiange Li for proposing the discrete problem};
-\href{https://arxiv.org/abs/2510.09206}{Fu and Li, positive sums and monotone discrete min-entropy}. Han et al.\ give the geometric example and the continuous all-dimensional inequality for orders at least one. \href{https://arxiv.org/abs/2005.10930}{J. Melbourne and T. Tkocz (2020), Theorem 6.2 and equation (56)}, already gave an order-dependent bound for unrestricted log-concave masses, including one nat at Shannon order, sharp estimates at orders two and infinity, and the geometric sharpness limit. Melbourne and Palafox-Castillo treated monotone masses at orders at least two. The present proof uses the classical area interpretation of the monotone likelihood-ratio test.
+Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-B, equation (63), and VIII-A, crediting Jiange Li for proposing the discrete problem~\cite{ref1};
+Fu and Li, positive sums and monotone discrete min-entropy~\cite{ref3}. Han et al.\ give the geometric example and the continuous all-dimensional inequality for orders at least one. J. Melbourne and T. Tkocz (2020), Theorem 6.2 and equation (56)~\cite{ref2}, already gave an order-dependent bound for unrestricted log-concave masses, including one nat at Shannon order, sharp estimates at orders two and infinity, and the geometric sharpness limit. Melbourne and Palafox-Castillo treated monotone masses at orders at least two. The present proof uses the classical area interpretation of the monotone likelihood-ratio test.
 
 \section*{Formal correspondence}
 The order comparison is formulated on arbitrary finite subsets of $\{0,1\}\times\mathbb Z$. For every such set, some set of the same cardinality in $\mathbb Z$ captures at least its mass under the difference law. This formulation also handles infinite support without sorting an infinite vector. Separate packages apply the comparison to the entropy orders and give, at each order, a violation for every proposed constant below $\log 2$.
@@ -65,6 +77,7 @@ The order comparison is formulated on arbitrary finite subsets of $\{0,1\}\times
 \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L58}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/IntegerDifferenceMajorization.lean#L373}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/discrete-entropy-of-differences/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
 \small
+
 \begin{thebibliography}{9}
 \bibitem{ref1} B. Han, G. Zhan, C. Zhou and Z. Zhu. \href{https://arxiv.org/abs/2610.15716}{\emph{Sharp Rogers--Shephard Inequalities for R\'enyi Entropy}}. arXiv:2610.15716 (2026).
 \bibitem{ref2} J. Melbourne and T. Tkocz. \href{https://arxiv.org/abs/2005.10930}{\emph{Reversals of R\'enyi Entropy Inequalities under Log-Concavity}}. arXiv:2005.10930 (2020).

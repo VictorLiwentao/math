@@ -7,6 +7,7 @@ on:
       - '.github/workflows/research-release.yml'
       - 'scripts/reproduce_release.py'
       - 'lean/**'
+      - 'catalogue.json'
       - 'results/**/*.tex'
       - 'results/**/*.pdf'
   pull_request:
@@ -33,6 +34,8 @@ jobs:
       - run: python3 scripts/reproduce_release.py --edition third
       - run: python3 scripts/reproduce_release.py --edition fourth
       - run: python3 scripts/reproduce_release.py --edition fifth
+      - name: Rebuild the manuscripts scored above 70 and check their references
+        run: python3 scripts/reproduce_release.py --score-above 70
 
   proofs:
     name: Proofs / ${{ matrix.group }}

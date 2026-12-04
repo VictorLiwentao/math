@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
@@ -24,11 +24,15 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Radial mixtures under contractions of their centers}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 3, 2026}
+\date{Revised December 4, 2026}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}Contracting the centers of a planar mixture of integrable decreasing radial profiles increases every excess-mass integral and preserves total mass. For common independent noise this holds for arbitrary planar signal laws under a $1$-Lipschitz map. In higher dimensions we require a contracting motion in two extra dimensions. The geometric step characterizes the set functions whose integrals over ball coverage increase along every such motion. Entropy inequalities follow by testing the resulting majorization order.\end{abstract}
 \section{Question and main result} Can moving possible signals closer increase the entropy observed after adding radial noise? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera ask in Question~1 (2022) for sufficient hypotheses, including radial symmetry or unconditionality, for an entropy comparison. We address the radial setting. The Gaussian comparison for arbitrary contractions in every dimension is due to Aishwarya and Li. We give a geometric criterion valid for arbitrary radial nonincreasing noise, even for different noise profiles at different signals.
+
+\paragraph{The comparison being made.} A layer of a radially decreasing density is a ball. Moving centers therefore first gives a problem about overlapping balls at specified heights. Integrating the comparison over heights is the step that passes from moving sets to distributions and hence to the excess-mass order.
+
 \begin{theorem}
 Suppose two finite configurations $(x_i),(y_i)$ in $\RR^d$ are joined, after the standard embedding into $\RR^{d+2}$, by a piecewise analytic motion with all pairwise distances nonincreasing. For integrable nonnegative radial nonincreasing profiles $g_i$, define
 \[
@@ -85,11 +89,12 @@ Question~1 in \cite{problem} asks for sufficient hypotheses. The plane needs no 
 The targets \texttt{planar\_profiles} and \texttt{planar\_independent} assert majorization for finite configurations and for arbitrary planar signals with a common independent radial noise law. In the latter, the radial noise integrates to one and the two pushforward laws are identified with their densities. The formal profile is antitone on strictly positive radii, so integrable singularities near zero are allowed. The two other targets cover the lifted-motion theorem and the supermodularity characterization. The formal argument differentiates smooth approximations to intersection indicators and passes to the limit. The written proof uses the classical wall formula. The information and capacity inequalities in the preceding section are written corollaries. The four comparator targets end at majorization and the geometric characterization.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L102}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/RadialMixtureMajorization.lean#L1289}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/RadialMixtureMajorization.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/radial-mixtures-kneser-poulsen/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{problem} G. Aishwarya, I. Alam, D. Li, S. Myroshnychenko and O. Zatarain-Vera. \href{https://doi.org/10.1112/mtk.12210}{Entropic exercises around the Kneser--Poulsen conjecture}. Mathematika (2023), Question 1; first posted in 2022.
 \bibitem{walls} K. Bezdek and R. Connelly. \href{https://arxiv.org/abs/math/0108098}{Pushing disks apart: The Kneser--Poulsen conjecture in the plane}. Discrete and Computational Geometry 28 (2002), 239--255, Theorem 2.
-\bibitem{weights} K. Bezdek and R. Connelly. \href{https://doi.org/10.1007/s10998-008-8121-4}{On the weighted Kneser--Poulsen conjecture}. Periodica Mathematica Hungarica (2008).
+\bibitem{weights} Károly Bezdek and Robert Connelly. On the weighted Kneser-Poulsen conjecture. \emph{Periodica Mathematica Hungarica} 57 (2008), 121--129. \href{https://doi.org/10.1007/s10998-008-8121-4}{doi:\nolinkurl{10.1007/s10998-008-8121-4}}.
 \bibitem{gauss} G. Aishwarya and D. Li. \href{https://arxiv.org/abs/2409.03664}{The Kneser--Poulsen phenomena for entropy}. arXiv:2409.03664 (2024).
 \bibitem{dong} D. Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{A study of information content in linear and metric spaces}. Ph.D. dissertation, University of Delaware (2023), Conjecture 10.
 \end{thebibliography}

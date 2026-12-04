@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
 \definecolor{inklink}{HTML}{154972}
@@ -16,18 +16,32 @@
 
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
-\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
-\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
+\newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{r1}}
+\newcommand{\gemsnew}{2025 GeMS update~\cite{r2}}
 \title{The Tukey depth of a uniform triangle determines its distribution}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}Any probability distribution on the plane whose halfspace depth equals that of the uniform law on a triangle is the uniform law on that triangle. No absolute continuity of the competing law is assumed. The proof reconstructs the measure locally from one-sided projection data at each vertex.\end{abstract}
 
 Halfspace depth retains just the smallest halfspace probability at a point. Equality of depths therefore gives less information than agreement of every projection. The proof recovers enough one-sided projection data near a vertex, then uses the three vertex sectors to identify the measure on the entire triangle.
 
+\paragraph{Recovering a law from an infimum.} Knowing halfspace depth generally gives only the smallest halfspace mass through each point. For a triangle there are enough directions in which equality is forced to identify the corresponding projection data. The competing measure may have atoms; regularity of the reference law alone cannot be attributed to its competitor.
 
-\section{Question} Stanislav Nagy asks this explicitly in \gems{}, Problem 1. Rousseeuw and Ruts computed triangular depth contours; see \href{https://arxiv.org/abs/1809.10925}{Nagy, Sch\"utt and Werner, Data depth and floating body}, discussion of their triangle example. Smooth-contour characterization theorems do not apply directly because these contours have corners.
+\section{Question} Stanislav Nagy asks this explicitly as Problem~1 in both the 2019 and 2025 editions~\cite{r1,r2}. Rousseeuw and Ruts computed triangular depth contours; see Nagy, Sch\"utt and Werner, Data depth and floating body~\cite{r3}, discussion of their triangle example. Smooth-contour characterization theorems do not apply directly because these contours have corners.
 \begin{lemma}Let a compactly supported signed measure $\sigma$ on $\R^2$ have zero projection measure on $(-\infty,T)$ under $(z,w)\mapsto z+h w$ for all $h$ in a neighborhood of zero. Then $\sigma$ vanishes on $\{z<T\}$.\end{lemma}
 \begin{proof}
 For each test function $\phi\in C_c^\infty(-\infty,T)$ differentiate $\int\phi(z+h w)d\sigma=0$ $j$ times in $h$ at zero. Thus the $j$th distributional derivative of the projection of $w^j\sigma$ onto $z$ is zero on that half-line. For $j=0$ the projection is zero there, and for $j>0$ it is a polynomial distribution of degree at most $j-1$. Compact support forces the polynomial to vanish. Hence $\int g(z)w^j\,d\sigma=0$ for any compactly supported continuous $g$ on the half-line and all $j$. On a rectangle containing the support, approximate a continuous test function supported where $z<T$ uniformly by polynomials in $z,w$, multiplied by a cutoff in $z$ equal to one on its support and supported below $T$. The integrals are zero. This proves the lemma.
@@ -49,6 +63,9 @@ The short statement fixes vertices $(0,0),(1,0),(0,1)$ and defines the reference
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L52}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/TriangleDepthIdentification.lean#L1219}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/triangle-tukey-characterization/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Stanislav Nagy. \emph{GeMS Project: Some Open Problems} (2019), Problem~1. For the surrounding characterization problem see S. Nagy, C. Sch\"utt and E. Werner, \href{https://arxiv.org/abs/1809.10925}{\emph{Data depth and floating body}}. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Original text}.
+\begin{thebibliography}{3}
+\bibitem{r1} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{r2} Stanislav Nagy. GeMS Project: Some Open Problems. \emph{Updated problem list} (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\bibitem{r3} Stanislav Nagy, Carsten Schütt and Elisabeth M. Werner. Halfspace depth and floating body. \emph{Statistics Surveys} 13 (2019), 52--118. \href{https://arxiv.org/abs/1809.10925}{arXiv:1809.10925}; \href{https://doi.org/10.1214/19-SS123}{doi:\nolinkurl{10.1214/19-SS123}}.
+\end{thebibliography}
 \end{document}

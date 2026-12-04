@@ -1,17 +1,35 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Binary bandit learnability and the continuum hypothesis}}
 \title{Binary bandit learnability and the continuum hypothesis}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
 \begin{document}
 \maketitle
+\begin{abstract}We construct a class of binary bandits with open winning sets on the Borel interval whose learnability is equivalent over ZFC to the failure of the continuum hypothesis. When the continuum exceeds the first uncountable cardinal, a single uniformly random output suffices for every target. A second example on a discrete arm space characterizes learnability by the existence of a diffuse sampling measure.\end{abstract}
 \section{The binary question}
 Hanneke and Yang ask whether ZFC decides learnability for all binary-valued bandit problems \cite[\S7]{hy}. In their noise-free model the learner knows a class of reward functions and can adaptively query an unknown member. For every $\epsilon>0$ a finite query budget must suffice to return an arm with expected reward within $\epsilon$ of the optimum, uniformly over the class. Randomization by a probability measure on the measurable arm space is allowed. In each class also include the identically zero reward, for which every output is optimal. This makes the all-zero run a measurable run on an actual target. We give two explicit classes. The first uses open winning sets and gives an equivalence to the negation of the continuum hypothesis (CH). The second ties the obstruction to the existence of a diffuse sampling law on a discrete arm space.
+
+\paragraph{The same class definition in different models.} Whether a closed losing set meets the cardinality cutoff depends on the size of the continuum. If that size exceeds the first uncountable cardinal, the perfect-set theorem makes every eligible losing set countable. Under the continuum hypothesis the class admits a different obstruction even to adaptive sampling.
 
 \section{An example on the usual Borel interval}
 Take $X=[0,1]$ with its Borel sets. Let the possible winning sets be the nonempty open subsets $U$ of $X$ for which the losing set $F=X\setminus U$ has cardinality at most $\aleph_1$. The reward for an arm is its indicator of membership in $U$. This is one parameter-free class definition in ZFC. Individual rewards have open supports. Eligibility of a closed losing set uses a cardinal bound and can change between models.
@@ -35,7 +53,13 @@ Conversely, run a strategy achieving error $1/2$ with budget $m$ on all-zero res
 
 Under CH no such measure exists. Here is the Ulam matrix argument on $\omega_1$. Choose injections $e_\beta:\beta\to\mathbb N$ for each countable ordinal $\beta$. Put $A_{\alpha j}=\{\beta>\alpha:e_\beta(\alpha)=j\}$. For fixed $j$ these are pairwise disjoint in $\alpha$, so at most countably many have positive measure. Choose $\alpha$ outside the union over $j$ of these countable exceptional sets. Its entire tail $\bigcup_j A_{\alpha j}$ is null, whereas its complement is countable and null as well. In the other direction Solovay showed, starting from a measurable cardinal, that one can force a model where a diffuse probability on all subsets of the continuum exists \cite{sol}. The additional consistency hypothesis applies only to this second example. Its reward functions can be arbitrary partial labelings, whereas the first example uses open winning sets throughout.
 
-\paragraph{Priority and scope.} The binary hitting criterion and the real-reward independence theorem are due to Hanneke and Yang. The perfect-set theorem, the independence of CH, and the measure-consistency results used here are classical. Hanneke and Wang's subsequent noisy-bandit paper studies a different question \cite{hw}. The proposed contribution is the pair of binary learning instances. The first class uses a nonabsolute eligibility rule for perfectly ordinary open sets. In particular it supplies no independence assertion for classes given by a fixed Borel family of codes with Borel evaluation. Independent proof and priority review is pending.
+\paragraph{Priority and scope.} The binary hitting criterion and the real-reward independence theorem are due to Hanneke and Yang. The perfect-set theorem, the independence of CH, and the measure-consistency results used here are classical. Hanneke and Wang's subsequent noisy-bandit paper studies a different question \cite{hw}. The proposed contribution is the pair of binary learning instances. The first class uses a nonabsolute eligibility rule for perfectly ordinary open sets. In particular it supplies no independence assertion for classes given by a fixed Borel family of codes with Borel evaluation. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal verification}
+Two explicit binary bandits have exact criteria. The open-target bandit on the Borel interval is learnable exactly when the continuum exceeds $\aleph$$_1$. The partial-label bandit on the interval times a bit is learnable exactly when the full powerset of the interval supports a countably additive probability vanishing on points. The alternative countable-outdegree orientation test and the Ulam-matrix obstruction under CH are also proved. The external relative-consistency theorems for ZFC and for a measurable cardinal are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/BinaryBanditBoth.lean#L155}{\texttt{learnable\_iff\_not\_CH}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/BinaryBanditBoth.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/binary-bandit-independence/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{hy} S. Hanneke and L. Yang. \emph{Bandit Learnability can be Undecidable}. COLT 2023, \S\S5,7. \href{https://proceedings.mlr.press/v195/hanneke23d.html}{Proceedings and full paper}.
 \bibitem{hw} S. Hanneke and K. Wang. \emph{A Complete Characterization of Learnability for Stochastic Noisy Bandits}. ALT 2025. \href{https://proceedings.mlr.press/v272/hanneke25c.html}{Proceedings}.

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{All rows of the squared Delannoy triangle have simple negative zeros}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\paragraph{Sources and attribution.} \href{https://arxiv.org/abs/2607.01572}{Mao and Wang (2026), Conjecture 4.1}, ask about the ordinary matrix squares of the Eulerian and Delannoy triangles. This paper addresses the Delannoy clause. The \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mao-wang-2026-delannoy-square-negative-roots.html}{Omega Institute's October 2026 public notes} give a divided-difference representation, a formal central-interval argument count, endpoint exclusion and a route via alternating Chebyshev samples on the remaining interval. We give the missing amplitude inequality and join the two sign sequences, obtaining simplicity. We include the central argument for readability.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={All rows of the squared Delannoy triangle have simple negative zeros}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}The degree-$n$ row polynomial of the square of the ordinary Delannoy triangle has $n$ distinct negative real roots for every $n\geq1$. This establishes the Delannoy clause of Mao and Wang's Conjecture~4.1. We use the divided-difference representation and central-interval argument of the Omega Institute and supply the real-interval estimate needed to complete the sign count.\end{abstract}
+
+\paragraph{Sources and attribution.} Mao and Wang (2026), Conjecture 4.1~\cite{r1}, ask about the ordinary matrix squares of the Eulerian and Delannoy triangles. This paper addresses the Delannoy clause. The Omega Institute's October 2026 public notes~\cite{r2} give a divided-difference representation, a formal central-interval argument count, endpoint exclusion and a route via alternating Chebyshev samples on the remaining interval. We give the missing amplitude inequality and join the two sign sequences, obtaining simplicity. We include the central argument for readability.
+
+\paragraph{Where the root count needs a sign.} The divided-difference representation gives access to the row polynomial on a complex circle, but cancellation can still occur where the two principal terms are comparable. The added amplitude estimate controls this transition on the real interval. The degree then turns the resulting sign changes into an exact count of simple roots.
+
 \begin{theorem}Let $D(n,k)$ count paths from $(0,0)$ to $(n-k,k)$ with east, north and northeast steps. For every $n\ge1$, $G_n(x)=\sum_{j,k}D(n,j)D(j,k)x^k$ has exactly $n$ distinct negative real zeros.\end{theorem}
 \begin{proof}
 Write $P_n(x)=\sum_k D(n,k)x^k$. Removing the last step gives $P_0=1$, $P_1=1+x$, $P_n=(1+x)P_{n-1}+xP_{n-2}$. If $z,w$ are distinct roots of $Z^2-(1+x)Z-x$, then $P_j(x)=(z^{j+1}-w^{j+1})/(z-w)$. Consequently
@@ -36,5 +59,14 @@ For each $j=m+1,\ldots,n$ choose $s$ with $\theta_s=(j+1/2)\pi/(n+1)$. Thus $s>b
 \]
 Since $z-w<0$, the divided difference has the sign of $P_n(-s)$, namely $(-1)^j$. Thus all $n+1$ samples, including the transition from index $m$ to $m+1$ when present, alternate in sign. They give $n$ disjoint intervals of strictly negative zeros. Monicity and degree $n$ complete the argument.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SquaredDelannoyTriangle.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+The ordinary square of the Delannoy matrix has a monic row polynomial of degree n with exactly n distinct, strictly negative real roots for every n. The full Delannoy clause treated in the manuscript is complete. The Eulerian clause is a separate problem.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/SquaredDelannoyTriangle.lean#L677}{\texttt{square\_rows}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/SquaredDelannoyTriangle.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/delannoy-square-real-zeros/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{2}
+\bibitem{r1} Jianxi Mao and Lijie Wang. The Narayana transformation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2607.01572}{arXiv:2607.01572}.
+\bibitem{r2} The Omega Institute. Negative roots of the original Delannoy matrix square. \emph{Public proof notes} (2026). \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mao-wang-2026-delannoy-square-negative-roots.html}{Source}.
+\end{thebibliography}
 \end{document}

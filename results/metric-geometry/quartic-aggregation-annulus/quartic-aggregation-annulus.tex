@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -13,9 +13,26 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Annular ground states throughout the quartic aggregation transition}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Annular ground states throughout the quartic aggregation transition}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 For quartic attraction and power-law repulsion the centered ground state has support a full closed annulus throughout the intermediate phase conjectured by Damelin and Shu. The argument rules out radial gaps by convexity in the squared radius, and a moment inequality rules out the ball.
 \end{abstract}
@@ -27,7 +44,7 @@ Let $d\ge2$ and
 \]
 For the pair potential $W(x)=|x|^4/4-|x|^b/b$ (use $-\log |x|$ for the second term at $b=0$), every minimizer of the interaction energy on probabilities in $\RR^d$ has support, up to translation, $\{r_1\le |x|\le r_2\}$ with $0<r_1<r_2$.
 \end{theorem}
-The interval and the prediction are stated in \href{https://arxiv.org/abs/2510.11662v1}{Steven Damelin and Ruiwen Shu (2025), Section 1.1}. The quartic term here acts \emph{between pairs}. Its effective quadratic field depends on the unknown second moment.
+The interval and the prediction are stated in Steven Damelin and Ruiwen Shu (2025), Section 1.1~\cite{r1}. The quartic term here acts \emph{between pairs}. Its effective quadratic field depends on the unknown second moment.
 \begin{proof}
 We use the established uniqueness up to translation, rotational symmetry of the centered minimizer, compact support and the Euler conditions summarized in the cited paper. Let $\mu$ be centered, with $m_2=\int |x|^2d\mu$. The interaction potential $F=W*\mu-C$ is nonnegative and vanishes on the support at positive radii. Write $p=2-b$; the conjectured interval gives $d-2<p<d$. The angular integrability bound for a first derivative of the repulsive kernel holds locally at every positive radius since $-b+1<d-1$. Thus $F$ is $C^1$ there and the almost-everywhere Euler conditions extend by continuity. Its Laplacian is
 \[
@@ -39,13 +56,13 @@ For any gap between two positive support radii, $H$ is strictly convex in $z=r^2
  \frac{(p/2)_j((p-d+2)/2)_j}{(d/2)_j j!}
  \left(\frac{\min(r,v)}{\max(r,v)}\right)^{2j}.
 \]
-This classical spherical mean follows by iterating the Laplacian on the power in its Taylor expansion in the smaller radius. All coefficients are positive. The terms from inner sources are negative powers $z^{-p/2-j}$; those from outer sources are nonnegative integer powers of $z$. All are convex, and some with positive coefficients are strictly convex. It follows that $\Delta F\ge0$ on an interval in the gap. That interval must reach both endpoints: otherwise integrating $(r^{d-1}F')'=r^{d-1}\Delta F$ from the nearer endpoint with $F=F'=0$ gives a negative value of $F$. Nonnegative Laplacian across the gap and zero endpoint fluxes then contradict strict convexity of $H$. A possible isolated origin is excluded by infinite self energy for $b\le0$, and for $b>0$ an isolated atom would decrease its own potential by a constant times $r^b$, while the remaining radial potential changes by $O(r^2)$. Hence all radii form a single interval. The singleton sphere has already been excluded for $b<b_*$ by the sharp shell criterion; see \href{https://arxiv.org/abs/2307.13769}{Frank and Matzke, introduction, remark (d)}.
+This classical spherical mean follows by iterating the Laplacian on the power in its Taylor expansion in the smaller radius. All coefficients are positive. The terms from inner sources are negative powers $z^{-p/2-j}$; those from outer sources are nonnegative integer powers of $z$. All are convex, and some with positive coefficients are strictly convex. It follows that $\Delta F\ge0$ on an interval in the gap. That interval must reach both endpoints: otherwise integrating $(r^{d-1}F')'=r^{d-1}\Delta F$ from the nearer endpoint with $F=F'=0$ gives a negative value of $F$. Nonnegative Laplacian across the gap and zero endpoint fluxes then contradict strict convexity of $H$. A possible isolated origin is excluded by infinite self energy for $b\le0$, and for $b>0$ an isolated atom would decrease its own potential by a constant times $r^b$, while the remaining radial potential changes by $O(r^2)$. Hence all radii form a single interval. The singleton sphere has already been excluded for $b<b_*$ by the sharp shell criterion; see Frank and Matzke, introduction, remark (d)~\cite{r2}.
 
 Suppose for contradiction the entire ball of radius $R$ is the support. Rescale its radius to one, denoting the resulting probability by $\nu$ and its second moment by $m=m_2/R^2$. Since $\Delta F=0$ in the open ball in distributions (an isolated origin is immaterial, and the distributional Laplacian is locally integrable), its unnormalized $p$-potential is $D(|x|^2+m)$ there for some $D>0$. Set $h=(d-p)/2\in(0,1)$ and $f_0(x)=(1-|x|^2)^{-h}$ on the open unit ball, zero outside. The classical ball integral identities give, inside the ball,
 \[
  U_p[f_0]=C_0,\qquad U_p[(1-|x|^2)f_0]=C_0(1-h)(1-p|x|^2/d).
 \]
-See \href{https://arxiv.org/abs/2602.03047}{Byun, Forrester, Majumdar and Schehr, Lemma 2.2}, or the radial power integral there. At zero the ratio of the constants is the beta-integral ratio $1-h$. Solving the linear equations gives the only candidate density
+See Byun, Forrester, Majumdar and Schehr, Lemma 2.2~\cite{r3}, or the radial power integral there. At zero the ratio of the constants is the beta-integral ratio $1-h$. Solving the linear equations gives the only candidate density
 \[
  (D/C_0) f_0(x)(A+B|x|^2),\qquad
  B=\frac{d}{p(1-h)},\quad A=m-hB .
@@ -60,7 +77,20 @@ Nonnegativity forces $A\ge0$, hence $m\ge dh/[p(1-h)]$. But for a density propor
 \]
 by $b>\bar b$. The ball and the sphere are both excluded, proving the claim.
 \end{proof}
+
+\paragraph{From a pair potential to a radial field.} After centering a rotationally invariant measure, the quartic attraction can be integrated in one variable. The resulting external field still depends on a moment of the unknown measure. Identifying its support therefore requires both the equilibrium calculation and the consistency condition for that moment.
+
 \paragraph{Prior work and scope.} The ball and sphere phases and the obstruction to a sphere below $b_*$ are prior results. Damelin and Shu report related work in preparation on annular support near a threshold in a problem with external confinement. This argument treats the stated entire intermediate interval for the quartic pair interaction. It determines the support and leaves the radial density and the evolution of the two boundary radii to further analysis.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/QuarticAggregationBall.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+Every global minimizer of the true quartic aggregation energy on Euclidean space has finite energy, satisfies the pair-distance moment identity, and is atomless for nonpositive repulsive exponent. Across the full conjectured intermediate range, the signed density supplied by inversion of the unit-ball Riesz profile cannot be an actual probability with its claimed second moment. Identification of every hypothetical ball-supported minimizer with this candidate and the support annulus theorem require additional potential-theoretic arguments.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/QuarticAggregationBall.lean#L191}{\texttt{ball\_candidate\_impossible}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/QuarticAggregationBall.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/quartic-ball-density-obstruction/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{3}
+\bibitem{r1} Steven B. Damelin and Ruiwen Shu. A family of interaction energy minimizers supported on two intervals. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2510.11662v1}{arXiv:2510.11662v1}.
+\bibitem{r2} Rupert L. Frank and Ryan W. Matzke. Minimizers for an aggregation model with attractive-repulsive interaction. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2307.13769}{arXiv:2307.13769}.
+\bibitem{r3} Sung-Soo Byun, Peter J. Forrester, Satya N. Majumdar and Gregory Schehr. Equilibrium measures for higher dimensional rotationally symmetric Riesz gases. \emph{Journal of Mathematical Analysis and Applications} 563 (2026), 130813. \href{https://arxiv.org/abs/2602.03047}{arXiv:2602.03047}; \href{https://doi.org/10.1016/j.jmaa.2026.130813}{doi:\nolinkurl{10.1016/j.jmaa.2026.130813}}.
+\end{thebibliography}
 \end{document}

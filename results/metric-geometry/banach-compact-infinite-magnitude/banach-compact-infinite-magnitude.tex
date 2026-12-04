@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,9 +25,22 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Finite magnitude of all compact sets characterizes finite dimension}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 In a real Banach space of negative type, finite magnitude for every nonempty compact convex set is equivalent to finite dimension. In every infinite-dimensional such space, one compact convex set has infinite magnitude at all positive scales. In a Hilbert space it can be chosen to be an ellipsoid. The result strengthens earlier work on finite-dimensional subspaces and on explicit examples in $\ell_1$.
 \end{abstract}
@@ -35,7 +48,7 @@ In a real Banach space of negative type, finite magnitude for every nonempty com
 The universal quantifier is over compact subsets of one fixed ambient space. A previously known example in $\ell_1$ settles existence in that space. The dimensional conclusion requires transporting finite configurations of arbitrarily small signed energy into each infinite-dimensional space under consideration, then retaining them inside one compact convex set.
 
 \section{The dimensional question}
-Leinster and Meckes constructed a compact $\ell_1$ simplex with infinite magnitude at every scale and proved that compact subsets of finite-dimensional subspaces of $L_1$ have finite magnitude. We determine exactly which Banach spaces of negative type enjoy the latter finiteness property for \emph{all} compact subsets.
+Leinster and Meckes~\cite{ref1} constructed a compact $\ell_1$ simplex with infinite magnitude at every scale and proved that compact subsets of finite-dimensional subspaces of $L_1$ have finite magnitude. We determine exactly which Banach spaces of negative type enjoy the latter finiteness property for \emph{all} compact subsets.
 \begin{theorem}
 Let $X$ be a real Banach space of negative type. The following are equivalent: $X$ has finite dimension; every nonempty compact subset of $X$ has finite magnitude; every nonempty compact convex subset of $X$ has finite magnitude. In infinite dimension there is a compact convex $K$ with $\operatorname{Mag}(tK)=\infty$ for every $t>0$. In Hilbert space $K$ may be chosen to be an ellipsoid.
 \end{theorem}
@@ -52,9 +65,9 @@ Large finite $m$ proves the assertion.
 For each $j$ use $t=r=1/j$ and $\eta=1/(2j)$ to get a finite witness in some $\ell_2^{d_j}$. Dvoretzky's theorem gives a linear embedding of this space into any infinite-dimensional $X$ with distortion arbitrarily close to one, scaled to have operator norm at most one. For the finitely many sites and fixed coefficients the energy depends continuously on the distances, so choose the distortion close enough that the image energy is below $1/j$. Let $K$ be the closed convex hull of zero and all image sites. Each level is finite and bounded by $1/j$, so their union with zero is compact. Its convex hull is totally bounded by approximation with finite polytopes, and the closure is compact by completeness. For each $j$, $\operatorname{Mag}((1/j)K)>j$. The dilates of $K$ are nested since $K$ is convex and contains zero. Monotonicity under set inclusion proves infinitude for every $t>0$. In Hilbert space use mutually orthogonal blocks and let $K$ be the image of the closed unit ball under the compact diagonal operator with semiaxis $1/j$ of multiplicity $d_j$; it contains every corresponding witness. This image is closed by weak compactness of the unit ball.
 The finite-dimensional implication is the known finiteness theorem for positive definite finite-dimensional normed spaces. Finite dimension is therefore both necessary and sufficient. The argument uses no assumption that $X$ contains an infinite-dimensional Hilbert subspace.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, \emph{Spaces of extremal magnitude}, Theorems 2.1 and 3.1};
-\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Section 5, Question (1) and Proposition 4.13};
-\href{https://arxiv.org/abs/1904.08923}{M. Meckes, finite-magnitude Gaussian-bounded bodies}.
+T. Leinster and M. Meckes, \emph{Spaces of extremal magnitude}, Theorems 2.1 and 3.1~\cite{ref1};
+T. Leinster and M. Meckes, Section 5, Question (1) and Proposition 4.13~\cite{ref2};
+M. Meckes, finite-magnitude Gaussian-bounded bodies~\cite{ref3}.
 Dvoretzky's almost-Euclidean section theorem is used in its usual fixed-dimension, arbitrarily small distortion form. The original existence problem was answered by the earlier $\ell_1$ example; the characterization by ambient space is a strengthening.
 \section*{Formal correspondence}
 The formal criterion at scale one is boundedness above of all finite mass-one inverse similarity energies. This formulation also represents the infinite case without taking a real-valued supremum of an unbounded set. The two packages treat the finite-dimensional bound, the single all-scales compact convex obstruction in infinite dimension, and the special Hilbert ellipsoid. The source theorems provide precedents for this ambient-space strengthening.
@@ -62,8 +75,8 @@ The formal criterion at scale one is boundedness above of all finite mass-one in
 \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L108}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/BanachMagnitudeClassification.lean#L12}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/banach-dimensional-classification/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
 \begin{thebibliography}{9}
-\bibitem{ref1} T. Leinster and M. Meckes. \href{https://arxiv.org/abs/2112.12889}{\emph{Spaces of extremal magnitude}}. arXiv:2112.12889 (2021).
-\bibitem{ref2} T. Leinster and M. W. Meckes. \href{https://arxiv.org/abs/1606.00095}{\emph{The magnitude of a metric space: from category theory to geometric measure theory}}. arXiv:1606.00095 (2016).
-\bibitem{ref3} M. W. Meckes. \href{https://arxiv.org/abs/1904.08923}{\emph{On the magnitude and intrinsic volumes of a convex body in Euclidean space}}. arXiv:1904.08923 (2019).
+\bibitem{ref1} Tom Leinster and Mark Meckes. Spaces of extremal magnitude. \emph{Proceedings of the American Mathematical Society} 151 (2023), 3967--3973. \href{https://arxiv.org/abs/2112.12889}{arXiv:2112.12889}; \href{https://doi.org/10.1090/proc/16433}{doi:\nolinkurl{10.1090/proc/16433}}.
+\bibitem{ref2} Tom Leinster and Mark W. Meckes. The magnitude of a metric space: from category theory to geometric measure theory. \emph{Measure Theory in Non-Smooth Spaces} (2017), 156--193. \href{https://arxiv.org/abs/1606.00095}{arXiv:1606.00095}; \href{https://doi.org/10.1515/9783110550832-005}{doi:\nolinkurl{10.1515/9783110550832-005}}.
+\bibitem{ref3} Mark W. Meckes. On the magnitude and intrinsic volumes of a convex body in euclidean space. \emph{Mathematika} 66 (2020), 343--355. \href{https://arxiv.org/abs/1904.08923}{arXiv:1904.08923}; \href{https://doi.org/10.1112/mtk.12024}{doi:\nolinkurl{10.1112/mtk.12024}}.
 \end{thebibliography}
 \end{document}

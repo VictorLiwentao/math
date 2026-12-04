@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,17 +25,31 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Unit balls can have infinite VC dimension arbitrarily close to a flat metric}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 On a compact four-torus one smooth metric, arbitrarily close to flat in any prescribed finite derivative norm, has unit balls of infinite VC dimension. The ball centers realize every labeling on arbitrarily large finite samples. Strict inequalities give the result for both open and closed balls. A second construction perturbs hyperbolic four-space on a compact set.
 \end{abstract}
 
 The order of the choices matters. First choose the derivative order and the permitted error, then construct one metric. Only afterwards choose the sample size and the labels. The radius remains one throughout. This is stronger than selecting a new metric as the sample size increases.
 
+\paragraph{One metric for all sample sizes.} Perturbing a different metric for each sample size would only show that the dimensions are unbounded across metrics. The construction places the finite configurations in disjoint regions of a single torus and makes their perturbations summably small. The strict distance inequalities survive at every stage.
 
-\section{Question} \href{https://arxiv.org/abs/2611.13337v1}{Do et al. (2026), Section 3.6}, ask whether bounds on curvature or its covariant derivatives control the VC dimension of metric balls at a fixed length scale. Their Theorem 3.13 gives arbitrarily large VC dimension for varying compact metrics and infinity for a noncompact example.
+\section{Question} Do et al. (2026), Section 3.6~\cite{r1}, ask whether bounds on curvature or its covariant derivatives control the VC dimension of metric balls at a fixed length scale. Their Theorem 3.13 gives arbitrarily large VC dimension for varying compact metrics and infinity for a noncompact example.
 \begin{theorem}For every finite $k$ and $\eta>0$, the flat four-torus of side ten admits a smooth conformal metric within $\eta$ of the flat metric in $C^k$ for which open and closed balls of radius one both have infinite VC dimension. On hyperbolic four-space the same conclusion holds with a complete metric equal to the hyperbolic metric outside a compact set and with sectional curvature arbitrarily close to $-1$ and arbitrarily small covariant derivatives of curvature of any prescribed finite positive orders.\end{theorem}
 \begin{proof}Inside a flat chart choose circles of radii $3/5$ and $4/5$ about the origin in orthogonal two-planes. The cross segments have length one and realize unique global distances. On the first circle choose distinct probes $p_i$, $i\ge1$, tending to an unused limit. On the second choose distinct sites $q_j$, $j\ge1$, tending to another unused limit. Enumerate all finite binary words by $j$. Give the segment $[q_j,p_i]$ the label of bit $i$ if present, and label one otherwise.
 Each cross segment has a midpoint neighborhood disjoint from every other cross segment. At interior points the directions of the two orthogonal projections determine both endpoints, and their lengths determine the interpolation parameter. Adjoining the two limit endpoints gives a compact family; each used endpoint pair is isolated, so compactness gives the stated separation.
@@ -49,6 +63,7 @@ The torus statement defines distance by weighted lengths of lifted paths, allowi
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L80}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/PinchedFlatTorus.lean#L651}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/unit-balls-pinched-curvature/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. \emph{VC-Dimension and Generalization in Geometric Machine Learning with Applications to Active Learning}. arXiv:2611.13337v1 (2026), Section~3.6. \href{https://arxiv.org/abs/2611.13337v1}{Original text}.
+\begin{thebibliography}{1}
+\bibitem{r1} Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.13337v1}{arXiv:2611.13337v1}; \href{https://arxiv.org/abs/2611.13337}{arXiv:2611.13337}.
+\end{thebibliography}
 \end{document}

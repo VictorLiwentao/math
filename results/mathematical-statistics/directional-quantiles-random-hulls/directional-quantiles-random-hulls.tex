@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,10 +11,33 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A directional quantile criterion for random-hull concentration}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
-\paragraph{Question.} \href{https://arxiv.org/abs/1101.4887}{Fresen} proves concentration of random convex hulls around floating bodies for log-concave laws. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy (2019), Problem 9}, asks for extensions. We give a necessary and sufficient condition for origin-symmetric laws with continuous positive density on $\RR^d$, in fixed dimension. The conclusion is convergence in probability with dilations about the specified origin.
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A directional quantile criterion for random-hull concentration}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}For a centrally symmetric continuous positive density in fixed dimension, we characterize concentration of the convex hull of independent observations about its floating body. The criterion is uniform in direction and compares two upper-tail quantiles whose probabilities differ by a constant factor. It allows the shape of the comparison body to depend on the sample size.\end{abstract}
+\paragraph{Question.} Fresen~\cite{r1} proves concentration of random convex hulls around floating bodies for log-concave laws. Nagy (2019), Problem 9~\cite{r2}, asks for extensions. We give a necessary and sufficient condition for origin-symmetric laws with continuous positive density on $\RR^d$, in fixed dimension. The conclusion is convergence in probability with dilations about the specified origin.
+
+\paragraph{Why the direction must be uniform.} Convergence of a directional maximum for each fixed normal leaves open the possibility of an exceptional normal moving with sample size. The random hull is determined by all supporting directions at once. The quantile condition and the normalization by the comparison body are designed to control those moving directions.
+
 \begin{theorem}Let $q_u(p)$ be the upper $p$-tail quantile of $\langle u,X\rangle$ and put $K_n=\bigcap_{|u|=1}\{x:u\cdot x\le q_u(1/n)\}$. For the iid sample hull $H_n$ the following are equivalent:
 \begin{enumerate}
 \item For every $\epsilon>0$, $(1-\epsilon)K_n\subset H_n\subset(1+\epsilon)K_n$ with probability tending to one (take $0<\epsilon<1$).
@@ -35,7 +58,17 @@ To obtain simultaneous control, apply a linear change of coordinates depending o
 
 Conversely, on the event of condition 1 all directional support values are trapped between $(1\pm\epsilon)h_{K_n}$. A quantile $q_u(a/n)$ has limiting maximum-CDF value $e^{-a}\in(0,1)$ independently of $u$. If it fell outside that interval along any sequence of directions, one tail probability for the maximum would be bounded below away from zero, contradicting condition 1 (enlarge the interval slightly if necessary). Apply this to $a,b$ and send $\epsilon$ to zero.
 \end{proof}
-\paragraph{Example and priority.} A radial mixture of two centered Gaussians of distinct variances has identical quantiles in all directions and $q_u(a/n)\sim\sigma_{\max}\sqrt{2\log n}$. Such mixtures need not be log-concave: in one projection, or in the radial density profile in any fixed dimension, choose weights so the two density terms coincide at a large radius $r$. The second derivative of their log sum there equals the mean of their negative precisions plus $r^2$ times the positive variance of those precisions. Fresen's theorem supplies rates under log-concavity; the criterion here concerns which laws concentrate. Limit-shape results with a predetermined common scaling are studied by \href{https://doi.org/10.1017/apr.2020.14}{Balkema and Nolde}. The proof allows the shape of $K_n$ itself to vary.
+\paragraph{Example and priority.} A radial mixture of two centered Gaussians of distinct variances has identical quantiles in all directions and $q_u(a/n)\sim\sigma_{\max}\sqrt{2\log n}$. Such mixtures need not be log-concave: in one projection, or in the radial density profile in any fixed dimension, choose weights so the two density terms coincide at a large radius $r$. The second derivative of their log sum there equals the mean of their negative precisions plus $r^2$ times the positive variance of those precisions. Fresen's theorem supplies rates under log-concavity; the criterion here concerns which laws concentrate. Limit-shape results with a predetermined common scaling are studied by Balkema and Nolde~\cite{r3}. The proof allows the shape of $K_n$ itself to vary.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/DirectionalQuantileHullCanonical.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\section*{Formal verification}
+For centrally symmetric, absolutely continuous Euclidean probability laws with exact upper-tail quantiles, concentration of the iid convex hull around the quantile body forces the ratio $q_u(a/n)/q_u(b/n)$ to converge uniformly to one for every $0<a<b$. For every origin-symmetric Euclidean probability law with a continuous everywhere-positive Lebesgue density, the iid convex hull concentrates between arbitrary small relative dilations of the floating body if and only if every pair of scaled directional tail quantiles has ratio converging uniformly to one. The illustrative radial Gaussian mixture is outside the displayed equivalence.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/DirectionalQuantileHullCanonical.lean#L709}{\texttt{upperQuantile\_spec}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/DirectionalQuantileHullCanonical.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/directional-quantiles-random-hulls-criterion/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{3}
+\bibitem{r1} Daniel Fresen. A multivariate Gnedenko law of large numbers. \emph{The Annals of Probability} 41 (2013), 3051--3080. \href{https://arxiv.org/abs/1101.4887}{arXiv:1101.4887}; \href{https://doi.org/10.1214/12-AOP804}{doi:\nolinkurl{10.1214/12-AOP804}}.
+\bibitem{r2} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{r3} Guus Balkema and Natalia Nolde. Samples with a limit shape, multivariate extremes, and risk. \emph{Advances in Applied Probability} 52 (2020), 491--522. \href{https://doi.org/10.1017/apr.2020.14}{doi:\nolinkurl{10.1017/apr.2020.14}}.
+\end{thebibliography}
 \end{document}

@@ -1,17 +1,32 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Minimal domination in hereditary classes of incomparability graphs}}
 \title{Minimal domination in hereditary classes of incomparability graphs}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
 \begin{document}
 \maketitle
 \begin{abstract}
-For every fixed co-bipartite graph $H$, the inclusion-minimal dominating sets of an $H$-free incomparability graph can be listed in incremental polynomial time. This establishes Conjecture~7.3 of Bonamy, Defrain, Micek and Nourine. We give an explicit bound on the VC dimension of closed neighbourhoods and describe the resulting classification of hereditary incomparability classes.
+For every fixed co-bipartite graph $H$, the inclusion-minimal dominating sets of an $H$-free incomparability graph can be listed in incremental polynomial time. This establishes Conjecture~7.3~\cite{r2} of Bonamy, Defrain, Micek and Nourine. We give an explicit bound on the VC dimension of closed neighbourhoods and describe the resulting classification of hereditary incomparability classes.
 \end{abstract}
 
 \paragraph{A shattering lemma.} All graphs and orders in this note are finite. In an incomparability graph two different vertices are adjacent exactly when incomparable in an underlying partial order. A set $S$ is shattered by closed neighbourhoods if every $T\subseteq S$ is $N[v]\cap S$ for some vertex $v$. Suppose $H$ has a partition into two cliques of sizes $a,b\ge1$. Set $m=\max(1,\lceil\log_2(b^2)\rceil)$ and $k=2a+2m$. If $G$ is an incomparability graph with a shattered set of size at least $2k$, it contains an induced $H$.
@@ -22,13 +37,27 @@ Divide $A$ into two disjoint blocks of $a$ vertices, each numbered by the first 
 
 Each witness is comparable to some element of $A$ since it misses a marker. All its comparisons with $A$ have the same direction, because $A$ is an antichain. Colour the witness positive or negative according to this direction. Two distinct witnesses of the same colour cannot be comparable: for comparable witnesses of that direction their comparable-element sets in $A$ would be nested by transitivity, whereas their traces, and hence their complements, are incomparable on the markers. If every row $i$ of the witness array has a positive entry, pick one in every row. These give a clique realizing $H$ with the first block. Otherwise some row consists entirely of negative entries. Its entries give a clique realizing $H$ with the second block. This proves the lemma. Single-vertex or empty obstructions are immediate.
 
+\paragraph{Where the complexity assumption enters.} Minimal dominating sets are exactly the minimal transversals of the closed-neighborhood hypergraph. Bounding its VC dimension gives the enumeration algorithm for a fixed forbidden graph. The hardness direction for classes containing all co-bipartite graphs depends separately on the assumed lower bound for unrestricted transversal enumeration.
+
 \paragraph{Sharp order of magnitude.} Take $1\le a\le b$. In the worst case over the forbidden graph with these side sizes the bound is $\Theta(a+\log(b+1))$ as $a+b$ grows. For the lower bound already take $H=K_a\sqcup K_b$. Use a co-bipartite host with sides $D$ of size $d$ and $2^D$, making cross-edges record membership. It is an incomparability graph: orient the edges of the bipartite complement uniformly from one side to the other to obtain a height-two order. The set $D$ is shattered. Taking $d=a-1$ excludes $H$, since neither clique of the host can intersect both anticomplete pieces of an induced $H$, and each piece has at least $a$ vertices. Separately take the largest $d$ with $d+2^d<a+b$. The host then has too few vertices for $H$, and $d\ge \log_2(b+1)-O(1)$. Taking the larger example proves the stated lower order.
 
-\paragraph{Enumeration theorem.} The hypergraph $\mathcal N$ with vertex set $V(G)$ and edges $N[v]$ has as its inclusion-minimal transversals precisely the minimal dominating sets of $G$. Constructing it takes polynomial time. Deleting duplicate edges and edges properly containing other edges preserves its minimal transversals and cannot increase VC dimension. The lemma bounds the VC dimension by $2k-1$ on the entire promised input class. Mary's bounded-VC-dimension transversal enumeration theorem now gives an incremental polynomial algorithm: the running time for the next output or certification of completion is polynomial in the input and output obtained so far, for fixed $H$. In particular this implies the output-polynomial bound asked for in Conjecture~7.3. A transitive orientation of the complement need not be supplied to the enumeration algorithm.\hfill$\square$
+\paragraph{Enumeration theorem.} The hypergraph $\mathcal N$ with vertex set $V(G)$ and edges $N[v]$ has as its inclusion-minimal transversals precisely the minimal dominating sets of $G$. Constructing it takes polynomial time. Deleting duplicate edges and edges properly containing other edges preserves its minimal transversals and cannot increase VC dimension. The lemma bounds the VC dimension by $2k-1$ on the entire promised input class. Mary's bounded-VC-dimension transversal enumeration theorem~\cite{r3} now gives an incremental polynomial algorithm: the running time for the next output or certification of completion is polynomial in the input and output obtained so far, for fixed $H$. In particular this implies the output-polynomial bound asked for in Conjecture~7.3. A transitive orientation of the complement need not be supplied to the enumeration algorithm.\hfill$\square$
 
-\paragraph{Hereditary classification.} If a hereditary subclass of incomparability graphs omits some co-bipartite graph, apply the preceding theorem. If it contains every co-bipartite graph, general minimal-transversal enumeration reduces to domination on this class, by the co-bipartite reduction of Kant\'e, Limouzy, Mary and Nourine. The opposite reduction uses $\mathcal N$. Thus the second case is output-polynomial equivalent to unrestricted hypergraph transversal enumeration, whose general complexity remains open. Kobayashi, Kurita and Wasa recently proved that general transversal enumeration admits no output-polynomial algorithm under the Exponential Time Hypothesis (ETH), \url{https://arxiv.org/abs/2610.11473}. Consequently, under ETH the hereditary subclasses admitting output-polynomial domination enumeration are exactly those omitting some co-bipartite graph. The positive algorithm is unconditional.
+\paragraph{Hereditary classification.} If a hereditary subclass of incomparability graphs omits some co-bipartite graph, apply the preceding theorem. If it contains every co-bipartite graph, general minimal-transversal enumeration reduces to domination on this class, by the co-bipartite reduction of Kant\'e, Limouzy, Mary and Nourine~\cite{r5}. The opposite reduction uses $\mathcal N$. Thus the second case is output-polynomial equivalent to unrestricted hypergraph transversal enumeration, for which the existence of an output-polynomial algorithm is open unconditionally. Kobayashi, Kurita and Wasa recently proved that general transversal enumeration admits no output-polynomial algorithm under the Exponential Time Hypothesis (ETH), \cite{r1}. Consequently, under ETH the hereditary subclasses admitting output-polynomial domination enumeration are exactly those omitting some co-bipartite graph. The positive algorithm is unconditional.
 
-\paragraph{The nonquantitative shortcut and priority.} Lozin's Theorem~12 already characterizes the minimal hereditary classes of unbounded neighbourhood VC dimension as bipartite, co-bipartite and split. Incomparability graphs omit the bipartite six-cycle and the split three-sun. Indeed an independent triple is a chain $l<m<r$, and there is no path from $l$ to $r$ avoiding $N[m]$: vertices strictly below and strictly above $m$ cannot be adjacent. The alternating vertices of the six-cycle and the three independent tips of the three-sun are asteroidal triples, in which each pair has such a path avoiding the third closed neighbourhood. Thus Lozin and Mary together also imply the qualitative result. The shattering lemma above gives the sharp worst-case order in terms of both clique sizes. We claim neither of the general tools as new.
+\paragraph{The nonquantitative shortcut and priority.} Lozin's Theorem~12~\cite{r4} already characterizes the minimal hereditary classes of unbounded neighbourhood VC dimension as bipartite, co-bipartite and split. Incomparability graphs omit the bipartite six-cycle and the split three-sun. Indeed an independent triple is a chain $l<m<r$, and there is no path from $l$ to $r$ avoiding $N[m]$: vertices strictly below and strictly above $m$ cannot be adjacent. The alternating vertices of the six-cycle and the three independent tips of the three-sun are asteroidal triples, in which each pair has such a path avoiding the third closed neighbourhood. Thus Lozin and Mary together also imply the qualitative result. The shattering lemma above gives the sharp worst-case order in terms of both clique sizes. We claim neither of the general tools as new.
 
-\paragraph{Sources.} M. Bonamy, O. Defrain, P. Micek and L. Nourine, §7, \url{https://arxiv.org/abs/2004.07214} (2020 preprint, \href{https://doi.org/10.1016/j.disc.2025.114904}{2026 journal publication}). A. Mary, Theorem~1 and Corollary~12, \url{https://arxiv.org/abs/2407.00694}. V. Lozin, \emph{Hereditary classes of graphs: a parametric approach}, Discrete Applied Mathematics 325 (2023), Theorem~12. M. M. Kant\'e et al., \emph{On the enumeration of minimal dominating sets and related notions}, SIAM J. Discrete Math. 28 (2014), 1916--1929. Independent proof and priority review are pending.
+\section*{Formal verification}
+For every fixed forbidden co-bipartite induced graph, an explicit algorithm lists all minimal dominating sets of a finite incomparability graph in incremental polynomial time. A further theorem proves the sharp worst-case order of the closed-neighborhood VC dimension, and a reverse reduction identifies all extra outputs in the co-bipartite case. The conditional ETH lower bound for unrestricted hypergraph transversal enumeration and its transfer to a machine-model complexity separation are outside the package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/DominationEnumeration.lean#L601}{\texttt{enumeration}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/DominationEnumeration.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/domination-cobipartite-obstructions-enumeration/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{5}
+\bibitem{r1} Yasuaki Kobayashi, Kazuhiro Kurita and Kunihiro Wasa. An ETH-based quasipolynomial lower bound for Dualization. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.11473}{arXiv:2610.11473}.
+\bibitem{r2} Marthe Bonamy, Oscar Defrain, Piotr Micek and Lhouari Nourine. Enumerating minimal dominating sets in the (in)comparability graphs of bounded dimension posets. \emph{Discrete Mathematics} 349 (2026), 114904. \href{https://arxiv.org/abs/2004.07214}{arXiv:2004.07214}; \href{https://doi.org/10.1016/j.disc.2025.114904}{doi:\nolinkurl{10.1016/j.disc.2025.114904}}; \href{https://arxiv.org/abs/2004.07214v1}{arXiv:2004.07214v1}.
+\bibitem{r3} Arnaud Mary. Enumeration of minimal transversals of hypergraphs of bounded VC-dimension. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2407.00694}{arXiv:2407.00694}.
+\bibitem{r4} Vadim Lozin. Hereditary classes of graphs: A parametric approach. \emph{Discrete Applied Mathematics} 325 (2023), 134--151. \href{https://doi.org/10.1016/j.dam.2022.10.016}{doi:\nolinkurl{10.1016/j.dam.2022.10.016}}.
+\bibitem{r5} Mamadou Moustapha Kanté, Vincent Limouzy, Arnaud Mary and Lhouari Nourine. On the Enumeration of Minimal Dominating Sets and Related Notions. \emph{SIAM Journal on Discrete Mathematics} 28 (2014), 1916--1929. \href{https://doi.org/10.1137/120862612}{doi:\nolinkurl{10.1137/120862612}}.
+\end{thebibliography}
 \end{document}

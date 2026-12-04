@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
 \definecolor{inklink}{HTML}{154972}
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
@@ -18,12 +18,16 @@
 \newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
 \newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
 \title{Halfspace depth does not characterize distributions with finite moments of any prescribed order}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Revised December 3, 2026}
+\date{Revised December 4, 2026}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}For any fixed finite integer $k$, there are different everywhere positive smooth densities in the plane with the same Tukey depth at every point, and with matching finite moments through order $k$. In particular, neither a finite mean nor a finite covariance matrix ensures characterization.\end{abstract}
 
 \section{Question and main result} Problem~1 of Nagy \cite{gems} asks whether a finite expectation suffices to recover a law from its halfspace depth. His earlier stable-law counterexamples \cite{stable} have infinite first moments. His scatter-depth construction \cite[Theorem~4.1]{scatter} uses an exterior Radon null space to preserve a particular floating body. Here we localize changes of \emph{all} halfspace masses so they preserve the entire location depth. Kong and Zuo obtain characterization under smoothness assumptions on depth contours \cite{contours}; our smoothness hypothesis concerns the density. The order $k$ is prescribed before constructing the pair. The finite-expectation question remains in the \gemsnew{}. That list separately asks about the uniform law on a triangle. Our triangle is a starting point for a perturbation of a smooth law; its own identifiability is a different question.
+
+\paragraph{What the depth function forgets.} A depth value records an infimum over halfplanes. Their individual probabilities can therefore change while all the infima stay fixed. The perturbation below is supported in directions where there is room to change these probabilities. The moment conditions impose finitely many additional constraints on the perturbation.
+
 \begin{theorem}For every finite $k\ge1$ there is a nonconstant interval of smooth strictly positive probability densities on $\R^2$ with identical Tukey depths and identical moments of orders zero through $k$.\end{theorem}
 \section{Construction}
 \paragraph{An inactive family of halfplanes.}
@@ -45,10 +49,11 @@ The construction produces a separate family for each requested order. It leaves 
 The reference theorem \texttt{finite\_moment\_nonuniqueness} uses real coordinate pairs for the plane and takes the infimum over normalized nonzero halfplane normals. For each $k$ it gives an injectively parametrized interval of probability laws with smooth positive densities. It compares the full depth functions and the integrals of every coordinate monomial $x^iy^j$ with $i+j\le k$, including integrability. Its baseline places mass $7/24$ in each of three smooth patches and $1/8$ in a positive tail. This replaces the smoothed uniform triangle above. The localized perturbation and the margin on inactive cuts have separate reference declarations.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L52}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/FiniteMomentDepthNonuniqueness.lean#L1487}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/finite-moment-tukey-nonuniqueness/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{gems} S. Nagy. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{GeMS project: Some open problems}. Problem 1, finite expectation (2019).
-\bibitem{stable} S. Nagy. \href{https://doi.org/10.1007/s00362-019-01130-x}{Halfspace depth does not characterize probability distributions}. Statistical Papers, DOI 10.1007/s00362-019-01130-x.
+\bibitem{stable} Stanislav Nagy. Halfspace depth does not characterize probability distributions. \emph{Statistical Papers} 62 (2021), 1135--1139. \href{https://doi.org/10.1007/s00362-019-01130-x}{doi:\nolinkurl{10.1007/s00362-019-01130-x}}.
 \bibitem{scatter} S. Nagy. \href{https://dml.cz/handle/10338.dmlcz/148144}{Scatter halfspace depth: Geometric insights}. Applications of Mathematics 65 (2020), 287--298, Theorem 4.1.
 \bibitem{contours} L. Kong and Y. Zuo. \href{https://doi.org/10.1016/j.jmva.2010.06.007}{Smooth depth contours characterize the underlying distribution}. Journal of Multivariate Analysis 101 (2010), 2222--2226.
 \end{thebibliography}

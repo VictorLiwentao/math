@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,10 +11,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The positive-depth domain of a log-concave random element}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Revised December 4, 2026}
 
-\paragraph{Sources.} \href{https://alea.impa.br/articles/v10/10-35.pdf}{Kuelbs and Zinn (2013), Theorems 2.2 and 2.6}, give covariance obstructions and positive results under additional coordinate hypotheses. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{GeMS (2019), Problem 16}, asks for the positive-depth locus. We give an exact description for the full class of log-concave laws with a second moment. The finite-dimensional connection to the Cram\'er transform is studied in \href{https://arxiv.org/abs/2201.11992}{Brazitikos, Giannopoulos and Pafis}.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The positive-depth domain of a log-concave random element}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}For a centered log-concave random element of a separable real Banach space with finite second moment, we characterize the points of positive Tukey depth. Evaluation at a candidate point must be bounded in the covariance norm, and its representative must satisfy a strict upper support inequality for every nonzero observation in the covariance space. Full topological support alone does not guarantee the second condition.\end{abstract}
+
+\paragraph{Sources.} Kuelbs and Zinn (2013), Theorems 2.2 and 2.6~\cite{r1}, give covariance obstructions and positive results under additional coordinate hypotheses. GeMS (2019), Problem 16~\cite{r2}, asks for the positive-depth locus. We give an exact description for the full class of log-concave laws with a second moment. The finite-dimensional connection to the Cram\'er transform is studied in Brazitikos, Giannopoulos and Pafis~\cite{r3}.
+
+\paragraph{Why support in the ambient space is insufficient.} A point may satisfy every continuous support test in the Banach space while a measurable linear observation places it at a one-sided endpoint. The covariance-space condition and the strict support inequalities address these two obstructions separately. The example makes the second obstruction visible even for a law of full topological support.
+
 \begin{theorem}Let $X$ be centered and log-concave in a separable real Banach space $B$ with $\EE\|X\|^2<\infty$. Put $G=\overline{\{\ell(X):\ell\in B^*\}}^{L^2}$. A point $x$ has positive Tukey depth if and only if both of the following hold:
 \begin{enumerate}\item Evaluation $\ell(X)\mapsto\ell(x)$ is well-defined and bounded on the indicated linear subspace. Write $h\in G$ for its Riesz representative.
 \item For every nonzero $Z\in G$, $\langle h,Z\rangle<\operatorname{ess\,sup} Z$.
@@ -25,5 +49,13 @@ For sufficiency suppose a sequence of centered variance-one linear observations 
 For almost-sure degeneracy choose an orthonormal sequence $Z_j=\ell_j(X)$ from the continuous linear observations by Gram--Schmidt. At any admissible $x$, the coordinates $\ell_j(x)$ are square-summable by Bessel's inequality. Standardized one-dimensional log-concave densities have a uniform supremum bound $C$ (for instance the one-dimensional isotropic density bound in Lov\'asz--Vempala, \emph{The geometry of logconcave functions and sampling algorithms}). Thus $\PP(Z_j\to0)\le\liminf_j\PP(|Z_j|\le\epsilon)\le2C\epsilon$ for every $\epsilon>0$. Let $\epsilon$ decrease to zero. This last degeneracy also follows by projection from known finite-dimensional expected-depth bounds.\end{proof}
 \paragraph{Full support with a hidden endpoint.} In $B=\ell^2$ put $X_j=2^{-j}(U+G_j)$ with $U$ uniform on $[-1,1]$ and $G_j$ iid standard Gaussians independent of $U$. Finite truncations are log-concave and converge in $L^2(B)$, so the law is log-concave. Its support is full because the independent diagonal Gaussian already has full support, even conditional on $U$. The linear observations $n^{-1}\sum_{j\le n}2^jX_j$ converge in $L^2$ to $U$. At $x_j=c2^{-j}$ the evaluation representative is $3cU$, since $\EE[3cU X_j]=c2^{-j}$ and $U\in G$. Thus every such $x$ lies in the covariance space, yet for $c\ge1$ the observation $Z=U$ violates the strict support inequality. For $|c|<1$ all inequalities are strict: each $Z\in G$ has the form $bU+\sum a_j G_j$ by closedness of this orthogonal span. A nonzero Gaussian part has unbounded upper support; for a pure multiple of $U$ the assertion follows from $|c|<1$.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section*{Verification}
+The results above are written proofs. This manuscript has no accompanying Lean theorem.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{3}
+\bibitem{r1} James Kuelbs and Joel Zinn. Concerns with functional depth. \emph{ALEA 10, 831--855} (2013). \href{https://alea.impa.br/articles/v10/10-35.pdf}{Source}.
+\bibitem{r2} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{r3} Silouanos Brazitikos, Apostolos Giannopoulos and Minas Pafis. Half-space depth of log-concave probability measures. \emph{Preprint} (2022). \href{https://arxiv.org/abs/2201.11992}{arXiv:2201.11992}.
+\end{thebibliography}
 \end{document}

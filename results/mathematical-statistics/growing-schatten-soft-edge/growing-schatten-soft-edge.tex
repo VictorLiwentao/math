@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,9 +25,22 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The bulk-to-edge crossover for growing GUE Schatten norms}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 For the Gaussian unitary ensemble, the manuscript tracks the fluctuations of the Schatten $p$-norm as the real order $p$ increases with matrix size $n$. The scale $p\asymp n^{2/3}$ separates a bulk Gaussian law from a statistic of the two spectral edges. Beyond this scale the larger of the two edge extremes determines the limiting norm fluctuation.
 
@@ -36,7 +49,9 @@ The Lean result concerns monotonicity of the limiting statistic.
 
 The critical power is already present in the classical high-trace theorems. Passing from a trace to its $p$-th root changes the variance normalization. The proof must also handle real orders, both spectral edges, and the rare events that can affect the first two moments after taking the root.
 
-\section{Question} Shuya Yu asks in Section 5.4.6 of her dissertation when the GUE Schatten norm leaves its bulk fluctuation regime as the order grows. We derive its variance crossover from classical high-trace theorems.
+\paragraph{The scale of the spectral edge.} Writing a normalized eigenvalue modulus as $1+O(n^{-2/3})$ shows why raising it to a power of order $n^{2/3}$ retains an order-one edge fluctuation. This calculation locates the crossover. Obtaining a limiting law also requires control of the sum over eigenvalues away from the edge.
+
+\section{Question} Shuya Yu asks in Section~5.4.6 of her dissertation~\cite{r1} when the GUE Schatten norm leaves its bulk fluctuation regime as the order grows. We derive its variance crossover from classical high-trace theorems.
 \begin{theorem}
 Let $G$ be standard Gaussian in the Hilbert--Schmidt space of Hermitian $n\times n$ matrices, and $F_p=(\operatorname{tr}|G|^p)^{1/p}$. Let $p=p_n\to\infty$ be real. If $p=o(n^{2/3})$, then
 \[
@@ -51,7 +66,7 @@ If $p/n^{2/3}\to\lambda\in(0,\infty]$, then $n^{1/6}(F_p-2\sqrt n)$ converges in
 Here $A_i^\pm$ are two independent Airy$_2$ point configurations, ordered from the top. In particular the variance has order $n^{-1/3}$ in these edge regimes.
 \end{theorem}
 \section{Inputs and normalization}
-Put $r_i=|\lambda_i(G)|/(2\sqrt n)$, $T_s=\sum r_i^s$, $M=\max r_i$. For even $m\to\infty$ with $m=o(n^{2/3})$, the Sinai--Soshnikov high-power theorem gives $\EE T_m\asymp n m^{-3/2}$, and convergence of all centered moments to those of a nondegenerate centered Gaussian. For $m\sim c n^{2/3}$ even, $\sup_n\EE T_m<\infty$ by Soshnikov's Theorem 2 (for varying critical constants sandwich powers on either side of one by two fixed critical exponents). At the two edges, the two point processes in coordinates $2n^{2/3}(r_i-1)$, separated by eigenvalue sign, converge jointly to independent Airy processes and their extreme points converge. These are classical inputs.
+Put $r_i=|\lambda_i(G)|/(2\sqrt n)$, $T_s=\sum r_i^s$, $M=\max r_i$. For even $m\to\infty$ with $m=o(n^{2/3})$, the Sinai--Soshnikov high-power theorem, in the form discussed by Soshnikov~\cite[Sections 1--2]{r2}, gives $\EE T_m\asymp n m^{-3/2}$, and convergence of all centered moments to those of a nondegenerate centered Gaussian. For $m\sim c n^{2/3}$ even, $\sup_n\EE T_m<\infty$ by Soshnikov's Theorem 2 (for varying critical constants sandwich powers on either side of one by two fixed critical exponents). At the two edges, the two point processes in coordinates $2n^{2/3}(r_i-1)$, separated by eigenvalue sign, converge jointly to independent Airy processes and their extreme points converge. These are classical inputs.
 We will use $\sup_n\EE|n^{2/3}(-\log M)_+|^j<\infty$ for each fixed $j$. The Ledoux--Rider lower-edge deviation bound applied to the largest algebraic eigenvalue gives $\PP(M<1-u)\le C\exp(-cn^2u^3)$ for $0<u\le1/2$. On $M<1/2$ use $M\ge R/(2n)$, $R=\|G\|_{HS}\sim\chi_{n^2}$. The moments of $(-\log(R/(2n)))_+$ are uniformly bounded (integrate the chi density, or use its bounded inverse moments for sufficiently large $n$). Cauchy--Schwarz with the exponentially small exceptional probability proves the assertion.
 \section{Transfer from even powers}
 Choose $m$ even with $|p-m|\le1$. For $h(x)=x^p-x^m$ on $x\ge0$ and $m\ge8$, elementary differentiation gives
@@ -67,15 +82,19 @@ For $p/n^{2/3}\to\lambda>0$ finite, on every bounded interval of edge coordinate
 \section{Beyond the crossover}
 For any fixed $L>0$ and eventually $p\ge q=L n^{2/3}$, one has $2\sqrt n\,M\le F_p\le F_q$. The extreme eigenvalue limit gives the lower law $V_\infty$ and the upper law is $V_L$. On a common Airy realization, $V_L\downarrow V_\infty$ by the sequence norm limit, using finiteness of the exponential sum for one positive $L$. The distribution squeeze at continuity points gives the result. The same bounds give uniform fourth moments for the rescaled variables using the fixed-$L$ estimate for the upper side and the logarithmic bound for the lower side. Each limiting variable has unbounded upper support since it dominates $A_1^+$, and thus strictly positive variance.
 \paragraph{Sources.}
-\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.4.6};
-\href{https://arxiv.org/abs/math-ph/9907013}{A. Soshnikov, \emph{Universality at the edge of the spectrum of Wigner random matrices}, Sections 1--2, including the Sinai--Soshnikov theorem and the two edges};
-\href{https://arxiv.org/abs/0902.3870}{F. Bornemann, asymptotic independence of GUE extremes};
-\href{https://arxiv.org/abs/0912.5040}{M. Ledoux and B. Rider, small deviations for beta ensembles}. The spectral laws and the critical power for traces are due to earlier authors. Here they yield the norm variance and the real-order transition asked for by Yu.
+S. Yu (2026), Section 5.4.6~\cite{r1};
+A. Soshnikov, \emph{Universality at the edge of the spectrum of Wigner random matrices}, Sections 1--2, including the Sinai--Soshnikov theorem and the two edges~\cite{r2};
+F. Bornemann, asymptotic independence of GUE extremes~\cite{r3};
+M. Ledoux and B. Rider, small deviations for beta ensembles~\cite{r4}. The spectral laws and the critical power for traces are due to earlier authors. Here they yield the norm variance and the real-order transition asked for by Yu.
 \section*{Formal correspondence}
 For any nonempty configuration whose exponential sum is finite at $s>0$, Lean proves that the log-partition expression at $t\ge s$ is no larger than its value at $s$. This is the deterministic monotonicity step on a realization of the two edges. The Gaussian trace limit, Airy convergence, and moment estimates required for the variance statements are analytic and probabilistic inputs to the written proof.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L144}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/SchattenEdgeMonotonicity.lean#L12}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/growing-schatten-soft-edge-monotonicity/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Shuya Yu. \emph{Volume, Entropy, and Concentration in Convex Geometry and High-Dimensional Probability}. University of Delaware dissertation (2026), Section~5.4.6. The subcritical trace input is restated in A. Soshnikov, \href{https://arxiv.org/abs/math-ph/9907013}{\emph{Universality at the edge of the spectrum of Wigner random matrices}}, Section~2, p.~13 of the preprint. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Original text}.
+\begin{thebibliography}{4}
+\bibitem{r1} Shuya Yu. Volume, entropy, and concentration in convex geometry and high-dimensional probability. \emph{Ph.D. dissertation, University of Delaware} (2026). \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Dissertation}.
+\bibitem{r2} Alexander Soshnikov. Universality at the Edge of the Spectrum in Wigner Random Matrices. \emph{Communications in Mathematical Physics} 207 (1999), 697--733. \href{https://arxiv.org/abs/math-ph/9907013}{arXiv:math-ph/9907013}; \href{https://doi.org/10.1007/s002200050743}{doi:\nolinkurl{10.1007/s002200050743}}.
+\bibitem{r3} Folkmar Bornemann. Asymptotic independence of the extreme eigenvalues of Gaussian unitary ensemble. \emph{Journal of Mathematical Physics} 51 (2010), 023514. \href{https://arxiv.org/abs/0902.3870}{arXiv:0902.3870}; \href{https://doi.org/10.1063/1.3290968}{doi:\nolinkurl{10.1063/1.3290968}}.
+\bibitem{r4} Michel Ledoux and Brian Rider. Small deviations for beta ensembles. \emph{Preprint} (2009). \href{https://arxiv.org/abs/0912.5040}{arXiv:0912.5040}.
+\end{thebibliography}
 \end{document}

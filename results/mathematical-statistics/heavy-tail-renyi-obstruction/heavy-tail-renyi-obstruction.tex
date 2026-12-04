@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,14 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp order cutoff for relative Renyi comparisons under power-law tails}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 For the reference density proportional to $(1+|x|^b)^{-a}$ in dimension $n$, prescribing a positive relative R\'enyi divergence of order $p$ does not bound the divergence of order $q>\max(1,p)$ under relative log-concavity. If instead the $s$-th power of the relative density is concave on its positive support, with $s>0$, a finite uniform bound exists exactly for $q<s(ab-n)$. The endpoint belongs to the unbounded regime.
 \end{abstract}
 
 Prescribing the divergence means fixing its value exactly across the examples. The reference law also stays fixed. This isolates the effect of the admissible likelihood ratios from that of changing the reference tail. The cutoff below concerns finiteness of a uniform envelope. Yu's sharp profile comparison would also require identifying extremizers under the proposed geometric hypotheses.
+
+\paragraph{How the tail distinguishes the orders.} A change on a set of small reference probability can have very different costs at two Rényi orders. The construction adjusts the change to keep the lower-order divergence prescribed while the higher-order contribution grows. The tail integrability estimate is the step that determines which power-concavity hypotheses recover control.
 
 \section{Question} Shuya Yu asks for a comparison bounding a higher-order relative R\'enyi divergence in terms of a lower-order one for the heavy-tailed generalized Gaussian reference $\nu(dx)=c(1+|x|^b)^{-a}dx$ on $\mathbb R^n$. The proposed geometric hypotheses are discussed in Sections 5.1.4--5.1.5. We determine what is possible under log-concavity of the relative density alone.
 \begin{theorem}
@@ -71,12 +86,13 @@ Its positive $s$th power is affine. For $r=1,p$ the $r$th integral tends to $m(c
 $R^{(\beta-1)r/s}(1+R^{(r/s-\kappa)_+}\log R)=o(1)$ for bounded $c$. The logarithmic factor for $p=1$ is handled by using a slightly larger $r>1$ with $\beta r/s<\kappa$. On a fixed positive-volume rescaled cap the $q$th integral grows at least as $R^{\beta q/s-\kappa}$. The threshold bracketing from the first proof gives $D_p=d$ exactly.
 At $q=s\kappa>\max(1,p)$ replace $R^{\beta-1}$ by a small \emph{fixed} $\epsilon>0$. The limiting $1$st and $p$th moments are finite by the strict inequalities on their orders. As $\epsilon\downarrow0$ their divergences tend to $-\log m(c)$ by domination, including the Shannon endpoint. Choose the two thresholds first, then fix $\epsilon$ small enough to preserve the strict bracket. For large $R$ interpolate between the thresholds as before. On the cone $x_1>|x|/2$, outside a fixed ball and below $R$, the unnormalized $q$th integral is bounded below by a constant times $\epsilon^{q/s}\int^R r^{q/s-\kappa-1}dr$, which diverges logarithmically. Normalizations stay bounded throughout the bracket. This proves the critical case and the equivalence.
 \paragraph{Scope and source.}
-\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.1.4, Remark 12, and Section 5.1.5}. For a Gaussian reference the corresponding multiplicative inequality holds under relative log-concavity. For these power-law references, even affine logarithms on convex supports preclude it. Yu also discusses additional geometric hypotheses on relative superlevel profiles and restricted ranges for positive power concavity. The cutoff above decides existence of a finite comparison for positive power concavity. It does not identify the optimal finite comparison function below that cutoff.
+S. Yu (2026), Section 5.1.4, Remark 12, and Section 5.1.5~\cite{r1}. For a Gaussian reference the corresponding multiplicative inequality holds under relative log-concavity. For these power-law references, even affine logarithms on convex supports preclude it. Yu also discusses additional geometric hypotheses on relative superlevel profiles and restricted ranges for positive power concavity. The cutoff above decides existence of a finite comparison for positive power concavity. It does not identify the optimal finite comparison function below that cutoff.
 \section*{Formal correspondence}
 The cutoff target quantifies over measurable nonnegative likelihood ratios of mass one. Its integrability assumptions distinguish the Shannon case $p=1$ from the power moments at other orders. It asserts both finiteness of the higher moment and a common bound on divergence precisely below the critical order. The companion package constructs the log-affine counterexamples with exactly prescribed lower divergence and treats relative varentropy.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L38}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/RenyiPowerCutoff.lean#L89}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/renyi-sharp-power-cutoff/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Shuya Yu. \emph{Volume, Entropy, and Concentration in Convex Geometry and High-Dimensional Probability}. University of Delaware dissertation (2026), Remark~12 and Sections~5.1.4--5.1.5. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Original text}.
+\begin{thebibliography}{1}
+\bibitem{r1} Shuya Yu. Volume, entropy, and concentration in convex geometry and high-dimensional probability. \emph{Ph.D. dissertation, University of Delaware} (2026). \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Dissertation}.
+\end{thebibliography}
 \end{document}

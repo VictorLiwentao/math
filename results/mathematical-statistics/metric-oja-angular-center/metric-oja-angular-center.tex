@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,9 +11,32 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A stochastically smallest angle cosine can miss the metric Oja median}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\begin{document}\maketitle
-\paragraph{Conjecture.} \href{https://arxiv.org/abs/2411.11580}{Zamanifarizhandi and Virta (2024)}, \href{https://doi.org/10.1016/j.csda.2026.108447}{published Section 6(c)}, propose that the point with strictly stochastically smallest two-observation angle cosine uniquely maximizes their metric Oja depth $D_{O3}$. We obtain strict CDF inequalities at every threshold in $(-1,1)$. The space is a compact subset of the Euclidean plane with its ambient distance.
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A stochastically smallest angle cosine can miss the metric Oja median}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}We construct an atomless probability law on a compact subset of the Euclidean plane. At one site the cosine of the angle formed by two independent observations is strictly stochastically smaller than at every competing site, yet another site has greater metric Oja depth. Thus stochastic comparison of the angles alone does not characterize a metric Oja median.\end{abstract}
+\paragraph{Conjecture.} Zamanifarizhandi and Virta (2024)~\cite{r1}, published Section 6(c), propose that the point with strictly stochastically smallest two-observation angle cosine uniquely maximizes their metric Oja depth $D_{O3}$. We obtain strict CDF inequalities at every threshold in $(-1,1)$. The space is a compact subset of the Euclidean plane with its ambient distance.
+
+\paragraph{What the angle distribution omits.} Ordering the angle cosines compares a marginal distribution. Metric Oja depth also uses distances to the two observations. A competing site can have less favorable angles yet obtain a larger depth when the radii associated with those angles are taken into account.
 
 \begin{theorem}For some atomless law and sites $A,B$ in this space, the angle cosine at $A$ is strictly stochastically smaller than at every other site, yet $D_{O3}(A)<D_{O3}(B)$.\end{theorem}
 \begin{proof}Write $u(\theta)=(\cos\theta,\sin\theta)$ and let $X=r(\theta)u(\theta)$ with $\theta$ uniform and $r^{-1}=1+a\cos2\theta$, $a>0$ small. Give its image curve and the two additional sites $A=t(1+3a/4)e_1$, $B=t e_2$ the Euclidean distance. Choose $a$ first, then $t>0$ small. The Gram determinant of three displacement vectors in a plane is zero. Thus formula (2) of the source reduces exactly to $D_{O3}(x)=[1+2(\EE|X-x|)^3]^{-1}$. The mean distance has zero gradient at the origin and Hessian
@@ -36,5 +59,11 @@ The autocorrelation error is uniformly $O_a(t^3)$ with integral zero over the fu
 It remains to compare with every point on the curve. At $a=0$, directions to a uniform circle as seen from a boundary point are uniform on a semicircle. For small $a$ the direction density on its inward semicircle is uniformly $(1+O(a))/\pi$ at every boundary point. Here are details. Write the curve in complex notation as $z(\theta)$. The ratio $(z(\theta)-z(\phi))/(e^{i\theta}-e^{i\phi})$ extends in $C^1$ over the diagonal, is $1+O(a)$ in $C^1$ by the integral formula for divided differences, and has a single-valued small argument. The derivative of the chord angle in $\theta$ is thus $1/2+O(a)$ on $(\phi,\phi+2\pi)$. Its endpoint limits are opposite tangent directions and its total range is a semicircle. Change variables to obtain the density bound. For $v=\alpha/\pi$ the angular CDF on a uniform semicircle is $2v-v^2$. For $v\le1/2$ this is at least $3v/2$; for $v\ge1/2$ its upper tail is at most $(1-v)/2$. The perturbed boundary probabilities and tails are within multiplicative $1+O(a)$ of these quantities. At $A$ they are within factors $1+O_a(t)$ of $v$ and $1-v$, respectively. Choosing $a,t$ as above gives $F_A<F_x$ for every boundary site and every interior threshold. Coincidences with sampled sites have probability zero. \end{proof}
 \paragraph{Domain.} The ambient metric on the curve and two sites is part of the example. If the whole Euclidean plane is available, a nonatomic noncollinear law of finite first moment has a geometric median with zero mean unit direction. Expected cosine is the squared norm of this mean. In that setting strict stochastic minimality forces the geometric median, which maximizes the planar formula above.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\section*{Verification}
+The results above are written proofs. This manuscript has no accompanying Lean theorem. The accompanying \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/results/mathematical-statistics/metric-oja-angular-center/verify.py}{Python script} checks finite instances.
+Independent mathematical review and priority confirmation are pending.
+
+\begin{thebibliography}{1}
+\bibitem{r1} Vida Zamanifarizhandi and Joni Virta. Metric Oja depth, new statistical tool for estimating the most central objects. \emph{Computational Statistics \& Data Analysis} 224 (2026), 108447. \href{https://arxiv.org/abs/2411.11580}{arXiv:2411.11580}; \href{https://doi.org/10.1016/j.csda.2026.108447}{doi:\nolinkurl{10.1016/j.csda.2026.108447}}.
+\end{thebibliography}
 \end{document}

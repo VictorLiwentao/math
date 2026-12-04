@@ -1,5 +1,7 @@
 # Research release · Papers 26–35
 
+The [December 4 manuscript index](manuscripts-above-70.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
+
 Wentao Li · December 2026
 
 Ten manuscripts, ranked by their existing catalogue scores with ties ordered alphabetically by title. Seven have a main theorem in Lean. Three have supporting results in Lean. The first two papers answer the same finite-subset question with different constructions. [Papers 1–5](research-release.md) · [Papers 6–15](research-release-2.md) · [Papers 16–25](research-release-3.md) · [Papers 36–45](research-release-5.md) · [All papers](../results/README.md)

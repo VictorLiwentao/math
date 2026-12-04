@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr,tikz}
@@ -24,11 +24,15 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 3, 2026}
+\date{Revised December 4, 2026}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}Two perpendicular rectangles have a square as their Minkowski midpoint. At scale $1/1000$ the magnitude of this square is strictly smaller than the geometric mean of the two rectangle magnitudes, reversing Madiman's proposed inequality. We separate the values by rational bounds. The same obstruction gives counterexamples for every $1<p\le2$ and for maximum diversity. A mismatch between the support function of a square and a quadratic form gives the strict gap.\end{abstract}
 \section{Question and main result} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$. Aishwarya records the proposal as a personal communication in May 2015 and states it publicly in his 2021 dissertation (p.~12, also p.~102). We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
+
+\paragraph{The role of the orientation.} The two rectangles have equal magnitude by rotation. Consequently the proposed geometric-mean bound would force their Minkowski midpoint to have at least that same magnitude. The midpoint is a square. This reduces the disproof to a comparison of two explicit shapes at one common scale.
+
 \begin{theorem}
 In the Euclidean plane let $t=1/1000$, $\epsilon=1/100$, $Q=[-1,1]^2$,
 \[
@@ -93,6 +97,7 @@ Aishwarya records both the conjecture and the positive $p=1$ result \cite[Theore
 The target \texttt{euclidean\_counterexample} asserts midpoint equality and the three rational inequalities for both magnitude and maximum diversity. Lean represents planar points by complex numbers. For the lower estimate its proof assigns equal positive mass to the four corners of each rectangle. The written argument uses an inscribed interval instead. The target \texttt{all\_exponents} quantifies over real $1<p\le2$ and permits the width and scale to depend on $p$. The bundled Python calculation checks only the final rational comparison.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L90}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/MadimanAllExponents.lean#L816}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MadimanAllExponents.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/madiman-all-exponents/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{aish} G. Aishwarya. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Some information-theoretic notions of size in the metric setting}. Ph.D. dissertation, University of Delaware (2021), pp.~12, 83, 102 and reference 38, crediting M. Madiman (May 2015).

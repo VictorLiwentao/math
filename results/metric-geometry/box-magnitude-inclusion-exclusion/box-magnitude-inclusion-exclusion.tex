@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,14 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Two boxes disprove asymptotic inclusion-exclusion for magnitude}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 Two adjacent Euclidean unit five-cubes have a magnitude inclusion--exclusion defect asymptotic to $-t^4/(96\pi^2)$ at dilation $t$. Their union is a box and their intersection is a unit four-cube. The volume contributions cancel. The remaining face term and the magnitude of the common face have different coefficients.
 \end{abstract}
 
 The intersection has dimension four in an ambient space of dimension five. It contributes on exactly the same scale as the boundary term of each five-dimensional box. Dropping it, or applying a smooth-domain formula that assumes a full-dimensional intersection, would change the limiting coefficient.
+
+\paragraph{The first term that can see the defect.} Inclusion--exclusion holds for volume, so comparing only the leading powers of the dilation parameter cannot decide the magnitude identity for adjacent boxes. The useful coefficient is the first surviving boundary contribution after subtracting the two boxes and adding back their common face.
 
 \section{Question} Leinster and Meckes, Section 5(5), ask whether magnitude satisfies asymptotic inclusion--exclusion on compact convex Euclidean sets with convex union. We disprove this by calculating the face term for rectangular boxes. Throughout, $|tK|$ denotes the magnitude of $K$ with distances multiplied by $t$.
 \begin{theorem}
@@ -60,14 +75,17 @@ For the upper bound take a product over coordinates of the one-dimensional profi
 \section{The common face}
 The intersection is intrinsically a Euclidean four-cube. By the leading volume theorem for magnitude, $|t(A\cap B)|=t^4/(4!\omega_4)+o(t^4)=t^4/(12\pi^2)+o(t^4)$. The box volumes cancel and the boundary area of the union loses two copies of the unit face. The net coefficient is $1/(12\pi^2)-6/(64\pi^2)=-1/(96\pi^2)$. This one convex cut disproves the universal limit.
 \paragraph{Sources and distinction from prior results.}
-\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Section 5(5), Theorem 4.14};
-\href{https://arxiv.org/abs/1507.02502}{J. A. Barcel\'o and A. Carbery, variational formula};
-\href{https://arxiv.org/abs/1706.06839}{H. Gimperlein and M. Goffeng, Theorem 2 and Remark 3}. Their smooth-domain face coefficient agrees with ours. Their asymptotic inclusion--exclusion result assumes a smooth full-dimensional intersection. The boxes have a lower-dimensional intersection, explicitly allowed in the question. Earlier failures of the proposed intrinsic-volume formula for individual bodies do not by themselves disprove this limit.
+T. Leinster and M. Meckes, Section 5(5), Theorem 4.14~\cite{r1};
+J. A. Barcel\'o and A. Carbery, variational formula~\cite{r2};
+H. Gimperlein and M. Goffeng, Theorem 2 and Remark 3~\cite{r3}. Their smooth-domain face coefficient agrees with ours. Their asymptotic inclusion--exclusion result assumes a smooth full-dimensional intersection. The boxes have a lower-dimensional intersection, explicitly allowed in the question. Earlier failures of the proposed intrinsic-volume formula for individual bodies do not by themselves disprove this limit.
 \section*{Formal correspondence}
 The reader statement uses the same adjacent boxes as the written proof, and defines magnitude using finite signed weights of total mass one and the exponential distance kernel. The comparator packages establish the face profile, an admissible five-dimensional trial function, the magnitude limit on the common face, and the signed defect for the union. The coefficient refers to union plus intersection minus the two individual magnitudes.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L120}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/BoxMagnitudeCut.lean#L25}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/submissions/box-inclusion-exclusion-counterexample/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
-\section*{Original source}
-Tom Leinster and Mark W. Meckes. \emph{The magnitude of a metric space: from category theory to geometric measure theory}. arXiv:1606.00095 (2016), Section~5, Question~(5). \href{https://arxiv.org/abs/1606.00095}{Original text}.
+\begin{thebibliography}{3}
+\bibitem{r1} Tom Leinster and Mark W. Meckes. The magnitude of a metric space: from category theory to geometric measure theory. \emph{Measure Theory in Non-Smooth Spaces} (2017), 156--193. \href{https://arxiv.org/abs/1606.00095}{arXiv:1606.00095}; \href{https://doi.org/10.1515/9783110550832-005}{doi:\nolinkurl{10.1515/9783110550832-005}}.
+\bibitem{r2} Juan Antonio Barcelo and Anthony Carbery. On the magnitudes of compact sets in Euclidean spaces. \emph{Preprint} (2015). \href{https://arxiv.org/abs/1507.02502}{arXiv:1507.02502}.
+\bibitem{r3} Heiko Gimperlein and Magnus Goffeng. On the magnitude function of domains in Euclidean space. \emph{American Journal of Mathematics} 143 (2021), 939--967. \href{https://arxiv.org/abs/1706.06839}{arXiv:1706.06839}; \href{https://doi.org/10.1353/ajm.2021.0023}{doi:\nolinkurl{10.1353/ajm.2021.0023}}.
+\end{thebibliography}
 \end{document}

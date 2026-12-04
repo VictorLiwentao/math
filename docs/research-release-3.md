@@ -1,5 +1,7 @@
 # Research release · Papers 16–25
 
+The [December 4 manuscript index](manuscripts-above-70.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
+
 Wentao Li · December 2026
 
 These are the next ten manuscripts by catalogue significance score, with ties ordered alphabetically by title. The scores are editorial estimates. Seven papers have a main theorem in Lean. For the other three, the table names the mathematical step with formal coverage. [Papers 1–5](research-release.md) · [Papers 6–15](research-release-2.md) · [Papers 26–35](research-release-4.md) · [All papers](../results/README.md)

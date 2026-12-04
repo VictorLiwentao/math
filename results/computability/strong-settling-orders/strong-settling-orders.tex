@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Countable orders of strong settling times}}
 \newtheorem{theorem}{Theorem}
@@ -12,7 +12,23 @@
 \newcommand{\wtt}{\mathrm{wtt}}
 \title{Countable orders of strong settling times}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,6 +41,8 @@ For a computable enumeration of a computably enumerable (c.e.) set $A$, let $m_A
                  (\forall^{\infty} x)\quad m_B(x)> f(m_A(g(x))).
 \]
 The quantifier means for all sufficiently large $x$. The relation is independent of the chosen c.e. enumerations \cite{cs,soare}. Write $A\le_T B$ for oracle computability and $A\le_{\wtt}B$ if a computable function bounds the use of the oracle on each input. A c.e. degree $\mathbf d$ is high when $\mathbf d'=\mathbf 0''$, and incomplete when $\mathbf d<\mathbf 0'$.
+
+\paragraph{Timing versus degree.} A reduction between computably enumerable sets constrains their information content. A strong settling-time comparison also constrains when their enumerations stabilize. The coding has to meet these timing requirements while ensuring that incomparable elements of the original order do not acquire accidental comparisons.
 
 \begin{theorem}\label{main}
 Every countable partial order embeds in the c.e. sets so that for distinct $p,q$,
@@ -128,6 +146,12 @@ This rules out $A_a\le_{\wtt}A_b$ by the bounded-use settling lemma \cite[Lemma 
 Here is a direct proof of the lemma in the situation used here. Suppose $\Phi^B$ computes a c.e. set $A$ with computable nondecreasing use bound $h(n)\ge n$ for the first $n+1$ inputs. Both sets in the application have dominant moduli, so $s=m_B(h(n))\ge n$ eventually. For any given $s$, and each $v\le s$, wait for a new entry into $B$ below or at $h(v)$ after stage $s$, or for the computations on the stage-$s$ oracle through input $v$ to converge with the stated use and agree with an observed stage of $A$ after $s$. One event must occur: if the relevant prefix of $B$ has settled then all those computations are correct and the matching stage of $A$ exists. This gives a computable time bound $f(s)$ by dovetailing the finitely many waits and taking the largest observed stage. At $s=m_B(h(n))$ the second alternative for $v=n$ certifies that $A$ has already settled through $n$. Thus $m_A(n)\le f(m_B(h(n)))$ eventually, contradicting (4). Together with identity-bounded comparability this proves the asserted simultaneous embedding under weak truth-table reducibility.
 
 Conversely, a nonzero c.e. degree with two representatives $A<_{\sst}B$ must be high. The noncomputable c.e. set $A$ is infinite, so a computable $g(x)$ can find the position of some entry after stage $x$; hence $m_A(g(x))>x$. Strong domination, with increasing computable $f$, makes $m_B$ dominant. Since $B$ computes $m_B$, Martin's characterization of highness applies \cite{martin}. Degree zero has just one weak truth-table degree of computable sets and cannot contain the required embeddings. This finishes Theorem~\ref{degrees}.
+
+\section*{Formal verification}
+A dominant settling modulus makes every total program eligible at all sufficiently large inputs. Eligibility for arbitrary programs is computably enumerable and decidable with oracle queries bounded by the input. A computable compiler supplies majorants; actual response entries between final markers yield the full strong comparison between rows. The \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/SettlingReduction.lean}{identity-use reduction} then gives Turing reducibility. Constructs one computable strict partial order containing an induced copy of every countable order. Its computable sequence of linear extensions preserves comparisons and reverses each eligible pair arbitrarily late. For c.e. rows realizing the finite responses and degree data, this yields both comparability equivalences and the identity use bound throughout each copy. The moving-marker enumeration, uniform oracle decoding, degree assignment and incomplete effective join in the main construction remain unverified.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/SettlingScheduledEmbedding.lean#L1452}{\texttt{single\_degree\_from\_rows}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/SettlingScheduledEmbedding.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/strong-settling-orders-schedule/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
 
 \begin{thebibliography}{9}
 \bibitem{cs} B. F. Csima and R. A. Shore. \href{https://doi.org/10.2178/jsl/1191333856}{The settling-time reducibility ordering}. Journal of Symbolic Logic 72 (2007), 1055--1071. \href{https://www.math.uwaterloo.ca/~csima/papers/settlingtime.pdf}{Authors' text, Conjecture 7.16}.

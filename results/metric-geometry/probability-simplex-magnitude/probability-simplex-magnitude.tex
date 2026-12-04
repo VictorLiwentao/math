@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=18mm,top=18mm,bottom=17mm]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,15 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A probability simplex disproves the intrinsic-volume criterion for magnitude}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}\maketitle
 \begin{abstract}
 Meckes asked whether finite magnitude characterizes finite first Holmes--Thompson intrinsic volume for compact convex subsets of $L_1$. We construct a compact convex subset of the probability simplex in $\ell_1$ with infinite first intrinsic volume and magnitude at most $e^{2t}$ at scale $t$. The extra probability coordinate places the Hilbert representatives on a common sphere, while the remaining coordinates retain a divergent sum of widths.
 \end{abstract}
 
-The sufficient direction was already proved in Corollary~1.4 of the source. For the converse, the example has to satisfy compactness, convexity and finite magnitude at the same time. An unbounded sequence of finite sections certifies divergence of the intrinsic volume of that same compact set.
+The sufficient direction was already proved in Corollary~1.4~\cite{ref1} of the source. For the converse, the example has to satisfy compactness, convexity and finite magnitude at the same time. An unbounded sequence of finite sections certifies divergence of the intrinsic volume of that same compact set.
+
+\paragraph{Why a simplex is useful.} A probability vector has nonnegative coordinates of fixed sum. These two constraints allow a common bound on the magnitude of its finite subspaces. At the same time the coordinate directions can contribute an unbounded total to the first intrinsic volume. Both features must hold in a single compact convex set.
 
 \section{Question} Meckes's Conjecture 1.5 predicts that a compact convex subset of $L_1$ has finite magnitude if and only if its first Holmes--Thompson intrinsic volume is finite. We give a counterexample to necessity.
 \begin{theorem}
@@ -59,7 +73,7 @@ For a norm $\|v\|=\sum_j|\ell_j(v)|$ on a finite-dimensional real space, Meckes'
 \]
 Taking the supremum over $N$ proves divergence. This calculation uses the intrinsic norm of the affine slice.
 \section{Relation to the earlier simplex}
-\href{https://arxiv.org/abs/2112.12889}{T. Leinster and M. Meckes, Theorem 2.1} proved that the simplex with vertices $0,a_ie_i$ has infinite magnitude when $\sum a_i=\infty$. The coordinate that records the unused probability reverses that conclusion. In fact the change can be arbitrarily small in Lipschitz distance: attach the coordinate $\epsilon(1-\sum x_i)$, $0<\epsilon\le1$. This changes any distance by a factor in $[1,1+\epsilon]$. In the interval-indicator embedding above, put a center of constant value $c=(1-1/\epsilon)/2$ on the added coordinate's interval $(0,\epsilon)$ and zero elsewhere. The squared distance to that center equals $\sum x_i+(1-2c)\epsilon(1-\sum x_i)+\epsilon c^2=1+\epsilon c^2$. The same Gram expansion gives finite magnitude at every scale. The limit with the added coordinate removed is the earlier infinite-magnitude simplex.
+T. Leinster and M. Meckes, Theorem 2.1~\cite{ref2} proved that the simplex with vertices $0,a_ie_i$ has infinite magnitude when $\sum a_i=\infty$. The coordinate that records the unused probability reverses that conclusion. In fact the change can be arbitrarily small in Lipschitz distance: attach the coordinate $\epsilon(1-\sum x_i)$, $0<\epsilon\le1$. This changes any distance by a factor in $[1,1+\epsilon]$. In the interval-indicator embedding above, put a center of constant value $c=(1-1/\epsilon)/2$ on the added coordinate's interval $(0,\epsilon)$ and zero elsewhere. The squared distance to that center equals $\sum x_i+(1-2c)\epsilon(1-\sum x_i)+\epsilon c^2=1+\epsilon c^2$. The same Gram expansion gives finite magnitude at every scale. The limit with the added coordinate removed is the earlier infinite-magnitude simplex.
 \section{An exact finite-dimensional comparison}
 For the standard probability simplex on $m$ coordinates the same construction gives
 \[
@@ -75,8 +89,9 @@ The formal witness is the closed convex hull of the pinned probability vectors. 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L52}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean#L418}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/probability-simplex-magnitude/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
 \small
+
 \begin{thebibliography}{9}
-\bibitem{ref1} M. W. Meckes. \href{https://arxiv.org/abs/2206.02600}{\emph{Magnitude and Holmes-Thompson intrinsic volumes of convex bodies}}. arXiv:2206.02600 (2022).
-\bibitem{ref2} T. Leinster and M. Meckes. \href{https://arxiv.org/abs/2112.12889}{\emph{Spaces of extremal magnitude}}. arXiv:2112.12889 (2021).
+\bibitem{ref1} Mark W. Meckes. Magnitude and Holmes–Thompson intrinsic volumes of convex bodies. \emph{Canadian Mathematical Bulletin} 66 (2022), 854--867. \href{https://arxiv.org/abs/2206.02600}{arXiv:2206.02600}; \href{https://doi.org/10.4153/S0008439522000728}{doi:\nolinkurl{10.4153/S0008439522000728}}.
+\bibitem{ref2} Tom Leinster and Mark Meckes. Spaces of extremal magnitude. \emph{Proceedings of the American Mathematical Society} 151 (2023), 3967--3973. \href{https://arxiv.org/abs/2112.12889}{arXiv:2112.12889}; \href{https://doi.org/10.1090/proc/16433}{doi:\nolinkurl{10.1090/proc/16433}}.
 \end{thebibliography}
 \end{document}

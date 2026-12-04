@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
@@ -24,11 +24,15 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp radius for noncentral sections in arbitrary codimension}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 3, 2026}
+\date{Revised December 4, 2026}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}For every dimension $d\ge1$, the closed Euclidean ball of radius $\sqrt3$ lies in a specified superlevel set of every even isotropic log-concave density. An isotropic cube shows that the radius is optimal. Applying the density estimate to a marginal gives a lower bound for translated sections of symmetric convex bodies in every codimension. The proof uses the directional variance of a uniform convex body and a single level chosen independently of direction.\end{abstract}
 \section{Question and main result} In Section~5.3.3 (pp.~80--81) of her 2026 dissertation, Shuya Yu asks how far from the origin a multidimensional even isotropic log-concave density retains a uniform lower bound. This controls noncentral sections in arbitrary codimension. The one-dimensional endpoint is $\sqrt3$. We obtain that same closed radius simultaneously in all dimensions.
+
+\paragraph{Where the sharp radius enters.} The level of the density has to work in every direction at once. Choosing a separate level for each direction would give no ball inclusion. The upper semicontinuous representative also matters at the boundary, where the pointwise assertion includes equality of the radius.
+
 \begin{theorem}
 Let $f$ be the upper semicontinuous representative of an even log-concave probability density of covariance $I$ on $\RR^d$. Put $a_d=\sqrt{(d+1)(d+2)}$. Then
 \[
@@ -59,6 +63,8 @@ Yu asks for $\delta_d>1$ in the level-set inclusion \cite[Section~5.3.3]{yu}. If
 The target \texttt{density\_theorem} gives both inequalities of Theorem~1 in positive integer dimension. The target \texttt{section\_lower} writes the body in orthogonal product coordinates and bounds the fiber over a vector $y$ with $\|y\|\le\sqrt3 L_K$. An orthonormal change of coordinates identifies an arbitrary slicing plane with a coordinate plane and preserves the induced Lebesgue measures. The package also compares the directional moment bound, the section density, and the cube sharpness statements.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L67}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/SharpRadiusSections.lean#L1040}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SharpRadiusSections.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/sharp-radius-all-sections/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+
+\filbreak
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{yu} S. Yu. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Volume, entropy, and concentration in convex geometry and high-dimensional probability}. Ph.D. dissertation, University of Delaware (2026), Section 5.3.3, pp.~80--81.

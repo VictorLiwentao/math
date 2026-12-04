@@ -1,8 +1,8 @@
-\documentclass[10pt]{article}
+\documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.88in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,18 +12,35 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Resistance-distance graph transformers can miss bipartiteness}}
 \title{Resistance-distance graph transformers can miss bipartiteness}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
-\begin{center}{\Large\bfseries Resistance-distance graph transformers can miss bipartiteness}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 Two connected graphs have identical resistance-refinement colors at every depth. One is bipartite and the other contains triangles. Shortest-path refinement and their Laplacian spectra both distinguish them.
 \end{abstract}
-\section*{Resistance refinement misses both shortest paths and spectra}
-For a finite simple connected graph, resistance-distance Weisfeiler--Leman refinement (RD-WL) updates each vertex color by the multiset of other vertices' colors paired with their effective resistances to the vertex. Starting from identical features, we construct two graphs with identical RD-WL colors at every depth, but different shortest-path refinement colors, triangle counts, adjacency spectra, and ordinary Laplacian spectra. This disproves the two proposed implications in Section 6 of Zhang, Luo, Wang and He. Their examples already establish separation in the other direction for shortest-path refinement. The comparison concerns distance-informed node refinement, not access to an entire labeled resistance matrix.
+\section*{Resistance refinement and the two implications}
+For a finite simple connected graph, resistance-distance Weisfeiler--Leman refinement (RD-WL) updates each vertex color by the multiset of other vertices' colors paired with their effective resistances to the vertex. Starting from identical features, we construct two graphs with identical RD-WL colors at every depth, but different shortest-path refinement colors, triangle counts, adjacency spectra, and ordinary Laplacian spectra. This disproves the two proposed implications in Section 6 of Zhang, Luo, Wang and He~\cite{r1}. Their examples already establish separation in the other direction for shortest-path refinement. The comparison concerns distance-informed node refinement, not access to an entire labeled resistance matrix.
 
-\textbf{A pair of ordinary unweighted graphs.} Place three terminals on a triangle in a base graph. On each side, include a direct edge and also $s$ disjoint paths of length $s$ between the same terminals, using new interior vertices for every path. Take any integer $s\ge4$. Assign signs to edges. Initially each direct edge is positive, and each long path has precisely its last edge negative, with a fixed orientation per side. The two-sheet lift has vertices $(v,\epsilon)$, $\epsilon\in\{+1,-1\}$, and an edge from $(u,\epsilon)$ to $(v,\epsilon\tau_{uv})$ for every base edge with sign $\tau_{uv}$. For the second lift, reverse the signs of all the edges of just one side incident to one of its two terminals. Both lifts are connected, since a direct edge and a long path form a negative cycle in each signing. The graphs are unweighted and simple.
+\paragraph{What the two lifts preserve.} Effective resistance is evaluated at zero spectral parameter. Eliminating interior vertices there can erase the distinction between the two sign choices in a lift. Bipartiteness still detects the sign accumulated around a cycle. Thus agreement of the refinement at every round is compatible with a discrepancy visible to elementary graph invariants.
 
-\textbf{Why effective resistance loses the sign of the direct triangle.} Write $L$ for the unsigned base Laplacian and $Q$ for the signed Laplacian, with quadratic form $\sum_{ij\in E}(z_i-\tau_{ij}z_j)^2$ (one summand per edge). The symmetric and antisymmetric sheet subspaces give the orthogonal decomposition of the lift Laplacian into $L$ and $Q$. Connectedness of the base and a negative cycle imply $Q\succ0$. Equivalently the pseudoinverse entries of the lift satisfy
+\subsection*{A pair of ordinary unweighted graphs}
+Place three terminals on a triangle in a base graph. On each side, include a direct edge and also $s$ disjoint paths of length $s$ between the same terminals, using new interior vertices for every path. Take any integer $s\ge4$. Assign signs to edges. Initially each direct edge is positive, and each long path has precisely its last edge negative, with a fixed orientation per side. The two-sheet lift has vertices $(v,\epsilon)$, $\epsilon\in\{+1,-1\}$, and an edge from $(u,\epsilon)$ to $(v,\epsilon\tau_{uv})$ for every base edge with sign $\tau_{uv}$. For the second lift, reverse the signs of all the edges of just one side incident to one of its two terminals. Both lifts are connected, since a direct edge and a long path form a negative cycle in each signing. The graphs are unweighted and simple.
+
+\subsection*{Why effective resistance loses the sign of the direct triangle}
+Write $L$ for the unsigned base Laplacian and $Q$ for the signed Laplacian, with quadratic form $\sum_{ij\in E}(z_i-\tau_{ij}z_j)^2$ (one summand per edge). The symmetric and antisymmetric sheet subspaces give the orthogonal decomposition of the lift Laplacian into $L$ and $Q$. Connectedness of the base and a negative cycle imply $Q\succ0$. Equivalently the pseudoinverse entries of the lift satisfy
 \[
  \mathcal L^+_{(u,\epsilon),(v,\eta)}
    =\tfrac12\{L^+_{uv}+\epsilon\eta (Q^{-1})_{uv}\}.
@@ -40,18 +57,25 @@ For completeness consider the centered real Gaussian of precision $Q$. Its termi
 
 For each fixed $(u,\epsilon)$ and base vertex $v$, the unordered pair of lift resistances to $(v,+)$ and $(v,-)$ is determined by the diagonals of the lift pseudoinverse, $L^+_{uv}$ and $|(Q^{-1})_{uv}|$, since $R_{xy}=\mathcal L^+_{xx}+\mathcal L^+_{yy}-2\mathcal L^+_{xy}$. The pair is identical in both graphs for each $u,v$. Even if both lifts are given a different color for every base fiber, their two sheets have identical updated signatures within each corresponding fiber, inductively at every round. Forgetting those colors proves the assertion for unfeatured graphs as well.
 
-\textbf{What shortest paths and spectra see.} In the first graph, the six terminals on direct edges form two disjoint triangles. Traveling from a terminal to the other terminal sheet requires traversing a long path of length $s$ or more. In the second graph the six direct edges form a single hexagon, so all terminal pairs are within distance three. Shortest-path refinement sees terminal degree $2(s+1)$ in the first round, whereas all interior vertices have degree two. In the second round it can count distance-at-most-three vertices of terminal degree. The two graphs differ. Every triangle uses only direct edges since every long path has internal degree-two vertices and length at least four. The triangle counts are two and zero. Therefore the adjacency cube traces differ. For the usual Laplacian, $\operatorname{tr}(D-A)^3=\sum_v d_v^3+3\sum_v d_v^2-\operatorname{tr}A^3$, and the degree lists agree, so the Laplacian spectra differ as well. The spectral discrepancy persists with normalized Laplacians: for $P=D^{-1/2}AD^{-1/2}$, $\operatorname{tr}P^2$ agrees by the identical edge degree-types and $\operatorname{tr}P^3$ counts positively weighted triangles.
+\subsection*{What shortest paths and spectra see}
+In the first graph, the six terminals on direct edges form two disjoint triangles. Traveling from a terminal to the other terminal sheet requires traversing a long path of length $s$ or more. In the second graph the six direct edges form a single hexagon, so all terminal pairs are within distance three. Shortest-path refinement sees terminal degree $2(s+1)$ in the first round, whereas all interior vertices have degree two. In the second round it can count distance-at-most-three vertices of terminal degree. The two graphs differ. Every triangle uses only direct edges since every long path has internal degree-two vertices and length at least four. The triangle counts are two and zero. Therefore the adjacency cube traces differ. For the usual Laplacian, $\operatorname{tr}(D-A)^3=\sum_v d_v^3+3\sum_v d_v^2-\operatorname{tr}A^3$, and the degree lists agree, so the Laplacian spectra differ as well. The spectral discrepancy persists with normalized Laplacians: for $P=D^{-1/2}AD^{-1/2}$, $\operatorname{tr}P^2$ agrees by the identical edge degree-types and $\operatorname{tr}P^3$ counts positively weighted triangles.
 
-\textbf{Bipartiteness and general cancellation.} For even $s$, the second lift is bipartite. Change the sheet labels at some terminals to make every direct terminal edge negative; this is possible since the product of the three direct signs is negative. Each long path now has positive sign product. Change labels at its internal vertices successively so that each of its $s$ edges becomes negative, consistent with even length and positive product. The resulting lift has only edges between the two sheets. The first lift has triangles. More generally the same signed Schur-complement argument works after replacing every edge of any connected simple base template by such a collection of parallel paths: after eliminating interiors, terminal precision is diagonal, and distinct edge gadgets have at most one shared terminal. Hence arbitrary differences in the cycle signs of the direct-edge template are invisible to all rounds of resistance refinement.
+\subsection*{Bipartiteness and general cancellation}
+For even $s$, the second lift is bipartite. Change the sheet labels at some terminals to make every direct terminal edge negative; this is possible since the product of the three direct signs is negative. Each long path now has positive sign product. Change labels at its internal vertices successively so that each of its $s$ edges becomes negative, consistent with even length and positive product. The resulting lift has only edges between the two sheets. The first lift has triangles. More generally the same signed Schur-complement argument works after replacing every edge of any connected simple base template by such a collection of parallel paths: after eliminating interiors, terminal precision is diagonal, and distinct edge gadgets have at most one shared terminal. Hence arbitrary differences in the cycle signs of the direct-edge template are invisible to all rounds of resistance refinement.
 
-Black, Wan, Mishne, Nayyeri and Wang had suggested incomparability on empirical grounds and proved equivalence of RD-WL to refinement using $L^+$. Equality of a global resistance histogram alone cannot settle the question about arbitrary rounds. The paired-fiber calculation above proves that stronger indistinguishability directly.
+Black, Wan, Mishne, Nayyeri and Wang~\cite{r2} had suggested incomparability on empirical grounds and proved equivalence of RD-WL to refinement using $L^+$. Equality of a global resistance histogram~\cite{r3} alone cannot settle the question about arbitrary rounds. The paired-fiber calculation above proves that stronger indistinguishability directly.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://openreview.net/forum?id=r9hNv76KoT3}{Bohang Zhang, Shengjie Luo, Liwei Wang and Di He (2022), Section 6 (ICLR 2023; first posted in 2022)}.
-\item \href{https://proceedings.mlr.press/v235/black24b.html}{Black, Wan, Mishne, Nayyeri and Wang, Comparing Graph Transformers via Positional Encodings (ICML 2024)}.
-\item \href{https://arxiv.org/abs/2301.09505}{Zhang et al., original paper, Section 6}.
-\item \href{https://arxiv.org/abs/2403.06096}{Xu, Zhou and Pan, graphs sharing global resistance spectra}.
-\end{itemize}
+
 {\small Research draft. Independent review of the argument and priority is pending.}
+
+\section*{Formal verification}
+Two connected simple graphs on 78 vertices have equal resistance-refinement colors at every depth for every common labeling of their fibers. Two rounds of shortest-path refinement distinguish them. Their ordinary Laplacian characteristic polynomials differ, and exactly one graph is bipartite. The construction for all $s\ge4$ and the separate claims about adjacency and normalized spectra are outside this theorem.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/ResistanceLifts.lean#L475}{\texttt{separation}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/ResistanceLifts.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/resistance-blind-lifts/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{r1} Bohang Zhang, Shengjie Luo, Liwei Wang and Di He. Rethinking the Expressive Power of GNNs via Graph Biconnectivity. \emph{International Conference on Learning Representations} (2023). \href{https://openreview.net/forum?id=r9hNv76KoT3}{Source}; \href{https://arxiv.org/abs/2301.09505}{arXiv:2301.09505}.
+\bibitem{r2} Mitchell Black, Zhengchao Wan, Gal Mishne, Amir Nayyeri and Yusu Wang. Comparing Graph Transformers via Positional Encodings. \emph{International Conference on Machine Learning} (2024), 4103--4139. \href{https://proceedings.mlr.press/v235/black24b.html}{Proceedings}.
+\bibitem{r3} Si-Ao Xu, Huan Zhou and Xiang-Feng Pan. A method for constructing graphs with the same resistance spectrum. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2403.06096}{arXiv:2403.06096}.
+\end{thebibliography}
 \end{document}

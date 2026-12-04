@@ -1,12 +1,35 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
-\title{Signed distance equilibria on closed Euclidean submanifolds}\author{Wentao Li}\date{Research draft, November 2026}
-\begin{document}\maketitle
+\title{Signed distance equilibria on closed Euclidean submanifolds}\author{Wentao Li}\date{Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\pdftrailerid{}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Signed distance equilibria on closed Euclidean submanifolds}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}
 Every compact smooth embedded Euclidean manifold without boundary carries a unique finite signed measure of mass one whose mean chordal distance is constant on the manifold. Its density is smooth, varies continuously with the embedding in the smooth topology, and is strictly positive near a round sphere. This gives a signed existence theorem in all dimensions and a perturbation proof for positive equilibria near spheres.
 \end{abstract}
 Steinerberger \cite[Section 1.4, Questions 2--4]{s} asked about positive equilibria on boundaries in higher dimensions, an alternative existence method, and signed equilibria. He proved positive existence for sufficiently round plane curves under a curvature bound. Finch \cite{f} subsequently investigated particular ellipses and an ellipsoid by spectral discretization. We address the signed problem for smooth closed manifolds and derive a positive result for a neighborhood of the sphere. The smooth perturbation hypothesis here is stronger than control of curvature alone.
+
+\paragraph{The two uses of the distance kernel.} Strict negativity of the energy on signed measures of mass zero gives uniqueness once an equilibrium exists. Existence needs a range argument for the integral operator. Its local elliptic symbol provides that argument and also explains why a measure initially sought among distributions ends up having a smooth density.
+
 \begin{theorem}
 Let $X:M^m\hookrightarrow\mathbb R^N$ be a smooth embedding of a nonempty compact manifold without boundary, $m\ge1$. There exists exactly one finite signed Borel measure $\nu$ of mass one on $M$ such that $x\mapsto\int |X(x)-X(y)|\,d\nu(y)$ is constant. This measure has a smooth density. It attains the maximal signed distance energy. With respect to a fixed smooth positive density on $M$, its density depends continuously, in every fixed Sobolev norm, on the embedding in the $C^\infty$ topology. In particular the equilibrium is positive for every smooth embedding sufficiently close to the standard round sphere.
 \end{theorem}
@@ -36,11 +59,18 @@ This follows by integrating $1-\cos(\xi\cdot(u-v))$ against $|\xi|^{-N-1}$; the 
 
 The augmented operator is bijective also from $H^s\oplus\mathbb R$ to $H^{s+m+1}\oplus\mathbb R$ for $s\ge s_0$, by regularity and the base-space inverse. Norm continuity and the Neumann inverse lemma give continuous dependence at each such $s$, hence also at lower exponents. Taking $s>m/2$ gives uniform convergence of densities. On the round sphere the equilibrium is normalized area by symmetry and uniqueness. Its density is bounded away from zero on the compact sphere for any fixed smooth positive reference density, proving the neighborhood assertion.
 \end{proof}
-\paragraph{Priority and limits.} Strict negative type, uniqueness and the energy criterion are classical. We use established elliptic theory; related analysis for exponential distance kernels appears in \cite{g}. The existence result concerns smooth compact embedded manifolds without boundary with ambient Euclidean distance. Positivity for an arbitrary convex hypersurface is not asserted. Independent review and formal verification are pending.
+\paragraph{Priority and limits.} Strict negative type, uniqueness and the energy criterion are classical. We use established elliptic theory; related analysis for exponential distance kernels appears in \cite{g}. The existence result concerns smooth compact embedded manifolds without boundary with ambient Euclidean distance. Positivity for an arbitrary convex hypersurface is not asserted. Independent mathematical review is pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\section*{Formal verification}
+Every constant-potential mass-one signed measure on a compact embedded Euclidean set is the unique equilibrium and strictly maximizes the signed chordal energy. Normalized area supplies such a measure on every round unit sphere. Existence and smooth density for each arbitrary closed embedded manifold, Sobolev continuity under varying embeddings, and positivity in a neighborhood of the standard sphere embedding remain open in this formalization.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/SignedDistanceEquilibrium.lean#L534}{\texttt{compact\_equilibrium}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/SignedDistanceEquilibrium.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/signed-distance-equilibrium/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{4}
 \bibitem{s} S. Steinerberger. \href{https://arxiv.org/abs/2602.19311}{Distance equilibrium measures and curvature in metric spaces} (2026).
 \bibitem{f} S. Finch. \href{https://arxiv.org/abs/2611.31045}{When positivity matters: maximal distance integrals on curves and surfaces} (2026).
-\bibitem{g} H. Gimperlein, M. Goffeng and N. Louca. \href{https://arxiv.org/abs/2201.11363}{The magnitude and spectral geometry}.
+\bibitem{g} Heiko Gimperlein, Magnus Goffeng and Nikoletta Louca. The magnitude and spectral geometry. \emph{American Journal of Mathematics} 148 (2026), 1151-1198. \href{https://arxiv.org/abs/2201.11363}{arXiv:2201.11363}; \href{https://doi.org/10.1353/ajm.2026.a997142}{doi:\nolinkurl{10.1353/ajm.2026.a997142}}.
 \bibitem{h} L. H\"ormander. The Analysis of Linear Partial Differential Operators III. Springer, Chapter XVIII.
-\end{thebibliography}\end{document}
+\end{thebibliography}
+\end{document}

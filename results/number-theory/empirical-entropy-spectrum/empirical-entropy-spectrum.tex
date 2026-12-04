@@ -1,12 +1,34 @@
 \documentclass[11pt]{article}
-\usepackage[margin=.88in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
-\title{How many different empirical Shannon entropies are there?}\author{Wentao Li}\date{Research draft, November 2026}
+\title{How many different empirical Shannon entropies are there?}\author{Wentao Li}\date{Revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\usepackage{lmodern}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={How many different empirical Shannon entropies are there?}}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\usepackage[T1]{fontenc}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
 \begin{abstract}Almost every partition of $N$ into a fixed number of positive parts is uniquely determined, among partitions of that length, by its exact Shannon entropy. Across all lengths, the logarithm of the number of distinct entropies agrees with the logarithm of the cumulative prime-partition count to within $O(N^{1/3}\log N)$. We determine its leading constant and its first double-logarithmic correction. The latter rules out the additive logarithmic error in a proposed lower bound of Elgart and Rosenberg.
 \end{abstract}
 Let $\sigma(N)$ count entropy values of unordered positive counts $t_i$ summing to $N$; let $\sigma_I(N)$ impose length $I$. We work with natural logs and exact real-valued entropy. Moon and Rosenberg \cite{mr} asked for the asymptotic count. Elgart and Rosenberg \cite[Sections 4--5]{er} bounded the leading unrestricted logarithmic constant within a factor $\sqrt2$, and bounded the fixed-length count up to logarithmic powers. We determine the constant and the fixed-length asymptotic. A multiplicative equivalent for the unrestricted count remains open.
+
+\paragraph{Turning entropy into arithmetic.} After the total count is fixed, equality of two empirical entropies is equivalent to equality of explicit products of integer powers. Prime valuations can therefore distinguish many count vectors. Counting all possible entropies and proving that collisions are rare among fixed-length vectors require different estimates for these valuations.
+
 \begin{theorem}\label{main}Let $Q(N)$ count all prime partitions of integers $0$ through $N$, including the empty partition. For $N\ge2$,
 \[
 0\le\log\sigma(N)-\log Q(N)=O(N^{1/3}\log(2N)).
@@ -46,10 +68,17 @@ There are $\binom{N-1}{I-1}$ ordered compositions. Integers up to $N$ with all p
 \]
 This follows by summing $(N/t)^{3/4}$ on smooth integers and bounding the log product by $O(\sum_{j\le Y}j^{-3/4})$. Once one part is fixed, there are $O_I(N^{I-2})$ completions. A large prime square in a specified part excludes at most $O_I(N^{I-1}\sum_{j>Y}j^{-2})$ compositions. Two specified parts divisible by the same $p>Y$ admit at most $(N/p)^2$ pairs, each with $O_I(N^{I-3})$ completions. Summing over pairs and primes gives $o(N^{I-1})$ exceptions in total. Good compositions have distinct parts and each good partition has exactly $I!$ orders. Bad unordered partitions are at most as numerous as bad compositions. Moreover each bad partition can collide with at most one good partition since the good partitions have distinct values. Both claims follow.\hfill$\square$
 
-The prime coding is related to both source papers. Searches of their titles, the OEIS sequence and later citations found no earlier proof of the matched constant or almost-everywhere fixed-length uniqueness. Finite computations can compare exact integer entropy codes. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/EmpiricalEntropyFixed.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+The prime coding is related to both source papers. Searches of their titles, the OEIS sequence and later citations found no earlier proof of the matched constant or almost-everywhere fixed-length uniqueness. Finite computations can compare exact integer entropy codes. Independent mathematical review and priority confirmation are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\section*{Formal verification}
+At every fixed positive group count, the Shannon spectrum has the stated asymptotic and the ambiguous fraction tends to zero. For unrestricted partitions the logarithmic counting gap over cumulative prime partitions lies between zero and $8N^{1/3}\log(2N)$. \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/EmpiricalEntropyFixed.lean}{Fixed-length theorem} $\cdot$ \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/EmpiricalEntropyGap.lean}{Unrestricted comparison} The prime-partition asymptotic and its double-log correction remain open in Lean.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/EmpiricalEntropyFixed.lean#L895}{\texttt{fixed\_asymptotic}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/EmpiricalEntropyFixed.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/empirical-entropy-spectrum-fixed/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{3}
 \bibitem{mr} B.~K. Moon and N.~A. Rosenberg. \href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Rosenberg/rosen5.html}{Integer sequences for diversity statistics}. J. Integer Seq. 29 (2026), 26.1.5.
 \bibitem{er} S.~S. Elgart and N.~A. Rosenberg. \href{https://surim.stanford.edu/sites/g/files/sbiybj26191/files/media/file/shoshana_elgart_wr_0.pdf}{The number of possible values for the Shannon index in large populations}. Stanford SURIM, August 15, 2026.
 \bibitem{bartel} J. Bartel, R.~K. Bhaduri, M. Brack and M.~V.~N. Murthy. \href{https://arxiv.org/abs/1609.06497}{Asymptotic prime partitions of integers}. Phys. Rev. E 95 (2017), 052108.
-\end{thebibliography}\end{document}
+\end{thebibliography}
+\end{document}

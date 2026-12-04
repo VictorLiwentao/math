@@ -1,5 +1,7 @@
 # Five research papers with reproducible proofs
 
+The [December 4 manuscript index](manuscripts-above-70.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
+
 Wentao Li · December 3, 2026 · [Next ten papers](research-release-2.md)
 
 These are the five highest-scoring manuscripts in the catalogue. Each paper gives the original question, its hypotheses, a written argument, and the scope of its Lean proof. The scores are the catalogue’s significance estimates. Independent mathematical review and priority confirmation are pending.

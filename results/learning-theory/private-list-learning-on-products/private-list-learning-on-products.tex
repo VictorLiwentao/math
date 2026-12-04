@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Private list learning can fail at both dimensions one}}
 \newtheorem{theorem}{Theorem}
@@ -12,7 +12,23 @@
 \newcommand{\MD}{\operatorname{MD}}
 \title{Private list learning can fail at both dimensions one}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\pdftrailerid{}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{21,65,98}
+\hypersetup{pdfdisplaydoctitle=true,colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -23,6 +39,8 @@ Hanneke, Moran, Schefler and Tsubari asked whether finite list Littlestone dimen
 A $k$-list predictor returns at most $k$ labels per query and errs when the true label is absent. We use the realizable PAC model of \cite{hmst}: for every distribution labelled by a member of the class, an $(\alpha,\beta)$-accurate learner returns a predictor of error at most $\alpha$ with probability at least $1-\beta$. Outputs can be arbitrary list predictors. Replacing one training example gives neighbouring data sets. $(\varepsilon,\delta)$-privacy means that their output laws $P,Q$ obey $P(E)\le e^\varepsilon Q(E)+\delta$ in both directions for every event $E$.
 
 The dimension $\LD_k$ is the largest depth of a complete $(k+1)$-ary mistake tree with distinct outgoing labels at each node, all paths realizable. The dimension $\MD_k$ is the largest length of an ordered list of points on which the class realizes all nondecreasing assignments for some ordered set of $k+1$ distinct labels. In particular it must realize every constant assignment from that label set. The open question in \cite[\S1, p.~6]{hmst} asks whether finiteness of both dimensions suffices for private $k$-list learning.
+
+\paragraph{Why list size matters.} On the constructed class the combinatorial dimensions and the online mistake bound are small. A private learner must also keep its output laws close on neighboring datasets. The packing argument exploits the missing label in a short output list to impose many incompatible requirements on those laws. For single-label private learning, finite Littlestone dimension is necessary~\cite{alon}. The list-valued online model is studied by Moran, Sharon, Tsubari and Yosebashvili~\cite{online}.
 
 \begin{theorem}\label{main}
 For every $k\ge2$ there is a finite-support class on $\N^2$ with label set $\{0,1,\ldots,k\}$ and $\LD_k=\MD_k=1$ that is not privately PAC $k$-list learnable. This holds for approximate privacy with $\varepsilon=0.1$ and $\delta\le c_k/(m+1)$ on $m$ examples, for some constant $c_k>0$ and fixed positive accuracy and confidence parameters.
@@ -124,6 +142,12 @@ Every child records at least one previously unseen level on some axis: a vector 
 \end{proof}
 
 For example, coloring a product of $r$ three-element chains by the entire cell gives widths $2^r$, $2r+1$ and $3^r$. The finite-support construction of Theorem~\ref{main} also handles list length two. Within the product-coloring model alone, three different colors always occur along some signed chain: take three differently colored cells and their coordinatewise median. Choose two cells whose colors differ from the median's color. The median lies between those two cells in each coordinate, producing the chain.
+
+\section*{Formal verification}
+For every list size k $\ge$ 2 the planar class has list Littlestone dimension one and monotone dimension one, yet even improper private PAC list learning fails at the displayed fixed accuracy and confidence. The proof includes a packing bound for arbitrary measurable output spaces and sharp examples at its boundary.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/PrivateList.lean#L1435}{\texttt{separation}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/PrivateList.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/private-list-learning-on-products/comparator.json}{Comparator targets}.
+Independent mathematical review and priority confirmation are pending.
 
 \begin{thebibliography}{9}
 \bibitem{hmst} S. Hanneke, S. Moran, H. Schefler and I. Tsubari, \emph{Private List Learnability vs. Online List Learnability}, COLT 2025, PMLR \textbf{291}, 5173--5213. \href{https://proceedings.mlr.press/v291/hanneke25d.html}{Open question in Section 1 and empirical conversion and packing in the appendices}.

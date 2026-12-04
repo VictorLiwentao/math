@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,13 +25,29 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Finite samples can lose magnitude continuity at a singleton}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 2026}
+\date{Revised December 4, 2026}
 
-\begin{document}\maketitle
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\begin{document}
+\maketitle
 \begin{abstract}
 Finite subsets of a single compact convex tractable subset of $L^1[0,1]$ converge to the origin in Hausdorff distance. Their magnitudes converge to $3/2$, while the origin has magnitude one. An explicit weighting gives the value at every level.
 \end{abstract}
 \paragraph{Question.} Kali\v{s}nik and Le\v{s}nik conjectured that magnitude is continuous on the finite subsets of any tractable subspace of $L_1$, with the Hausdorff metric. The companion conjecture about compact subsets has a prior counterexample with an infinite limiting set. We disprove the finite-subset assertion at a single point.
+
+\paragraph{A useful contrast within the construction.} Hausdorff closeness to the origin controls the lengths of individual spokes. The weighting equation also counts how many spokes there are. Letting their number increase while their lengths shrink leaves a contribution that can be computed exactly at scale one.
+
 \begin{theorem}
 There is a compact convex tractable $T\subset L_1[0,1]$ containing finite sets $F_n\to\{0\}$ with
 \[
@@ -47,12 +63,17 @@ Write $r=e^{-1/n}$. The root-to-leaf similarities are $r$, and distinct leaves h
 \section{Comparison with the star-shaped argument}
 Every nonempty compact subset of $T$ itself has the one-point property, by the same uniform bound at scale $t$. Thus the forward implications in Proposition 3.9 of arXiv v2 (March 2026) would contradict the finite levels above. In that proof $\delta B^T(0,1)\subset B^T(0,\delta)$ gives a \emph{lower} bound on the larger ball's magnitude; the one-point property of the scaled unit ball supplies no upper bound on the larger ball. A normed vector space has equality of these balls, whereas a star-shaped subset need only satisfy the inclusion. This identifies the step where the example departs from the claimed implication.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/2506.21128}{S. Kali\v{s}nik and D. Le\v{s}nik (first posted 2025), Definition 3.2 and Conjecture 5.1};
-\href{https://arxiv.org/abs/2610.13958}{V. S. Pendyala (2026), Theorems 5.1 and 5.5}. The latter paper proves continuity at finite subsets in a fixed finite-dimensional positive definite normed space and disproves the compact-subspace assertion using a dimension drop. \href{https://arxiv.org/abs/2609.26560}{Kali\v{s}nik and Le\v{s}nik (2026)} also prove continuity at finite subsets in fixed $\ell_1^N$. Our limiting set and all approximants are finite.
+S. Kali\v{s}nik and D. Le\v{s}nik (first posted 2025), Definition 3.2 and Conjecture 5.1~\cite{r1};
+V. S. Pendyala (2026), Theorems 5.1 and 5.5~\cite{r2}. The latter paper proves continuity at finite subsets in a fixed finite-dimensional positive definite normed space and disproves the compact-subspace assertion using a dimension drop. Kali\v{s}nik and Le\v{s}nik (2026)~\cite{r3} also prove continuity at finite subsets in fixed $\ell_1^N$. Our limiting set and all approximants are finite.
 
 \section*{Formal correspondence}
 The formal construction uses indicators of individual intervals in $L^1[0,1]$. It proves finiteness, Hausdorff convergence, the exact value at each level, and the two different limiting values. The companion paper uses unions of intervals to make the limit equal the magnitude of the whole convex set.
 
 \href{https://arxiv.org/abs/2506.21128v2}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L34}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FiniteSampleMagnitude.lean#L132}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/submissions/finite-sample-magnitude-discontinuity/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
+\begin{thebibliography}{3}
+\bibitem{r1} Sara Kališnik and Davorin Lešnik. Tractable metric spaces and magnitude continuity. \emph{Bulletin of the London Mathematical Society} 58 (2026). \href{https://arxiv.org/abs/2506.21128}{arXiv:2506.21128}; \href{https://arxiv.org/abs/2506.21128v2}{arXiv:2506.21128v2}; \href{https://doi.org/10.1112/blms.70380}{doi:\nolinkurl{10.1112/blms.70380}}.
+\bibitem{r2} Venkata Siddharth Pendyala. Thirteen Results in Magnitude Theory. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.13958}{arXiv:2610.13958}.
+\bibitem{r3} Sara Kališnik and Davorin Lešnik. Continuity of Magnitude at Finite Subsets of $\ell_1^N$. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2609.26560}{arXiv:2609.26560}.
+\end{thebibliography}
 \end{document}

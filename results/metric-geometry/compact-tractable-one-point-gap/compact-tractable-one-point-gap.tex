@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
@@ -24,7 +24,8 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Every small-scale magnitude limit occurs on a compact $L_1$ space}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Revised December 3, 2026}
+\date{Revised December 4, 2026}
+\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}For each $L>1$ we construct one countable compact subset of $L_1$ whose magnitude tends to $L$ as the metric shrinks. It has one accumulation point and finite magnitude at every positive scale. Each fixed nonempty finite sample has limit one. The example answers a question of Kali\v{s}nik and Le\v{s}nik about the one-point property. The gap arises because the finite samples witnessing the lower bound grow while the scale is held fixed.\end{abstract}
@@ -34,6 +35,9 @@ For a metric space $(K,d)$, write $tK=(K,td)$. Its magnitude at scale $t$ is the
  \frac{(\sum_i w_i)^2}{\sum_{i,j}w_iw_j e^{-t d(v_i,v_j)}} .
 \]
 For our $L_1$ metric this is the usual positive-definite magnitude. A nonempty space has the one-point property when this quantity tends to one as $t\downarrow0$. The singleton test always gives a lower bound of one.
+
+\paragraph{Two orders of limits.} Fixing a finite sample before sending the scale to zero gives magnitude one. The compact space tests all finite samples at each scale, so the sample that detects the excess may change with the scale. The construction uses an upper bound uniform over samples and a scale-dependent signed test for the lower bound.
+
 \begin{theorem}
 For every real $L>1$ there is a countable compact set $K\subset L_1$, with just one accumulation point, such that $\operatorname{Mag}(tK)<\infty$ at every $t>0$ and
 \[
@@ -82,10 +86,11 @@ Leinster and Meckes prove the one-point property for compact sets in finite-dime
 The reference theorem \texttt{small\_scale\_gap} quantifies over all real $L>1$ and includes compactness, the unique accumulation point, bounded signed energy ratios on every closed ball at every positive scale, and the limit for each nonempty finite sample. Its proof constructs Bernoulli events with private atoms and takes $c=\sqrt{2(L-1)}$. In that construction the limit is $1+c^2/2$. The interval construction above has limit $1+c^2/4$. The two arguments establish the same existence theorem using different witnesses. The accompanying rational Gram-matrix check concerns the interval construction only.
 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L29}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/CompactTractableMagnitudeGap.lean#L770}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/CompactTractableMagnitudeGap.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/compact-tractable-one-point-gap/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{kl} S. Kali\v{s}nik and D. Le\v{s}nik. \href{https://doi.org/10.1112/blms.70380}{Tractable metric spaces and magnitude continuity}. arXiv:2506.21128v2, question following Corollary 3.11 (2025); published in the Bulletin of the London Mathematical Society (2026).
-\bibitem{lm} T. Leinster and M. Meckes. \href{https://doi.org/10.1090/proc/16433}{Spaces of extremal magnitude}. Proceedings of the American Mathematical Society, DOI 10.1090/proc/16433.
-\bibitem{ry} E. Roff and M. Yoshinaga. \href{https://arxiv.org/abs/2312.14497}{The small-scale limit of magnitude and the one-point property}. Bulletin of the London Mathematical Society 57 (2025), 1841--1855.
+\bibitem{lm} Tom Leinster and Mark Meckes. Spaces of extremal magnitude. \emph{Proceedings of the American Mathematical Society} 151 (2023), 3967--3973. \href{https://doi.org/10.1090/proc/16433}{doi:\nolinkurl{10.1090/proc/16433}}.
+\bibitem{ry} Emily Roff and Masahiko Yoshinaga. The small‐scale limit of magnitude and the one‐point property. \emph{Bulletin of the London Mathematical Society} 57 (2025), 1841--1855. \href{https://arxiv.org/abs/2312.14497}{arXiv:2312.14497}; \href{https://doi.org/10.1112/blms.70064}{doi:\nolinkurl{10.1112/blms.70064}}.
 \end{thebibliography}
 \end{document}
