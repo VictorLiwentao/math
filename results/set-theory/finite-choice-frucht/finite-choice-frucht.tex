@@ -1,13 +1,27 @@
 \documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
-\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Finite choice implies Frucht's theorem},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Finite choice and graph automorphisms}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
 \setlength{\emergencystretch}{2em}
-\hypersetup{pdfauthor={Wentao Li},pdftitle={Finite choice implies Frucht's theorem}}
+
+
+
 \title{Finite choice implies Frucht's theorem}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Revised December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -34,4 +48,9 @@ Any automorphism fixes each label and has vertex action $h\mapsto ah$, where $v_
 For the ordering principle, linearly order the union of the given finite sets and take their minima. Order extension implies the ordering principle by extending the equality order. The Boolean prime ideal theorem implies the ordering principle by propositional compactness: introduce comparison variables for pairs and impose the linear-order axioms, each finite group of constraints being satisfiable on a finite set. Choice for families of well-orderable nonempty sets includes finite choice. The fifth principle is finite choice itself. Thus all five imply Frucht's theorem over ZFA. This is compatible with the failure of its converses.
 \paragraph{Sources.} [1] Brian Pinsky, \emph{Frucht's theorem without choice} (2023), especially the colored Cayley construction and Appendix 6.1, \url{https://arxiv.org/abs/2305.11382v1}. His \href{https://sites.math.rutgers.edu/~bp466/frucht.pdf}{author-hosted revision} also lists all five implications.
 [2] Junhong Chen and Daheng Ju, \emph{Frucht's theorem and other set-theoretic principles below the axiom of choice and the axiom of foundation} (2026), \url{https://arxiv.org/abs/2607.23891v2}, give an equivalence using embeddings into rigid graphs. The selector argument here gives the needed rigidity directly. Independent review of proof and priority is pending.
+\section*{Formal correspondence}
+The formal reader takes a selector on nonempty finite subsets as an explicit hypothesis and produces a simple graph with the prescribed automorphism group. Separate targets cover the other sufficient hypotheses through the graph-action construction. The selector must operate uniformly across finite sizes. The axiom audit records the Lean metatheory, including classical choice. The manuscript explains how the construction is carried out in ZFA.
+
+\href{https://arxiv.org/abs/2305.11382v1}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L137}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/FiniteFruchtPrinciples.lean#L93}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/finite-choice-frucht-principles/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \end{document}

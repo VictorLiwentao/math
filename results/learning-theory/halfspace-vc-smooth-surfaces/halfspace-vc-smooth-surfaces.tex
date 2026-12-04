@@ -1,7 +1,21 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=21mm,vmargin=20mm]{geometry}
+
 \usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr}
+\definecolor{inklink}{HTML}{154972}
+\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Distance comparisons can shatter arbitrarily many points on a smooth surface},pdfdisplaydoctitle=true}
+\pdftrailerid{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Distance comparisons on smooth surfaces}
+\fancyhead[R]{\small Wentao Li}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\RR}{\mathbb R}
@@ -11,9 +25,12 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Distance comparisons can shatter arbitrarily many points on a smooth surface}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\pdftrailerid{}
+\date{Revised December 2026}
+
 \begin{document}\maketitle
+\begin{abstract}
+We construct smooth perturbations of the hyperbolic plane and the flat torus on which distance comparisons realize every finite labeling. We also give a finiteness argument for compact real-analytic Riemannian manifolds. These statements locate one distinction relevant to the regularity question for metric halfspaces.
+\end{abstract}
 
 \paragraph{Source.} \href{https://doi.org/10.1080/01621459.2021.2011298}{Dai and L\'opez-Pintado, \emph{Tukey's Depth for Object Data}}, discuss when the comparison sets $H(a,b)=\{x:d(x,a)\le d(x,b)\}$ have finite VC dimension. Their entropy condition is a sufficient condition for a distribution-uniform rate. Our question concerns the comparison sets themselves.
 \begin{theorem}On the hyperbolic plane there are smooth complete metrics arbitrarily close to the hyperbolic metric in any specified finite derivative norm, identical to it outside a compact set, for which comparisons strictly shatter sets of unbounded size. The same is true on a flat two-torus relative to its flat metric. In contrast every compact connected real-analytic Riemannian manifold without boundary has finite comparison VC dimension.\end{theorem}
@@ -22,5 +39,10 @@ For each probe and site pair choose one of its two segments to penalize, encodin
 For the analytic assertion choose a finite system of relatively compact analytic charts covering the compact manifold, with closures inside larger charts. Parameterize the closed tangent disk bundle of a fixed radius greater than the diameter, using this finite atlas. The exponential map on the bundle is analytic by analytic dependence for the geodesic equation and completeness. In these relatively compact charts its graph, the metric norm, and their restrictions to compact chart boxes are globally subanalytic (use finitely many smaller boxes for the graph of the exponential). Squared distance is definable in the real field with restricted analytic functions: minimize $|v|^2$ over this compact bundle subject to $\exp_x(v)=y$. A minimizer exists by Hopf--Rinow. Comparisons are therefore a single finite-chart definable family. The finite-VC theorem for definable families in an o-minimal structure gives the result. The same argument gives finite VC for balls. The compactness in this step supplies a bounded domain for the analytic maps.\end{proof}
 \paragraph{Literature.} For the o-minimal VC theorem see \href{https://doi.org/10.1112/jlms/s2-45.2.377}{Laskowski, \emph{Vapnik--Chervonenkis classes of definable sets}} (equivalently, o-minimal theories have NIP). The ball classifiers studied by \href{https://arxiv.org/abs/2611.13337}{Bhusal et al.} use a radius threshold instead of a second learned site.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/HyperbolicPlaneComparisons.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+
+\section*{Formal correspondence}
+The two formal packages construct smooth perturbations on the plane and torus and check strict comparisons for every finite labeling. The reader statement specializes the plane result and spells out the path distance. The argument for compact real-analytic manifolds uses definability and is in the manuscript. Dai and L\'opez-Pintado discuss finiteness on sufficiently regular spaces before Proposition 3, without proposing a precise smoothness threshold.
+
+\href{https://doi.org/10.1080/01621459.2021.2011298}{Original source} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L124}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicPlaneComparisons.lean#L1509}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/submissions/halfspace-vc-smooth-surfaces-hyperbolic/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
+
 \end{document}

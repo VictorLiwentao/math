@@ -19,3 +19,7 @@ Choose one member of each finite family of subsets of the label set. A moving au
 **Priority.** Independent priority review is pending. Pinsky provided the earlier bounds and colored Cayley construction. Chen and Ju subsequently related Frucht’s theorem to embeddings into rigid graphs. [Author’s revision](https://sites.math.rutgers.edu/~bp466/frucht.pdf) · [Chen and Ju](https://arxiv.org/abs/2607.23891v2)
 
 **Significance · 76/100.** Finds one weak-choice hypothesis that settles five stated implications, including the ordering principle. Pinsky had already shown why choosing separately for each fixed family size is insufficient. [Scoring benchmark](../../../docs/scores-and-sources.md)
+
+## Formal statement and proof
+
+A finite-subset selector gives a simple graph with any prescribed automorphism group. Companion targets connect four further hypotheses to the construction. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L137) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/FiniteFruchtPrinciples.lean#L93) · [Release and verification](../../../docs/research-release-5.md)

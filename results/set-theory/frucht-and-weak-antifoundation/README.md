@@ -19,3 +19,7 @@ A single application of Frucht's theorem supplies a rigid graph containing a cop
 **Priority.** Independent priority review is pending. Chen and Ju provide the reverse chain, the graph expansion and the earlier global and dependent-choice bounds. The draft supplies reusable labels from one set-sized instance of Frucht's theorem.
 
 **Significance · 76/100.** Identifies four previously distinguished principles and answers three published implication questions with one construction. The equivalence concerns weak representations of non-well-founded sets. [Scoring benchmark](../../../docs/scores-and-sources.md)
+
+## Formal statement and proof
+
+The forward implication from graph representation to the weak rooted-graph principle. The equivalence uses Chen and Ju’s reverse implications. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L142) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/WeakFruchtConjecture.lean#L21) · [Release and verification](../../../docs/research-release-5.md)
