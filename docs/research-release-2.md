@@ -2,7 +2,7 @@
 
 Wentao Li · December 2026
 
-These ten manuscripts follow the five in the first release. Rank uses the highest recorded catalogue score and breaks ties by title in alphabetical order. The scores are Wentao Li’s editorial estimates of significance. Nine papers have a main result represented in Lean. For the paper on roots of Lebesgue automorphisms, Lean verifies the reduction underlying the complexity classification. [First five papers](research-release.md) · [Full catalogue](../results/README.md)
+These ten manuscripts follow the five in the first release. Rank uses the highest recorded catalogue score and breaks ties by title in alphabetical order. The catalogue scores are editorial estimates of mathematical significance. Nine papers have a main result represented in Lean. For the paper on roots of Lebesgue automorphisms, Lean verifies the reduction underlying the complexity classification. [First five papers](research-release.md) · [Full catalogue](../results/README.md)
 
 | Score | Paper and original question | Formal coverage |
 | ---: | --- | --- |
@@ -23,7 +23,11 @@ Each PDF links its statement to an immutable proof revision. The short Lean file
 
 Across 23 comparator packages there are 77 distinct named targets. A Hilbert-space theorem appears in two packages, giving 78 target checks. Each comparator compares the solution against the declared reference, audits the axiom dependencies, and invokes Lean’s default kernel, nanoda and con-ron. The ten reader-facing derivations have a separate Lean build and axiom audit. The permitted axioms are propositional extensionality, classical choice and quotient soundness. Independent mathematical review and confirmation of priority are pending. [Proof workflow](../.github/workflows/research-release.yml)
 
-Two distinctions affect how these results should be cited. The Banach-space manuscript strengthens an existing example by classifying the ambient spaces. In the power-locus manuscript, the continuity of the tower construction and the application of the conjugacy-hardness theorem are in the written proof. The release makes no claim of external peer review.
+Two distinctions affect how these results should be cited. The Banach-space manuscript strengthens an existing example by classifying the ambient spaces. In the power-locus manuscript, the continuity of the tower construction and the application of the conjugacy-hardness theorem are in the written proof.
+
+## Verification record
+
+The record gives the source revision, the SHA-256 of each PDF, the exact theorem names, and the axioms Lean reports for each one. For example, the equivalence-relation lemma in the hypergraph diagonal argument uses no axioms. The theorem giving its classes continuum cardinality uses the three listed above. The raw transcripts preserve that distinction. [Machine-readable record](research-release-2/verification.json) · [Raw transcripts](research-release-2/transcripts/) · [GitHub Actions run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47235451307)
 
 ## Reproduce the release
 
