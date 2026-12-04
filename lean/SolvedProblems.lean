@@ -360,3 +360,4 @@ public import SolvedProblems.JackLaxRows
 public import SolvedProblems.JackLaxSpectralUniqueness
 public import SolvedProblems.CantorMagnitudeOscillation
 public import SolvedProblems.DecemberRelease
+public import SolvedProblems.SecondResearchRelease
