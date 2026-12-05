@@ -251,6 +251,8 @@ The December 5 revision expands the mathematical arguments. For instance, the co
 
 ## Reproduction
 
+The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47499978782/job/145611569462) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/solved-problems/commit/d6ca2ca7bfd3634df534fd06575da13f2523bc42).
+
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
 This edition contains 576 pages, 618 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
