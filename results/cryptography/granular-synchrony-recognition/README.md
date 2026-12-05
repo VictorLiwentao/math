@@ -1,6 +1,6 @@
 # How hard is it to recognize a network that supports granular synchrony?
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 [Proof (PDF)](granular-synchrony-recognition.pdf) · [LaTeX](granular-synchrony-recognition.tex) · [Reproduce the checks](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/granular-synchrony-recognition/citation.bib)
 

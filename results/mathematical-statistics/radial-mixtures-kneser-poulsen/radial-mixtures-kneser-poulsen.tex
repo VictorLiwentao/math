@@ -1,16 +1,16 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
+\usepackage[a4paper,hmargin=28mm,top=26mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
 \definecolor{inklink}{HTML}{154972}
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li},pdftitle={Radial mixtures under contractions of their centers},pdfdisplaydoctitle=true}
+\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Radial mixtures under contractions of their centers},pdfdisplaydoctitle=true}
 \pdftrailerid{}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\itshape Radial mixtures under contractions}
-\fancyhead[R]{\small Wentao Li}
+\fancyhead[R]{}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{15pt}
 \setlength{\emergencystretch}{2em}
@@ -23,7 +23,7 @@
 \DeclareMathOperator{\conv}{conv}
 \DeclareMathOperator{\relint}{relint}
 \title{Radial mixtures under contractions of their centers}
-\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
@@ -45,19 +45,34 @@ We prove the more general characterization below. A set function $H$ on subsets 
 for $i\ne j$ outside $A$. Write $J(p)=\int H(\{i:z\in B(p_i,r_i)\})\,dz$. For fixed dimension $d\ge1$, exactly the supermodular functions have $J(y)\ge J(x)$ for every choice of radii and every such contraction. Here $J$ uses $d$-dimensional volume at the endpoints.
 
 \section{Supermodularity and the moving walls}
-Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is the linear combination, with coefficients $c_T$, of the volumes of the intersections indexed by nonempty $T$. Work first in dimension $D=d+2$ and add a common offset $s\ge0$ to all squared radii. Denote the resulting functional at motion time $t$ by $J_D(t,s)$. Put $\pi_i(z)=|z-p_i(t)|^2-r_i^2$. On the hyperplane $L_{ij}=\{\pi_i=\pi_j\}$ put $A(z)=\{k\notin\{i,j\}:\pi_k(z)\le\pi_i(z)\}$. For distinct centers the intersection version of Csik\'os's motion formula (Bezdek and Connelly, Theorem 2) gives
-\[
- \frac{\partial J_D}{\partial t}
+Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is the linear combination, with coefficients $c_T$, of the volumes of the intersections indexed by nonempty $T$. Work first in dimension $D=d+2$ and add a common offset $s\ge0$ to all squared radii. Denote the resulting functional at motion time $t$ by $J_D(t,s)$. Put $\pi_i(z)=|z-p_i(t)|^2-r_i^2$. On the hyperplane $L_{ij}=\{\pi_i=\pi_j\}$ put $A(z)=\{k\notin\{i,j\}:\pi_k(z)\le\pi_i(z)\}$. Write \(d_{ij}=|p_i-p_j|\). We first record the wall calculation at a time with distinct centers and no three collinear. On \(L_{ij}\) a third power then equals \(\pi_i\) only on a set of \((D-1)\)-dimensional measure zero. For the intersection indexed by \(T\supseteq\{i,j\}\), the common farthest-point wall consists of the points where \(\pi_i\le s\) and \(T\setminus\{i,j\}\subseteq A(z)\). Thus its coefficient after summation over \(T\) is \(\sum_{U\subseteq A(z)} c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z))\). The intersection form of Csikós's volume formula, as given by Bezdek and Connelly~\cite[Theorem~2]{walls} gives
+\begin{equation}\label{eq:motion}
+ \frac{\partial J_D}{\partial t}(t,s)
  =-\sum_{i<j} d'_{ij}(t)
  \int_{L_{ij}}\mathbf1_{\{\pi_i\le s\}}\,
                   \Delta_i\Delta_j H(A(z))\,d\mathcal H^{D-1}(z).
+\end{equation}
+Although the domain cut out by \(\pi_i\le s\) grows with \(s\), the plane \(L_{ij}\) and all the mixed differences are independent of \(s\).
+
+\begin{lemma}[Passing through coincident centers]\label{lem:collision}
+Let \(H\) be supermodular and \(p\) a motion as in the theorem. For \(0<s_1<s_2\), the increment \(J_D(1,s)-J_D(0,s)\) is at least as large at \(s_2\) as at \(s_1\), including when labeled centers travel together or radii coincide.
+\end{lemma}
+\begin{proof}
+A constant translation of each individual path makes the wall formula applicable. It may destroy contraction, so we bound the resulting error. Work first on a compact smooth piece of the motion. Choose offsets \(v_i^{(k)}\to0\) and write \(p_i^{(k)}(t)=p_i(t)+v_i^{(k)}\). They can be chosen so the perturbed centers are pairwise distinct throughout the piece and no three are collinear for almost every \(t\). Indeed, for a collision the difference of two offsets must lie on the image of one Lipschitz curve in \(\mathbb R^D\), a Lebesgue null set. At each fixed time collinearity of any given triple is a null condition on the offsets. Fubini and the finiteness of the labels give both assertions in every neighborhood of zero.
+
+Apply~\eqref{eq:motion} to the translated paths and subtract the formula at \(s_1\) from that at \(s_2\). Each resulting wall integral is nonnegative. It is bounded by a constant \(C\) independent of \(k,t\): the integration region lies inside a hyperplane section of a ball of radius at most \(\sqrt{\max_i r_i^2+s_2}\), and the mixed differences take finitely many values. Write \(d_{ij}^{(k)}=|p_i^{(k)}-p_j^{(k)}|\). The derivative of \(J_D^{(k)}(t,s_2)-J_D^{(k)}(t,s_1)\) is therefore bounded below by
+\[
+ -C\sum_{i<j}\big((d_{ij}^{(k)})'(t)\big)_+ .
 \]
-Indeed in the intersection for $T\supseteq\{i,j\}$ the farthest-point wall is the part with $\pi_i\le s$ and $\pi_k\le\pi_i$ for $k\in T\setminus\{i,j\}$. Its total coefficient is $\sum_{U\subseteq A(z)}c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z))$. Neither the hyperplane nor this coefficient depends on $s$. One may first use generic squared radii to avoid coincident bisectors; approximation gives the final volume inequalities for all radii since boundaries have measure zero. For generic radii ties of three powers along a whole wall are absent for a.e.\ motion time, by Fubini in the radii. Coincident centers on a time interval can be handled directly: within each intersection retain only the smallest concentric ball. With distinct radii a discarded ball cannot have greatest power on a wall where the smaller concentric ball is also present. Thus all terms with distinct active centers still sum by the same rule, and pairs with identical centers have zero distance derivative. Isolated collisions are harmless by continuity. On smooth pieces the intersection volumes are locally absolutely continuous in time (bound the symmetric difference by the swept shells of the moving balls); piecewise analytic motions here are taken smooth up to the ends of each piece, or by endpoint limits.
+At times when \(p_i\ne p_j\), the distance derivatives tend to \(d'_{ij}\le0\) by differentiating the norm away from zero. Once two centers coincide along the original contraction their distance stays zero. Their velocities thus agree on the interior of that remaining interval and the perturbed distance there is constant. The positive parts tend to zero almost everywhere and are dominated by \(|p_i'|+|p_j'|\).
+
+Each intersection volume is absolutely continuous on a smooth piece: changing the centers alters its indicator only in the union of the symmetric differences of the individual balls, whose volumes are bounded by constants times the center displacements. Thus we may integrate the derivative bound. Dominated convergence makes its integrated error tend to zero; continuity under translation gives the original volumes at both endpoints. Summing over pieces proves the claim. If a parametrization is only smooth on the open pieces, take the two endpoints by continuity after proving the comparison on compact subintervals.
+\end{proof}
 
 \section{Recovering endpoint volumes}
 To see why the sign of an individual intersection coefficient would give the wrong test, take three balls. On the \(i,j\) wall the coefficient is \(c_{\{i,j\}}\) when the third power is greater, and \(c_{\{i,j\}}+c_{\{1,2,3\}}\) when it is smaller. Supermodularity requires both wall coefficients to be nonnegative; the three-way coefficient may itself be negative. This cancellation explains why the same derivative argument covers hinge functions.
 
-For supermodular $H$ every integral in the formula is nonnegative and nondecreasing in $s$. Because $d'_{ij}\le0$, the endpoint difference $J_D(1,s)-J_D(0,s)$ is nondecreasing in $s$ after integration along the path. At an endpoint the centers all lie in $\RR^d$. Slice in the two extra coordinates and use polar area $\pi\,du$ at squared radius $u$. If $J_d(q,v)$ uses squared radii $r_i^2+v$ and an empty ball when this is negative, then
+Lemma~\ref{lem:collision} gives monotonicity of the endpoint difference, including at \(s=0\) by continuity. At an endpoint the centers all lie in $\RR^d$. Slice in the two extra coordinates and use polar area $\pi\,du$ at squared radius $u$. If $J_d(q,v)$ uses squared radii $r_i^2+v$ and an empty ball when this is negative, then
 \[
  J_D(q,s)=\pi\int_{-\infty}^{s} J_d(q,v)\,dv .
 \]

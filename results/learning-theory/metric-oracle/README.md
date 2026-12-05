@@ -1,6 +1,6 @@
 # A membership oracle cannot generate an unseen isolated real
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 On the real line, adaptive membership and finite-sample ERM value queries can fail on every round even when a single closed target is exhaustively enumerated.
 

@@ -1,6 +1,6 @@
 # Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Two thin perpendicular Euclidean rectangles violate the conjectured lower bound for the magnitude of their Minkowski average. The construction works for every taxicab-to-Euclidean exponent strictly above one, and also reverses the maximum-diversity inequality.
 

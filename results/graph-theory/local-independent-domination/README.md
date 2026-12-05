@@ -1,6 +1,6 @@
 # Two local bounds for independent domination
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 How much larger can a dominating set become if its vertices must also be pairwise nonadjacent? Degree-ordered greedy selection proves the edge-neighborhood bound in 421b, including an asymptotically sharp leading coefficient. A second choice of the initial independent set proves 421c.
 

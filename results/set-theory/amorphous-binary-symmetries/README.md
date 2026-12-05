@@ -1,6 +1,6 @@
 # Finite symmetries of binary relations on amorphous sets
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](amorphous-binary-symmetries.pdf) · [LaTeX](amorphous-binary-symmetries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/amorphous-binary-symmetries/citation.bib)
 

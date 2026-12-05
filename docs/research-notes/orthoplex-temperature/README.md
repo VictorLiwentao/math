@@ -1,6 +1,6 @@
 # Finite-temperature classifiers can improve on every hardmax pair
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Throughout the interior orthoplex regime, every hardmax pair is suboptimal at sufficiently low positive temperature. At high temperature, unrestricted optima approach centered tight frames whenever these exist.
 

@@ -1,6 +1,6 @@
 # Optimal Manhattan cities have sharp asymptotic mean distance
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A unit-volume optimal city is unique up to translation and null sets. Its minimum mean Manhattan distance divided by dimension tends to 2/e², also the asymptotic constant under worst-case traveler sampling.
 

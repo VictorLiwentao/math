@@ -1,6 +1,6 @@
 # The loss normalization in a ReLU curvature conjecture
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The bound holds for the squared loss printed in equation (2). Arbitrarily close to a regular minimum, an explicit rotation violates it for the half-squared loss used by the displayed Hessian.
 

@@ -1,6 +1,6 @@
 # Integer powers as permutation-packing counts
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](packing-powers.pdf) · [LaTeX source](packing-powers.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/packing-powers/citation.bib)
 

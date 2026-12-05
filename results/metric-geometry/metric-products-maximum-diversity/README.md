@@ -1,6 +1,6 @@
 # Maximum diversity is not multiplicative on metric products
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A two-distance metric on 45 points has maximum diversity 128/9. Its square has maximum diversity at least 640/3, exceeding the independent product by a factor of at least 135/128. The gap compounds exponentially.
 

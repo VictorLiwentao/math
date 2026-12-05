@@ -1,6 +1,6 @@
 # Randomness deficiency of the best extension of a finite word
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Conditional continuous a priori complexity determines minimum probability-bounded extension deficiency to a constant. The unconditional formula for expectation deficiency has logarithmic error, attained in order along zero words.
 

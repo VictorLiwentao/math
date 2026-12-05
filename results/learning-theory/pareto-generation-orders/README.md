@@ -1,6 +1,6 @@
 # Which language collections attain Pareto-optimal generation times?
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](pareto-generation-orders.pdf) · [LaTeX](pareto-generation-orders.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/pareto-generation-orders/citation.bib)
 

@@ -1,6 +1,6 @@
 # Cluster residence times for sampled attention with singular score matrices
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Score-separated clouds cluster for exponentially many layers under sampled attention of arbitrary rank. When scores are constant within each pair of groups, the first cross-group sampling time has an exact geometric law.
 

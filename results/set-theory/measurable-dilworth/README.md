@@ -1,6 +1,6 @@
 # When measurable Dilworth decompositions exist
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](measurable-dilworth.pdf) · [LaTeX source](measurable-dilworth.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/measurable-dilworth/citation.bib)
 

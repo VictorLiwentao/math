@@ -1,6 +1,6 @@
 # Two refinements in algebraic combinatorics
 
-Wentao Li, December 2, 2026. Research notes prepared with OpenAI Codex.
+Wentao Li and GPT-6.2 Astra (OpenAI), December 2, 2026.
 
 ## Matroid log-concavity in positive homological degrees
 

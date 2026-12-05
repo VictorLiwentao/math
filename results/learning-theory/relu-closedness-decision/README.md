@@ -1,6 +1,6 @@
 # Deciding uniform closedness of sparse ReLU networks
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A finite real-algebraic procedure decides uniform closedness on a cube at arbitrary depth. A missing limit can be chosen piecewise affine with real algebraic data.
 

@@ -1,6 +1,6 @@
 # Unit balls can have infinite VC dimension arbitrarily close to a flat metric
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On a single compact four-torus, radius-one balls shatter arbitrarily large samples even when the smooth metric is arbitrarily close to flat in any prescribed finite derivative norm. The construction also works at curvature arbitrarily close to −1.
 

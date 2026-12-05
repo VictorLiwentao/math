@@ -1,6 +1,6 @@
 # Private generation without a public witness bound
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 For finite families, an infinite common intersection characterizes exponential private generation. For countable families a local condition on finite lists of strings is necessary and sufficient.
 

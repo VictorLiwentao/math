@@ -1,6 +1,6 @@
 # Well-orderable unions in the countable partition model
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](well-orderable-unions-partition-model.pdf) · [LaTeX source](well-orderable-unions-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/well-orderable-unions-partition-model/citation.bib)
 

@@ -1,6 +1,6 @@
 # Which languages can a private learner identify in the limit?
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](private-language-identification.pdf) · [LaTeX source](private-language-identification.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/private-language-identification/citation.bib)
 

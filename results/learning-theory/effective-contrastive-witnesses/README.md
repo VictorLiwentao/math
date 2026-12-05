@@ -1,6 +1,6 @@
 # The computational strength of robust contrastive tell-tales
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 The halting oracle suffices to return completed robust tell-tales and can be necessary even with decidable finite-sample consistency.
 

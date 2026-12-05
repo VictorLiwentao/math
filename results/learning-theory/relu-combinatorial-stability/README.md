@@ -1,6 +1,6 @@
 # Generic combinatorial stability of deep ReLU networks
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 At almost every choice of weights and biases, small perturbations preserve the entire labeled activation complex up to a continuously varying homeomorphism.
 

@@ -1,6 +1,6 @@
 # Optimal distance to dimension one fails to characterize worst-case dimension loss
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Sequences optimally close to dimension one can also lie strictly closer to a lower dimension than the worst-case distance. A two-stage construction gives counterexamples across a continuum of dimensions.
 

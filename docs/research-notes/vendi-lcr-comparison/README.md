@@ -1,6 +1,6 @@
 # Comparing Vendi and Leinster–Cobbold diversity at every order
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 **The Vendi score is at least the Leinster–Cobbold–Reeve diversity at every order**, including negative orders for singular similarity matrices. Here the matrix is positive semidefinite, its entries lie in $[0,1]$, and its diagonal is one. The score uses the positive eigenvalues, as in the original authors’ code. The comparison extends to arbitrary item frequencies.
 

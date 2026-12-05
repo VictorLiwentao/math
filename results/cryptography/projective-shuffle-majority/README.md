@@ -1,6 +1,6 @@
 # A projective shuffle for private majority and three-party predicates
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](projective-shuffle-majority.pdf) · [LaTeX](projective-shuffle-majority.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/projective-shuffle-majority/citation.bib)
 

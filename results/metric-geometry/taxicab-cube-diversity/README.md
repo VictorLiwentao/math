@@ -1,6 +1,6 @@
 # An octagon disproves cube minimality for maximum diversity
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Cutting four corners from a square and restoring its area gives strictly smaller maximum diversity in the taxicab metric at every scale up to 1/10. Cartesian products give counterexamples in every dimension above one.
 

@@ -1,6 +1,6 @@
 # All rows of the squared Delannoy triangle have simple negative zeros
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 In every positive degree, the row of the ordinary Delannoy matrix square has as many distinct negative zeros as its degree. A real-interval amplitude bound supplies the signs needed to complete a published circle-count strategy.
 

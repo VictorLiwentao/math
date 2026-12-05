@@ -1,6 +1,6 @@
 # A quadratic VC bound for balls on every flat torus
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The VC dimension of all metric balls on a d-dimensional flat torus is O(d²), uniformly over full-rank lattices. A packing argument bounds the number of lifts needed for each probe.
 

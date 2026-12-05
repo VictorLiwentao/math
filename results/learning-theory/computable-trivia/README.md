@@ -1,6 +1,6 @@
 # Exactly which error allowances an effective generator can use
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 The high-coverage outcome on the canonical nested family is attainable effectively exactly when the allowed error count dominates a computable unbounded schedule.
 

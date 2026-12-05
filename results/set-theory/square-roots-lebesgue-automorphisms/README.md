@@ -1,6 +1,6 @@
 # The power loci of Lebesgue automorphisms are complete analytic
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For every integer n at least two, deciding existence of an n-th root is complete analytic, already on transformations with n equal-mass ergodic components.
 

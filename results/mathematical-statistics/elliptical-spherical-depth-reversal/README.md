@@ -1,6 +1,6 @@
 # Spherical depth can increase away from an elliptical center
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For an everywhere-positive analytic elliptically symmetric density in the plane, a point can belong to a random diameter disk more often than the point halfway back to its center. Full rotational symmetry restores monotonicity in every dimension.
 

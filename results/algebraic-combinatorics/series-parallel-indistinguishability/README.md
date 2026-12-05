@@ -1,6 +1,6 @@
 # Series-parallel structure under labeled partition equivalence
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](series-parallel-indistinguishability.pdf) · [LaTeX](series-parallel-indistinguishability.tex) · [BibTeX](citation.bib)
 

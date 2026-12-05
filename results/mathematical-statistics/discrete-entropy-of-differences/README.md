@@ -1,6 +1,6 @@
 # A sharp one-bit bound for differences of log-concave integers
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Subtracting an independent copy of a log-concave integer-valued variable increases Shannon entropy by at most one bit. Majorization gives the bound at every Rényi order, and geometric variables approach the optimal Shannon constant.
 

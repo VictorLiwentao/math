@@ -1,6 +1,6 @@
 # No point need lie in half of the random diameter disks
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Two independent planar points determine a disk. For an explicit strongly log-concave density, the largest possible coverage probability of any point is exactly 97,199,999 / 194,400,000.
 

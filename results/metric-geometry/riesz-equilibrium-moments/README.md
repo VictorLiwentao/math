@@ -1,6 +1,6 @@
 # Balls minimize every positive moment of Riesz equilibrium measure
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Among compact sets of the same positive Riesz capacity, the centered ball minimizes every positive radial moment of the equilibrium probability throughout the conjectured range. Equality in one moment determines the equilibrium measure.
 

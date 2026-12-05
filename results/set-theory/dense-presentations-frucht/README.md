@@ -1,6 +1,6 @@
 # Dense presentations of the basic Fraenkel model
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](dense-presentations-frucht.pdf) · [LaTeX](dense-presentations-frucht.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/dense-presentations-frucht/citation.bib)
 

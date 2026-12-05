@@ -1,6 +1,6 @@
 # A word formula for the flip number of a monotone factorization
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The flip number is the count of prefixes for which a specified orbit maximum is even. Every summand can be evaluated independently from the transposition word, including for disconnected factorizations.
 

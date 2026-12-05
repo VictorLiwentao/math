@@ -1,6 +1,6 @@
 # Sharp breakdown thresholds for metric lens medians
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The sharp universal population contamination threshold is (5 − √21)/2 for closed lenses and 1 − √3/2 for open lenses with tie-free clean triangles. Both extremes can be approached with atomless clean data.
 

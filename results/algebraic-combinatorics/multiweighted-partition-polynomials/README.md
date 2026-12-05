@@ -1,6 +1,6 @@
 # Characteristic polynomials of multiweighted partitions
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](multiweighted-partition-polynomials.pdf) · [LaTeX source](multiweighted-partition-polynomials.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/multiweighted-partition-polynomials/citation.bib)
 

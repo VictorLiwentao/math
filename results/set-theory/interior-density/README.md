@@ -1,6 +1,6 @@
 # One family suffices for all interior densities
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](interior-density.pdf) · [LaTeX source](interior-density.tex) · [BibTeX](citation.bib)
 

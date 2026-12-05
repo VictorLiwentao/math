@@ -1,6 +1,6 @@
 # Simultaneous noisy mistake and last-mistake bounds for finite language classes
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 One generator retains the finite-class noisy mistake bound at every horizon and has a bounded time of last mistake for every unknown finite noise budget.
 

@@ -1,6 +1,6 @@
 # Substring composition and switching of integer compositions
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](composition-cuts-and-switching.pdf) · [LaTeX](composition-cuts-and-switching.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

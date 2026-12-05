@@ -1,6 +1,6 @@
 # Identifying a cut when honest progress outpaces corruption
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 A countable class of at least two infinite supports permits identification under diverging honest progress minus corruption exactly when its holes are finite and pairwise disjoint.
 

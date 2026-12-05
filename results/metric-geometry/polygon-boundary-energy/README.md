@@ -1,6 +1,6 @@
 # Attainment and a convergent formula for signed distance energy on polygon boundaries
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every convex polygon boundary has a unique finite signed measure maximizing average Euclidean distance. It consists of edge densities and vertex atoms.
 

@@ -1,6 +1,6 @@
 # Finite evidence for computable universal online learning
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](computable-online-learning-certificates.pdf) · [LaTeX source](computable-online-learning-certificates.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/computable-online-learning-certificates/citation.bib)
 

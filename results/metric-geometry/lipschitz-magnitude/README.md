@@ -1,6 +1,6 @@
 # When magnitude is globally Lipschitz on the finite subsets of a discrete real set
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On the unbounded set of powers of two, magnitude is globally Lipschitz in Hausdorff distance. This disproves the implication from Lipschitz continuity to boundedness in Conjecture 5.2.
 

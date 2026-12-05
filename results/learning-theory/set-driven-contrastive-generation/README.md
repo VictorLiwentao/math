@@ -1,6 +1,6 @@
 # Removing order and repetition counts from contrastive generation
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Every successful generator on a countable contrastive class can use only the set of observed pairs. Finite witnesses indexed by admissible edge sets characterize success.
 

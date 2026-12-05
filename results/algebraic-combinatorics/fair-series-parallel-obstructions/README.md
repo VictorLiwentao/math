@@ -1,6 +1,6 @@
 # Forbidden subposets for fair series-parallel orders
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](fair-series-parallel-obstructions.pdf) · [LaTeX](fair-series-parallel-obstructions.tex) · [BibTeX](citation.bib)
 

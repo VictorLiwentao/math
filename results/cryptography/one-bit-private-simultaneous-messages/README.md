@@ -1,6 +1,6 @@
 # Private simultaneous messages with one bit of evaluator memory
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](one-bit-private-simultaneous-messages.pdf) · [LaTeX](one-bit-private-simultaneous-messages.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/one-bit-private-simultaneous-messages/citation.bib)
 

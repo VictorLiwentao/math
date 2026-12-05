@@ -1,6 +1,6 @@
 # When noisy attention stays independent at all times
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 From independent uniform tokens, finite marginals remain asymptotically independent uniformly over all times precisely when uniformity is the unique free-energy minimizer. At discontinuous coexistence even two tokens develop persistent correlations at sufficiently long times.
 

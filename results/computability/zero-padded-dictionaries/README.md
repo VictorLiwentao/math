@@ -1,6 +1,6 @@
 # Which dictionaries hit all sufficiently zero-padded binary words?
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](zero-padded-dictionaries.pdf) · [LaTeX](zero-padded-dictionaries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/zero-padded-dictionaries/citation.bib)
 

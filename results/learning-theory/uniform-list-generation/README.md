@@ -1,6 +1,6 @@
 # Lists and finite partitions in uniform language generation
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](uniform-list-generation.pdf) · [LaTeX source](uniform-list-generation.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/uniform-list-generation/citation.bib)
 

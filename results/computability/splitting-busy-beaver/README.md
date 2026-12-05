@@ -1,6 +1,6 @@
 # Splitting the Busy Beaver runtime
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](splitting-busy-beaver.pdf) · [LaTeX source](splitting-busy-beaver.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/splitting-busy-beaver/citation.bib)
 

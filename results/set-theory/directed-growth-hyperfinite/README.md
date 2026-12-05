@@ -1,6 +1,6 @@
 # Linear directed growth with nonhyperfinite connectedness
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Linear growth in both directed senses and bounded degrees coexist with a nonhyperfinite connectedness relation.
 

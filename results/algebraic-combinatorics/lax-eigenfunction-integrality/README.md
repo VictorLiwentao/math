@@ -1,5 +1,7 @@
 # Integrality of Jack Lax eigenfunctions
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 For every partition and addable corner, every coefficient of the normalized Lax eigenfunction is an integer polynomial in the two deformation parameters.
 
 **Original question.** Ryan Mickler and Alexander Moll, 2022, Conjecture 4.3.2. [Original paper](https://arxiv.org/abs/2211.01586v1).

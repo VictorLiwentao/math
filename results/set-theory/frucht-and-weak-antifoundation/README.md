@@ -1,6 +1,6 @@
 # Frucht's theorem and weak forms of anti-foundation
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](frucht-and-weak-antifoundation.pdf) · [LaTeX](frucht-and-weak-antifoundation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/frucht-and-weak-antifoundation/citation.bib)
 

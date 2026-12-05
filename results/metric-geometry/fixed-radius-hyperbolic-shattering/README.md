@@ -1,6 +1,6 @@
 # The sharp shattering rate for fixed-radius hyperbolic disks
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For a prescribed radius R, the worst VC dimension over complete hyperbolic surfaces is of order 1 + R. Closed surfaces of uniformly positive injectivity radius already attain that order.
 

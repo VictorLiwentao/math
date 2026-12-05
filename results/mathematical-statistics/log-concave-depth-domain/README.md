@@ -1,6 +1,6 @@
 # The positive-depth domain of a log-concave random element
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For a log-concave random element the covariance Hilbert space and strict support inequalities for its measurable linear observations characterize exactly the points of positive Tukey depth. Even with full Banach-space support, some covariance-space shifts have zero depth.
 

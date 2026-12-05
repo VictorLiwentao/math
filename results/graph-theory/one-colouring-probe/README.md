@@ -1,6 +1,6 @@
 # One induced colouring-graph polynomial for each graph
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](one-colouring-probe.pdf) · [LaTeX](one-colouring-probe.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

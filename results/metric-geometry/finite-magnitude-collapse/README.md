@@ -1,6 +1,6 @@
 # Full magnitude can concentrate at a singleton in a compact convex subset of L¹
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 In one compact convex metric space, finite sets shrink to a point while their magnitudes approach the magnitude of the entire space. The point itself has magnitude one.
 

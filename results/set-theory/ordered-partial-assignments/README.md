@@ -1,6 +1,6 @@
 # Promise reductions and partial assignments without finite choice
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](ordered-partial-assignments.pdf) · [LaTeX source](ordered-partial-assignments.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/ordered-partial-assignments/citation.bib)
 

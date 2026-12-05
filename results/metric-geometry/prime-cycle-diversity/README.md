@@ -1,6 +1,6 @@
 # Consecutive residues minimize magnitude and maximum diversity of sumsets
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 On every prime cycle with unit graph distances and similarity exp(−distance), consecutive residues minimize both invariants at fixed cardinality. The two sumset comparisons follow by Cauchy–Davenport.
 

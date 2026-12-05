@@ -1,6 +1,6 @@
 # Two prescribed targets for rearranging relative density
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](two-target-relative-density.pdf) · [LaTeX source](two-target-relative-density.tex) · [BibTeX](citation.bib) · [Exact probability check](verify.py)
 

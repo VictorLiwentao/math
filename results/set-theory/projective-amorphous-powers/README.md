@@ -1,6 +1,6 @@
 # Projective type and self-surjections of power sets
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](projective-amorphous-powers.pdf) · [LaTeX](projective-amorphous-powers.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/projective-amorphous-powers/citation.bib)
 

@@ -1,6 +1,6 @@
 # Exact representability of two ReLU activation blocks
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 A finite linear-algebra test decides exact membership, including at boundary points. For rational block data, complex representability already gives rational factors.
 

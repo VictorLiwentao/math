@@ -1,6 +1,6 @@
 # Right-half-plane independence roots of random graphs
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](random-graph-independence-roots.pdf) · [LaTeX source](random-graph-independence-roots.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/random-graph-independence-roots/citation.bib)
 

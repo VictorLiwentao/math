@@ -1,6 +1,6 @@
 # The Shell Conjecture for a ball with a repulsive point charge
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Above the critical charge, a repulsive point charge leaves exactly one central hole in the support on a Riesz ball in every dimension covered by the conjecture.
 

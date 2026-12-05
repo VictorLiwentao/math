@@ -1,6 +1,6 @@
 # Can a Bell colouring graph detect a surplus colour?
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](detecting-bell-colour-surplus.pdf) · [LaTeX](detecting-bell-colour-surplus.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

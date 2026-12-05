@@ -1,6 +1,6 @@
 # Point deletion does not determine poset substitution
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](ur-substitution-counterexample.pdf) · [LaTeX](ur-substitution-counterexample.tex) · [BibTeX](citation.bib)
 

@@ -1,6 +1,6 @@
 # A probability simplex disproves the intrinsic-volume criterion for magnitude
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 An explicit compact convex family of probability vectors has infinite first Holmes–Thompson intrinsic volume and finite magnitude at every scale. The finite-magnitude example can lie arbitrarily close in multiplicative distortion to an infinite-magnitude simplex.
 

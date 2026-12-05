@@ -1,6 +1,6 @@
 # Resistance-distance graph transformers can miss bipartiteness
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Two connected graphs have identical resistance-refinement colors at every depth. One is bipartite and the other contains triangles. Shortest-path refinement and their Laplacian spectra both distinguish them.
 

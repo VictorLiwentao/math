@@ -1,6 +1,6 @@
 # Magnitude is continuous on fixed-dimensional convex bodies in L1
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Magnitude is Hausdorff-continuous along compact convex bodies of fixed finite affine dimension in L1, even when their affine spans vary. A uniform Fourier density bound controls the changing kernel norms.
 

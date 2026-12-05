@@ -44,6 +44,17 @@ def bib_field(entry, name):
     return value[1].removeprefix("{").removesuffix("}") if name == "title" else value[1]
 
 
+def author_names(entry):
+    names = []
+    for name in bib_field(entry, "author").split(" and "):
+        if name.startswith("{") and name.endswith("}"):
+            names.append(name[1:-1])
+        else:
+            family, comma, given = name.partition(", ")
+            names.append(f"{given} {family}" if comma else name)
+    return names
+
+
 def lean_proofs(folders):
     directory = ROOT / "lean"
     proofs = {}
@@ -152,7 +163,7 @@ def build():
         links = WEB_LINK.findall(attribution)
         if not links:
             raise ValueError(f"Missing original source for {folder}")
-        family, given = bib_field(entry, "author").split(", ", 1)
+        names = author_names(entry)
         raw_folder = f"{RAW}/{revision}/{folder}"
         for ext in ("pdf", "tex"):
             if not (ROOT / folder / f"{slug}.{ext}").is_file():
@@ -177,7 +188,8 @@ def build():
         drafts.append({
             "citation_key": entry.split("{", 1)[1].split(",", 1)[0],
             "title": title,
-            "author": f"{given} {family}",
+            "author": " and ".join(names),
+            "authors": names,
             "year": int(bib_field(entry, "year")),
             "field": field_name,
             "proposed_result": summaries[folder][1],
@@ -200,7 +212,11 @@ def build():
 
     catalogue = {
         "title": "Mathematical research notes",
-        "author": {"name": "Wentao Li", "profile": "https://github.com/VictorLiwentao"},
+        "author": {"name": "Wentao Li and GPT-6.2 Astra (OpenAI)", "profile": REPO},
+        "authors": [
+            {"name": "Wentao Li", "profile": "https://github.com/VictorLiwentao"},
+            {"name": "GPT-6.2 Astra (OpenAI)"},
+        ],
         "repository": REPO,
         "bibliography": f"{RAW}/main/citations.bib",
         "drafts": sorted(drafts, key=lambda d: (d["field"], d["title"].casefold())),

@@ -1,6 +1,6 @@
 # Depth tested by the convex hull of the same sample
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For compact support the empirical depth tested by the sample hull converges uniformly to its population counterpart. For Gaussian data the hull expands without a bounded limit, and the same statistic converges uniformly to ordinary Tukey depth with an explicit rate.
 

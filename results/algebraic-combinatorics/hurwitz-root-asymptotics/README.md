@@ -1,6 +1,6 @@
 # How the roots of deformed monotone Hurwitz polynomials approach their limits
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](hurwitz-root-asymptotics.pdf) · [LaTeX source](hurwitz-root-asymptotics.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/hurwitz-root-asymptotics/citation.bib)
 

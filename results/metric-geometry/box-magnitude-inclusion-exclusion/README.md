@@ -1,6 +1,6 @@
 # Two boxes disprove asymptotic inclusion-exclusion for magnitude
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For two face-adjacent Euclidean five-cubes the magnitude inclusion-exclusion error divided by the fourth power of scale tends to −1/(96π²). The error diverges even though both pieces and their union are convex.
 

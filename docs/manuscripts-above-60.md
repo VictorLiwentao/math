@@ -1,10 +1,12 @@
 # Revised mathematics manuscripts
 
-Wentao Li · December 5, 2026 · 209 manuscripts
+Wentao Li and GPT-6.2 Astra (OpenAI) · December 5, 2026 · 209 manuscripts
 
 This edition covers every manuscript whose highest catalogue significance estimate exceeds 60. Each paper links its first archived PDF on the title page. A full date printed in that edition is labeled “Original manuscript.” When it gives only a month or year, “Original PDF archived” gives the day of the first Git commit containing it. “Last revised” dates the current manuscript.
 
-The December 5 revision expands the mathematical arguments. For instance, the compact-magnitude paper derives the finite-sample limit from a weighted cube, the halfspace-depth paper isolates the perturbations that preserve depth, and the noncentral-sections paper derives the sharp one-dimensional second-moment bound by integrating the superlevel sets of a density.
+The compact-magnitude paper now computes the norm of its interpolating functional and explains how the order of the two limits enters its lower bound. The radial-mixtures paper proves the moving-wall inequality through collisions, including labels that follow the same path.
+
+The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (OpenAI). The [previous bibliography](https://github.com/VictorLiwentao/solved-problems/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/citations.bib) credited OpenAI GPT-6.2 Astra on 82 original drafts and OpenAI Codex on 243. Each current BibTeX entry retains its original drafting credit.
 
 143 papers have a main theorem in Lean and 35 have a supporting result in Lean. The other 31 give written arguments. The scope paragraph in each PDF describes the checked claim and any hypotheses or parts left outside it. A score estimates significance conditional on correctness and priority. Independent mathematical review and priority confirmation are pending.
 
@@ -251,11 +253,9 @@ The December 5 revision expands the mathematical arguments. For instance, the co
 
 ## Reproduction
 
-The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47499978782/job/145611569462) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/solved-problems/commit/d6ca2ca7bfd3634df534fd06575da13f2523bc42).
-
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
-This edition contains 576 pages, 618 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
+This edition contains 576 pages, 619 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
 
 Run the following command with the [release workflow’s Debian toolchain](../.github/workflows/research-release.yml).
 
@@ -263,4 +263,4 @@ Run the following command with the [release workflow’s Debian toolchain](../.g
 python3 scripts/reproduce_release.py --score-above 60
 ```
 
-[December 4 edition of all 209 manuscripts](https://github.com/VictorLiwentao/solved-problems/blob/78f94643d44af1d694a85a3afdec609759930ee3/docs/manuscripts-above-60.md) · [Earlier edition covering scores above 70](manuscripts-above-70.md) · [Lean declarations and exclusions](../lean/README.md#checked-declarations) · [Machine-readable index](manuscripts-above-60.json)
+[Previous December 5 edition](https://github.com/VictorLiwentao/solved-problems/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/docs/manuscripts-above-60.md) · [December 4 edition of all 209 manuscripts](https://github.com/VictorLiwentao/solved-problems/blob/78f94643d44af1d694a85a3afdec609759930ee3/docs/manuscripts-above-60.md) · [Earlier edition covering scores above 70](manuscripts-above-70.md) · [Lean declarations and exclusions](../lean/README.md#checked-declarations) · [Machine-readable index](manuscripts-above-60.json)

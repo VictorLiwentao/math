@@ -1,6 +1,6 @@
 # Exact oracle bounds for memoryless language generation
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](memoryless-generation-jumps.pdf) · [LaTeX](memoryless-generation-jumps.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/memoryless-generation-jumps/citation.bib)
 

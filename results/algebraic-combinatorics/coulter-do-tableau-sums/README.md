@@ -1,5 +1,7 @@
 # Tableau sums for deformed Jucys–Murphy operators
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 Summing the recursively defined matching vectors over all standard tableaux of one shape gives its Jack class vector in every rank.
 
 **Original question.** Xavier Coulter and Norman Do, 2025, Conjecture 5.7(a), using recursion 5.4(d). [Original paper](https://arxiv.org/abs/2506.04002).

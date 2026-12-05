@@ -1,6 +1,6 @@
 # Uniform generation from all state-bounded binary automata
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](finite-automata-generation-complexity.pdf) · [LaTeX source](finite-automata-generation-complexity.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/finite-automata-generation-complexity/citation.bib)
 

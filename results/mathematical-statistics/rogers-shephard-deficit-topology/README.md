@@ -1,6 +1,6 @@
 # What the Shannon Rogers-Shephard deficit controls
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 At fixed dimension a small deficit forces total-variation closeness to an exponential product and local uniform closeness of its potential inside the cone. Both relative-entropy distances to every extremizer can nevertheless be infinite.
 

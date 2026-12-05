@@ -1,6 +1,6 @@
 # Affine compactness and 2-SAT without choice
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](affine-compactness.pdf) · [LaTeX source](affine-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/affine-compactness/citation.bib)
 

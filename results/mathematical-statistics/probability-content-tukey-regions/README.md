@@ -1,6 +1,6 @@
 # Identical Tukey regions can have different probability contents
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The same depth function can give different probabilities to its own central regions. For a pair of planar laws the ratio approaches three for the innermost regions.
 

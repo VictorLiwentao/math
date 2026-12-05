@@ -1,6 +1,6 @@
 # The gap in maximum-diversity support survives perturbation of a ball
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For convex bodies converging to a supercritical three-dimensional ball, interior support and boundary support remain uniformly separated and converge separately to the inner ball and outer sphere.
 

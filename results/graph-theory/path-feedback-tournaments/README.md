@@ -1,6 +1,6 @@
 # Path feedback arc sets in tournaments are NP-complete
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](path-feedback-tournaments.pdf) · [LaTeX](path-feedback-tournaments.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/path-feedback-tournaments/citation.bib)
 

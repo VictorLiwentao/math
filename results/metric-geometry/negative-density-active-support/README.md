@@ -1,6 +1,6 @@
 # Negative signed equilibrium density can lie inside the positive optimizer’s support
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 At one of seven explicit points in Euclidean space, the optimal signed mass is below −0.008 while the optimal probability mass is above 0.0016. A negative signed density can therefore occur on the support of the optimal probability.
 

@@ -1,6 +1,6 @@
 # Finite Gaussian moments determine an entire ReLU function
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For every fixed ReLU architecture, finitely many ordinary mixed Gaussian or product-Laplace moments determine its output everywhere. Almost every list of 2P+1 polynomial measurements suffices for P scalar-network parameters.
 

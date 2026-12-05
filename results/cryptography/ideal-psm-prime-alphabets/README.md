@@ -1,6 +1,6 @@
 # Classifying ideal private simultaneous messages on prime alphabets
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](ideal-psm-prime-alphabets.pdf) · [LaTeX](ideal-psm-prime-alphabets.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/ideal-psm-prime-alphabets/citation.bib)
 

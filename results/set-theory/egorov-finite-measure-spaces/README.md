@@ -1,6 +1,6 @@
 # Egorov ideals on arbitrary finite measure spaces
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](egorov-finite-measure-spaces.pdf) · [LaTeX source](egorov-finite-measure-spaces.tex) · [BibTeX](citation.bib)
 

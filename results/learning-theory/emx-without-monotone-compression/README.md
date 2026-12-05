@@ -1,6 +1,6 @@
 # EMX learnability without bounded monotone compression
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](emx-without-monotone-compression.pdf) · [LaTeX](emx-without-monotone-compression.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/emx-without-monotone-compression/citation.bib)
 

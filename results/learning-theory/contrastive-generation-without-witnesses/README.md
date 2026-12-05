@@ -1,6 +1,6 @@
 # Contrastive generation without compatible positive witnesses
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 A countable class admits a generator that uses only the observed edge set, yet defeats every assignment of the proposed finite positive witnesses.
 

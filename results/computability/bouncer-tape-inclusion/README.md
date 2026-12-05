@@ -1,6 +1,6 @@
 # Language inclusion for Busy Beaver bouncer tapes
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](bouncer-tape-inclusion.pdf) · [LaTeX source](bouncer-tape-inclusion.tex) · [Checker](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/bouncer-tape-inclusion/citation.bib)
 

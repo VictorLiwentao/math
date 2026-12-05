@@ -1,6 +1,6 @@
 # Separators in permutation-packing posets
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](packing-separators.pdf) · [LaTeX source](packing-separators.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/packing-separators/citation.bib)
 

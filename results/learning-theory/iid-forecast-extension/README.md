@@ -1,6 +1,6 @@
 # A two-observation forecast that cannot extend to dependent pairs
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A smooth scalar forecast is strictly elicitable and identifiable on independent pairs. No scalar identifiable forecast on all joint laws can recover it, even through an arbitrary link.
 

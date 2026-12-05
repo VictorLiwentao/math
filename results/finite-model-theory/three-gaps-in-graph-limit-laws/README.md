@@ -1,6 +1,6 @@
 # Three gaps in logical limit laws for random graphs
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](three-gaps-in-graph-limit-laws.pdf) · [LaTeX source](three-gaps-in-graph-limit-laws.tex) · [Reproducible enumeration](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/three-gaps-in-graph-limit-laws/citation.bib)
 

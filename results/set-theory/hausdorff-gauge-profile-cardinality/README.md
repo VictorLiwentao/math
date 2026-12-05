@@ -1,6 +1,6 @@
 # The cardinality of Hausdorff gauge profiles
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 In ZFC, subsets of the line realize the full power-set order on a continuum of Hausdorff gauges.
 

@@ -1,6 +1,6 @@
 # An exponential gap in the Lazy Beaver runtime spectrum
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](lazy-beaver-runtime-spectrum.pdf) · [LaTeX source](lazy-beaver-runtime-spectrum.tex) · [Finite checks](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/lazy-beaver-runtime-spectrum/citation.bib)
 

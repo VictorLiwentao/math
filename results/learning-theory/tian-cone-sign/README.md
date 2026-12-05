@@ -1,6 +1,6 @@
 # The cone-sign conjecture for two ReLU neurons
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 Yuandong Tian studied what the exact population gradient reveals about training two ReLU neurons on Gaussian inputs. In Conjecture 1 of his ICML 2017 paper he predicted that an interpolation residual changes sign exactly at the two student directions. Immediately after Theorem 4 he asked whether a stationary point can have exactly one teacher inside that cone. [Original paper, §5.3](https://proceedings.mlr.press/v70/tian17a.html)
 

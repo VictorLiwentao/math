@@ -1,6 +1,6 @@
 # The shortest prediction interval has infinite identifiable elicitation complexity
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Even the shortest interval’s length cannot be recovered from any fixed finite number of one-observation identification equations, including for smooth strongly log-concave densities close to a Gaussian.
 

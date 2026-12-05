@@ -1,6 +1,6 @@
 # An infinite log-concave process with non-Gaussian information fluctuations
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 One log-concave process has absolutely continuous finite projections and information variance asymptotic to a quarter of the number of coordinates along every prefix. A subsequence has a non-Gaussian limit.
 

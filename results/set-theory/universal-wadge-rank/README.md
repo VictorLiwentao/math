@@ -1,6 +1,6 @@
 # One character sequence realizes complete Borel rank for every ideal
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](universal-wadge-rank.pdf) · [LaTeX source](universal-wadge-rank.tex) · [BibTeX](citation.bib)
 

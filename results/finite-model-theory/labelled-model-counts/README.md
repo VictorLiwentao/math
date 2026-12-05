@@ -1,6 +1,6 @@
 # Which slow sequences count labelled finite models?
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](labelled-model-counts.pdf) · [LaTeX source](labelled-model-counts.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/labelled-model-counts/citation.bib)
 

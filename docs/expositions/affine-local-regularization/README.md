@@ -1,6 +1,6 @@
 # Local regularizers can fail at PAC learning
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](affine-local-regularization.pdf) · [LaTeX source](affine-local-regularization.tex) · [Finite verification](verify.py)
 

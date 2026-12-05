@@ -1,6 +1,6 @@
 # Private generation in the limit on uncountable collections
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](private-generation-uncountable.pdf) · [LaTeX source](private-generation-uncountable.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/private-generation-uncountable/citation.bib)
 

@@ -1,6 +1,6 @@
 # Meromorphic magnitude and weighting for arbitrary compact Euclidean sets
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Magnitude and its distribution-valued weighting extend meromorphically to the complex plane for every nonempty compact Euclidean set. Both are analytic at scale zero, so the Taylor series uniquely determines all positive-scale values.
 

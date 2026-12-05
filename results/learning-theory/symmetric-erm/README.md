@@ -1,6 +1,6 @@
 # A logarithmic gap between empirical risk minimizers under label symmetry
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Two proper empirical risk minimizers on one label-symmetric class have realizable sample complexities differing by a factor logarithmic in the Natarajan dimension.
 

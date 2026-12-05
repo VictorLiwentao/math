@@ -1,6 +1,6 @@
 # A triangle beats a square in entropy gain at every positive order
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A uniform triangle has strictly greater entropy gain under addition of an independent copy than a uniform square at every positive Rényi order. Products disprove the cube prediction in all dimensions at least two.
 

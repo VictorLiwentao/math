@@ -1,6 +1,6 @@
 # Arithmetic progressions in the image of an infinite clique
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](ramsey-progressions.pdf) · [LaTeX source](ramsey-progressions.tex) · [BibTeX](citation.bib) · [Edge-pattern check](verify.py)
 

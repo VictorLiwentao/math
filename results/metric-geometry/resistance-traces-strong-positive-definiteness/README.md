@@ -1,6 +1,6 @@
 # Resistance forms and finite traces of strong positive definiteness
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A compact space satisfies the weak finite-sample weighting and conductance conditions exactly when its centered kernel norm is a resistance form with a canonical probability. Finite harmonic functions give exact strict-positivity tests.
 

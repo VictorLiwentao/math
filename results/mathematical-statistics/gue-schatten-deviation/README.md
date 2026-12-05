@@ -1,6 +1,6 @@
 # Sharp fixed-order deviations for GUE Schatten norms
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For every fixed real Schatten order at least one, matching exponential upper and lower bounds hold from typical fluctuations through relative deviations of order one. Above order two, a single large eigenvalue competes with collective fluctuations.
 

@@ -1,6 +1,6 @@
 # Universal Schur coefficients of chromatic symmetric functions
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](universal-schur-coefficients.pdf) · [LaTeX](universal-schur-coefficients.tex) · [BibTeX](citation.bib)
 

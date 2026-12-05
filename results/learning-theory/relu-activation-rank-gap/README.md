@@ -1,6 +1,6 @@
 # An exponential gap between activation rank and polynomial Jacobian rank
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 Width-two ReLU networks with $L$ hidden layers have batches of activation rank $2^L$, while their polynomial Jacobians have at most $4L+1$ independent rows after accounting for rescaling symmetries.
 

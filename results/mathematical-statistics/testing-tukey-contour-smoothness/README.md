@@ -1,6 +1,6 @@
 # When can a sample detect a nonunique minimizing halfspace?
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 No binary test consistently detects uniqueness of a minimizing halfplane across positive continuous planar densities, even pointwise in the distribution. There is a consistent test for analytic directional probabilities.
 

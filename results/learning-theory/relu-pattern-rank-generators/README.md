@@ -1,6 +1,6 @@
 # A finite generating list for shallow ReLU rank constraints
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 Integer simplex grids on rational subspaces generate the entire single-combination rank ideal. Linear algebra selects its contribution to the minimal pattern-ideal generators.
 

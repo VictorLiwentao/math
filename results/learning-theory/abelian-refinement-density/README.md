@@ -1,6 +1,6 @@
 # Relative densities of abelian compression dictionaries
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Each deeper dictionary language has density zero in its predecessor. Partial enumeration of any positive-density core eventually identifies the target.
 

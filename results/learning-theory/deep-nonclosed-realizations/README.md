@@ -1,6 +1,6 @@
 # Nonclosed ReLU realization spaces at arbitrary depth
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 At every hidden depth of at least two, one fixed architecture has a limit outside its realization space, both uniformly on a rectangle and in every finite-p first-order Sobolev norm.
 

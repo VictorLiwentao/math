@@ -1,6 +1,6 @@
 # Three attention tokens can have negative energy curvature
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For positive-definite kernel and mobility matrices, three fixed-mass tokens can have negative intrinsic energy curvature. In dimension at least two, even three equal masses have no finite uniform lower Hessian bound.
 

@@ -1,6 +1,6 @@
 # A finite automaton for bounded jumps and arbitrary forbidden permutation patterns
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](bounded-jump-automaton.pdf) · [LaTeX source](bounded-jump-automaton.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/bounded-jump-automaton/citation.bib)
 

@@ -1,6 +1,6 @@
 # An atomic permutation class without a growth rate
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](atomic-oscillating-growth.pdf) · [LaTeX source](atomic-oscillating-growth.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/atomic-oscillating-growth/citation.bib)
 

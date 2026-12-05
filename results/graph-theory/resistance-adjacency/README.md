@@ -1,6 +1,6 @@
 # One edge requires quadratically many effective-resistance queries
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Can you tell whether two specified points in a hidden network share a wire? One shortest-path reading answers the question. If you can measure only exact electrical resistance between chosen pairs of vertices, even a randomized strategy needs **Θ(n²) readings** in the worst case. This holds on sparse unweighted graphs of treewidth at most three, even with the edge count supplied.
 

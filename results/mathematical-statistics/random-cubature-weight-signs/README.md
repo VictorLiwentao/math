@@ -1,6 +1,6 @@
 # Positive random spherical interpolation weights are exponentially rare
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 At interpolation size, the probability of a nonnegative spherical cubature rule decays exponentially in the number of nodes under independent sampling and the harmonic determinantal ensemble.
 

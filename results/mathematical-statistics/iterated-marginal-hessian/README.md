@@ -1,6 +1,6 @@
 # Conditional curvature tests for iterated marginals
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 An exact quadratic variational test for the Hessian of a log-marginal composes in every hidden-block order. If curvature is required after all tilts and inverse temperatures, the pointwise Schur condition is also necessary.
 

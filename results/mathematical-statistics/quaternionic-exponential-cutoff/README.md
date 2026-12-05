@@ -1,5 +1,7 @@
 # The quaternionic dimension cutoff for separated exponential stages
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 Every separated-stage law in the original formulation has largest quaternionic matrix dimension one. The same holds for the full finite-q product of Sra at every admissible parameter.
 
 **Original question.** Anonymous (Evidence Press), 2026, Sections 6A.5 and 9. [Source](https://doi.org/10.5281/zenodo.23941702).

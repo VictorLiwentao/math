@@ -1,6 +1,6 @@
 # Equilibria and generic escape at finite-temperature depth two
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 All full-rank equilibria are classified in every width. A critical temperature removes the single-minus equilibria. Almost every trajectory escapes in norm even when corank-one limits are accessible.
 

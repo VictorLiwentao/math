@@ -1,6 +1,6 @@
 # Generic sample simplices meet transversely in their relative interiors
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For samples with a joint density, any distinct proper sample simplices that meet in their relative interiors have exactly the expected intersection dimension, even with shared vertices. This resolves the redundant-simplex question and yields the proposed covering by median halfspaces constrained to contain any specified active face.
 

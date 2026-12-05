@@ -1,6 +1,6 @@
 # Nonlinearity of a cyclic weightwise quadratic Boolean function
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](cyclic-quadratic-nonlinearity.pdf) · [LaTeX](cyclic-quadratic-nonlinearity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/cyclic-quadratic-nonlinearity/citation.bib)
 

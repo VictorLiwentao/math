@@ -1,6 +1,6 @@
 # Two unique uniform measures give different weights to a square
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 On the disjoint union of a Euclidean square and a supremum-norm square, the diversity and covering-net measures are both unique. They assign the Euclidean square masses 4/(4+π) and 8/(8+3√3), respectively.
 

@@ -1,6 +1,6 @@
 # Maximum-diversity measures on small Euclidean polytopes
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 At sufficiently small scales every Euclidean polytope of affine dimension at least two has its optimum on the vertices. On a cube the unique optimum is uniform there. At every scale atoms can occur only at vertices of the cube.
 

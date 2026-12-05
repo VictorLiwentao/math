@@ -1,6 +1,6 @@
 # A communication obstruction to optimal noise rates in conditional disclosure of secrets
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](conditional-disclosure-noise-bound.pdf) · [LaTeX](conditional-disclosure-noise-bound.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/conditional-disclosure-noise-bound/citation.bib)
 

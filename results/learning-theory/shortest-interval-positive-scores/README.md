@@ -1,6 +1,6 @@
 # Shortest prediction intervals admit no strictly consistent score on finite Gaussian mixtures
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Even when the shortest interval covering a target probability is unique, no scoring rule with finite expectations can reward it uniquely across finite Gaussian mixtures.
 

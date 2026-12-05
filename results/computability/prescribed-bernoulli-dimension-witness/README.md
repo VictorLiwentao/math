@@ -1,6 +1,6 @@
 # A prescribed Bernoulli random witnesses every admissible distance
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For every Bernoulli-random target, each admissible distance to a lower-dimensional sequence is attained with that target a nearest point of its dimension class.
 

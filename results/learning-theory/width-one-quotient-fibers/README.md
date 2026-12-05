@@ -1,6 +1,6 @@
 # Infinite quotient fibers in width-one ReLU chains
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 Every realized function in a chain of at least three scalar hidden layers has uncountably many inequivalent parameterizations, resolving both clauses of Conjecture 1.
 

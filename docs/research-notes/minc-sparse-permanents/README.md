@@ -1,6 +1,6 @@
 # How close to a sparse matrix does the permanent stay below its chord?
 
-**Wentao Li · December 1, 2026 · Research note**
+**Wentao Li and GPT-6.2 Astra (OpenAI) · December 1, 2026 · Research note**
 
 [Read the five-page proof](note.pdf) · [LaTeX source](note.tex) · [Exact verifier](verify.py)
 

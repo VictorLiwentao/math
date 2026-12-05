@@ -1,6 +1,6 @@
 # Minimal domination in hereditary classes of incomparability graphs
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](domination-cobipartite-obstructions.pdf) · [LaTeX](domination-cobipartite-obstructions.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/domination-cobipartite-obstructions/citation.bib)
 

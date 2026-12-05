@@ -1,6 +1,6 @@
 # The number of colors matters for Ramsey finiteness on a fixed set
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](ramsey-finite-palettes.pdf) · [LaTeX source](ramsey-finite-palettes.tex) · [BibTeX](citation.bib)
 

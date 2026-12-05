@@ -1,6 +1,6 @@
 # The best finite-class rate for spherical cross-entropy
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The negative logarithm of the optimal loss gap has order N to the power 1/s times log N on a sphere of intrinsic dimension s. The same rate corrects the pair-energy bound printed in Theorem 5 of arXiv v2.
 

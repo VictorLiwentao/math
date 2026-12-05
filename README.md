@@ -1,6 +1,6 @@
-# Wentao Li’s mathematical research notes
+# Mathematical research notes
 
-Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) with assistance from OpenAI GPT-6.2 Astra and OpenAI Codex. Each draft credits the original question. Independent review of the arguments and their priority is pending.
+Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) and GPT-6.2 Astra (OpenAI). Each draft credits the original question. Independent review of the arguments and their priority is pending.
 
 **[Revised manuscripts scoring above 60](docs/manuscripts-above-60.md)** · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
 
@@ -365,7 +365,7 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 
 To reproduce a result, follow its Lean declaration or run the Python script linked in its field. [Lean toolchain and instructions](lean/README.md#reproduce-the-checks) · [Run the Python checks or rebuild a PDF](docs/verification.md)
 
-**Citations.** Each draft has a BibTeX entry under Wentao Li with a permanent link to the cited version. The source index credits the original proposer and dates the question. [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/citations.bib) · [Collection citation](CITATION.cff) · [Scores and sources](docs/scores-and-sources.md)
+**Citations.** Each manuscript has a joint BibTeX entry with a permanent link to the cited version. The source index credits the original proposer and dates the question. [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/citations.bib) · [Collection citation](CITATION.cff) · [Scores and sources](docs/scores-and-sources.md)
 
 **For search tools and AI agents.** The catalogue contains titles, summaries, original attributions and versioned manuscript links. [Raw JSON](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/catalogue.json) · [Agent guide](llms.txt)
 

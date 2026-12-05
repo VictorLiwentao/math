@@ -1,6 +1,6 @@
 # Two questions answered by earlier theorems
 
-Wentao Li · December 3, 2026 · Research notes prepared with OpenAI Codex.
+Wentao Li and GPT-6.2 Astra (OpenAI) · December 3, 2026
 
 ## Macdonald branching and Rogers polynomials
 

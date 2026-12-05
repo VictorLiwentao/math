@@ -1,6 +1,6 @@
 # The exact limiting rank in Gaussian attention
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 Castin, Ablin, Carrillo and Peyré study a constant attention head with opposite key and query maps. In their Figure 4 they report a rank bound for convergent Gaussian softmax dynamics with random value matrix $V$, outside the commutation hypothesis of their Proposition 4.3. Figure 11 reports an analogous observation for squared-distance attention. Assume the initial covariance $\Sigma_0$ is positive definite. Write the key Gram matrix as $C=R^\top R$ for a full-row-rank $r\times d$ matrix $R$; redundant rows of the original key map can be removed by using any such factor. [Castin et al., 2025, §4.5 and Appendix D.2](https://arxiv.org/abs/2501.18322)
 

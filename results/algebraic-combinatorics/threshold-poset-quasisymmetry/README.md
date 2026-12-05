@@ -1,6 +1,6 @@
 # Which threshold-labeled posets are quasisymmetric?
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](threshold-poset-quasisymmetry.pdf) · [LaTeX](threshold-poset-quasisymmetry.tex) · [BibTeX](citation.bib)
 

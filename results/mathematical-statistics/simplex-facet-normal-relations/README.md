@@ -1,6 +1,6 @@
 # Cycle relations in sample-facet normals
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A simplex boundary gives almost-sure counterexamples to the stated span exclusion in every dimension. Its simplicial boundary operator classifies all fixed-coefficient universal relations.
 

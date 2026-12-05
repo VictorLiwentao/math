@@ -1,6 +1,6 @@
 # A directional quantile criterion for random-hull concentration
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For symmetric positive continuous densities in fixed dimension, concentration about the floating body is equivalent to uniform stability of one-dimensional extreme quantiles. The shape of the comparison body may vary with sample size.
 

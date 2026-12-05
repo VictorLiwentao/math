@@ -1,6 +1,6 @@
 # Measuring diversity on arbitrary dissimilarity data
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Can one efficiently measure diversity so that moving objects farther apart always helps, replacing a duplicate with a new object always helps, and small perturbations change the score continuously? Mironov and Prokhorenkova asked this in 2024 and at ICML 2025. The manuscript constructs such a measure for every dissimilarity array in their definition, including arrays that violate the triangle inequality. [Original paper, Appendix A.1](https://proceedings.mlr.press/v267/mironov25a.html)
 

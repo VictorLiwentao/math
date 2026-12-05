@@ -1,6 +1,6 @@
 # The singleton sparse-core density game
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 For a known target and an unknown core of exact density $a$ up to one half, the optimal output density is $1-a$. Prescribing only lower density changes the answer.
 

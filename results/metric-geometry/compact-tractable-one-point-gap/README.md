@@ -1,6 +1,6 @@
 # Every small-scale magnitude limit occurs on a compact L1 space
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Every prescribed real limit greater than one occurs on a countable compact subset of L1 with finite magnitude at every positive scale. Every nonempty finite sample from the same space has limit one.
 

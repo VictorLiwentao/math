@@ -1,6 +1,6 @@
 # The sharp radius for noncentral sections in arbitrary codimension
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Every even isotropic log-concave density stays above a dimension-explicit fraction of its peak on the closed ball of radius √3, using its upper semicontinuous representative. This gives a uniform lower bound on the codimension-th root of noncentral section volume, and a cube makes the radius sharp.
 

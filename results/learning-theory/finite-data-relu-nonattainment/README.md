@@ -1,6 +1,6 @@
 # An unattained zero training loss for a scalar deep ReLU network
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 A scalar network with hidden widths one and two has squared-loss infimum zero on 30 rational examples. No weights interpolate the examples.
 

@@ -1,6 +1,6 @@
 # Integer support dimension for Riesz charge on polytopes
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 The support dimension is an integer and is at least floor(s) + 1 for nonnegative exponents. Logarithmic equilibrium on any hypercube has support dimension exactly one.
 

@@ -1,6 +1,6 @@
 # Two matching bounds for double coverage
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Conjecture 392c predicts that 12 vertices suffice. On the pictured graph, 13 are necessary. The difference grows without bound even with one leaf and one cut vertex. Conjecture 392b, which counts vertices with one degree-two neighbor, holds in a stronger form.
 

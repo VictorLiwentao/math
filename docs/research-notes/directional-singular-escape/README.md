@@ -1,6 +1,6 @@
 # Limiting directions and mixed singular-value escape
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every escaping predictor has a limiting direction with zero diagonal. Explicit trajectories have simultaneous singular-value growth and decay, with exact rates and diagonal loss tending to one half.
 

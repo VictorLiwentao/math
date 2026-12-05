@@ -1,6 +1,6 @@
 # Rigidity need not descend from a power set
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](power-set-rigidity-descent.pdf) · [LaTeX](power-set-rigidity-descent.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/power-set-rigidity-descent/citation.bib)
 

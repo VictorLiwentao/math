@@ -1,6 +1,6 @@
 # Private list learning can fail at both dimensions one
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](private-list-learning-on-products.pdf) · [LaTeX source](private-list-learning-on-products.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/private-list-learning-on-products/citation.bib)
 

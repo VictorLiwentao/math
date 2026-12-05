@@ -1,6 +1,6 @@
 # Escape times near regular deep linear completions
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A projected entropy flow controls departures from regular completions. On the symmetric near-rank-one family the exit time has an explicit logarithmic dependence on the initialization in ordered limits.
 

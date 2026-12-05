@@ -1,6 +1,6 @@
 # Computing microscopic weights from a singular distance matrix
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Class-average distances give the two singular-curve weightings directly. A separate finite moment test from the distance matrix decides existence and computes each limit without any symmetry or concentration assumption.
 

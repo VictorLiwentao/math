@@ -1,6 +1,6 @@
 # A test for representative generation with overlapping groups
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Convex hulls of fresh group-membership vectors characterize uniform and nonuniform representative generation with overlapping groups.
 

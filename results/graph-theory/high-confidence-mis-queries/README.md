@@ -1,6 +1,6 @@
 # High-confidence graph reconstruction with maximal independent set queries
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](high-confidence-mis-queries.pdf) · [LaTeX](high-confidence-mis-queries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/high-confidence-mis-queries/citation.bib)
 

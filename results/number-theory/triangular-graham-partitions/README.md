@@ -1,6 +1,6 @@
 # Triangular Graham partitions beyond the last exception
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 **644 is the last exception.** Every integer from 645 onward can be written as a sum of triangular numbers so that the reciprocals of their indices add to exactly one. Repetitions are allowed. At 680, for example, the indices are 24, 16, 16, 12, 4, 4 and 4. [Kim’s original table](https://github.com/math-bkim/tri_GP_finder/blob/master/Tri_GP_Table.csv)
 

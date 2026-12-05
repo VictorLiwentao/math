@@ -1,6 +1,6 @@
 # When a fourth sample triangle retains a unique intersection
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Distinct triangles can retain the same unique nonsample crossing on an open set of configurations. In the specific seven-point pattern from the question, the fourth triangle almost surely misses it.
 

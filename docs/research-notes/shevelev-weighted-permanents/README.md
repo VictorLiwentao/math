@@ -1,6 +1,6 @@
 # How small can a three-weight permanent be?
 
-**Wentao Li · December 2, 2026 · Research note**
+**Wentao Li and GPT-6.2 Astra (OpenAI) · December 2, 2026 · Research note**
 
 If each row and column of a matrix contains the same three positive weights, how small can its permanent be? Vladimir Shevelev asked for an improved lower bound for the weights $1,1+a,1+b$ in Section 10, Problem (2) of his 2011 preprint, published in 2013. His paper is cited under Greenstein’s Problem 3 in Minc’s catalogue. [Original paper, p. 11](https://math.bgu.ac.il/~shevelev/JofOpt_permanent.pdf#page=11) · [Minc’s entry](https://yair-lavi.com/mincs-list/problem-3/index.html)
 

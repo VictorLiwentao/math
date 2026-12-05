@@ -1,6 +1,6 @@
 # Total variation in representative language generation
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 For countable partitions and countable target families, total-variation representative generation in the limit has an exact finite-exception criterion for each target.
 

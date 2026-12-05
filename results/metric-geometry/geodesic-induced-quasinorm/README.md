@@ -1,6 +1,6 @@
 # The real Euclidean-to-power matrix functional need not be geodesically quasiconvex
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Along a geodesic of positive definite matrices, the induced real 2-to-p functional can be higher at the midpoint than at both endpoints for sufficiently small positive p. For p at least one it is log-convex.
 

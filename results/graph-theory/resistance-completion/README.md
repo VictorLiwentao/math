@@ -1,6 +1,6 @@
 # How precisely must one measure resistance to recover every missing edge?
 
-Wentao Li · November 27, 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 27, 2026
 
 If a connected, unweighted graph on $n$ labeled vertices has $k$ missing adjacency entries, measure the electrical resistance once across each unknown pair. **Even if every reading is perturbed by just under $1/n^2$, those $k$ readings recover every missing edge exactly in polynomial time.** Two ways to remove a matching from a complete graph show that the leading constant one is sharp.
 

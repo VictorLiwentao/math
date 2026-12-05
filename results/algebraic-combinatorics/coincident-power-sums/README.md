@@ -1,6 +1,6 @@
 # Equal power-sum coordinates beyond symmetric functions
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](coincident-power-sums.pdf) · [LaTeX](coincident-power-sums.tex) · [BibTeX](citation.bib)
 

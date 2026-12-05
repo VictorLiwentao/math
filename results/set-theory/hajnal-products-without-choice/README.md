@@ -1,6 +1,6 @@
 # Hajnal’s product theorem without the ultrafilter lemma
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](hajnal-products-without-choice.pdf) · [LaTeX source](hajnal-products-without-choice.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/hajnal-products-without-choice/citation.bib)
 

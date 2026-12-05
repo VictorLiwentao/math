@@ -1,6 +1,6 @@
 # Ordered choice, Dilworth’s theorem and the Erdős–Dushnik–Miller principle
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](ordered-choice-dilworth.pdf) · [LaTeX source](ordered-choice-dilworth.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/ordered-choice-dilworth/citation.bib)
 

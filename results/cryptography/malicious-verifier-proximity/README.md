@@ -1,6 +1,6 @@
 # Malicious-verifier statistical zero knowledge for proofs of proximity
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](malicious-verifier-proximity.pdf) · [LaTeX](malicious-verifier-proximity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/malicious-verifier-proximity/citation.bib)
 

@@ -1,6 +1,6 @@
 # Which limits can information content have?
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 At every fixed variance fraction strictly between zero and one there are log-concave counterexamples to the proposed normal approximation. All nondegenerate limits on the square-root dimension scale are classified, and a Wasserstein bound gives normality at the upper endpoint.
 

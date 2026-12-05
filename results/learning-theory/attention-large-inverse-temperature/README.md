@@ -1,6 +1,6 @@
 # The clustering threshold for sharply concentrated noisy attention
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The threshold has the predicted logarithmic and log-log terms and the stated additive constant in every fixed dimension. Every nonuniform equilibrium minimizing the free energy at coexistence has a Gaussian profile after centering and rescaling.
 

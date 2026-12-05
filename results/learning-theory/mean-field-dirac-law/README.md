@@ -1,6 +1,6 @@
 # The point-mass conjecture for deep linear spectral equilibrium
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The point mass is the unique minimizer and the only law satisfying the equilibrium force equation. For quadratic loss, the excess energy bounds the mean squared distance from that point.
 

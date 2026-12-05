@@ -1,6 +1,6 @@
 # No finite set captures the first magnitude derivative of a Euclidean body
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 In every Euclidean convex body of affine dimension at least two, any candidate finite witness can be enlarged by one point to strictly increase its first magnitude derivative.
 

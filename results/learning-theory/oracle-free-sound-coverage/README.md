@@ -1,6 +1,6 @@
 # A finite-witness test for oracle-free sound coverage
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Finite positive witnesses characterize when full positive data suffice to cover every unseen target point while remaining inside an unknown ambient language.
 

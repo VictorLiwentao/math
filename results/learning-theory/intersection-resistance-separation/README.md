@@ -1,6 +1,6 @@
 # Intersection signatures and effective resistance are incomparable
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Cones over one cycle and over two shorter cycles have matching full-radius intersection signatures through every refinement round. Their effective resistances separate them in one round.
 

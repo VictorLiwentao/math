@@ -1,6 +1,6 @@
 # First-order truth in profinite groups reaches every projective level
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 At every finite projective level a single pure group sentence defines a complete satisfaction set on finite-group towers. One computable metabelian example has first-order theory equivalent to full second-order arithmetic truth.
 

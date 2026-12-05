@@ -1,6 +1,6 @@
 # Two countability principles for partial orders without choice
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](poset-countability.pdf) · [LaTeX source](poset-countability.tex)
 

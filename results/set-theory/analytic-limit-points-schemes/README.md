@@ -1,6 +1,6 @@
 # An ideal realizes all analytic limit sets without the proposed scheme
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](analytic-limit-points-schemes.pdf) · [LaTeX source](analytic-limit-points-schemes.tex) · [BibTeX](citation.bib)
 

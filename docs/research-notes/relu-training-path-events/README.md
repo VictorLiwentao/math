@@ -1,6 +1,6 @@
 # When the facets of a ReLU network change during training
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Over a compact time interval, generic smooth paths have finitely many changes. Every semialgebraic or analytic-through-the-endpoints path does too. An explicit determinant list bounds events on polynomial paths and tracks the vertices.
 

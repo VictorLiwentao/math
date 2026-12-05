@@ -1,6 +1,6 @@
 # Constant advice between successive prefix-free Busy Beaver records
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](prefix-free-busy-beaver-advice.pdf) · [LaTeX source](prefix-free-busy-beaver-advice.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/prefix-free-busy-beaver-advice/citation.bib)
 

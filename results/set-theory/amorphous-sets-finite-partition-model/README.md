@@ -1,6 +1,6 @@
 # Every infinite set splits in the finite partition model
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](amorphous-sets-finite-partition-model.pdf) · [LaTeX source](amorphous-sets-finite-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/amorphous-sets-finite-partition-model/citation.bib)
 

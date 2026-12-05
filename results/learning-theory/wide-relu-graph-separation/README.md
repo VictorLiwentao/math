@@ -1,6 +1,6 @@
 # A depth-independent width for stable ReLU graph separation
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Width 2n+2 suffices at every fixed depth on graphs of at most n vertices. The expected output separation has a power-law lower bound in Tree Mover’s Distance.
 

@@ -1,6 +1,6 @@
 # An unbounded compactness gap for agnostic transductive learning
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](agnostic-compactness-gap.pdf) · [LaTeX source](agnostic-compactness-gap.tex) · [Reproducible finite checks](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/agnostic-compactness-gap/citation.bib)
 

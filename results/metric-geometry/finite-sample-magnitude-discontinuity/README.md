@@ -1,6 +1,6 @@
 # Finite samples can lose magnitude continuity at a singleton
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Finite stars inside one compact convex tractable subset of L1 converge to a singleton, while their magnitudes tend to 3/2. The weighting is explicit at every level.
 

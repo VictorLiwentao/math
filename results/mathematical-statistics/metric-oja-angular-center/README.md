@@ -1,6 +1,6 @@
 # A stochastically smallest angle cosine can miss the metric Oja median
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On a compact subset of the Euclidean plane, one site has strictly smaller angle cosine at every interior distribution threshold than every competitor. Another site nevertheless has greater metric Oja depth.
 

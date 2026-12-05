@@ -1,5 +1,7 @@
 # Two counterexamples to trace identities for Jack Lax eigenfunctions
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 The operator in Conjecture 6.12 has a forbidden nonzero trace. For an explicit good pair in Conjecture 6.14, one coefficient is 0 on the left and 16 on the right.
 
 **Original question.** Ryan Mickler, 2023, Conjectures 6.12 and 6.14. [Original paper](https://arxiv.org/abs/2306.11115).

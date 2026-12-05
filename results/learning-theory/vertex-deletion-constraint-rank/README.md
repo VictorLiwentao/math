@@ -1,6 +1,6 @@
 # The null space of full vertex-deletion constraints in graph networks
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The surviving dimension is exactly the number of bipartite components for degree-weighted cards. On connected nonbipartite graphs the constrained unit sphere is empty, including for almost every large uniformly random labeled graph.
 

@@ -1,6 +1,6 @@
 # The closure dimension for corrupted contrastive pairs
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 A deletion-based dimension gives the exact uniform distinct-pair threshold at every finite corruption budget and characterizes nonuniform generation by increasing unions.
 

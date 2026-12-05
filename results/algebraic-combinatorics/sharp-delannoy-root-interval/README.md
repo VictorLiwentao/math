@@ -1,6 +1,6 @@
 # The sharp root interval for the Delannoy transformation
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The Delannoy transformation preserves real-rootedness in every degree for inputs with roots in [−C, 0] exactly when C is at most 1 + √2. Every larger interval fails already on powers of one linear polynomial.
 

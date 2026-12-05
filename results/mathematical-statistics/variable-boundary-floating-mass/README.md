@@ -1,6 +1,6 @@
 # Floating mass for densities with variable boundary order
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The mass removed from a positively curved convex body has a surface-integral asymptotic when the density vanishes or diverges at varying orders. Isolated nondegenerate minima produce an explicit logarithmic correction.
 

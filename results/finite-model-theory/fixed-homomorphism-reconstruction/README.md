@@ -1,6 +1,6 @@
 # Eleven fixed graph counts with NP-complete realizability
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Fix eleven small graphs once and for all. Given eleven numbers in binary, could they be the numbers of homomorphisms from those graphs into one finite simple graph? For the explicit patterns here, this decision problem is **NP-complete**. Every pattern is connected and uncoloured. The largest has 84 vertices. The unknown graph can have arbitrarily many vertices.
 

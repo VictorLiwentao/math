@@ -1,6 +1,6 @@
 # A semicircle profile for the cold deep linear singular-value gas
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 At every finite depth, each continuum equilibrium concentrates at the predicted point. The rescaled end-to-end singular values have a semicircle law with an explicit depth-dependent variance.
 

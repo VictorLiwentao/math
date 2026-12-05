@@ -1,6 +1,6 @@
 # A six-point counterexample to the small-scale diversity conjecture for curvature measures
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On the graph $K_{3,3}$, the unique curvature measure is uniform on all six vertices. At every scale below $\log 2$, every maximum-diversity measure is uniform on just one side.
 

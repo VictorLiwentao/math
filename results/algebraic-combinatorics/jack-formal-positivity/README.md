@@ -1,5 +1,7 @@
 # Formal positivity of normalized Jack differences
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 Dominance and weak dominance are characterized by pointwise certificates in the Jack parameter. Each normalized difference has a numerator and denominator with nonnegative real coefficients.
 
 **Original question.** Hong Chen and Siddhartha Sahi, 2024, Conjecture 1, parts 1 and 2. [Source](https://arxiv.org/abs/2403.02490v1).

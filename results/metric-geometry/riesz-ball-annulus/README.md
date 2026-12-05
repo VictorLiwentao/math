@@ -1,6 +1,6 @@
 # The ball-to-annulus transition for power-confined Riesz gases
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 At Riesz exponent d − 3, the equilibrium support is a ball for confining powers up to two and an annulus with nonempty interior above two. A radial gap argument proves the shape throughout the conjectured range.
 

@@ -1,6 +1,6 @@
 # Continuous onset can coexist with other stationary attention states
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A smooth positive-semidefinite kernel on the circle has a continuous transition and a nonuniform stationary density strictly inside the conjectured uniqueness interval.
 

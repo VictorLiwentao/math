@@ -1,6 +1,6 @@
 # Microscopic weightings on arbitrary compact Euclidean sets
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every compact Euclidean set has a distributional microscopic weighting after transport to fixed coordinates. Convergence is strong in a negative Sobolev norm at linear rate. The limit uniquely maximizes the completed distance energy.
 

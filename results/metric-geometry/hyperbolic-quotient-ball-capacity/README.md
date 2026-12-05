@@ -1,6 +1,6 @@
 # Balls on hyperbolic surfaces can realize every finite labeling
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Closed surfaces of curvature exactly −1 can have arbitrarily large ball VC dimension. One complete hyperbolic surface has infinite VC dimension. A fixed closed surface instead has an upper bound determined by its genus.
 

@@ -1,6 +1,6 @@
 # Which polygonal numbers admit twisted Graham partitions?
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For 13-gonal numbers with the Legendre symbol modulo 3, **eight of the nine residue classes are impossible at every size**. All sufficiently large integers in the remaining class, 1 modulo 9, do have partitions. This example belongs to a classification covering every polygon size and every odd prime.
 

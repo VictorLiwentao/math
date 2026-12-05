@@ -1,6 +1,6 @@
 # Dense set-valued generation under bounded displacement
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 A finite-witness condition characterizes all attainable lower-density guarantees on full noiseless enumerations, including target-specific guarantees.
 

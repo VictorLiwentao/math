@@ -1,6 +1,6 @@
 # Which fields have algebraic closures in the finite partition model?
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](algebraic-closures-partition-model.pdf) · [LaTeX source](algebraic-closures-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/algebraic-closures-partition-model/citation.bib)
 

@@ -1,6 +1,6 @@
 # A Bayes risk determined by a forecast with nonparallel fibers
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A two-number forecast determines its own optimal expected loss, although it cannot be an invertible relabeling of any vector of expectations.
 

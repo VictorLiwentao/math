@@ -1,6 +1,6 @@
 # The fragment system is invertible up to the coordinate half-gap
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The fragment system is invertible at every admissible radius. The authors’ formulas for the magnitude and weight measure of a union of cubes therefore hold throughout that interval.
 

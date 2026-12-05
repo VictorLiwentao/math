@@ -1,6 +1,6 @@
 # The sharp order cutoff for relative Renyi comparisons under power-law tails
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For a power-law generalized Gaussian, fixing the lower-order divergence of a log-affine relative density leaves its higher-order divergence unbounded. For positive power-concavity s the upper envelope is finite exactly below the order s(ab−n), for q greater than both one and p.
 

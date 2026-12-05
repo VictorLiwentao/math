@@ -1,6 +1,6 @@
 # Halfspace depth does not characterize distributions with finite moments of any prescribed order
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Two different smooth, positive distributions can agree at every point in Tukey depth and have the same finite moments through any prescribed finite order.
 

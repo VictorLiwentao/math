@@ -1,6 +1,6 @@
 # How many hosts are needed for simultaneous induced saturation of cographs?
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](simultaneous-cograph-saturation.pdf) · [LaTeX](simultaneous-cograph-saturation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/simultaneous-cograph-saturation/citation.bib)
 

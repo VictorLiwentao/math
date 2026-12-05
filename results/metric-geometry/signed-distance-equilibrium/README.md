@@ -1,6 +1,6 @@
 # Signed distance equilibria on closed Euclidean submanifolds
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every smooth closed embedded Euclidean manifold carries a unique signed measure of total mass one whose average distance is the same at every point. Its density is smooth.
 

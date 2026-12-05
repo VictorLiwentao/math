@@ -1,6 +1,6 @@
 # Prompted language generation by label fibers
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](prompted-generation-by-fibers.pdf) · [LaTeX source](prompted-generation-by-fibers.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/prompted-generation-by-fibers/citation.bib)
 

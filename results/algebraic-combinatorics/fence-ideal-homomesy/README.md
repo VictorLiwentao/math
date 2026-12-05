@@ -1,6 +1,6 @@
 # Unequal rowmotion averages on a uniform fence
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](fence-ideal-homomesy.pdf) · [LaTeX](fence-ideal-homomesy.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

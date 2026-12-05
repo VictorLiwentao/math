@@ -1,6 +1,6 @@
 # Rainbow Ramsey for triples implies König’s lemma without choice
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](rainbow-implies-konig.pdf) · [LaTeX source](rainbow-implies-konig.tex) · [BibTeX](citation.bib) · [Finite group check](verify.py)
 

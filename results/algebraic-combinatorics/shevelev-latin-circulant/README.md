@@ -1,6 +1,6 @@
 # Counting Shevelev’s cyclic Latin rectangles
 
-**Wentao Li · December 1, 2026 · Algebraic combinatorics**
+**Wentao Li and GPT-6.2 Astra (OpenAI) · December 1, 2026 · Algebraic combinatorics**
 
 [Proof (PDF)](shevelev-latin-circulant.pdf) · [LaTeX](shevelev-latin-circulant.tex) · [Exact checks](verify.py)
 

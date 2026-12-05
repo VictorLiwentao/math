@@ -1,6 +1,6 @@
 # Finite determination of generic local ReLU realization fibers
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 Near almost every parameter, a finite batch determines agreement on the entire input space. The local fiber dimension is the number of parameters minus the functional dimension.
 

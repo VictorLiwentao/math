@@ -1,6 +1,6 @@
 # When does uniqueness force a cyclic circuit to settle?
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 [Proof (PDF)](cyclic-circuit-propagation.pdf) · [LaTeX](cyclic-circuit-propagation.tex) · [Exhaustive check](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/cyclic-circuit-propagation/citation.bib)
 

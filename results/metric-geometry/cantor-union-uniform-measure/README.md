@@ -1,6 +1,6 @@
 # Two similar Cantor sets whose union has no uniform measure
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Two separated similar Cantor sets each possess a limiting maximum-diversity measure, but their union has none. For separated compact subsets of the line an exact gluing formula gives the criterion for convergence.
 

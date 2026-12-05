@@ -1,6 +1,6 @@
 # The quadratic threshold gap at tricritical noisy attention
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The critical couplings separate quadratically in every fixed dimension. A positive sixth-order coefficient determines the leading constant and forces the global minimizers onto the predicted local branch.
 

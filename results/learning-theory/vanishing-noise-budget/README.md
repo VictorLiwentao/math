@@ -1,6 +1,6 @@
 # When vanishing noise permits a target-dependent mistake budget
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 Countable classes admit a target-dependent mistake cap on every vanishing-noise stream exactly when all finite intersections of targets are infinite.
 

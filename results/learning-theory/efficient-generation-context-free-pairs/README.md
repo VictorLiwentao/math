@@ -1,6 +1,6 @@
 # Deciding efficient generation for pairs of deterministic context-free languages
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](efficient-generation-context-free-pairs.pdf) · [LaTeX](efficient-generation-context-free-pairs.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/efficient-generation-context-free-pairs/citation.bib)
 

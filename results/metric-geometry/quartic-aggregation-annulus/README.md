@@ -1,6 +1,6 @@
 # Annular ground states throughout the quartic aggregation transition
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For quartic pair attraction and power-law repulsion, every centered minimizer has full annular support throughout the proposed intermediate phase.
 

@@ -1,6 +1,6 @@
 # Random oracles require exponentially long finite conditions
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Every Martin-Löf random oracle forces an exponential lower bound on the length of finite conditions simulating its plain complexities, even for one-sided approximation on a single length.
 

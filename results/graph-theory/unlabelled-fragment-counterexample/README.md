@@ -1,6 +1,6 @@
 # Unbounded fragments in unlabelled random graphs
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](unlabelled-fragment-counterexample.pdf) · [LaTeX source](unlabelled-fragment-counterexample.tex) · [Finite construction checks](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/unlabelled-fragment-counterexample/citation.bib)
 

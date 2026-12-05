@@ -1,6 +1,6 @@
 # Sharp collapse rates for dissipative softmax attention
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Strict dissipation in the positive-definite key geometry sends every token to zero at worst on the inverse square-root time scale. Opposite rotating tokens attain that rate, and purely skew values admit periodic motion.
 

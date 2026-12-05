@@ -1,6 +1,6 @@
 # A geometric criterion for scale-independent uniform generation
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 On unbounded separable spaces, a uniform covering bound for each pair of fixed radii characterizes scale independence of uniform generation for classes with unbounded supports.
 

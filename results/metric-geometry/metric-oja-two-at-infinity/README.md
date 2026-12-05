@@ -1,6 +1,6 @@
 # Metric Oja area at infinity
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A limit formula using normalized distance functions gives the exact directional growth of Oja area at infinity. On a Hadamard manifold the depth decays at inverse-distance order unless the support lies on a geodesic.
 

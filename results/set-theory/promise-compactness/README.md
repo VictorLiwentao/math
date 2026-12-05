@@ -1,6 +1,6 @@
 # Integer weights and promise compactness without choice
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](promise-compactness.pdf) · [LaTeX source](promise-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/promise-compactness/citation.bib)
 

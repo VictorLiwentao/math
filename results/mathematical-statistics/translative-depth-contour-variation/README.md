@@ -1,6 +1,6 @@
 # Sampling and shape derivatives for an entire translative depth contour
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A single expansion over every direction gives the Gaussian fluctuation of a regular depth contour and the first-order displacement caused by deforming its testing body. Gaussian data tested with a ball satisfy the hypotheses.
 

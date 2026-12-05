@@ -1,6 +1,6 @@
 # Recovering every purely atomic law from simplicial depth by slicing
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For every countably supported law, its simplicial depth recovers every one-dimensional projection. The formula handles unequal unknown weights, dense countable support, repeated observations and degenerate simplices.
 

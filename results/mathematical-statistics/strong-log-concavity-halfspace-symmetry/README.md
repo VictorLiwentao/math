@@ -1,6 +1,6 @@
 # Halfspace symmetry does not imply central symmetry under strong log-concavity
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 An isotropic, analytic, strongly log-concave density can assign exactly one half to every halfspace through zero and still have no center of symmetry.
 

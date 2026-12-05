@@ -1,6 +1,6 @@
 # Sharp sampling and search errors for randomized halfspace depth
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For Gaussian data a sample-bisector search has an exact Weibull error law. A separate Gaussian fluctuation controls low dimensions, and both survive at the transition. Deterministic centering cannot improve the random-direction error order.
 

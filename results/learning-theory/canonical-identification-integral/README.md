@@ -1,6 +1,6 @@
 # The canonical identification integral can reward a false forecast
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The proposed scoring integral for an identifiable forecast can depend on the path. Even along a straight path a false report earns a strictly higher expected score.
 

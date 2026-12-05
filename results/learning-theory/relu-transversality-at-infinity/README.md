@@ -1,6 +1,6 @@
 # Generic and transversal ReLU parameters need not form an open set
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 A curve of layer-generic parameters fails transversality at vertices escaping to infinity and converges to a generic, transversal parameter.
 

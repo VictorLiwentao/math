@@ -1,6 +1,6 @@
 # Different trees with the same joint subtree polynomial
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](subtree-joint-invariant.pdf) · [LaTeX](subtree-joint-invariant.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

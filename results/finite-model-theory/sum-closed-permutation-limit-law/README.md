@@ -1,6 +1,6 @@
 # A sum-closed permutation class without a logical limit law
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](sum-closed-permutation-limit-law.pdf) · [LaTeX source](sum-closed-permutation-limit-law.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/sum-closed-permutation-limit-law/citation.bib)
 

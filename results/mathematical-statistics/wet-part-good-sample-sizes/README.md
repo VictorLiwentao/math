@@ -1,6 +1,6 @@
 # How often can wet-part bounds for random hulls hold?
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For one smooth positive planar density, the successful sample sizes have lower natural density zero for every fixed pair of constants. For every nonatomic law the constant-factor bound holds on a set of large lower logarithmic density.
 

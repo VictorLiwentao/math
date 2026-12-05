@@ -1,6 +1,6 @@
 # Long-time behavior and stationary thresholds for normalized noisy attention
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Repulsive row-normalized attention converges to uniform at every positive diffusivity. Attractive attention converges at high diffusion and has a sharp threshold for a stationary variational problem.
 

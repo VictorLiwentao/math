@@ -1,6 +1,6 @@
 # A unique Tukey median outside the sample
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Fifteen observations in four dimensions can have a unique halfspace median that is none of the observations. This happens with positive probability under independent standard Gaussian sampling. The construction extends to every even dimension from four onward.
 

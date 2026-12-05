@@ -1,6 +1,6 @@
 # Pointwise convergence as homogeneity for one open set
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 One open Ramsey coloring represents all convergent subsequences in a Rosenthal compactum. The same construction handles all analytic almost disjoint families.
 

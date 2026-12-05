@@ -1,6 +1,6 @@
 # The sharp moment threshold for bounded extreme spatial power quantiles
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For power losses between quadratic and cubic, finite variance keeps every extreme spatial quantile bounded. Every smaller moment exponent permits escape to infinity.
 

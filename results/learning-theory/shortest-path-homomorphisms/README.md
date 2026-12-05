@@ -1,6 +1,6 @@
 # The homomorphism counts determined by shortest-path graph refinement
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 21, 2026
 
 Shortest-path refinement counts exactly the forests, yet distinguishes connected graphs agreeing on every forest count. No ordinary homomorphism family represents it.
 

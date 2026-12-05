@@ -1,6 +1,6 @@
 # Closure of ReLU slope tuples with a shared hidden unit
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For any number of blocks with one shared and one private unit per block, a tuple is in the closure precisely when it is realizable or all blocks belong to one tangent space of the rank-one cone.
 

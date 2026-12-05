@@ -1,6 +1,6 @@
 # Corrector orders of weightwise almost perfectly balanced Boolean functions
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](weightwise-corrector-order.pdf) · [LaTeX](weightwise-corrector-order.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/weightwise-corrector-order/citation.bib)
 

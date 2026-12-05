@@ -1,6 +1,6 @@
 # A universal spectrum on uncoloured planar graphs
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](universal-planar-spectrum.pdf) · [LaTeX source](universal-planar-spectrum.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/universal-planar-spectrum/citation.bib)
 

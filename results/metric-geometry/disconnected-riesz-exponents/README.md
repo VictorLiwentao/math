@@ -1,6 +1,6 @@
 # A circle metric with disconnected Riesz minimizing exponents
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For one rotation-invariant circle metric, uniform measure minimizes Riesz energy at exponents 1/3 and 2/3 and loses at 1/2. The set of minimizing exponents can have arbitrarily many components.
 

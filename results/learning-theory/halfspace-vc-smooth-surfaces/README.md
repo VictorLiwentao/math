@@ -1,6 +1,6 @@
 # Distance comparisons can shatter arbitrarily many points on a smooth surface
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On a single smooth surface arbitrarily close to constant negative curvature, classifiers comparing distances to two sites have infinite VC dimension. Compact real-analytic Riemannian manifolds have finite comparison VC dimension.
 

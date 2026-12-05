@@ -1,6 +1,6 @@
 # A connected Euclidean set with singular uniform and Hausdorff measures
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A path-connected compact Euclidean set of finite positive two-dimensional Hausdorff measure has a unique large-scale diversity measure concentrated at one point. Its normalized Hausdorff measure is area on a square.
 

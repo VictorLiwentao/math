@@ -1,6 +1,6 @@
 # No fixed palette distinguishes all comparable languages by prefix traces
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](distinguishable-trace-palettes.pdf) · [LaTeX](distinguishable-trace-palettes.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/distinguishable-trace-palettes/citation.bib)
 

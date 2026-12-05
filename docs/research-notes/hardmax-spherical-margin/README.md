@@ -1,6 +1,6 @@
 # The exact hardmax margin of a neural classifier
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 20, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 20, 2026
 
 The best one-versus-rest margin equals half the squared optimal packing distance. Every best packing is an optimal classifier. Both optimizer sets agree if every best packing has at most one rattler.
 

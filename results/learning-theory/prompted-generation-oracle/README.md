@@ -1,6 +1,6 @@
 # The halting threshold for prompted language generation
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](prompted-generation-oracle.pdf) · [LaTeX source](prompted-generation-oracle.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/prompted-generation-oracle/citation.bib)
 

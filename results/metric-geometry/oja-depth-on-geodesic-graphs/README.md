@@ -1,6 +1,6 @@
 # Metric Oja depth can rise along a geodesic from its unique center
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 An atomless law on a compact metric graph has a unique deepest point satisfying first-order angle dominance. Depth increases on part of a shortest path away from it.
 

@@ -1,5 +1,7 @@
 # Exact positivity order for exponential stages without a uniform gap
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 For repeated exponential rates and a fast-stage rate law that can approach the largest slow rate, the sharp positivity order and the largest complex Hermitian matrix dimension both equal the stage count plus one for a nonconstant final rate.
 
 **Original question.** Anonymous (Evidence Press), 2026, question following Proposition 6A.7. [Source](https://doi.org/10.5281/zenodo.23941702).

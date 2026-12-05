@@ -1,6 +1,6 @@
 # A totally nonseparable forecast score outside ratios of expectations
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Two individually elicitable forecast coordinates admit a smooth score that cannot be separated on any open report set. One coordinate cannot be an invertible link of a ratio of expectations.
 

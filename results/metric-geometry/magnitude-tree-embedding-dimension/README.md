@@ -1,6 +1,6 @@
 # Magnitude cannot recover taxicab embedding dimension
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Unit paths and stars have the same magnitude function at every scale. Their minimum taxicab embedding dimensions can differ by an arbitrarily large amount.
 

@@ -1,6 +1,6 @@
 # Ellipsoids are the equality cases in the first-variation bound for magnitude
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Meckes predicted that every Euclidean convex body has small-scale magnitude derivative equal to half its first intrinsic volume. A filled equilateral triangle disproves the conjecture. Exactly the ellipsoids satisfy the proposed equality.
 

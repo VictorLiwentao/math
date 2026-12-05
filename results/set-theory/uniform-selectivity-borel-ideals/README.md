@@ -1,6 +1,6 @@
 # Borel witnesses for selective ideals
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Every Borel selective ideal is uniformly selective. The two component selection properties also uniformize separately.
 

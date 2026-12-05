@@ -1,6 +1,6 @@
 # The unrestricted multi-observation elicitation frontier collapses at two draws
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Under the unrestricted definition, a real-valued report and two independent draws suffice for every finite-alphabet property. This determines the unrestricted power-norm frontier.
 

@@ -1,5 +1,7 @@
 # The one-row Macdonald product inequality
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 Consecutive normalized one-row Macdonald polynomials satisfy the product inequality in every degree and dimension throughout the parameter square. Equality holds precisely on the diagonal.
 
 **Original question.** Suvrit Sra, 2026, Section 7, question 4. [Source](https://suvrit.github.io/papers/jackratio/).

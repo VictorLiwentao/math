@@ -1,6 +1,6 @@
 # A square Dupin floating body for a smooth compactly supported density
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A smooth, compactly supported density has a square as its quarter-depth region. Every supporting line, even at a corner, cuts off exactly a quarter of the probability.
 

@@ -1,6 +1,6 @@
 # Rooted trees with identical random destruction data
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](rooted-tree-destruction.pdf) · [LaTeX](rooted-tree-destruction.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

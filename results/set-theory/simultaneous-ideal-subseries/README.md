@@ -1,6 +1,6 @@
 # Conditional convergence and divergent weight on one ideal member
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For every ideal with the rearrangement property, one member preserves both conditional convergence and a separately prescribed divergent positive series.
 

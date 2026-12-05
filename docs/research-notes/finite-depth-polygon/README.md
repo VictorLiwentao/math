@@ -1,6 +1,6 @@
 # Exact polygon selection at sufficiently large finite depth
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A depth threshold polynomial in the class count guarantees that every global minimizer in the equal-norm positive-semidefinite logit model is a regular polygon.
 

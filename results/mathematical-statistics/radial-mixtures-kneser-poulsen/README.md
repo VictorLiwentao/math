@@ -1,6 +1,6 @@
 # Radial mixtures under contractions of their centers
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every planar contraction makes a mixture of decreasing radial profiles more concentrated in the majorization order. In any dimension the same holds for configurations joined by a contraction in two extra dimensions. The proof characterizes the set functions for which weighted ball coverage increases.
 

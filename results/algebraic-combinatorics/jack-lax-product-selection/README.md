@@ -1,5 +1,7 @@
 # The diagram-containment rule for products of Jack Lax eigenfunctions
 
+Wentao Li and GPT-6.2 Astra (OpenAI)
+
 Every partition occurring in a product of Jack Lax eigenfunctions contains both input diagrams.
 
 **Original question.** Ryan Mickler, 2023, Conjecture 4.14. [Original paper](https://arxiv.org/abs/2306.11115).

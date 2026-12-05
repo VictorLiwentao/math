@@ -1,6 +1,6 @@
 # Reading longest chains from fundamental support
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](chain-words-from-fundamental-support.pdf) · [LaTeX](chain-words-from-fundamental-support.tex) · [BibTeX](citation.bib)
 

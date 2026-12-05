@@ -1,6 +1,6 @@
 # Three Boolean summands do not imply the full Hindman property in ZF
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](three-summand-hindman.pdf) · [LaTeX source](three-summand-hindman.tex) · [BibTeX](citation.bib)
 

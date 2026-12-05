@@ -1,6 +1,6 @@
 # Telescoping certificates for Foatic permutation actions
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](foatic-telescoping.pdf) · [LaTeX](foatic-telescoping.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

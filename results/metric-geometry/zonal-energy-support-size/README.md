@@ -1,6 +1,6 @@
 # The first negative harmonic degree cannot bound support size
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 At a fixed first negative harmonic degree, one smooth spherical kernel forces single-atom minimizers and another forces every minimizer to have arbitrarily large finite support.
 

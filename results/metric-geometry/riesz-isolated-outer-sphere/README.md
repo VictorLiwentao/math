@@ -1,6 +1,6 @@
 # An isolated outer sphere for power-confined Riesz equilibrium
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 For Riesz exponents below d − 5, the outermost sphere carries positive mass and is separated from any inner charge. This establishes disconnected support below the one-sphere threshold, including the proposed d − 6 case.
 

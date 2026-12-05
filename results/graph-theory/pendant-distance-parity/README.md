@@ -1,6 +1,6 @@
 # Pendant vertices and the parity of distances
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The parity correction in Graffiti.pc 432b reduces to a count of the two color classes. One leaf edge per support gives the inequality and characterizes equality for every connected bipartite graph in its domain.
 

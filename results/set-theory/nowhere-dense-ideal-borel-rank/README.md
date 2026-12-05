@@ -1,6 +1,6 @@
 # The Borel rank of nowhere dense ideals with a sigma-compact base
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 An F-sigma base for a countable topology puts its nowhere dense ideal at Borel class Pi-0-3, a sharp uniform bound.
 

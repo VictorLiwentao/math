@@ -1,6 +1,6 @@
 # How far does the van der Waerden bound extend to signed matrices?
 
-**Wentao Li · December 1, 2026 · Research note**
+**Wentao Li and GPT-6.2 Astra (OpenAI) · December 1, 2026 · Research note**
 
 [Five-page proof](note.pdf) · [LaTeX source](note.tex) · [Exact arithmetic checks](verify.py)
 

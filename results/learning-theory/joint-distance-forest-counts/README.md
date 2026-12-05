@@ -1,6 +1,6 @@
 # What shortest paths and resistance can count together
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The joint graph transformer counts exactly forests. For every cyclic pattern there are two connected diameter-two graphs it cannot distinguish, even though their counts differ.
 

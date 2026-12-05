@@ -1,6 +1,6 @@
 # Strict interlacing of type-D Eulerian polynomials
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](type-d-interlacing.pdf) · [LaTeX source](type-d-interlacing.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/type-d-interlacing/citation.bib)
 

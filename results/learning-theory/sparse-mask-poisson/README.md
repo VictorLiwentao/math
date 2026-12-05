@@ -1,6 +1,6 @@
 # When random sparse ReLU networks have no best fit
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For independent masks of bounded expected degree, the probability that some nine-example ReLU problem has no minimizer tends to one. The linear matrix-product test has a different, explicit Poisson limit.
 

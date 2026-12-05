@@ -1,6 +1,6 @@
 # Monadic second-order convergence for caterpillar forests
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](mso-caterpillar-forests.pdf) · [LaTeX](mso-caterpillar-forests.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/mso-caterpillar-forests/citation.bib)
 

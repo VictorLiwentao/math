@@ -1,6 +1,6 @@
 # Finite magnitude of all compact sets characterizes finite dimension
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 A Banach space of negative type has finite magnitude on every compact subset exactly when it is finite-dimensional. Every infinite-dimensional such space contains a compact convex set of infinite magnitude at every scale.
 

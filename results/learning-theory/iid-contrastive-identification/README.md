@@ -1,6 +1,6 @@
 # Distribution-free identification from random unoriented pairs
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 With arbitrary iid pair laws covering every positive, identification in probability is equivalent to almost-sure and clean adversarial identification.
 

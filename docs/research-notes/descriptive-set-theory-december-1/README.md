@@ -1,6 +1,6 @@
 # Ten questions in descriptive set theory
 
-Wentao Li · December 1, 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · December 1, 2026
 
 Nine manuscripts give proposed answers to ten published questions. Uzcátegui's two questions about Rosenthal compacta and almost disjoint families share a bounded oscillation witness and appear in one paper. Each manuscript below includes its argument and primary sources. Independent mathematical review, a formal Lean proof, and confirmation of priority are pending for every entry.
 

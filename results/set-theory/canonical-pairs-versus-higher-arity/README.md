@@ -1,6 +1,6 @@
 # Canonical pairs and higher-arity Ramsey finiteness
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](canonical-pairs-versus-higher-arity.pdf) · [LaTeX source](canonical-pairs-versus-higher-arity.tex) · [BibTeX](citation.bib)
 

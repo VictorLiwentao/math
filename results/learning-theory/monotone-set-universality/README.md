@@ -1,6 +1,6 @@
 # Universal monotone set networks on infinite ground sets
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Triangular-hat sums and monotone decoders uniformly approximate every continuous inclusion-monotone target on bounded-size multisets over a compact ground set. A single countable bank suffices and fixed finite banks cannot serve every target.
 

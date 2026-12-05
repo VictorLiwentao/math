@@ -1,6 +1,6 @@
 # Constant curvature characterizes universal convexity of metric depth regions on Hadamard manifolds
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 On a connected finite-dimensional Hadamard manifold, every probability law has geodesically convex metric halfspace depth regions exactly when sectional curvature is constant. Two equally weighted observations already detect failure.
 

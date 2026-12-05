@@ -1,6 +1,6 @@
 # Recognizing a tree from its orientation functions
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](orientation-deck.pdf) · [LaTeX](orientation-deck.tex) · [BibTeX](citation.bib)
 

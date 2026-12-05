@@ -1,6 +1,6 @@
 # The Tukey depth of a uniform triangle determines its distribution
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 The uniform law on any nondegenerate triangle is uniquely determined by its Tukey depth, even among competing probability distributions that may have atoms.
 

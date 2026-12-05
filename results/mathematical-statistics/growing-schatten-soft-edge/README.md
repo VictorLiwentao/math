@@ -1,6 +1,6 @@
 # The bulk-to-edge crossover for growing GUE Schatten norms
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 As the real Schatten order grows, the fluctuation law crosses from Gaussian to a function of two Airy processes at order n^(2/3). The manuscript gives the variance scale below the crossover, at it and above it.
 

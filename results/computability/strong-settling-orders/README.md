@@ -1,6 +1,6 @@
 # Countable orders of strong settling times
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](strong-settling-orders.pdf) · [LaTeX source](strong-settling-orders.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/strong-settling-orders/citation.bib)
 

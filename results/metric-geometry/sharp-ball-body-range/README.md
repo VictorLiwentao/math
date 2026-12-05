@@ -1,6 +1,6 @@
 # The sharp norm range for Ball bodies of convex measures
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 An even convex-measure density on a strip makes the radial integral finite in every direction while its gauge fails the triangle inequality. Counterexamples with every positive radial moment finite exist at every exponent above the known norm range, including the proposed volume case.
 

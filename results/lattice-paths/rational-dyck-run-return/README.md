@@ -1,6 +1,6 @@
 # Joint run and return counts for rational Dyck paths
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Read the proof (PDF)](rational-dyck-run-return.pdf) · [LaTeX source](rational-dyck-run-return.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/lattice-paths/rational-dyck-run-return/citation.bib)
 

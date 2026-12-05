@@ -1,6 +1,6 @@
 # Finite universal targets for tuple dicolouring
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](finite-targets-tuple-dicolouring.pdf) · [LaTeX](finite-targets-tuple-dicolouring.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/finite-targets-tuple-dicolouring/citation.bib)
 

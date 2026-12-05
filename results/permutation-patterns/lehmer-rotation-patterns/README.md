@@ -1,6 +1,6 @@
 # Which permutation pattern counts are homomesic under Lehmer rotation?
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](lehmer-rotation-patterns.pdf) · [LaTeX](lehmer-rotation-patterns.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 

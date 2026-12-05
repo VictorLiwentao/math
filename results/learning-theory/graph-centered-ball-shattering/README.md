@@ -1,6 +1,6 @@
 # On-manifold centers can shatter arbitrarily many points on an almost flat graph
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 In fixed intrinsic dimension four, a smooth graph can carry n points strictly shattered by ambient unit balls with centers on that same graph. The graph can be arbitrarily close to a plane in any prescribed finite derivative norm.
 

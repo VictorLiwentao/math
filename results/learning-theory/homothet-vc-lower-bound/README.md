@@ -1,6 +1,6 @@
 # Balls of every norm in dimension d shatter at least d plus one points
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Every norm in dimension d has d + 1 points strictly shattered by balls. The same lower bound holds for translations and dilations of every full-dimensional convex body.
 

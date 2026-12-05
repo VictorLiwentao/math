@@ -1,6 +1,6 @@
 # The ridge transition in entropic diagonal completion
 
-Wentao Li · Prepared with assistance from OpenAI Codex · November 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 All global minimizers have equal singular values. An explicit threshold separates a unique scalar matrix from a family of scaled orthogonal matrices with prescribed diagonal.
 

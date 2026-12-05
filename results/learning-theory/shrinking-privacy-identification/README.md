@@ -1,6 +1,6 @@
 # How small can the privacy budget be for language identification?
 
-Wentao Li · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 For any diverging sublinear target exponent $r(n)$, every countable class admits that identification rate exactly when $n\varepsilon_n/r(n)$ tends to infinity.
 

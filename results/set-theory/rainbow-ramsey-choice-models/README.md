@@ -1,6 +1,6 @@
 # Rainbow Ramsey witnesses and the Boolean prime ideal theorem
 
-Wentao Li · Research draft with OpenAI Codex assistance · November 22, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 22, 2026
 
 [Proof (PDF)](rainbow-ramsey-choice-models.pdf) · [LaTeX source](rainbow-ramsey-choice-models.tex) · [BibTeX](citation.bib) · [Finite configuration check](verify.py)
 

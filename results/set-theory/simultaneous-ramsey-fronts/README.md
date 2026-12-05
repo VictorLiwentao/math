@@ -1,6 +1,6 @@
 # One binary front for simultaneous Ramsey homogeneity
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 One binary front coloring has exactly the common homogeneous sets of any finite list of finite front colorings.
 

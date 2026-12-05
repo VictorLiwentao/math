@@ -1,6 +1,6 @@
 # First magnitude derivatives from vertices of orthogonal triangulations
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 For an axis-connected finite vertex set and every compact set between it and its bounding box, the first taxicab magnitude derivative is half the sum of coordinate widths. This includes orthogonal triangulations.
 

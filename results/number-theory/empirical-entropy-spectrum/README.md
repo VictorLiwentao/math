@@ -1,6 +1,6 @@
 # How many different empirical Shannon entropies are there?
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 Fix a sample size and the number of groups. As the sample grows, **almost every unordered vector of group counts is uniquely determined by its exact Shannon entropy** among vectors with that many groups. This statement uses the uniform distribution on integer partitions of fixed length. Rounded entropy measurements and labelled groups have different information content.
 

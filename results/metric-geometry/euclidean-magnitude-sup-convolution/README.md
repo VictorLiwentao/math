@@ -1,6 +1,6 @@
 # Sup-convolution fails for magnitude potentials in every proposed norm
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 No exponent from one through two gives the proposed universal identity for magnitude potentials. Euclidean balls give an explicit strict gap. At the taxicab endpoint, thickened diagonal segments exclude the identity even though the magnitude inequality holds there.
 

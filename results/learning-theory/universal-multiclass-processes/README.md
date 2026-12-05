@@ -1,6 +1,6 @@
 # A process criterion for universal multiclass online learning
 
-Wentao Li · Prepared with assistance from OpenAI GPT-6.2 Astra
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](universal-multiclass-processes.pdf) · [LaTeX source](universal-multiclass-processes.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/universal-multiclass-processes/citation.bib)
 

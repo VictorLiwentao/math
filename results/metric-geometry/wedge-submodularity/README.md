@@ -1,6 +1,6 @@
 # When maximum diversity is submodular on wedge sums
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 Positive semidefinite branch kernels imply submodularity for every collection of wedges. A finite metric counterexample to unconditional submodularity has exact defect 1/1562.
 

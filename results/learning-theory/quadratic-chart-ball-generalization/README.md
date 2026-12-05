@@ -1,6 +1,6 @@
 # Generalization bounds for balls on manifolds with near-quadratic charts
 
-Wentao Li · November 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
 
 A uniform C¹ error bound relative to the tangent quadratic suffices for an ambient ball shell estimate and an intrinsic-dimensional sampling bound. The quadratic part may have large slope on the chart.
 

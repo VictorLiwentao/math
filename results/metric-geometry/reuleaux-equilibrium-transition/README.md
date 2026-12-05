@@ -1,6 +1,6 @@
 # The three-corner transition on the Reuleaux triangle
 
-Wentao Li · 2026 · Prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI) · 2026
 
 The Riesz distance-power equilibrium changes from having a nonatomic part to the uniform measure on the three corners at an explicit exponent.
 

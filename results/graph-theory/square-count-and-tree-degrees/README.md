@@ -1,6 +1,6 @@
 # Equal chromatic square counts for trees with different degrees
 
-Wentao Li · Research draft prepared with assistance from OpenAI Codex
+Wentao Li and GPT-6.2 Astra (OpenAI)
 
 [Proof (PDF)](square-count-and-tree-degrees.pdf) · [LaTeX](square-count-and-tree-degrees.tex) · [Citation](citation.bib) · [Exact check](verify.py)
 
