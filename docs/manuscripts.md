@@ -6,13 +6,13 @@ The repository contains 325 catalogue papers, two expositions and 24 supplementa
 
 ## What the review established
 
-The revisions distinguish the published question, the argument given here, and the part encoded in Lean. Among the 116 papers below, 106 have a main theorem in Lean, six have a supporting result in Lean, and four have a written proof only. In Lean 4.35.0, 376 named declarations matched their statement modules after normalizing binder names and removing expression metadata. The audit records the axiom dependencies of each proof. Mathematical interpretation, priority and independent review remain separate questions. [Declaration checks](remaining-manuscript-lean-checks.tsv) · [Revision and PDF checksums](remaining-manuscripts.json)
+The revisions distinguish the published question, the argument given here, and the part encoded in Lean. Among the 116 papers below, 106 have a main theorem in Lean, six have a supporting result in Lean, and four have a written proof only. In Lean 4.35.0, 376 named declarations matched their statement modules after normalizing binder names and removing expression metadata. The audit records the axiom dependencies of each proof. Lean’s default kernel and the independent nanoda and con-ron kernels accepted the exported proof terms for all 376 declarations. Mathematical interpretation, priority and independent review remain separate questions. [Kernel verdicts](manuscript-review-checks.json) · [Declaration checks](remaining-manuscript-lean-checks.tsv) · [Revision and PDF checksums](remaining-manuscripts.json)
 
 Three examples show how to read the claims.
 
 - In the poset-substitution paper, deleting either marked element gives isomorphic posets. Substitution of the two-element antichain gives different counts, 138 and 140. The paper identifies the version and location of the original conjecture. [Argument and sources](../results/algebraic-combinatorics/ur-substitution-counterexample/ur-substitution-counterexample.pdf)
 - In the Lazy Beaver paper, earlier enumeration bounds already answer the question with Aaronson’s published denominator. The sharper written claim counts runtime profiles relative to accessible tables. The PDF identifies which denominator the Lean proof handles. [Theorem and comparison](../results/computability/lazy-beaver-runtime-spectrum/lazy-beaver-runtime-spectrum.pdf)
-- The hardmax paper proves equality of optimal values. A packing with several points free to move without reducing its minimum separation can still obstruct the converse about optimizers. The note gives the precise remaining question. [Theorem and open case](../docs/research-notes/hardmax-spherical-margin/hardmax-spherical-margin.pdf)
+- The hardmax paper proves equality of optimal values. When a best packing can have several points free to move without reducing its minimum separation, the converse about optimizers remains open. [Theorem and open case](../docs/research-notes/hardmax-spherical-margin/hardmax-spherical-margin.pdf)
 
 ## Catalogue papers scoring 60 or below
 
@@ -173,3 +173,15 @@ The expositions revisit known results. Each research note states its scope and c
 ## Reproducing the PDFs
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
+
+The clean GitHub build reproduced all 351 committed PDFs byte for byte and passed all 191 companion programs. [Build log](https://github.com/VictorLiwentao/solved-problems/actions/runs/47581482374/job/145866691153)
+
+To repeat the poset-substitution proof check, use the pinned Lean toolchain and the dependencies described in the [Lean setup](../lean/README.md). From the project’s `lean/` directory, run
+
+```sh
+lake build Statements.URSubstitutionOrder SolvedProblems.URSubstitutionOrder
+python3 check_proofs.py --config submissions/ur-substitution-counterexample/comparator.json \
+  --con-ron "$(lean --print-prefix)/bin/con-ron"
+```
+
+The same command accepts the other comparator configurations in the declaration register. The [replay record](manuscript-review-checks.json) gives the exact module imports, declaration lists and verdicts for the complete check.
