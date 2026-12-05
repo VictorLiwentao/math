@@ -13,7 +13,16 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/graph-theory/square-count-and-tree-degrees/square-count-and-tree-degrees.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Two trees have identical induced-square counts for every number of colours, but one has 15 leaves and the other has 16. Both proposed implications fail.\end{abstract}
+
 Let $\pi_T^{(Q_2)}(k)$ count induced squares in the graph of proper $k$-colourings under single-vertex changes. Does this polynomial determine the degree sequence of $T$, or the two-vertex portion $M_2$ of its generalized degree sequence? MacLean marked both corresponding implications as unproved, with evidence from all trees through order 20.
 \begin{theorem}There exist trees with equal chromatic square polynomials and different degree sequences. In particular neither their chromatic pairs polynomials nor their $M_2$ data need agree.\end{theorem}
 For a tree of order $n$ with degrees $d_i$ set
@@ -40,5 +49,15 @@ Substitution gives the identical polynomial
 \]
 This proves the required equality for every palette, including its small integer values. The two trees even have different leaf counts. MacLean's Proposition 5.1 recovers degrees from $M_2$, and the chromatic pairs polynomial recovers degrees by the theorem of Asgarli, Krehbiel, Levinson and Russell. Hence both proposed implications fail. The finite witness disproves the unrestricted implication; no minimal-order claim is needed.
 
-\paragraph{Original question.} Simon MacLean (2025), Section 5, implication diagram. \url{https://arxiv.org/abs/2505.05807}.
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Original question.} Simon MacLean (2025), Section 5, implication diagram. \cite{ref1}.
+
+\paragraph{Checking equality symbolically.} The two parent lists determine ordinary trees because every nonroot vertex has one parent of smaller index. To test the square-count identity one can tally the unordered vertex pairs by adjacency and degree sum, substitute their two weights, and compare coefficients. This certifies equality as a polynomial in the color parameter and also allows different degree distributions.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} The two explicit 42-vertex trees have equal induced-square counts in their proper-coloring graphs for every palette size. They have 15 and 16 leaves, different chromatic pair counts at three colors, and respectively zero and 15 adjacent vertex pairs with exactly one boundary edge. The draft poses no minimality claim about the size of the counterexample. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/ChromaticSquareSeparation.lean#L848}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/square-count-and-tree-degrees/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Simon MacLean. \emph{Counting subgraphs of coloring graphs using shadow graphs}. 2025. \href{https://arxiv.org/abs/2505.05807}{arXiv:2505.05807}. \emph{Annals of Combinatorics} (2026); \href{https://doi.org/10.1007/s00026-026-00809-x}{published version}.
+\end{thebibliography}
+\end{document}

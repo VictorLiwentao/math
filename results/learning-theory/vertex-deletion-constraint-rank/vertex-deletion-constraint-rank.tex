@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.93in]{geometry}
+\usepackage[letterpaper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -14,8 +14,12 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/vertex-deletion-constraint-rank/vertex-deletion-constraint-rank.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}{\Large\bfseries The null space of full vertex-deletion constraints in graph networks}\\[3pt]Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/vertex-deletion-constraint-rank/vertex-deletion-constraint-rank.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
 \begin{abstract}
 The surviving dimension is exactly the number of bipartite components for degree-weighted cards. On connected nonbipartite graphs the constrained unit sphere is empty, including for almost every large uniformly random labeled graph.
 \end{abstract}
@@ -36,11 +40,21 @@ For the preprint's almost-all formulation, in $G(n,1/2)$ a triangle exists with 
 
 The original OpenReview and first arXiv formulations state the universality proposal. The later AAAI paper describes the degree-weighted columns and the sampled-card link-prediction algorithm. The theorem here concerns projecting simultaneously onto the constraints for the entire deck. It does not give a performance bound for the sampled algorithm or for methods that process each card separately.
 
+\paragraph{The isolated-vertex restriction.} The diagonal degree matrix can be canceled in a rank computation only when every degree is nonzero. An isolated vertex would give a zero diagonal entry irrespective of the rank of the other factor. This explains why the argument imposes its degree hypothesis before passing to the projected eigenspaces.
+
 \section*{Sources}
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item \href{https://openreview.net/pdf?id=KcRbiPwuNS}{Niloofar Azizi, Nils M. Kriege and Horst Bischof (2023), original full-deck proposal, later arXiv v1 discussion}.
-\item \href{https://arxiv.org/abs/2408.12334v1}{Azizi, Kriege and Bischof, first arXiv version containing the conjecture}.
-\item \href{https://ojs.aaai.org/index.php/AAAI/article/view/39044}{Azizi, Kriege and Bischof, AAAI 2026 link-prediction paper}.
+\item Niloofar Azizi, Nils M. Kriege and Horst Bischof (2023), original full-deck proposal, later arXiv v1 discussion~\cite{ref1}.
+\item Azizi, Kriege and Bischof, first arXiv version containing the conjecture~\cite{ref2}.
+\item Azizi, Kriege and Bischof, AAAI 2026 link-prediction paper~\cite{ref3}.
 \end{itemize}
 {\small Research draft. Independent review of the argument and priority is pending.}
+
+\paragraph{Formal scope.} For every finite simple graph with more than two vertices, the real space orthogonal to all degree-weighted vertex-deletion cards has dimension exactly the number of bipartite connected components. Its vectors alternate sign on every edge. In particular there is no constrained unit vector if all components are nonbipartite. The random-graph asymptotic and the supplementary reconstruction examples in the manuscript are separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/VertexDeletionRank.lean#L30}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/vertex-deletion-constraint-rank/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Niloofar Azizi, Nils M. Kriege and Horst Bischof (2023), original full-deck proposal, later arXiv v1 discussion. \href{https://openreview.net/pdf?id=KcRbiPwuNS}{Source}.
+\bibitem{ref2} Niloofar Azizi, Nils Kriege and Horst Bischof. \emph{Enhanced Expressivity in Graph Neural Networks with Lanczos-Based Linear Constraints}. 2024. \href{https://arxiv.org/abs/2408.12334v1}{arXiv:2408.12334v1}.
+\bibitem{ref3} Niloofar Azizi, Nils M. Kriege and Horst Bischof. \emph{Spectral Basis Learning for Expressive Graph Neural Networks in Link Prediction}. Proceedings of the AAAI Conference on Artificial Intelligence 40 (2026). \href{https://ojs.aaai.org/index.php/AAAI/article/view/39044}{Source}.
+\end{thebibliography}
 \end{document}

@@ -15,8 +15,15 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/oracle-free-sound-coverage/oracle-free-sound-coverage.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}Finite positive witnesses characterize when full positive data suffice to cover every unseen target point while remaining inside an unknown ambient language.\end{abstract}
+
 \subsection{Question and model}\label{question-and-model}
 
 Open problem 5 in §5 of \emph{Flood and Harvest} asks for a criterion for the eventual sandwich in (2.6). Fix a countable list of pairs of infinite subsets \(H_i\subseteq F_i\) of a countable universe. The learner sees a full positive enumeration of \(H_i\), with repetitions allowed. Write \(S\) for the finite content of a prefix. Eventually, on every such enumeration, its set-valued output must contain \(H_i\setminus S\) and be contained in \(F_i\). The learner has no membership oracle for the realized ambient set. As in the original model, computation is unrestricted.
@@ -33,6 +40,14 @@ In particular the test permits identical targets with different ambient sets. It
 
 \subsection{Attribution and scope}\label{attribution-and-scope}
 
-Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao posed the question in 2026. Their Theorem 3.2 gives a separation and the verifier-assisted solution. The finite-lock and least-eligible-index arguments adapt the classical positive-data method of Dana Angluin. The contribution here is the precise inclusion in the potentially different ambient \(F_j\). \href{https://arxiv.org/abs/2606.14688v1}{Original question and definitions} · \href{https://doi.org/10.1016/S0019-9958(80)90285-5}{Angluin, 1980}
+Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao posed the question in 2026. Their Theorem 3.2 gives a separation and the verifier-assisted solution. The finite-lock and least-eligible-index arguments adapt the classical positive-data method of Dana Angluin. The contribution here is the precise inclusion in the potentially different ambient \(F_j\). Original question and definitions~\cite{ref1} · Angluin, 1980~\cite{ref2}
 
+\paragraph{Why identical targets can impose different constraints.} Two indices may have the same observed language and different ambient sets. On their common positive text an oracle-free procedure has exactly the same history at every round. Soundness must therefore be tested against the ambient set of each consistent index, rather than against one representative chosen only by the observed language.
+
+\paragraph{Formal scope.} SoundCoverage.finiteWitnessCriterion proves both directions of the finite-witness characterization for a countable family. The definitions quantify over every full positive enumeration and allow arbitrary history-dependent learners. The proof uses propext, Classical.choice, and Quot.sound. Complete. The theorem also applies to nonempty finite targets. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SoundCoverage.lean#L218}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Xiaoyu Li, Andi Han, Dai Shi, Zheng Gao, Jiaojiao Jiang and Junbin Gao. \emph{Flood and Harvest: The Provable Necessity of Trivia for Generating Valuable Mathematics via the Lens of Language Generation in the Limit}. 2026. \href{https://arxiv.org/abs/2606.14688v1}{arXiv:2606.14688v1}.
+\bibitem{ref2} Dana Angluin. \emph{Inductive inference of formal languages from positive data}. Information and Control 45 (1980), 117-135. \href{https://doi.org/10.1016/S0019-9958(80)90285-5}{DOI}.
+\end{thebibliography}
 \end{document}

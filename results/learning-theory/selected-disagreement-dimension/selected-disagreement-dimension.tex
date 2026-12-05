@@ -10,8 +10,15 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/953500a98776892039ef599c32ff492c16b93451/results/learning-theory/selected-disagreement-dimension/selected-disagreement-dimension.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={A successful regularizer with infinite selected disagreement dimension},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}A fixed regularizer PAC learns even though hypotheses it actually selects can shatter arbitrarily large sets of disagreements with one target.\end{abstract}
+
 \section*{A question about a fixed regularizer}
 Asilis, Dughmi, Sharan, Sun, Teng and Wang asked whether finiteness of the selected ordered disagreement dimension is necessary for a hard-SRM regularizer to learn \cite{ad}. Fix a class $H$ of multiclass hypotheses and a preference $\psi:H\to[0,\infty)$. Hard SRM returns a minimum-$\psi$ hypothesis among those consistent with the labeled sample. For a target $h$, let $\operatorname{Sel}_\psi(h)$ consist of the hypotheses attaining this minimum on at least one finite sample labeled by $h$. With $\Delta(g,h)=\{x:g(x)\ne h(x)\}$, the dimension is
 \[
@@ -33,6 +40,11 @@ On the singleton sample $(z_A,0)$ from $h$, the version space is exactly $\{h,g_
 A fixed hypothesis of error greater than $\epsilon$ is consistent on $m$ independent examples with probability at most $(1-\epsilon)^m$. For each position $i\le m$, condition on its example. If it is a marker $z_A$, this fixes $g_A$ before inspecting the remaining $m-1$ independent examples. When $g_A$ has error greater than $\epsilon$, its probability of agreeing with all of them is at most $(1-\epsilon)^{m-1}$. A union bound over the two fixed hypotheses and the $m$ positions gives the claimed distribution-free inequality. It vanishes as $m$ grows. \hfill$\square$
 
 \paragraph{What the construction uses.} Revealing labels are used in earlier multiclass ERM separations \cite{dan}. Large disagreement families can be selectable by different samples even when each sample can name at most one nontrivial candidate. Example 5.8 of \cite{ad} addresses the earlier, unrestricted ordered disagreement dimension. The singleton selection witnesses enforce the stronger requirement in Definition 5.9. This answers the question about a fixed successful regularizer; minimizing the dimension over all regularizers of a class is a different quantifier.
+
+\paragraph{Conditioning on a marker position.} For a given sample position first condition on its observed marker, which determines the candidate hypothesis. The other $m-1$ independent observations must all be consistent with that candidate. When its error exceeds $\epsilon$, this has conditional probability at most $(1-\epsilon)^{m-1}$. Summing over positions remains valid when the same marker occurs more than once.
+
+\paragraph{Formal scope.} The fixed regularizer has a unique consistent minimum on every realizable sample, and its selections shatter arbitrarily large disagreement sets. The full IID probability of error above \ensuremath{\epsilon} is at most 2(1-\ensuremath{\epsilon})\ensuremath{{}^{m}} + m(1-\ensuremath{\epsilon})\ensuremath{{}^{m-1}}. The confidence bound tends to zero uniformly over targets and countable input laws. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SelectedDisagreement.lean#L206}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/selected-disagreement-dimension/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}
 \bibitem{ad} J. Asilis, S. Dughmi, V. Sharan, A. Sun, S.-H. Teng and C. Wang, \emph{Algorithmic Principles For Multiclass Learning Are Hard To Come By: Limits of Regularization and Proper Learning}, version 2, Section 5.2, Definition 5.9 and the paragraph before Proposition 5.10 (2026). \url{https://arxiv.org/abs/2608.26516v2}.
 \bibitem{dan} A. Daniely, S. Sabato, S. Ben-David and S. Shalev-Shwartz, \emph{Multiclass Learnability and the ERM Principle}, JMLR 16 (2015). \url{https://jmlr.org/papers/v16/daniely15a.html}.

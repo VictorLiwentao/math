@@ -9,8 +9,15 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/computability/memoryless-generation-jumps/memoryless-generation-jumps.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}When examples may repeat arbitrarily, the exact universal oracle for memoryless set-valued generation is the first Turing jump for decidable presentations and the second for enumerable ones. The thresholds hold for every fixed sliding window.\end{abstract}
+
 \section{Effective access to the collection}
 Kleinberg, Mehrotra, Saberi and Velegkas ask which oracle and representation assumptions preserve bounded-memory generation \cite[\S6]{kmsv}. We determine the exact universal oracle in their memoryless, set-valued model with arbitrary repetitions. Choose the universe $\mathbb N$. A presentation is a sequence $(L_i)_{i\in\mathbb N}$ of infinite sets with either uniformly decidable or uniformly computably enumerable (c.e.) membership. On input $x$ the generator specifies an infinite set $G(x)$. An oracle implements it if it can enumerate $G(x)$ uniformly in $x$. The rule receives neither a time counter nor earlier inputs. On every complete enumeration of a target it must output a subset of that target at all sufficiently late rounds.
 
@@ -49,7 +56,12 @@ There is a further improvement when each point may appear only finitely often. F
 
 For target $L_i$, apart from $x<i$ and points in finite intersections of subfamilies of $L_0,\ldots,L_i$ that have finite intersection, every $x\in L_i$ has infinite $J_{i+1}(x)$. Indeed $x$ belongs to this intersection and there are only finitely many subfamilies to consider. For all remaining $x$, every selected $j$ is at least $i+1$, so every output point lies in $L_i$. The exceptional points occur on only finitely many rounds. This proves the upper bound, adapting the finite-exception argument of \cite[Theorem 1.1]{kmsv}.
 
+\paragraph{Computing a jump from an infinite output.} There is exactly one good triple for each length $m$. Hence an infinite subset of good triples contains one with $m>e$ for every query index $e$. Enumerate the generator's output until such a triple appears and read bit $e$ of its encoded word. This computes the jump without a computable time bound or an upper bound on the first suitable triple.
+
 \paragraph{Scope and priority.} The abstract intersection characterization and finite-exception principle belong to the source. The proposed result determines the oracle required for two effective presentations of its arbitrary-repetition theorem. It addresses the memoryless set-valued part of the authors' broader access question. Sharpness with finitely repeating texts and the other memory models remain separate questions. The jump normal forms and the settling-stage code are classical computability tools \cite{marks}. Independent proof and priority review is pending.
+
+\paragraph{Formal scope.} For every uniformly decidable family of infinite subsets of the naturals that permits abstract memoryless generation on arbitrary-repeat texts, the ordinary halting oracle suffices. Every universal oracle computes the halting set, even on one fixed decidable presentation with an infinite common core. The second-jump threshold for computably enumerable presentations, the fixed sliding-window extension and the finitely repeating text variant are separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/MemorylessThreshold.lean#L54}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/memoryless-generation-jumps/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}
 \bibitem{kmsv} J. Kleinberg, A. Mehrotra, A. Saberi and G. Velegkas. \emph{On Language Generation in the Limit with Bounded Memory}. 2026, Theorems 1.1 and 3.1, and \S6. \href{https://arxiv.org/abs/2605.30324}{Preprint}.
 \bibitem{jockusch} C. G. Jockusch, Jr. \emph{Uniformly introreducible sets}. J. Symbolic Logic 33 (1968). \href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/uniformly-introreducible-sets1/C4F7EB1AFE2007904BB7335A01BECEFC}{Paper}.

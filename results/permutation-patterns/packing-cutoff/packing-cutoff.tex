@@ -10,10 +10,18 @@
 \newcommand{\pos}[1]{(#1)_{+}}
 \newcommand{\sourcepaper}{\href{https://arxiv.org/html/2610.29846v1\#S7}{Part I, \S7, item 8}}
 \pdftrailerid{}
+\title{No universal cutoff for prescribed consecutive-pattern packings}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/633514a89a9a77b262f9207021eb0757c4806d97/packing-cutoff/packing-cutoff.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}
-{\Large\bfseries No universal cutoff for prescribed\\[2pt] consecutive-pattern packings}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/633514a89a9a77b262f9207021eb0757c4806d97/packing-cutoff/packing-cutoff.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
+\begin{abstract}Two patterns can have arbitrarily many initial packing counts in common and differ at the very next count.\end{abstract}
+
 
 \textbf{Theorem.}
 For every integer $h\ge1$, there are two permutation patterns of the same length and with the same prescribed overlap whose packing counts agree for the first $h$ terms and differ at term $h+1$. Both sequences are unbounded.
@@ -21,7 +29,7 @@ For every integer $h\ge1$, there are two permutation patterns of the same length
 Blitvi\'c, Kammoun and Steingr\'imsson ask whether five occurrences suffice to distinguish any two different packing sequences. They report that, in their data through pattern length 12, pairs distinguishable within seven occurrences already differed within five. The theorem answers the universal-cutoff question in the negative. The construction also gives a lower bound for a cutoff allowed to depend on length. [\sourcepaper]
 
 \subsection*{What a packing counts}
-Let $p$ be a permutation of length $K$ and let $1\le m<K$. Write $N_{p,m}(j)$ for the number of permutations of length $K+(j-1)(K-m)$ in which each of the $j$ windows starting at $1+r(K-m)$, $0\le r<j$, has the same relative order as $p$. Other occurrences are allowed. Specifying a packing is equivalent to assigning ranks to all positions in a total order that respects the comparisons in every prescribed window. Each such order gives exactly one permutation, by assigning ranks from smallest to largest. [\href{https://arxiv.org/html/2610.29846v1\#S2.SS1}{Part I, Definition 2.6 and Remark 2.7}]
+Let $p$ be a permutation of length $K$ and let $1\le m<K$. Write $N_{p,m}(j)$ for the number of permutations of length $K+(j-1)(K-m)$ in which each of the $j$ windows starting at $1+r(K-m)$, $0\le r<j$, has the same relative order as $p$. Other occurrences are allowed. Specifying a packing is equivalent to assigning ranks to all positions in a total order that respects the comparisons in every prescribed window. Each such order gives exactly one permutation, by assigning ranks from smallest to largest. [Part I, Definition 2.6 and Remark 2.7~\cite{ref1}]
 
 \subsection*{A family with an exact count}
 Choose integers $d\ge1$ and $d+2\le w\le2d+1$. Write down blocks of three positions $(X_i,Y_i,Z_i)$ in order, starting at $i=0$. Assign them distinct integer keys
@@ -76,6 +84,17 @@ Offset $d=7$ &1&1&1&1&1&\textbf{1}&1&2&4\\
 \textbf{Reproducible check.}
 Run \texttt{python3 verify.py} with the accompanying file. It forms precedence constraints directly from the ranks in each window and counts total orders by recursively choosing the next available position. It reproduced the table and matched \eqref{eq:counts} in 754 cases covering $1\le d\le12$, all permitted $w$, and values of $j$ on both sides of the first split. The proof above applies to all parameter values.
 
+\paragraph{What kind of cutoff the examples exclude.} For each proposed fixed cutoff $h$, the two constructed sequences have a shared prefix of length $h$ and different next terms. An algorithm seeing only that prefix would give the same decision for both. Here the underlying pattern length may increase with $h$; a cutoff that is allowed to depend on pattern length would require a different counterexample.
+
 \textbf{Status of the question.}
-The authors pose the cutoff in question form. As of 18 November 2026, searches using the paper's authors, its arXiv identifier, and terms including \emph{cutoff}, \emph{five occurrences}, and \emph{initial agreement} turned up no earlier resolution of the universal assertion. The companion paper studies moment sequences, Nagy's construction answers item 6, and a separate public proof of the packing-maximum result explicitly distinguishes item 8 as outstanding. This is a bounded literature check. The proof here has not undergone peer review. [\sourcepaper, \href{https://arxiv.org/abs/2611.12829}{Part II}, \href{https://arxiv.org/abs/2611.06937}{Nagy}, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Permutation/PackingMaximumRefutation.html}{packing-maximum proof}]
+The authors pose the cutoff in question form. As of 18 November 2026, searches using the paper's authors, its arXiv identifier, and terms including \emph{cutoff}, \emph{five occurrences}, and \emph{initial agreement} turned up no earlier resolution of the universal assertion. The companion paper studies moment sequences, Nagy's construction answers item 6, and a separate public proof of the packing-maximum result explicitly distinguishes item 8 as outstanding. This is a bounded literature check. The proof here has not undergone peer review. [\sourcepaper, Part II~\cite{ref2}, Nagy~\cite{ref3}, packing-maximum proof~\cite{ref4}]
+
+\paragraph{Formal scope.} For every h \ensuremath{\ge} 1, two patterns of the same length and overlap have one packing at each of the first h window counts, then different counts at h+1. Both packing sequences are unbounded. The theorem covers the no-cutoff claim. The draft also gives a closed formula for each count. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PackingCutoff.lean#L182}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/packing-cutoff/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets}. 2026. \href{https://arxiv.org/html/2610.29846v1\#S2.SS1}{arXiv:2610.29846v1}, \href{https://arxiv.org/html/2610.29846v1\#S7}{arXiv:2610.29846v1}.
+\bibitem{ref2} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences}. 2026. \href{https://arxiv.org/abs/2611.12829}{arXiv:2611.12829}.
+\bibitem{ref3} Zoltán Nagy. \emph{A uniform double-factorial construction for consecutive-pattern packings}. 2026. \href{https://arxiv.org/abs/2611.06937}{arXiv:2611.06937}.
+\bibitem{ref4} packing-maximum proof. \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/Permutation/PackingMaximumRefutation.html}{Source}.
+\end{thebibliography}
 \end{document}

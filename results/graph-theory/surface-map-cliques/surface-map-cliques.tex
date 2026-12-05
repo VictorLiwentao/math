@@ -8,11 +8,20 @@
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
-\begin{document}
-\begin{center}{\Large\bfseries Clique-cover degeneracy of map graphs on surfaces}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4a1749554a71228429c59b6b22c25de666671bbd/surface-map-cliques/surface-map-cliques.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\title{Clique-cover degeneracy of map graphs on surfaces}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4a1749554a71228429c59b6b22c25de666671bbd/surface-map-cliques/surface-map-cliques.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
-Dallard, Milani\v c, Munaro and Yang ask whether $g$-map graphs have bounded clique-cover degeneracy for each Euler genus $g$. We show that its maximum has order $1+\sqrt g$ and obtain balanced clique separators of size $O(\sqrt{(g+1)n})$. [\href{https://arxiv.org/abs/2506.12424}{Question 7.3}]
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}The worst-case clique-cover degeneracy on a surface of Euler genus $g$ grows as $\Theta(1+\sqrt{g})$.\end{abstract}
+
+
+Dallard, Milani\v c, Munaro and Yang ask whether $g$-map graphs have bounded clique-cover degeneracy for each Euler genus $g$. We show that its maximum has order $1+\sqrt g$ and obtain balanced clique separators of size $O(\sqrt{(g+1)n})$. [Question 7.3~\cite{ref1}]
 
 A $g$-map graph is the half-square on the nation set $X$ of a bipartite witness $H=(X,Y;E)$ of Euler genus at most $g$. Two distinct nations are adjacent if and only if they share a witness neighbor. The clique-cover degeneracy is the least $k$ such that every nonempty induced subgraph has a vertex whose open neighborhood is a union of at most $k$ cliques. Deleting nations from $H$ realizes the induced subgraph, so it suffices to find one such vertex in each nonempty $g$-map graph.
 
@@ -27,10 +36,21 @@ For a nation $v$, each direct neighbor can be covered by a singleton. Each incid
 For the lower bound take $K_{t,t}$, where $t=\lfloor\sqrt g\rfloor$. A connected graph with $e$ edges embeds on a closed surface of Euler genus at most $e$: take an oriented regular neighborhood of any rotation system and cap its boundary components with disks. Euler's formula gives genus $2-|V|+e-|F|\le e$. Thus $K_{t,t}$ embeds with Euler genus at most $t^2\le g$. Subdivide each edge once to obtain a bipartite witness with the original vertices as nations. Every neighborhood in its half-square $K_{t,t}$ is an independent set of size $t$. This proves the lower bound. Together with any fixed planar example it gives the stated order for all $g\ge0$.\done
 
 \subsection*{Balanced clique separators}
-The same reduced embedded graph $J$ has $N=n+b\le3n+2g$ vertices. If $g\ge n$, taking the nations as singletons already meets the desired $O(\sqrt{(g+1)n})$ bound. Assume $g<n$, so $N=O(n)$. There is a tree decomposition of $J$ with maximum bag size $O(\sqrt{(g+1)N})$. For clarity, the layered-treewidth bound $2g+3$ for graphs of Euler genus $g$ gives this directly. Delete a smallest residue class of layers modulo $t=\lceil\sqrt{N/(g+1)}\rceil$. Each remaining component has a decomposition, obtained by restriction, with at most $(2g+3)t$ vertices per bag. Join the component trees and add the deleted vertices to every bag, costing at most $N/t$ more. Disconnected graphs are handled componentwise, using one common sequence of layer indices. [\href{https://arxiv.org/abs/2506.12424}{Dallard et al., Theorem 3.4}]
+The same reduced embedded graph $J$ has $N=n+b\le3n+2g$ vertices. If $g\ge n$, taking the nations as singletons already meets the desired $O(\sqrt{(g+1)n})$ bound. Assume $g<n$, so $N=O(n)$. There is a tree decomposition of $J$ with maximum bag size $O(\sqrt{(g+1)N})$. For clarity, the layered-treewidth bound $2g+3$ for graphs of Euler genus $g$ gives this directly. Delete a smallest residue class of layers modulo $t=\lceil\sqrt{N/(g+1)}\rceil$. Each remaining component has a decomposition, obtained by restriction, with at most $(2g+3)t$ vertices per bag. Join the component trees and add the deleted vertices to every bag, costing at most $N/t$ more. Disconnected graphs are handled componentwise, using one common sequence of layer indices. [Dallard et al., Theorem 3.4~\cite{ref1}]
 
 Assign unit weight to each nation and zero weight to all other vertices. A weighted centroid bag separates $J$ into components with at most $n/2$ nations each. Indeed, assign each nation's weight to one bag containing it and take a centroid of this weighted tree. A connected component of $J$ avoiding that bag has all its subtrees in one branch. Cover each nation in the bag by a singleton and replace each witness in the bag by the clique of its neighboring nations. Overlapping cover cliques can be made disjoint by retaining each nation in only one of them and dropping empty cliques. Every adjacency between surviving nations is realized outside the bag, by a direct edge or a two-edge witness path. Thus each remaining component of the map graph has at most $n/2$ nations. They can be grouped into two anticomplete parts of size at most $2n/3$ each. The number of cover cliques is at most the bag size, as claimed.\done
 
 \small
-\textbf{Status.} The source gives the exact planar bound three and cites the characterization by an embedded bipartite witness. The proof here gives the full dependence on surface genus up to absolute factors. Sizes in the separator statement count cliques. Two subsequent papers answer neighboring questions about hyperbolic disks and separator weight. [\href{https://arxiv.org/abs/2603.18997}{Bläsius et al.}; \href{https://arxiv.org/abs/2609.24684}{Clique-dependent strongly sublinear treewidth}] Searches through 18 November 2026 for later results on clique-cover degeneracy of $g$-map graphs found no earlier answer to Question 7.3. This note awaits independent review.
+
+\paragraph{Why the bound applies recursively.} Deleting nations from a half-square can be modeled by deleting precisely those nation vertices from its bipartite witness and retaining the witnesses on the other side. The common-neighbor adjacencies among the remaining nations are exactly the induced adjacencies. Thus the one-vertex clique-cover bound applies at every induced-subgraph stage in the degeneracy argument.
+
+\textbf{Status.} The source gives the exact planar bound three and cites the characterization by an embedded bipartite witness. The proof here gives the full dependence on surface genus up to absolute factors. Sizes in the separator statement count cliques. Two subsequent papers answer neighboring questions about hyperbolic disks and separator weight. [Bläsius et al.~\cite{ref2}; Clique-dependent strongly sublinear treewidth~\cite{ref3}] Searches through 18 November 2026 for later results on clique-cover degeneracy of $g$-map graphs found no earlier answer to Question 7.3. This note awaits independent review.
+
+\paragraph{Formal scope.} Every nonempty induced subgraph of a map graph drawn in Euler genus at most g has a vertex whose neighborhood is covered by at most 12 + floor(sqrt(12g)) cliques. For every g \ensuremath{\ge} 1 an orientable map graph requires at least floor(sqrt(g)) cliques. The later balanced clique separator theorem is separate and has not been formalized here. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SurfacePolygons.lean#L967}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/surface-map-cliques/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Clément Dallard, Martin Milanič, Andrea Munaro and Shizhou Yang. \emph{Layered tree-independence number and clique-based separators}. 2025. \href{https://arxiv.org/abs/2506.12424}{arXiv:2506.12424}.
+\bibitem{ref2} Thomas Bläsius, Emil Dohse, Deborah Haun and Laura Merker. \emph{Product Structure and Treewidth of Hyperbolic Uniform Disk Graphs}. 2026. \href{https://arxiv.org/abs/2603.18997}{arXiv:2603.18997}.
+\bibitem{ref3} Andrea Munaro. \emph{Clique-dependent strongly sublinear treewidth and strongly sublinear tree-independence number}. 2026. \href{https://arxiv.org/abs/2609.24684}{arXiv:2609.24684}.
+\end{thebibliography}
 \end{document}

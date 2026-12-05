@@ -14,8 +14,12 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/adversarial-risk-nonattainment/adversarial-risk-nonattainment.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}{\Large\bfseries Nonattainment of robust population risk by continuous ReLU predictors}\\[3pt]Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/adversarial-risk-nonattainment/adversarial-risk-nonattainment.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
 \begin{abstract}
 Two ReLU units approach the exact minimum robust absolute loss. Every continuous predictor misses it, in every dimension and for a range of perturbation radii.
 \end{abstract}
@@ -34,11 +38,21 @@ The bound is valid for continuous predictors also with open perturbation balls b
 \paragraph{Approach by a fixed architecture.} For $0<h<1/2-\epsilon$ let
 $f_h(s,u)=((s+h)_+-(s-h)_+)/(2h)$. This uses one hidden layer of width two independently of dimension or radius. The robust errors stay in $[0,1]$ and converge pointwise to those of the threshold except possibly at $s=\pm\epsilon$. Dominated convergence proves $R(f_h)\to 2\int_0^\epsilon p(s)ds$. The same argument works for any continuous positive even density strictly increasing with $|s|$. It applies to classes of continuous predictors that contain the ramps, including wider ReLU networks. It addresses population training without weight decay; existence theorems for measurable adversarial Bayes classifiers allow the threshold explicitly.
 
+\paragraph{A positive loss from a pointwise discrepancy.} Where the lower-bound proof requires equality in a continuous inequality almost everywhere on an interval carrying positive density, a strict inequality at one interior point persists on a subinterval of positive mass. Integrating would then give a strict excess above the proposed minimum. This is what makes the forced incompatibility at the interface relevant to attainment.
+
 \section*{Sources}
 \begin{itemize}
-\item \href{https://arxiv.org/abs/2611.09887}{Eloi Martinet and Leon Bungert (2026), Section 5, existence for the adversarial objectives of Lunk et al.}.
-\item \href{https://arxiv.org/abs/2610.10666}{Lunk, Krasnopolsky, Garreau and Bungert, equations (3), (5) and (6)}.
-\item \href{https://arxiv.org/abs/2111.13613}{Bungert, García Trillos and Murray, The Geometry of Adversarial Training in Binary Classification}.
+\item Eloi Martinet and Leon Bungert (2026), Section 5, existence for the adversarial objectives of Lunk et al.~\cite{ref1}.
+\item Lunk, Krasnopolsky, Garreau and Bungert, equations (3), (5) and (6)~\cite{ref2}.
+\item Bungert, García Trillos and Murray, The Geometry of Adversarial Training in Binary Classification~\cite{ref3}.
 \end{itemize}
 {\small Research draft. Independent review of the argument and priority is pending.}
+
+\paragraph{Formal scope.} In every positive input dimension and at every radius between zero and one half, the threshold classifier attains the exact robust absolute risk (2\ensuremath{\epsilon}+\ensuremath{\epsilon}\ensuremath{{}^2})/3. Every predictor continuous on the closed input domain has strictly larger risk. A one-hidden-layer two-ReLU ramp comes within every positive tolerance of the optimum. The informal extension to general even radial densities and open perturbation balls is separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/RobustPopulation.lean#L375}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/adversarial-risk-nonattainment/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Eloi Martinet and Leon Bungert. \emph{On the (non-)closedness of the set of ReLU networks}. 2026. \href{https://arxiv.org/abs/2611.09887}{arXiv:2611.09887}.
+\bibitem{ref2} Yannick Lunk, Atell Yehor Krasnopolsky, Damien Garreau and Leon Bungert. \emph{Explaining the Saliency Map Sparsity of Adversarially-Trained Neural Networks}. 2026. \href{https://arxiv.org/abs/2610.10666}{arXiv:2610.10666}.
+\bibitem{ref3} Leon Bungert, Nicolás García Trillos and Ryan Murray. \emph{The geometry of adversarial training in binary classification}. Information and Inference: A Journal of the IMA 12 (2023), 921-968. \href{https://arxiv.org/abs/2111.13613}{arXiv:2111.13613}, \href{https://doi.org/10.1093/imaiai/iaac029}{DOI}.
+\end{thebibliography}
 \end{document}

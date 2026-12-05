@@ -2,17 +2,26 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage[letterpaper,hmargin=29mm,top=26mm,bottom=26mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={A bounded rank test for separators in permutation-packing posets}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
-\begin{document}
-\begin{center}{\Large\bfseries A bounded rank test for separators\\ in permutation-packing posets}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/546d31adf813ca5ab57dbe552a4842e3f6bda4dd/packing-separators/packing-separators.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\title{A bounded rank test for separators in permutation-packing posets}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/546d31adf813ca5ab57dbe552a4842e3f6bda4dd/packing-separators/packing-separators.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
-Blitvi\'c, Kammoun and Steingr\'imsson asked for a characterization of patterns whose packing posets have a separator when the number of copies exceeds the overlap. They also proposed a particular separator for a family of overlap-two patterns. We give a test in terms of the ranks in the prefix and suffix, prove that its running time is bounded independently of the number of copies, and verify the proposed separator. [\href{https://arxiv.org/html/2610.29846v1\#S7}{Part I, \S7, item 5}]
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}At overlap $m$, the answer for any number of copies is determined by testing up to $6(m+1)+1$ copies.\end{abstract}
+
+
+Blitvi\'c, Kammoun and Steingr\'imsson asked for a characterization of patterns whose packing posets have a separator when the number of copies exceeds the overlap. They also proposed a particular separator for a family of overlap-two patterns. We give a test in terms of the ranks in the prefix and suffix, prove that its running time is bounded independently of the number of copies, and verify the proposed separator. [Part I, \S7, item 5~\cite{ref1}]
 
 A permutation $\pi$ of length $K$ prescribes a total order on the positions of each of $j$ consecutive length-$K$ windows with common stride $K-m$, where $1\le m<K$. Their union has $K+(j-1)(K-m)$ positions. We require the prefix and suffix of length $m$ to be order-isomorphic. The transitive closure of the window comparisons gives a poset $P(j)$. A separator is a vertex comparable with every vertex and having a strict lower set and a strict upper set that each contain two incomparable vertices.
 
@@ -46,5 +55,14 @@ Between the two positions shared by windows one and two there is an interior ran
 
 \small
 \textbf{Reproducibility and status.}
-The accompanying \texttt{separators.py} implements the criterion. Running \texttt{python3 verify.py} checks it against transitive closure on actual positions, including lengths beyond the cutoff, and tests position $K$ in the proposed family (2,100 checks altogether). The original paper supplies the packing-poset framework and the proposed family. Searches through 18 November 2026 for subsequent resolutions of item 5, including the authors' \href{https://arxiv.org/abs/2611.12829}{companion paper}, found no earlier characterization or proof of the stated family. This note awaits independent review.
+The accompanying \texttt{separators.py} implements the criterion. Running \texttt{python3 verify.py} checks it against transitive closure on actual positions, including lengths beyond the cutoff, and tests position $K$ in the proposed family (2,100 checks altogether). The original paper supplies the packing-poset framework and the proposed family. Searches through 18 November 2026 for subsequent resolutions of item 5, including the authors' companion paper~\cite{ref2}, found no earlier characterization or proof of the stated family. This note awaits independent review.
+
+\paragraph{Why repeated cut states can be shortened.} If the same propagated cut data occur at both ends of a stretch containing no marked event, removing the stretch gives the same entering data to the next update. Keeping the marked windows while shortening such runs accounts for the finite clipping bound. Merely bounding the number of possible local windows would not bound their separation.
+
+\paragraph{Formal scope.} For overlap m, a packing of j windows has a separator exactly when the packing with min(j,6(m+1)+1) windows has one. A finite rank test decides this condition, and the proposed overlap-two family has separators at every length of at least two. \textperiodcentered{} Proof The physical-position order, clipped rank tests and the overlap-two example are each checked. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PackingSeparatorPhysical.lean#L97}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/packing-separators/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets}. 2026. \href{https://arxiv.org/html/2610.29846v1\#S7}{arXiv:2610.29846v1}.
+\bibitem{ref2} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences}. 2026. \href{https://arxiv.org/abs/2611.12829}{arXiv:2611.12829}.
+\end{thebibliography}
 \end{document}

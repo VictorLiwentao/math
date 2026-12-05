@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
 \newtheorem{theorem}{Theorem}
@@ -15,9 +15,19 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/coincident-power-sums/coincident-power-sums.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\href{https://doi.org/10.5802/alco.273}{Aval, Djenabou and McNamara, Section 5.2} ask whether the coincidence of two coordinate lists characterizes symmetric functions in $\QSym_{\Q}$. Use their unnormalized bases $\psi,\phi$ and write $M$ for the monomial basis. For $a+b=n$, the coarsening formulas of \href{https://arxiv.org/abs/1710.11613}{Ballantine, Daugherty, Hicks, Mason and Niese, Sections 3.1 and 3.2} reduce to
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Equal power-sum coordinates beyond symmetric functions},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}The two power-sum bases give identical coordinates for some nonsymmetric functions in every degree at least five. One linear condition describes all such coincidences on two-part compositions.\end{abstract}
+
+
+Aval, Djenabou and McNamara, Section 5.2~\cite{ref1} ask whether the coincidence of two coordinate lists characterizes symmetric functions in $\QSym_{\Q}$. Use their unnormalized bases $\psi,\phi$ and write $M$ for the monomial basis. For $a+b=n$, the coarsening formulas of Ballantine, Daugherty, Hicks, Mason and Niese, Sections 3.1 and 3.2~\cite{ref2} reduce to
 \[
  \psi_{ab}=\frac{M_{ab}}{ab}+\frac{M_n}{an},
  \qquad \phi_{ab}=\frac{M_{ab}}{ab}+\frac{M_n}{2ab}.
@@ -34,4 +44,14 @@ Their two-part monomial coordinates are symmetric exactly when $u_a=u_{n-a}$ for
 \]
 The coefficient of $M_{4,1}$ is zero. This disproves the proposed characterization.
 
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Checking the degree-five obstruction.} A symmetric function has equal coefficients on $M_{1,4}$ and $M_{4,1}$, since swapping the values assigned to two chosen variables interchanges the corresponding monomials. The displayed expansion has coefficients $1/2$ and zero. Hence equality of the two power-sum coordinate lists is compatible with a direct, independently visible failure of symmetry.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} In every degree at least five, two explicit rational coefficients on two-part compositions give identical type I and type II quasisymmetric power-sum expansions of a nonsymmetric function. The dimensions of the complete coincidence and symmetric subspaces in the two-part sector are separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/CoincidentPowerSums.lean#L51}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/coincident-power-sums/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Jean-Christophe Aval, Karimatou Djenabou and Peter R. W. McNamara. \emph{Quasisymmetric functions distinguishing trees}. Algebraic Combinatorics 6 (2023), 595-614. \href{https://doi.org/10.5802/alco.273}{DOI}.
+\bibitem{ref2} Cristina Ballantine, Zajj Daugherty, Angela Hicks, Sarah Mason and Elizabeth Niese. \emph{Quasisymmetric Power Sums}. 2017. \href{https://arxiv.org/abs/1710.11613}{arXiv:1710.11613}.
+\end{thebibliography}
+\end{document}

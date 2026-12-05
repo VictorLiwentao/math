@@ -4,7 +4,7 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Unequal rowmotion averages on a uniform fence},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdfsubject={Mathematical research draft}}
 \newtheorem{theorem}{Theorem}
@@ -13,7 +13,16 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/algebraic-combinatorics/fence-ideal-homomesy/fence-ideal-homomesy.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}On a 32-element fence one 237-step orbit has total ideal size 3,774. The proposed half-size average would give 3,792.\end{abstract}
+
 In the notation of Elizalde, Plante, Roby and Sagan, $\breve F(\alpha)$ has one less than $\alpha_i$ unshared elements on segment $i$. Their Conjecture 5.4(b) predicts that for identical parts and an odd number of segments the mean order-ideal size under rowmotion is half the number of elements.
 \begin{theorem}The ideal cardinality statistic on constant-part odd fences need not be homomesic.\end{theorem}
 Use $\alpha=(3,\ldots,3)$ with eleven parts. Number the 32 elements from left to right. For the eleven successive chain segments the edge counts are $2,3,3,3,3,3,3,3,3,3,2$, alternately ascending and descending, starting with an ascent. Take as initial ideal $I=\{24,29,30,31,32\}$ and define $R(I)=\mathord\downarrow\min(F\setminus I)$.
@@ -28,7 +37,17 @@ The orbit first returns in 237 steps. The number of occurrences of each ideal si
 \end{array}
 \]
 The frequencies sum to 237 and their size-weighted sum is 3774, whereas $16\cdot237=3792$. The average is $1258/79$, different from 16. Reflection of this odd-segment fence reverses the order; reflecting and complementing sends ideals to ideals of complementary size and reverses rowmotion. Equivalently the mean over all ideals is 16 by this complement pairing. Thus at least two orbits have different averages.
+
+\paragraph{From one exceptional orbit to two means.} The mean over all ideals is the orbit-size-weighted average of the individual orbit means. Complementation after reflection pairs complementary sizes, so that global mean equals $16$. Since the displayed orbit has mean $1258/79\ne16$, at least one other orbit has a different mean, even without enumerating it.
+
 \paragraph{Verification of the finite certificate.} To reproduce the table, record the lower covers $P(v)$ on the displayed oriented path. At each iteration mark the current ideal, increment its size bin, and form $M=\{v\notin I:P(v)\subseteq I\}$. Start the next ideal with $M$ and repeatedly insert all lower covers of its elements until the set stops changing. Stop at the first repeated ideal. The accompanying implementation uses this definition directly, checks that the first repeated ideal is the given initial one and verifies both totals. The statement about antichain orbit sums in part (a) is a separate conjecture.
 
-\paragraph{Original question.} Sergi Elizalde, Matthew Plante, Tom Roby and Bruce E. Sagan (2021), Conjecture 6.4(b) in v1, later Conjecture 5.4(b). \url{https://arxiv.org/abs/2108.12443}.
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Original question.} Sergi Elizalde, Matthew Plante, Tom Roby and Bruce E. Sagan (2021), Conjecture 6.4(b) in v1, later Conjecture 5.4(b). \cite{ref1}.
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} Two complete orbits of rowmotion on the uniform 32-element fence have different average ideal sizes. The 237-step orbit has total 3,774; a three-step orbit has mean 16. The separate antichain statistic in Conjecture 5.4(a) is outside these claims. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/FenceOrbit.lean#L99}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/fence-ideal-homomesy/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Sergi Elizalde, Matthew Plante, Tom Roby and Bruce Sagan. \emph{Rowmotion on fences}. 2021. \href{https://arxiv.org/abs/2108.12443}{arXiv:2108.12443}. \emph{Algebraic Combinatorics} 6 (2023), 17--36; \href{https://doi.org/10.5802/alco.256}{published version}.
+\end{thebibliography}
+\end{document}

@@ -14,8 +14,12 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/docs/research-notes/dissipative-attention-rates/dissipative-attention-rates.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}{\Large\bfseries Sharp collapse rates for dissipative softmax attention}\\[3pt]Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/docs/research-notes/dissipative-attention-rates/dissipative-attention-rates.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
 \begin{abstract}
 Strict dissipation in the positive-definite key geometry sends every token to zero at worst on the inverse square-root time scale. Opposite rotating tokens attain that rate, and purely skew values admit periodic motion.
 \end{abstract}
@@ -51,11 +55,21 @@ The second identity follows by radial differentiation. Write $S=\sum_i\|y_i\|^2=
 \]
 For $a>0$, $r\to0$ and $(r^{-2})'=2a\tanh(r^2)/r^2\to2a$, so $\sqrt t\,r\to1/\sqrt{2a}$. If $\omega\ne0$ the polar angle equals $\theta_0-(\omega/a)\log(r/r_0)$ and diverges. Thus the tokens converge to zero but the rescaled vectors $\sqrt t\,u$ have no limit. If $a=0$ and $\omega\ne0$ the orbit is exactly periodic, with angular speed $\omega\tanh(r_0^2)$. In any dimension the energy is conserved when the transformed $A$ is skew. This illustrates a genuine change in behavior at the edge of the sufficient condition. A classification of every triple $(Q,K,V)$ remains open.
 
+\paragraph{Integrating the decay inequality.} On an interval with $U>0$, the inequality $U'\le-cU^{3/2}$ gives $(U^{-1/2})'\ge c/2$. Integrating from any fixed positive initial value gives a bound of order $(1+t)^{-2}$. The case $U=0$ is treated directly by the flow, so the division introduces no assumption on a zero initial configuration.
+
 \section*{Sources}
 \begin{itemize}
-\item \href{https://arxiv.org/abs/2312.10794}{Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy and Philippe Rigollet (2023), Problem 5 and Table 1}.
-\item \href{https://papers.neurips.cc/paper_files/paper/2023/file/b2b3e1d9840eba17ad9bbf073e009afe-Paper-Conference.pdf}{Geshkovski et al., The emergence of clusters, NeurIPS 2023}.
-\item \href{https://arxiv.org/abs/2501.18322}{Castin et al., gradient structure for continuous attention}.
+\item Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy and Philippe Rigollet (2023), Problem 5 and Table 1~\cite{ref1}.
+\item Geshkovski et al., The emergence of clusters, NeurIPS 2023~\cite{ref2}.
+\item Castin et al., gradient structure for continuous attention~\cite{ref3}.
 \end{itemize}
 {\small Research draft. Independent review of the argument and priority is pending.}
+
+
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy and Philippe Rigollet. \emph{A mathematical perspective on Transformers}. 2023. \href{https://arxiv.org/abs/2312.10794}{arXiv:2312.10794}. \emph{Bulletin of the American Mathematical Society} 62 (2025), 427--479; \href{https://doi.org/10.1090/bull/1863}{published version}.
+\bibitem{ref2} Borjan Geshkovski, Cyril Letrouit, Yury Polyanskiy and Philippe Rigollet. \emph{The emergence of clusters in self-attention dynamics}. Advances in Neural Information Processing Systems 36 (2023). \href{https://papers.neurips.cc/paper_files/paper/2023/file/b2b3e1d9840eba17ad9bbf073e009afe-Paper-Conference.pdf}{Source}.
+\bibitem{ref3} Valérie Castin, Pierre Ablin, José Antonio Carrillo and Gabriel Peyré. \emph{A Unified Perspective on the Dynamics of Deep Transformers}. 2025. \href{https://arxiv.org/abs/2501.18322}{arXiv:2501.18322}.
+\end{thebibliography}
 \end{document}

@@ -12,6 +12,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c74f79f3e2d085449d9b551b279ec0011fd2e464/results/learning-theory/last-guess-identification/last-guess-identification.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -92,8 +97,12 @@ Choose a representative output for each class. A learner starting at a lower bou
 For necessity suppose there is no least class and each class has a unique index. For every $x\in L_i$ one must have $A(i,x)=i$: take a text for $L_i$ repeating $x$ infinitely often. Eventual correctness forces permanent state $i$. This absorption observation for one-to-one iterative learners is classical \cite[Lemma 22]{jain}. With a fixed initial index $i$ choose a target strictly below it; every datum is absorbed at $i$. With a free first response and nonempty common intersection, first present a common word and call the response $i$. Again a strictly lower target contains the prefix and its entire remaining text is absorbed. Both contradict success.
 \end{proof}
 
+\paragraph{A previous guess is not a spare bit.} When the allowable output indices are fixed, emitting an index as temporary memory is also a guess of the corresponding language. On a text where that language is the target the same index must eventually be absorbing on every subsequent admissible datum. A separately stored bit permits a state change without asserting a different target.
+
 \paragraph{Scope and priority.}
-Theorem~\ref{main} answers the question in \cite[Section 1.3]{bounded} about the sufficiency of the weak Angluin condition. Theorem~\ref{chain} gives a characterization for nested families. A characterization for arbitrary countable families remains open. Lange and Zeugmann \cite{lange}, Case et al.\ \cite{case}, and Jain et al.\ \cite{jain} develop iterative inference, including the power of additional hypothesis indices. In particular the repeated-text absorption observation is prior work. The separation here concerns even unrestricted update maps, pairwise infinite differences, and repetition-free data. Our priority search did not locate the stated nested-family classification or the randomized bound. The arguments await independent review and formalization.
+Theorem~\ref{main} answers the question in \cite[Section 1.3]{bounded} about the sufficiency of the weak Angluin condition. Theorem~\ref{chain} gives a characterization for nested families. A characterization for arbitrary countable families remains open. Lange and Zeugmann \cite{lange}, Case et al.\ \cite{case}, and Jain et al.\ \cite{jain} develop iterative inference, including the power of additional hypothesis indices. In particular the repeated-text absorption observation is prior work. The separation here concerns even unrestricted update maps, pairwise infinite differences, and repetition-free data. Our priority search did not locate the stated nested-family classification or the randomized bound. The arguments await independent review.
+
+\paragraph{Formal scope.} LastGuess.oneBitSeparation proves the deterministic impossibility on repetition-free texts and exact identification with one extra bit on arbitrary texts. It uses propext, Classical.choice, and Quot.sound. The singleton telltale theorem in the same module uses no axioms. Deterministic main theorem complete. The randomized bound and the classification of nested families remain open formalization tasks. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/LastGuess.lean#L180}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/comparator.json}{Compared statements}.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{bounded} J. Kleinberg, A. Mehrotra, A. Saberi and G. Velegkas. \emph{On Language Generation in the Limit with Bounded Memory}, 2026. \href{https://arxiv.org/abs/2605.30324}{arXiv:2605.30324}.

@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=34mm,top=30mm,bottom=30mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
 \newtheorem{theorem}{Theorem}
@@ -15,9 +15,19 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/series-parallel-indistinguishability/series-parallel-indistinguishability.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\href{https://arxiv.org/abs/1903.00551}{Liu and Weselcouch, Question 5.4} ask if equality of labeled partition enumerators preserves the series-parallel property when one underlying order has it.
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Series-parallel structure under labeled partition equivalence},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Two connected labeled posets can have equal enumerators even when only one is series-parallel. Grafting chains on two small forks gives an infinite family of such pairs.\end{abstract}
+
+
+Liu and Weselcouch, Question 5.4~\cite{ref1} ask if equality of labeled partition enumerators preserves the series-parallel property when one underlying order has it.
 \begin{theorem}For each $k\ge1$ two labeled Hasse trees with $3(k+1)$ vertices have equal partition enumerators and exactly one is series-parallel.\end{theorem}
 \begin{proof}Start with two three-vertex cores. The first has a common top and two incomparable vertices below it, one attached strictly and one weakly. The second has a common bottom and two incomparable vertices above it, again with one strict and one weak attachment. For either core the enumerator in ordered variables $y_i$ is
 \[
@@ -28,4 +38,13 @@ With two colors one assignment realizes each indicated multiplicity. With three 
 The common-top construction is a tree with a unique maximum. It is series-parallel by recursively building the components below its maximum, taking their disjoint union and restoring the maximum above them. In the common-bottom construction call the two upper vertices $b,d$, the central vertex $c$, and the private-chain vertex immediately below $b$ by $a$. Among these four the only comparisons are $a<b$, $c<b$, $c<d$. This induced $N$ excludes series-parallel orders.\end{proof}
 The first displayed pair has six vertices. The argument proves equality for all numbers of colors.
 
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Realizing the edge labels.} Orient each edge of the undirected Hasse tree according to the numerical label inequality required for its weak or strict comparison. An orientation of a tree has no directed cycle, so a topological ordering assigns distinct integer labels realizing every choice simultaneously. The chain substitution can therefore be performed inside the class of labeled posets in the question.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} For every positive graft length k there are two explicitly labeled orders on 3(k+1) vertices with the same labeled partition enumerator. The common-top order is series-parallel. The common-bottom order contains an induced four-element N and is not series-parallel. The result concerns enumerator equivalence of labeled orders. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SeriesParallelLabels.lean#L61}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/series-parallel-indistinguishability/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Ricky Ini Liu and Michael Weselcouch. \emph{$P$-Partitions and Quasisymmetric Power Sums}. 2019. \href{https://arxiv.org/abs/1903.00551}{arXiv:1903.00551}. \emph{International Mathematics Research Notices} 2021 (2021), 12707--12747; \href{https://doi.org/10.1093/imrn/rnz375}{published version}.
+\end{thebibliography}
+\end{document}

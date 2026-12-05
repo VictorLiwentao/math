@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Right-half-plane independence roots of random graphs}}
 \newtheorem{theorem}{Theorem}
@@ -16,6 +16,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/0f499614202614c471fc431752be8fcee4bdf643/results/graph-theory/random-graph-independence-roots/random-graph-independence-roots.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,8 +47,8 @@ real part. Brown and Cameron asked whether $\Prob(\Unst_n)\to0$.
 Cameron's stronger Conjecture 6.1.1 places all roots of almost every
 graph in the sector of angular width $2\pi/3$ about the negative
 real axis. That sector lies in the left half-plane.
-[\href{https://doi.org/10.37236/7280}{Brown and Cameron, Problem 2};
-\href{https://hdl.handle.net/10222/75412}{Cameron, Conjecture 6.1.1 and Problem 6.2.1}]
+[Brown and Cameron, Problem 2~\cite{ref1};
+Cameron, Conjecture 6.1.1 and Problem 6.2.1~\cite{ref2}]
 
 \begin{theorem}\label{thm:main}
 For every fixed $p\in(0,1)$ and $q=1-p$,
@@ -143,7 +148,7 @@ $b_1=\mu_k^2\Prob(L\ge2)=O(\mu_k^2 k^4/n^2)=o(1)$.
 The sum of joint probabilities for distinct neighbors is
 $b_2=\mu_k^2\sum_{\ell=2}^{k-1} H_\ell=o(1)$ by the two bounds above.
 The approximating mean $\mu_k$ tends to $\lambda$.
-[\href{https://doi.org/10.1214/aop/1176991491}{Arratia, Goldstein and Gordon, Theorem 1}]
+[Arratia, Goldstein and Gordon, Theorem 1~\cite{ref3}]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -218,6 +223,8 @@ $\mu_k^3 R^6$. The normalized determinant therefore tends to
 which is strictly negative under the stated hypothesis.
 \end{proof}
 
+\paragraph{Independence of disjoint edge requirements.} Two proposed independent vertex sets that meet in exactly one vertex impose conditions on disjoint sets of unordered edges. Under the independent-edge graph law their indicators are independent. Thus genuine dependence in the Poisson estimate starts with an overlap of two vertices, which accounts for the lower limit in the overlap sum.
+
 \section*{Scope, prior work and reproduction}
 The subsequences in (3) suffice to disprove convergence of the stability
 probability to one. The full sequence of probabilities at $p=1/2$ is
@@ -229,8 +236,8 @@ bipartite graph question in the same 2018 paper. The threshold and
 Poisson arguments here use standard random-clique methods on the
 complement graph. The step addressing stability is the Hurwitz test on
 the fluctuating \emph{top} coefficient.
-[\href{https://doi.org/10.1016/j.jctb.2004.10.001}{Brown and Nowakowski};
-\href{https://arxiv.org/abs/2505.24381}{the complete bipartite graph result}]
+[Brown and Nowakowski~\cite{ref4};
+the complete bipartite graph result~\cite{ref5}]
 
 As an exact finite check, take $p=1/2$, $k=32$, and $\lambda=1/8$
 in (3), giving $n=555422$. Put $V_s=\E X_s^2/\mu_s^2$ and
@@ -251,4 +258,17 @@ Cameron's thesis, indexed citing works and publicly searchable research
 notes through 18 November 2026 found no earlier resolution of the
 random-graph question or sector conjecture. This research note awaits
 independent review.
+
+\paragraph{Source editions.} Jason I. Brown and Ben Cameron~\cite{ref6}.
+
+\paragraph{Formal scope.} For every constant edge probability 0 < p < 1 in the independent-edge graph G(n,p), the limit superior of the probability that the independence polynomial has a root with strictly positive real part is at least 1 - exp(-(1-p)\ensuremath{{}^2}). For uniformly sampled labelled graphs, the limit superior of the actual fraction exceeds 22\%. The subsequent theorems quantifying how far roots escape and the different density regime where the instability probability has limit superior one are separate results. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/UniformIndependenceRoots.lean#L1079}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/random-graph-independence-roots/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Jason I. Brown and Ben Cameron. \emph{On the Stability of Independence Polynomials}. The Electronic Journal of Combinatorics 25 (2018). \href{https://doi.org/10.37236/7280}{DOI}.
+\bibitem{ref2} Benjamin Cameron. \emph{On the roots of independence polynomials}. 2019. \href{https://hdl.handle.net/10222/75412}{Source}.
+\bibitem{ref3} R. Arratia, L. Goldstein and L. Gordon. \emph{Two Moments Suffice for Poisson Approximations: The Chen-Stein Method}. The Annals of Probability 17 (1989), 9-25. \href{https://doi.org/10.1214/aop/1176991491}{DOI}.
+\bibitem{ref4} J.I. Brown and R.J. Nowakowski. \emph{Average independence polynomials}. Journal of Combinatorial Theory, Series B 93 (2005), 313-318. \href{https://doi.org/10.1016/j.jctb.2004.10.001}{DOI}.
+\bibitem{ref5} Guo Chen, Bo Ning and Jianhua Tu. \emph{The stability of independence polynomials of complete bipartite graphs}. 2025. \href{https://arxiv.org/abs/2505.24381}{arXiv:2505.24381}.
+\bibitem{ref6} Jason Brown and Ben Cameron. \emph{On the Stability of Independence Polynomials}. 2018. \href{https://arxiv.org/abs/1802.02478v1}{arXiv:1802.02478v1}. \emph{The Electronic Journal of Combinatorics} 25 (2018), P1.46; \href{https://doi.org/10.37236/7280}{published version}.
+\end{thebibliography}
 \end{document}

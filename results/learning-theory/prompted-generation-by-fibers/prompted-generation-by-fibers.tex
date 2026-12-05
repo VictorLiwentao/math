@@ -10,8 +10,15 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/953500a98776892039ef599c32ff492c16b93451/results/learning-theory/prompted-generation-by-fibers/prompted-generation-by-fibers.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Prompted language generation by label fibers},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}A separate finite-witness condition for each label characterizes prompted generation. Every countable class works even for infinitely many prompts.\end{abstract}
+
 \section*{The question}
 Jiaxun Li, Vinod Raman and Ambuj Tewari asked for a characterization of prompted generation when there are finitely many prompts and conjectured that every countable class works even for infinitely many prompts \cite{lrt}. We use their Definition 20. Let $X$ be countably infinite and $H\subseteq Y^X$. Every fiber $B_{h,y}=h^{-1}(y)$ is infinite. On round $i$ the generator receives $(x_i,h(x_i),y_i)$, where the last coordinate is the requested prompt. For each fixed $y$, if the examples eventually cover $B_{h,y}$ (every member occurs at some finite time), then on all sufficiently late rounds requesting $y$ the output must lie in $B_{h,y}\setminus\{x_1,\ldots,x_i\}$. The threshold can depend on the stream and on $y$.
 
@@ -23,14 +30,19 @@ is empty or has infinite intersection. In particular all countable $H$ work for 
 
 \paragraph{Proof.} Fix a prompt $y$ and simulate a successful prompted generator on the triples $(x_i,y,y)$ of an ordinary enumeration of $B\in\mathcal F_y$. Some $h$ has this fiber, so these are genuine observations and requests. Exhaustion of $B$ gives eventual successful ordinary generation.
 
-Conversely, select an ordinary generator for each family $\mathcal F_y$. For the current request $y$, filter the entire observation history by \emph{observed label} $y$, retaining the first occurrence of each qualifying example in order. Apply the selected generator to this history. Use any fixed unseen point on an empty history or if the answer was previously seen. Fix an $h$, a stream, and a prompt whose fiber is covered. The filtered stream is an exhaustive ordinary enumeration of the infinite fiber. Its length tends to infinity, so after finite time its generator always returns an unseen member of that fiber. An example observed with a different label is outside the fiber and cannot be this output. This verifies freshness against the full observation history and establishes Definition 20.
+Conversely, working in ZFC, choose an ordinary generator for each family $\mathcal F_y$. For the current request $y$, filter the entire observation history by \emph{observed label} $y$, retaining the first occurrence of each qualifying example in order. Apply the selected generator to this history. Use any fixed unseen point on an empty history or if the answer was previously seen. Fix an $h$, a stream, and a prompt whose fiber is covered. The filtered stream is an exhaustive ordinary enumeration of the infinite fiber. Its length tends to infinity, so after finite time its generator always returns an unseen member of that fiber. An example observed with a different label is outside the fiber and cannot be this output. This verifies freshness against the full observation history and establishes Definition 20.
 
 The finite-witness equivalence now follows by applying the ordinary characterization of Xiaoyu Li et al.\ \cite{witness} separately to each family. If $H$ is countable then each $\mathcal F_y$ is countable, so the ordinary countable-family theorem of Kleinberg and Mullainathan \cite{km} supplies all the required generators. No common convergence time over the prompts is used. \hfill$\square$
 
 \paragraph{Relation to earlier work.} The original paper proved the countable-class conclusion for finite $Y$. Its nonuniform notion and the prefix-completion model in \cite{km} have different quantifiers from Definition 20. The two questions here are consequences of a single reduction. The ordinary characterization and ordinary countable-class theorem are prior results.
+
+\paragraph{Freshness across prompts.} A previously seen point in the current fiber has the current prompt value and therefore belongs to its recorded fiber history. A point previously seen outside that fiber cannot coincide with a candidate inside it. This accounts for global freshness when combining the ordinary generators, without requiring a uniform success time over prompts.
+
+\paragraph{Formal scope.} fiberReduction and countablePrompts prove both directions of the reduction to ordinary fiber generation and construct a generator for countably indexed hypotheses over arbitrary labels with infinite fibers. Fiber equivalence and countable-class result complete. The separate combinatorial witness characterization for arbitrary classes remains. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PromptGeneration.lean#L22}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}
 \bibitem{lrt} J. Li, V. Raman and A. Tewari, \emph{Generation through the lens of learning theory}, COLT 2025, Definition 20 and Appendix M, Questions 51--52. \url{https://proceedings.mlr.press/v291/raman25a.html}. Questions 6.4 and 6.5 in the December 2024 preprint, \url{https://arxiv.org/abs/2410.13714v5}.
 \bibitem{witness} X. Li, A. Han, J. Jiang and J. Gao, \emph{Characterizing Language Generation in the Limit}, Theorem 2.3. \url{https://arxiv.org/abs/2609.10525}.
-\bibitem{km} J. Kleinberg and S. Mullainathan, \emph{Language Generation in the Limit}. \url{https://arxiv.org/abs/2404.06757}.
+\bibitem{km} J. Kleinberg and S. Mullainathan, \emph{Language Generation in the Limit}. \url{https://arxiv.org/abs/2404.06757}; \href{https://doi.org/10.52202/079017-2111}{published version}.
 \end{thebibliography}
 \end{document}

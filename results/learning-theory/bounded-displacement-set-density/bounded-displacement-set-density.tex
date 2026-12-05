@@ -15,8 +15,15 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/bounded-displacement-set-density/bounded-displacement-set-density.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}A finite-witness condition characterizes all attainable lower-density guarantees on full noiseless enumerations, including target-specific guarantees.\end{abstract}
+
 \subsection{The noiseless set-valued density problem}\label{the-noiseless-set-valued-density-problem}
 
 Mehrotra, Velegkas, Yu and Zhou ask after their noisy lower-density guarantee for a characterization of noiseless set-based generation under bounded displacement. Fix a countable family of infinite subsets of a countable ordered universe. A full noiseless text lists each element of its target \(K\) once. Write \(K[r]\) for its first \(r\) elements. For \(M\ge1\) the input must eventually satisfy \(x_t\in K[\lfloor Mt\rfloor]\). The output \(A_n\) is an infinite set. Success at \(c\in(0,1]\) requires eventual \(A_n\subseteq K\) and \(\liminf_n d_*(A_n,K)\ge c\), where \(d_*(A,K)=\liminf_r |A\cap K[r]|/r\). Removing the finite seen set from each output preserves these conditions.
@@ -35,6 +42,15 @@ On an actual \(J\)-text choose \(b\) so large that \(S_t\subseteq J[\lfloor Mt\r
 
 \subsection{Attribution and relation to other results}\label{attribution-and-relation-to-other-results}
 
-The direction appears in the November 2025 preprint after Theorem 7.8 and in the COLT 2026 paper after Theorem 39. The argument uses the deadline feasibility test from Wentao Li's earlier identification note. Set-valued density needs a different selection rule because several earlier, mutually compatible demands on density must hold simultaneously. Kleinberg and Wei treat unrestricted enumerations. The separate element-output question after Theorem 7.11, noisy texts and omitted target points are outside this theorem. \href{https://arxiv.org/abs/2511.07417}{Mehrotra et al., preprint} · \href{https://proceedings.mlr.press/v336/mehrotra26a.html}{COLT paper, Appendix D.2.1} · \href{https://github.com/VictorLiwentao/solved-problems/tree/8e1396e2d922e88b5c96559ceedee33de3988a5d/results/learning-theory/bounded-displacement-identification}{Earlier identification argument} · \href{https://arxiv.org/abs/2504.14370}{Kleinberg and Wei}
+The direction appears in the November 2025 preprint after Theorem 7.8 and in the COLT 2026 paper after Theorem 39. The argument uses the deadline feasibility test from Wentao Li's earlier identification note. Set-valued density needs a different selection rule because several earlier, mutually compatible demands on density must hold simultaneously. Kleinberg and Wei treat unrestricted enumerations. The separate element-output question after Theorem 7.11, noisy texts and omitted target points are outside this theorem. Mehrotra et al., preprint~\cite{ref1} · COLT paper, Appendix D.2.1~\cite{ref2} · \href{https://github.com/VictorLiwentao/solved-problems/tree/8e1396e2d922e88b5c96559ceedee33de3988a5d/results/learning-theory/bounded-displacement-identification}{Earlier identification argument} · Kleinberg and Wei~\cite{ref3}
 
+\paragraph{Recovering the endpoint density.} If a set has lower density at least every positive rational $u<c_J$, then its lower density is at least $c_J$, by density of the rationals. The stabilization time in the construction may depend on $u$. No uniform stabilization time as $u$ approaches $c_J$ is needed.
+
+\paragraph{Formal scope.} Finite witnesses characterize the lower densities attainable on full bounded-displacement texts. A generator using just the seen set attains every target-specific guarantee and always outputs infinitely many fresh points. Rational cuts express both limit inferiors. The proof allows every nondecreasing integer deadline D(t) \ensuremath{\ge} t, including the linear deadlines in the draft. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SetDensity.lean#L350}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/bounded-displacement-set-density/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Anay Mehrotra, Grigoris Velegkas, Xifan Yu and Felix Zhou. \emph{Language Generation with Infinite Contamination}. 2025. \href{https://arxiv.org/abs/2511.07417}{arXiv:2511.07417}.
+\bibitem{ref2} Anay Mehrotra, Grigoris Velegkas, Xifan Yu and Felix Zhou. \emph{Language Generation with Infinite Contamination}. The Thirty Ninth Annual Conference on Learning Theory (2026), 5053--5112. \href{https://proceedings.mlr.press/v336/mehrotra26a.html}{Proceedings}.
+\bibitem{ref3} Jon Kleinberg and Fan Wei. \emph{Density Measures for Language Generation}. 2025. \href{https://arxiv.org/abs/2504.14370}{arXiv:2504.14370}; \href{https://doi.org/10.1109/focs63196.2025.00034}{published version}.
+\end{thebibliography}
 \end{document}

@@ -2,17 +2,26 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The zeros of the Fuss-Dyck peak polynomials do not depend on the Fuss parameter}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
-\begin{document}
-\begin{center}{\Large\bfseries The zeros of the Fuss--Dyck peak polynomials\\ do not depend on the Fuss parameter}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f233f6ce3fbcf2b1a289f69e5074b39589a9f7cf/fuss-dyck-peaks/fuss-dyck-peaks.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\title{The zeros of the Fuss--Dyck peak polynomials do not depend on the Fuss parameter}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f233f6ce3fbcf2b1a289f69e5074b39589a9f7cf/fuss-dyck-peaks/fuss-dyck-peaks.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
-Alexandersson conjectured real-rootedness of the polynomials counting $NNE$ occurrences on Fuss--Dyck paths with a fixed number of peaks. We identify a stronger invariance. Given the number of north steps and peaks, changing the Fuss parameter multiplies the entire polynomial by a positive constant. We derive this from the classical cyclic count for rational Dyck paths and give a direct proof of real-rootedness. [\href{https://www.symmetricfunctions.com/realRootedCatalan.htm}{Alexandersson's conjecture}; \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{precise statement}]
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Fixing the number of north steps and peaks fixes all zeros of the $NNE$ counting polynomial, with multiplicities, across all Fuss slopes.\end{abstract}
+
+
+Alexandersson conjectured real-rootedness of the polynomials counting $NNE$ occurrences on Fuss--Dyck paths with a fixed number of peaks. We identify a stronger invariance. Given the number of north steps and peaks, changing the Fuss parameter multiplies the entire polynomial by a positive constant. We derive this from the classical cyclic count for rational Dyck paths and give a direct proof of real-rootedness. [Alexandersson's conjecture~\cite{ref1}; precise statement~\cite{ref2}]
 
 Let $W^{(m)}_{n,k}(t)$ enumerate paths from $(0,0)$ to $(mn,n)$ with north and east unit steps, staying weakly above the diagonal $x=my$ and having $k$ occurrences of $NE$. Give each path weight $t^j$ where $j$ is its number of occurrences of $NNE$. Thus the positive vertical runs are the peaks, and exactly the runs of length at least two contribute to $j$.
 
@@ -30,7 +39,7 @@ Every zero is real and nonpositive, and the zeros with multiplicity for fixed $n
 \subsection*{Cyclic counting}
 First consider a rational path with $a$ north steps and $b$ east steps, $a,b\ge1$ coprime, above $by=ax$. Such a path ends in an east step and is specified by a list of $b$ nonnegative integers $v_i$ summing to $a$, giving the numbers of north steps immediately before successive east steps. For any such list, the path condition is equivalent to nonnegative partial sums of the increments $bv_i-a$. Checking at the ends of east steps suffices since a north step increases the height $by-ax$.
 
-The partial sums before the $b$ increments are distinct modulo $b$, as their residues are $-ia$ for $0\le i<b$. Starting immediately after the prefix attaining their unique minimum yields the only cyclic rotation whose partial sums are nonnegative. Every orbit has size $b$ by this same uniqueness of the minimum (or because the common divisor of $a,b$ is one). We may therefore count lists with the prescribed statistics and divide by $b$. This is the cyclic argument underlying the rational Kreweras numbers for fixed vertical run type. [\href{https://arxiv.org/abs/1305.7286}{Armstrong, Rhoades and Williams}]
+The partial sums before the $b$ increments are distinct modulo $b$, as their residues are $-ia$ for $0\le i<b$. Starting immediately after the prefix attaining their unique minimum yields the only cyclic rotation whose partial sums are nonnegative. Every orbit has size $b$ by this same uniqueness of the minimum (or because the common divisor of $a,b$ is one). We may therefore count lists with the prescribed statistics and divide by $b$. This is the cyclic argument underlying the rational Kreweras numbers for fixed vertical run type. [Armstrong, Rhoades and Williams~\cite{ref3}]
 
 There are $\binom{b}{k}$ choices for the positive slots. Put one north step in each. If $s=a-k>0$, choose $j$ of these slots to receive the remaining $s$ steps, with a positive number in each chosen slot. There are $\binom{k}{j}\binom{s-1}{j-1}$ choices. For $s=0$ all runs have length one. This proves the formula with $a$ in place of $n$ for every coprime endpoint and $1\le k\le\min(a,b)$.
 
@@ -45,7 +54,23 @@ Suppose $s>0$. Take $k$ copies of $t$ and $s-1$ copies of $1$. Their degree-$s$ 
 For $\operatorname{Im}t>0$ the zeros in $z$ of the undifferentiated polynomial lie on the line segment joining $-t$ and $-1$. That segment excludes zero. By iterating the Gauss--Lucas theorem, every zero of the derivative also lies on this segment. Hence $H_{n,k}(t)\ne0$ in the upper half-plane. Real coefficients exclude nonreal zeros in the lower half-plane as well, and the positive coefficients on the support exclude a positive real zero. The constant case $s=0$ is immediate.\done
 
 \small
-\textbf{Status and verification.} The run-type enumeration is classical, and Wang and Zhang proved the ordinary Dyck-path result. The new deduction here is the answer to Alexandersson's Fuss-path conjecture by observing the common polynomial factor, which also applies to coprime rational endpoints. A literature search through 18 November 2026 found no earlier explicit resolution of the stated Fuss-path conjecture. This note awaits independent review. [\href{https://doi.org/10.37236/12375}{Wang and Zhang}; \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i3p54}{Armstrong, Rhoades and Williams}]
+
+\paragraph{Where coprimality enters cyclic counting.} A proper nonempty segment of a path from $(0,0)$ to $(b,a)$ cannot have displacement proportional to $(b,a)$ with integer coordinates and zero height change, since $a,b$ are coprime. Thus the preterminal cyclic heights are distinct, and cutting at their unique minimum supplies the admissible rotation used in the count.
+
+\textbf{Status and verification.} The run-type enumeration is classical, and Wang and Zhang proved the ordinary Dyck-path result. The new deduction here is the answer to Alexandersson's Fuss-path conjecture by observing the common polynomial factor, which also applies to coprime rational endpoints. A literature search through 18 November 2026 found no earlier explicit resolution of the stated Fuss-path conjecture. This note awaits independent review. [Wang and Zhang~\cite{ref4}; Armstrong, Rhoades and Williams~\cite{ref5}]
 
 Run \texttt{python3 verify.py} from the note's directory for 251 comparisons of full coefficient distributions with an independent lattice-path dynamic program.
+
+\paragraph{Source editions.} Per Alexandersson~\cite{ref6}.
+
+\paragraph{Formal scope.} For a fixed number of north steps and peaks, the Fuss--Dyck peak polynomial at each positive integer slope is an explicit positive multiple of the same polynomial. Every zero is real and nonpositive, and its multiplicity is independent of the slope. \textperiodcentered{} Proof The formula counts paths with prescribed NE and NNE statistics and includes infeasible indices. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/FussDyck.lean#L16}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/fuss-dyck-peaks/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Per Alexandersson. \emph{Real-rooted Catalan polynomials}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedCatalan.htm}{Source}.
+\bibitem{ref2} Per Alexandersson. \emph{Real-rooted polynomials: open problems}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Source}.
+\bibitem{ref3} Drew Armstrong, Brendon Rhoades and Nathan Williams. \emph{Rational associahedra and noncrossing partitions}. 2013. \href{https://arxiv.org/abs/1305.7286}{arXiv:1305.7286}. \emph{The Electronic Journal of Combinatorics} 20 (2013), P54; \href{https://doi.org/10.37236/3432}{published version}.
+\bibitem{ref4} Bo Wang and Candice X.T. Zhang. \emph{Interlacing Property of a Family of Generating Polynomials over Dyck Paths}. The Electronic Journal of Combinatorics 31 (2024). \href{https://doi.org/10.37236/12375}{DOI}.
+\bibitem{ref5} Drew Armstrong, Brendon Rhoades and Nathan Williams. \emph{Rational Associahedra and Noncrossing Partitions}. The Electronic Journal of Combinatorics (2013), P54--P54. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i3p54}{Source}.
+\bibitem{ref6} Per Alexandersson. \emph{Real-rooted polynomials: open problems}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjFussCatalanNNE}{Source}.
+\end{thebibliography}
 \end{document}

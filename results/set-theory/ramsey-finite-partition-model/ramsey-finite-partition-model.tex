@@ -10,8 +10,15 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/00276e878029aac1af0f9ababb0c9463b94852db/results/set-theory/ramsey-finite-partition-model/ramsey-finite-partition-model.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={An infinite poset with no infinite chain or antichain in the finite partition model},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}In Bruce's model, subsets of the atoms modulo finite changes form an infinite poset with no infinite chain or antichain. Comparability gives a two-coloring with no infinite homogeneous set.\end{abstract}
+
 \section*{The question}
 Amitayu Banerjee asked whether the infinite chain/antichain principle and the infinite Ramsey theorem for pairs hold in Bruce's finite partition model \cite{ban}. Here infinite means nonfinite; an infinite set need not contain a countable sequence of distinct elements. The model starts with a countably infinite set of atoms $A$ in an ambient universe with choice. A finite partition $P$ supports an object if every permutation in the group $G_P$ preserving each block setwise fixes the object. The model consists of the hereditarily supported objects \cite{bruce}.
 
@@ -29,6 +36,11 @@ All infinite co-infinite subsets of $B$ are conjugate by ambient permutations of
 Partition $B$ into three infinite sets $B_1,B_2,B_3$. Substituting $T=B_1$ and $T=B_1\cup B_2$ gives distinct comparable classes. Taking $T=B_1$ and $T=B_2$ gives incomparable classes. These are actual members of $Y$; no internal enumeration is needed. Thus no infinite $Y$ is a chain or an antichain. The coloring of unordered pairs induced by the order is internal. Any infinite homogeneous set would be one of the two forbidden forms. \hfill$\square$
 
 This answers the order and coloring parts of the same question with one witness. The basic Fraenkel model, which uses finite sets of atoms as supports, has a different Ramsey behavior; the paper posing the question records that distinction.
+
+\paragraph{Infinitude of the quotient.} To show a set is infinite in ZF it suffices to rule out each finite cardinality. For any fixed $n$, a partition into finitely many suitable infinite blocks supplies $n$ distinct classes. These partitions need not be chosen simultaneously as $n$ varies. Thus this step does not exhibit a countably infinite subset of the quotient.
+
+\paragraph{Formal scope.} In Bruce's finite partition model, every infinite supported family of subsets of the atoms modulo finite changes contains both a strictly comparable pair and an incomparable pair. \textperiodcentered{} Proof The proof uses the countable-atom presentation of the model. It also proves that every quotient point is supported and the order is invariant under atom permutations. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PartitionRamsey.lean#L174}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/ramsey-finite-partition-model/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}
 \bibitem{ban} A. Banerjee, \emph{Partition models, permutations of infinite sets without fixed points, and weak forms of AC}, Question 8.1 in the 2021 preprint \url{https://arxiv.org/abs/2109.05914v1}, Question 7.1 in \url{https://arxiv.org/abs/2109.05914v4}.
 \bibitem{bruce} B. B. Bruce, \emph{A Permutation Model with Finite Partitions of the Set of Atoms as Supports} (2016). \url{https://scholar.rose-hulman.edu/rhumj/vol17/iss1/4/}.

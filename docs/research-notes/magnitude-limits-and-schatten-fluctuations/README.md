@@ -17,7 +17,7 @@ A single point has magnitude one. For every real number L greater than one, the 
 | 66 | [Two similar Cantor sets whose union has no uniform measure](../../../results/metric-geometry/cantor-union-uniform-measure/) | Two separated similar Cantor sets each possess a limiting maximum-diversity measure, but their union has none. For separated compact subsets of the line an exact gluing formula gives the criterion for convergence. |
 | 64 | [Conditional curvature tests for iterated marginals](../../../results/mathematical-statistics/iterated-marginal-hessian/) | An exact quadratic variational test for the Hessian of a log-marginal composes in every hidden-block order. If curvature is required after all tilts and inverse temperatures, the pointwise Schur condition is also necessary. |
 
-Scores estimate mathematical significance conditional on correctness and originality. The scale assigns 100 to three-dimensional Navier–Stokes existence and smoothness. Each manuscript gives a written proof of its stated theorem. Independent proof review, priority confirmation and Lean verification are pending.
+Scores estimate mathematical significance conditional on correctness and originality. The scale assigns 100 to three-dimensional Navier–Stokes existence and smoothness. Each manuscript gives a written proof of its stated theorem. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 6 and a supporting result for 4 of the 11 catalogue papers linked here.
 
 ## Which questions the proofs address
 

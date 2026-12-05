@@ -12,10 +12,18 @@
 \title{Two local bounds for independent domination}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/local-independent-domination/local-independent-domination.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}421b and 421c proved. The edge-neighborhood estimate has optimal leading coefficient one half.\end{abstract}
+
 A maximal independent set is independent and dominates the graph. Write \(i\) for the smallest size of such a set and \(\gamma\) for the minimum size of a dominating set, which may contain adjacent vertices. For the open neighborhood \(N(v)\) write \(\lambda(v)=\alpha(G[N(v)])\), the largest number of pairwise nonadjacent neighbors of \(v\).
 
-Ermelinda DeLaViña's Graffiti.pc proposed entries 421b and 421c on December 8, 2010. The first uses the largest union of the neighborhoods at an edge. The second uses the closed neighborhood of the vertices maximizing local independence. Both statements apply to connected simple graphs on at least four vertices. The authors' related paper treats other independent-domination conjectures from the same batch. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Original catalogue} · \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Entries 421b--c} · \href{https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf}{DeLaViña, Pepper and Waller}
+Ermelinda DeLaViña's Graffiti.pc proposed entries 421b and 421c on December 8, 2010. The first uses the largest union of the neighborhoods at an edge. The second uses the closed neighborhood of the vertices maximizing local independence. Both statements apply to connected simple graphs on at least four vertices. The authors' related paper treats other independent-domination conjectures from the same batch. Original catalogue~\cite{ref1} · Entries 421b--c~\cite{ref2} · DeLaViña, Pepper and Waller~\cite{ref3}
 
 \subsection{421b and the size of an edge neighborhood}\label{b-and-the-size-of-an-edge-neighborhood}
 
@@ -28,7 +36,7 @@ The vertices assigned to \(v\) are neighbors of \(v\) other than \(u\). They als
 \[\min\{d(v)-1,\ b-d(u)-1\}\le\lfloor b/2\rfloor-1.\]
 Each member of \(J\) accounts for itself. Here \(b\ge4\): a vertex of degree at least three and an incident edge suffice, and a connected graph of maximum degree two in this size range is a path or cycle with an edge meeting four vertices in the neighborhood union. Summing proves the bound.
 
-The leading coefficient of \(b\) cannot be decreased uniformly. Give each of the \(t\) vertices of a clique \(s\) private leaves, with \(t,s\ge2\). Each group of leaves with its support requires at least one dominator, so \(\gamma=t\). An independent dominating set containing a support must take every leaf of every other support. One containing no support must take every leaf. Hence \(i=(t-1)s+1\), and \(b=t+2s\). Taking \(s=t^2\) gives \(i/(b\gamma)\to1/2\). Clique constructions with private leaves already appear in the sharp maximum-degree ratio work of Furuya, Ozeki and Sasaki. The coefficient here concerns an edge-neighborhood parameter. \href{https://tgt.ynu.ac.jp/ozeki/2013FOS.pdf}{Earlier construction and ratio bounds}
+The leading coefficient of \(b\) cannot be decreased uniformly. Give each of the \(t\) vertices of a clique \(s\) private leaves, with \(t,s\ge2\). Each group of leaves with its support requires at least one dominator, so \(\gamma=t\). An independent dominating set containing a support must take every leaf of every other support. One containing no support must take every leaf. Hence \(i=(t-1)s+1\), and \(b=t+2s\). Taking \(s=t^2\) gives \(i/(b\gamma)\to1/2\). Clique constructions with private leaves already appear in the sharp maximum-degree ratio work of Furuya, Ozeki and Sasaki. The coefficient here concerns an edge-neighborhood parameter. Earlier construction and ratio bounds~\cite{ref4}
 
 \subsection{421c and the centers of induced stars}\label{c-and-the-centers-of-induced-stars}
 
@@ -43,8 +51,21 @@ It remains to handle \(|W|=\ell+1\). For \(x\in M\), necessarily \(W=N[x]\) and 
 
 \subsection{Verification, scope and priority}\label{verification-scope-and-priority}
 
-The verifier evaluates both inequalities by enumerating vertex subsets in every connected labeled simple graph of orders four through six. The proofs cover all orders and give a conversion from any supplied dominating set. Finding a minimum dominating set is a separate optimization problem. The original register lists both entries as open. Searches by statement and number, including public Graffiti logs and the DeepMind issue and pull-request lists, located no earlier resolution of these exact entries. The underlying greedy argument is closely related to classical proofs comparing domination and independent domination. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/LocalDominationSharpBounds.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+The verifier evaluates both inequalities by enumerating vertex subsets in every connected labeled simple graph of orders four through six. The proofs cover all orders and give a conversion from any supplied dominating set. Finding a minimum dominating set is a separate optimization problem. The original register lists both entries as open. Searches by statement and number, including public Graffiti logs and the DeepMind issue and pull-request lists, located no earlier resolution of these exact entries. The underlying greedy argument is closely related to classical proofs comparing domination and independent domination. Independent mathematical review and priority confirmation are pending.
 
-The public logs used in the priority check include the \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Graffiti verification archive}, the \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{archived conjecture worklog}, and \href{https://github.com/google-deepmind/formal-conjectures/issues}{DeepMind's Formal Conjectures issues}.
+The public logs used in the priority check include the Graffiti verification archive~\cite{ref5}, the archived conjecture worklog~\cite{ref6}, and DeepMind's Formal Conjectures issues~\cite{ref7}.
 
+\paragraph{Assigning private contributions.} When an undominated vertex is added in the independent-set extension, it contributes once to the final size even if it has several potential neighbors in the chosen dominating set. Assigning it to a single such neighbor is what allows the local neighborhood estimates to be summed without counting it twice.
+
+\paragraph{Formal scope.} For every connected finite simple graph of order at least four, both Graffiti.pc 421b and 421c bound the independent-domination number by an explicit multiple of the domination number. The two factors use edge-neighborhood unions and the closed neighborhood of the centers of maximum local independence, respectively. For the clique with private leaves, the ratio of independent domination to the product of domination and the edge parameter tends to one half. Both catalogue conjectures and the asymptotic sharpness example are proved. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/LocalDominationSharpBounds.lean#L174}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/local-independent-domination/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Ermelinda DeLaViña. \emph{Graffiti.pc conjectures}. Written on the Wall II, University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Source}.
+\bibitem{ref2} Ermelinda DeLaViña. \emph{Written on the Wall II: conjecture data}. University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Source}.
+\bibitem{ref3} Ermelinda DeLaViña, Ryan Pepper and Bill Waller. \emph{Graffiti.pc on the Independent-Domination Number of a Graph}. \href{https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf}{Source}.
+\bibitem{ref4} Michitaka Furuya, Kenta Ozeki and Akinari Sasaki. \emph{On the ratio of the domination number and the independent domination number in graphs}. \href{https://tgt.ynu.ac.jp/ozeki/2013FOS.pdf}{Source}.
+\bibitem{ref5} Graffiti verification archive. \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Source}.
+\bibitem{ref6} archived conjecture worklog. \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{Repository}.
+\bibitem{ref7} DeepMind's Formal Conjectures issues. \href{https://github.com/google-deepmind/formal-conjectures/issues}{Repository}.
+\end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 
 Wentao Li · November 30, 2026 · Prepared with assistance from OpenAI Codex
 
-The first draft answers a sample-size question from stochastic geometry. The second gives matching upper and lower bounds for the learning capacity of hyperbolic disks at a prescribed scale. The third determines how much contamination a metric lens median can withstand in the worst case. The table links to each proof and gives its scope. Scores are editorial estimates conditional on correctness and priority. Independent mathematical review and Lean verification are pending for all ten.
+The first draft answers a sample-size question from stochastic geometry. The second gives matching upper and lower bounds for the learning capacity of hyperbolic disks at a prescribed scale. The third determines how much contamination a metric lens median can withstand in the worst case. The table links to each proof and gives its scope. Scores are editorial estimates conditional on correctness and priority. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 5 and a supporting result for 3 of the 11 catalogue papers linked here.
 
 | Score | Manuscript | Statement |
 | ---: | --- | --- |

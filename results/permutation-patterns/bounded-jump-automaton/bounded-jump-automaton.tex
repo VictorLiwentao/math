@@ -10,6 +10,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/8d76aba952e2d047374c4ffbc220ed532710f3bc/results/permutation-patterns/bounded-jump-automaton/bounded-jump-automaton.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -52,6 +57,10 @@ Let $W_{ab}$ count the actions from state $a$ to $b$, let $u$ mark the initial s
 Index a word by the \emph{values} $1,\ldots,n$. Its letter at $x$ is the signed offset from $x$ to its successor in the permutation, or a terminal symbol if $x$ has none. These letters form a fixed finite alphabet. The directed edge relation $E(x,y)$ is a finite disjunction of letter tests and tests that word positions differ by a specified offset. It is first-order definable in the ordered word. Require each nonterminal offset to land within the word. Directed reachability is definable in monadic second-order logic because $y$ is reachable from $x$ exactly when every set containing $x$ and closed under $E$ also contains $y$. Require exactly one terminal and the existence of a start reaching every position. The resulting functional graph is one directed Hamiltonian path. Indeed its start orbit must reach the terminal and can never repeat before doing so.
 
 On valid words the path order is strict reachability between distinct vertices, and the value order is the word order. An occurrence of any fixed pattern is therefore described by existentially choosing distinct vertices in the required two orders. Forbid these formulas. The finite-word theorem of B\"uchi, Elgot and Trakhtenbrot \cite{elgot} gives an effective finite automaton for the resulting language. Each permutation has exactly one offset word. This proves rationality and gives the same fixed-parameter counting conclusion by determinization.
+
+\paragraph{Counting words after merging states.} If two different insertion actions lead to the same state, they still represent different histories. Accordingly the transfer entry is the number of such actions. Matrix multiplication then counts all legal histories by induction on their lengths. Deleting the last inserted maximum recovers the previous permutation uniquely, so this multiplicity does not overcount permutations.
+
+\paragraph{Formal scope.} For every fixed jump bound and finite list of forbidden permutation patterns, the construction recognizes successor words in bijection with the avoiding permutations. Finite-state counting gives a rational generating function. \textperiodcentered{} Proof The proof uses the successor-word construction in the paper's second argument. The table bound counts additions and bounds the number of bits in each sum. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/BoundedJump.lean#L44}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/bounded-jump-automaton/comparator.json}{Compared statements}.
 
 \begin{thebibliography}{9}
 \bibitem{nadler} N. Nadler, \emph{123-avoiding permutations with an adjacency constraint}, \href{https://arxiv.org/abs/2610.02526}{arXiv:2610.02526} (2026), \S9.2.

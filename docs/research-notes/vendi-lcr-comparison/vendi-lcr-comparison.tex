@@ -3,7 +3,14 @@
 \newtheorem{theorem}{Theorem}\title{Comparing Vendi and Leinster--Cobbold diversity at every order}\author{Wentao Li and GPT-6.2 Astra (OpenAI)}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/a5775d64016904bea460e3dadfd001c05958064d/docs/research-notes/vendi-lcr-comparison/vendi-lcr-comparison.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Comparing Vendi and Leinster–Cobbold diversity at every order},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
 \begin{abstract}For a positive semidefinite similarity matrix with entries in $[0,1]$ and unit diagonal, the Vendi diversity of its weighted Gram matrix dominates the corresponding Leinster--Cobbold diversity for every real order, including both endpoint limits. The proof uses Jensen's inequality on the positive spectrum and accommodates singular matrices at negative order. At any finite order equality characterizes partitions into classes of identical elements that are mutually dissimilar across classes.
 \end{abstract}
 Nguyen et al.\ \cite[Conjecture 1]{ng} asked for the comparison at every order for uniform weights. They discard zero eigenvalues in their computational definition (Appendix A.1 of v1). Their published Theorem 1 settles nonnegative orders and the full-rank case for negative orders \cite{final}. At a singular matrix the negative-order score on the positive spectrum is discontinuous under full-rank perturbations. Kang subsequently proved the singular uniform negative-order comparison by spectral Jensen \cite{kang}. Thus the original comparison has prior solutions in all ranges. We record a weighted argument and its equality cases.
@@ -15,6 +22,7 @@ Let $Z$ be a real symmetric positive semidefinite matrix with diagonal one and e
 \]
 At $q=1$ take the exponential of $-\sum_j\lambda_j\log\lambda_j$ and $-\sum_i p_i\log d_i$, respectively. The orders $\pm\infty$ are the one-sided limits in $q$ at fixed $Z,p$.
 \begin{theorem}For all $q\in[-\infty,\infty]$, $V_q\ge L_q$. For any finite $q$, equality holds exactly when the supported similarity matrix is, up to permutation, a diagonal arrangement of all-ones blocks with zeroes between blocks.\end{theorem}
+For background on the Vendi score see Pasarkar and Dieng~\cite{v}.
 \begin{proof}Let $u_j$ be orthonormal eigenvectors for the positive eigenvalues and put $w_{ij}=\lambda_j |u_j(i)|^2/p_i$. For each $i$ these are probabilities because $K_{ii}=p_i$. Their mean of $\lambda_j$ is
 \[
  a_i=(K^2)_{ii}/p_i=\sum_\ell p_\ell Z_{i\ell}^2\le d_i.
@@ -32,10 +40,16 @@ Hence $\lambda_j\le u_j^T D u_j$. For $f(x)=x^{q-1}$ convex increasing, scalar J
 Multiply by $\lambda_j$ and sum. The resulting power-sum inequality yields $V_q\ge L_q$. Passing to the endpoint limits proves both infinite orders.
 
 For $q\le2$ finite, if any supported entry of $Z$ is strictly between zero and one then $a_i<d_i$ in at least one row. Strict monotonicity in the rowwise comparison gives strict inequality. For $q>2$, equality forces $\lambda_j=u_j^T D u_j$ for each positive eigenvalue. Multiplying by $\lambda_j$ and summing gives $0=\mathrm{tr}(K(D-K))=\sum_{i,\ell}p_i p_\ell (Z_{i\ell}-Z_{i\ell}^2)$. Hence all entries are binary. In a positive semidefinite unit-diagonal Gram representation, similarity one means the unit vectors coincide, and zero means they are orthogonal. Thus the binary matrix has the asserted block structure. Conversely in that structure each positive eigenvalue is a class mass, counted once per class, and $d_i$ is the mass of the class containing $i$. The two scores coincide.\end{proof}
+
+\paragraph{Restricting to the support.} An index of zero probability contributes nothing to the weighted similarity matrix on the supported coordinates and nothing to the group averages. Deleting these indices before taking logarithms or negative powers prevents undefined expressions. At negative order any remaining zero eigenvalue is handled according to the explicit spectral convention of the comparison.
+
 \paragraph{Scope.} At negative order the definition uses the nonzero eigenvalues before taking the power. The conjecture was formulated for $p_i=1/n$; the displayed $K$ states the weighted extension explicitly. The final journal article is the priority baseline for its proven ranges. Conjecture 3 of the original preprint is a separate proposed matrix-power inequality; the proof above does not require it. For rational weights the weighted inequality also follows by representing items with multiplicities. General positive weights follow by approximation on fixed support, on which the rank is constant. We make no priority claim for the original conjecture. Independent review and Lean verification are pending.
+
+
 
 \begin{thebibliography}{3}
 \bibitem{ng} P. Nguyen, J. Couch, R. Bansal, A. Morgan, C. Tam, M. Li, R. Arnaout and R. Arnaout. \href{https://arxiv.org/abs/2511.03849v1}{Which similarity-sensitive entropy?} (2025).
 \bibitem{final} Same authors. \href{https://doi.org/10.1103/n2s3-2g85}{Comparing frameworks for similarity-aware generalized entropy (sentropy)}. Phys. Rev. E 113 (2026), 055305.
 \bibitem{v} A. Pasarkar and A.~B. Dieng. \href{https://proceedings.mlr.press/v238/pasarkar24a.html}{Cousins of the Vendi score}. AISTATS (2024).
-\bibitem{kang} M. Kang. \href{https://mathdb.com/abs/2610.00769}{Negative-order Vendi--LCR comparison without a full-rank assumption}, October 2026. \href{https://doi.org/10.5281/zenodo.23718201}{Supporting archive}.\end{thebibliography}\end{document}
+\bibitem{kang} M. Kang. \href{https://mathdb.com/abs/2610.00769}{Negative-order Vendi--LCR comparison without a full-rank assumption}, October 2026. \href{https://doi.org/10.5281/zenodo.23718201}{Supporting archive}.\end{thebibliography}
+\end{document}

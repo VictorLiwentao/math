@@ -9,8 +9,15 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5bfd57866ae89644810b0d68f0476223b4918648/results/graph-theory/simultaneous-cograph-saturation/simultaneous-cograph-saturation.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
+\begin{abstract}Countably infinitely many hosts are necessary and sufficient even for connected nontrivial cographs. Two explicit maximal families characterize which targets can share a host with the three-vertex path.\end{abstract}
+
 \section{How many hosts do cographs require?}
 Bonamy, Groenland, Johnston, Morrison and Scott \cite[final section]{bgjms} ask about a single graph simultaneously induced-saturated for every member of a graph class, specifically mentioning finite cographs. A host $G$ for a finite target $H$ must be induced-$H$-free, and changing any one adjacency must create an induced $H$. In the strong version the changed pairs may form any nonempty locally finite graph on the vertices of $G$. For a family, every perturbation must create each of its targets. We use countably infinite hosts and finite simple graphs. We restrict the cograph question to graphs having both an edge and a nonedge, so the individual existence theorem of \cite{bgjms} applies.
 
@@ -38,7 +45,12 @@ Now delete any host edge. On an induced copy of a new noncluster target $H$ the 
 
 For the second family use countably many disjoint countably infinite cliques. If the perturbation deletes an edge $xy$, choose a third vertex of its clique outside the changed neighborhoods of $x,y$ to obtain a $P_3$. If it only adds edges, choose an added cross edge $xy$ and a third vertex from the clique of $x$ outside those same changed neighborhoods. This again gives a $P_3$. For every extra clique of the target choose a fresh host component, and select its prescribed number of vertices greedily while avoiding changed neighbors of every previously selected vertex. All the required nonadjacencies and adjacencies are preserved. Both hosts originally avoid all their listed targets. Since each family has members absent from the other, maximality follows from necessity.
 
+\paragraph{Why one edge deletion controls a target.} An induced subgraph that appears for the first time after deleting the edge $uv$ must use both $u$ and $v$. On every other vertex subset the before and after graphs agree. This observation reduces the necessity argument for a common host to the changed pair, even when the host has infinitely many components.
+
 \paragraph{Sources and scope.} The existence of a separate host for each nontrivial target is the main theorem of \cite{bgjms}. Axenovich and Csik\'os \cite{ac} also studied finite simultaneous restrictions, including a family version in which an edit may produce any forbidden target. The present covering number uses the requirement that an edit creates every target assigned to its host. The classification in Theorem 2 concerns families containing $P_3$. Independent proof and priority review is pending.
+
+\paragraph{Formal scope.} Any cover of the balanced complete bipartite graphs K(2\ensuremath{{}^{n}}\ensuremath{{}^{+}}\ensuremath{{}^{1}},2\ensuremath{{}^{n}}\ensuremath{{}^{+}}\ensuremath{{}^{1}}) by single-edit induced-saturated hosts needs an injection from the naturals into its index set. Each target is connected and contains no induced four-vertex path. Even these targets have no single common host. The locally finite perturbation upper bound from the cited individual-existence theorem and the separate characterization of families containing the three-vertex path are outside these declarations. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/CographHosts.lean#L41}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/simultaneous-cograph-saturation/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}
 \bibitem{bgjms} M. Bonamy, C. Groenland, T. Johnston, N. Morrison and A. Scott. \emph{Infinite induced-saturated graphs}. First posted 2025, Canad. J. Math. (2026), \S8. \href{https://doi.org/10.4153/S0008414X26102132}{Published paper}.
 \bibitem{ac} M. Axenovich and M. Csik\'os. \emph{Induced saturation of graphs}. Discrete Math. 342 (2019). \href{https://doi.org/10.1016/j.disc.2019.01.006}{Published paper}.

@@ -2,22 +2,30 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Every positive integer power sequence occurs in permutation packing}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
+\title{Every positive integer power sequence occurs in permutation packing}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ec9a7956ab9c81f0b923f3f51b174dee2ff35762/packing-powers/packing-powers.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}
-{\Large\bfseries Every positive integer power sequence\\[2pt] occurs in permutation packing}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ec9a7956ab9c81f0b923f3f51b174dee2ff35762/packing-powers/packing-powers.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
+\begin{abstract}Every positive integer base occurs for infinitely many patterns with overlap two.\end{abstract}
+
 
 \textbf{The question.}
-Blitvi\'c, Kammoun and Steingr\'imsson give examples of patterns with counts $1,2,4,8,\ldots$ and suggest that every sequence $1,k,k^2,k^3,\ldots$ occurs for infinitely many pattern--overlap pairs. They also describe isolated incomparable pairs in the base-two examples. Theorem 1 proves the existence statement. Theorem 2 explains the base-two structure for arbitrary patterns. [\href{https://arxiv.org/html/2610.29846v1\#S7}{Part I, \S7, item 9}]
+Blitvi\'c, Kammoun and Steingr\'imsson give examples of patterns with counts $1,2,4,8,\ldots$ and suggest that every sequence $1,k,k^2,k^3,\ldots$ occurs for infinitely many pattern--overlap pairs. They also describe isolated incomparable pairs in the base-two examples. Theorem 1 proves the existence statement. Theorem 2 explains the base-two structure for arbitrary patterns. [Part I, \S7, item 9~\cite{ref1}]
 
-For a permutation $p$ of length $K$, fix an overlap $1\le m<K$. A packing of $j$ copies is a permutation on $K+(j-1)(K-m)$ positions in which the windows starting at $1+i(K-m)$, $0\le i<j$, each have the relative order $p$. Extra occurrences are allowed. Let $N(j)$ be the number of such permutations. Each window orders its own positions by rank. A total order extending all these comparisons gives exactly one packing, by assigning the ranks $1,2,\ldots$ in that order. [\href{https://arxiv.org/html/2610.29846v1\#S2.SS1}{Part I, Definition 2.6 and Remark 2.7}]
+For a permutation $p$ of length $K$, fix an overlap $1\le m<K$. A packing of $j$ copies is a permutation on $K+(j-1)(K-m)$ positions in which the windows starting at $1+i(K-m)$, $0\le i<j$, each have the relative order $p$. Extra occurrences are allowed. Let $N(j)$ be the number of such permutations. Each window orders its own positions by rank. A total order extending all these comparisons gives exactly one packing, by assigning the ranks $1,2,\ldots$ in that order. [Part I, Definition 2.6 and Remark 2.7~\cite{ref1}]
 
 \subsection*{Realizing every base}
 \textbf{Theorem 1.}
@@ -56,5 +64,15 @@ If equality holds, restriction to the $U_i$ is a bijection. Any further incompar
 \small
 \textbf{Checks and provenance.} The accompanying \texttt{verify.py} counts orders by tracking the next unused position in each window. It checked 840 instances of the construction. For every pattern through length six with $N(2)=2$ at the specified overlap, it also checked Theorem 2 at $j=2,3,4,5$ using transitive reachability to find incomparable pairs. Of 176 comparisons, 68 attained equality and 108 were strict.
 
-The authors state the existence conjecture informally. The literature search through 18 November 2026 used the paper identifier, named examples and searches for arbitrary-base geometric packing sequences. OpenAlex listed two works citing Part I. I checked both, the authors' companion paper and Nagy's double-factorial construction. I found no prior resolution of item 9 in the sources checked. This note awaits independent review. [\href{https://arxiv.org/abs/2610.29846}{Part I}, \href{https://arxiv.org/abs/2611.12829}{Part II}, \href{https://arxiv.org/abs/2611.06937}{Nagy}]
+The authors state the existence conjecture informally. The literature search through 18 November 2026 used the paper identifier, named examples and searches for arbitrary-base geometric packing sequences. OpenAlex listed two works citing Part I. I checked both, the authors' companion paper and Nagy's double-factorial construction. I found no prior resolution of item 9 in the sources checked. This note awaits independent review. [Part I~\cite{ref1}, Part II~\cite{ref2}, Nagy~\cite{ref3}]
+
+\paragraph{Independent choices at successive joins.} In the constructed chain of windows, each free decision lies strictly between two consecutive forced markers. No later marker can move across an earlier free decision. Recording the choice in each gap and then filling the gaps in order gives inverse maps between the packings and the Cartesian product of the local choices.
+
+\paragraph{Formal scope.} For every k \ensuremath{\ge} 1 and K \ensuremath{\ge} k+4, the construction gives an overlap-two pattern of length K. With n+1 windows its packings are in bijection with the integers below k\ensuremath{{}^{n}}. Theorem 1 is complete. The separate classification when two windows have exactly two packings remains. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PackingPowers.lean#L366}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/packing-powers/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity: Part I: Patterns and Posets}. 2026. \href{https://arxiv.org/html/2610.29846v1\#S7}{arXiv:2610.29846v1}, \href{https://arxiv.org/html/2610.29846v1\#S2.SS1}{arXiv:2610.29846v1}, \href{https://arxiv.org/abs/2610.29846}{arXiv:2610.29846}.
+\bibitem{ref2} Natasha Blitvić, Mohammed Slim Kammoun and Einar Steingrímsson. \emph{Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences}. 2026. \href{https://arxiv.org/abs/2611.12829}{arXiv:2611.12829}.
+\bibitem{ref3} Zoltán Nagy. \emph{A uniform double-factorial construction for consecutive-pattern packings}. 2026. \href{https://arxiv.org/abs/2611.06937}{arXiv:2611.06937}.
+\end{thebibliography}
 \end{document}

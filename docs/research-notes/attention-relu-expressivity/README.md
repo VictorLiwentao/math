@@ -4,7 +4,7 @@ Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
 
 Can a graph transformer count cycles if it sees both shortest paths and electrical resistance? Can finitely many Gaussian moments distinguish every pair of functions in a fixed ReLU architecture? The first two manuscripts answer these questions for all finite graph patterns and all network weights, respectively.
 
-Six catalogue drafts give proposed answers to specific questions in the cited papers. Four companion notes prove results under additional hypotheses from broader research programs. Scores estimate the significance of each stated result if correct and new, on a scale with 3D Navier–Stokes and the Riemann hypothesis at 100. The literature comparisons are provisional. Independent proof review and Lean formalization are pending for all ten.
+Six catalogue drafts give proposed answers to specific questions in the cited papers. Four companion notes prove results under additional hypotheses from broader research programs. Scores estimate the significance of each stated result if correct and new, on a scale with 3D Navier–Stokes and the Riemann hypothesis at 100. The literature comparisons are provisional. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 5 and a supporting result for 2 of the 7 catalogue papers linked here.
 
 ## Catalogue drafts
 

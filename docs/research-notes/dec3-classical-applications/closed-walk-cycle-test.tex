@@ -1,12 +1,22 @@
 \documentclass[11pt]{article}
-\usepackage[left=0.97in,right=0.97in,top=0.76in,bottom=0.78in]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}\usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
 \newtheorem{theorem}{Theorem}
 \title{A finite test for the closed-walk sums of a Hermitian matrix}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/eb5fc827d3c096f23900983cc23054808efbe24b/docs/research-notes/dec3-classical-applications/closed-walk-cycle-test.pdf}{December 3, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={A finite test for the closed-walk sums of a Hermitian matrix},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Nonnegativity of all closed-walk sums at all occupation vectors reduces to one squarefree cycle-sum test for each nonempty vertex subset. The finite criterion is a specialization of Bernardoff's earlier multiaffine theorem.\end{abstract}
+
 Sra's Problem 6.2 \cite{sra} asks which complex Hermitian positive semidefinite matrices have nonnegative closed-walk sums at every occupation vector. The answer uses just the simple cycles. It is a determinantal specialization of Bernardoff's earlier criterion for multiaffine polynomials \cite{bern}. We include a direct matrix proof to make the test usable without computing a power series.
 \begin{theorem}
 For each nonempty subset $S$ of the index set of a Hermitian matrix $K$, form
@@ -24,7 +34,13 @@ For sufficiency use the signed expansion of a determinant into disjoint cycles. 
 We show by induction on $|V|$ that $D_{V\setminus\{i\}}/D_V$ has nonnegative formal coefficients. In the identity above, divide by $D_{V\setminus\{i\}}$. Each ratio $D_{V\setminus S}/D_{V\setminus\{i\}}$ factors into one-vertex deletion ratios on smaller sets, and so has nonnegative coefficients by induction. Thus $D_V/D_{V\setminus\{i\}}=1-H$ with $H$ coefficientwise nonnegative and with zero constant term. The reciprocal is $\sum_{k\ge0}H^k$, as required, including the singleton base case. Telescoping along deletions now expresses $-\log D_V$ as a sum of terms $-\log(1-H)=\sum_{k\ge1}H^k/k$. All coefficients are nonnegative.
 
 There are $2^{|V|}-1$ tests, independent of walk lengths. The test aggregates cycles with the same vertex set; it does not impose a separate sign on the real part of every individual cycle. Equivalently, each $c_S$ is the squarefree coefficient of the log reciprocal of a real multiaffine polynomial. Bernardoff's Theorem 2 gives this same finite criterion in its general polynomial form, predating the 2026 question.
+
+\paragraph{Why the logarithm has no convergence hypothesis.} The determinant polynomial has constant term one. Its logarithm, and the reciprocals of its principal restrictions, exist in the ring of formal power series. Every coefficient of bounded total degree uses only finitely many terms of the logarithmic expansion. The coefficient test consequently needs no numerical spectral-radius assumption on the matrix.
+
+
+
 \begin{thebibliography}{2}
 \bibitem{sra} S. Sra, \emph{The Macdonald $(q,t)$-permanent II: Probability laws and their regions of validity}, Problem 6.2 and Theorem 5.4, \href{https://suvrit.github.io/papers/macperm2/}{author's version}, October 29, 2026.
 \bibitem{bern} P. Bernardoff, \emph{Which negative multinomial distributions are infinitely divisible?}, Bernoulli 9 (2003), 877--893, Theorem 2. \href{https://doi.org/10.3150/bj/1066418882}{doi:10.3150/bj/1066418882}.
-\end{thebibliography}\end{document}
+\end{thebibliography}
+\end{document}

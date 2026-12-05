@@ -12,10 +12,18 @@
 \title{Pendant vertices and the parity of distances}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/pendant-distance-parity/pendant-distance-parity.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}432b proved. Equality on a bipartite graph holds exactly when the number of supports equals the size of its smaller color class.\end{abstract}
+
 In December 2010 Ermelinda DeLaViña's Graffiti.pc proposed bound 432b for the minimum size \(i(G)\) of a maximal independent set. For a connected simple graph of order \(n>3\), let \(P\) be the leaves and \(S=N(P)\) their support vertices. Write \(e(v),o(v)\) for the counts of vertices at even and odd distance from \(v\), including \(v\) at distance zero. With \(B=1\) when \(G\) is bipartite and \(B=0\) otherwise, the statement is
 \[i(G)\le n-|S|+B\min_v(e(v)-o(v)).\]
-\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Original catalogue} · \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Source statement 432b and date}
+Original catalogue~\cite{ref1} · Source statement 432b and date~\cite{ref2}
 
 \subsection{Proof and equality}\label{proof-and-equality}
 
@@ -29,8 +37,19 @@ This proves the conjecture and shows that equality in its bipartite case holds e
 
 \subsection{Verification and priority}\label{verification-and-priority}
 
-The verifier enumerates connected labeled graphs of orders four through six, computes shortest-path parity counts and independent domination directly, and checks the equality criterion. The proof uses only the bipartition and a matching of leaf edges. These observations are elementary. The source lists the entry as open, and searches by number and statement in the literature, the DeepMind issue and pull-request lists, and public Graffiti logs located no earlier treatment of the exact conjecture. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/PendantParity.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+The verifier enumerates connected labeled graphs of orders four through six, computes shortest-path parity counts and independent domination directly, and checks the equality criterion. The proof uses only the bipartition and a matching of leaf edges. These observations are elementary. The source lists the entry as open, and searches by number and statement in the literature, the DeepMind issue and pull-request lists, and public Graffiti logs located no earlier treatment of the exact conjecture. Independent mathematical review and priority confirmation are pending.
 
-The public logs used in the priority check include the \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Graffiti verification archive}, the \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{archived conjecture worklog}, and \href{https://github.com/google-deepmind/formal-conjectures/issues}{DeepMind's Formal Conjectures issues}.
+The public logs used in the priority check include the Graffiti verification archive~\cite{ref3}, the archived conjecture worklog~\cite{ref4}, and DeepMind's Formal Conjectures issues~\cite{ref5}.
 
+\paragraph{Why choosing one leaf per support is injective.} A leaf has a unique neighbor and hence cannot be selected by two distinct support vertices. In a bipartite graph the leaf and its support lie in opposite parts. The resulting disjoint pairs therefore account for one vertex in each part per support, precisely the count used in the parity bound.
+
+\paragraph{Formal scope.} Graffiti.pc 432b holds for every finite connected simple graph of order greater than three. In the bipartite case equality holds exactly when the number of support vertices equals the size of the smaller color class. The named examples of stars and coronas are not separately packaged. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PendantParity.lean#L176}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/pendant-distance-parity/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Ermelinda DeLaViña. \emph{Graffiti.pc conjectures}. Written on the Wall II, University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Source}.
+\bibitem{ref2} Ermelinda DeLaViña. \emph{Written on the Wall II: conjecture data}. University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Source}.
+\bibitem{ref3} Graffiti verification archive. \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Source}.
+\bibitem{ref4} archived conjecture worklog. \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{Repository}.
+\bibitem{ref5} DeepMind's Formal Conjectures issues. \href{https://github.com/google-deepmind/formal-conjectures/issues}{Repository}.
+\end{thebibliography}
 \end{document}

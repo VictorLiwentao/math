@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdftitle={Local regularizers can fail at PAC learning},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
@@ -11,6 +11,13 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/36fbe49f8c9b6ed93f5d34e59816d88b87d6aa75/results/learning-theory/affine-local-regularization/affine-local-regularization.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -77,10 +84,14 @@ The row target specifies its mask and one endpoint. Given $x,c,c'$, the endpoint
 
 In row $j$ the next hypothesis in cyclic order agrees at every training point and gives a different label at $x$. On $L_0$ both masks are zero and the adjacent pair shares its left endpoint. On $L_1$ both are one and the adjacent pair shares its right endpoint. At $x$ the masks disagree. Correctness therefore requires $h_j$ to precede $h_{j+1}$ by uniqueness of the correct consistent hypothesis. Four strict inequalities cannot hold cyclically in a single total order at $(m,x)$. The same contradiction holds conditional on any independent choice of this order. The mean conditional error across rows is at least $1/4$. Removing the condition $E$ gives mean i.i.d. error at least $p_m/4$. Some fixed target and side attain at least this value, averaging also over any ranking randomness. Uniform PAC learning would make worst-case expected risk tend to zero, which proves Theorem~\ref{thm}.
 
+\paragraph{The order of the probabilistic choices.} Condition on the regularizer's random ordering before averaging the i.i.d. sample and the independent test point. A lower bound uniform over deterministic orders persists under this independent mixture. Allowing the ordering to depend on the realized training labels would invalidate that conditioning argument.
+
 \section{Scope and prior work}
 Jafar, Asilis and Dughmi \cite{trans} prove the transductive separation using arbitrary balanced masks and four cyclic comparisons. They explicitly leave the PAC case open. Hou subsequently resolved the consistent-ranking PAC question by a tournament construction \cite{hou}. Here a random affine basis has constant probability under i.i.d. sampling, and it identifies the unique correct compatible hypothesis across the entire finite block. The construction gives an alternative proof using a different class from the specific examples proposed in \cite{open,trans}.
 
 The companion COLT research article \cite{long} also studies minimizing the sum of empirical loss and a test- and sample-size-dependent penalty. If the penalty range is strictly less than $1/m$ at sample size $m$, its minimizers are consistent on realizable samples and the lower bound applies. With unrestricted additive penalties, an inconsistent hypothesis may attain the minimum and predict the correct label. The cyclic uniqueness argument here only establishes the stated consistent-ranking theorem.
+
+
 
 \begin{thebibliography}{9}
 \bibitem{hou} E. Hou. \href{https://arxiv.org/abs/2607.23449}{Local Regularization Does Not Characterize Multiclass PAC Learnability}. arXiv:2607.23449, July 26, 2026.

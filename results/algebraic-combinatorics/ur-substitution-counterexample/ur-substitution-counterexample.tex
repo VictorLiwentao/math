@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
 \newtheorem{theorem}{Theorem}
@@ -15,9 +15,19 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/ur-substitution-counterexample/ur-substitution-counterexample.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-Write $C_r$ for the $r$-element chain, $A_r$ for the $r$-element antichain, $+$ for disjoint union, and $\oplus$ for ordinal sum from bottom to top. The order polynomial $\Omega_P(m)$ counts weakly increasing maps to $[m]$. Substitution at $x$ replaces $x$ by a poset, retaining its outside comparisons for every new element. Browning, Hopkins and Kelley first stated this in \href{https://sites.math.washington.edu/~reu/papers/2016/thomas/Doppelganger\%20Paper.pdf}{Conjecture 48 (June 2016)}. Their \href{https://arxiv.org/abs/1710.10407}{2017 preprint, Conjecture 4.11} (\href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2018/80-Browning-Hopkins-Kelley.pdf}{FPSAC 2018, Conjecture 4.7}) proposes that equality before and after deletion is sufficient for the substitution property.
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Point deletion does not determine poset substitution},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Two posets agree before and after point deletion. Substituting two incomparable points gives 138 order-preserving maps to three colors on one side and 140 on the other.\end{abstract}
+
+
+Write $C_r$ for the $r$-element chain, $A_r$ for the $r$-element antichain, $+$ for disjoint union, and $\oplus$ for ordinal sum from bottom to top. The order polynomial $\Omega_P(m)$ counts weakly increasing maps to $[m]$. Substitution at $x$ replaces $x$ by a poset, retaining its outside comparisons for every new element. Browning, Hopkins and Kelley first stated this in Conjecture 48 (June 2016)~\cite{ref1}. Their 2017 preprint, Conjecture 4.11~\cite{ref2} (FPSAC 2018, Conjecture 4.7~\cite{ref3}) proposes that equality before and after deletion is sufficient for the substitution property.
 
 Take $P=(A_2\oplus C_2)+C_1$ and mark one member of $A_2$. Take $Q=C_3+C_2$ and mark the bottom element of $C_2$. Both deletions are $C_3+C_1$. Summing over the lower of the two top-chain values gives
 \[
@@ -32,4 +42,15 @@ Replace each mark by $A_2$. The results are $(A_3\oplus C_2)+C_1$ and $C_3+(A_2\
 \]
 At $m=3$ these are $3(3+16+27)=138$ and $10(1+4+9)=140$. This refutes sufficiency even for isomorphic deletions and the same replacement on both sides. Adjoin one or more common top elements by ordinal sum to get arbitrarily large connected examples. Adding one top sends $f(m)$ to $\sum_{i=1}^m f(i)$, an injective operation by first differences. This commutes with deletion and substitution of the original point.
 
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Why a common top preserves the discrepancy.} Let $Tf(m)=\sum_{i=1}^m f(i)$ and set $Tf(0)=0$. If the two substituted posets had equal order polynomials after adjoining $r$ top elements, applying the backward difference $r$ times would recover equal original polynomials. The evaluations at $m=3$ exclude this for every $r$, even if their first disagreement moves to a different argument.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} The marked five-element posets have equal numbers of weak maps into every finite chain, and have the same deletion core. Replacing each mark by a two-element antichain gives respectively 138 and 140 weak maps into a three-element chain. The arbitrary-size connected extension by common top vertices is separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/URSubstitutionOrder.lean#L76}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/ur-substitution-counterexample/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Thomas Browning, Max Hopkins and Zander Kelley. \emph{Building and Classifying Doppelgangers of Unlabeled Posets}. University of Washington REU manuscript (2016). \href{https://sites.math.washington.edu/~reu/papers/2016/thomas/Doppelganger\%20Paper.pdf}{Source}.
+\bibitem{ref2} Thomas Browning, Max Hopkins and Zander Kelley. \emph{Doppelgangers: the Ur-Operation and Posets of Bounded Height}. 2017. \href{https://arxiv.org/abs/1710.10407}{arXiv:1710.10407}.
+\bibitem{ref3} Thomas Browning, Max Hopkins and Zander Kelley. \emph{Doppelgangers: the Ur-Operation and Posets of Bounded Height (extended abstract)}. Séminaire Lotharingien de Combinatoire 80B (2018), Art. 80. \href{https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2018/80-Browning-Hopkins-Kelley.pdf}{Source}.
+\end{thebibliography}
+\end{document}

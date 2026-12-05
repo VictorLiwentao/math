@@ -12,6 +12,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/25a8665409838735700ecedf76fc98c7b5d2f142/results/learning-theory/uniform-list-generation/uniform-list-generation.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,6 +74,10 @@ Fix $1\le s\le r$. The optimal worst-target probability of succeeding at every r
 After the first word there are $a\le r$ candidates. Choose $\min(s,a)$ of them uniformly without replacement, retain that choice, and output one fresh private word per chosen candidate in each round. A fixed target is covered for the whole stream with probability at least $s/r$.
 For the upper bound take a monochromatic prefix of Theorem~\ref{sep} longer than the part's threshold. Whatever randomization is used, each realized list hits at most $s$ of the $r$ disjoint remainders. Summing success probabilities over the $r$ targets gives at most $s$ at that round. Take a target attaining the minimum and extend the prefix to any enumeration of it. The same bound holds for success at all required rounds. Choosing arbitrarily large blocks covers every finite choice of thresholds.
 \end{proof}
+
+\paragraph{Why a hitting list suffices.} A list of fresh words hitting every target consistent with the observed sample in particular hits the actual target. Conversely, if the list misses a consistent target, the same observed prefix can be continued inside that target. The distinction concerns the whole list; its individual entries need not all be valid for every surviving language.
+
+\paragraph{Formal scope.} listThresholdCriterion characterizes every admissible threshold for every positive list length, including threshold zero. twoGuessSeparation proves that two guesses can succeed from the first observation while a single part of every finite colouring has arbitrarily large exhausted intersections. Exact threshold theorem complete. The separation uses the two-guess block construction on its countable word alphabet. Unary encoding, general list-size separation and randomized utility remain. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/GenerationThreshold.lean#L162}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/comparator.json}{Compared statements}.
 
 \begin{thebibliography}{9}
 \bibitem{cpt} M. Charikar, C. Pabbaraju and A. Tewari.

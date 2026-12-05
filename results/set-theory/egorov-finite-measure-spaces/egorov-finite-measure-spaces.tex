@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
-\usepackage[margin=.9in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage[colorlinks=true,urlcolor=blue!60!black]{hyperref}
 \setlength{\parindent}{0pt}
@@ -13,9 +13,15 @@
 \title{Egorov ideals on arbitrary finite measure spaces}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Egorov ideals on arbitrary finite measure spaces}}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
-Kwela's Theorem 3.4 eliminates the error parameter from the Egorov test on the Lebesgue unit interval. The paragraph preceding that theorem and Remark 6.10 ask about the corresponding test and Fubini-sum theorem for all finite measure spaces in the sense of Kadets and Leonov. Both extend. \href{https://arxiv.org/abs/2312.00205}{Kwela, first posted 2023, Theorems 3.4 and 6.11} · \href{https://doi.org/10.1016/j.topol.2024.109112}{2024 journal article} · \href{https://jmag.ilt.kharkiv.ua/index.php/jmag/article/view/jm03-0196e}{Kadets and Leonov, 2007}
+\begin{abstract}For Egorov ideals tested on arbitrary finite measures, one fixed exceptional fraction suffices. Fubini sums with analytic row ideals obey the same criterion as on the unit interval.\end{abstract}
+
+Kwela's Theorem 3.4 eliminates the error parameter from the Egorov test on the Lebesgue unit interval. The paragraph preceding that theorem and Remark 6.10 ask about the corresponding test and Fubini-sum theorem for all finite measure spaces in the sense of Kadets and Leonov. Both extend. Kwela, first posted 2023, Theorems 3.4 and 6.11~\cite{ref1} · 2024 journal article~\cite{ref2} · Kadets and Leonov, 2007~\cite{ref3}
 
 \textbf{The incidence test.} Let \(I\) be an ideal on \(\omega\) containing the finite sets. For measurable sets \(E_j\) on a probability space let \(a(x)=\{j:x\in E_j\}\). The universal Egorov property for \(I\) says that on every probability space, whenever \(a(x)\in I\) at each point, for every \(\epsilon>0\) there is \(C\in I\) with \[\mu\{x:a(x)\subseteq C\}>1-\epsilon.\] The event in braces is measurable for each fixed \(C\). Finite measures reduce to probabilities by normalization, with a zero measure trivial. This is the set version of the Kadets--Leonov criterion. Indeed apply the function version to the indicators. Conversely apply the incidence test at the countably many thresholds \(1/k\) to \(|f_j-f|\), then intersect the good sets using exceptional measures summing to less than \(\epsilon\). This gives ideal-uniform convergence on that intersection.
 
@@ -29,5 +35,15 @@ For sufficiency take an arbitrary pointwise \(S\)-small array \(a_i(x)\), and le
 
 \textbf{Comparison of the two definitions.} For every universally measurable ideal, testing the Lebesgue unit interval is sufficient. Given a pointwise ideal-valued incidence map on an arbitrary probability space, its law \(\nu\) on Cantor space gives measure one to a Borel subset of \(I\). Indeed every Borel subset of \(I^c\) has zero measure, and \(I^c\) is measurable in the completion of \(\nu\). Realize \(\nu\) as the law of a measurable map from the Lebesgue interval and replace values off that Borel subset by the empty set on a null event. A fixed \(C\in I\) covering this map with probability \(>1-\epsilon\) satisfies \(\nu(\{A:A\subseteq C\})>1-\epsilon\). The original map is therefore covered with the same probability. The reverse implication is immediate. In particular this comparison covers all analytic row ideals above, while the Fubini-sum theorem permits an arbitrary outer ideal.
 
+\paragraph{Normalizing a residual set.} When a positive-measure residual measurable set remains, restricting its measure and dividing by its mass gives another probability space. A fixed-fraction removal there removes the same fraction of the current residual mass in the original space. Iterating $j$ times gives a geometric bound on what remains; a residual of mass zero needs no normalization.
+
 \textbf{Priority.} Kwela proved the interval versions and noted that part of the sufficient direction already passes to arbitrary measures for Borel rows. The universal fixed-fraction argument and the product-space coupling address the two stated scope questions. Provisional significance \textbf{47/100} if correct and new. Independent proof and priority review are pending.
+
+\paragraph{Formal scope.} For ideal-valued measurable incidence maps, a uniform bound covering at least one fixed positive fraction on every probability space is equivalent to arbitrarily small exceptional measure. The theorem allows every fraction strictly between zero and one and gives absolute-error bounds on every finite measure space. The Fubini-sum classification, the comparison with Lebesgue interval tests, and the separate translation from incidence maps to convergence of real functions are outside these targets. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/EgorovFraction.lean#L69}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/egorov-finite-measure-spaces/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Adam Kwela. \emph{Egorov ideals}. 2023. \href{https://arxiv.org/abs/2312.00205}{arXiv:2312.00205}. \emph{Topology and its Applications} 358 (2024), 109112; \href{https://doi.org/10.1016/j.topol.2024.109112}{published version}.
+\bibitem{ref2} Adam Kwela. \emph{Egorov ideals}. Topology and its Applications 358 (2024), 109112. \href{https://doi.org/10.1016/j.topol.2024.109112}{DOI}.
+\bibitem{ref3} Vladimir Kadets and Alexander Leonov. \emph{Dominated Convergence and Egorov Theorems for Filter Convergence}. Journal of Mathematical Physics, Analysis, Geometry 3 (2007). \href{https://jmag.ilt.kharkiv.ua/index.php/jmag/article/view/jm03-0196e}{Source}.
+\end{thebibliography}
 \end{document}

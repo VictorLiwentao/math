@@ -11,10 +11,17 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/two-observation-report-encoding/two-observation-report-encoding.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={The unrestricted multi-observation elicitation frontier collapses at two draws},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
 \begin{abstract}Under the unrestricted definition of multi-observation identification, one real report and two independent draws suffice for every property on a finite alphabet. The identification function is bounded and Borel. We determine the unrestricted frontier for the power norms and explain why the smooth formulation poses a different problem.\end{abstract}
 
-\paragraph{Question and convention.} \href{https://proceedings.mlr.press/v65/casalaina-martin17a.html}{Casalaina-Martin, Frongillo, Morgan and Waggoner, COLT 2017}, Definitions 4, 5 and 9 and Section 5.2. The authors ask for the $k$-norm frontier. Definition 5 requires an identifiable intermediate without continuity of its labels. Definition 9 separately requires smoothness of the intermediate and the link. The distinction matters whenever at least two draws are available. Encoding distributions into one real number without regularity is classical; the step to check here is \emph{scalar identification} of that encoding under Definition 4.
+\paragraph{Question and convention.} Casalaina-Martin, Frongillo, Morgan and Waggoner, COLT 2017~\cite{ref1}, Definitions 4, 5 and 9 and Section 5.2. The authors ask for the $k$-norm frontier. Definition 5 requires an identifiable intermediate without continuity of its labels. Definition 9 separately requires smoothness of the intermediate and the link. The distinction matters whenever at least two draws are available. Encoding distributions into one real number without regularity is classical; the step to check here is \emph{scalar identification} of that encoding under Definition 4.
 \begin{theorem}On an alphabet of size $n\ge3$, the unrestricted frontier of every power norm $\|p\|_k$ with integer $k\ge2$ is exactly $\{(n-1,1),(1,2)\}$. More generally every property has the unrestricted upper bound $(1,2)$.\end{theorem}
 \begin{proof}
 Choose a Borel bijection $e$ of the probability simplex onto a Borel subset of the real line with Borel inverse. For example, encode each $p_i/2$ by its binary expansion that is not eventually one, interleave the finitely many bit streams, and use the resulting bits as ternary digits $0,2$. The latter coding is injective on binary streams, including endpoints, and digits are recovered measurably. The image is Borel by the countable digit conditions and the simplex equation.
@@ -27,5 +34,14 @@ Its expectation at $p\otimes p$ is $\|p-q\|_2^2$, zero exactly when $r=e(p)$. Th
 For one draw and $d<n-1$, the $d$ expected identification coordinates at a fixed truthful report through an interior $p$ define an affine flat of dimension at least $n-1-d>0$ in simplex coordinates. A neighborhood along a line through $p$ in that flat would share its report and hence its norm. But the function $\sum_i p_i^k$ is strictly convex in the open simplex, so it cannot be constant on a segment. Reporting the $n-1$ free probabilities is both elicitable (quadratic loss) and identifiable (coordinate differences). This proves the sharp one-draw bound and the frontier, since a nonconstant property cannot use zero reports and additional draws or coordinates can be ignored.
 \end{proof}
 \paragraph{What the frontier measures.} For $k>2$ the unrestricted conclusion differs from the endpoint $(1,k)$ stated in Corollary 16 of the proceedings. Its cited degree obstruction passes through a smooth assertion (Corollary 10). The coding above is discontinuous, with an identification polynomial having an isolated real zero of high codimension despite being a single equation. It does not contradict a bound requiring smooth intermediate and link, or give a statistical or computational shortcut for estimating norms. The general smooth frontier in several report dimensions remains a separate question.
+
+\paragraph{Why a second independent observation matters.} For candidate probability vector $q$ and independent draws $Y_1,Y_2$ from $p$, the expected inner product of the two residuals $e_{Y_1}-q$ and $e_{Y_2}-q$ equals $\|p-q\|_2^2$. It vanishes exactly at $q=p$, including at boundary distributions. Shared or repeated use of a single draw would introduce a variance term and would give a different identifying equation.
+
 \paragraph{Status.} Independent mathematical and priority review is pending.
+
+\paragraph{Formal scope.} A bounded Borel scalar score on two independent draws strictly identifies and elicits one real code for the whole finite probability simplex. For every integer k \ensuremath{\ge} 2 and n \ensuremath{\ge} 3 letters the unrestricted power-norm frontier has endpoints (1,2) and (n-1,1). The smooth-intermediate frontier is a separate question in the source manuscript. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/FiniteAlphabetReports.lean#L69}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/two-observation-report-encoding/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner. \emph{Multi-Observation Elicitation}. Conference on Learning Theory (2017), 449--464. \href{https://proceedings.mlr.press/v65/casalaina-martin17a.html}{Proceedings}.
+\end{thebibliography}
 \end{document}

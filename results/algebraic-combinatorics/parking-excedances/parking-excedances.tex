@@ -2,17 +2,26 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The excedance polynomials of parking functions are not always real-rooted}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
-\begin{document}
-\begin{center}{\Large\bfseries The excedance polynomials of parking functions\\ are not always real-rooted}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f5bcb6167a737e6a70c1965b3635db963adc792c/parking-excedances/parking-excedances.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\title{The excedance polynomials of parking functions are not always real-rooted}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f5bcb6167a737e6a70c1965b3635db963adc792c/parking-excedances/parking-excedances.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
-For a word $w\in[n]^n$, put $\mathrm{exc}(w)=|\{i:w_i>i\}|$. It is a parking function if its sorted entries satisfy $b_i\le i$ for every $i$. Alexandersson conjectured that $P_n(t)=\sum_{w\in\mathrm{PF}_n}t^{\mathrm{exc}(w)}$ is real-rooted for every $n$ and that consecutive polynomials interlace. We disprove the universal conjecture by an exact violation of the Laguerre inequality and give a counting formula for $P_n$ at arbitrary $n$. [\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Alexandersson, Words, parking functions and Catalan words}]
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}An exact integer inequality certifies a nonreal root at size 17, settling the all-sizes conjecture. The coefficient formula applies at every size.\end{abstract}
+
+
+For a word $w\in[n]^n$, put $\mathrm{exc}(w)=|\{i:w_i>i\}|$. It is a parking function if its sorted entries satisfy $b_i\le i$ for every $i$. Alexandersson conjectured that $P_n(t)=\sum_{w\in\mathrm{PF}_n}t^{\mathrm{exc}(w)}$ is real-rooted for every $n$ and that consecutive polynomials interlace. We disprove the universal conjecture by an exact violation of the Laguerre inequality and give a counting formula for $P_n$ at arbitrary $n$. [Alexandersson, Words, parking functions and Catalan words~\cite{ref1}]
 
 \textbf{Theorem.} $P_{17}$ has a nonreal conjugate pair of zeros.
 
@@ -65,5 +74,17 @@ The sum runs over sorted parking words. For an efficient evaluation of $f_n(x)$ 
 At step $v$ discard $h'>n-v$. Multiplying and summing these transitions evaluates (2); its coefficient of $t^k$ uses only $f_n(0),\ldots,f_n(k)$. This recovers the same three scaled integers independently of (1).
 
 \small
+
+\paragraph{An exact test for failure of real-rootedness.} For $P(x)\ne0$ and all roots $r_i$ real, $(P')^2-PP''=P^2\sum_i(x-r_i)^{-2}\ge0$, with roots counted with multiplicity. By continuity this inequality holds at real roots as well. A negative integer evaluation of the cleared expression consequently certifies a nonreal root without numerical root finding.
+
 \textbf{Verification and status.} Running \texttt{python3 verify.py} from the note's directory checks both recurrences against each other and proves the displayed integer inequality using the Python standard library. No numerical root approximation enters the certificate. A search through 18 November 2026 found the conjecture still listed with evidence through $n=12$ and no earlier disproof. The note awaits independent review.
+
+\paragraph{Source editions.} Per Alexandersson~\cite{ref2}.
+
+\paragraph{Formal scope.} The size-17 excedance polynomial obtained by summing over actual parking words has a nonreal zero and its complex conjugate is also a zero. The separate general Ferrers-board generating-function identity in the manuscript is outside this proof. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/ParkingNonreal.lean#L14}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/parking-excedances/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Per Alexandersson. \emph{Real-rooted polynomials: open problems}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Source}.
+\bibitem{ref2} Per Alexandersson. \emph{Real-rooted polynomials: open problems}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjParkingExcedances}{Source}.
+\end{thebibliography}
 \end{document}

@@ -25,9 +25,15 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/effective-contrastive-witnesses/effective-contrastive-witnesses.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
-Li, Han, Jiang and Gao ask when finite robust tell-tales can be computed from membership or consistency queries. Fix a known finite corruption budget k and write q=2k+1. Work on the natural numbers with a uniformly decidable indexed family of proper nontrivial supports satisfying the two abstract identifiability conditions of their Theorem 5.2. In particular incomparable supports cover the domain. A tell-tale for g is a finite subset of g of which every strict subtarget misses at least q points. \href{https://arxiv.org/abs/2605.06211v2}{Original question (v) and Appendix D.5, 2026}
+\begin{abstract}The halting oracle suffices to return completed robust tell-tales and can be necessary even with decidable finite-sample consistency.\end{abstract}
+
+Li, Han, Jiang and Gao ask when finite robust tell-tales can be computed from membership or consistency queries. Fix a known finite corruption budget k and write q=2k+1. Work on the natural numbers with a uniformly decidable indexed family of proper nontrivial supports satisfying the two abstract identifiability conditions of their Theorem 5.2. In particular incomparable supports cover the domain. A tell-tale for g is a finite subset of g of which every strict subtarget misses at least q points. Original question (v) and Appendix D.5, 2026~\cite{ref1}
 
 \textbf{Criterion.} Let \(C_{g}\) be g minus the union of all strict subtargets. A finite T contained in g is a tell-tale exactly when it contains q points of \(C_{g}\), if g has a strict subtarget. If there is no subtarget, every finite T works. For uniform computability including minimal g, define b(g) to be the least n such that g intersect {[}0,n{]} is a tell-tale. A selector returning a \emph{completed finite set} is computable relative to an oracle A precisely when b has an A-computable upper bound. The halting oracle always suffices; there is a single uniformly decidable family where every selector computes the halting set, even with access to finite-sample consistency.
 
@@ -37,6 +43,13 @@ Li, Han, Jiang and Gao ask when finite robust tell-tales can be computed from me
 
 Full realizability of a finite labeled sample is decidable. Check the all-positive trace supplied by a column absent from the sample, the \(g_{e}\) traces for its finitely many columns, and each \(f_{e}\) that differs from \(g_{e}\) on the sample. Such a difference requires some sampled point in B(e,t), so the only relevant t's are coded on the sample and simulation through those times decides. Existential finite crossing constraints are decidable by enumerating the finitely many labelings on their endpoints. From any completed tell-tale for \(g_{e}\), simulate e through the maximum t named by any of its column-e block points (use zero if none). A later halt would require a whole later block in that tell-tale, an impossibility. This decides halting and proves sharpness. The result concerns producing a finite answer and halting, a stronger output requirement than enumerating a finite set without signaling completion.
 
+\paragraph{Why an upper bound gives a finished finite witness.} The tell-tale property is monotone under enlarging a finite sample inside the target. If an oracle supplies $B\ge b(g)$, output the entire initial segment $g\cap[0,B]$. Membership is decidable, so this procedure returns a finite list and signals completion. It never needs to recognize the least successful bound.
+
 \textbf{Status.} The finite tell-tale notion is classical. The sharp lower bound here keeps both ordinary point membership and finite joint consistency decidable under the contrastive pairwise cover requirement. Independent proof and priority review are pending.
 
+\paragraph{Formal scope.} For each finite corruption budget there exists a uniformly decidable injective family of proper supports with infinite pairwise intersections and pairwise cover for incomparable languages. All targets have robust tell-tales and finite labeled-sample consistency is primitive recursive, yet every oracle computing completed tell-tales computes the universal halting set. No clause of the draft's tell-tale criterion or claimed sharp oracle separation remains outside these targets. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/TelltaleSharp.lean#L135}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/effective-contrastive-witnesses-sharp/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao. \emph{Contrastive Identification and Generation in the Limit}. 2026. \href{https://arxiv.org/abs/2605.06211v2}{arXiv:2605.06211v2}.
+\end{thebibliography}
 \end{document}

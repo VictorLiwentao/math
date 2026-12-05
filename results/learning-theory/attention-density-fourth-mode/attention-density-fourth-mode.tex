@@ -14,8 +14,12 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/attention-density-fourth-mode/attention-density-fourth-mode.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
-\begin{center}{\Large\bfseries A fourth Fourier mode rules out a proposed attention equilibrium density}\\[3pt]Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/attention-density-fourth-mode/attention-density-fourth-mode.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\maketitle
 \begin{abstract}
 For small nonzero anisotropy the proposed family cannot match the equilibrium to second order. An exact fourth-harmonic obstruction rules out every choice of its scalar parameter.
 \end{abstract}
@@ -33,10 +37,19 @@ On that curve the $\cos4\theta$ coefficient is
 Indeed the $h^2/2$ term uses $\cos^2(2\phi)$, the $h\epsilon$ term uses $\sin\phi\cos 2\phi=(\sin3\phi-\sin\phi)/2$, and the $\epsilon^2/2$ term uses $\sin^2\phi=(1-\cos2\phi)/2$. The unspecified second-order term in $h$ has frequency two only. Multiplying the displayed coefficient of $\epsilon^2$ by $16I_2^2$ gives $J=I_4I_1^2-2I_1I_2I_3+I_2^3$. Exact rational interval arithmetic gives $-26/10^6<J<-25/10^6$. For each $I_j$ sum $u_{j,k}=2^{-2k-j}/(k!(k+j)!)$ from $k=0$ to $7$ for a lower bound and add $2u_{j,8}$ for an upper bound, since successive tail ratios are below $1/2$. Substitute these endpoints using the signs of the three terms.
 As $\epsilon\to0$, compactness and uniform convergence of kernels imply every limiting minimizer is the uniform measure, the unique minimum at zero since all nonconstant Fourier multipliers are positive. The ansatz can converge weakly to uniform only when $h\to0$: its expectation of $\cos2\phi$ has strictly positive derivative (the variance) and vanishes at zero. Any $o(\epsilon^2)$ approximation would likewise give uniformly $o(\epsilon^2)$ potential error since the kernels are bounded and the normalization factor tends to one. Its second coefficient forces $h$ within $o(\epsilon^2)$ of the implicit curve by the nonzero derivative. Its fourth coefficient now contradicts the strict bound on $J$. This tests second-order accuracy; the numerical observation that the formula is a useful fit is compatible with the theorem.
 
+\paragraph{Matching a harmonic fixes the free parameter.} A nonzero derivative of the second-harmonic coefficient with respect to the ansatz parameter gives a local inverse with bounded derivative. An $o(\epsilon^2)$ error in that coefficient therefore permits only an $o(\epsilon^2)$ change of parameter from the matching branch. Such a change cannot remove a nonzero order-$\epsilon^2$ discrepancy in the fourth coefficient.
+
 \section*{Sources}
 \begin{itemize}
-\item \href{https://arxiv.org/abs/2501.03096}{Martin Burger, Samira Kabri, Yury Korolev, Tim Roith and Lukas Weigand (2025), Section 5.2, equation (5.8)}.
-\item \href{https://arxiv.org/abs/2611.19518}{Kachaiev, Burger, Kabri, Korolev and Roith, Equilibrium measures for anisotropic exponential interaction energies}.
+\item Martin Burger, Samira Kabri, Yury Korolev, Tim Roith and Lukas Weigand (2025), Section 5.2, equation (5.8)~\cite{ref1}.
+\item Kachaiev, Burger, Kabri, Korolev and Roith, Equilibrium measures for anisotropic exponential interaction energies~\cite{ref2}.
 \end{itemize}
 {\small Research draft. Independent review of the argument and priority is pending.}
+
+\paragraph{Formal scope.} For the manuscript's anisotropic exponential interaction on the circle with normalized Haar measure, every minimizing density is at least C \ensuremath{\epsilon}\ensuremath{{}^2} away in L\ensuremath{{}^{1}} from every proposed exponential-family density, for all sufficiently small nonzero \ensuremath{\epsilon}. The prescribed parameter slope cancels the linear second Fourier mode. The paper cites the existence and full support of the physical equilibrium from prior work. The comparison theorem holds for every minimizing density and does not assert existence or the Mathieu representation. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/CircleAttentionFourthMode.lean#L903}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/attention-density-fourth-mode/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Martin Burger, Samira Kabri, Yury Korolev, Tim Roith and Lukas Weigand. \emph{Analysis of mean-field models arising from self-attention dynamics in transformer architectures with layer normalization}. 2025. \href{https://arxiv.org/abs/2501.03096}{arXiv:2501.03096}. \emph{Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences} 383 (2025), 20240233; \href{https://doi.org/10.1098/rsta.2024.0233}{published version}.
+\bibitem{ref2} Oleksii Kachaiev, Martin Burger, Samira Kabri, Yury Korolev and Tim Roith. \emph{Equilibrium measures for anisotropic exponential interaction energies with applications to transformers}. 2026. \href{https://arxiv.org/abs/2611.19518}{arXiv:2611.19518}.
+\end{thebibliography}
 \end{document}

@@ -25,14 +25,27 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/metric-oracle/metric-oracle.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
-Li, Raman and Tewari ask about implementing generation in a separable metric space through membership or finite-sample ERM queries. Their final appendix explains conditional search using a supplied list that hits the closure. \href{https://arxiv.org/abs/2602.07710v2}{On Generation in Metric Spaces, 2026, Appendix E}
+\begin{abstract}On the real line, adaptive membership and finite-sample ERM value queries can fail on every round even when a single closed target is exhaustively enumerated.\end{abstract}
+
+Li, Raman and Tewari ask about implementing generation in a separable metric space through membership or finite-sample ERM queries. Their final appendix explains conditional search using a supplied list that hits the closure. On Generation in Metric Spaces, 2026, Appendix E~\cite{ref1}
 
 \textbf{Theorem.} No single finite-query black-box rule, given only membership access to a target, eventually generates novel valid points for every singleton class on the real line, even at novelty and coverage radii one, with a closed support consisting of one point in each interval {[}4i,4i+1{]}, i ≥ 1. The same holds for an empirical minimum-error value oracle on labeled finite samples of the singleton. The statement concerns an algorithm uniform in its oracle. With the actual support supplied as a set instead, a fresh element can always be chosen.
 
 \textbf{Proof.} Choose independent uniform real numbers \(Z_{i}\) in the indicated intervals. Present these in their natural order. The sequence enumerates the support, which is closed, unbounded and has interpoint distances at least three. In particular every 1-cover by observations must include every support point, and finite prefix covering numbers tend to infinity as required in the source. At time t first simulate the strategy treating the t revealed reals as the only positives. Conditional on them and on any independent private random seed, its hypothetical sequence of queries is countable, including the possibility of a nonterminating simulation. Each unexposed \(Z_{i}\) has a continuous distribution and almost surely avoids this whole list and the hypothetical output, if one is produced. Thus the actual transcript agrees with the hypothetical transcript. A total strategy must terminate almost surely on this experiment. Its output is either invalid or is one of the exposed points, hence fails novelty. A countable union over t gives failure on every round almost surely. Fubini yields a fixed closed support and fixed enumeration on which any given measurable randomized strategy fails with probability one. For deterministic strategies requiring no measurability assumption, at each stage fix a new point in the next interval avoiding all previous queries and outputs. After revealing it simulate with only existing positives. If the simulation does not terminate, choose all future points off its countable query set, contradicting totality. Reserve its finite queries and output before choosing the next point. This constructs the claimed fixed support. For a singleton class the exact integer ERM answer is the sum of pointwise mistakes and is simulated by finitely many membership calls.
 
+\paragraph{Why countably many queries are insufficient.} Condition on the exposed real numbers and the algorithm's random seed. On the hypothetical transcript each proposed unseen answer is then fixed, while every unexposed coordinate retains an atomless law. A countable union over prospective query times and coordinates still has probability zero. Adaptivity is handled by matching the two transcripts up to their first possible disagreement.
+
 \textbf{Scope and status.} A search oracle that returns a fresh real has a stronger interface. The result applies to point queries and value queries and does not assume effectiveness or bounded precision of real arithmetic. The primary paper already explains why one prescribed dense list can miss the closure. Here each adaptive algorithm fails on an exhaustive stream at every round. Independent proof and priority review are pending.
 
+\paragraph{Formal scope.} Every deterministic adaptive rule using membership queries and exact empirical minimum-error value queries fails at every round on some fixed closed subset of the real line. The exhaustive stream has one point in each prescribed interval, its points are at least three apart, and any closed unit-ball cover of the first n points uses at least n balls. The almost-sure version for independently randomized measurable strategies is separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/MetricPointOracle.lean#L166}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/metric-oracle/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Jiaxun Li, Vinod Raman and Ambuj Tewari. \emph{On Generation in Metric Spaces}. 2026. \href{https://arxiv.org/abs/2602.07710v2}{arXiv:2602.07710v2}.
+\end{thebibliography}
 \end{document}

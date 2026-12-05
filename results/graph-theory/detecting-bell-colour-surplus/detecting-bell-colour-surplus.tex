@@ -4,7 +4,7 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=34mm,top=30mm,bottom=30mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Can a Bell colouring graph detect a surplus colour?},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdfsubject={Mathematical research draft}}
 \newtheorem{theorem}{Theorem}
@@ -13,11 +13,30 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/graph-theory/detecting-bell-colour-surplus/detecting-bell-colour-surplus.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}For every palette of size at least two, the same Bell graph can arise at the chromatic number and with a spare colour. The ambiguity can persist even when both graph order and palette are given.\end{abstract}
+
 For a finite simple graph $G$, the vertices of $B_k(G)$ are partitions of its vertices into at most $k$ nonempty independent sets. Two partitions are adjacent if deleting the same one vertex from both makes them equal (discard any empty part). A palette is optimal when $k=\chi(G)$ and has a surplus when $k>\chi(G)$.
 \begin{theorem}The isomorphism type of $B_k(G)$, even together with $k$, does not determine whether the palette is optimal. Even the extra input $|V(G)|$ cannot always decide this.\end{theorem}
 For $k\ge2$ write $A=K_k\sqcup K_1$ and $B=K_{k-1}\sqcup K_1$. The clique vertices must occupy distinct parts in either graph. For $A$ the isolated vertex must join one of the $k$ parts. For $B$ it may join any of the $k-1$ parts or occupy its own. All choices in each list differ only in the placement of this vertex. Both Bell graphs are therefore $K_k$. Yet $\chi(A)=k$ and $\chi(B)=k-1$. Neither underlying graph has a universal vertex.
 \paragraph{Matching both input parameters.} At $k=4$ compare $A=K_4\sqcup K_1$ with $D=K_2\vee\overline K_3$, where $\vee$ adds all cross edges. Both have five vertices. In $D$ the two universal vertices consume singleton parts, leaving at most two parts for three mutually nonadjacent vertices. Those three vertices have four possible partitions: the indiscrete partition and three of type $2+1$. Any two are adjacent (between two $2+1$ partitions move the common element of their two doubletons). Thus $B_4(D)=K_4=B_4(A)$ but $\chi(D)=3$. Joining the same clique of size $t$ to both graphs and increasing $k$ by $t$ preserves the Bell graphs and equality of orders, giving such pairs for every $k\ge4$. Hearn credits Rozhoň and Šámal with an earlier $K_4$ coincidence involving surplus palettes. Here the optimal-palette realization supplies the opposite answer to the recognition question.
 
-\paragraph{Original question.} Brian Hearn (2026), Section 1, first question preceding Conjecture 1.6. \url{https://arxiv.org/abs/2604.13005}.
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Original question.} Brian Hearn (2026), Section 1, first question preceding Conjecture 1.6. \cite{ref1}.
+
+\paragraph{Adjoining a clique preserves the witness.} Each new universal clique vertex needs a separate singleton color class and admits no move into an old class. Removing these forced singleton parts identifies the Bell graph of the join at palette size $k+t$ with the original Bell graph at size $k$. The chromatic number, on the other hand, increases by exactly $t$ on each side.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} Two graphs on five vertices have isomorphic four-colour Bell graphs, both complete on four vertices. The first needs four colours and the second has a proper three-colouring. This answers Hearn's recognition question even when host order and palette size are specified. The further constructions at every palette size and the extension by complete joins are separate. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/BellSurplus.lean#L110}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/detecting-bell-colour-surplus/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Brian Hearn. \emph{Reconstructing a graph from its Bell colouring graph}. 2026. \href{https://arxiv.org/abs/2604.13005}{arXiv:2604.13005}.
+\end{thebibliography}
+\end{document}

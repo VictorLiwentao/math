@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +16,13 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/simultaneous-ramsey-fronts/simultaneous-ramsey-fronts.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={One binary front for simultaneous Ramsey homogeneity},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
 \begin{abstract}
 A single binary coloring of a front can impose finitely many simultaneous front homogeneity requirements. Use two successive deciding blocks and compare their color vectors. The resulting homogeneous family is exactly the intersection of the prescribed families.
 \end{abstract}
@@ -29,7 +35,16 @@ On every infinite increasing sequence wait until all original front prefixes are
 
 The new front consists of $s^\frown t$ for successive $B$-blocks, that is, $s,t\in B$ and $\max s<\min t$. Its parsing is unique and every infinite sequence completes two blocks. Give the concatenation color one exactly when $v(s)=v(t)$. On any infinite $H$ there are infinitely many successive blocks. Two of them have equal vectors by the pigeonhole principle, so constantly zero is impossible. If $H$ is homogeneous, for any two blocks $s,s'\in B\restriction H$, take a common later block $t$ in $H$. Both comparisons have color one. Hence $v(s)=v(t)=v(s')$. Conversely, a constant vector gives color one on the new front. This proves equality of the homogeneous families.
 \end{proof}
-\paragraph{Source and boundary.} J. Greb\'ik and C. Uzc\'ategui, \href{https://doi.org/10.1017/jsl.2018.66}{Bases and Borel selectors for tall families}, JSL 84 (2019), Question 3.10. Also C. Uzc\'ategui Aylwin, \href{https://doi.org/10.18273/revint.v37n1-2019009}{Ideals on countable sets: a survey with questions} (2019), Example 10.14(a). The additional question there about arbitrary open colorings has no stopping guarantee, so the present construction addresses the front question.
+\paragraph{Source and boundary.} J. Greb\'ik and C. Uzc\'ategui, Bases and Borel selectors for tall families~\cite{ref1}, JSL 84 (2019), Question 3.10. Also C. Uzc\'ategui Aylwin, Ideals on countable sets: a survey with questions~\cite{ref2} (2019), Example 10.14(a). The additional question there about arbitrary open colorings has no stopping guarantee, so the present construction addresses the front question.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SimultaneousRamseyFronts.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Extending a finite front block.} For an infinite subset of the natural numbers there are infinitely many elements beyond the maximum of any fixed finite block. Appending a common later front block to two given earlier blocks therefore compares their vectors through the same tail. This is what lets homogeneity of the binary test force constancy of the original vector.
+
+\paragraph{Status.} Research draft. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal scope.} For any finite family of finite-valued colored fronts on the naturals, constructs one binary-colored front whose homogeneous infinite subsets are exactly those homogeneous for every member of the family. The separate arbitrary-open-coloring question is outside the manuscript's stated theorem. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/SimultaneousRamseyFronts.lean#L267}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/simultaneous-ramsey-fronts/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} JAN GREBÍK and CARLOS UZCÁTEGUI. \emph{BASES AND BOREL SELECTORS FOR TALL FAMILIES}. The Journal of Symbolic Logic 84 (2019), 359-375. \href{https://doi.org/10.1017/jsl.2018.66}{DOI}.
+\bibitem{ref2} Carlos Uzcátegui Aylwin. \emph{Ideals on countable sets: a survey with questions}. Revista Integración 37 (2019), 167--198. \href{https://doi.org/10.18273/revint.v37n1-2019009}{DOI}.
+\end{thebibliography}
 \end{document}

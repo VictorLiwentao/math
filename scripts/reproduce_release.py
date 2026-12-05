@@ -203,8 +203,9 @@ READER_TARGETS = {
 }
 
 
-def rebuild(folder, write, editorial=True, check_citations=False):
-    source = folder / (folder.name + ".tex")
+def rebuild(folder, write, editorial=True, check_citations=False, source=None):
+    if source is None:
+        source = folder / (folder.name + ".tex")
     committed = source.with_suffix(".pdf")
     env = {**os.environ, "SOURCE_DATE_EPOCH": "1796256000", "FORCE_SOURCE_DATE": "1", "TZ": "UTC"}
     with tempfile.TemporaryDirectory() as directory:
@@ -282,6 +283,8 @@ def main():
     proofs.add_argument("--lean", action="store_true", help="also build the reader statements and replay all selected targets")
     parser.add_argument("--score-above", type=int, metavar="N",
                         help="rebuild every paper whose highest catalogue score exceeds N and check its citations")
+    parser.add_argument("--all-manuscripts", action="store_true",
+                        help="reproduce every catalogue paper, exposition and PDF research note, with citations and checks")
     parser.add_argument("--all-pdfs", action="store_true", help="also reproduce the 78 PDFs revised for proof status")
     proofs.add_argument("--lean-only", action="store_true", help="run only the Lean builds, axiom audit and comparators")
     parser.add_argument("--fetch-cache", action="store_true", help="fetch the pinned mathlib artifacts needed for the Lean check")
@@ -299,6 +302,25 @@ def main():
         parser.error("--fetch-cache requires a Lean check")
     if proof_only and (args.all_pdfs or args.write_pdfs):
         parser.error("proof-only checks cannot be combined with PDF options")
+    if args.all_manuscripts:
+        if args.papers or args.edition != "first" or args.lean or proof_only or args.all_pdfs or args.score_above is not None:
+            parser.error("--all-manuscripts selects its own papers and companion checks")
+        roots = (ROOT / "results", ROOT / "docs" / "expositions", ROOT / "docs" / "research-notes")
+        papers = sorted(pdf for root in roots for pdf in root.rglob("*.pdf"))
+        checks = set()
+        for pdf in papers:
+            source = pdf.with_suffix(".tex")
+            if not source.exists():
+                parser.error(f"missing manuscript source {source.relative_to(ROOT)}")
+            rebuild(pdf.parent, args.write_pdfs, check_citations=True, source=source)
+            verifier = pdf.parent / "verify.py"
+            if verifier.is_file():
+                checks.add(verifier)
+            checks.update(pdf.parent.glob("check_*.py"))
+        for check in sorted(checks):
+            subprocess.run([sys.executable, check.name], cwd=check.parent, check=True)
+        print(f"{len(papers)} manuscripts and {len(checks)} companion checks.")
+        return
     if args.score_above is not None:
         if args.papers or args.edition != "first" or args.lean or proof_only or args.all_pdfs:
             parser.error("--score-above selects its own manuscripts and runs PDF checks")

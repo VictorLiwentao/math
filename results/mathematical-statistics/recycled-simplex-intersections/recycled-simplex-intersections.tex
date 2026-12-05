@@ -14,8 +14,17 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/recycled-simplex-intersections/recycled-simplex-intersections.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
-\begin{document}\maketitle
-\paragraph{Question.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Nagy (2025), Problem 26}, asks whether an additional group of observations can contain the singleton intersection of earlier sample hulls, and proposes a particular configuration of four triangles. The general answer and the answer for the proposed configuration differ.
+
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={When a fourth sample triangle retains a unique intersection},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Distinct triangles can retain the same unique nonsample crossing on an open set of configurations. In the specific seven-point pattern from the question, the fourth triangle almost surely misses it.\end{abstract}
+
+\paragraph{Question.} Nagy (2025), Problem 26~\cite{ref1}, asks whether an additional group of observations can contain the singleton intersection of earlier sample hulls, and proposes a particular configuration of four triangles. The general answer and the answer for the proposed configuration differ.
 \begin{theorem}Distinct equal-sized triangles in $\RR^3$ can have a singleton intersection outside the sample retained by a fourth triangle, with positive probability under iid Gaussian sampling. In Nagy's specific seven-point incidence pattern the four triangles almost surely have empty common intersection for any jointly absolutely continuous sample.\end{theorem}
 \begin{proof}For the first statement use
 $\{a,b,c\},\{a,b,d\},\{e,f,g\},\{a,b,h\}$.
@@ -31,7 +40,16 @@ In the proposed pattern the four triples are $123,145,267,347$. Homogenize all o
 \]
 The first three planes meet transversely at $(12/7,12/7,0)$. The trace of the fourth plane in $z=0$ is the line joining $(0,6)$ and $(3/2,2)$; it misses that point. Transversality of the first three excludes a common point at projective infinity as well. The determinant is a nonzero polynomial and its zero set is Lebesgue null.
 \end{proof}
-\paragraph{General test.} There is also a finite decision procedure for any list of groups and any dimension, for sampling with a joint density positive almost everywhere. Form a real first-order sentence with free data coordinates: there exists $y$ in every hull, different from each observation, and every point in the first $m-1$ hulls equals $y$. Each hull predicate uses nonnegative barycentric coordinates summing to one. This defines a semialgebraic event. Its probability is positive precisely when it contains an open coordinate ball, since lower-dimensional semialgebraic sets have measure zero. Express existence of that ball by real quantifiers and use real closed field quantifier elimination. This procedure incorporates convex containment as well as affine incidence. For affine spans alone, \href{https://arxiv.org/abs/2206.05256}{Brakensiek, Gopi and Makam}'s generic column-intersection theorem provides a stronger existing combinatorial tool. We claim no new generic-rank theorem.
+\paragraph{General test.} There is also a finite decision procedure for any list of groups and any dimension, for sampling with a joint density positive almost everywhere. Form a real first-order sentence with free data coordinates: there exists $y$ in every hull, different from each observation, and every point in the first $m-1$ hulls equals $y$. Each hull predicate uses nonnegative barycentric coordinates summing to one. This defines a semialgebraic event. Its probability is positive precisely when it contains an open coordinate ball, since lower-dimensional semialgebraic sets have measure zero. Express existence of that ball by real quantifiers and use real closed field quantifier elimination. This procedure incorporates convex containment as well as affine incidence. For affine spans alone, Brakensiek, Gopi and Makam~\cite{ref2}'s generic column-intersection theorem provides a stronger existing combinatorial tool. We claim no new generic-rank theorem.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/RecycledSimplexIntersections.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{General position and positive probability.} A strict interior-incidence condition verified at one configuration persists on an open neighborhood by continuity. A nondegenerate Gaussian sample has a strictly positive density there. By contrast, an incidence requiring a nonzero polynomial to vanish holds on a Lebesgue-null set. These are different tests for the two incidence patterns.
+
+\paragraph{Status.} Research draft. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal scope.} Eight iid standard Gaussian observations in three dimensions have positive probability of forming four distinct nondegenerate triangles such that the first three meet at one off-sample point contained in the fourth. In Nagy's proposed seven-point pattern the four triangles almost surely have empty intersection under every jointly absolutely continuous sample law. The subsequent general-purpose decision procedure for arbitrary incidence patterns is outside the displayed theorem. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/RecycledSimplexIntersections.lean#L300}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/recycled-simplex-intersections/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Stanislav Nagy. \emph{GeMS Project: Some Open Problems}. Updated problem list (2025). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{Source}.
+\bibitem{ref2} Joshua Brakensiek, Sivakanth Gopi and Visu Makam. \emph{Generic Reed-Solomon Codes Achieve List-decoding Capacity}. 2022. \href{https://arxiv.org/abs/2206.05256}{arXiv:2206.05256}. \emph{Proceedings of the 55th Annual ACM Symposium on Theory of Computing} (2023), 1488--1501; \href{https://doi.org/10.1145/3564246.3585128}{published version}.
+\end{thebibliography}
 \end{document}

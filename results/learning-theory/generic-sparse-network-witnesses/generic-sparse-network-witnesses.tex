@@ -14,6 +14,10 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/generic-sparse-network-witnesses/generic-sparse-network-witnesses.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -42,12 +46,21 @@ Every product $B=W_L\cdots W_1$ in $\mathcal L_I$ is realizable on any prescribe
 
 \paragraph{Application.} For the source's one-hidden-layer triangular $d$-by-$d$ example, $p=d(d+1)+2d$ with all biases. For each fixed missing limit matrix, $d^2+3d+1$ generic samples suffice. More generally any absolutely continuous joint law on the input tuple assigns probability one to witnessing a fixed missing matrix once $m>p$. The proof gives an existence and genericity bound; it does not assert that this many samples are necessary.
 
+\paragraph{Dimension of the exceptional tuples.} For fixed weights the $m$ input coordinates range independently over the same coincidence set, so their fiber has dimension at most $m(d-1)$. Projecting cannot increase semialgebraic dimension. When this is added to the parameter dimension and the sum is below $md$, taking the closure of the projection still leaves a set of smaller dimension. Its complement is both open and of full measure.
+
 \paragraph{Prior work.} The relation with sparse matrix products, the Jacobian observation, and realizability of products on finite samples are already in Le, Riccietti and Gribonval, Appendix~B. The change is to control the dimension of all tuples on which any interpolant can agree with the missing linear map. This replaces their grid construction and also yields the simultaneous version.
 
 \section*{Sources}
 \begin{itemize}
-\item \href{https://arxiv.org/abs/2306.02666}{Quoc-Tung Le, Elisa Riccietti and R\'emi Gribonval (2023), Section 3.2, question following Lemma 3.2 and Figure 1}.
-\item \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/cdda0657a9f32bc7ddd4343686e7371e-Paper-Conference.pdf}{Le, Riccietti and Gribonval, NeurIPS conference paper and appendix}.
+\item Quoc-Tung Le, Elisa Riccietti and R\'emi Gribonval (2023), Section 3.2, question following Lemma 3.2 and Figure 1~\cite{ref1}.
+\item Le, Riccietti and Gribonval, NeurIPS conference paper and appendix~\cite{ref2}.
 \end{itemize}
 {\small Research draft. Independent verification of the proof and its priority is pending.}
+
+\paragraph{Formal scope.} For every finite-depth sparse ReLU architecture with an affine last layer and free biases, a fixed missing limit product is witnessed on a dense open full-measure set of m-point input tuples once m exceeds the number of its trainable scalars. Once m exceeds that parameter count plus qd, one such set works for all missing products at once. The triangular architecture's illustrative numerical parameter count is not exported as a separate corollary. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/GenericSparseWitnesses.lean#L506}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/generic-sparse-network-witnesses/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. \emph{Does a sparse ReLU network training problem always admit an optimum?}. 2023. \href{https://arxiv.org/abs/2306.02666}{arXiv:2306.02666}; \href{https://doi.org/10.52202/075280-2848}{published version}.
+\bibitem{ref2} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. \emph{Does a sparse ReLU network training problem always admit an optimum?}. Advances in Neural Information Processing Systems 36 (2023). \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/cdda0657a9f32bc7ddd4343686e7371e-Paper-Conference.pdf}{Source}.
+\end{thebibliography}
 \end{document}

@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \hypersetup{pdftitle={The sharp exponential rate for Shevelev\textquotesingle s three-weight permanent problem},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdfsubject={Weighted permanents and the exact minimum at the critical weight}}
 \newcommand{\per}{\operatorname{per}}
@@ -15,6 +15,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/c2e757595787a90d3d1d11871b94e20871748758/docs/research-notes/shevelev-weighted-permanents/proof.pdf}{December 2, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -142,8 +147,12 @@ All in- and outdegrees stay two. The same configuration is available again at \(
 
 Any pair of disjoint cycles in the enlarged graph would project to a pair in the original one. To see this, compress the portions of the cycles traversing the two new vertices. If both are used on separate passages, the passages must be \(a\to h\to c\) and \(b\to k\to d\), since they need distinct entrances and exits. Replace them by \(a\to c\) and \(b\to d\). In the single-passage case every entrance--exit pair has a direct old arc except \(a,d\). That exception requires \(a\to h\to k\to d\). Vertex \(b\) then lies on neither cycle, because its only outgoing arcs go to \(h,k\) and both of these already have predecessors on the passage. Replace the passage by \(a\to b\to d\). These replacements preserve both cycles and their vertex-disjointness. This proves the induction and the theorem.
 
+\paragraph{From a random construction to a deterministic upper bound.} For positive weights a permanent is nonnegative. On conditioning the random permutation construction on the required support event, its conditional mean is at most the unconditional mean divided by the event probability. A lower bound on that probability with subexponential loss preserves the limiting $n$th root. At least one admissible realization lies at or below that conditional mean.
+
 \paragraph{Attribution and verification.}
 The lower bound requested in 2013 follows directly from Gurvits. The sharp-rate calculation specializes Schrijver's inequality and an explicit first moment. The relation between lifted permanents and Bethe variational bounds is established work \cite{vontobel,lelarge}. I did not locate this piecewise formula stated for Shevelev's original class in the sources checked. Shevelev already evaluates the single-cycle candidate at the transition (journal Lemma 11); the even-order construction above supplies other supports that attain the lower bound. Priority for the explicit rate and the unrestricted finite minimum is unconfirmed. No independent review or Lean verification is claimed. The accompanying exact verifier expands the colored permanent directly, checks every coefficient of (1) for orders three through five, checks the cyclic construction through order fifteen, and verifies equality on the even-order construction through order twenty.
+
+
 
 \begin{thebibliography}{9}\small
 \bibitem{shev} V. Shevelev, \emph{Spectrum of Permanent's Values and Its Extremal Magnitudes in \(\Lambda_n^3\) and \(\Lambda_n(\alpha,\beta,\gamma)\)}, Journal of Optimization (2013), 289829, Section 10(2). \href{https://doi.org/10.1155/2013/289829}{Original paper}.
@@ -151,7 +160,7 @@ The lower bound requested in 2013 follows directly from Gurvits. The sharp-rate 
 \bibitem{gurvits} L. Gurvits, \emph{Van der Waerden/Schrijver--Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all}, Electronic Journal of Combinatorics 15 (2008), R66. \href{https://doi.org/10.37236/790}{Paper}.
 \bibitem{laurent} M. Laurent and A. Schrijver, \emph{On Leonid Gurvits's Proof for Permanents}, American Mathematical Monthly 117 (2010), 903--911. \href{https://homepages.cwi.nl/~monique/files/monthly903-911-schrijver.pdf}{Author PDF}.
 \bibitem{schrijver} A. Schrijver, \emph{Counting 1-Factors in Regular Bipartite Graphs}, Journal of Combinatorial Theory, Series B 72 (1998), 122--135. \href{https://ir.cwi.nl/pub/2154/2154D.pdf}{Author PDF}.
-\bibitem{vontobel} P. O. Vontobel, \emph{The Bethe Permanent of a Non-Negative Matrix}, IEEE Transactions on Information Theory 59 (2013), 1866--1901. \href{https://arxiv.org/abs/1107.4196}{Preprint}.
+\bibitem{vontobel} P. O. Vontobel, \emph{The Bethe Permanent of a Non-Negative Matrix}, IEEE Transactions on Information Theory 59 (2013), 1866--1901. \href{https://arxiv.org/abs/1107.4196}{Preprint}; \href{https://doi.org/10.1109/tit.2012.2227109}{published version}.
 \bibitem{lelarge} M. Lelarge, \emph{Counting Matchings in Irregular Bipartite Graphs and Random Lifts}, SODA (2017). \href{https://doi.org/10.1137/1.9781611974782.146}{Proceedings}.
 \end{thebibliography}
 \end{document}

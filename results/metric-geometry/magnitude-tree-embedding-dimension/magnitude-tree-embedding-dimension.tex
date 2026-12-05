@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -14,7 +14,16 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/magnitude-tree-embedding-dimension/magnitude-tree-embedding-dimension.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
-\begin{document}\maketitle
+
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Magnitude cannot recover taxicab embedding dimension},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Unit paths and stars have the same magnitude function at every scale. Their minimum taxicab embedding dimensions can differ by an arbitrarily large amount.\end{abstract}
+
 \paragraph{Question.} Gautam Aishwarya conjectured that the entire function $t\mapsto |tX|$, or even its germ at zero, determines the least $d$ in which a finite metric embeds isometrically in $\ell_1^d$.
 \begin{theorem}
 For every $m\ge2$ a path and a star, both with $m$ unit edges and the vertex shortest-path metric, have identical magnitude at every scale. Their least embedding dimensions are respectively $1$ and $\lceil m/2\rceil$. Thus the ambiguity is unbounded.
@@ -23,9 +32,19 @@ For every $m\ge2$ a path and a star, both with $m$ unit edges and the vertex sho
 Put $q=e^{-t}$. When adding a leaf at a vertex $v$, its column of similarities to the old vertices is $q$ times the old column of $v$. From a weighting (similarity matrix times weights equals the all-ones vector), assign the new leaf weight $1/(1+q)$ and subtract $q/(1+q)$ from the previous weight of $v$. All old equations are unchanged and the new row gives $q+(1-q^2)/(1+q)=1$. Invertibility propagates since the Schur complement of the old block is $1-q^2>0$. Summing the weights yields the increment $(1-q)/(1+q)$, independent of the attachment site. Both trees therefore have magnitude $1+m(1-q)/(1+q)$.
 \paragraph{Dimension.}
 The path embeds on a line. Place the hub of any embedding of the star at the origin. Its $m$ leaf vectors have norm one and pairwise distance two. Equality in the coordinatewise triangle inequality means no pair uses the same coordinate with the same nonzero sign. Assigning one occupied signed coordinate to each leaf injects the leaves into $2d$ slots. Conversely any $m$ distinct signed coordinate basis vectors have exactly the required distances. This gives equality. The hub is included in the metric; no bound on general equilateral sets is needed.
-\paragraph{Sources.}
-\href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya, dissertation (2021), Section 4.1, p.~105};
-\href{https://doi.org/10.4171/DM/415}{Tom Leinster, \emph{The magnitude of metric spaces}}. The tree magnitude formula and the isometric dimension of tree metrics are classical. Their combination directly contradicts the stated recoverability conjecture.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MagnitudeTreeDimension.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Why a taxicab coordinate serves at most two leaves.} Translate the star center to the origin. Distinct leaves have norm one and mutual distance two. Equality in the coordinatewise triangle inequality forces their coordinates never to have the same nonzero sign in the same position. Each leaf needs at least one signed position, and there are only $2d$ signed positions in dimension $d$. Assigning leaves to distinct signed coordinate unit vectors attains this bound.
+
+\paragraph{Sources.}
+Gautam Aishwarya, dissertation (2021), Section 4.1, p.~105~\cite{ref1};
+Tom Leinster, \emph{The magnitude of metric spaces}~\cite{ref2}. The tree magnitude formula and the isometric dimension of tree metrics are classical. Their combination directly contradicts the stated recoverability conjecture.
+
+\paragraph{Status.} Research draft. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal scope.} The unit path and star with m edges have the same exponential-kernel magnitude at every positive scale, while their least taxicab embedding dimensions are one and ceiling(m/2) for m \ensuremath{\ge} 2. The dimension discrepancy realizes any prescribed nonnegative integer. None for the manuscript theorem. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/MagnitudeTreeDimension.lean#L137}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/magnitude-tree-embedding-dimension/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Gautam Aishwarya. \emph{Some information-theoretic notions of size in the metric setting}. 2021. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Source}.
+\bibitem{ref2} Tom Leinster. \emph{The magnitude of metric spaces}. Documenta Mathematica 18 (2013), 857-905. \href{https://doi.org/10.4171/DM/415}{DOI}.
+\end{thebibliography}
 \end{document}

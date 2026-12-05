@@ -15,13 +15,33 @@
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/mixed-caterpillar-positivity/mixed-caterpillar-positivity.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
 
-\href{https://arxiv.org/abs/2006.10087}{Lesnevich and McNamara, Section 7(3), equation (7.4)} ask for an explanation of a fundamental-positive comparison between two mixed caterpillar posets. We give a descent-preserving injection that also works when their side leaves are replaced by a labeled poset.
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={A descent-preserving injection for mixed caterpillar inequalities},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}A descent-preserving injection explains an inequality observed in the original paper. The proof extends it to side posets of arbitrary size whose largest label lies at a maximal element.\end{abstract}
+
+
+Lesnevich and McNamara, Section 7(3), equation (7.4)~\cite{ref1} ask for an explanation of a fundamental-positive comparison between two mixed caterpillar posets. We give a descent-preserving injection that also works when their side leaves are replaced by a labeled poset.
 \begin{theorem}Let $B$ be a nonempty labeled poset on $[k]$ whose vertex $z$ of label $k$ is maximal. Use three new vertices $u,m,r$. In $P$, put $u$ and $B$ in disjoint union below $m$, and $m$ below $r$. All new covers are weak except the strict cover $u<m$. In $Q$, put the weak chain $u<m$ in disjoint union with $B$, and put a top $r$ over this union with all new covers weak. Then $K_Q-K_P$ is fundamental-positive. Taking $B$ to consist of two incomparable vertices gives (7.4).\end{theorem}
 \begin{proof}Keep the labels $1,\ldots,k$ of $B$. In $P$ set $(u,m,r)=(k+2,k+1,k+3)$ in labels and in $Q$ set $(u,m,r)=(k+1,k+2,k+3)$. These assignments realize the specified cover colors. Every extension of $P$ interleaves $u$ with an extension of $B$, then appends $m,r$.
 
 If $u$ is not the last element before $m$, preserve the vertex order and use the new labels. The only pair of label values changing relative order is $u,m$, and these are nonadjacent. Descents are unchanged. If $u$ is last before $m$, the source has the form $w,u,m,r$ with $w$ a linear extension of $B$. Replace the occurrence of $z$ in $w$ by $u$, then append $m,z,r$. This respects $B$ since $z$ is maximal, and $u$ precedes $m$. Within the prefix $w$, its largest letter has been replaced by a larger letter, preserving descents. The prefix ends with an ascent to $m$; this corresponds to the ascent to $u$ in the source. The final descent and ascent agree in both words. The images of the two cases differ by the position of $m$. Each map is reversible on its image, in the second case by putting $z$ back at $u$'s position. The fundamental expansion by descents of linear extensions now gives coefficientwise nonnegativity.\end{proof}
-This argument concerns the explicit mixed-label comparison. The \href{https://doi.org/10.1007/s00026-025-00744-3}{2025 correction} to the paper addresses the separate classification theorem for caterpillars.
+This argument concerns the explicit mixed-label comparison. The 2025 correction~\cite{ref2} to the paper addresses the separate classification theorem for caterpillars.
 
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{From extensions to coefficients.} In the fundamental-basis expansion each linear extension contributes one copy indexed by its descent set. A descent-preserving injection therefore compares multiplicities one index at a time, even when several extensions have the same descent set. No sign cancellation is involved in the resulting positivity.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} For every finite nonempty labeled side poset whose largest label is maximal, the mixed-caterpillar comparison holds coefficient by coefficient in the fundamental basis. The proof constructs an injective descent-preserving transformation of linear extensions. The manuscript's full comparison and its extension to arbitrary side posets are covered. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/MixedCaterpillars.lean#L144}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/mixed-caterpillar-positivity/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Nathan R. T. Lesnevich and Peter R. W. McNamara. \emph{Positivity Among P-partition Generating Functions}. Annals of Combinatorics 26 (2022), 171-204. \href{https://arxiv.org/abs/2006.10087}{arXiv:2006.10087}, \href{https://doi.org/10.1007/s00026-021-00563-2}{DOI}.
+\bibitem{ref2} Nathan R. T. Lesnevich and Peter R. W. McNamara. \emph{Correction to: Positivity Among P-Partition Generating Functions}. Annals of Combinatorics 29 (2025), 947-953. \href{https://doi.org/10.1007/s00026-025-00744-3}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -12,12 +12,20 @@
 \title{Two matching bounds for double coverage}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/0ba5e07a89578a0f42cf07188788a6573bdc8ea9/results/graph-theory/two-domination-matching/two-domination-matching.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}392b proved, 392c disproved. A two-color matching argument proves one bound. Four pentagons give 13 > 12 in the other.\end{abstract}
+
 For a set of vertices to \textbf{2-dominate} a graph, each vertex outside the set must have at least two neighbors inside it. Write \(\gamma_2\) for the smallest size of such a set and \(\mu\) for the maximum size of a matching. All graphs below are finite, simple and undirected.
 
 \subsection{The two questions}\label{the-two-questions}
 
-Ermelinda DeLaViña's Graffiti.pc listed 392b and 392c in January 2010. In a connected graph on more than two vertices, let \(A\) be the minimum-degree vertices, \(Q\) the degree-two vertices, and \(T\) the vertices with exactly one neighbor in \(Q\). Both proposals start with \(|A|+\mu(G-A)\). Conjecture 392b adds \(|T|\). Conjecture 392c adds the number of cut vertices. Both additions purport to give an upper bound for \(\gamma_2\). The catalogue notes that 392c holds on trees. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Original catalogue, entries 392b--c} · \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Source statements}
+Ermelinda DeLaViña's Graffiti.pc listed 392b and 392c in January 2010. In a connected graph on more than two vertices, let \(A\) be the minimum-degree vertices, \(Q\) the degree-two vertices, and \(T\) the vertices with exactly one neighbor in \(Q\). Both proposals start with \(|A|+\mu(G-A)\). Conjecture 392b adds \(|T|\). Conjecture 392c adds the number of cut vertices. Both additions purport to give an upper bound for \(\gamma_2\). The catalogue notes that 392c holds on trees. Original catalogue, entries 392b--c~\cite{ref1} · Source statements~\cite{ref2}
 
 \subsection{392c is false}\label{c-is-false}
 
@@ -45,10 +53,22 @@ The matching lemma now yields the stronger bound \(\gamma_2(G)\le |A\cup T|+\mu(
 
 \subsection{Verification, scope and priority}\label{verification-scope-and-priority}
 
-The verifier computes both invariants by exhaustive finite optimization on small graphs, checks 392b, and checks the pentagon witness separately. The 2-color argument and the family calculations establish the unrestricted statements. The broader subject and previously established matching bounds are discussed by DeLaViña, Larson, Pepper and Waller. The Tutte--Berge formula is classical. \href{https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf}{Earlier 2-domination work}
+The verifier computes both invariants by exhaustive finite optimization on small graphs, checks 392b, and checks the pentagon witness separately. The 2-color argument and the family calculations establish the unrestricted statements. The broader subject and previously established matching bounds are discussed by DeLaViña, Larson, Pepper and Waller. The Tutte--Berge formula is classical. Earlier 2-domination work~\cite{ref3}
 
-The original list records both entries as open. A search by statement and number in the literature, the DeepMind issue and pull-request lists, and public Graffiti research logs located no earlier resolution of these two entries. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/TwoDominationMatching.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+The original list records both entries as open. A search by statement and number in the literature, the DeepMind issue and pull-request lists, and public Graffiti research logs located no earlier resolution of these two entries. Independent mathematical review and priority confirmation are pending.
 
-The public logs used in the priority check include the \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Graffiti verification archive}, the \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{archived conjecture worklog}, and \href{https://github.com/google-deepmind/formal-conjectures/issues}{DeepMind's Formal Conjectures issues}.
+The public logs used in the priority check include the Graffiti verification archive~\cite{ref4}, the archived conjecture worklog~\cite{ref5}, and DeepMind's Formal Conjectures issues~\cite{ref6}.
 
+\paragraph{The leaf in a two-dominating set.} A vertex outside a two-dominating set needs two distinct neighbors inside it. A leaf has only one neighbor, so it is forced into every such set. In the matching calculation the same leaf can participate only through the hub. Counting its contribution separately prevents using that hub twice.
+
+\paragraph{Formal scope.} Graffiti.pc 392b holds in the strengthened form using the union of both correction sets. For 392c, four pentagons give a connected 23-vertex graph with double domination number 13 against a proposed upper bound of 12, and the deficit grows without bound even with just one minimum-degree and one cut vertex. Both conjectures and the strengthened and unbounded conclusions are proved. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/TwoDominationMatching.lean#L520}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/two-domination-matching/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Ermelinda DeLaViña. \emph{Graffiti.pc conjectures}. Written on the Wall II, University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Source}.
+\bibitem{ref2} Ermelinda DeLaViña. \emph{Written on the Wall II: conjecture data}. University of Houston-Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{Source}.
+\bibitem{ref3} Ermelinda DeLaViña, Craig E. Larson, Ryan Pepper and Bill Waller. \emph{Graffiti.pc on the 2-domination number of a graph}. \href{https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf}{Source}.
+\bibitem{ref4} Graffiti verification archive. \href{https://gitlab.com/ai-village-agents/village/graffiti-verification}{Source}.
+\bibitem{ref5} archived conjecture worklog. \href{https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa}{Repository}.
+\bibitem{ref6} DeepMind's Formal Conjectures issues. \href{https://github.com/google-deepmind/formal-conjectures/issues}{Repository}.
+\end{thebibliography}
 \end{document}

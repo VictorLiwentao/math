@@ -14,7 +14,16 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/microscopic-weighting-distance-test/microscopic-weighting-distance-test.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
-\begin{document}\maketitle
+
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Computing microscopic weights from a singular distance matrix},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}Class-average distances give the two singular-curve weightings directly. A separate finite moment test from the distance matrix decides existence and computes each limit without any symmetry or concentration assumption.\end{abstract}
+
 \paragraph{Question.} Roff and Willerton computed microscopic weightings symbolically in Examples 3.10 and 3.11 but left open how to obtain them directly from their singular distance matrices. The following test uses only row sums on orbit classes. We also give a finite decision procedure with no symmetry hypothesis.
 \begin{theorem}
 Partition a finite metric into classes such that for each ordered pair of classes the multiset of distances from a point in the first to points of the second is independent of that point. Let $D'$ be the quotient matrix of average distances. Let $\mathbf1$ be the all-ones column and $P$ the projection off its span in the quotient coordinate space. If the map $u\mapsto PD'u$ from $\mathbf1^{\perp}$ to itself is invertible, a microscopic weighting exists. Its vector of class totals is the unique solution of $\mathbf1^Tu=1,\ PD'u=0$. Divide by class sizes to obtain the individual weights.
@@ -24,7 +33,15 @@ Let $K'(t)$ average $e^{-td}$ in each pair of classes in the same way. Constant 
 There are two classes in both examples, cross-distance one. Write $A,B$ for the mean within-class distances, including self-distances. The mass of the first class is $(1-B)/(2-A-B)$ and that of the second is $(1-A)/(2-A-B)$ whenever $A+B\ne2$. For $P(a,b)$ the class sizes are $3,2$ and $A=2a/3,\ B=b/2$. On $ab=3$, except at $(3/2,2)$, per-point weights are $1/(3-2a)$ and $-a/(3-2a)$. For $Q(a,b)$ the sizes are $4,3$ and $A=a,\ B=2b/3$. On $2ab=3$, except at $(1,3/2)$, they are $1/[4(1-a)]$ and $-a/[3(1-a)]$. These are the two previously computed vectors.
 \paragraph{A finite test even if the quotient is singular.}
 For the full $N$-point distance matrix form signed lists of costs $c_\sigma=\sum_i d_{i,\sigma(i)}$ with sign $\operatorname{sgn}\sigma$. For coordinate $j$ form the analogous list deleting the cost in column $j$ in each permutation. Their exponential sums are the denominator and the Cramer numerator. Define moments $s_k=\sum_\sigma\operatorname{sgn}\sigma\,c_\sigma^k$, with $c^0=1$, and similarly $s_{jk}$. For the denominator the first nonzero moment has order $r<N!$: after combining ties the Vandermonde matrix of the distinct costs is invertible, and the denominator is not identically zero. The weighting has a finite limit exactly when every $s_{jk}$ vanishes for $k<r$; then its $j$th entry is $s_{jr}/s_r$. This follows by comparing Taylor coefficients, whose common factor is $(-1)^k/k!$. This finite rule trades efficiency for generality.
-\paragraph{Source.} \href{https://arxiv.org/abs/2607.05349}{Emily Roff and Simon Willerton, \emph{The microscopic weighting on a metric space}, November 2026 revision, Examples 3.10 and 3.11}. The two explicit vectors themselves belong to the original authors.
+\paragraph{Source.} Emily Roff and Simon Willerton, \emph{The microscopic weighting on a metric space}, November 2026 revision, Examples 3.10 and 3.11~\cite{ref1}. The two explicit vectors themselves belong to the original authors.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MicroscopicMomentDecision.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Detecting cancellation in an exponential polynomial.} After equal exponents are collected, a sum of $m$ exponentials with distinct exponents cannot have its first $m$ Taylor coefficients all zero unless every amplitude vanishes. Indeed these equations form a Vandermonde system, up to nonzero factorials and signs. This gives a finite identity test even when the leading determinant coefficient cancels.
+
+\paragraph{Status.} Research draft. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal scope.} For every finite metric partition with constant row distance multisets and an invertible projected quotient distance matrix, the unique full weighting at all sufficiently small positive scales converges to the unique class totals divided by the class sizes. For every finite metric, the general signed permutation-moment decision procedure computes whether the actual weighting has a finite limit and, if so, determines every microscopic weight. The orbit-partition analysis, singular two-class examples, and unrestricted finite decision criterion are verified. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/MicroscopicMomentDecision.lean#L243}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/microscopic-moment-decision/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Emily Roff and Simon Willerton. \emph{The microscopic weighting on a metric space}. 2026. \href{https://arxiv.org/abs/2607.05349}{arXiv:2607.05349}, \href{https://arxiv.org/abs/2607.05349v2}{arXiv:2607.05349v2}.
+\end{thebibliography}
 \end{document}

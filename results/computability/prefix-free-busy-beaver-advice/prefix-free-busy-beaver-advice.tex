@@ -12,6 +12,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/729601357b6a12bdebf2e28c0ff56113995dff95/results/computability/prefix-free-busy-beaver-advice/prefix-free-busy-beaver-advice.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -116,12 +121,17 @@ Given $S(n)$ and $n$, bounded simulation of the threshold machines recovers $\lf
 \end{proof}
 
 \paragraph{Provenance.} Theorem~\ref{gap} is a deduction from Tadaki's earlier estimate and standard prefix additivity. Theorem~\ref{late} gives a separate counting argument. Theorem~\ref{classic} combines the classical record-complexity estimate with additivity and telescoping. The one-bit observation illustrates the distinction between the two models and is included with the earlier argument and suggestion credited above.
+
+\paragraph{Ties in the runtime enumeration.} A finite batch in the length-specific enumeration always has a well-defined last runtime, including when several halts occur at the same step. Simulating all shorter programs through that step includes every tied halt. The omitted output therefore cannot be produced by any of those programs within the inclusive time bound used in the Kraft request.
+
+\paragraph{Formal scope.} For every optimal prefix-free machine with effective bounded simulation, a fixed-width binary advice word suffices to obtain the next runtime record from the current record alone. A uniform constant also bounds the number of programs at the next input length that halt after the current record. The sharp two-sided conditional-complexity estimates for arbitrary increments, the classical state-count average, and the Martin-Löf randomness comparison remain outside this entry. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PrefixConstantAdvice.lean#L934}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/prefix-free-busy-beaver-advice/comparator.json}{Compared statements}.
+
 \begin{thebibliography}{9}\raggedright
 \bibitem{aaronson} S. Aaronson, \emph{The Busy Beaver Frontier}, SIGACT News 51(3) (2020), 32--54. \href{https://docs.bbchallenge.org/papers/Aaronson2020.pdf}{Survey PDF}.
 \bibitem{tadaki} K. Tadaki, \emph{Chaitin $\Omega$ numbers and halting problems}, 2009 preprint, Theorems 3.9--3.10. \href{https://arxiv.org/abs/0904.1149}{arXiv:0904.1149}.
 \bibitem{terris} T. Terris, \emph{Deriving $BB_L(n+1)$ from $BB_L(n)$ with $O(\log\log n)$ advice bits}, March 2025. \href{https://tkterris.github.io/2025/03/13/evolving-busy-beavers.html}{Author's article}.
 \bibitem{kolm} A. Shen, V. Uspensky and N. Vereshchagin, \emph{Kolmogorov Complexity and Algorithmic Randomness}, AMS, 2017. \href{https://www.lirmm.fr/~ashen/kolmbook-eng.pdf}{Authors' text}.
 \bibitem{brumleve} D. Brumleve, answer to \emph{What properties of busy beaver numbers are computable?}, 2017, including the state-count inverse and the random-bit suggestion. \href{https://math.stackexchange.com/questions/271834/what-properties-of-busy-beaver-numbers-are-computable}{Original discussion}.
-\bibitem{ya} A. Yedidia and S. Aaronson, \emph{A relatively small Turing machine whose behavior is independent of set theory}, 2016, Section 8.3.2, introspective writing and extraction of a binary program. \href{https://arxiv.org/abs/1605.04343}{arXiv:1605.04343}.
+\bibitem{ya} A. Yedidia and S. Aaronson, \emph{A relatively small Turing machine whose behavior is independent of set theory}, 2016, Section 8.3.2, introspective writing and extraction of a binary program. \href{https://arxiv.org/abs/1605.04343}{arXiv:1605.04343}. \emph{Complex Systems} 25 (2016), 297--328; \href{https://doi.org/10.25088/complexsystems.25.4.297}{published version}.
 \end{thebibliography}
 \end{document}

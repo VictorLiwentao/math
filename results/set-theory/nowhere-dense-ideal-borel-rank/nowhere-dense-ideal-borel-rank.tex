@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=34mm,top=30mm,bottom=30mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +16,13 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/nowhere-dense-ideal-borel-rank/nowhere-dense-ideal-borel-rank.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={The Borel rank of nowhere dense ideals with a sigma-compact base},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
 \begin{abstract}
 If a topology on a countable set has an $F_\sigma$ base in the Cantor coding of subsets, its nowhere dense ideal is $F_{\sigma\delta}$. Finite sets meeting compact families of basic open sets give the upper bound. The rational line attains it.
 \end{abstract}
@@ -29,7 +35,15 @@ Removing the empty basic open set preserves $F_\sigma$, since its complement is 
 Now $A$ is nowhere dense precisely when no basic open set lies inside $\overline A$. For fixed $i$, this requires the open subsets $\{U\in K_i:x\in U\}$, over all $x\notin\overline A$, to cover $K_i$. By compactness this is equivalent to the existence of a finite $F\subseteq X$ meeting every member of $K_i$ and satisfying $F\cap\overline A=\varnothing$. Which finite $F$ meet all of $K_i$ is independent of $A$. Each such $F$ yields a finite intersection of the $F_\sigma$ conditions computed above. Taking the countable union over $F$ gives an $F_\sigma$ condition. Taking the intersection over $i$ gives the claim.
 \end{proof}
 The countable base of $\mathbb Q$ is $F_\sigma$ as a family of sets. For sharpness take disjoint rational open intervals $(U_i)$ whose union is dense, for example $(j,j+1)\cap\mathbb Q$ for $j\in\mathbb Z$, reindexed by $\omega$. In each $U_i$ choose disjoint finite nonempty sets $F_{ij}$ so that $F_{ij}$ meets each of the first $j$ basic subintervals of $U_i$. The continuous map $(a_{ij})\mapsto\bigcup_{a_{ij}=1}F_{ij}$ has nowhere dense output exactly when every row has finite support. In the finite-row case one can shrink any open set inside some $U_i$ and avoid the finitely many chosen points there. An infinite row makes the image dense in $U_i$. The row-finite matrix set is the standard $\boldsymbol\Pi^0_3$-complete test set.
-\paragraph{Source.} C. Uzc\'ategui Aylwin, \href{https://doi.org/10.18273/revint.v37n1-2019009}{Ideals on countable sets: a survey with questions} (2019), Question 6.3. Theorem 6.2(ii) there gives a coanalytic upper bound for such bases; part (iii) records the sharp rank under additional topological hypotheses.
+\paragraph{Source.} C. Uzc\'ategui Aylwin, Ideals on countable sets: a survey with questions~\cite{ref1} (2019), Question 6.3. Theorem 6.2(ii) there gives a coanalytic upper bound for such bases; part (iii) records the sharp rank under additional topological hypotheses.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/NowhereDenseCompleteness.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{The compact projection step.} If $A_j\to A$ and each $A_j$ admits a suitable basic neighborhood in a fixed compact family $K_i$, choose a convergent subsequence of those neighborhoods. Coordinatewise convergence preserves membership of the specified point and disjointness from $A$. The limit is a witness in $K_i$, proving the projection closed before taking the countable union over $i$.
+
+\paragraph{Status.} Research draft. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal scope.} Proves the F-sigma-delta upper bound in the general countable topology and the matching Pi-zero-three completeness of the nowhere dense ideal on the rational line. All mathematical claims in the manuscript are covered. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/NowhereDenseBorelRank.lean#L162}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/nowhere-dense-ideal-borel-rank/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Carlos Uzcátegui Aylwin. \emph{Ideals on countable sets: a survey with questions}. Revista Integración 37 (2019), 167--198. \href{https://doi.org/10.18273/revint.v37n1-2019009}{DOI}.
+\end{thebibliography}
 \end{document}

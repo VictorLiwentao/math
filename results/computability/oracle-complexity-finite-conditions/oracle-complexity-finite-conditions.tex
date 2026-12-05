@@ -16,7 +16,13 @@
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/oracle-complexity-finite-conditions/oracle-complexity-finite-conditions.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{pdftitle={Random oracles require exponentially long finite conditions},colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
 \begin{abstract}
 Romashchenko, Shen and Zimand asked whether polynomial-length finite conditions can reproduce oracle plain Kolmogorov complexities on all strings of length at most $n$, within logarithmic error. For every Martin-L\"of random oracle and every fixed error constant, exponentially many condition bits are necessary for all sufficiently large $n$. One direction of the approximation on the strings of length exactly $n$ already forces the bound.
 \end{abstract}
@@ -40,9 +46,19 @@ At most $2^{n-2L+1}$ strings belong to $S_y$, by counting plain programs. For fi
 
 These events are uniformly effectively open for the fixed $c$: for each of finitely many conditions enumerate the halting outputs of short programs and the cylinders on which all sampled words occur among those outputs. The probability bounds have a computable summable tail (for large $n$, $k\ge n/2$). Taking unions of tails gives a Martin-L\"of test; a random $X$ belongs to only finitely many of the events. Apply this argument for each integer $c$. An arbitrary fixed $O(\log n)$ tolerance is eventually bounded by $cL$ for some such $c$.
 \end{proof}
+
+\paragraph{Uniformity over proposed conditions.} Each oracle block used in the random construction is read at fresh coordinates, so its sample is independent of the preceding blocks under fair-coin measure. For a fixed finite condition the small-description set is fixed before those samples are drawn. One may thus multiply the individual probability bounds first and take the union over candidate conditions afterwards.
+
 \paragraph{Scope.}
 The condition may be chosen noncomputably after seeing $X$ and $n$. The proof bounds its length whenever it exists. The unrestricted existence question and the version requiring agreement on a prescribed polynomial-size family remain separate.
-\paragraph{Source.} A. Romashchenko, A. Shen and M. Zimand, \href{https://arxiv.org/abs/2203.15109}{27 Open Problems in Kolmogorov Complexity}, Question 4, p.~6 of the preprint. The original column appeared in \href{https://doi.org/10.1145/3510382.3510389}{ACM SIGACT News 52(4)} in December 2021.
+\paragraph{Source.} A. Romashchenko, A. Shen and M. Zimand, 27 Open Problems in Kolmogorov Complexity~\cite{ref1}, Question 4, p.~6 of the preprint. The original column appeared in ACM SIGACT News 52(4)~\cite{ref2} in December 2021.
 
 \paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+
+\paragraph{Verification.} The proof is given in the text.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Andrei Romashchenko, Alexander Shen and Marius Zimand. \emph{27 Open Problems in Kolmogorov Complexity}. 2022. \href{https://arxiv.org/abs/2203.15109}{arXiv:2203.15109}. \emph{ACM SIGACT News} 52 (2021), 31--54; \href{https://doi.org/10.1145/3510382.3510389}{published version}.
+\bibitem{ref2} Andrei Romashchenko, Alexander Shen and Marius Zimand. \emph{27 Open Problems in Kolmogorov Complexity}. ACM SIGACT News 52 (2021), 31-54. \href{https://doi.org/10.1145/3510382.3510389}{DOI}.
+\end{thebibliography}
 \end{document}

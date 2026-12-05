@@ -13,7 +13,16 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/permutation-patterns/foatic-telescoping/foatic-telescoping.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}The certificates in all thirteen rows hold. The proofs use corner entries of permutation diagrams, descents of cycle words and a record-preservation identity.\end{abstract}
+
 Write $F$ for the map that puts each permutation in cycle notation with the largest element first in each cycle, arranges cycles by increasing maximum and erases parentheses. Let $C,R,I$ be complement, reversal and inversion, $Q=CR$ (Mao writes $Q^2$), and $D=QI$. A row labelled $A,B$ uses $u=F^{-1}AF(\pi)$ and $\tau\pi=B(u)$.
 \begin{theorem}All thirteen functions proposed in Mao's Table 4 satisfy $s(\pi)=f(\pi)-f(\tau\pi)+c$ for every permutation.\end{theorem}
 Set $a=[\pi(1)=1], b=[\pi(n)=n], c_0=[\pi(1)=n], d=[\pi(n)=1]$, and $e=[\pi\text{ has one cycle}]$. For $w=F\pi$, its four corner indicators in order $(a,b,c_0,d)$ are $(a,b,e,c_0)$ of $\pi$. Indeed the first letter is 1 exactly when 1 is a singleton, the last is $n$ exactly when $n$ is a singleton, the first is $n$ exactly when there is just one cycle, and the last is 1 exactly when 1 maps cyclically back to $n$. For $n>1$, $d(\pi)$ means that $w$ contains the adjacent letters $n,1$, a property preserved by $Q$. Consequently $d(F^{-1}QF\pi)=d(\pi)$. The identity holds also at $n=1$ directly.
@@ -36,5 +45,15 @@ For instance in row 3, $b(Cu)=d(u)=d$ and $d(Cu)=b(u)=a$. In rows 5--7 the corne
 \paragraph{Excedances.} In rows 10--11 $A=Q$ and $B=I$ or $Q$. Let $E,N,W$ denote excedances, antiexcedances and weak excedances. We have $N(\pi)=\mathrm{des}(F\pi)$: decreases along the written cycle edges are exactly the descents of the word, with neither a downward wrap to the largest element nor a descent between successive cycles. Reverse-complementation preserves the descent count. Thus $N(u)=N(\pi)$, and either choice of $B$ gives $E(\tau\pi)=N(u)$. As $W=n-N$, this gives $W(\pi)+E(\pi)=n+E(\pi)-E(\tau\pi)$.
 \paragraph{Records.} For rows 12--13 let $L$ count left-to-right maxima and $J$ right-to-left minima. Reflection by $I$ or by $Q$ exchanges these counts: a point with no strictly smaller value to its right corresponds to a point with no strictly larger value to its left. Mao's Proposition 5.8 gives $J(F^{-1}QF\pi)=J(\pi)$. Therefore $L(\tau\pi)=J(\pi)$, proving the proposed $f=L$ for $s=L-J$. Telescoping around any orbit yields the stated orbit averages. The underlying homomesies and the last proposition are credited separately from the verification of the displayed certificates.
 
-\paragraph{Original question.} Peter Mao (2026), Section 7, Table 4. \url{https://arxiv.org/abs/2610.40882}.
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Original question.} Peter Mao (2026), Section 7, Table 4. \cite{ref1}.
+
+\paragraph{Why the orbit sum telescopes.} If the certificate difference at $\pi$ is $f(\pi)-f(\tau\pi)$, summing it at $\pi,\tau\pi,\ldots,\tau^{r-1}\pi$ leaves $f(\pi)-f(\tau^r\pi)=0$ on an orbit of length $r$. No assumption that different table rows have the same orbit partition is needed.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} Every nonempty finite permutation satisfies all thirteen pointwise certificate identities in Mao's Table 4. Summing a certificate along a closed orbit gives its predicted average. No Table 4 row is omitted. As in the manuscript's endpoint notation, the permutation has at least one letter. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/FoaticActions.lean#L593}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/foatic-telescoping/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Peter Mao. \emph{Foatic Homomesy}. 2026. \href{https://arxiv.org/abs/2610.40882}{arXiv:2610.40882}.
+\end{thebibliography}
+\end{document}

@@ -13,7 +13,16 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/permutation-patterns/lehmer-rotation-patterns/lehmer-rotation-patterns.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}The classification covers ordinary patterns, required position adjacencies and either endpoint anchor. No pattern of length at least four qualifies. At length three, the possible bonds depend on whether the pattern is monotone.\end{abstract}
+
 A positional pattern consists of a permutation $p$ of length $k$ and required adjacencies on the index list $0,i_1,\ldots,i_k,n+1$. Encode requirements by a mask: bit 0 forces $i_1=1$, bit $j$ for $1\le j<k$ forces $i_{j+1}=i_j+1$, and bit $k$ forces $i_k=n$. Unset bits impose no restriction. An occurrence has relative order $p$. Call a count homomesic if at each $n$ its average is the same on every orbit.
 \begin{theorem}For $k=1$ all masks work. For $k=2$ both permutations work exactly for masks $0,1,2,3,6,7$. For $k=3$ the following list is exhaustive:
 \[
@@ -33,5 +42,15 @@ The Lehmer digits $a_i$ are the zero-based ranks of successive entries among the
 If $b$ is odd the first factor vanishes, and if it is even the second sum has even length or is empty. The event thus has its independent probability $1/6$. Complementing values negates the code up to fixed offsets, taking one orbit to an orbit with reversed rotation and interchanging the two monotone shapes.
 \paragraph{Necessity.} For $k\ge4$ take $n=k$. Every anchor or bond is then satisfied and the statistic is the indicator of a single permutation. There are at least two orbits because $k!>\operatorname{lcm}(1,\ldots,k)$ (the factors 2 and 4 share a divisor). Only one orbit meets the support. For completeness the remaining finite exclusions are certified by the accompanying short exhaustive program. At $n=4,5,6$ enumerate each mixed-radix code once, decompose into rotation orbits, decode using successive order statistics and sum literal occurrence indicators. Eliminate each shape-mask pair whose orbit totals differ. The surviving length-three counts after these stages are $44,40,28$; at length two exactly the twelve listed pairs survive by the last stage. Since every survivor has an all-length proof above, these finite exclusions finish the classification. The source's Propositions 4.30 and 4.35 already cover several sufficient cases.
 
-\paragraph{Original question.} In March 2023 Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch posed \href{https://arxiv.org/abs/2206.13409}{Problem~4.36} in the revised preprint.
-\medskip\noindent\textit{Independent review pending.}\end{document}
+\paragraph{Original question.} In March 2023 Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch posed Problem~4.36~\cite{ref1} in the revised preprint.
+
+\paragraph{Why one finite witness refutes a universal orbit average.} Homomesy here requires the same mean on every orbit at every permitted length. Two orbits at a single length with different means therefore refute the assertion for that specified pattern. The all-length classification additionally needs the reduction covering longer patterns and the separate identities for the surviving patterns.
+
+\medskip\noindent\textit{Independent review pending.}
+
+\paragraph{Formal scope.} All positional pattern counts of length one are homomesic. Both length-two shapes are homomesic precisely for masks 0, 1, 2, 3, 6 and 7. All six length-three shapes work for masks 2, 3, 14 and 15, and exactly the two monotone shapes additionally work for masks 6 and 7. Every longer pattern fails. The source question also discusses other classes of statistics. The theorem and this package concern individual positional pattern counts. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/LehmerSufficiency.lean#L9}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/lehmer-rotation-patterns/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch. \emph{Homomesies on permutations: An analysis of maps and statistics in the FindStat database}. Mathematics of Computation 93 (2023), 921-976. \href{https://arxiv.org/abs/2206.13409}{arXiv:2206.13409}, \href{https://doi.org/10.1090/mcom/3866}{DOI}.
+\end{thebibliography}
+\end{document}

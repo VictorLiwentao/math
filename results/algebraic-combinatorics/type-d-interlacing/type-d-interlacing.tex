@@ -2,17 +2,26 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage[letterpaper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Strict interlacing in consecutive ranks for type-D Eulerian polynomials}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \newcommand{\done}{\hfill\(\square\)}
 \pdftrailerid{}
-\begin{document}
-\begin{center}{\Large\bfseries Strict interlacing in consecutive ranks\\ for type-$D$ Eulerian polynomials}\par
-\small Wentao Li and GPT-6.2 Astra (OpenAI)\\[3pt]{\small Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7352455b8533af7423d0e660c9b03d5d9fd20af7/type-d-interlacing/type-d-interlacing.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}\end{center}
+\title{Strict interlacing in consecutive ranks for type-D Eulerian polynomials}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7352455b8533af7423d0e660c9b03d5d9fd20af7/type-d-interlacing/type-d-interlacing.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
-The question is whether consecutive type-$D$ Eulerian polynomials have alternating zeros. We show that the alternation is strict from rank three onward. The argument works for Brenti's entire positive-$q$ family. It uses the known interlacing within a row of a refinement and proves that the entries of a row cannot vanish simultaneously. [\href{https://doi.org/10.1016/j.jmaa.2022.126019}{Chow, \S5}; \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{SymCat, Interlacing of Eulerian-type polynomials}]
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}For every $q>0$, the zeros at consecutive ranks strictly interlace from rank three onward.\end{abstract}
+
+
+The question is whether consecutive type-$D$ Eulerian polynomials have alternating zeros. We show that the alternation is strict from rank three onward. The argument works for Brenti's entire positive-$q$ family. It uses the known interlacing within a row of a refinement and proves that the entries of a row cannot vanish simultaneously. [Chow, \S5~\cite{ref1}; SymCat, Interlacing of Eulerian-type polynomials~\cite{ref2}]
 
 For a signed permutation $w$ of $[n]$, define $d(w)$ to count its adjacent descents plus the indicator of $w_1+w_2<0$, and $e(w)$ to count its negative entries. Following Brenti's identity in Yang and Zhang, write
 \[
@@ -28,7 +37,7 @@ Fix $q>0$ and set $T_n=(1+q)D_n$. Use the refinement $T_n=\sum_{i=0}^{2n-1}F_{n,
  F_{n+1,i}/w_i=T_n+(x-1)\sum_{j<c_i}F_{n,j}.
  \tag{1}
 \]
-In particular $F_{n+1,0}=T_n$. We use Yang and Zhang's theorem that for each rank $s\ge4$ the ordered row is mutually interlacing. Thus $F_{s,0}$ interlaces every other $F_{s,i}$, allowing equality. In the equal-degree case the largest root of $F_{s,i}$ is at least the largest root of $F_{s,0}$. [\href{https://arxiv.org/abs/1401.6273}{Yang and Zhang, Lemma 3.3 and Proposition 3.7}; \href{https://arxiv.org/abs/1208.3831}{Savage and Visontai, Lemma 3.14 and Theorem 3.15, for $q=1$}]
+In particular $F_{n+1,0}=T_n$. We use Yang and Zhang's theorem that for each rank $s\ge4$ the ordered row is mutually interlacing. Thus $F_{s,0}$ interlaces every other $F_{s,i}$, allowing equality. In the equal-degree case the largest root of $F_{s,i}$ is at least the largest root of $F_{s,0}$. [Yang and Zhang, Lemma 3.3 and Proposition 3.7~\cite{ref3}; Savage and Visontai, Lemma 3.14 and Theorem 3.15, for $q=1$~\cite{ref4}]
 
 \textbf{Lemma.} No row has a common zero. Indeed rank two contains a nonzero constant, and $1$ is never a zero because the entries at $1$ are positive. As $i$ runs from $0$ to $2n+1$, $c_i$ goes from $0$ to $2n$ in increments of zero or one. When it passes from $j$ to $j+1$, subtracting the two instances of (1) gives $(x-1)F_{n,j}$. A common zero different from $1$ in row $n+1$ would therefore be a common zero of every entry of row $n$. Induction proves the lemma.\done
 
@@ -46,7 +55,21 @@ For the starting ranks, $D_2=(1+x)(1+qx)$. Formula (1) gives
 Hence $D_3(-1)=2(q-1)(q+1)$ and $D_3(-1/q)=-(q-1)(q+1)^2/q^2$. For $q\ne1$, the leftmost of the two roots of $D_2$ has positive $D_3$ value and the rightmost has negative value. With the signs at $-\infty$ and $0$ this proves strict interlacing. For $q=1$, $D_3=(1+x)(1+10x+x^2)$ has three simple negative roots, the outer two straddling $-1$. This establishes the base needed for every $q>0$.\done
 
 \small
-\textbf{Status and reproducibility.} Savage and Visontai's Theorem 2.7 already uses the first entry of a refined row to deduce weak consecutive interlacing for ordinary $\mathbf{s}$-Eulerian polynomials. We use the type-$D$ refinement, with its different initial rows, and the common-zero argument to obtain strictness. Yang and Zhang established real-rootedness for $q>0$. Ma studied the relative locations of three classical types at fixed rank. A literature search through 18 November 2026 found no prior proof of this strict consecutive-rank statement. The note awaits independent review. [\href{https://arxiv.org/abs/2608.02357}{Ma}; \href{https://doi.org/10.1137/16M1084651}{Yang and Zhang, journal article}]
+
+\paragraph{How the root count gives simplicity.} Once the sign alternation forces one zero in each of as many disjoint open intervals as the polynomial's degree, each interval contains exactly one simple zero. An endpoint or a repeated zero would consume another degree. The common root at the initial ranks has to be handled before applying this counting argument.
+
+\textbf{Status and reproducibility.} Savage and Visontai's Theorem 2.7 already uses the first entry of a refined row to deduce weak consecutive interlacing for ordinary $\mathbf{s}$-Eulerian polynomials. We use the type-$D$ refinement, with its different initial rows, and the common-zero argument to obtain strictness. Yang and Zhang established real-rootedness for $q>0$. Ma studied the relative locations of three classical types at fixed rank. A literature search through 18 November 2026 found no prior proof of this strict consecutive-rank statement. The note awaits independent review. [Ma~\cite{ref5}; Yang and Zhang, journal article~\cite{ref6}]
 
 The accompanying \texttt{verify.py} checks the recurrence against direct enumeration of signed permutations in small ranks and uses signed polynomial remainders to certify strict interlacing exactly through rank 16 at four positive values of $q$. Run \texttt{python3 verify.py} from the note's directory with SymPy installed.
+
+\paragraph{Formal scope.} For every positive real q and n \ensuremath{\ge} 3, the n simple negative roots of the type-D Eulerian polynomial lie strictly between the n+1 simple negative roots at the next rank. The same holds for n = 2 unless q = 1, where the common root is -1. The proof addresses the consecutive-rank interlacing theorem in the manuscript. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/TypeDInterlacing.lean#L32}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/type-d-interlacing/comparator.json}{Compared statements}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} Chak-On Chow. \emph{New proofs of interlacing of zeros of Eulerian polynomials}. Journal of Mathematical Analysis and Applications 510 (2022), 126019. \href{https://doi.org/10.1016/j.jmaa.2022.126019}{DOI}.
+\bibitem{ref2} Per Alexandersson. \emph{Real-rooted polynomials: open problems}. Symmetric Functions Catalogue. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Source}.
+\bibitem{ref3} Arthur L. B. Yang and Philip B. Zhang. \emph{Mutual Interlacing and Eulerian-like Polynomials for Weyl Groups}. 2014. \href{https://arxiv.org/abs/1401.6273}{arXiv:1401.6273}.
+\bibitem{ref4} Carla D. Savage and Mirkó Visontai. \emph{The $s$-Eulerian polynomials have only real roots}. 2012. \href{https://arxiv.org/abs/1208.3831}{arXiv:1208.3831}. \emph{Transactions of the American Mathematical Society} 367 (2014), 1441--1466; \href{https://doi.org/10.1090/s0002-9947-2014-06256-9}{published version}.
+\bibitem{ref5} Shi-Mei Ma. \emph{The half interlacing property among the types A, B and D Eulerian polynomials}. 2026. \href{https://arxiv.org/abs/2608.02357}{arXiv:2608.02357}.
+\bibitem{ref6} Arthur L. B. Yang and Philip B. Zhang. \emph{Brenti's Open Problem on the Real-Rootedness of $q$-Eulerian Polynomials of Type $D$}. SIAM Journal on Discrete Mathematics 31 (2017), 918-926. \href{https://doi.org/10.1137/16M1084651}{DOI}.
+\end{thebibliography}
 \end{document}

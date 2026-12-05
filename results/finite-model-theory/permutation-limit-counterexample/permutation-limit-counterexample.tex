@@ -13,6 +13,11 @@
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
 \date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/077c24810366c0d3c7e8a6b96d7c96138459d12b/results/finite-model-theory/permutation-limit-counterexample/permutation-limit-counterexample.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
+
+\usepackage{xcolor}
+\definecolor{reviewlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=reviewlink,citecolor=reviewlink,urlcolor=reviewlink,pdfdisplaydoctitle=true}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -83,8 +88,12 @@ The corresponding root bound is $\max(L,K-1)/K<1$. Overlaps among the three clas
 
 Take $w=5000$ in (1). Then $L=44104$, $H=45000$, and $K=44500$ satisfies the strict inequalities. This proves the theorem. A rank-one sentence in this language is constant on nonempty structures. In each quantifier scope the only atomic comparisons are reflexive equalities and irreflexive self-comparisons. Boolean combinations do not change that conclusion. Thus rank two is optimal.
 
+\paragraph{Why two adjacent sizes disprove convergence.} The distinguishing event is expressed by the same sentence at every size. A numerical sequence converging along all sizes would have the same limit on $n_i+1$ and $n_i+2$. Their respective limits of one and zero therefore contradict convergence, independently of how sparse the sequence $(n_i)$ is.
+
 \paragraph{Scope.}
 This is a counterexample to the general first-order convergence question for proper hereditary classes. The separate sum-closed question \cite[Question 5.3]{bk} requires other arguments. Indeed our construction has unequal upper and lower growth rates. To see the upper bound at the low sizes, deletion of the last entry gives $c_{t+1}\le(t+1)c_t$, since the old permutation and the rank of the deleted value determine the extension. Hence $|\D_{n_i+2}|^{1/(n_i+2)}\to K$, while $|\D_{n_i+1}|\ge c_{n_i}$. A sum-closed class with members of every size has a growth rate by supermultiplicativity. For positive results on small permutation classes see \cite{small}.
+
+\paragraph{Formal scope.} In the full first-order language of equality and the two strict permutation orders, the first-minimum event is expressible with quantifier rank two and cannot be expressed with smaller rank. The manuscript's oscillation theorem still requires the cited Pantone--Vatter grid estimates. \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/SolvedProblems/PermutationQuantifierRank.lean#L72}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/896f82a0b6aa8fb2ce202c9857b26907345cabe9/lean/submissions/permutation-quantifier-rank/comparator.json}{Compared statements}.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{bk} S. Braunfeld and M. Kukla, \emph{Logical limit laws for layered permutations and related structures}, Enumerative Combinatorics and Applications 2:4 (2022), Article S4PP2, \href{https://doi.org/10.54550/ECA2022V2S4PP2}{doi:10.54550/ECA2022V2S4PP2}.
