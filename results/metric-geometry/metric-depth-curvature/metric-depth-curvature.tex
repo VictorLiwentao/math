@@ -11,11 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Constant curvature characterizes universal convexity of metric depth regions on Hadamard manifolds}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/metric-geometry/metric-depth-curvature/metric-depth-curvature.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
 
-\paragraph{Sources.} \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy (2019), Problem 15}, asks which Euclidean depth properties carry over to non-Euclidean spaces. For the distance-comparison halfspaces used by \href{https://doi.org/10.1080/01621459.2021.2011298}{Dai and L\'opez-Pintado, \emph{Tukey's Depth for Object Data}, Theorem 1(d) and Proposition 1}, the present question is geodesic quasiconcavity for every law. We use the classical bisector characterization recalled by \href{https://msp.org/pjm/1976/64-1/pjm-v64-n1-p04-s.pdf}{J. K. Beem (1976), p.~67 of the journal article, introduction}.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Constant curvature characterizes universal convexity of metric depth regions on Hadamard manifolds}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a connected finite-dimensional Hadamard manifold, every probability law has geodesically convex metric halfspace depth regions exactly when sectional curvature is constant. Two equally weighted observations already detect failure.
+\end{abstract}
+
+\paragraph{Why two observations suffice.} The universal quantifier over laws allows a two-point test. This reduces failure of depth convexity to the geometry of distance-comparison sets, where the bisector characterization applies.
+
+\paragraph{Sources.} Nagy (2019), Problem 15~\cite{ref1}, asks which Euclidean depth properties carry over to non-Euclidean spaces. For the distance-comparison halfspaces used by Dai and L\'opez-Pintado, \emph{Tukey's Depth for Object Data}, Theorem 1(d) and Proposition 1~\cite{ref2}, the present question is geodesic quasiconcavity for every law. We use the classical bisector characterization recalled by J. K. Beem (1976), p.~67 of the journal article, introduction~\cite{ref3}.
 \begin{theorem}For any geodesic metric space use $H_{a,b}=\{x:d(x,a)\le d(x,b)\}$ and $D_P(x)=\inf_{H\ni x}P(H)$. The following are equivalent: (i) every upper depth region of every Borel probability is geodesically convex, meaning it contains every joining geodesic; (ii) this holds at level $1/2$ for all equal two-point laws; (iii) every strict cell $\{d(\cdot,a)<d(\cdot,b)\}$ is geodesically convex. On a connected finite-dimensional complete simply connected Riemannian manifold of nonpositive sectional curvature and dimension at least two these are equivalent to constant sectional curvature.\end{theorem}
 \begin{proof}
 For every $\alpha$, the region $\{D_P\ge\alpha\}$ is precisely the intersection of complements of all closed cells of mass less than $\alpha$. Each complement is an opposite strict cell. This proves (iii) implies (i), and (i) implies (ii). If a strict cell contains the endpoints $u,v$ of a geodesic missing the cell at $z$, put half the mass at each endpoint. Both endpoints have depth at least $1/2$. The complementary closed cell contains $z$ and has zero mass, contradicting (ii).
@@ -23,5 +48,13 @@ On the stated manifold the squared distances are smooth; their difference has no
 \end{proof}
 This classification concerns metric comparison halfspaces. The source's sufficient condition for center-outward monotonicity and its examples of space forms are prior work.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MetricDepthCells.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} Universal geodesic convexity of all upper comparison-depth regions is equivalent to convexity at level one half for every equal two-point law and to geodesic convexity of every strict distance-comparison cell. Euclidean spaces satisfy all three conditions. The specialization identifying constant sectional curvature on Hadamard manifolds, including the flat-bisector rigidity theorem and the hyperbolic-space case, remains open in Lean.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MetricDepthCells.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MetricDepthCells.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/metric-depth-curvature/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{ref2} Xiongtao Dai, Sara Lopez-Pintado and for the Alzheimer’s Disease Neuroimaging Initiative. Tukey’s Depth for Object Data. \emph{Journal of the American Statistical Association} 118 (2023), 1760-1772. \href{https://doi.org/10.1080/01621459.2021.2011298}{doi:\nolinkurl{10.1080/01621459.2021.2011298}}.
+\bibitem{ref3} John Kelly Beem. Characterizing Finsler spaces which are pseudo-Riemannian of constant curvature. \emph{Pacific Journal of Mathematics 64} (1976). \href{https://msp.org/pjm/1976/64-1/pjm-v64-n1-p04-s.pdf}{Source}.
+\end{thebibliography}
 \end{document}

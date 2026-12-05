@@ -12,14 +12,34 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A depth-independent width for stable ReLU graph separation}}
 \title{A depth-independent width for stable ReLU graph separation}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/wide-relu-graph-separation/wide-relu-graph-separation.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries A depth-independent width for stable ReLU graph separation}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 Width 2n+2 suffices at every fixed depth on graphs of at most n vertices. The expected output separation has a power-law lower bound in Tree Mover's Distance.
 \end{abstract}
+
+\paragraph{Source of the question.} Yair Davidson and Nadav Dym (Section 4.2 (ICLR 2025))~\cite{ref1}.
+
+\paragraph{Width and separation.} The width bound controls the number of features used on graphs up to the prescribed size. The metric estimate also needs quantitative separation after averaging over the random features.
+
 \section*{The width question after Section 4.2}
-Davidson and Dym ask whether a sufficiently wide ReLU-sum message-passing network separates graphs in expectation by a power of their depth-$K$ Tree Mover's Distance, abbreviated TMD. A width-one counterexample prevents a direct composition of the single-aggregation estimates. For graphs of at most $n$ vertices with features in a fixed compact subset of $\mathbb R^d$, width $2n+2$ suffices at every depth. We give a constructive bound. Independent channel projections and linear-combine rows are uniform on their unit spheres, and biases are uniform on compact intervals covering each layer's possible projected values with a positive margin. These are the source's bounded-feature initialization conventions, with interval size chosen per layer. Use the linear combine with a sphere row on the concatenated self and aggregate features (or the source's two separate random linear maps, as explained below).
+Davidson and Dym~\cite{ref1} ask whether a sufficiently wide ReLU-sum message-passing network separates graphs in expectation by a power of their depth-$K$ Tree Mover's Distance, abbreviated TMD. A width-one counterexample prevents a direct composition of the single-aggregation estimates. For graphs of at most $n$ vertices with features in a fixed compact subset of $\mathbb R^d$, width $2n+2$ suffices at every depth. We give a constructive bound. Independent channel projections and linear-combine rows are uniform on their unit spheres, and biases are uniform on compact intervals covering each layer's possible projected values with a positive margin. These are the source's bounded-feature initialization conventions, with interval size chosen per layer. Use the linear combine with a sphere row on the concatenated self and aggregate features (or the source's two separate random linear maps, as explained below).
 
 \textbf{Claim.} For each fixed $n,d,K,p\ge1$ (also $K=0$), there are $c>0$, $b<\infty$ such that
 \[
@@ -40,10 +60,13 @@ The derivative is the negative difference of the upper-tail counts. The one-dime
 
 \textbf{From a witness to an expectation.} All supports are compact products of spheres and intervals. Network outputs on bounded-size graphs are uniformly Lipschitz as functions of all the parameters, by induction using bounded inputs, linear maps, finite sums and the Lipschitz ReLU. A parameter ball of radius $c_3 D$ about the constructed choice therefore preserves at least half its output difference, where $D=\operatorname{TMD}^{(K)}(G,H)$ and the constant accounts for its bounded range. Every such ball has probability at least $c_4 D^b$ under the indicated product law, even at interval endpoints (zero-dimensional spheres contribute a fixed atom). Integration proves the claim. A single sampled finite ReLU network need not distinguish all pairs simultaneously.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2406.06984}{Yair Davidson and Nadav Dym (2024), Section 4.2 (ICLR 2025)}.
-\item \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/89d0d5c2f720921df93bbb8fef514571-Abstract-Conference.html}{Davidson and Dym, ICLR conference version}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+
+
+\paragraph{Formal verification.} For arbitrary n,d $\ge$ 1, depth K $\ge$ 0, real p $\ge$ 1, nonnegative layer weights and compact feature set, width 2n+2 gives a uniform lower bound$c\,\mathrm{TMD}^{p+b}$on the expected p-th power of the graph output difference. The positive constant is uniform across all pairs of simple graphs with at most n vertices. The optional separate-self-and-aggregate projection architecture and the sharper exponent using intrinsic sphere dimensions are outside the exported results. The formal bound uses the ambient number of coordinates sampled before radial normalization.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/GraphSeparation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/GraphSeparation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/wide-relu-graph-separation/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Yair Davidson and Nadav Dym. On the Hölder Stability of Multiset and Graph Neural Networks. \emph{International Conference on Learning Representations} (2025), 55289--55331. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/89d0d5c2f720921df93bbb8fef514571-Abstract-Conference.html}{Proceedings}. \href{https://arxiv.org/abs/2406.06984}{arXiv:2406.06984}.
+\end{thebibliography}
 \end{document}

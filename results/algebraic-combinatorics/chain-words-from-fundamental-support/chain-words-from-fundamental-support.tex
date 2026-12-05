@@ -12,10 +12,35 @@
 \DeclareMathOperator{\QSym}{QSym}
 \title{Reading longest chains from fundamental support}
 \author{Wentao Li}
-\date{November 20, 2026}
-\begin{document}\maketitle
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/chain-words-from-fundamental-support/chain-words-from-fundamental-support.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
 
-\href{https://arxiv.org/abs/1210.2412}{McNamara and Ward, Question 4.4 (2012)} ask whether equal labeled $P$-partition enumerators force equal maximum chain length. \href{https://arxiv.org/abs/2006.10087}{Lesnevich and McNamara, Question 3.8 (2020)} ask whether containment of fundamental support forces the reverse height inequality. We use height in vertices. Color a cover $W$ when vertex labels increase upwards and $S$ when they decrease. For a nonempty finite labeled poset $P$ let $L(P)$ consist of all subsequences of the cover-color strings of its saturated chains.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Reading longest chains from fundamental support}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The fundamental support determines the height of every labeled poset and which strict and weak edge patterns occur as subsequences on its chains.
+\end{abstract}
+
+\paragraph{What a chain records.} An edge contributes a strict or weak step according to its label. Passing to subsequences allows one support invariant to detect both the maximum chain length and the occurrence of shorter prescribed patterns.
+
+McNamara and Ward, Question 4.4 (2012)~\cite{ref1} ask whether equal labeled $P$-partition enumerators force equal maximum chain length. Lesnevich and McNamara, Question 3.8 (2020)~\cite{ref2} ask whether containment of fundamental support forces the reverse height inequality. We use height in vertices. Color a cover $W$ when vertex labels increase upwards and $S$ when they decrease. For a nonempty finite labeled poset $P$ let $L(P)$ consist of all subsequences of the cover-color strings of its saturated chains.
 \begin{theorem}If $\operatorname{supp}_F K_P\subseteq\operatorname{supp}_F K_Q$, then $L(Q)\subseteq L(P)$. In particular $h(P)\ge h(Q)$, with equality for equal enumerators.\end{theorem}
 \paragraph{A test from support.}
 For a schedule $s_1\dots s_k$ of letters $W,S$, seek a weakly order-preserving map to $[k]$ such that a cover whose two vertices lie in level $i$ must have color $s_i$. Empty levels are allowed. Such a map exists exactly when a label word of a linear extension can be cut into $k$ possibly empty consecutive blocks, with block $i$ increasing for $s_i=W$ and decreasing for $s_i=S$. Given a feasible map, sort each fiber in that order. All edges on a saturated chain between comparable vertices of one fiber lie in that fiber and have its color, so sorting respects the order. Conversely a cut extension supplies the map. The cut condition depends only on the descent set of the extension. Gessel's fundamental expansion identifies these sets with $\operatorname{supp}_F K_P$. Thus every feasible schedule for $P$ is feasible for $Q$.
@@ -24,4 +49,14 @@ Let $\bar W=S$ and $\bar S=W$. A schedule is infeasible exactly when $\bar s_1\c
 
 After $i$ steps a vertex $v$ survives exactly when its original principal ideal contains a saturated chain with $\bar s_1\cdots\bar s_i$ as a subsequence. For $i=0$ a singleton chain suffices. At the next step a vertex survives precisely when there is an opposite-colored edge $a\lessdot b\le v$ with $a$ surviving the preceding steps. Concatenate an inductive witnessing chain below $a$ with a saturated path to $a$, this edge and a saturated path to $v$. In the converse direction use the last selected opposite-colored edge on the witnessing chain. This proves the characterization. Taking contrapositives of schedule inclusion gives language inclusion. A longest word has $h(P)-1$ letters. The empty poset is recognized by degree zero.
 
-\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}\end{document}
+\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}
+
+\paragraph{Formal verification.} If the fundamental descent support of one finite labeled poset is contained in that of another, the second poset's saturated-chain word language is contained in the first's, and its maximum chain height is no larger. Equality of P-partition enumerators implies equality of heights. The result concerns labeled saturated chains and their weak/strict words. The empty poset is included.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ChainWordsReconstruction.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ChainWordsReconstruction.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/chain-words-from-fundamental-support/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Peter R. W. McNamara and Ryan E. Ward. Equality of P-Partition Generating Functions. \emph{Annals of Combinatorics} 18 (2014), 489-514. \href{https://arxiv.org/abs/1210.2412}{arXiv:1210.2412}; \href{https://doi.org/10.1007/s00026-014-0236-7}{doi:\nolinkurl{10.1007/s00026-014-0236-7}}.
+\bibitem{ref2} Nathan R. T. Lesnevich and Peter R. W. McNamara. Positivity Among P-partition Generating Functions. \emph{Annals of Combinatorics} 26 (2022), 171-204. \href{https://arxiv.org/abs/2006.10087}{arXiv:2006.10087}; \href{https://doi.org/10.1007/s00026-021-00563-2}{doi:\nolinkurl{10.1007/s00026-021-00563-2}}.
+\end{thebibliography}
+\end{document}

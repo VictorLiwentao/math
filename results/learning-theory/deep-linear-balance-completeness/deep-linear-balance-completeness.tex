@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Which conservation laws survive in deep linear networks?}}
 \title{Which conservation laws survive in deep linear networks?}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/deep-linear-balance-completeness/deep-linear-balance-completeness.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries Which conservation laws survive in deep linear networks?}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 Additional local laws exist with scalar input and output and wide hidden layers. For square layers of any width and depth, the balance matrices generate every smooth local law at generic weights.
 \end{abstract}
+
+\paragraph{Source of the question.} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré (Section 4, following Proposition 4.1 (NeurIPS 2023))~\cite{ref1}.
+
+\paragraph{Scope of the balance laws.} The classification is local near generic square weights. Rectangular hidden layers with scalar endpoints provide a separate regime in which the familiar balance matrices leave additional local quantities undetermined.
+
 \section*{What counts as a conservation law}
 Write $F(W)=W_L\cdots W_1$. A local law is a smooth function of the weights constant along all data gradient flows in its domain. For squared loss and unrestricted examples the generating fields are the gradients of $\langle A,F\rangle$ as $A$ ranges over matrices (rank-one input/target gradients span all output-input matrices). The same applies under the loss-span condition of Marcotte, Gribonval and Peyré. The familiar balance matrices are $B_j=W_{j+1}^\top W_{j+1}-W_jW_j^\top$, $1\le j<L$. Differentiating gives zero along every generating field.
 
@@ -34,11 +54,15 @@ Let $P(0)=I$, $P'=-v\mathbf1^\top P$ in the $u$ coordinate. Pulling $X_K$ at tim
 
 \textbf{Generic conclusion.} The fields and brackets are polynomial. A minor of a finite list of these fields witnessing the tangent rank above stays nonzero on a Zariski open dense set. A maximal minor of $DB$ stays nonzero there after taking the intersection. Every bracket is tangent to each level of $B$, so equality of ranks persists. The submersion theorem gives local coordinates $(B,z)$. A smooth first integral annihilates the brackets and therefore all $z$ directions. Dependence only on $B$ follows on a product neighborhood. This gives an arbitrary-depth positive result and a counterexample to extrapolation across all architectures. A classification of every rectangular architecture remains open.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2307.00144}{Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré (2023), Section 4, following Proposition 4.1 (NeurIPS 2023)}.
-\item \href{https://arxiv.org/abs/2508.07370}{Marcotte, Peyré and Gribonval, Intrinsic training dynamics of deep neural networks}.
-\item \href{https://proceedings.mlr.press/v267/marcotte25a.html}{Marcotte, Gribonval and Peyré, Conservation laws for ResNets and Transformers}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Related analyses concern intrinsic product dynamics~\cite{ref2} and conservation laws in residual and attention architectures~\cite{ref3}.
+
+\paragraph{Formal verification.} For every hidden width h $\ge$ 2, the scalar-input/output network of widths (1,h,h,1) has h$^2$+2h-1 independent smooth local first integrals at every regular weight. This exceeds the number of independent scalar entries in its two symmetric balance matrices by h-1. On an explicit principal Zariski open dense set no differentiable local postprocessing of the balances can recover the constructed family. The manuscript's separate positive classification of all local laws for generic square matrices of arbitrary depth is unformalized.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/DeepLinearBalances.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/DeepLinearBalances.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/deep-linear-balance-completeness/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré. Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2307.00144}{arXiv:2307.00144}.
+\bibitem{ref2} Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval. Intrinsic training dynamics of deep neural networks. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2508.07370}{arXiv:2508.07370}.
+\bibitem{ref3} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré. Transformative or Conservative? Conservation laws for ResNets and Transformers. \emph{International Conference on Machine Learning} (2025), 43140--43176. \href{https://proceedings.mlr.press/v267/marcotte25a.html}{Proceedings}.
+\end{thebibliography}
 \end{document}

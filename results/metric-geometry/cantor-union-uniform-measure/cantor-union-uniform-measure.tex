@@ -11,9 +11,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Two similar Cantor sets whose union has no uniform measure}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/cantor-union-uniform-measure/cantor-union-uniform-measure.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Two similar Cantor sets whose union has no uniform measure}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two separated similar Cantor sets each possess a limiting maximum-diversity measure, but their union has none. For separated compact subsets of the line an exact gluing formula gives the criterion for convergence.
+\end{abstract}
+
+\paragraph{Source of the question.} Tom Leinster and Emily Roff (Section 10(1), unions and their uniform measure)~\cite{ref1}.
+
+\paragraph{How the two limits interact.} Existence of a limit on each Cantor set controls the distribution within each component. A limit on their union also requires the relative mass of the components to converge.
+
 \paragraph{Question.} Leinster and Roff ask how maximizing and uniform measures behave on unions. A uniform measure is the weak limit, if it exists, of maximum-diversity probabilities as scale tends to infinity. Even two separated similar copies of the same fractal can lose that limit.
 \begin{theorem}
 There is a Cantor set $C\subset[0,1]$ such that $C$ and $2+100C$ each have a unique uniform measure, while $C\cup(2+100C)$ has none. At each finite positive scale its maximizing probability is unique. More generally, for two separated ordered compact subsets of the line that individually have uniform measures, the union has a uniform measure exactly when their relative magnitude fraction has a limit.
@@ -37,7 +65,15 @@ For $x>0$, replacing $k$ by $m+j$ in the series yields
 \]
 Both tails converge geometrically, and $H(b_0 x)=2H(x)$. Now $H(1)>1.74$: the $j=0$ term exceeds $0.75$, and $j\le-1$ contribute at least $\tanh(b_0)>0.99$. Meanwhile $H(100)\le2+100\sum_{j\ge1}(2/b_0)^j<2.021$. In particular $H(100)^2<2H(1)^2$. Along $t=2 b_0^m/g$ the ratio $F(100t)/F(t)$ tends to $H(100)/H(1)$. Along $t=200 b_0^m/g$ it tends to $2H(1)/H(100)$, a different value. The exact gluing law proves the claim.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff, \emph{The maximum entropy of a metric space}, Section 10(1)}.
-\href{https://arxiv.org/abs/0908.1582}{T. Leinster and S. Willerton, \emph{On the asymptotic magnitude of subsets of Euclidean space}} derived the Cantor magnitude series and studied its periodic coefficient. The conclusion here concerns nonexistence of the probability limit on a separated union.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/CantorMagnitudeOscillation.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+T. Leinster and E. Roff, \emph{The maximum entropy of a metric space}, Section 10(1)~\cite{ref1}.
+T. Leinster and S. Willerton, \emph{On the asymptotic magnitude of subsets of Euclidean space}~\cite{ref2} derived the Cantor magnitude series and studied its periodic coefficient. The conclusion here concerns nonexistence of the probability limit on a separated union.
+
+\paragraph{Formal verification.} Proves the ratio of the given Cantor magnitude series at scales 100x and x fails to converge, with explicit bounds along both geometric subsequences. The geometric realization as the magnitude of the Cantor set, convergence of the individual maximizing probabilities and the gluing criterion for their union are separate arguments.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/CantorMagnitudeOscillation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/CantorMagnitudeOscillation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/cantor-magnitude-oscillation/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Tom Leinster and Emily Roff. The maximum entropy of a metric space. \emph{The Quarterly Journal of Mathematics} 72 (2021), 1271--1309. \href{https://arxiv.org/abs/1908.11184}{arXiv:1908.11184}. \href{https://doi.org/10.1093/qmath/haab003}{doi:\nolinkurl{10.1093/qmath/haab003}}.
+\bibitem{ref2} Tom Leinster and Simon Willerton. On the asymptotic magnitude of subsets of Euclidean space. \emph{Geometriae Dedicata} 164 (2013), 287-310. \href{https://arxiv.org/abs/0908.1582}{arXiv:0908.1582}; \href{https://doi.org/10.1007/s10711-012-9773-6}{doi:\nolinkurl{10.1007/s10711-012-9773-6}}.
+\end{thebibliography}
 \end{document}

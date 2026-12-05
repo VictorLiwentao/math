@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,21 +12,41 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The homomorphism counts determined by shortest-path graph refinement}}
 \title{The homomorphism counts determined by shortest-path graph refinement}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 21, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/shortest-path-homomorphisms/shortest-path-homomorphisms.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Shortest-path refinement counts exactly the forests, yet distinguishes connected graphs agreeing on every forest count. No ordinary homomorphism family represents it.
 \end{abstract}
+
+\paragraph{Source of the question.} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendix B and Definition 3.1)~\cite{ref1}.
+
+\paragraph{Why matching forests is decisive.} A representing family could contain only graphs whose counts are determined by the refinement. Once those graphs are identified as forests, a pair agreeing on all forest counts rules out every possible such family at once.
+
 \section*{Question and model}
-Zhang, Gai, Du, Ye, He and Wang ask in Appendix~B for the homomorphism expressivity of distance-based graph neural networks and conjecture existence of such an expressivity class for stable color refinement. We consider the shortest-path distance Weisfeiler--Leman refinement (SPD-WL) of Zhang et al. on finite undirected simple graphs with a common initial vertex label. At each step a vertex receives an injective encoding of the multiset of pairs consisting of distance to another vertex and its previous color. Distance zero recovers the old color and unreachable vertices have distance $\infty$. Colors are compared canonically at the same rounds across graphs. A graph is read out by its multiset of stable vertex colors, equivalently by comparing all synchronized rounds until refinement stabilizes.
+Zhang, Gai, Du, Ye, He and Wang~\cite{ref1} ask in Appendix~B for the homomorphism expressivity of distance-based graph neural networks and conjecture existence of such an expressivity class for stable color refinement. We consider the shortest-path distance Weisfeiler--Leman refinement (SPD-WL) of Zhang et al. on finite undirected simple graphs with a common initial vertex label. At each step a vertex receives an injective encoding of the multiset of pairs consisting of distance to another vertex and its previous color. Distance zero recovers the old color and unreachable vertices have distance $\infty$. Colors are compared canonically at the same rounds across graphs. A graph is read out by its multiset of stable vertex colors, equivalently by comparing all synchronized rounds until refinement stabilizes.
 
 Write $\mathrm{hom}(F,G)$ for the number of edge-preserving maps from $F$ to $G$. A pattern is countable if model-equivalent hosts always have the same count. A representing family must also satisfy the converse: agreement of all its counts must imply model equivalence (Definition~3.1).
 
 \paragraph{Theorem.} SPD-WL counts exactly the forests. No family of ordinary homomorphism counts represents its equivalence relation. Both conclusions still hold with connected hosts.
 
 \section*{Moving arbitrary witnesses into diameter two}
-Ordinary color refinement, or 1-WL, is determined by forest homomorphism counts, and for every nonforest $F$ there are 1-WL-equivalent graphs $G,H$ with different $F$-counts. We use the forest theorem and its maximality as established in Zhang et al., Theorem~3.4, or the tree-width-one case of Neuen's homomorphism-distinguishing closedness theorem together with the tree-count characterization. Since SPD-WL can recover a 1-WL update by selecting the messages at distance one and retaining the old color, it counts every forest.
+Ordinary color refinement, or 1-WL, is determined by forest homomorphism counts, and by Neuen’s closedness result~\cite{ref3}, for every nonforest $F$ there are 1-WL-equivalent graphs $G,H$ with different $F$-counts. We use the forest theorem and its maximality as established in Zhang et al., Theorem~3.4, or the tree-width-one case of Neuen's homomorphism-distinguishing closedness theorem together with the tree-count characterization. Since SPD-WL can recover a 1-WL update by selecting the messages at distance one and retaining the old color, it counts every forest.
 
 Fix a nonforest $F$ and take such witnesses $G,H$. Write $J_t(G)=G\vee K_t$ for the join obtained by adding $t$ mutually adjacent vertices, each adjacent to every vertex of $G$. For $t\ge1$, $J_t(G)$ and $J_t(H)$ remain 1-WL-equivalent. Indeed, take matched stable equitable partitions of $G$ and $H$ with identical cell sizes and neighbor counts between cells; these are provided by synchronized 1-WL. Adjoin one matched cell of $t$ vertices, each seeing all old cells in full and $t-1$ members of its own cell. The old cells acquire exactly $t$ neighbors in the new cell. This gives matched equitable partitions of the joins.
 
@@ -44,12 +64,16 @@ The three-dimensional cube and the eight-vertex M\"obius ladder (an eight-cycle 
 
 \paragraph{Scope.} This gives a negative instance of the general stable-refinement conjecture using a published architecture with injective multiset updates. The proof treats shortest-path inputs alone. Other distance encodings, edge attributes, rooted models and spectral models require separate analyses.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2401.08514}{Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (2024), Appendix B and Definition 3.1}.
-\item \href{https://arxiv.org/abs/2301.09505}{Zhang et al., Rethinking the Expressive Power of GNNs via Graph Biconnectivity (2023)}.
-\item \href{https://arxiv.org/abs/2304.07011}{Neuen, Homomorphism-Distinguishing Closedness for Graphs of Bounded Tree-Width (2024)}.
-\item \href{https://arxiv.org/abs/2503.00485}{Homomorphism Expressivity of Spectral Invariant Graph Neural Networks (2025)}.
-\end{itemize}
-{\small Research draft. Independent verification of the proof and its priority is pending.}
+The shortest-path refinement comes from work on graph biconnectivity~\cite{ref2}. For homomorphism expressivity of spectral-invariant networks, see~\cite{ref4}.
+
+\paragraph{Formal verification.} A finite simple pattern has invariant homomorphism count under all-round shortest-path refinement exactly when it is a forest. This holds for all finite hosts with distance $\infty$ between components and for connected hosts alone. No family of ordinary homomorphism counts characterizes the refinement in either scope.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ShortestPathClassification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ShortestPathClassification.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/shortest-path-homomorphisms/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang. Beyond Weisfeiler-Lehman: A Quantitative Framework for GNN Expressiveness. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2401.08514}{arXiv:2401.08514}.
+\bibitem{ref2} Bohang Zhang, Shengjie Luo, Liwei Wang and Di He. Rethinking the Expressive Power of GNNs via Graph Biconnectivity. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2301.09505}{arXiv:2301.09505}.
+\bibitem{ref3} Daniel Neuen. Homomorphism-Distinguishing Closedness for Graphs of Bounded Tree-Width. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2304.07011}{arXiv:2304.07011}.
+\bibitem{ref4} Jingchu Gai, Yiheng Du, Bohang Zhang, Haggai Maron and Liwei Wang. Homomorphism Expressivity of Spectral Invariant Graph Neural Networks. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2503.00485}{arXiv:2503.00485}.
+\end{thebibliography}
 \end{document}

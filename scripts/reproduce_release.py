@@ -210,8 +210,9 @@ def rebuild(folder, write, editorial=True, check_citations=False):
     with tempfile.TemporaryDirectory() as directory:
         out = Path(directory)
         # Keep the working directory, input name, and engine flags stable for both passes.
-        for tex in folder.glob("*.tex"):
-            shutil.copy(tex, out)
+        for pattern in ("*.tex", "*.png"):
+            for asset in folder.glob(pattern):
+                shutil.copy(asset, out)
         command = ["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode", source.name]
         for _ in range(2):
             proc = subprocess.run(command, cwd=out, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

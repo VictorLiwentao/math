@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,17 +11,57 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A connected Euclidean set with singular uniform and Hausdorff measures}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/singular-hausdorff-uniform-measure/singular-hausdorff-uniform-measure.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={A connected Euclidean set with singular uniform and Hausdorff measures}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A path-connected compact Euclidean set of finite positive two-dimensional Hausdorff measure has a unique large-scale diversity measure concentrated at one point. Its normalized Hausdorff measure is area on a square.
+\end{abstract}
+
+\paragraph{Source of the question.} Tom Leinster and Emily Roff (Section 10, Question (3))~\cite{ref1}.
+
+\paragraph{Which mass survives at large scale.} The example has a square carrying positive Hausdorff area. Path-connectedness still allows the limiting diversity measure to concentrate on a single point, so the distinction persists on a connected compact support.
+
 \paragraph{Question.} When the normalized Hausdorff measure and the large-scale uniform measure of Leinster and Roff both exist on a compact metric space, how are they related? We construct a path-connected compact Euclidean example on which they are mutually singular.
 \begin{theorem}
 There exists a path-connected compact $X\subset\RR^3$ with $0<\mathcal H^2(X)<\infty$ whose Leinster--Roff uniform measure is one point mass. Its normalized Hausdorff measure is ordinary area on a unit square.
 \end{theorem}
 Take $Q=[0,1]^2\times\{0\}$ and, for each $k\ge1$, let $G_k=2^{-k}\mathbb Z^3\cap[0,2^{-k/4}]^3$. Attach all line segments from the origin to each point of $G_k$ and take the union with $Q$. This union is compact because the successive finite stars shrink to the origin. It is path-connected, and the countable collection of segments adds zero two-dimensional Hausdorff measure. Its Hausdorff dimension is two by countable stability.
-For a probability $\mu$ set $E_t(\mu)=\iint e^{-t|x-y|}d\mu(x)d\mu(y)$. By Leinster--Roff, maximizing diversity is equivalent to minimizing $E_t$. A minimizer exists by compactness. It is unique, since the Fourier transform of the Euclidean exponential is strictly positive, giving positive energy for every nonzero finite signed measure. The uniform measure is the weak limit of these minimizers as $t\to\infty$, when it exists.
+\paragraph{The two energy scales.} For a probability $\mu$ set $E_t(\mu)=\iint e^{-t|x-y|}d\mu(x)d\mu(y)$. By Leinster--Roff, maximizing diversity is equivalent to minimizing $E_t$. A minimizer exists by compactness. It is unique, since the Fourier transform of the Euclidean exponential is strictly positive, giving positive energy for every nonzero finite signed measure. The uniform measure is the weak limit of these minimizers as $t\to\infty$, when it exists.
 When $2^k\le t<2^{k+1}$ the uniform probability on $G_k$ has energy at most $C/|G_k|$, since for each site its unnormalized row sum is at most $\sum_{z\in\mathbb Z^3}e^{-|z|}<\infty$. There are at least $2^{9k/4}$ sites, so the minimum is $O(t^{-9/4})$.
 Fix $\epsilon>0$. The portion outside the open $\epsilon$-ball is contained in the square and finitely many segments. It can be partitioned into at most $C_\epsilon t^2$ Borel sets of diameter $\le1/t$ for $t\ge1$ by subdividing the square and the segments and assigning overlaps once. If its minimizing mass is $b$, positivity of all cross terms, the bound $e^{-1}$ inside each set, and Cauchy--Schwarz give $E_t\ge e^{-1} b^2/(C_\epsilon t^2)$. Hence $b=O_\epsilon(t^{-1/8})$. Concentration in every neighborhood of the origin proves weak convergence to $\delta_0$. That point has area zero.
+\paragraph{A concentration criterion.}
+The calculation separates a local packing estimate from a covering estimate off the distinguished point. More generally, suppose the minimum energy is at most \(Ct^{-(q+\eta)}\), with \(\eta>0\). If the complement of each \(\epsilon\)-ball about \(o\) is covered by at most \(C_\epsilon t^q\) Borel sets of diameter at most \(1/t\), any minimizing probability \(\mu_t\) satisfies
+\[
+ \mu_t(X\setminus B(o,\epsilon))\le (e C C_\epsilon)^{1/2}t^{-\eta/2}.
+\]
+Indeed, partition the covered set by assigning each point to the first covering set containing it, using Borel covering sets. On each cell the kernel is at least \(e^{-1}\). Summing the squared cell masses and applying Cauchy--Schwarz proves the estimate. Here \(q=2\) comes from the square and the finitely many exterior segments, whereas \(q+\eta=9/4\) comes from the shrinking grids. The difference of these exponents forces the limiting mass onto a set of zero area.
+
 \paragraph{Source.}
-\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Theorem 9.9 and Section 10(3)}. Their positive ambient volume theorem yields normalized Lebesgue measure; they also give a countable example with limit $\delta_0$ in which the Hausdorff probability is undefined. Here both canonical probabilities exist, and their supports and mass allocations differ even on a connected Euclidean set.
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+T. Leinster and E. Roff (2019), Theorem 9.9 and Section 10(3)~\cite{ref1}. Their positive ambient volume theorem yields normalized Lebesgue measure; they also give a countable example with limit $\delta_0$ in which the Hausdorff probability is undefined. Here both canonical probabilities exist, and their supports and mass allocations differ even on a connected Euclidean set.
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Tom Leinster and Emily Roff. The maximum entropy of a metric space. \emph{The Quarterly Journal of Mathematics} 72 (2021), 1271--1309. \href{https://arxiv.org/abs/1908.11184}{arXiv:1908.11184}. \href{https://doi.org/10.1093/qmath/haab003}{doi:\nolinkurl{10.1093/qmath/haab003}}.
+\end{thebibliography}
 \end{document}

@@ -10,12 +10,30 @@
 \newcommand{\frag}{\operatorname{frag}}
 \title{Unbounded fragments in unlabelled bridge-addable graph classes}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/398b79eb472ed344c5dcfa8f338e5237fc17b943/results/graph-theory/unlabelled-fragment-counterexample/unlabelled-fragment-counterexample.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 McDiarmid conjectured that for every bridge-addable decomposable graph class the expected number of vertices outside the largest component of a uniform unlabelled graph stays bounded. We construct a single counterexample, even with all orders represented and with closure under bridge deletion. More sharply, for every function $f(n)\to\infty$ there is such a class with expected fragment size at least $n/f(n)$ infinitely often. The counterexample can have a finite exponential growth constant, with the generating function converging at its radius. The construction uses many mutually nonisomorphic bridgeless graphs with few vertex orbits and separates successive seed sizes so that two new seeds dominate at selected orders.
 \end{abstract}
+
+\paragraph{Why a subsequence suffices.} The proposed bounds control the fragment size as the graph order grows. One bridge-addable class with a sequence of orders on which the expected fragment is nearly linear defeats both bounds.
 
 \section{The conjectures}
 A class of finite simple graphs is \emph{decomposable} when membership is equivalent to membership of all connected components. It is \emph{bridge-addable} when an edge may be added between any two components. For a graph $G$ of order $n$, write $\frag(G)=n-\max_C |V(C)|$ over its components. Let $R_n$ be uniform on the isomorphism classes of the $n$-vertex members; every isomorphism class has equal weight. McDiarmid's Conjectures 3 and 4 \cite{mcd} propose respectively a bound on $\mathbb E\frag(R_n)$ depending only on the class and an absolute bound on the limit superior. The corresponding labelled expectation is bounded by two. McDiarmid's union-of-cycles example exhibits a single order with mean $n/4$, with a different class at each scale.
@@ -71,7 +89,7 @@ There are exactly $P=\binom{M+1}{2}$ unordered pairs of the new seeds, with repe
 \]
 Future stages use seed sizes larger than $2b$ and hence preserve these counts. Taking the union of the inventories proves Theorem~\ref{main}. Every order occurs because the singleton is retained. For a computable choice such as $f(n)=\log(n+2)$ the stages can also be chosen effectively, by using explicit integer upper bounds in the two lemmas and increasing $m$ until the bounds hold strictly.
 
-The example uses an unrestricted decomposable bridge-addable class, as allowed in the conjectures. The argument gives lower bounds on the mean through rare large fragments and leaves McDiarmid's separate lower-bound conjectures for the probability of connectivity open.
+For related results on pendant appearances see McDiarmid~\cite{later}. The example uses an unrestricted decomposable bridge-addable class, as allowed in the conjectures. The argument gives lower bounds on the mean through rare large fragments and leaves McDiarmid's separate lower-bound conjectures for the probability of connectivity open.
 
 
 \section{A counterexample with finite exponential growth}
@@ -115,6 +133,10 @@ For the dominance test at stage $i$, apply the previous-inventory bound at $x=1/
 
 Convergence at $1/64$ implies $\limsup a_n^{1/n}\le64$. For each fixed $i$, put $k=\lfloor n/b_i\rfloor$. Join a sequence of $k$ chosen stage-$i$ seeds by bridges into a path of seeds, and append a path of the remaining $n-kb_i$ singleton vertices to one end. When $k\ge2$, the sequence of nonsingleton seed types is recovered up to reversal by deleting all bridges. Thus $a_n\ge M_i^k/2$, giving $\liminf a_n^{1/n}\ge M_i^{1/b_i}\ge\lambda_i$. Letting $i$ grow completes the proof.
 \end{proof}
+
+\paragraph{Formal verification.} There is a decomposable class of finite simple graphs, containing every forest and closed under adding or deleting bridges, for which the mean number of vertices outside the largest connected component is unbounded. For every natural t there is an order n $\ge$ t with uniform unlabelled expectation at least t. The manuscript's stronger assertion for every prescribed divergent f, with expected fragment at least n/f(n) infinitely often, and the refinement concerning a finite exponential growth constant and convergence at the radius are outside this formalization.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/UnlabelledFragmentCounterexample.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/UnlabelledFragmentCounterexample.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/unlabelled-fragment-counterexample/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{mcd} C. McDiarmid, \emph{Connectivity for an unlabelled bridge-addable graph class}, 2020, Conjectures 3 and 4. \href{https://arxiv.org/abs/2001.05256}{Primary source}. Earlier formulation in Oberwolfach Report 12/2014, \href{https://publications.mfo.de/handle/mfo/3402}{Oberwolfach report}.

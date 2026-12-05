@@ -13,9 +13,33 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Removing order and repetition counts from contrastive generation}}
 \title{Removing order and repetition counts from contrastive generation}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Research draft}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/set-driven-contrastive-generation/set-driven-contrastive-generation.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+Every successful generator on a countable contrastive class can use only the set of observed pairs. Finite witnesses indexed by admissible edge sets characterize success.
+\end{abstract}
+
+\paragraph{Source of the question.} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao (Appendix D.3, order dependence)~\cite{ref1}.
+
+\paragraph{Why observation order can be discarded.} A set-driven generator sees distinct observed pairs, losing both timing and repetition. The finite-witness condition identifies what information from each admissible edge set actually needs to persist for eventual success.
+
 \subsection{Does the order of contrastive observations matter?}\label{does-the-order-of-contrastive-observations-matter}
 
 A countable class of infinite proper supports is presented by unordered pairs. Under a true support \(h\) every pair crosses its cut and every positive eventually occurs. A correct output is a point in \(h\) outside all endpoints seen so far. If any deterministic generator succeeds eventually on every presentation, then a generator depending only on the \textbf{set of distinct observed pairs} also succeeds. No computability or finite running time for tests of existence is assumed.
@@ -42,6 +66,14 @@ Fix the actual target index \(j\). If the virtual procedure stops, examine its t
 
 \subsection{Attribution and scope}\label{attribution-and-scope}
 
-Li, Han, Jiang and Gao asked in Appendix D.3 whether the order can matter after giving a sufficient positive-witness condition. A related conversion for positive texts uses confirmation of earlier outputs. Here the progress counters cover the positives of a hypothesis even when a previously seen endpoint was negative. This result concerns the countable, information-theoretic contrastive model. \href{https://arxiv.org/abs/2605.06211v2}{Original problem, 2026} · \href{https://arxiv.org/abs/2609.10525}{Positive-text witness theorem}
+Li, Han, Jiang and Gao asked in Appendix D.3 whether the order can matter after giving a sufficient positive-witness condition. A related conversion for positive texts uses confirmation of earlier outputs. Here the progress counters cover the positives of a hypothesis even when a previously seen endpoint was negative. This result concerns the countable, information-theoretic contrastive model. Original problem, 2026~\cite{ref1} · Positive-text witness theorem~\cite{ref2}
 
+\paragraph{Formal verification.} For countably many infinite supports, every successful generator has a rule that uses only the set of observed edges. A second equivalence characterizes success by finite witnesses indexed by the target and its covering edge set. Both equivalences quantify over full honest presentations with repeated observations allowed.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SetDriven.lean}{Lean proof}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao. Contrastive Identification and Generation in the Limit. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2605.06211v2}{arXiv:2605.06211v2}.
+\bibitem{ref2} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao. Characterizing Language Generation in the Limit: Finite Witnesses and a Separation-Width Hierarchy. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2609.10525}{arXiv:2609.10525}.
+\end{thebibliography}
 \end{document}

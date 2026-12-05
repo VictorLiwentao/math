@@ -13,12 +13,35 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Randomness deficiency of the best extension of a finite word}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/finite-prefix-randomness-deficiency/finite-prefix-randomness-deficiency.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Randomness deficiency of the best extension of a finite word}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 Given a finite binary word, how random can an infinite extension be? For universal probability-bounded deficiency we express the minimum over extensions, up to a constant, by a threshold involving only the conditional continuous a priori complexity of the given word. For universal expectation-bounded deficiency, ordinary continuous a priori complexity gives an error logarithmic in the deficiency itself. Even on all-zero words this error cannot be uniformly reduced to little-oh of that logarithm for the unconditional formula.
 \end{abstract}
+
+\paragraph{Source of the question.} Andrei Romashchenko, Alexander Shen and Marius Zimand (Question 25)~\cite{ref1}.
+
+\paragraph{Which extension is optimized.} A finite word admits many infinite extensions. The probability-bounded formula identifies the least attainable deficiency up to a constant, whereas the expectation-bounded comparison can lose a logarithmic term.
+
 \section{Definitions}
 Work on fair-coin Cantor space with probability $\lambda$; $[x]$ is the cylinder of a finite word $x$. Fix universal lower semicomputable probability- and expectation-bounded tests $T_P,T_E$. A probability test has $\lambda\{T>u\}\le1/u$ and an expectation test has $\int T\,d\lambda\le1$; harmless fixed multiplicative constants are absorbed into universality. Set
 \[
@@ -55,9 +78,18 @@ For the expectation upper bound, $\nu(v)=\int_{[v]}T_E\,d\lambda$ is a lower sem
 Finally $M(0^n)$ is bounded below by a constant because $M$ dominates the unit mass on the computable all-zero path. Thus $b(0^n)=n+O(1)$. The disjoint cylinders $[0^n1]$ have masses $2^{-n-1}$ and all their points have $T_E\ge2^{d_E^*(0^n)}$. It follows that $\sum_n 2^{d_E^*(0^n)-n}<\infty$. The divergence of the harmonic series forces $d_E^*(0^n)\le n-\log n$ infinitely often, proving the last assertion.
 \end{proof}
 \paragraph{Relation to earlier work.}
-L. Bienvenu, P. G\'acs, M. Hoyrup, C. Rojas and A. Shen, \href{https://arxiv.org/abs/1103.1529}{Algorithmic tests and randomness with respect to a class of measures} (2011), Definition 3.1, Proposition 3.6, Theorem 3.9 and Remarks 3.10, define the minimal extension test and prove the unconditional upper bound.
-B. Bauwens, \href{https://doi.org/10.1007/s00224-015-9636-2}{Relating and contrasting plain and prefix Kolmogorov complexity}, gives the conditional-level characterization on infinite paths and resolves the reversal of the two deficiency rankings. G. Novikov, \href{https://www.lirmm.fr/~ashen/racaf/2017-novikov-cie.pdf}{Randomness Deficiencies}, Proposition 1, compares infinite-path probability and expectation deficiencies with logarithmic slack. The probability formula above uses a single finite word and no search over its extensions.
-A. Romashchenko, A. Shen and M. Zimand ask for logarithmic or better precision in terms of finite string complexities in \href{https://doi.org/10.1145/3510382.3510389}{27 Open Problems in Kolmogorov Complexity}, Question 25 (2021). Optimality here concerns the displayed unconditional $n-KA(x)$ approximation.
+L. Bienvenu, P. G\'acs, M. Hoyrup, C. Rojas and A. Shen, Algorithmic tests and randomness with respect to a class of measures~\cite{ref2} (2011), Definition 3.1, Proposition 3.6, Theorem 3.9 and Remarks 3.10, define the minimal extension test and prove the unconditional upper bound.
+B. Bauwens, Relating and contrasting plain and prefix Kolmogorov complexity~\cite{ref3}, gives the conditional-level characterization on infinite paths and resolves the reversal of the two deficiency rankings. G. Novikov, Randomness Deficiencies~\cite{ref4}, Proposition 1, compares infinite-path probability and expectation deficiencies with logarithmic slack. The probability formula above uses a single finite word and no search over its extensions.
+A. Romashchenko, A. Shen and M. Zimand ask for logarithmic or better precision in terms of finite string complexities in 27 Open Problems in Kolmogorov Complexity~\cite{ref1}, Question 25 (2021). Optimality here concerns the displayed unconditional $n-KA(x)$ approximation.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/ExpectationDeficiencyUpper.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} On arbitrarily long all-zero words, the unconditional a priori estimate exceeds the minimum expectation deficiency by at least log$_2$ n minus a constant. The estimate uses the fair-coin product measure and a universal lower semicomputable tree semimeasure. For every finite word, the minimum logarithmic expectation deficiency is at most max(0,n-KA(x)) plus a uniform constant. On arbitrarily long zero words the overestimate is at least log$_2$ n minus a constant. The general lower bound for expectation deficiency and the probability-deficiency threshold formula remain outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ExpectationDeficiencyUpper.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ExpectationDeficiencyUpper.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/finite-prefix-randomness-deficiency-expectation-upper/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Andrei Romashchenko, Alexander Shen and Marius Zimand. 27 Open Problems in Kolmogorov Complexity. \emph{ACM SIGACT News} 52 (2021), 31-54. \href{https://doi.org/10.1145/3510382.3510389}{doi:\nolinkurl{10.1145/3510382.3510389}}.
+\bibitem{ref2} Laurent Bienvenu, Peter Gacs, Mathieu Hoyrup, Cristobal Rojas and Alexander Shen. Algorithmic tests and randomness with respect to a class of measures. \emph{Preprint} (2011). \href{https://arxiv.org/abs/1103.1529}{arXiv:1103.1529}.
+\bibitem{ref3} Bruno Bauwens. Relating and Contrasting Plain and Prefix Kolmogorov Complexity. \emph{Theory of Computing Systems} 58 (2016), 482-501. \href{https://doi.org/10.1007/s00224-015-9636-2}{doi:\nolinkurl{10.1007/s00224-015-9636-2}}.
+\bibitem{ref4} G. Novikov. Randomness deficiencies. \emph{Computability in Europe} (2017). \href{https://www.lirmm.fr/~ashen/racaf/2017-novikov-cie.pdf}{Source}.
+\end{thebibliography}
 \end{document}

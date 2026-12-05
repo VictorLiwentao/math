@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.77in,top=0.64in,bottom=0.66in]{geometry}
+\usepackage[a4paper,hmargin=29mm,top=26mm,bottom=26mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={When random sparse ReLU networks have no best fit}}
 \title{When random sparse ReLU networks have no best fit}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/sparse-mask-poisson/sparse-mask-poisson.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries When random sparse ReLU networks have no best fit}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 For independent masks of bounded expected degree, the probability that some nine-example ReLU problem has no minimizer tends to one. The linear matrix-product test has a different, explicit Poisson limit.
 \end{abstract}
+
+\paragraph{Source of the question.} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Question 3.2 (NeurIPS 2023))~\cite{ref1}.
+
+\paragraph{Why there are two probabilities.} Nonattainment for a nonlinear network is witnessed by a data set chosen after the mask is known. The matrix-product event concerns a different linear test and has its own limiting law.
+
 \section*{Random supports and nonattainment}
 Consider a bias-free linear network with $n$ input, $n$ hidden and $n$ output coordinates. Independently retain each input-to-hidden edge with probability $a/n$ and each hidden-to-output edge with probability $b/n$, with $a,b>0$ fixed and $n$ sufficiently large. Let $\mathcal L$ be the set of end-to-end matrices with real weights supported on this mask. Then
 \[
@@ -64,10 +84,13 @@ It remains to count the isolated component. Its seven named vertices have $\Thet
 
 Consequently the answer for potentially bad finite ReLU training is one in the limit, even though the full-row-rank linear design has a limiting probability strictly between zero and one. This theorem concerns the existence of a data set for a random architecture. It does not assert failure for independently sampled training data.
 
-\section*{Sources}
-\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
-\item \href{https://arxiv.org/abs/2306.02666}{Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (2023), Question 3.2 (NeurIPS 2023)}.
-\item \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/cdda0657a9f32bc7ddd4343686e7371e-Paper-Conference.pdf}{Le, Riccietti and Gribonval, NeurIPS conference paper}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+
+
+\paragraph{Formal verification.} For fixed a,b>0, take n inputs, n hidden units, and n outputs, with independently present edges of probabilities a/n and b/n in the two layers. The probability that some nine-example training set has strictly positive squared error for every supported ReLU network, but error below every positive tolerance, tends to one. The manuscript's separate explicit Poisson law for nonclosed bias-free linear matrix products and full-row-rank designs is outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/SparseMaskLimit.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SparseMaskLimit.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/sparse-mask-poisson/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. Does a sparse ReLU network training problem always admit an optimum? \emph{Preprint} (2023). \href{https://arxiv.org/abs/2306.02666}{arXiv:2306.02666}; \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/cdda0657a9f32bc7ddd4343686e7371e-Paper-Conference.pdf}{Proceedings}.
+\end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.88in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The loss normalization in a ReLU curvature conjecture}}
 \title{The loss normalization in a ReLU curvature conjecture}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/relu-curvature-normalization/relu-curvature-normalization.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries The loss normalization in a ReLU curvature conjecture}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 The bound holds for the squared loss printed in equation (2). Arbitrarily close to a regular minimum, an explicit rotation violates it for the half-squared loss used by the displayed Hessian.
 \end{abstract}
+
+\paragraph{Source of the question.} Itay Safran, Gilad Yehudai and Ohad Shamir (COLT 2021, Conjecture 12 and equations (2) and (5))~\cite{ref1}.
+
+\paragraph{The loss convention.} Multiplying the loss by one half scales its Hessian by one half as well. Keeping the printed loss and the displayed curvature formula under the same normalization changes which inequality the nearby rotated configurations test.
+
 \section*{The constant in Conjecture 12}
 Let $X\sim N(0,I_d)$, $\sigma(t)=t_+$, and let the target be $\sum_{i=1}^k\sigma(X_i)$ in orthonormal teacher coordinates. Write $R$ for the student output minus the target, $L=\frac12\mathbb E R^2$, and $F=2L$. At a global minimizer with nonzero student rows the rows in group $i$ are $a_he_i$, $a_h>0$, $\sum_{h\in i}a_h=1$, by Theorem 2 of Safran, Yehudai and Shamir. Write $b$ for the vector of row displacements $b_h$, $g_i=\sum_{h\in i}b_h$, $G=\sum_i\|g_i\|$, and
 \[
@@ -62,12 +82,15 @@ Here the two students are orthogonal, the matched student--teacher angle is $\ar
 \]
 In fact $L^{\prime\prime}(t)-(1-1/\pi)=(2/\pi)[1-(1+t)/(1+t^2)^2]$. It is strictly negative whenever $t^3+2t<1$. This addresses the precise local curvature bound. The source's approximate theorem allows an error term and its statement survives this example.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://proceedings.mlr.press/v134/safran21a.html}{Itay Safran, Gilad Yehudai and Ohad Shamir (2020), COLT 2021, Conjecture 12 and equations (2) and (5)}.
-\item \href{https://arxiv.org/abs/2006.01005}{Original preprint, 2020}.
-\item \href{https://proceedings.mlr.press/v134/zhou21b.html}{Zhou, Ge and Jin, local convergence}.
-\item \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/1a0923d14475272896d54248586af67e-Abstract-Conference.html}{How Gradient Descent Balances Features, ICLR 2025}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Zhou, Ge and Jin analyze local convergence~\cite{ref2}. Zhu, Liu and Cevher study gradient descent and feature balance in two-layer networks~\cite{ref3}. Here the compared quantities are computed at a common perturbed parameter.
+
+\paragraph{Formal verification.} For two orthonormal teachers and affine student rows (1,t), (-t,1), the half-squared population loss has strictly smaller second derivative along the displacement than the conjectured bound, for arbitrarily small positive t. The positive neighborhood bound for the differently normalized full squared loss, extra teacher groups, and splitting one student into multiple copies are outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/GaussianCurvature.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/GaussianCurvature.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-curvature-normalization/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Itay M Safran, Gilad Yehudai and Ohad Shamir. The Effects of Mild Over-parameterization on the Optimization Landscape of Shallow ReLU Neural Networks. \emph{Conference on Learning Theory} (2021), 3889--3934. \href{https://proceedings.mlr.press/v134/safran21a.html}{Proceedings}; \href{https://arxiv.org/abs/2006.01005}{arXiv:2006.01005}.
+\bibitem{ref2} Mo Zhou, Rong Ge and Chi Jin. A Local Convergence Theory for Mildly Over-Parameterized Two-Layer Neural Network. \emph{Conference on Learning Theory} (2021), 4577--4632. \href{https://proceedings.mlr.press/v134/zhou21b.html}{Proceedings}.
+\bibitem{ref3} Zhenyu Zhu, Fanghui Liu and Volkan Cevher. How Gradient descent balances features: A dynamical analysis for two-layer neural networks. \emph{International Conference on Learning Representations} (2025), 9342--9385. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/1a0923d14475272896d54248586af67e-Abstract-Conference.html}{Proceedings}.
+\end{thebibliography}
 \end{document}

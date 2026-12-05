@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -13,11 +13,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Integer support dimension for Riesz charge on polytopes}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/riesz-polytope-charge-dimension/riesz-polytope-charge-dimension.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Integer support dimension for Riesz charge on polytopes}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 On a convex polytope, the support dimension of a Riesz equilibrium measure is an integer. We improve the lower bound in Ryan Matzke's Problem 3.1 to $\lfloor s\rfloor+1$ for $s\ge0$, and obtain dimension one throughout $-1<s\le0$. The argument gains one Sobolev derivative by moving charge tangentially along a face.
 \end{abstract}
+
+\paragraph{Source of the question.} Ryan Matzke (UP24 Problem 3.1, recorded in 2025)~\cite{ref1}.
+
+\paragraph{The dimension being measured.} The result concerns the support of the equilibrium measure, which may occupy only part of the boundary of a polytope. The hypercube example distinguishes its dimension from the ambient dimension.
+
 \section*{Dimension and regularity}
 Use $K_s(r)=r^{-s}/s$ for $s\ne0$ and $K_0(r)=-\log r$. Let $P$ be a full-dimensional bounded convex polytope in $\RR^d$, $d\ge1$, and let $\mu$ minimize the energy $I(\mu)=\iint K_s(|x-y|)\,d\mu(x)d\mu(y)$ among probabilities on $P$. Write $k$ for the largest dimension of a face whose relative interior receives positive mass, including $P$ among its faces.
 \begin{theorem}
@@ -28,7 +51,7 @@ For $-1<s<d$ one has $\dim_H\operatorname{supp}\mu=k$. On the relative interior 
 In particular $k=s+1$ whenever $s$ is a nonnegative integer. For $-1<s<0$ one has $k=1$.
 \end{theorem}
 \begin{proof}
-We recall the skeleton argument underlying the upper bound in \href{https://arxiv.org/abs/2504.04845}{UP24, Section 3}. A measure with bounded volume density on $P$ has finite energy. If $s>0$, any positive mass on a bounded $j$-plane patch with $j\le s$ has infinite energy: partition it into $O(r^{-j})$ cells of diameter $r$ and apply Cauchy--Schwarz to their masses. The probability of distance at most $r$ is at least $c r^j$; the layer-cake integral diverges even for $s=j$. Logarithmic energy excludes atoms. For $-1<s<0$, write $t=-s\in(0,1)$. An atom of mass $b$ at $x$ cannot maximize the positive distance-power energy. Its potential must attain the global maximum there by first variation and continuity. Along a unit segment direction pointing into $P$, the contribution from the atom to $[U(x+hv)-U(x)]/h^t$, for the positive kernel $r^t$, equals $b$. The rest tends to zero by dominated convergence, using $|u^t-v^t|\le|u-v|^t$. Thus in every case $k>s$ and $k\ge1$.
+We recall the skeleton argument underlying the upper bound in UP24, Section 3~\cite{ref1}. A measure with bounded volume density on $P$ has finite energy. If $s>0$, any positive mass on a bounded $j$-plane patch with $j\le s$ has infinite energy: partition it into $O(r^{-j})$ cells of diameter $r$ and apply Cauchy--Schwarz to their masses. The probability of distance at most $r$ is at least $c r^j$; the layer-cake integral diverges even for $s=j$. Logarithmic energy excludes atoms. For $-1<s<0$, write $t=-s\in(0,1)$. An atom of mass $b$ at $x$ cannot maximize the positive distance-power energy. Its potential must attain the global maximum there by first variation and continuity. Along a unit segment direction pointing into $P$, the contribution from the atom to $[U(x+hv)-U(x)]/h^t$, for the positive kernel $r^t$, equals $b$. The rest tends to zero by dominated convergence, using $|u^t-v^t|\le|u-v|^t$. Thus in every case $k>s$ and $k\ge1$.
 
 For clarity, a $j$-face with $j\ge s+2$ cannot carry relative interior mass. Restrict the potential to its affine plane. Away from a pole its tangential Laplacian for each kernel is
 \[
@@ -52,7 +75,13 @@ At fixed $\xi$, $\widehat{\eta_h}(\xi)$ tends to $-i\xi_j\widehat{\phi\mu}(\xi)$
 \]
 Since $k<s+2$, the weight is at least one at high frequencies. At low frequencies the Fourier transform is bounded. Plancherel gives the claimed local density and regularity. Some such patch has positive mass, so the support has dimension at least $k$, and the finite union of closed faces carrying the measure has dimension at most $k$.
 \end{proof}
-\paragraph{Scope and earlier regularity.} Matzke posed Problem 3.1 at UP24 in 2024, recorded in 2025. The logarithmic hypercube singled out there has support dimension exactly one. For nonintegral positive $s$ the theorem can leave two adjacent possible dimensions. Related regularity theorems include \href{https://arxiv.org/abs/1707.03926}{Hardin, Reznikov, Saff and Volberg} on smooth patches under ambient dimension restrictions and \href{https://arxiv.org/abs/2506.07752}{Dąbrowski and Orponen} for logarithmic equilibrium on curves. The tangential argument addresses top charged faces in arbitrary codimension and the range of powers above.
+\paragraph{Scope and earlier regularity.} Matzke posed Problem 3.1 at UP24 in 2024, recorded in 2025. The logarithmic hypercube singled out there has support dimension exactly one. For nonintegral positive $s$ the theorem can leave two adjacent possible dimensions. Related regularity theorems include Hardin, Reznikov, Saff and Volberg~\cite{ref2} on smooth patches under ambient dimension restrictions and Dąbrowski and Orponen~\cite{ref3} for logarithmic equilibrium on curves. The tangential argument addresses top charged faces in arbitrary codimension and the range of powers above.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Maryna Manskova. Open problems UP24. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2504.04845}{arXiv:2504.04845}.
+\bibitem{ref2} D. P. Hardin, A. Reznikov, E. B. Saff and A. Volberg. Local properties of Riesz minimal energy configurations and equilibrium measures. \emph{Preprint} (2017). \href{https://arxiv.org/abs/1707.03926}{arXiv:1707.03926}.
+\bibitem{ref3} Damian Dąbrowski and Tuomas Orponen. On the logarithmic equilibrium measure on curves. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2506.07752}{arXiv:2506.07752}.
+\end{thebibliography}
 \end{document}

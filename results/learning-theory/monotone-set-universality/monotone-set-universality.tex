@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Universal monotone set networks on infinite ground sets}}
 \title{Universal monotone set networks on infinite ground sets}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/monotone-set-universality/monotone-set-universality.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries Universal monotone set networks on infinite ground sets}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 Triangular-hat sums and monotone decoders uniformly approximate every continuous inclusion-monotone target on bounded-size multisets over a compact ground set. A single countable bank suffices and fixed finite banks cannot serve every target.
 \end{abstract}
+
+\paragraph{Source of the question.} Soutrik Sarangi, Yonatan Sverdlov, Nadav Dym and Abir De (Section 7 and Theorem 14 (NeurIPS 2025))~\cite{ref1}.
+
+\paragraph{The order of the quantifiers.} A countable feature bank can be fixed before the continuous monotone target is given. The finite choice of features and the decoder may depend on the target and desired accuracy.
+
 \section*{Monotone approximation on an infinite ground set}
 Fix any compact $V\subset\mathbb R^d$ and cardinality bound $k$. Use the disjoint union $\mathcal X=\coprod_{j=0}^k \operatorname{Sym}^j(V)$ with its usual compact topology, and order multisets by inclusion, counting multiplicities. Every continuous inclusion-monotone $f:\mathcal X\to\mathbb R^s$ can be approximated uniformly to arbitrary accuracy by a finite bank of triangular-hat sums followed by a continuous coordinatewise monotone piecewise-linear decoder. The resulting map is monotone exactly on all finite multisets. A single countable bank suffices for all continuous monotone targets. Independent draws from a full-support parameter law give such a bank almost surely. Moreover no fixed finite monotone feature map can do this for every target if $V$ is infinite and $k\ge2$. These statements distinguish the two possible orders of the width and accuracy quantifiers in Section 7 of Sarangi, Sverdlov, Dym and De.
 
@@ -41,11 +61,14 @@ is continuous and isotone, with $f(T)\le H(\Phi(T))\le f(T)+\omega(2\delta)+\eta
 
 \textbf{What fixed finite width cannot do.} The source's order-dimension theorem states that no finite-dimensional monotone map on all size-at-most-$k$ multisets of an infinite ground set reflects inclusion, for $k\ge2$. Hence any fixed such encoder $F$ has a pair $S\not\subseteq T$ with $F(S)\le F(T)$. A continuous triangular-hat sum separates this very pair strictly, while every isotone decoder gives the reverse weak inequality. Its uniform approximation error therefore has a positive lower bound. The positive theorem allows the number of features to increase with accuracy. For discontinuous targets uniform approximation by continuous networks is impossible even on singletons in general.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2510.23634}{Soutrik Sarangi, Yonatan Sverdlov, Nadav Dym and Abir De (2025), Section 7 and Theorem 14 (NeurIPS 2025)}.
-\item \href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/57162bd1bde82ab19d75d6d13fe34e0c-Abstract-Conference.html}{Sarangi et al., NeurIPS conference version}.
-\item \href{https://arxiv.org/abs/2611.20020}{Sverdlov, Section 5.7 revisiting the open infinite-domain question}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Sverdlov revisits the infinite-domain question in Section 5.7~\cite{ref2}.
+
+\paragraph{Formal verification.} On bounded-size multisets of a compact Euclidean set, every continuous inclusion-monotone target of any finite output dimension has arbitrarily accurate finite triangular-hat sum networks. The same countable bank works simultaneously for all compact sets and size bounds. On infinite ground sets at size bound at least two, every fixed finite monotone encoder has a continuous monotone hat target with a positive lower bound on approximation error. The almost-sure random dictionary and the distinct width estimate for a shared continuity modulus are outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MonotoneSetNetworks.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MonotoneSetNetworks.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/monotone-set-universality/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Soutrik Sarangi, Yonatan Sverdlov, Nadav Dym and Abir De. Monotone and Separable Set Functions: Characterizations and Neural Models. \emph{Advances in Neural Information Processing Systems} 38 (2026), 60535--60572. \href{https://arxiv.org/abs/2510.23634}{arXiv:2510.23634}; \href{https://proceedings.neurips.cc/paper_files/paper/2025/hash/57162bd1bde82ab19d75d6d13fe34e0c-Abstract-Conference.html}{Proceedings}.
+\bibitem{ref2} Yonatan Sverdlov. Improving fine-grained expressivity of graph neural networks. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.20020}{arXiv:2611.20020}.
+\end{thebibliography}
 \end{document}

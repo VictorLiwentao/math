@@ -12,10 +12,35 @@
 \DeclareMathOperator{\QSym}{QSym}
 \title{Universal Schur coefficients of chromatic symmetric functions}
 \author{Wentao Li}
-\date{November 20, 2026}
-\begin{document}\maketitle
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/universal-schur-coefficients/universal-schur-coefficients.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
 
-For a simple graph $G$ on $n$ vertices let $X_G$ be the sum of the weight monomials of its proper vertex colorings. For a partition $\lambda$ of $n$ write $s_\lambda$ for the corresponding Schur function. In \href{https://doi.org/10.1007/s00026-026-00855-5}{Section 1.2 of his paper on elementary positivity}, Noah Kravitz asks for the partitions whose Schur coefficient is nonnegative in every $X_G$. We prescribe the shape of a negative coefficient explicitly.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Universal Schur coefficients of chromatic symmetric functions}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Exactly the hook shapes have nonnegative coefficients for every graph. For each other shape, a complete multipartite graph makes that specific coefficient negative.
+\end{abstract}
+
+\paragraph{Which coefficient is negative.} For every prescribed nonhook shape a graph is constructed with a negative coefficient at that particular shape. Thus the assertion classifies the universally nonnegative shapes individually.
+
+For a simple graph $G$ on $n$ vertices let $X_G$ be the sum of the weight monomials of its proper vertex colorings. For a partition $\lambda$ of $n$ write $s_\lambda$ for the corresponding Schur function. In Section 1.2 of his paper on elementary positivity~\cite{ref1}, Noah Kravitz asks for the partitions whose Schur coefficient is nonnegative in every $X_G$. We prescribe the shape of a negative coefficient explicitly.
 \begin{theorem}For every non-hook $\lambda$ there is a connected complete multipartite graph $G$ on $|\lambda|$ vertices with $[s_\lambda]X_G<0$. Consequently the universally nonnegative shapes are exactly the hooks.\end{theorem}
 \begin{proof}Write $r=\ell(\lambda)$ and order partitions of $n$ by dominance: $\mu\ge\lambda$ when every initial sum of $\mu$ is at least the corresponding sum of $\lambda$, padding by zeros. Among the partitions of length $r$, the greatest is $h=(n-r+1,1^{r-1})$. Indeed the final $r-i$ parts sum to at least $r-i$. A non-hook $\lambda$ lies strictly below $h$. Every partition between them has exactly $r$ parts: the first $r$ must sum to $n$ and the first $r-1$ must sum to at most $n-1$. Choose a minimal $\mu$ in the nonempty interval $(\lambda,h]$. Then $\mu$ covers $\lambda$ in dominance.
 
@@ -27,8 +52,19 @@ Here $m_\mu$ is the monomial symmetric function. The classical tableau expansion
 \[
  [s_\lambda]m_\mu=-K_{\mu\lambda}<0.
 \]
-Schur functions of greater length vanish upon specialization to $r$ variables, and those that remain form a basis. The computed coefficient is therefore the stable coefficient, multiplied by $c$ for $X_G$. A non-hook has $r\ge2$, making $G$ connected. The hook coefficients are nonnegative by \href{https://intlpress.com/site/pub/files/_fulltext/journals/joc/2015/0006/0003/JOC-2015-0006-0003-a004.pdf}{Kaliszewski's hook coefficient theorem}.\end{proof}
+Schur functions of greater length vanish upon specialization to $r$ variables, and those that remain form a basis. The computed coefficient is therefore the stable coefficient, multiplied by $c$ for $X_G$. A non-hook has $r\ge2$, making $G$ connected. The hook coefficients are nonnegative by Kaliszewski's hook coefficient theorem~\cite{ref2}.\end{proof}
 
-For instance, $\lambda=(2,2)$ and $\mu=(3,1)$ give the claw with coefficient $-1$. The \href{https://arxiv.org/abs/2604.26158}{classification of Shelburne and van Willigenburg} determines the complete multipartite graphs having all Schur coefficients nonnegative. Their Corollary 4.5 uses the uniqueness of a stable partition of minimum length. The dominance-cover step above uses that uniqueness to locate a negative coefficient at each prescribed non-hook index.
+For instance, $\lambda=(2,2)$ and $\mu=(3,1)$ give the claw with coefficient $-1$. The classification of Shelburne and van Willigenburg~\cite{ref3} determines the complete multipartite graphs having all Schur coefficients nonnegative. Their Corollary 4.5 uses the uniqueness of a stable partition of minimum length. The dominance-cover step above uses that uniqueness to locate a negative coefficient at each prescribed non-hook index.
 
-\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}\end{document}
+\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}
+
+\paragraph{Formal verification.} For every non-hook partition \ensuremath{\lambda}, a connected complete multipartite graph on exactly |\ensuremath{\lambda}| vertices has strictly negative coefficient at Schur shape \ensuremath{\lambda} in its chromatic symmetric function. Kaliszewski's previously published nonnegativity theorem for hooks, cited to deduce the two-sided classification in the manuscript, is outside this formalization.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MultipartiteSchur.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MultipartiteSchur.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/universal-schur-coefficients/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Noah Kravitz. e-Positive Partitions for Chromatic Symmetric Functions. \emph{Annals of Combinatorics} (2026). \href{https://doi.org/10.1007/s00026-026-00855-5}{doi:\nolinkurl{10.1007/s00026-026-00855-5}}.
+\bibitem{ref2} Ryan Kaliszewski. Hook coefficients of chromatic functions. \emph{Journal of Combinatorics 6, 327--337} (2015). \href{https://intlpress.com/site/pub/files/_fulltext/journals/joc/2015/0006/0003/JOC-2015-0006-0003-a004.pdf}{Source}.
+\bibitem{ref3} Ethan Shelburne and Stephanie van Willigenburg. A Schur-positivity classification for complete multipartite graphs. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2604.26158}{arXiv:2604.26158}.
+\end{thebibliography}
+\end{document}

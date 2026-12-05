@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amsthm,amssymb,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -8,11 +8,33 @@
 \newcommand{\R}{\mathbb R}
 \title{The canonical identification integral can reward a false forecast}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/canonical-identification-integral/canonical-identification-integral.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={The canonical identification integral can reward a false forecast}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}A smooth, invertible forecast on three outcomes satisfies condition (12) of Frongillo and Kash. Its canonical identification field is normalized at truth, yet the proposed line integral depends on the path. Even its straight-line interpretation rewards a false report.\end{abstract}
 
-\paragraph{Question.} \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Frongillo and Kash, COLT 2015}, Conjecture 19 and equations (12)--(13). The conjecture tests whether an elicitable property is elicited by the integral of a specific vector field obtained from its derivative.
+\paragraph{Two tests for the proposed score.} Path independence is needed to define a score by an unspecified integral. Fixing a straight path bypasses that ambiguity, but still leaves a separate incentive inequality that a false report can violate.
+
+\paragraph{Question.} Frongillo and Kash, COLT 2015~\cite{ref1}, Conjecture 19 and equations (12)--(13). The conjecture tests whether an elicitable property is elicited by the integral of a specific vector field obtained from its derivative.
 \begin{theorem}The necessary direction fails even for a diffeomorphism with unique right inverse and with expected identification Jacobian $-I$ at truth.\end{theorem}
 \begin{proof}
 Use affine probability coordinates $(x,y)=(p_1,p_2)$ and $0\le y\le1/2$, $0\le x\le(1-y)/2$. Set $\Gamma(x,y)=(x/(1-y),y)$ with inverse $h(r,s)=(r(1-s),s)$ on $[0,1/2]^2$. Smoothness extends past the domain. The fibers are singletons and hence convex maximal of the required dimension zero. Truth is strictly elicitable by $2h(r,s)\cdot Z-\|h(r,s)\|^2$, with $Z=(\mathbf1_{\omega=1},\mathbf1_{\omega=2})$, since expected regret is squared Euclidean distance to $(x,y)$.
@@ -29,5 +51,12 @@ Even if the path is fixed to be the straight segment from zero, the expected can
 At an interior truth $r=x/(1-y)$, $s=y>0$, its first partial is $x\int_0^1(1-2t)/(1-ts)\,dt<0$. Indeed the factor $1/(1-ts)$ increases strictly, so pairing $t<1/2$ with $1-t$ gives a negative sum. A sufficiently small decrease in the first reported coordinate improves the expected score.
 \end{proof}
 For a smooth invertible report map the discrepancy has an explicit correction: $Dh^TDh$ times the canonical field equals $Dh^T((x,y)-h)$, the gradient of the expected quadratic score divided by two. The proposed unweighted field lacks this factor.
-\paragraph{Status.} Independent mathematical and priority review is pending.
+
+\paragraph{Formal verification.} An explicit strictly elicitable diffeomorphism on a two-dimensional convex set of three-outcome laws satisfies condition (12) of Frongillo and Kash. Its canonical field has report Jacobian minus the identity at truth, yet two paths give different integrals and a straight-path score strictly rewards a false report. The conjecture as stated is refuted. Proposition 18 separately prints a rank n-k hypothesis, which is one for n=3 and k=2. This example has rank two and the proposition-specific strengthening is outside the verified claim.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/CanonicalIdentificationIntegral.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/CanonicalIdentificationIntegral.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/canonical-identification-integral/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Rafael Frongillo and Ian A. Kash. Vector-Valued Property Elicitation. \emph{Conference on Learning Theory} (2015), 710--727. \href{https://proceedings.mlr.press/v40/Frongillo15.html}{Proceedings}.
+\end{thebibliography}
 \end{document}

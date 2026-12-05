@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Exact representability of two ReLU activation blocks}}
 \title{Exact representability of two ReLU activation blocks}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 20, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-two-block-membership/relu-two-block-membership.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 A finite linear-algebra test decides exact membership, including at boundary points. For rational block data, complex representability already gives rational factors.
 \end{abstract}
+
+\paragraph{Source of the question.} Yulia Alexandr, Moritz Grillo, Thiago Holleben, Guido Montúfar and Teresa Yu (Section 2.2, criterion after Proposition 4)~\cite{ref1}.
+
+\paragraph{Boundary membership.} Membership in the closure would allow factorizations obtained only as limits. The normal-form test asks for actual factors and also identifies when rational inputs admit rational choices.
+
 \section*{Exact membership}
 Let $X,Y$ be $q$-by-$d$ matrices over an infinite field $K$, and let $a,b,c$ be nonnegative integers. In a shallow ReLU pattern map, $a$ units are active only in the first block, $b$ only in the second and $c$ in both. Determining whether the prescribed linear coefficient pair is attained amounts to deciding
 \[
@@ -53,11 +73,15 @@ All linear systems and the normal forms for rational input have rational coeffic
 
 \paragraph{Boundary example.} With $a=b=c=1$, $(I_2,2I_2)$ lies in the closure by the source's Example~3. An exact decomposition would force $C$ to have rank at most one and both $I_2-C$ and $2I_2-C$ singular. The characteristic polynomial of $C$ would then have roots $0,1,2$, which a two-by-two matrix cannot have. The test rejects this pair. A pair $(I_2,\operatorname{diag}(1,2))$ is attained by taking $C=\operatorname{diag}(1,0)$. The two examples distinguish exact attainment from satisfying the closure equations.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2611.23846}{Yulia Alexandr, Moritz Grillo, Thiago Holleben, Guido Mont\'ufar and Teresa Yu (2026), Section 2.2, criterion after Proposition 4}.
-\item \href{https://arxiv.org/abs/2508.03867}{Alexandr and Mont\'ufar, Constraining the outputs of ReLU neural networks}.
-\item \href{https://arxiv.org/abs/1407.6852}{Enomoto and Watatani, Relative position of three subspaces in a Hilbert space}.
-\end{itemize}
-{\small Research draft. Independent verification of the proof and its priority is pending.}
+Alexandr and Montúfar study constraints on network outputs~\cite{ref2}. For the relative position of three subspaces, see Enomoto and Watatani~\cite{ref3}.
+
+\paragraph{Formal verification.} For a pair of matrices with a common rank-bounded summand and two separately rank-bounded residuals, feasibility is equivalent to a finite template-and-determinant test. Over base fields containing d+1 distinct scalars, exact feasibility descends through every field extension. In particular rational input admits a rational representation whenever it admits a real or complex representation. The Lean statements do not export executable code, a runtime bound, or the separately discussed examples of boundary matrices.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TwoBlockMembership.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TwoBlockMembership.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-two-block-membership/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Yulia Alexandr, Moritz Grillo, Thiago Holleben, Guido Montúfar and Teresa Yu. Defining equations for two-block shallow ReLU pattern varieties. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.23846}{arXiv:2611.23846}.
+\bibitem{ref2} Yulia Alexandr and Guido Montúfar. Constraining the outputs of ReLU neural networks. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2508.03867}{arXiv:2508.03867}.
+\bibitem{ref3} Masatoshi Enomoto and Yasuo Watatani. Relative position of three subspaces in a Hilbert space. \emph{Preprint} (2014). \href{https://arxiv.org/abs/1407.6852}{arXiv:1407.6852}.
+\end{thebibliography}
 \end{document}

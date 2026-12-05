@@ -12,11 +12,34 @@
 \newcommand{\V}{\mathcal V}
 \title{Tableau sums for Coulter and Do's deformed Jucys--Murphy operators}
 \author{Wentao Li\\\small Research note prepared with OpenAI Codex}
-\date{December 2, 2026}
-\begin{document}\maketitle
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/5b5299b5c3cbcc3800dc686afcba9d6d0e67fa4b/results/algebraic-combinatorics/coulter-do-tableau-sums/coulter-do-tableau-sums.pdf}{December 2, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Tableau sums for deformed Jucys--Murphy operators}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 Coulter and Do ask whether their Jack class vector of a Young diagram equals the sum of the tableau vectors of that shape. We prove the identity of Conjecture 5.7(a) for the tableau vectors specified by their interpolation recursion 5.4(d), in every degree over $\mathbb C(b)$. The largest matching operator on functions of a distinguished cycle becomes the Nazarov--Sklyanin Lax operator. A creation-operator identity of Chapuy and Dołęga and the Jack Pieri rule determine which of its eigenspaces contributes to each shape. A consequence evaluates every decreasingly ordered symmetric polynomial on the identity matching.
 \end{abstract}
+
+\paragraph{Source of the question.} Xavier Coulter and Norman Do (Conjecture 5.7(a), using recursion 5.4(d))~\cite{CD}.
+
+\paragraph{The role of summing over tableaux.} The matching vectors depend on the individual tableau and the order of the recursion. The claimed class vector is recovered only after the contributions with the same terminal shape are combined.
+
 \section{The identity}
 Put $\alpha=1+b$. For a box $s$ in row $i$ and column $j$ put $\ct(s)=\alpha(j-1)-(i-1)$. Write $A(\mu)$ for the addable boxes of a partition $\mu$ and define
 \[
@@ -28,7 +51,7 @@ The vector space $\V_k$ has basis the perfect matchings of $[2k]$. Write $e_k$ f
  v_T=P_{\mu,s}(\Jop_k)\,\iota v_{T^-},
  \qquad \mu=\operatorname{shape}(T^-),\quad s=T\setminus T^- .
 \]
-Here $T^-$ omits the entry $k$ of the standard tableau $T$. These are the polynomials in the original, individual operators from Coulter--Do, Definition 5.1 and Conjecture 5.4(d).
+Here $T^-$ omits the entry $k$ of the standard tableau $T$. These are the polynomials in the original, individual operators from Coulter--Do, Definition 5.1 and Conjecture 5.4(d)~\cite{CD}.
 
 For a class vector $v$ let $v(\rho)$ be its coefficient at each matching of type $\rho$, and set
 \[
@@ -40,7 +63,7 @@ Write $J_\lambda$ for the integral Jack polynomial at parameter $\alpha$, $j_\la
 \begin{theorem}\label{main}
 For every $k$ and $\lambda\vdash k$, $\sum_{\operatorname{shape}(T)=\lambda}v_T=w_\lambda$.
 \end{theorem}
-The recursion gives the tableau vectors a meaning independent of the simultaneous eigenbasis proposed in Conjecture 5.4(b). The operators fail to commute on the full cyclic orbit by the earlier TrureTuring counterexample to 5.4(a). The proof below uses the spectral decomposition of one operator at one induction step.
+The recursion gives the tableau vectors a meaning independent of the simultaneous eigenbasis proposed in Conjecture 5.4(b). The operators fail to commute on the full cyclic orbit by the earlier TrureTuring counterexample to 5.4(a)~\cite{TT}. The proof below uses the spectral decomposition of one operator at one induction step.
 
 \section{Keeping track of the top pair}
 For $k\ge1$, call the cycle containing $2k-1,2k$ distinguished. Let $a$ be its half-length and $\rho$ the other half-lengths. The space of coefficient functions of $(a,\rho)$ is identified with $\Lambda[w]_{k-1}$ by
@@ -73,21 +96,21 @@ $\langle p_\rho,p_\sigma\rangle=\delta_{\rho\sigma}\alpha^{\ell(\rho)}z_\rho$. I
 
 We use two published operator theorems in these normalizations.
 \begin{itemize}
-\item By Mickler--Moll, Theorem 1.4, with $(\varepsilon_1,\varepsilon_2)=(\alpha,-1)$, $\Lambda[w]_{k-1}$ is the direct sum over $\mu\vdash k-1$ of the spaces $Z_\mu=\operatorname{span}\{L^d h_\mu:d\ge0\}$. Within $Z_\mu$ each $\ct(s)$, $s\in A(\mu)$, is a simple eigenvalue and these exhaust the spectrum. The spaces are orthogonal: by their Theorem 2.2, the constant $w$-coefficient of $L^r h_\nu$ is a scalar multiple of $h_\nu$ for every $r$. Move powers of $L$ across the inner product and use Jack orthogonality. In particular $P_{\mu,s}(L)h_\mu$ spans the corresponding eigenline.
-\item Let $D$ be the Jack Laplace--Beltrami operator with $D J_\lambda=d_\lambda J_\lambda$, $d_\lambda=\sum_{s\in\lambda}\ct(s)$. By Chapuy--Dołęga, Theorem 4.7,
+\item By Mickler--Moll~\cite{MM}, Theorem 1.4, with $(\varepsilon_1,\varepsilon_2)=(\alpha,-1)$, $\Lambda[w]_{k-1}$ is the direct sum over $\mu\vdash k-1$ of the spaces $Z_\mu=\operatorname{span}\{L^d h_\mu:d\ge0\}$. Within $Z_\mu$ each $\ct(s)$, $s\in A(\mu)$, is a simple eigenvalue and these exhaust the spectrum. The spaces are orthogonal: by their Theorem 2.2, the constant $w$-coefficient of $L^r h_\nu$ is a scalar multiple of $h_\nu$ for every $r$. Move powers of $L$ across the inner product and use Jack orthogonality. In particular $P_{\mu,s}(L)h_\mu$ spans the corresponding eigenline.
+\item Let $D$ be the Jack Laplace--Beltrami operator with $D J_\lambda=d_\lambda J_\lambda$, $d_\lambda=\sum_{s\in\lambda}\ct(s)$. By Chapuy--Dołęga~\cite{ChD}, Theorem 4.7,
 \[
  U L^r F=(\operatorname{ad}_D)^r(M_{p_1})F\qquad(F\in\Lambda,\ r\ge0).
 \]
 Indeed their $y_j$ corresponds to $w^j$, $\Lambda_Y$ is $L$, and $\Theta_Y Y_+$ sends $y_j F$ to $p_{j+1}F$. Multiplication by $\alpha$ cancels their common initial normalization $1/(1+b)$.
 \end{itemize}
-Mickler also derived a corner-raising formula directly in the Lax eigenbasis [6, Eq. (94)]. The matching identification in Lemma~\ref{lax} transfers this structure to the original Coulter--Do operators. We give the following moment argument to keep the constants explicit.
+Mickler also derived a corner-raising formula directly in the Lax eigenbasis \cite[Eq. (94)]{Mic}. The matching identification in Lemma~\ref{lax} transfers this structure to the original Coulter--Do operators. We give the following moment argument to keep the constants explicit.
 
 For $r\ge0$ these identities give
 \begin{equation}\label{moment}
  \langle B h_\lambda,L^r h_\mu\rangle
   =(d_\lambda-d_\mu)^r \langle h_\lambda,p_1 h_\mu\rangle .
 \end{equation}
-At $r=0$ the factor on the right is $1$. For $r>0$ this follows by moving $D$ across the scalar product successively; $D$ is diagonal in the orthogonal Jack basis. By the Jack Pieri rule, the second factor vanishes unless $\lambda=\mu+s$ for an addable box $s$. In that case $d_\lambda-d_\mu=\ct(s)$. By linearity, \eqref{moment} holds with any polynomial in place of the power. In particular testing against $P_{\mu,u}(L)h_\mu$ shows that $B h_\lambda$ is orthogonal to that line unless $\lambda=\mu+u$.
+At $r=0$ the factor on the right is $1$. For $r>0$ this follows by moving $D$ across the scalar product successively; $D$ is diagonal in the orthogonal Jack basis. By the Jack Pieri rule~\cite[Chapter VI, \S10]{Mac}, the second factor vanishes unless $\lambda=\mu+s$ for an addable box $s$. In that case $d_\lambda-d_\mu=\ct(s)$. By linearity, \eqref{moment} holds with any polynomial in place of the power. In particular testing against $P_{\mu,u}(L)h_\mu$ shows that $B h_\lambda$ is orthogonal to that line unless $\lambda=\mu+u$.
 
 It remains to determine the scale on each eligible line. Orthogonality of the Jack basis and the integral normalization $[p_1^k]J_\lambda=1$ give
 \[
@@ -111,6 +134,10 @@ Write $f=\sum_d x_k^d f_d(x_1,\ldots,x_{k-1})$, with each $f_d$ symmetric. On ma
 $\sum_d\ct(s)^d f_d(\cn_\alpha(\mu))P_{\mu,s}(L)h_\mu$. Its scalar equals $f(\cn_\alpha(\mu+s))$. Group by child shape and apply the preceding one-step identity.
 \end{proof}
 This corollary concerns the identity matching. Coulter--Do's eigenvalue assertion 5.7(b) concerns each individual class vector and raises a separate ordering issue.
+
+\paragraph{Formal verification.} Checks every coefficient of the tableau-sum identity at ranks zero through three, with the symbolic Jack parameter $\alpha$=1+b. The 53 comparisons include every matching of each of those ranks and both tableaux of shape (2,1). Arbitrary ranks, the concrete matching-to-Lax correspondence, and the general ordered symmetric-polynomial consequence remain outside these theorems. The separate bridge from the coefficient arrays to Mathlib rational functions is still being built.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/CoulterDoFinite.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/CoulterDoFinite.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/coulter-do-tableau-sums-finite/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{CD} X. Coulter and N. Do, \emph{From Weingarten calculus for real Grassmannians to deformations of monotone Hurwitz numbers and Jucys--Murphy elements}, Definitions 4.1 and 5.1, Conjectures 5.4 and 5.7, Proposition 5.9 (2025). \url{https://arxiv.org/abs/2506.04002}.

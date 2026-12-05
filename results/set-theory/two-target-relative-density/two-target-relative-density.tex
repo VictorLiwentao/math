@@ -9,12 +9,33 @@
 \setlength{\parskip}{.5em}
 \setlength{\emergencystretch}{2em}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{November 22, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/5dda23bf686e4525d76c61d37fff1e9f760c2baf/results/set-theory/two-target-relative-density/two-target-relative-density.pdf}{November 22, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \title{Two prescribed targets for rearranging relative density}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Two prescribed targets for rearranging relative density}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
-Brech, Brendle and Telles asked in Question 56 whether a target set of fewer than continuum many interior densities forces the relative-density permutation number to equal the continuum. Valderrama asked in Question 4.5 whether the number can be smaller than the continuum when every interior target is allowed. We construct a ccc extension in which two prescribed targets already suffice. \href{https://arxiv.org/abs/2410.21102}{Brech, Brendle and Telles, 2024, Definition 44 and Question 56} · \href{https://doi.org/10.1112/jlms.70300}{2025 journal version} · \href{https://arxiv.org/abs/2506.21059}{Valderrama, 2025, Definition 1.6 and Question 4.5} · \href{https://doi.org/10.1007/s00153-026-01041-3}{2026 journal version}
+\begin{abstract}
+A forcing extension has fewer than continuum many permutations that send every interior relative density to each of two prescribed interior targets.
+\end{abstract}
+
+\paragraph{Why both target densities matter.} A family of permutations must meet a requirement for each input set and each of the two designated target densities. The quantifier over the target cannot be replaced by the weaker requirement that some new interior density be obtained.
+
+Brech, Brendle and Telles asked in Question 56 whether a target set of fewer than continuum many interior densities forces the relative-density permutation number to equal the continuum. Valderrama asked in Question 4.5 whether the number can be smaller than the continuum when every interior target is allowed. We construct a ccc extension in which two prescribed targets already suffice. Brech, Brendle and Telles, 2024, Definition 44 and Question 56~\cite{ref1} · 2025 journal version~\cite{ref1} · Valderrama, 2025, Definition 1.6 and Question 4.5~\cite{ref2} · 2026 journal version~\cite{ref2}
 
 \textbf{Theorem.} Fix distinct \(u,v\in(0,1)\) in a ground model with \(\mathfrak c\ge\aleph_2\). There is a ccc extension satisfying \[\mathfrak{dd}^{\rm rel}_{(0,1),\{u,v\}}=
 \mathfrak{dd}^{\rm rel}_{(0,1),(0,1)}=\aleph_1<\mathfrak c.\] For \(A\subseteq B\subseteq\omega\) with \(B\) infinite, \(d_B(A)\) is the limit of \(|A\cap N|/|B\cap N|\), when it exists. A witnessing family of permutations must send each pair of original density \(p\in(0,1)\) to a pair of existing relative density different from \(p\) in the stated target set. The theorem includes the fixed targets \(1/3,1/2\).
@@ -37,5 +58,14 @@ Conditions with the same list are linked by this calculation. The forcing is the
 
 \textbf{Iteration and lower bound.} Repeat this whole ccc step in a finite-support iteration of length \(\omega_1\). Each pair of subsets of \(\omega\) in the final extension has a name supported in a bounded set of stages, by ccc and the regularity of \(\omega_1\). Existence and value of a density are absolute for the same pair between stages. The union of the stage families thus gives the two upper bounds. Ground \(\aleph_2\) and its distinct reals survive. For the lower bounds, no countable family of permutations can change the density of every fair-coin subset of \(\omega\) relative to \(B=\omega\): by the strong law one common set and all its countably many images have density \(1/2\). This proves both equalities.
 
-\textbf{Scope and priority.} Brech, Brendle and Telles's Theorem 55 gives continuum for the analogous series problem with a small set of finite target sums. Valderrama's prior forcing gives a small family for endpoint targets. The interior-target argument uses ties at the highest random level to obtain exact atoms, followed by a forcing that realizes conditional probabilities even on sparse denominators. Provisional significance \textbf{70/100} if correct and new. The general rearrangement-number comparison in Question 51 remains separate. Independent proof and priority review are pending.
+\textbf{Scope and priority.} Brech, Brendle and Telles's Theorem 55 gives continuum for the analogous series problem with a small set of finite target sums. Valderrama's prior forcing gives a small family for endpoint targets. The interior-target argument uses ties at the highest random level to obtain exact atoms, followed by a forcing that realizes conditional probabilities even on sparse denominators. The general rearrangement-number comparison in Question 51 remains separate. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} The finite independent-level model has the stated exact two-mark tie probability for all nonempty splits. Along every sequence of pairs with limiting interior proportion the probability stays uniformly positive, and the marked outcome approximates the prescribed target with error at most 1/N. The cluster-law atom and feasibility arguments, forcing realization, iteration and final consistency theorem are outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TwoTargetTie.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TwoTargetTie.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/two-target-relative-density/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Christina Brech, Jörg Brendle and Márcio Telles. Density cardinals. \emph{Journal of the London Mathematical Society} 112 (2025). \href{https://arxiv.org/abs/2410.21102}{arXiv:2410.21102}; \href{https://doi.org/10.1112/jlms.70300}{doi:\nolinkurl{10.1112/jlms.70300}}.
+\bibitem{ref2} David Valderrama. Splitting families, reaping families and families of permutations associated with asymptotic density. \emph{Archive for Mathematical Logic} (2026). \href{https://arxiv.org/abs/2506.21059}{arXiv:2506.21059}; \href{https://doi.org/10.1007/s00153-026-01041-3}{doi:\nolinkurl{10.1007/s00153-026-01041-3}}.
+\end{thebibliography}
 \end{document}

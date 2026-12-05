@@ -8,12 +8,32 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \title{The axiom of choice and distinguishing vertex colorings}
 \author{Wentao Li}
-\date{Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c3e71ef427aacc4842f0f78dfb2f0267df3a636b/results/set-theory/choice-and-distinguishing-colorings/choice-and-distinguishing-colorings.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Over ZF, the assertion that every infinite connected graph has a distinguishing chromatic number is equivalent to the axiom of choice. The equivalence persists when the graphs are required to have trivial automorphism group. A choice-free construction embeds any graph as an induced subgraph of a connected rigid graph and extends every proper coloring with at least three available colors on its original palette. Applying this to the Galvin--Komj\'ath graph answers Question 8.2(4) of Banerjee, Moln\'ar and Gopaulsingh, also posed as Conjecture 3(2) by Stawiski. We answer Question 8.2(8) under the published open-neighborhood definition as well.
 \end{abstract}
+
+\paragraph{Source of the question.} Amitayu Banerjee, Zalán Molnár and Alexa Gopaulsingh (Q8.2(4, 8)). Marcin Stawiski restated part (4) in 2026~\cite{stawiski}.
+
+\paragraph{Why rigid graphs still test choice.} Rigidity eliminates nontrivial automorphisms, but the distinguishing chromatic number still asks for a least number of colors in a proper coloring. Its existence can therefore carry choice strength.
 
 We work in Zermelo--Fraenkel set theory (ZF). A graph is simple and undirected. A palette is any set $C$. A mapping of the vertices into $C$ is \emph{proper} if adjacent vertices get different colors and \emph{distinguishing} if only the identity automorphism preserves it. The \emph{distinguishing chromatic number} exists if some palette $L$ admits a proper distinguishing coloring and $L$ injects into every palette that admits one. This expresses least cardinality in the injection order and needs no choice of cardinal representatives. A graph is \emph{rigid} here if its only automorphism is the identity.
 
@@ -62,6 +82,10 @@ On a rigid graph every proper coloring is distinguishing, so $(2)\Rightarrow(3)$
 
 \paragraph{Scope and previous work.}
 Galvin and Komj\'ath proved the equivalence with existence of ordinary chromatic numbers for all graphs \cite{gk}. Rigid graph constructions in ZF also occur in Pinsky's proof of Frucht's theorem \cite{pinsky}. The extension lemma above retains each individual coloring and its palette, including non-well-orderable palettes. The two applications concern items (4) and (8) of the nine-part Question 8.2 in \cite{bmg}. Stawiski explicitly posed the proper distinguishing vertex case again in \cite[Conjecture 3(2)]{stawiski} and studied irreducibility of colorings there.
+
+\paragraph{Formal verification.} Choice functions on the nonempty subsets of every pure set exist exactly when every infinite connected graph has a least proper distinguishing palette. The equivalent rigid-graph and open-neighborhood versions are proved as well. Independently, any graph on a material set embeds as an induced subgraph of a connected rigid graph that extends every proper coloring on its original palette of at least three colors. The formalization works with Mathlib's material sets in Lean. A syntactic derivation in a separate first-order ZF proof calculus is outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/DistinguishingColoringEquivalence.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/DistinguishingColoringEquivalence.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/choice-and-distinguishing-colorings/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{bmg} A. Banerjee, Z. Moln\'ar and A. Gopaulsingh, \emph{Brooks' type theorems for coloring parameters of locally finite graphs and K\H{o}nig's Lemma}, Ars Math. Contemp. 25 (2025), \#P4.06. \href{https://doi.org/10.26493/1855-3974.3453.4a8}{doi:10.26493/1855-3974.3453.4a8}.

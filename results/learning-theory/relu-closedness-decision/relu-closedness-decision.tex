@@ -12,13 +12,33 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Deciding uniform closedness of sparse ReLU networks}}
 \title{Deciding uniform closedness of sparse ReLU networks}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/relu-closedness-decision/relu-closedness-decision.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 A finite real-algebraic procedure decides uniform closedness on a cube at arbitrary depth. A missing limit can be chosen piecewise affine with real algebraic data.
 \end{abstract}
-Le, Riccietti and Gribonval ask for an algorithm deciding closedness of the function class associated to a sparse ReLU architecture. Section 4 uses a cube with the uniform norm. Let $K=[-B,B]^d$, with $B>0$ rational, and take arbitrary prescribed finite widths, edge supports, biases and vector output. Write $R_\theta$ for the network.
+
+\paragraph{Source of the question.} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Section 3.3 and the cube model of Section 4)~\cite{ref1}.
+
+\paragraph{How a missing limit becomes a finite test.} The envelope restricts the possible limiting functions to a finite-description family. This makes closure a first-order question over the reals, including the case where a witness lies outside the realization set.
+
+Le, Riccietti and Gribonval~\cite{ref1} ask for an algorithm deciding closedness of the function class associated to a sparse ReLU architecture. Section 4 uses a cube with the uniform norm. Let $K=[-B,B]^d$, with $B>0$ rational, and take arbitrary prescribed finite widths, edge supports, biases and vector output. Write $R_\theta$ for the network.
 \paragraph{Theorem.} It is decidable from these data whether $\{R_\theta|_K\}$ is closed in $C(K;\mathbb R^q)$ for the uniform norm. A negative answer admits a continuous piecewise-affine counterexample with real algebraic coefficients and real algebraic break hyperplanes. The same conclusion holds for a specified finite set of real algebraic inputs, using only a table of output values.
 
 \paragraph{An envelope for every possible missing limit.} Let $N$ be the total number of hidden units and set $H=N2^N$. For each binary mask of the hidden units, replace every ReLU by zero or by the identity as indicated. Every resulting preactivation is affine in $x$ and its coefficients are polynomial functions of the weights. The zero sets of the nonzero affine forms so obtained partition the cube into open cells on each of which the original network is affine. Indeed, signs recursively determine a valid mask there, with identically zero preactivations assigned zero. We can pad the list to $H$ with the constant one and replace identically zero forms by one for this arrangement purpose.
@@ -38,13 +58,17 @@ ReLU evaluations are real first-order definable by their gate relations. These f
 
 \paragraph{A separate complexity observation on linear products.} For the linear-product class $\mathcal L_I$ the original Appendix B.4 already expresses nonclosedness by a real sentence. Write $P(A,X)=\|A-X_L\cdots X_1\|_F^2$. An equivalent prefix is $\exists A\,\forall(X,\epsilon)\,\exists Y$ with matrix
 $P(A,X)>0\ \wedge\ (\epsilon\le0\ \vee\ P(A,Y)<\epsilon)$.
-The fixed-block decision theorem of Renegar (1992), Part II, gives a singly exponential bound $2^{\mathrm{poly}(S)}$ in the size $S$ of an explicit dense architecture and masks. To avoid expansion of high-degree entries, introduce intermediate product matrices for each product computation. For the universally quantified $X$ put its intermediates in the universal block, imposing the first inequality by implication from the correct gate equations. Put the $Y$ intermediates in the existential block and require their gate equations when $\epsilon>0$. Matrix products may be expanded as polynomially many quadratic gates and sums. The resulting sentence has constant degree, three quantifier blocks and polynomially many variables and bits. The linear-product speedup is a direct application of classical decision theory. Practical tractability and a polynomial bound remain unresolved.
+The fixed-block decision theorem of Renegar (1992), Part II~\cite{ref3}, gives a singly exponential bound $2^{\mathrm{poly}(S)}$ in the size $S$ of an explicit dense architecture and masks. To avoid expansion of high-degree entries, introduce intermediate product matrices for each product computation. For the universally quantified $X$ put its intermediates in the universal block, imposing the first inequality by implication from the correct gate equations. Put the $Y$ intermediates in the existential block and require their gate equations when $\epsilon>0$. Matrix products may be expanded as polynomially many quadratic gates and sums. The resulting sentence has constant degree, three quantifier blocks and polynomially many variables and bits. The linear-product speedup is a direct application of classical decision theory. Practical tractability and a polynomial bound remain unresolved.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2306.02666}{Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (2023), Section 3.3 and the cube model of Section 4}.
-\item \href{https://arxiv.org/abs/2610.33779}{Kathryn A. Lindsey, The Geometry of Limits in ReLU Function Spaces}.
-\item \href{https://doi.org/10.1016/S0747-7171(10)80004-5}{James Renegar, The general decision problem for the first-order theory of the reals}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Lindsey studies limits in ReLU function spaces~\cite{ref2}. Here the limiting description must also be expressible in the decision procedure.
+
+\paragraph{Formal verification.} For every finite architecture with masked edges and biases, arbitrary depth, widths and vector outputs, an explicit ordered-ring sentence holds exactly when the realizable output tables on a given finite rational or algebraically named sample fail to be closed. The table result gives a computable reduction. A verified real-closed-field decision procedure, extracting algebraic witnesses, and the uniform-topology result on a cube are outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ReluAlgebraicSample.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ReluAlgebraicSample.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-closedness-decision-samples/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. Does a sparse ReLU network training problem always admit an optimum? \emph{Preprint} (2023). \href{https://arxiv.org/abs/2306.02666}{arXiv:2306.02666}.
+\bibitem{ref2} Kathryn A. Lindsey. The Geometry of Limits in ReLU Function Spaces. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.33779}{arXiv:2610.33779}.
+\bibitem{ref3} James Renegar. On the computational complexity and geometry of the first-order theory of the reals. Part II: The general decision problem. Preliminaries for quantifier elimination. \emph{Journal of Symbolic Computation} 13 (1992), 301-327. \href{https://doi.org/10.1016/S0747-7171(10)80004-5}{doi:\nolinkurl{10.1016/S0747-7171(10)80004-5}}.
+\end{thebibliography}
 \end{document}

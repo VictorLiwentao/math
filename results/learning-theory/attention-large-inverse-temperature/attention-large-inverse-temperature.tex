@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The clustering threshold for sharply concentrated noisy attention}}
 \title{The clustering threshold for sharply concentrated noisy attention}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/attention-large-inverse-temperature/attention-large-inverse-temperature.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries The clustering threshold for sharply concentrated noisy attention}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 The threshold has the predicted logarithmic and log-log terms and the stated additive constant in every fixed dimension. Every nonuniform equilibrium minimizing the free energy at coexistence has a Gaussian profile after centering and rescaling.
 \end{abstract}
+
+\paragraph{Source of the question.} Kyunghoo Mun and Matthew Rosenzweig (equations (1.18) and (1.19))~\cite{ref1}.
+
+\paragraph{Two scales at coexistence.} The threshold compares free energies globally. The profile statement concerns a minimizing equilibrium viewed after concentration, so it also requires control of the shape on the rescaled spatial scale.
+
 \section*{The threshold and the shape at coexistence}
 Let $n=d-1\ge1$, let $\sigma$ be probability surface measure on $S^n$, and write $S=|S^n|$. Put $k_\beta(x,y)=e^{-\beta(1-x\cdot y)}$, $a=\int k_\beta(x,y)d\sigma(y)$ and $E=\iint k_\beta\,d\mu d\mu$. For the kernel normalization in Mun and Rosenzweig, $A=K_c e^\beta/\beta=\inf_{\mu\ne\sigma}H(\mu\mid\sigma)/(E-a)$. The strictly positive harmonic coefficients ensure $E-a>0$ for nonuniform laws. We prove
 \[
@@ -52,10 +72,14 @@ For example on bounded $z$ the first kernel deficit multiplied by $A$ tends to $
 
 Finally $H=2AE-\log Z=A(E-a)$ gives $\log Z=A(E+a)$. Since $Aa=o(1)$ the constant $-n/2$ cancels from the two formulas and $A=(n/2)\log(A\beta/\pi)+\log S+o(1)$. Inserting $A\sim(n/2)\log\beta$ proves equation (1.18), including its additive constant, in the source normalization.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2606.05140}{Kyunghoo Mun and Matthew Rosenzweig (2026), equations (1.18) and (1.19)}.
-\item \href{https://arxiv.org/abs/2510.20094}{Balasubramanian, Banerjee and Rigollet, stationary solutions for noisy transformers}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Balasubramanian, Banerjee and Rigollet study stationary solutions for noisy transformers~\cite{ref2}. The threshold considered here concerns minimizers of the free energy.
+
+\paragraph{Formal verification.} For the normalized exponential dot-product interaction on each round sphere of dimension n $\ge$ 1, A(\ensuremath{\beta})/log \ensuremath{\beta} tends to n/2. Every nonuniform coexistence minimizer has energy tending to one and concentrates inside caps on the inverse square-root temperature scale. The log-log correction and the claimed additive constant for 2A are open in this formalization. The Gaussian limit at scale$(2A\beta)^{-1/2}$and existence of a nonuniform coexistence minimizer for all sufficiently large \ensuremath{\beta} are also open here.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/SphericalAttentionColdThreshold.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SphericalAttentionColdThreshold.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/attention-large-inverse-temperature/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Kyunghoo Mun and Matthew Rosenzweig. Phase transitions for the noisy transformer model in arbitrary dimension. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2606.05140}{arXiv:2606.05140}.
+\bibitem{ref2} Krishnakumar Balasubramanian, Sayan Banerjee and Philippe Rigollet. On the Structure of Stationary Solutions to McKean-Vlasov Equations with Applications to Noisy Transformers. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2510.20094}{arXiv:2510.20094}.
+\end{thebibliography}
 \end{document}

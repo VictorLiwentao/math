@@ -10,13 +10,34 @@
 \newcommand{\Hom}{\operatorname{Hom}}
 \title{Promise reductions and partial assignments without finite choice}
 \author{Wentao Li}
-\date{\small Research draft prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/bd2e1ece0b85ef93ae4a348872977bb393b54ed7/results/set-theory/ordered-partial-assignments/ordered-partial-assignments.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
 \pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Bodor asks whether finite choice can be removed from the partial-assignment theorem and weak-minion reduction used for promise compactness. We prove the arbitrary-infinite-input theorem and the compactness implication in ZF. We index a query by a finite set together with a local order, and let larger queries accommodate all presentations of their subqueries. This gives a definable least local refinement on each query. We also characterize the elementary exceptional case for a finite reduction on every input and identify the minimum-domain convention needed for the fixed-arity partial-assignment statement.
 \end{abstract}
+
+\paragraph{Where choice could enter a reduction.} Compactness is asserted on arbitrary underlying sets. A construction which first orders the variables or selects representatives from infinitely many fibers would impose an additional set-theoretic assumption.
 
 \section{Partial assignments in ZF}
 Bodor's Question 6.4 refers to his Theorems 5.4 and 5.13 \cite{bodor}. His Definitions 5.11--5.12 use exact query sizes. We first state an ordered strengthening, keeping track of the size hypothesis. We work in ZF. Fix a finite nonempty alphabet $n=\{0,\ldots,n-1\}$ and $m\geq1$.
@@ -95,7 +116,12 @@ Finally, when $B$ accepts every instance, $\Pol(A,B)$ contains all arities of on
 Bodor permits empty relations in Section 2 and takes positive-arity minions. Let both $A$ and $B$ be the one-point structure with a full unary relation, and let both $C$ and $D$ be the one-point structure with an empty unary relation. Both polymorphism minions have exactly one operation of each positive arity, and are isomorphic. Every instance maps to $B$ while an input with an asserted unary relation does not map to $D$. Consequently the all-input finite-reduction conclusion as literally printed is false even in ZFC. Theorem~\ref{reduction} gives the general compactness conclusion, the exact condition for the all-input reduction, and the nondegenerate reduction without finite choice. Thus neither small-domain nor empty-relation conventions hide a use of a choice principle in the infinitary result.
 
 \paragraph{Verification and priority.}
-This is a proposed proof, building on the partial-assignment induction in \cite{bbko,bodor} and the weak-minion framework of \cite{bk}. The changes are the independent orders on queries, retaining witnesses for every ordered subquery, and the treatment of an empty top list. The simultaneous least-list definitions work on arbitrary sets, including ones carrying no linear order. The finite verification checks the defining consistency and solution assertions in both literal boundary examples and the ordered singleton base case. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/ExactQueryCounterexamples.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+This is a proposed proof, building on the partial-assignment induction in \cite{bbko,bodor} and the weak-minion framework of \cite{bk}. The changes are the independent orders on queries, retaining witnesses for every ordered subquery, and the treatment of an empty top list. The simultaneous least-list definitions work on arbitrary sets, including ones carrying no linear order. The finite verification checks the defining consistency and solution assertions in both literal boundary examples and the ordered singleton base case. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal verification.} For every candidate pair of exact query sizes, bounded consistent two-level systems can lack any two-point solution. Isomorphic positive-arity polymorphism minions can also fail to induce an all-input finite reduction. The manuscript's positive partial-assignment theorem with a lower bound on the input size, and the positive weak-minion compactness and corrected nondegenerate reduction theorem, are outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ExactQueryCounterexamples.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ExactQueryCounterexamples.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/ordered-partial-assignments/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{bodor} B. Bodor, \emph{Equivalences of promise compactness principles}, Definitions 3.2 and 5.11--5.12, Theorems 5.4 and 5.13--5.14, Question 6.4, \href{https://arxiv.org/abs/2604.08365}{arXiv:2604.08365}, 2026.
 \bibitem{bbko} L. Barto, J. Bul\'in, A. Krokhin and J. Opr\v sal, \emph{Algebraic approach to promise constraint satisfaction}, J. ACM 68 (2021), article 28, \href{https://doi.org/10.1145/3457606}{doi:10.1145/3457606}.

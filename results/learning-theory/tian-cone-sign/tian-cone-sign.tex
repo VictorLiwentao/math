@@ -9,12 +9,31 @@
 \setlength{\parskip}{0.5em}
 \title{The cone-sign conjecture for two ReLU neurons}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{November 21, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0c88a2d4e8e739a6fef38fe9f9329b980f7c77c8/results/learning-theory/tian-cone-sign/tian-cone-sign.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 In his 2017 ICML paper Yuandong Tian conjectured that a residual of the Gaussian ReLU kernel is positive for a teacher direction inside the cone of two student directions and negative outside. We give a proof for all noncollinear student directions in the in-plane setting of the conjecture. This removes the conjectural hypothesis from Tian's Theorem 4. For every student opening we also construct noncollinear strict saddles answering his subsequent existence question for mixed cone membership.
 \end{abstract}
+
+\paragraph{Source of the question.} Yuandong Tian (ICML, Conjecture 1 and the question after Theorem 4)~\cite{ref1}.
+
+\paragraph{From a sign to a saddle.} The residual sign concerns an angular variable on the circle. The existence of a positive-loss strict saddle also requires a critical configuration and a direction of strictly negative curvature.
 
 \section*{Statement and reduction}
 Take a positive orientation in the common plane in which the unit student directions have angles $0$ and $b$ with $0<b<\pi$. Write $x\in[0,2\pi)$ for the oriented teacher angle and $\theta(x)=\arccos(\cos x)$. Put
@@ -110,7 +129,16 @@ Tian's elimination condition for a stationary point is a positive weighted sum o
 The original paper gave numerical evidence in Section 7.2. The 2026 analysis of Li, Li, Wu and Wang establishes a landscape classification under its teacher-angle hypotheses. It treats a different statement from the sign of this interpolation residual throughout the circle. This is a research draft. Independent checking of the argument and of priority remains pending.
 
 \begin{itemize}
-\item Yuandong Tian (2017), \href{https://proceedings.mlr.press/v70/tian17a.html}{An Analytical Formula of Population Gradient for Two-layered ReLU Network and Its Applications in Convergence and Critical Point Analysis}. ICML, Section 5.3, Conjecture 1 and Theorem 4.
-\item Binghua Li, Mengzhe Li, Denny Wu and Tianhao Wang (2026), \href{https://arxiv.org/abs/2610.42118}{Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics}, especially Remark 3.6.
+\item Yuandong Tian (2017), An Analytical Formula of Population Gradient for Two-layered ReLU Network and Its Applications in Convergence and Critical Point Analysis~\cite{ref1}. ICML, Section 5.3, Conjecture 1 and Theorem 4.
+\item Binghua Li, Mengzhe Li, Denny Wu and Tianhao Wang (2026), Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics~\cite{ref2}, especially Remark 3.6.
 \end{itemize}
+
+\paragraph{Formal verification.} For every noncollinear ordered pair of student rays in the plane, the Gaussian interpolation residual vanishes at both student angles, is strictly positive at every direction inside the opening, and is strictly negative at every exterior direction. The manuscript's separate construction of noncollinear strict saddles with mixed teacher directions is outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TianConeSign.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TianConeSign.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/tian-cone-sign/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Yuandong Tian. An Analytical Formula of Population Gradient for two-layered ReLU network and its Applications in Convergence and Critical Point Analysis. \emph{International Conference on Machine Learning} (2017), 3404--3413. \href{https://proceedings.mlr.press/v70/tian17a.html}{Proceedings}.
+\bibitem{ref2} Binghua Li, Mengzhe Li, Denny Wu and Tianhao Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.42118}{arXiv:2610.42118}.
+\end{thebibliography}
 \end{document}

@@ -7,9 +7,32 @@
 \setlength{\emergencystretch}{2em}
 \title{An atomic permutation class without a growth rate}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 19, 2026 \quad $\cdot$ \quad Research draft}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/953500a98776892039ef599c32ff492c16b93451/results/permutation-patterns/atomic-oscillating-growth/atomic-oscillating-growth.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={An atomic permutation class without a growth rate}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+Every pair of patterns in this class occurs together in a third, yet its upper and lower exponential growth rates differ.
+\end{abstract}
+
+\paragraph{Where the two rates enter.} Joint embedding controls which finite patterns can coexist. The estimates on level sizes have a different role: they must hold along two unbounded sequences of lengths inside the very same hereditary class.
+
 \section*{The question}
 Pantone and Vatter asked whether every proper atomic permutation class has a proper growth rate \cite{pv}, Question 2.6. A class is atomic when any two members embed as patterns in one member. A proper growth rate means that the $n$th roots of its level sizes converge. Their example for the unrestricted problem has infinitely many maximal members and does not answer the atomic question.
 
@@ -36,6 +59,11 @@ Let $A$ be all finite patterns of the resulting infinite permutation. Two occurr
 Fix a valley $m_i$. A pattern of that length uses a subset of the first $P$ positions and then a direct sum of patterns from later blocks. Every such block comes from a stage $j\ge i$ with $m_j\ge m_i$. The pattern it contributes has length at most $m_i$, so lies in $Q$ by heredity of $D_{h_j}$ and our choice of $h_j$. There are at most $2^P$ choices in the prefix, and for each choice at most $C L^{m_i}$ possible suffixes. Hence $|A_{m_i}|^{1/m_i}\le(1+1/i)L$. This gives $\liminf_n|A_n|^{1/n}\le L<9w$. The valley bound also excludes the class of all permutations, whose level sizes are $n!$. \hfill$\square$
 
 The finite prefix cost depends on the number of positions built, however enormous. Choosing the valley \emph{after} building the prefix is what absorbs this cost while preserving joint embedding. Atomicity alone is the hypothesis tested here; finite basis and well-quasi-order impose additional conditions.
+
+\paragraph{Formal verification.} From the quantitative Pantone--Vatter grid-class inputs cited by the manuscript, construct a proper hereditary atomic permutation class whose level-size roots cross the two distinct thresholds 17w/2 and 9w along arbitrarily late lengths, up to any positive error. The Pantone--Vatter grid classes and their growth and coefficient estimates are explicit hypotheses. The unconditional existence claimed in the original question awaits formalization of these external results.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/AtomicGrowth.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/AtomicGrowth.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/atomic-oscillating-growth/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{pv} J. Pantone and V. Vatter, \emph{Permutation Classes Need Not Have Proper Growth Rates} (2026), Question 2.6, Propositions 5.2 and 6.3, and Section 6.3. \url{https://arxiv.org/abs/2610.30369v1}.
 \end{thebibliography}

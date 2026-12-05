@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
 \newtheorem{theorem}{Theorem}
@@ -12,10 +12,35 @@
 \DeclareMathOperator{\QSym}{QSym}
 \title{Which threshold-labeled posets are quasisymmetric?}
 \author{Wentao Li}
-\date{November 20, 2026}
-\begin{document}\maketitle
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/threshold-poset-quasisymmetry/threshold-poset-quasisymmetry.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
 
-Let $P$ be a nonempty finite poset on $n$ vertices with covers $e=(u,v)$ pointing upward. Give $e$ a weakly increasing function $f_e:\mathbb N_{>0}\to\mathbb Z\cup\{\infty\}$. A tableau is a map $a$ to the positive integers with $a(u)\le f_e(a(v))$. Its weight is $\prod_u x_{a(u)}$. Write $K_f$ for the sum. \href{https://arxiv.org/abs/math/0609249}{Lam and Pylyavskyy, Problem 7.1} ask which such sums are quasisymmetric. We give a normal form and a finite forbidden-pattern criterion on the threshold functions, including the computability limits of testing it.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Which threshold-labeled posets are quasisymmetric?}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonzero quasisymmetric output reduces to strict, weak and deleted edges. Finite forbidden patterns characterize the labelings. General computable thresholds give an undecidable recognition problem.
+\end{abstract}
+
+\paragraph{The input to recognition.} The finite forbidden-pattern test reconstructs conditions from the undecorated poset. Allowing arbitrary computable thresholds changes the input model and leads to a separate undecidability assertion.
+
+Let $P$ be a nonempty finite poset on $n$ vertices with covers $e=(u,v)$ pointing upward. Give $e$ a weakly increasing function $f_e:\mathbb N_{>0}\to\mathbb Z\cup\{\infty\}$. A tableau is a map $a$ to the positive integers with $a(u)\le f_e(a(v))$. Its weight is $\prod_u x_{a(u)}$. Write $K_f$ for the sum. Lam and Pylyavskyy, Problem 7.1~\cite{ref1} ask which such sums are quasisymmetric. We give a normal form and a finite forbidden-pattern criterion on the threshold functions, including the computability limits of testing it.
 
 \begin{theorem}Every quasisymmetric $K_f$ is either zero or the enumerator of a constraint system on the vertices of $P$ obtained by retaining each cover as strict or weak, or deleting it. For a fixed $P$ the full class of quasisymmetric threshold labelings is defined by avoidance of an effectively constructible finite list of simultaneous edge-comparison patterns.\end{theorem}
 \paragraph{An infinite alphabet in normal form.}
@@ -39,4 +64,13 @@ On a single cover, the possible threshold functions themselves have an explicit 
 
 For example, if all thresholds are finite with $f_e(i)\ge i$, the enumerator is quasisymmetric precisely when every threshold is the identity. The normal alphabet gives the all-weak model. If $f_{(u,v)}(i)>i$ on a cover, take a linear extension where $u,v$ are consecutive (contract the cover to get such an extension, then expand it). Assign $i$ to all earlier vertices, $i+1$ to all later ones, and $i+1,i$ to $u,v$ respectively. Only that cover violates the all-weak model; every other edge is weakly increasing. All ordinary maps remain valid, so one coefficient has strictly increased.
 
-\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}\end{document}
+\medskip\noindent\textit{Research draft. Prepared with assistance from OpenAI Codex. Independent review pending.}
+
+\paragraph{Formal verification.} For any finite poset with threshold labels, its tableau enumerator is quasisymmetric exactly when its comparison tables avoid a computable family of forbidden patterns on at most twice the number of vertices. The strict/weak/deleted-edge normal form, classification on a single cover, and the distinction between decidable and undecidable occurrence tests are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ThresholdTableaux.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ThresholdTableaux.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/threshold-poset-quasisymmetry/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Thomas Lam and Pavlo Pylyavskyy. P-partition products and fundamental quasi-symmetric function positivity. \emph{Preprint} (2006). \href{https://arxiv.org/abs/math/0609249}{arXiv:math/0609249}.
+\end{thebibliography}
+\end{document}

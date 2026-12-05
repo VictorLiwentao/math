@@ -1,15 +1,39 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Finite universal targets for tuple dicolouring}}
 \title{Finite universal targets for tuple dicolouring}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/graph-theory/finite-targets-tuple-dicolouring/finite-targets-tuple-dicolouring.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+For k-tuple n-dicolouring a finite circular-homomorphism target exists exactly for k in {1, 2, n-1, n}. A finite acyclic-homomorphism target exists exactly for k in {1, n}.
+\end{abstract}
+
+\paragraph{Source of the question.} Gil Puig i Surroca (Chapter 7, Problem 7.14, thesis defended January 2026)~\cite{gil}.
+
+\paragraph{Two universal-target conditions.} Circular and acyclic homomorphisms impose different requirements on a candidate finite target. The endpoint cases coincide for the two classifications, while the interior cases in the circular list require their own constructions.
+
 \section{The unrestricted target question}
 A $k$-tuple $n$-dicolouring of a finite digraph gives each vertex a $k$-subset of $[n]$ so that the vertices bearing any fixed colour induce an acyclic digraph. A circular homomorphism pulls back every acyclic vertex set to an acyclic set. An acyclic homomorphism additionally sends each arc either to an arc or to a single vertex, and its individual fibres must be acyclic. The latter definition implies the former: a cycle in a preimage either lies in a single fibre or gives a directed closed walk with a nonconstant step. We use loopless digraphs, allowing opposite arcs.
 
@@ -41,6 +65,11 @@ Their induced digraph now has the prescribed type property: empty-intersection f
 For acyclic maps, the same extraction works, and for every two different types we can force an arc in either direction between the corresponding representatives. Choose two small boxes strictly ordered in every coordinate, then use density with the types in either order. The arc condition and distinctness force both arcs in $K$. If $1<k<n$, some two distinct types share a colour, which makes that digon impossible. At $k=1$ the complete bidirected $n$-vertex target works for both notions. At $k=n$ the one-vertex target expresses acyclicity. This covers the boundary cases.
 
 \paragraph{Priority.} The classification on a prescribed type set is prior work. The step here extracts such a type set from any finite target by independently varying coordinate orders and then counting colour incidences. The finite-target convention matters: the countable construction itself accommodates every finite tuple-colourable input by taking topological orders within each colour. Independent mathematical and priority review is pending.
+
+\paragraph{Formal verification.} For every 1 $\le$ k $\le$ n, a finite target digraph represents k-tuple n-dicolourability of every finite digraph by acyclic homomorphisms exactly when k=1 or k=n. The separate classification for circular homomorphisms is outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TupleTargets.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TupleTargets.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/finite-targets-tuple-dicolouring/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{gil} G. Puig i Surroca. \emph{Some topics on digraph colouring}. Ph.D. thesis, Universit\'e Paris Dauphine, defended January 2026. Chapter 7, Theorem 7.11 and Problem 7.14. \href{https://www.ub.edu/comb/koljaknauer/Gil_manuscript.pdf}{Thesis}.
 \bibitem{hss} W. Hochst\"attler, F. Schr\"oder and R. Steiner. \emph{On the complexity of digraph colourings and vertex arboricity}. DMTCS 22 (2020), Problem 5. \href{https://arxiv.org/abs/1812.02420}{Preprint}.

@@ -2,15 +2,37 @@
 \usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
-\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{ref1}}
 \newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
 \title{Identical Tukey regions can have different probability contents}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/probability-content-tukey-regions/probability-content-tukey-regions.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Identical Tukey regions can have different probability contents}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}Knowing the entire halfspace-depth function does not determine the probability of one of its own regions. For an explicit pair of laws the ratio of the contents of the innermost regions tends to $(2d-1)!!$. A continuous range of contents is possible for one fixed depth function.\end{abstract}
 
-\paragraph{Original question and prior example.} Problem 10 of \gems{} asks if the probabilities of the halfspace-depth regions can be recovered from all depth values. We use the two laws of \href{https://arxiv.org/abs/1810.09207}{Stanislav Nagy, Halfspace depth does not characterize probability distributions, 2018}. Nonuniqueness of the laws by itself does not give different masses on their common central regions. The additional step is to compare their densities at the deepest point.
+\paragraph{What the depth function forgets.} Equal depth functions give equal central sets at each level. The probability assigned to those very sets depends on the law and need not agree between two distributions with that depth function.
+
+\paragraph{Original question and prior example.} Problem 10 of \gems{} asks if the probabilities of the halfspace-depth regions can be recovered from all depth values. We use the two laws of Stanislav Nagy, Halfspace depth does not characterize probability distributions, 2018~\cite{ref2}. Nonuniqueness of the laws by itself does not give different masses on their common central regions. The additional step is to compare their densities at the deepest point.
 \begin{theorem}For $d\ge2$ there are smooth densities $P,Q$ with identical Tukey depth such that, for their common regions $D_\alpha$,
 \[
  \lim_{\alpha\uparrow1/2}\frac{P(D_\alpha)}{Q(D_\alpha)}=(2d-1)!!.
@@ -32,5 +54,13 @@ Both characteristic functions and all their polynomial multiples are integrable,
 Their ratio is $(2d)!/(2^d d!)=(2d-1)!!$. By continuity and positivity at zero, each cube probability divided by $(2r)^d$ tends to its own density there. This proves the formula, with limiting ratio three already in the plane. For any sufficiently small fixed cube these contents are unequal, and mixing gives the interval between them.
 \end{proof}
 In particular there cannot be a uniform dimension-free multiplicative approximation to all such probabilities from depth alone: if the same estimate were within a factor $C$ for each law, their ratio could be at most $C^2$. The witnesses here have heavy tails. The separate finite-moment characterization question concerns recovery of the entire law.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/TukeyRegionProbabilityContents.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal verification.} In every dimension d $\ge$ 2, a pair of strictly positive smooth probability densities and all their convex mixtures have identical Tukey depth. As the common level approaches one half from below, the ratio of the two probabilities of that region tends to (2d-1)!!. The region probabilities differ at every sufficiently central level and the mixtures attain their convex combinations. No part of the stated probability-content theorem remains outside the checked targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TukeyRegionProbabilityContents.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TukeyRegionProbabilityContents.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/probability-content-tukey-regions/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{ref2} Stanislav Nagy. Halfspace depth does not characterize probability distributions. \emph{Statistical Papers} 62 (2019), 1135-1139. \href{https://arxiv.org/abs/1810.09207}{arXiv:1810.09207}; \href{https://doi.org/10.1007/s00362-019-01130-x}{doi:\nolinkurl{10.1007/s00362-019-01130-x}}.
+\end{thebibliography}
 \end{document}

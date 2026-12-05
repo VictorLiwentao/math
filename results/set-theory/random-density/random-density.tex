@@ -2,18 +2,39 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
-\usepackage[margin=.9in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue!60!black]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.5em}
 \setlength{\emergencystretch}{2em}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{November 22, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/random-density/random-density.pdf}{November 22, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \title{Random forcing and oscillation of asymptotic density}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Random forcing and oscillation of asymptotic density}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
-Brech, Brendle and Telles ask in Question 37 whether the least number of permutations needed to give every set of oscillating density a density is at least the covering number of the null ideal. Valderrama asks in Question 4.4 the parallel question for relative density on infinite subsets. Both questions have a negative consistency answer. The same model gives a counterexample to Conjecture 41 in the 2024 preprint and the 2025 journal article. \href{https://arxiv.org/abs/2410.21102}{Brech, Brendle and Telles, 2024, §5} · \href{https://doi.org/10.1112/jlms.70300}{Brech, Brendle and Telles, 2025, journal version} · \href{https://arxiv.org/abs/2506.21059}{Valderrama, 2025, §4}
+\begin{abstract}
+In the random model both oscillation cardinals equal$\aleph_1$while the null covering number is$\aleph_2$. Adding one interior input density changes the permutation cardinal.
+\end{abstract}
+
+\paragraph{The extra density requirement.} Changing an oscillation to a prescribed interior input changes which permutations can witness the definition. The random-model comparison is a relative-consistency statement about the resulting cardinals.
+
+Brech, Brendle and Telles ask in Question 37 whether the least number of permutations needed to give every set of oscillating density a density is at least the covering number of the null ideal. Valderrama asks in Question 4.4 the parallel question for relative density on infinite subsets. Both questions have a negative consistency answer. The same model gives a counterexample to Conjecture 41 in the 2024 preprint and the 2025 journal article. Brech, Brendle and Telles, 2024, §5~\cite{ref1} · Brech, Brendle and Telles, 2025, journal version~\cite{ref1} · Valderrama, 2025, §4~\cite{ref2}
 
 \textbf{Definitions.} For infinite \(A\subseteq\omega\), \(d_A(X)\) denotes the limit of \(|X\cap A\cap n|/|A\cap n|\), and takes the symbol \(\mathrm{osc}\) if the limit fails to exist. Write \(d=d_\omega\). The cardinal \(\mathfrak r_{\rm osc}\) is the least size of a family of infinite sets \(A\) such that every infinite coinfinite \(X\) has \(d_A(X)\ne\mathrm{osc}\) for some member. The cardinal \(\mathfrak{dd}_{\{\mathrm{osc}\},\mathrm{all}}\) is defined using families of permutations which change the density of each oscillating set to a limit. The null covering number is \(\operatorname{cov}(\mathcal N)\).
 
@@ -34,5 +55,15 @@ Every real name for the product probability algebra depends modulo null sets on 
 
 Finally, in any model, fewer than \(\operatorname{cov}(\mathcal N)\) prescribed permutations cannot change the density of every set of density \(1/2\). For each fixed permutation the fair-coin strong law says the permuted random set still has density \(1/2\) almost surely. Include the identity and avoid the union of all the exceptional sets. This proves the last inequality and gives the claimed failure of Conjecture 41 with output types \(\mathrm{all}\). The use of one input family having empty intersection with \((0,1)\) is essential to this counterexample.
 
-\textbf{Scope and priority.} The subsequence theorem, the covering calculation, and the permutation coding are classical or appear in the cited literature. The proposed contribution is the forcing application to the explicit density questions. The consistency separation gives a countermodel to each proposed universal inequality. Under CH their two sides are both \(\aleph_1\). Provisional significance \textbf{63/100}, conditional on correctness and novelty. It connects two independently formulated density questions to a standard obstruction in probability, within the theory of cardinal characteristics. Independent proof and priority review are pending. \href{https://doi.org/10.1007/BF02020976}{Komlós, 1967}
+\textbf{Scope and priority.} The subsequence theorem, the covering calculation, and the permutation coding are classical or appear in the cited literature. The proposed contribution is the forcing application to the explicit density questions. The consistency separation gives a countermodel to each proposed universal inequality. Under CH their two sides are both \(\aleph_1\). It connects two independently formulated density questions to a standard obstruction in probability, within the theory of cardinal characteristics. Independent proof and priority review are pending. Komlós, 1967~\cite{ref3}
+
+\paragraph{Formal verification.} The fair-coin null covering number bounds from below any family of permutations that changes every half-density input. Countably many permutations or infinite denominators admit a single infinite coinfinite input whose sampled densities all diverge. The random-forcing extension, its upper bounds, cardinal evaluations and consistency separation remain outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/RandomDensityBounds.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/RandomDensityBounds.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/random-density/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Christina Brech, Jörg Brendle and Márcio Telles. Density cardinals. \emph{Journal of the London Mathematical Society} 112 (2025). \href{https://arxiv.org/abs/2410.21102}{arXiv:2410.21102}; \href{https://doi.org/10.1112/jlms.70300}{doi:\nolinkurl{10.1112/jlms.70300}}.
+\bibitem{ref2} David Valderrama. Splitting Families, Reaping Families, and Families of Permutations Associated with Asymptotic Density. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2506.21059}{arXiv:2506.21059}.
+\bibitem{ref3} J. Komlós. A generalization of a problem of Steinhaus. \emph{Acta Mathematica Academiae Scientiarum Hungaricae} 18 (1967), 217-229. \href{https://doi.org/10.1007/BF02020976}{doi:\nolinkurl{10.1007/BF02020976}}.
+\end{thebibliography}
 \end{document}

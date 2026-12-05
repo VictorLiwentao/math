@@ -11,9 +11,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Consecutive residues minimize magnitude and maximum diversity of sumsets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/03cf5a5953d993d35c6eb77d3b3ee9ef796716a5/results/metric-geometry/prime-cycle-diversity/prime-cycle-diversity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Consecutive residues minimize magnitude and maximum diversity of sumsets}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On every prime cycle with unit graph distances and similarity exp(-distance), consecutive residues minimize both invariants at fixed cardinality. The two sumset comparisons follow by Cauchy--Davenport.
+\end{abstract}
+
+\paragraph{Source of the question.} Gautam Aishwarya (Section 3.2.5, question after Proposition 3.2.47)~\cite{ref1}.
+
+\paragraph{Which kernel is optimized.} A periodic comparison kernel identifies the gain for a nonconsecutive set. That gain must survive the passage back to the actual graph-distance kernel before the sumset comparison can be applied.
+
 \paragraph{Problem.} Aishwarya asks whether the magnitude or maximum diversity of a sumset in $\mathbb Z/p\mathbb Z$ is minimized by taking consecutive residues for the summands of the prescribed sizes. The graph has unit edges and the specified similarity is $e^{-d}$. We prove both comparisons in that normalization.
 
 \begin{theorem}
@@ -66,6 +94,13 @@ For $p=2,3$ every subset is an arc. For $p=5$, the only nonarcs have size two or
 
 Finally $|A+B|\ge m=\min(p,|A|+|B|-1)$ by Cauchy--Davenport. Both invariants are monotone under inclusion for these positive-definite kernels. Applying the fixed-cardinality result and $I_m\subseteq I_{|A+B|}$ proves the sumset assertion because $I_{|A|}+I_{|B|}=I_m$.
 
-\paragraph{Source and scope.} \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Gautam Aishwarya (2021), Section 3.2.5, after Proposition 3.2.47, pp.~89--91}. The question there fixes $e^{-d}$ on the unit graph. The result concerns this kernel; the comparison at arbitrary rescalings is a distinct question. The two sumset inequalities and their isoperimetric ingredient are counted together.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/PrimeCycleSumsets.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Source and scope.} Gautam Aishwarya (2021), Section 3.2.5, after Proposition 3.2.47, pp.~89--91~\cite{ref1}. The question there fixes $e^{-d}$ on the unit graph. The result concerns this kernel; the comparison at arbitrary rescalings is a distinct question. The two sumset inequalities and their isoperimetric ingredient are counted together.
+
+\paragraph{Formal verification.} For every prime cycle at unit graph scale, consecutive arcs uniquely minimize signed magnitude and maximum diversity at each positive cardinality, up to translation. Using arcs for both summands minimizes both invariants of their sumset. None for the manuscript theorem.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PrimeCycleSumsets.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PrimeCycleSumsets.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/prime-cycle-diversity/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Gautam Aishwarya. Some information-theoretic notions of size in the metric setting. \emph{Ph.D. dissertation, University of Delaware} (2021). \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Dissertation}.
+\end{thebibliography}
 \end{document}

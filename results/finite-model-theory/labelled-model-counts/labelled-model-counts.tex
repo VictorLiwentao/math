@@ -12,12 +12,30 @@
 \newcommand{\Sym}{\operatorname{Sym}}
 \title{Which slow sequences count labelled finite models?}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/88a26d14f22d6df48dd860dd2f0c3e62243585ae/results/finite-model-theory/labelled-model-counts/labelled-model-counts.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Durand, Jones, Makowsky and More ask about the converse to their question relating spectra to labelled counting functions, giving the $n$th prime as their example. No isomorphism-invariant class in a fixed finite relational signature can have this count even at infinitely many orders. More generally, for an arbitrary first-order or monadic second-order sentence, either the number of labelled models is eventually a polynomial with nonnegative integer coefficients in the binomial basis, or it is at least half the central binomial coefficient infinitely often. More generally, all finite-exponential counts eventually have the form $\sum_j P_j(n)j^n$ with positive integer bases. Outside that range, there are factorial-size counts on a subsequence. The proof uses a small-index theorem for permutation groups and the invariance of bounded-rank sentences when a large class of interchangeable elements changes size. Recognizing the polynomial alternative is $\Sigma^0_2$-complete even on a family with strictly increasing counts.
 \end{abstract}
+
+\paragraph{Why the counting convention matters.} Models are counted on a fixed labelled ground set. Orbit sizes then contribute explicit factors to the counts, which is what constrains a spectrum of at most exponential size.
 
 \section{The converse spectrum question}
 Let $f_\varphi(n)$ be the number of structures on $[n]=\{1,\ldots,n\}$ satisfying a sentence $\varphi$ in a fixed finite relational signature. Its spectrum consists of the $n$ with $f_\varphi(n)>0$. Durand et al.\ ask whether a strictly increasing labelled count always enumerates a spectrum. Immediately afterward they ask about the converse, pointing out that the primes form a spectrum but that a labelled counting function giving the $n$th prime $p_n$ was unknown to them \cite[Section 3.3, p. 515]{djmm}. We answer the converse in the negative. The forward implication for unrestricted counts is a separate question.
@@ -118,6 +136,10 @@ On a larger domain, use a unary predicate to choose an active set and require on
 \]
 where $c_{e,t}$ is the labelled ordered model count at order $t$. Each summand is nondecreasing and the first term grows strictly. If $W_e$ is finite, only finitely many coefficients are nonzero. If $W_e$ is infinite, then $c_{e,t}\ge t!$ at infinitely many $t$, precluding every finite exponential bound. All steps of the transformation are effective.
 \end{proof}
+
+\paragraph{Formal verification.} For all sufficiently large n, the nth prime differs from the number of models on n labelled elements of any isomorphism-invariant class in a fixed finite relational signature. Uniformly over the class, model counts are eventually at most K n or at least binom(n,2) at each order. The sharper polynomial-versus-central-binomial and finite-exponential classifications, the \ensuremath{\Sigma}$_2$-completeness assertions, and the separate forward spectrum question are outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/LabelledPrimes.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/LabelledPrimes.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/labelled-model-counts/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{djmm} A. Durand, N. D. Jones, J. A. Makowsky and M. More. \href{https://doi.org/10.2178/bsl.1804020}{Fifty years of the spectrum problem: survey and new results}. Bulletin of Symbolic Logic 18 (2012), 505--553, Section 3.3.

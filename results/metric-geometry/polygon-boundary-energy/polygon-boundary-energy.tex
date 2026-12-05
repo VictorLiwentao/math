@@ -8,11 +8,33 @@
 \newcommand{\R}{\mathbb R}
 \title{Attainment and a convergent formula for signed distance energy on polygon boundaries}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/metric-geometry/polygon-boundary-energy/polygon-boundary-energy.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Attainment and a convergent formula for signed distance energy on polygon boundaries}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}Every planar convex polygon boundary has a unique finite signed measure of total mass one maximizing average Euclidean distance. It consists of integrable edge densities and vertex atoms. A series of finite distance-matrix expressions recovers its value with a geometric tail under dyadic refinement.\end{abstract}
 
-\paragraph{Question.} Steven Finch, \href{https://arxiv.org/abs/2611.31045}{2026, Section 7, questions 8--9}, asks for the signed maximum on polygon boundaries and whether it is attained on the square. We give a convergent formula rather than an elementary closed form. Finiteness alone also follows from comparison with a containing Euclidean ball. The issue here is attainment and the structure of the maximizer.
+\paragraph{Why the vertices matter.} A boundary measure can put mass at the corners as well as along the open edges. Solving for an edge density alone would miss the atomic terms in the equality condition for the distance energy.
+
+\paragraph{Question.} Steven Finch, 2026, Section 7, questions 8--9~\cite{ref1}, asks for the signed maximum on polygon boundaries and whether it is attained on the square. We give a convergent formula rather than an elementary closed form. Finiteness alone also follows from comparison with a containing Euclidean ball. The issue here is attainment and the structure of the maximizer.
 \begin{theorem}Let $K$ be a bounded convex polygon with nonempty interior. Merge collinear consecutive sides. For $P=\partial K$, set $E(\nu)=\iint |x-y|\,d\nu(x)d\nu(y)$, $M=\sup_{\nu(P)=1}E(\nu)$ over finite signed real Borel measures. There is a unique maximizer of the asserted form.\end{theorem}
 \begin{proof}
 With each edge parametrized by unit speed $x_e(s)$, seek $\nu=\sum_e f_e(s)\,ds+\sum_v a_v\delta_v$ of mass one, with constant potential $U(x)=\int|x-y|\,d\nu(y)$. Use the sum norm on $X=\bigoplus_e L^1(0,\ell_e)$. Along an open edge, the second distributional derivative of $|x_e(s)-y|$ for $y$ on the same open edge is $2\delta_{s(y)}$. For other edges it is
@@ -38,5 +60,12 @@ For any other mass-one measure $\eta$, the cross term involving $\eta-\nu$ is ze
  0\le M-m_j\le 2\,\max_e\ell_e\,\|\nu\|_{\rm TV}^2\,2^{-j}.
 \]
 Indeed pushing $\nu$ to nearest grid points changes pair distances by at most twice the mesh and preserves total mass. The grid maxima are increasing and cannot exceed $M$. The estimate gives a geometric rate with a polygon-dependent constant; it does not give an a priori numerical bound on that constant. For a specified polygon every term is determined by its vertices.
-\paragraph{Status.} Independent mathematical and priority review is pending.
+
+\paragraph{Formal verification.} Every finite simple polygonal loop with noncollinear corners has a unique signed mass-one boundary-energy maximizer. It decomposes into integrable arclength densities and vertex atoms. The dyadic inverse-distance-matrix series computes its value with a geometric tail. The 3,095-line reference exceeds the registry's single-file submission limit. Kernel comparison uses the full reference locally.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PolygonBoundaryAttainment.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PolygonBoundaryAttainment.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/polygon-boundary-energy/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Steven Finch. When Positivity Matters: Maximal Distance Integrals on Curves and Surfaces. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.31045}{arXiv:2611.31045}.
+\end{thebibliography}
 \end{document}

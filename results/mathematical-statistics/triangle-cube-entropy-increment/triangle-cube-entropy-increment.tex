@@ -13,13 +13,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A triangle beats a square in entropy gain at every positive order}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8a80b89c04a3d11414a1561ca13f01337946659b/results/mathematical-statistics/triangle-cube-entropy-increment/triangle-cube-entropy-increment.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={A triangle beats a square in entropy gain at every positive order}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 A point drawn uniformly from a triangle gains strictly more R\'enyi entropy on addition of an independent copy than a point drawn uniformly from a square. The same triangle works at every positive order, including Shannon and min-entropy. Products disprove the uniform-cube branch of a proposed reverse entropy power inequality in every dimension at least two.
 \end{abstract}
+
+\paragraph{From a triangle to higher dimensions.} One planar comparison suffices because Rényi entropy is additive under independent products. Multiplying both examples by the same interval factors preserves their strict ordering.
+
 \section*{The question}
-Zhen Fu and Jiange Li proposed in 2025, in the unnumbered paragraph following (1.2), that for some $p_0\in(0,1)$ the uniform distribution on a cube maximizes $h_p(X+X')-h_p(X)$ for $0<p\le p_0$ among log-concave laws in $\RR^d$, where $X'$ is an independent copy. We disprove this branch for all positive orders. Their Conjecture 1.1 about exponential maximizers at Shannon order remains a separate question. See the \href{https://arxiv.org/abs/2510.09206v1}{original version} and the \href{https://arxiv.org/abs/2510.09206}{updated paper}.
+Zhen Fu and Jiange Li proposed in 2025, in the unnumbered paragraph following (1.2), that for some $p_0\in(0,1)$ the uniform distribution on a cube maximizes $h_p(X+X')-h_p(X)$ for $0<p\le p_0$ among log-concave laws in $\RR^d$, where $X'$ is an independent copy. We disprove this branch for all positive orders. Their Conjecture 1.1 about exponential maximizers at Shannon order remains a separate question. See the original version~\cite{ref1} and the updated paper~\cite{ref1}.
 
 For a density $f$, $h_p(f)=(1-p)^{-1}\log\int f^p$ for $p>0$, $p\ne1$, with $h_1(f)=-\int f\log f$ and $h_\infty(f)=-\log\|f\|_\infty$. Denote the increment by $D_p(K)$ when $X$ is uniform on a convex body $K$. This increment is invariant under invertible affine maps.
 \begin{theorem}
@@ -51,7 +72,13 @@ Finally take the product of the triangle with $d-2$ independent uniform interval
 At order two, $D_2(T)=\log(5/2)$ and $D_2(Q)=\log(9/4)$. Here is a direct calculation. For a uniform $U$ in a triangle let $w(U)=|T\cap(2U-T)|/|T|$. A change of variables $z=2U$ in the power integral gives $\int g_T^2/\int f_T^2=4\EE w(U)^2$. The barycentric coordinates $u_i$ are uniform on the standard simplex. In each quarter-area corner where, say, $u_1>1/2$, the overlap conditions $x_i\le2u_i$ for uniform barycentric $x$ give $w=8u_2u_3$. In that corner $(2u_2,2u_3,1-2u_2-2u_3)$ is uniform on the standard simplex. In the central quarter, $(1-2u_i)_{i=1}^3$ is a uniform barycentric triple $v$. The excluded corner regions $x_i>2u_i$ are disjoint there, so $w=1-\sum_i v_i^2$. The simplex moment formula $\EE\prod_i v_i^{k_i}=2\prod_i k_i!/(2+\sum_i k_i)!$ gives the two conditional second moments $2/45$ and $4/15$. Thus $\int g_T^2/\int f_T^2=2/5$. For a unit interval that ratio is $2/3$ by the triangular sum density, and the square gives $4/9$ by independence. These order-two values also follow from the classical simplex-overlap formula for differences, because sums and differences of independent copies have equal order-two entropy.
 
 \paragraph{Priority and interpretation.}
-The interval rearrangement used here is classical. Wang and Madiman developed the rearrangement approach to entropy of sums in \href{https://arxiv.org/abs/1307.6018}{Beyond the entropy power inequality, via rearrangements}. The triangle-to-square comparison uses one Steiner symmetrization and strictness from the difference in peaks. A \href{https://mathdb.com/p/414472/a-subunit-renyi-threshold-for-exponential-maximal-iid-entrop}{November 2026 public submission} already gives a counterexample to the other, exponential branch of Fu and Li's proposed transition below order one. That submission explicitly excludes the cube branch from its claim. We located no earlier explicit resolution of the cube branch in the sources checked. The proof does not identify the optimizer over all log-concave laws.
+The interval rearrangement used here is classical. Wang and Madiman developed the rearrangement approach to entropy of sums in Beyond the entropy power inequality, via rearrangements~\cite{ref2}. The triangle-to-square comparison uses one Steiner symmetrization and strictness from the difference in peaks. A November 2026 public submission~\cite{ref3} already gives a counterexample to the other, exponential branch of Fu and Li's proposed transition below order one. That submission explicitly excludes the cube branch from its claim. We located no earlier explicit resolution of the cube branch in the sources checked. The proof does not identify the optimizer over all log-concave laws.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it. The accompanying \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/results/mathematical-statistics/triangle-cube-entropy-increment/verify.py}{Python check} tests the finite calculations.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Zhen Fu and Jiange Li. A reverse entropy power inequality for i.i.d. log-concave random variables. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2510.09206v1}{arXiv:2510.09206v1}; \href{https://arxiv.org/abs/2510.09206}{arXiv:2510.09206}.
+\bibitem{ref2} Liyao Wang and Mokshay Madiman. Beyond the Entropy Power Inequality, via Rearrangements. \emph{IEEE Transactions on Information Theory} 60 (2014), 5116-5137. \href{https://arxiv.org/abs/1307.6018}{arXiv:1307.6018}; \href{https://doi.org/10.1109/TIT.2014.2338852}{doi:\nolinkurl{10.1109/TIT.2014.2338852}}.
+\bibitem{ref3} MathDB. A subunit Rényi threshold for exponential-maximal iid entropy increments. \emph{Public submission} (2026). \href{https://mathdb.com/p/414472/a-subunit-renyi-threshold-for-exponential-maximal-iid-entrop}{Source}.
+\end{thebibliography}
 \end{document}

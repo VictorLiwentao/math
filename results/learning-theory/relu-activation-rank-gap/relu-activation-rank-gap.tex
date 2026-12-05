@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.83in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={An exponential gap between activation rank and polynomial Jacobian rank}}
 \title{An exponential gap between activation rank and polynomial Jacobian rank}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 20, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-activation-rank-gap/relu-activation-rank-gap.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Width-two ReLU networks with $L$ hidden layers have batches of activation rank $2^L$, while their polynomial Jacobians have at most $4L+1$ independent rows after accounting for rescaling symmetries.
 \end{abstract}
+
+\paragraph{Source of the question.} J. Elisenda Grigsby and Kathryn Lindsey (Question 7.5 and Proposition 7.4)~\cite{ref1}.
+
+\paragraph{What the two ranks measure.} Itineraries can yield independent activation rows even when the derivatives with respect to parameters obey linear constraints. Rescaling symmetries supply such constraints for the polynomial Jacobian.
+
 \section*{The two coefficient rings}
 For a scalar-output fully connected ReLU network with $D$ independent parameters, let $R=\mathbb R[\theta_1,\ldots,\theta_D]$. On a smooth batch $Z$ and at a generic, supertransversal parameter, Grigsby and Lindsey define a real activation matrix $A=\alpha(\theta,Z)$ with columns indexed by complete paths, including bias paths. Its entry for an open path starting at input $j$ is the input coordinate $z_j$, its entry for an open bias path is one, and other entries are zero. Their algebraic evaluation vector $E^R_Z$ consists of the parameter polynomials selected by the activation masks, with the batch inputs substituted. Its formal Jacobian $J$ has $D$ columns.
 
@@ -43,11 +63,15 @@ With the masks fixed, write $E_Z^R=A m$, where $m$ is the vector of complete-pat
 
 \paragraph{Scope.} Iterated folding is a classical depth-separation construction. The diagonal complete-path minor is what connects it to Question~7.5. The argument leaves open the separate Conjecture~1 on equality of persistent pseudodimension and functional dimension. Rank of the activation matrix alone does not show persistent shattering.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2410.17191}{J. Elisenda Grigsby and Kathryn Lindsey (2024), Question 7.5 and Proposition 7.4}.
-\item \href{https://proceedings.mlr.press/v49/telgarsky16.html}{Telgarsky, Benefits of depth in neural networks}.
-\item \href{https://arxiv.org/abs/2609.18682}{Verbockhaven, Rank and computation of the pathlifting Jacobian of a DAG ReLU network}.
-\end{itemize}
-{\small Research draft. Independent verification of the proof and its priority is pending.}
+Telgarsky uses iterated piecewise-linear maps to study depth separation~\cite{ref2}. For the Jacobian of path lifting, see Verbockhaven~\cite{ref3}.
+
+\paragraph{Formal verification.} For every positive hidden depth L, an open nonempty set of width-two ReLU parameters has$2^L$independent complete-path activation rows. The formal polynomial Jacobian has only 6L+1 columns. At six layers all 64 activation rows are independent while the Jacobian rows are dependent over the parameter-polynomial ring, on a chamber intersecting any prescribed dense parameter locus. The sharper 4L+1 upper bound using rescaling directions and the equality for real-linear Jacobian row relations are separate parts of the manuscript.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TentActivation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TentActivation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-activation-rank-gap/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} J. Elisenda Grigsby and Kathryn Lindsey. On Functional Dimension and Persistent Pseudodimension. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2410.17191}{arXiv:2410.17191}.
+\bibitem{ref2} Matus Telgarsky. Benefits of depth in neural networks. \emph{Conference on Learning Theory} (2016), 1517--1539. \href{https://proceedings.mlr.press/v49/telgarsky16.html}{Proceedings}.
+\bibitem{ref3} Manon Verbockhaven. Rank and computation of the pathlifting Jacobian of a DAG ReLU network. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2609.18682}{arXiv:2609.18682}.
+\end{thebibliography}
 \end{document}

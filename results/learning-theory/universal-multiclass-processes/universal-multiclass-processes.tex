@@ -14,12 +14,30 @@
 \newcommand{\ind}{\mathbf1}
 \title{A process criterion for universal multiclass online learning}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/6fbea3d3822099cbb744b38b728dae27f30ee2a2/results/learning-theory/universal-multiclass-processes/universal-multiclass-processes.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Hanneke and Wang asked which instance processes admit strongly universally consistent online learning under a given concept class with countably infinite labels. We give a condition involving only countable covers of the realizable targets, finite mixtures of labelled prefix experiments, and the instance process law. At a shared prediction history, the test mass outside its most frequent next label measures ambiguity. The resulting quantity is exactly the optimal worst-target expected limit superior of the average error for randomized rules. Its vanishing characterizes deterministic strong consistency. We also give the agnostic value. A fixed process can permit arbitrarily slowly diverging realizable mistake bounds while corrupting a zero-density set of labels forces agnostic regret to tend to one.
 \end{abstract}
+
+\paragraph{Where the multiclass issue enters.} The weighted tests compare predictors on histories they share. The corruption example then distinguishes a guarantee on realizable histories from control of regret once a sparse set of labels can be changed.
 
 \section{The experiment}
 We use Hanneke and Wang's countable instance and label spaces $\mathcal X,\mathcal Y$ \cite[Appendix D]{hw}. The law $\mu$ of the instance sequence $X=(X_1,X_2,\ldots)$ is arbitrary and can be known. Given $\Hc\subseteq\mathcal Y^{\mathcal X}$, let $\F$ consist of the fixed functions $f:\mathcal X\to\mathcal Y$ such that almost surely every finite prefix $(X_s,f(X_s))_{s\le t}$ is realizable by some member of $\Hc$. This is the target set prescribed by Definitions D.1--D.3 in \cite{hw}. Functions are measurable on the countable discrete spaces. At time $t$ the learner sees
@@ -150,6 +168,10 @@ Now replace each header by the blank in the observed responses. The original tar
 
 \paragraph{Relation to earlier characterizations.}
 The classical minimax identity for finite mixtures and the aggregation of experts are ingredients. Hanneke and Wang's binary process characterization \cite{binary} gives a different static-expert criterion. For the unrestricted target class Blanchard and Cosson \cite{bc} established a reduction from countable labels to binary classification. Ryabko \cite{ryabko} studied predictors for arbitrary process families with divergence and total-variation criteria. The target here is the adversarially chosen fixed labelling function in \cite[Open Question 1]{hw} and strong almost-sure time-average classification under its specified input law. The countable-cover criterion is information-theoretic and can involve noncomputable subfamilies.
+
+\paragraph{Formal verification.} For every diverging nondecreasing mistake budget there is a closed class on a deterministic process that meets the budget on all realizable streams. Every randomized learner has a fixed stream on which regret tends to one almost surely. This covers the separation proposition. The paper's general process criteria are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ProcessSeparation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/ProcessSeparation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/universal-multiclass-processes/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{hw} S. Hanneke and H. Wang, \emph{Universal Multiclass Transductive Online Learning}, ICML 2026, Appendix D.1, Open Question 1. \href{https://proceedings.mlr.press/v306/hanneke26b.html}{Proceedings}.

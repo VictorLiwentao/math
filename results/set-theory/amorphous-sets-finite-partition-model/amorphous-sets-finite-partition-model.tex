@@ -7,9 +7,32 @@
 \setlength{\emergencystretch}{2em}
 \title{Every infinite set splits in the finite partition model}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 19, 2026 \quad $\cdot$ \quad Research draft}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/00276e878029aac1af0f9ababb0c9463b94852db/results/set-theory/amorphous-sets-finite-partition-model/amorphous-sets-finite-partition-model.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Every infinite set splits in the finite partition model}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+At every rank in Bruce's model, each infinite set splits into two infinite subsets. This rules out amorphous sets even though infinite Dedekind-finite sets exist there.
+\end{abstract}
+
+\paragraph{The rank issue.} Ruling out amorphous sets of atoms would leave open the possibility that a higher-rank set is amorphous. The splitting argument applies throughout the permutation model.
+
 \section*{The model and the question}
 An amorphous set is an infinite set every subset of which is finite or cofinite. In Bruce's model the set $A$ of atoms is countably infinite in the ambient universe with choice, the group is $\operatorname{Sym}(A)$, and supports are finite partitions. A permutation fixes a support when it preserves each block setwise. An object belongs to the model if it and all objects in its transitive closure have supports. Bruce showed that no subset of $A$ is amorphous \cite{bruce}. Venkataramani explicitly lists existence at arbitrary rank as open and attributes the question to Bruce \cite{ven}.
 
@@ -26,6 +49,11 @@ Since $P$ is finite, some infinite block $B$ has a factor $\operatorname{Sym}(B)
 Choose an infinite $D\subseteq V$ inside a single block of a finite support of $x$. Such a block exists by finite pigeonhole. Then $\operatorname{Sym}(D)$ fixes $x$ and commutes with $\operatorname{Sym}(U)$, so it fixes $O$ pointwise. It acts trivially on $X\setminus O$ by the finite-quotient fact. Thus the kernel of the $\operatorname{Sym}(B)$ action on $X$ contains $\operatorname{Sym}(D)$. Since $D$ is infinite and its complement contains $U$, this subgroup normally generates $\operatorname{Sym}(B)$. This contradicts the choice of $B$. \hfill$\square$
 
 The proof applies to sets at arbitrary rank. The orbit and group decompositions are constructed externally; explicit support of the orbit permits applying amorphousness inside the model.
+
+\paragraph{Formal verification.} Every infinite set in Bruce's finite partition model has a supported subset such that both it and its complement are infinite. The carrier can have arbitrary rank. Both parts have explicit finite partition supports in the external model.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/AtomSplit.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/AtomSplit.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/amorphous-sets-finite-partition-model/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{bruce} B. B. Bruce, \emph{A Permutation Model with Finite Partitions of the Set of Atoms as Supports}, Rose-Hulman Undergraduate Mathematics Journal 17 (2016), Article 4, Section 5. \url{https://scholar.rose-hulman.edu/rhumj/vol17/iss1/4/}.
 \bibitem{ven} B. Venkataramani, \emph{Choice principles in countable partition models} (2026), Table 1 and the paragraph before Question 10.2. \url{https://arxiv.org/abs/2610.29752}.

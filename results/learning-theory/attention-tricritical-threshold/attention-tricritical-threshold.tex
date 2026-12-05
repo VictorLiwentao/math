@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.88in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,14 +12,34 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The quadratic threshold gap at tricritical noisy attention}}
 \title{The quadratic threshold gap at tricritical noisy attention}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/attention-tricritical-threshold/attention-tricritical-threshold.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
-\begin{center}{\Large\bfseries The quadratic threshold gap at tricritical noisy attention}\\[3pt]Wentao Li\\{\small Prepared with assistance from OpenAI Codex, November 2026}\end{center}
+\maketitle
 \begin{abstract}
 The critical couplings separate quadratically in every fixed dimension. A positive sixth-order coefficient determines the leading constant and forces the global minimizers onto the predicted local branch.
 \end{abstract}
+
+\paragraph{Source of the question.} Kyunghoo Mun and Matthew Rosenzweig (equation (1.17))~\cite{ref1}.
+
+\paragraph{The sixth-order term.} At the tricritical threshold the lower-order expansion is degenerate. Establishing the sign of the next coefficient controls the local branch; identifying the global threshold also requires excluding competing minima away from it.
+
 \section*{Quadratic separation of critical couplings}
-Fix $d\ge2$. Use probability measure on $S^{d-1}$ and the centered exponential kernel of Mun and Rosenzweig. Write $r_\ell(\beta)=\lambda_\ell(\beta)/\lambda_1(\beta)$, $K_\#=1/(2\lambda_1)$ and $k=K/K_\#$. At the tricritical parameter $\beta_*$, $r_2=1/d$ with $r_2'(\beta_*)>0$. Positivity of the derivative follows for the Bessel ratio $I_{\nu+1}/I_\nu$ from its representation as the expectation of $x$ under the exponential tilt $e^{\beta x}(1-x^2)^{\nu-1/2}dx$ on $(-1,1)$, $\nu=d/2$. Its derivative is the positive variance. For $q=1+f$, the normalized free energy is
+Fix $d\ge2$. Use probability measure on $S^{d-1}$ and the centered exponential kernel of Mun and Rosenzweig~\cite{ref1}. Write $r_\ell(\beta)=\lambda_\ell(\beta)/\lambda_1(\beta)$, $K_\#=1/(2\lambda_1)$ and $k=K/K_\#$. At the tricritical parameter $\beta_*$, $r_2=1/d$ with $r_2'(\beta_*)>0$. Positivity of the derivative follows for the Bessel ratio $I_{\nu+1}/I_\nu$ from its representation as the expectation of $x$ under the exponential tilt $e^{\beta x}(1-x^2)^{\nu-1/2}dx$ on $(-1,1)$, $\nu=d/2$. Its derivative is the positive variance. For $q=1+f$, the normalized free energy is
 \[
  H(q)-\tfrac k2\sum_{\ell\ge1}r_\ell\|\Pi_\ell f\|_2^2 .
 \]
@@ -64,10 +84,12 @@ It follows first that $1-k_c=O((\beta-\beta_*)^2)$, by $B=O(|\beta-\beta_*|+|1-k
 \]
 The proof determines the coefficient by a local derivative and establishes that the global minimizers select this branch. The prior local bifurcation coefficients on the circle and the source's quartic criterion enter only in determining local behavior; compactness at coexistence is necessary for the global claim.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2606.05140}{Kyunghoo Mun and Matthew Rosenzweig (2026), equation (1.17)}.
-\item \href{https://arxiv.org/abs/2510.20094}{Balasubramanian, Banerjee and Rigollet, stationary solutions for noisy transformers}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+For stationary solutions of the noisy transformer model see Balasubramanian, Banerjee and Rigollet~\cite{ref2}.
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Kyunghoo Mun and Matthew Rosenzweig. Phase transitions for the noisy transformer model in arbitrary dimension. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2606.05140}{arXiv:2606.05140}.
+\bibitem{ref2} Krishnakumar Balasubramanian, Sayan Banerjee and Philippe Rigollet. On the Structure of Stationary Solutions to McKean-Vlasov Equations with Applications to Noisy Transformers. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2510.20094}{arXiv:2510.20094}.
+\end{thebibliography}
 \end{document}

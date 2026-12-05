@@ -13,12 +13,30 @@
 \newcommand{\N}{\mathbb N}
 \title{An unbounded compactness gap for agnostic transductive learning}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cbb60178222112b3dbc71dd440afe51023585b05/results/learning-theory/agnostic-compactness-gap/agnostic-compactness-gap.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Asilis, Devic, Dughmi, Sharan and Teng conjectured that finite projections can underestimate agnostic transductive error by more than the sharp realizable factor of two. We construct a single class of constant hypotheses with a bounded complete metric loss for which the full agnostic excess error is exactly one at every sample size, while all finite projections have error at most $\sqrt{2\log(n+1)/n}+2/n$. The lower bound allows randomized predictors. Conversely, if the label metric has diameter $D$ and a dense subset of size at most $\aleph_k$ for a finite $k$, the full error exceeds the supremum of the finite-projection errors by at most $D(k+1)/n$. Thus $\aleph_\omega$ is the exact first density at which qualitative compactness can fail for bounded metrics. The metric construction also gives a distribution-free agnostic PAC separation.
 \end{abstract}
+
+\paragraph{Why the common rate is insufficient.} The finite projections all obey one excess-error bound. The obstruction comes from a full class that can force unit excess error for every sample size, even with that uniformity across finite projections.
 
 \section{The learning question}
 In agnostic transductive prediction the learner knows $x_1,\ldots,x_n\in X$. Nature chooses arbitrary labels $y_1,\ldots,y_n$ in a metric space $(Y,d)$. At a uniformly random index $i$ the learner sees all labels except $y_i$ and predicts $a_i\in Y$. Its excess error is
@@ -123,6 +141,10 @@ For the converse fix an arbitrary learner and a training size $n\ge1$. Fix a sin
 
 \paragraph{Proof and priority.}
 The conjecture concerns the ratio of error rates; the example also separates qualitative learnability at a common accuracy. The classical free-set and monotone compression arguments, and their earlier use for estimating the maximum (EMX) over finite subsets, are prior work \cite{emx,wehrung}. Asilis et al.\ also encoded EMX into proper realizable multiclass learning \cite[Proposition 4.3, preprint numbering]{proper}. Our lower bound permits every label as a prediction in agnostic learning. Our contributions are the bounded metric supervised loss realizing the obstruction, the uniform guarantee for arbitrary labels against finite comparator classes, and the general additive density bound. We found no earlier matching resolution in the sources examined. The results concern the unrestricted transductive model; the proofs await independent review and formal verification.
+
+\paragraph{Formal verification.} One class of constant hypotheses on a complete metric space of diameter two has randomized minimax excess exactly one at every sample size. For m examples every finite projection has a deterministic improper predictor of excess at most $\surd$(2 log(m+1)/m)+2/m, uniformly over arbitrary labels and inputs. The sharp density threshold for arbitrary classes and the separate distribution-free agnostic PAC corollary remain open in Lean. The coupling-infimum characterization of the dual transport metric is also outside the formalized statement.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/AgnosticCompactness.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/AgnosticCompactness.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/agnostic-compactness-gap/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{compact} J. Asilis, S. Devic, S. Dughmi, V. Sharan and S.-H. Teng. \emph{Transductive Learning is Compact}, NeurIPS 2024, Sections 3.2, 3.3 and 4. \href{https://proceedings.neurips.cc/paper_files/paper/2024/hash/eb7295a8bc613b375726659c2ecd6f14-Abstract-Conference.html}{Proceedings}.

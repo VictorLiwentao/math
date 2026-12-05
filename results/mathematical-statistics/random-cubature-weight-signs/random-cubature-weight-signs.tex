@@ -13,27 +13,55 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Positive random spherical interpolation weights are exponentially rare}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/mathematical-statistics/random-cubature-weight-signs/random-cubature-weight-signs.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Positive random spherical interpolation weights are exponentially rare}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 For independent uniform interpolation nodes and for the spherical harmonic projection determinantal ensemble, the probability that all spherical cubature weights are nonnegative is exponentially small in the number of nodes, in every fixed positive dimension.
 \end{abstract}
+
+\paragraph{From cubature to a covering event.} Positive weights at interpolation size impose a covering condition on the nodes. Bounding the probability of that necessary event yields an upper bound without computing the individual weights.
+
 \section*{Random integration weights}
-Jordi Marzo's Question 6.1 in \href{https://arxiv.org/abs/2504.04845}{UP24, Section 6} asks for quantitative information on positivity or near equality of random spherical interpolation weights. We answer the positivity part for both sampling models, specifying the polynomial projection in the determinantal case.
+Jordi Marzo's Question 6.1 in UP24, Section 6~\cite{ref1} asks for quantitative information on positivity or near equality of random spherical interpolation weights. We answer the positivity part for both sampling models, specifying the polynomial projection in the determinantal case.
 
 \begin{theorem}
 Fix $r\ge1$. On the unit sphere $S^r$ take $N=\dim\Pi_n(S^r)$ nodes sampled independently from normalized area, or from the rank-$N$ determinantal process projecting onto $\Pi_n$, the restricted polynomials of degree at most $n$. For all sufficiently large $n$ the probability that there is any nonnegative cubature rule of degree $n$ on these nodes is at most $\exp(-c_r N)$ for some $c_r>0$. In particular some interpolatory integration weight is strictly negative with at least the complementary probability.
 \end{theorem}
 \begin{proof}
-Positive cubature requires a covering radius of order $1/n$. Here is the polynomial argument behind this classical bound. For a pole $v$, the distribution of $t=v\cdot x$ under area has weight proportional to $(1-t^2)^{r/2-1}$ on $[-1,1]$. Let $z$ be the largest zero of the degree $k=\lfloor(n+1)/2\rfloor$ orthogonal Jacobi polynomial $P_k$ and $Q(t)=P_k(t)/(t-z)$. The polynomial $(t-z+n^{-2})Q(t)^2$ has degree at most $n$ and strictly positive integral, by orthogonality. Thus some node satisfies $v\cdot x>z-n^{-2}$. The Jacobi endpoint estimate $1-z=O_r(k^{-2})$ (for example from the Mehler--Heine formula) puts a node within $A_r/n$ of every $v$. Compare \href{https://www.mathnet.ru/eng/im661}{Yudin's covering argument for spherical designs}.
+Positive cubature requires a covering radius of order $1/n$. Here is the polynomial argument behind this classical bound. For a pole $v$, the distribution of $t=v\cdot x$ under area has weight proportional to $(1-t^2)^{r/2-1}$ on $[-1,1]$. Let $z$ be the largest zero of the degree $k=\lfloor(n+1)/2\rfloor$ orthogonal Jacobi polynomial $P_k$ and $Q(t)=P_k(t)/(t-z)$. The polynomial $(t-z+n^{-2})Q(t)^2$ has degree at most $n$ and strictly positive integral, by orthogonality. Thus some node satisfies $v\cdot x>z-n^{-2}$. The Jacobi endpoint estimate $1-z=O_r(k^{-2})$ (for example from the Mehler--Heine formula) puts a node within $A_r/n$ of every $v$. Compare Yudin's covering argument for spherical designs~\cite{ref2}.
 
 Pack disjoint open caps of radius $A_r/n$ on the sphere by a maximal collection; one can equivalently use a maximal $2A_r/n$-separated family of centers. Their doubled caps cover, so their number $J$ is at least $b_r n^r\ge b'_rN$ by the dimension formula. The constant $A_r$ can be enlarged slightly so that the required covering uses open caps. Under independent sampling, each cap has probability $(1-v_n)^N$ of receiving no point, where $v_n=O_r(1/N)$ is its area fraction. This is bounded below independently of $n$. Occupancies of disjoint cells in multinomial sampling are negatively associated: a single categorical draw has this property (two increasing functions of disjoint coordinate sets cannot both have positive increments from their values at zero), and independent products and increasing functions on disjoint blocks preserve it. Thus the probability that all $J$ caps receive a node is at most $(1-b)^J$.
 
-For the harmonic ensemble we establish the same one-cap bound. \href{https://arxiv.org/abs/2203.07590}{Katori and Shirai, Theorem 5.2}, give weak convergence in normal coordinates scaled by $n$ to the translation-invariant determinantal process with Fourier projection onto a Euclidean ball. The fixed cap scales to a fixed Euclidean ball $D$. Its boundary has no limiting points almost surely since the intensity is Lebesgue-absolutely continuous. Its void probability therefore converges to $\det(1-H_D)$, with $H_D$ the compressed band projection on $D$. This number is positive. The compression is a positive trace-class contraction with finite trace (the integral of the constant intensity over $D$). An eigenvalue $1$ would give a nonzero $L^2$ function supported in $\overline D$ whose Fourier transform is supported in the frequency ball, by equality in the norm inequality for the projection. Its inverse Fourier integral is real analytic and vanishes off $\overline D$, which is impossible. Hence no eigenvalue is $1$, and the Fredholm product is positive by summability of the eigenvalues. Rotation invariance makes this void bound uniform in the center. Negative association for disjoint regions of a determinantal process now gives the same exponential estimate; see \href{https://arxiv.org/abs/1406.2707}{Lyons, Section 3}.
+For the harmonic ensemble we establish the same one-cap bound. Katori and Shirai, Theorem 5.2~\cite{ref3}, give weak convergence in normal coordinates scaled by $n$ to the translation-invariant determinantal process with Fourier projection onto a Euclidean ball. The fixed cap scales to a fixed Euclidean ball $D$. Its boundary has no limiting points almost surely since the intensity is Lebesgue-absolutely continuous. Its void probability therefore converges to $\det(1-H_D)$, with $H_D$ the compressed band projection on $D$. This number is positive. The compression is a positive trace-class contraction with finite trace (the integral of the constant intensity over $D$). An eigenvalue $1$ would give a nonzero $L^2$ function supported in $\overline D$ whose Fourier transform is supported in the frequency ball, by equality in the norm inequality for the projection. Its inverse Fourier integral is real analytic and vanishes off $\overline D$, which is impossible. Hence no eigenvalue is $1$, and the Fredholm product is positive by summability of the eigenvalues. Rotation invariance makes this void bound uniform in the center. Negative association for disjoint regions of a determinantal process now gives the same exponential estimate; see Lyons, Section 3~\cite{ref4}.
 
 Finally the interpolation matrix has full rank almost surely for both models. Its determinant is real analytic and not identically zero, since point evaluations span the dual of $\Pi_n$. Its zero set has product-area measure zero, and the determinantal law is absolutely continuous with respect to product area. Exact interpolation gives a unique signed rule.
 \end{proof}
 \paragraph{Scope.} The theorem concerns the sign event at interpolation size. It does not estimate the count or sizes of negative weights. It combines the deterministic covering criterion, the local harmonic-ensemble limit and negative association. A search of these sources and the literature on random positive cubature did not locate the stated exponential conclusion for both models.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Maryna Manskova. Open problems UP24. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2504.04845}{arXiv:2504.04845}.
+\bibitem{ref2} V. A. Yudin. Distribution of the points of a design on the sphere. \emph{Izvestiya: Mathematics 69} (2005). \href{https://www.mathnet.ru/eng/im661}{Source}.
+\bibitem{ref3} Makoto Katori and Tomoyuki Shirai. Scaling limit for determinantal point processes on spheres. \emph{Preprint} (2022). \href{https://arxiv.org/abs/2203.07590}{arXiv:2203.07590}.
+\bibitem{ref4} Russell Lyons. Determinantal Probability: Basic Properties and Conjectures. \emph{Preprint} (2014). \href{https://arxiv.org/abs/1406.2707}{arXiv:1406.2707}.
+\end{thebibliography}
 \end{document}

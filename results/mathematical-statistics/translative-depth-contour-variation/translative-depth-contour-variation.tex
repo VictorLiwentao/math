@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,10 +11,35 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Sampling and shape derivatives for an entire translative depth contour}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/translative-depth-contour-variation/translative-depth-contour-variation.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
 
-\paragraph{Question.} \href{https://arxiv.org/abs/2610.26108}{Molchanov and Nagy (2026), Section 8}, leave uniform contour inference and derivatives with respect to the testing body for further work. Here is a result for a whole contour with a unique active translate throughout an annulus. Their Theorem 7.3 supplies the pointwise limit, including the more general case of tied maximizers. We treat the two perturbations separately.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Sampling and shape derivatives for an entire translative depth contour}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single expansion over every direction gives the Gaussian fluctuation of a regular depth contour and the first-order displacement caused by deforming its testing body. Gaussian data tested with a ball satisfy the hypotheses.
+\end{abstract}
+
+\paragraph{Why uniformity in direction matters.} The contour is obtained by intersecting directional tests. Linearizing a single test does not control the displacement of that intersection; the expansion must hold across the testing directions.
+
+\paragraph{Question.} Molchanov and Nagy (2026), Section 8~\cite{ref1}, leave uniform contour inference and derivatives with respect to the testing body for further work. Here is a result for a whole contour with a unique active translate throughout an annulus. Their Theorem 7.3 supplies the pointwise limit, including the more general case of tied maximizers. We treat the two perturbations separately.
 \paragraph{Setup.} Let $K\subset\RR^d$ be a compact convex body with $C^2$ boundary. Let $P$ have a $C^1$ probability density $p$. Write $f(c)=P(c+K)$ and
 \[
  d(y)=1-\sup_{q\notin K} f(y-q).
@@ -50,5 +75,9 @@ For either perturbation the level region is convex and closed, being an intersec
 \end{proof}
 \paragraph{Example.} For a centered standard Gaussian and a ball of radius $L$, $f(c)$ is radial and its radial derivative is strictly negative for $|c|>0$. Slicing the ball perpendicular to $c$ reduces this sign to the difference of Gaussian densities at the ends of a translated symmetric interval. For $0<|y|<L$ the unique optimizing shift is $c(y)=y-Ly/|y|$. Thus every sphere of radius strictly between zero and $L$ gives an example, using a sufficiently thin annulus. The translated balls form a VC class. The covariance in the statement is $P((K+c)\cap(K+c'))-f(c)f(c')$.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Ilya Molchanov and Stanislav Nagy. Depth based on translates of a convex body: geometry, floating bodies, and empirical theory. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.26108}{arXiv:2610.26108}.
+\end{thebibliography}
 \end{document}

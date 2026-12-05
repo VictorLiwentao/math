@@ -11,9 +11,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Maximum diversity is not multiplicative on metric products}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/metric-products-maximum-diversity/metric-products-maximum-diversity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Maximum diversity is not multiplicative on metric products}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A two-distance metric on 45 points has maximum diversity 128/9. Its square has maximum diversity at least 640/3, exceeding the independent product by a factor of at least \(135/128\). The gap compounds exponentially.
+\end{abstract}
+
+\paragraph{Source of the question.} Tom Leinster and Emily Roff (Section 10, Question (1), multiplicativity)~\cite{ref1}.
+
+\paragraph{A numerical check on tensorization.} The independent product gives \((128/9)^2=16384/81\), whereas the exhibited measure gives at least \(640/3=17280/81\). Their ratio is \(135/128\); taking independent copies of the better two-factor measure propagates the strict inequality.
+
 \paragraph{Question.} Leinster and Roff ask how maximum diversity behaves on metric products. Write $D(X)=1/\min_p p^T Zp$, with $Z_{ij}=e^{-d(i,j)}$ and the minimum over probability vectors. This equals their order-independent maximum by their maximum diversity theorem. The sum metric on a product gives $Z_{X\times Y}=Z_X\otimes Z_Y$, so independent optimizing laws always give $D(X\times Y)\ge D(X)D(Y)$.
 \begin{theorem}
 There exists a finite, two-distance metric space $X$ with $D(X^2)>D(X)^2$. The ratios $D(X^{2k})/D(X)^{2k}$ grow at least exponentially in $k$.
@@ -27,8 +55,17 @@ with adjacency matrix $A_G$. The Motzkin--Straus identity gives $\min_p p^T(I+A_
 \paragraph{The pentagon code.}
 Take $G=C_5$, with cyclic labels and $\alpha=2$. In $X^2$, choose a uniform label pair $(i,2i)$ modulo five and, given the labels, choose uniform independent copies in each coordinate. Energy uses $T\otimes T$: equal label pairs contribute $q^2$, whereas any two distinct codewords differ by an edge in one coordinate and by a nonedge in the other, giving $q^3$. The trial energy is $q^2(1+4q)/5$, compared to the optimal independent energy $q^2(1+q)^2/4$. The first is strictly smaller when $(1-q)(1-5q)>0$. For instance $m=9$ gives $q=1/8$, $D(X)=128/9$ and $D(X^2)\ge640/3$ (equivalently $1/[q^2(1+4q)/5]$). The improvement in ratio is $135/128>1$. Repeating the correlated trial independently on blocks of two proves the exponential statement.
 \paragraph{Sources and attribution.}
-\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Section 10(1)};
-\href{https://golem.ph.utexas.edu/category/2013/08/the_shannon_capacity_of_a_grap_1.html}{T. Leinster (2013), graph Shannon capacity and diversity};
-\href{https://doi.org/10.1109/TIT.1979.1055985}{L. Lov\'asz, pentagon capacity}. The five-word code and its coding-theoretic interpretation are classical. The construction realizes its strict gain for exponential kernels of actual finite metric spaces. It addresses multiplicativity, one aspect of the authors' broader products question.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MetricProductDiversity.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+T. Leinster and E. Roff (2019), Section 10(1)~\cite{ref1};
+T. Leinster (2013), graph Shannon capacity and diversity~\cite{ref2};
+L. Lov\'asz, pentagon capacity~\cite{ref3}. The five-word code and its coding-theoretic interpretation are classical. The construction realizes its strict gain for exponential kernels of actual finite metric spaces. It addresses multiplicativity, one aspect of the authors' broader products question.
+
+\paragraph{Formal verification.} An explicit 45-point, two-distance metric space has maximum diversity 128/9, while its square with the sum metric has maximum diversity at least 640/3. The normalized maximum diversity of its 2k-fold sum-metric product is at least$(135/128)^k$. The manuscript does not claim an exact value for the square's maximum diversity. The theorem proves its stated lower bound.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MetricProductDiversity.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MetricProductDiversity.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/metric-products-maximum-diversity/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Tom Leinster and Emily Roff. The maximum entropy of a metric space. \emph{The Quarterly Journal of Mathematics} 72 (2021), 1271--1309. \href{https://arxiv.org/abs/1908.11184}{arXiv:1908.11184}. \href{https://doi.org/10.1093/qmath/haab003}{doi:\nolinkurl{10.1093/qmath/haab003}}.
+\bibitem{ref2} Tom Leinster. The Shannon capacity of a graph. \emph{The n-Category Café} (2013). \href{https://golem.ph.utexas.edu/category/2013/08/the_shannon_capacity_of_a_grap_1.html}{Source}.
+\bibitem{ref3} L. Lovasz. On the Shannon capacity of a graph. \emph{IEEE Transactions on Information Theory} 25 (1979), 1-7. \href{https://doi.org/10.1109/TIT.1979.1055985}{doi:\nolinkurl{10.1109/TIT.1979.1055985}}.
+\end{thebibliography}
 \end{document}

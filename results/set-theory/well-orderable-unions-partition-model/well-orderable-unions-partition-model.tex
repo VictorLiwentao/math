@@ -7,9 +7,32 @@
 \setlength{\emergencystretch}{2em}
 \title{Well-orderable unions in the countable partition model}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 19, 2026 \quad $\cdot$ \quad Research draft}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/00276e878029aac1af0f9ababb0c9463b94852db/results/set-theory/well-orderable-unions-partition-model/well-orderable-unions-partition-model.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Well-orderable unions in the countable partition model}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+A well-orderable family of well-orderable sets has a well-orderable union for every ambient number of atoms in the countable partition model.
+\end{abstract}
+
+\paragraph{A common support for the union.} Well-orderability of each member supplies individual information. To obtain a well-order of their union inside the model, the construction must make the required choices compatible with a single support.
+
 \section*{The union question}
 Amitayu Banerjee asked whether the union of a well-orderable family of well-orderable sets is well-orderable in the countable partition model $V_p^+$ \cite{ban}. Below $\aleph_{\omega_1}$ ambient atoms, Brinda Venkataramani obtained a positive answer. At and above that cardinal she proved that choice for well-ordered families of arbitrary nonempty sets fails and explicitly left the union question open \cite{ven}.
 
@@ -28,6 +51,11 @@ Inside each uncountable block $B$ build a balanced involution $u_B$ preserving e
 Thus one partition $R$ supports every element of every $Y\in W$, independently of the auxiliary $Q$ for $Y$. Any ambient well-order of $\bigcup W$ consists of ordered pairs of model elements fixed by $H$, so it belongs to the model. \hfill$\square$
 
 Together with Venkataramani's result, this gives the union principle alongside failure of choice for well-ordered families of arbitrary nonempty sets for $\kappa\ge\aleph_{\omega_1}$.
+
+\paragraph{Formal verification.} The union of an internally well-orderable family of internally well-orderable sets has an internal well-order, for every uncountable cardinality of the atoms. Countable partition supports apply to the orders themselves. The proof includes singular atom cardinals.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/WellOrderUnion.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/WellOrderUnion.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/well-orderable-unions-partition-model/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{9}
 \bibitem{ban} A. Banerjee, \emph{Partition models, permutations of infinite sets without fixed points, and weak forms of AC}, Question 8.4 in the 2021 preprint \url{https://arxiv.org/abs/2109.05914v1}; Question 7.2 in \url{https://arxiv.org/abs/2109.05914v4}.
 \bibitem{ven} B. Venkataramani, \emph{Choice principles in countable partition models} (2026), Corollary 7.4, Section 8 and Question 10.2. \url{https://arxiv.org/abs/2610.29752}.

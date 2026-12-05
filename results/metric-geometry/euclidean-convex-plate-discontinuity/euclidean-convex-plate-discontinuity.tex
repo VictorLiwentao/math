@@ -11,8 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A Euclidean convex plate has a magnitude gap under thickening}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/euclidean-convex-plate-discontinuity/euclidean-convex-plate-discontinuity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={A Euclidean convex plate has a magnitude gap under thickening}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every convex body of dimension at least four embedded in a Euclidean hyperplane has a strictly positive magnitude gap from all its solid plate thickenings. The second normal derivative of the optimal potential detects the gap.
+\end{abstract}
+
+\paragraph{Source of the question.} Tom Leinster and Mark Meckes (Section 5, Question (2), Euclidean specialization)~\cite{ref1}.
+
+\paragraph{The size of the gap.} The separating functional gives a quantitative bound. In native norm, if the test function has integral one, one may take \(\delta(K)=((2s-3)\|T\|)^{-2}\). The same functional separates the minimizer from every thickening, however small its thickness.
+
 \paragraph{Question.} Leinster and Meckes ask about continuity of magnitude on compact convex subsets of positive definite normed spaces. Pendyala gave a counterexample with the taxicab norm. We address the usual Euclidean metric, retaining convexity and allowing a dimension drop.
 \begin{theorem}
 Let $K\subset H=\RR^k\times\{0\}$ be a compact convex body of nonempty relative interior, $k\ge4$. The compact convex plates $K_\epsilon=K\times[-\epsilon,\epsilon]$, identifying $K$ with its first $k$ coordinates, converge to $K$ in Hausdorff distance in $\RR^{k+1}$. There is a constant $\delta(K)>0$ such that $\operatorname{Mag}(K_\epsilon)\ge\operatorname{Mag}(K)+\delta(K)$ for every $\epsilon>0$.
@@ -30,9 +58,17 @@ Indeed the ratio of $\int\eta^2(A+\eta^2)^{-s}d\eta$ to $\int(A+\eta^2)^{-s}d\et
 \paragraph{A fixed distance from all thick-plate competitors.}
 Pick $\phi\in C_c^\infty(U)$ with integral one. The linear functional $T(v)=\langle(\partial_{nn}v)|_H,\phi\rangle$ is bounded in native norm. Every admissible $v$ for any $K_\epsilon$ is identically one on $U\times(-\epsilon,\epsilon)$, hence $T(v)=0$. It follows that $\|v-u\|\ge 1/((2s-3)\|T\|)>0$. Orthogonality of the minimum-norm interpolant $u$ to the subspace of functions vanishing on $K$ gives $\|v\|^2=\|u\|^2+\|v-u\|^2$. Taking the infimum proves the claimed uniform gap.
 \paragraph{Prior results and scope.}
-\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes (2016), Section 5(2)};
-\href{https://arxiv.org/abs/1904.08923}{M. Meckes (2019), discussion preceding Conjecture 10, including previous sphere/shell examples};
-\href{https://arxiv.org/abs/2610.13958}{V. S. Pendyala (2026), Theorem 5.2, convex discontinuity in $\ell_1^3$};
-\href{https://arxiv.org/abs/1507.02502}{J. A. Barcel\'o and A. Carbery, Euclidean variational formula}. This gives the Euclidean version for an entire class of limiting bodies. The argument uses codimension-one Sobolev traces and makes no minimal-dimension claim.
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+T. Leinster and M. Meckes (2016), Section 5(2)~\cite{ref1};
+M. Meckes (2019), discussion preceding Conjecture 10, including previous sphere/shell examples~\cite{ref2};
+V. S. Pendyala (2026), Theorem 5.2, convex discontinuity in $\ell_1^3$~\cite{ref3};
+J. A. Barcel\'o and A. Carbery, Euclidean variational formula~\cite{ref4}. This gives the Euclidean version for an entire class of limiting bodies. The argument uses codimension-one Sobolev traces and makes no minimal-dimension claim.
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Tom Leinster and Mark W. Meckes. The magnitude of a metric space: from category theory to geometric measure theory. \emph{Measure Theory in Non-Smooth Spaces} (2017), 156-193. \href{https://arxiv.org/abs/1606.00095}{arXiv:1606.00095}; \href{https://doi.org/10.1515/9783110550832-005}{doi:\nolinkurl{10.1515/9783110550832-005}}.
+\bibitem{ref2} Mark W. Meckes. On the magnitude and intrinsic volumes of a convex body in euclidean space. \emph{Mathematika} 66 (2020), 343-355. \href{https://arxiv.org/abs/1904.08923}{arXiv:1904.08923}; \href{https://doi.org/10.1112/mtk.12024}{doi:\nolinkurl{10.1112/mtk.12024}}.
+\bibitem{ref3} Venkata Siddharth Pendyala. Thirteen Results in Magnitude Theory. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.13958}{arXiv:2610.13958}.
+\bibitem{ref4} Juan Antonio Barcelo and Anthony Carbery. On the magnitudes of compact sets in Euclidean spaces. \emph{Preprint} (2015). \href{https://arxiv.org/abs/1507.02502}{arXiv:1507.02502}.
+\end{thebibliography}
 \end{document}

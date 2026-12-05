@@ -13,16 +13,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The Shell Conjecture for a ball with a repulsive point charge}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/point-charge-shell/point-charge-shell.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={The Shell Conjecture for a ball with a repulsive point charge}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 A repulsive point charge above the center of a conducting Riesz ball leaves at most one radial hole. Above the known critical charge the support is a full-dimensional shell reaching the boundary. This proves the Shell Conjecture of Dragnev, Orive, Saff and Wielonsky.
 \end{abstract}
+
+\paragraph{How the hole is identified.} A radial candidate must pass two tests: its weighted potential is constant on the proposed support and satisfies the equilibrium inequality in the omitted region. The second test determines whether the central gap really persists.
+
 \begin{theorem}
 Let $B$ be the closed unit ball in $\RR^d$, $d\ge1$, and $\max(0,d-2)<s<d$. Minimize the Riesz $s$-energy with external field $Q(x)=\gamma(h^2+|x|^2)^{-s/2}$, $h,\gamma>0$. The support is $B$ for $\gamma\le\gamma_+$ and is $\{x:r_0\le |x|\le1\}$ for some $0<r_0<1$ for $\gamma>\gamma_+$, where $\gamma_+$ is the critical charge in the original paper.
 \end{theorem}
 \begin{proof}
-We use the variational principle and critical-charge facts in \href{https://arxiv.org/abs/2501.01208}{Dragnev, Orive, Saff and Wielonsky (2025), Theorem 3.4 and discussion before Conjecture 3.5}. They give the full-ball result through $\gamma_+$, exclusion of the origin above it, and outer radius one (radial expansion would otherwise decrease both parts of the energy). It remains to exclude a second radial hole and a shell of zero thickness.
+We use the variational principle and critical-charge facts in Dragnev, Orive, Saff and Wielonsky (2025), Theorem 3.4 and discussion before Conjecture 3.5~\cite{ref1}. They give the full-ball result through $\gamma_+$, exclusion of the origin above it, and outer radius one (radial expansion would otherwise decrease both parts of the energy). It remains to exclude a second radial hole and a shell of zero thickness.
 
 By strict convexity and rotational invariance the minimizing probability is a mixture of normalized sphere measures. Let $F=U_s+Q$ be its weighted potential. There is an equilibrium level $C$ such that $F\ge C$ quasi-everywhere on $B$ and $F=C$ almost everywhere for the minimizing measure. Lower semicontinuity thus gives $F\le C$ at every support point, by approximation with contact points. On open gaps the potential is continuous, so $F\ge C$ there.
 
@@ -38,7 +59,12 @@ Suppose $(a,b)$ is a gap with both endpoints in the support radii and $0<a<b$. P
 
 If the support consisted only of the unit sphere, its measure would be uniform. For $s\ge d-1$ its energy is infinite. For $d-2<s<d-1$, its interior potential, as a function of $z$, is $\sum c_j z^j$ and has derivative tending to $+\infty$ as $z\uparrow1$: the gamma quotient gives $c_j\sim c\,j^{s-d}$ for $c>0$. The field has bounded derivative there. Consequently the weighted potential strictly increases toward its boundary contact value, violating $F\ge C$ on the interior. This excludes the degenerate shell, and proves the theorem.
 \end{proof}
-\paragraph{Priority and scope.} The source proves the one-dimensional conjecture by iterated balayage and determines the critical charge in all dimensions. \href{https://arxiv.org/abs/1610.08441}{Bilogliadov, Theorem 1.1}, proves a ring theorem for external fields convex in the radius and studies the point-charge problem. The field here is concave near zero as a function of radius. Passing to the squared radius makes it strictly convex on the entire interval. The proof also applies to internal gaps for any radial external field convex in $|x|^2$. No explicit value of the new inner radius is asserted.
+\paragraph{Priority and scope.} The source proves the one-dimensional conjecture by iterated balayage and determines the critical charge in all dimensions. Bilogliadov, Theorem 1.1~\cite{ref2}, proves a ring theorem for external fields convex in the radius and studies the point-charge problem. The field here is concave near zero as a function of radius. Passing to the squared radius makes it strictly convex on the entire interval. The proof also applies to internal gaps for any radial external field convex in $|x|^2$. No explicit value of the new inner radius is asserted.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Peter D. Dragnev, Ramon Orive, Eduard B. Saff and Franck Wielonsky. Riesz equilibrium on a ball in the external field of a point charge. \emph{Constructive Approximation} 63 (2026), 337-368. \href{https://arxiv.org/abs/2501.01208}{arXiv:2501.01208}. \href{https://doi.org/10.1007/s00365-025-09721-8}{doi:\nolinkurl{10.1007/s00365-025-09721-8}}.
+\bibitem{ref2} Mykhailo Bilogliadov. Minimum Riesz Energy Problem on the Hyperdisk. \emph{Preprint} (2016). \href{https://arxiv.org/abs/1610.08441}{arXiv:1610.08441}.
+\end{thebibliography}
 \end{document}

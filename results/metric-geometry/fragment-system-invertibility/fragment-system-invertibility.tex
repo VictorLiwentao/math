@@ -8,11 +8,33 @@
 \newcommand{\R}{\mathbb R}
 \title{The fragment system is invertible up to the coordinate half-gap}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/metric-geometry/fragment-system-invertibility/fragment-system-invertibility.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={The fragment system is invertible up to the coordinate half-gap}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}The square fragment system for cubical thickenings in $\ell_1^N$ is invertible at every radius below the coordinate half-gap. Thus the weight-measure and magnitude formulas of Kali\v{s}nik and Le\v{s}nik hold on their entire proposed interval.\end{abstract}
 
-\paragraph{Original question.} Sara Kali\v{s}nik and Davorin Le\v{s}nik, \href{https://arxiv.org/abs/2609.26560}{Continuity of Magnitude at Finite Subsets of $\ell_1^N$}, September 2026, Question 8.1. Their Lemma 5.2 proves invertibility at zero and Lemma 5.3 on a neighborhood of zero. Their observation that two solutions for the weight-measure right-hand side would violate uniqueness does not by itself exclude singularity when that right-hand side is inconsistent. We apply their potential identity to \emph{homogeneous} data.
+\paragraph{What invertibility supplies.} The existing formulas require solving a fragment system at the chosen radius. Proving nonsingularity throughout the admissible interval removes an exceptional-radius qualification from their application.
+
+\paragraph{Original question.} Sara Kali\v{s}nik and Davorin Le\v{s}nik, Continuity of Magnitude at Finite Subsets of $\ell_1^N$~\cite{ref1}, September 2026, Question 8.1. Their Lemma 5.2 proves invertibility at zero and Lemma 5.3 on a neighborhood of zero. Their observation that two solutions for the weight-measure right-hand side would violate uniqueness does not by itself exclude singularity when that right-hand side is inconsistent. We apply their potential identity to \emph{homogeneous} data.
 \begin{theorem}For every nonempty finite $F\subset\ell_1^N$, the set $S_F$ of Theorem 6.1 is exactly $[0,\mathrm{chg}(F))$.\end{theorem}
 \begin{proof}
 For $|F|>1$ the half-gap is half the smallest nonzero coordinate difference between points; it is infinite for a singleton. Take $0<r<\mathrm{chg}(F)$. The cubes $C_p=p+[-r,r]^N$ are disjoint, and in each coordinate their intervals are disjoint or identical. Write $D_{p,s}$ for their nonempty proper faces, indexed by nonzero sign vectors $s\in\{-1,0,1\}^N$: a nonzero entry fixes that endpoint, a zero entry leaves the coordinate interval free. Let $\omega_D$ denote the product of the point mass in each fixed coordinate and $(dx+\delta_l+\delta_u)/2$ on each free interval $[l,u]$. Its exponential-kernel potential at $y$ is $e^{-d_1(D,y)}$ by the one-dimensional integral and multiplication.
@@ -28,5 +50,12 @@ It follows that $\int\!\int e^{-\|z-y\|_1}\,d\nu(z)d\nu(y)=0$. The kernel has st
 The face measures are linearly independent. Work separately on each disjoint cube, in descending order of face dimension. On the relative interior of a $k$-face, after coefficients of higher faces vanish, the only surviving contribution is its own coefficient times $2^{-k}$ times $k$-dimensional volume. All other faces of dimension at most $k$ miss this relative interior. This also handles vertices with counting measure. Hence $x=0$. The matrix is square, so it is invertible. At $r=0$ the source's Lemma 5.2 already gives invertibility.
 \end{proof}
 In particular no extra determinant condition is needed in the source's formula for the signed weight measure or the magnitude as long as $r$ is strictly below the half-gap. Beyond that interval, projected coordinate intervals can overlap partially and the grouping above need no longer hold.
-\paragraph{Status.} Independent mathematical and priority review is pending.
+
+\paragraph{Formal verification.} For every finite configuration in every finite-dimensional real coordinate space, the cubical fragment matrix is invertible throughout the half-open interval from zero to the coordinate half-gap. Its positive-radius entries are derived from the actual bounds of the source faces. The source's downstream continuous weight-measure and magnitude formulas for unions of cubes are applications of this determinant result.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/CubicalFragmentSystem.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/CubicalFragmentSystem.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/fragment-system-invertibility/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Sara Kališnik and Davorin Lešnik. Continuity of Magnitude at Finite Subsets of $\ell_1^N$. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2609.26560}{arXiv:2609.26560}.
+\end{thebibliography}
 \end{document}

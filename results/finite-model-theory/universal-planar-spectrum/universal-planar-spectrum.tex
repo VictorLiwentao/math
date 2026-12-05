@@ -11,12 +11,30 @@
 \newcommand{\N}{\mathbb N}
 \title{A universal spectrum on uncoloured planar graphs}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/67d49b83060bc02a4a52e49599dcc80ec170b6d8/results/finite-model-theory/universal-planar-spectrum/universal-planar-spectrum.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Durand, Jones, Makowsky and More ask for a complete first-order spectrum and suggest a first-order reduction on finite domains. We construct one fixed sentence over simple graphs. Every spectrum reduces to its spectrum by a quantifier-free tuple interpretation on bare sets, using equality alone, without parameters, order, copies or quotients. Its finite models are connected, planar, bipartite and subcubic, and their girth may have any prescribed constant lower bound. Its accepted sizes can be made arbitrarily polynomially sparse. A fixed dimension cannot suffice for the reductions, degree two cannot suffice for the target, and a subpower counting function cannot be universal. Whether the complement of this one spectrum is a spectrum is equivalent to Asser's complement question.
 \end{abstract}
+
+\paragraph{The reduction on a bare set.} The input structure comes with equality alone. Encoding the required types into the target graph must therefore distinguish them internally without assuming an order or external labels on the input.
 
 \section{Reductions on bare sets}
 For a first-order sentence $\phi$, let $\Spec(\phi)$ be the set of positive cardinalities of its finite models. Open Question 19 of Durand et al.\ asks for a universal spectrum and an appropriate reduction, distinguishing the numerical and finite-structure formulations \cite[p. 531]{survey}. Numerical completeness with unrestricted padding follows from classical complexity theory. Fagin studied complete generalized spectra on structures already carrying relations \cite{fagin}. For ordinary spectra, Kopczyński and Tan reduced the complement question to the family of three-variable bipartite graph spectra \cite{kt}. The structure-level reduction here uses only the equality pattern of a tuple.
@@ -91,6 +109,10 @@ All first-order spectra are closed under complement if and only if $\N_{>0}\setm
 \begin{proof}
 For the reverse implication use the positive numerical version of the reduction. It is computable in polynomial bit time with linear output bit length, so the inverse image of a spectrum lies in $\mathrm{NE}$ and is again a spectrum by Jones--Selman. Apply this to the complement of the fixed target.
 \end{proof}
+
+\paragraph{Formal verification.} Under quantifier-free equality-only tuple-domain reductions, no single upper bound on dimension captures all spectra. For every universal target U there is a positive integer d such that U has at least N positive elements through$(2N+2)^d$, for every N. The construction of a sparse planar subcubic universal graph sentence and the restriction on connected degree-two target sentences are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/UniversalSpectrumLimits.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/UniversalSpectrumLimits.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/universal-planar-spectrum/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{survey} A. Durand, N. D. Jones, J. A. Makowsky and M. More. \href{https://doi.org/10.2178/bsl.1804020}{Fifty years of the spectrum problem: survey and new results}. Bulletin of Symbolic Logic 18 (2012), 505--553, Open Question 19.

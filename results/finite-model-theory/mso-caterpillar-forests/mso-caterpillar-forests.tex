@@ -7,12 +7,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Monadic second-order convergence for caterpillar forests}}
 \title{Monadic second-order convergence for caterpillar forests}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/finite-model-theory/mso-caterpillar-forests/mso-caterpillar-forests.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Every monadic second-order sentence has a limiting probability in the uniform labelled forest of caterpillars. This answers the specific question of Heinig, M\"uller, Noy and Taraz from 2014. We prove a sufficient analytic condition for any smooth labelled class built from connected components, then verify it for smooth definable forest classes whose trees lie a bounded distance from a path.
 \end{abstract}
+
+\paragraph{Source of the question.} Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz (\S{}6, the caterpillar-forest prediction immediately before Conjecture 6.3)~\cite{ref1}.
+
+\paragraph{From components to a limit law.} A uniform forest is assembled from components, whereas a monadic second-order sentence is a global assertion. The component-count criterion provides the bridge between the random enumeration and logical convergence.
 
 \paragraph{Component criterion.} A decomposable labelled class contains exactly the disjoint unions of multisets of its allowed connected graphs, with the empty union admitted. Write $A(z)=\sum a_nz^n$ for its exponential generating function, so $n!a_n$ is the number on $[n]$. Suppose $a_n>0$ eventually and $a_{n-1}/a_n\to\rho\in(0,\infty)$. Fix a rank $q$. The finitely many MSO types of rank $q$ partition the connected graphs. Write $C_i(z)$ for the EGF of the allowed connected graphs of type $i$. Suppose each $C_i$ either diverges at $\rho$ or has radius of convergence strictly exceeding $\rho$. Then the probability of every sentence of rank $q$ converges. In particular it suffices if each $C_i$ extends meromorphically to a neighbourhood of the closed disk of radius $\rho$.
 
@@ -39,5 +59,13 @@ In a deterministic automaton for these words replace a transition by the EGF of 
 
 \paragraph{Caterpillars.} Take $r=1$ and allow all the component trees. Smoothness with $0<\rho<\infty$ for their labelled forests is recorded in Theorem~2.22 and §5 of Heinig et al. Applying the component criterion at every rank proves MSO convergence. More generally the same conclusion holds for every smooth forest class in the preceding bounded-fringe theorem. The full Conjecture~6.3 concerns all smooth decomposable minor-closed graph classes, beyond these hypotheses.
 
-\paragraph{Source and priority.} P. Heinig, T. M\"uller, M. Noy and A. Taraz, \emph{Logical limit laws for minor-closed classes of graphs}, \url{https://arxiv.org/abs/1401.7021}. Their §6 explicitly predicts the caterpillar result after establishing first-order convergence there and MSO convergence for path forests. Their component-count strategy motivates the finite-mass tail estimate above. Independent proof and priority review are pending.
+\paragraph{Source and priority.} P. Heinig, T. M\"uller, M. Noy and A. Taraz, \emph{Logical limit laws for minor-closed classes of graphs}, \cite{ref1}. Their §6 explicitly predicts the caterpillar result after establishing first-order convergence there and MSO convergence for path forests. Their component-count strategy motivates the finite-mass tail estimate above. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} For a decomposable labelled graph class at a fixed ordinary MSO quantifier rank, every sentence probability converges if its normalized counts are smooth at a positive radius and each connected rank type diverges there or has a strictly larger convergence radius. The original caterpillar specialization, smoothness of its forest counts, the meromorphic extension for bounded-fringe tree types, and the Pringsheim sufficient condition remain open in Lean.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MSOAssemblyCriterion.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MSOAssemblyCriterion.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/mso-caterpillar-forests/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Peter Heinig, Tobias Muller, Marc Noy and Anusch Taraz. Logical limit laws for minor-closed classes of graphs. \emph{Preprint} (2014). \href{https://arxiv.org/abs/1401.7021}{arXiv:1401.7021}.
+\end{thebibliography}
 \end{document}

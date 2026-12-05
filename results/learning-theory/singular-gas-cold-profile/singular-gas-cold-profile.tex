@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A semicircle profile for the cold deep linear singular-value gas}}
 \title{A semicircle profile for the cold deep linear singular-value gas}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/singular-gas-cold-profile/singular-gas-cold-profile.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 At every finite depth, each continuum equilibrium concentrates at the predicted point. The rescaled end-to-end singular values have a semicircle law with an explicit depth-dependent variance.
 \end{abstract}
+
+\paragraph{Source of the question.} GitHub contributor garry-gum, extending Govind Menon (Problem 2(b)~\cite{ref1}, finite-depth concentration and profile)~\cite{ref1}.
+
+\paragraph{Centering and rescaling.} Concentration at a point determines the unscaled weak limit. The variance in the semicircle law describes the finer distribution after magnifying the deviations around that point.
+
 \section*{A low-temperature law for the continuum gas}
 Use the gas specified in Problem 2(b) of the August 2026 formulation of Menon's large-width question. Keep integer depth $N\ge2$ fixed. Write $x=\lambda^N$ for an end-to-end singular value, $\alpha=2/N$, $c=1-1/N$, and $q=\frac12\log[(x^2-y^2)/(x^\alpha-y^\alpha)]$ with diagonal continuation. At the specified scaling $\beta=d$, the continuum energy in $x$ is
 \[
@@ -52,12 +72,16 @@ More precisely $\liminf L_h(\nu_h)\ge L(\nu)$. For the two nonnegative terms use
 
 Translation to mean zero leaves log energy unchanged and decreases the quadratic terms by $(1-q_{11}-q_{12})(\int z)^2/2$, strictly positive for nonzero mean by concavity. At mean zero the unique quadratic log-energy equilibrium is the displayed semicircle. Its Cauchy transform is $a(z-\sqrt{z^2-2/a})$ (branch asymptotic to $z$), giving the Euler equality on the interval and the outward inequality off it. Strict positivity of logarithmic energy on compactly supported signed measures of zero mass, with the usual finite-energy approximation, gives uniqueness. The upper bound using this very law and the lower bound therefore identify every weak limit and force equality in the lower bound. Each of the three terms in $L_h$ has its own liminf bound, so the quadratic moments converge separately. The change to $\lambda$ follows by the derivative at $s$ and uniform integrability of $z^2$, using the same global secant bound with exponent $1/N$. This result takes the continuum problem first and $\kappa\downarrow0$ second. Bulk and edge statistics at positive temperature and finite-width convergence are separate questions.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://github.com/Math-for-AI-Safety/MAIS/issues/32}{GitHub contributor garry-gum, extending Govind Menon (2026), Problem 2(b), finite-depth concentration and profile}.
-\item \href{https://arxiv.org/abs/2411.09004}{Govind Menon, The geometry of the deep linear network}.
-\item \href{https://arxiv.org/abs/2512.06137}{Chen, Kotwal and Menon, Entropic regularization in the deep linear network}.
-\item \href{https://doi.org/10.1007/978-3-662-03329-6}{Saff and Totik, Logarithmic Potentials with External Fields}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+The large-width model comes from Menon~\cite{ref2} and the entropy-regularized dynamics are studied by Chen, Kotwal and Menon~\cite{ref3}. The variational characterization for logarithmic potentials in an external field is given by Saff and Totik~\cite{ref4}.
+
+\paragraph{Formal verification.} For every depth N $\ge$ 2, every finite-energy minimizing law of the stated positive-temperature gas concentrates as \ensuremath{\kappa} decreases to zero. In end-to-end singular value x its mean-square distance from $\surd$((1-1/N)/2) tends to zero uniformly over minimizers. In factor singular value$\lambda=x^{1/N}$it converges in probability to the corresponding Nth root. The rescaled semicircle law, its variance, and the associated leading width are separate conclusions in the manuscript. They are outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/SingularGasConcentration.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SingularGasConcentration.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/singular-gas-cold-profile/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} garry-gum. Two open problems from Menon, The geometry of the deep linear network. \emph{MAIS problem 32} (2026). \href{https://github.com/Math-for-AI-Safety/MAIS/issues/32}{Source}.
+\bibitem{ref2} Govind Menon. The geometry of the deep linear network. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2411.09004}{arXiv:2411.09004}.
+\bibitem{ref3} Alan Chen, Tejas Kotwal and Govind Menon. Entropic Regularization in the Deep Linear Network. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2512.06137}{arXiv:2512.06137}.
+\bibitem{ref4} Edward B. Saff and Vilmos Totik. Logarithmic Potentials with External Fields. \emph{Grundlehren der mathematischen Wissenschaften} (1997). \href{https://doi.org/10.1007/978-3-662-03329-6}{doi:\nolinkurl{10.1007/978-3-662-03329-6}}.
+\end{thebibliography}
 \end{document}

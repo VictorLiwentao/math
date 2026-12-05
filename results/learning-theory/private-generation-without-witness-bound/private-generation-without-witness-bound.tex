@@ -13,9 +13,33 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Private generation without a public witness bound}}
 \title{Private generation without a public witness bound}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Research draft}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/private-generation-without-witness-bound/private-generation-without-witness-bound.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
+\begin{abstract}
+For finite families, an infinite common intersection characterizes exponential private generation. For countable families a local condition on finite lists of strings is necessary and sufficient.
+\end{abstract}
+
+\paragraph{Source of the question.} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao (Appendix H.1, question 1)~\cite{ref1}.
+
+\paragraph{Finite and countable families.} For finitely many languages an infinite common intersection gives a global supply of outputs. The countable criterion replaces this by compatibility tests localized to finite lists of observed strings.
+
 \subsection{Which collections permit exponential private generation without a public witness bound?}\label{which-collections-permit-exponential-private-generation-without-a-public-witness-bound}
 
 Let \(U\) be countable and \(\mathcal L\) a finite or countable collection of infinite languages. Following Assumption 4.1 of Li, Han, Jiang and Gao, call a probability distribution \(P\) admissible if its support contains some language and a finite set outside its support meets every language not contained in its support. Write \(\mathcal P\) for all admissible laws. On \(n\) iid strings the generator must output a point in the support outside the sample. Fix any constant pure privacy budget \(\varepsilon>0\) with replace-one neighbors. We ask for error \(O_P(e^{-c_Pn})\) at every admissible \(P\), for some \(c_P>0\) depending on \(P\). The generator is not given a support witness bound.
@@ -44,6 +68,14 @@ For each fixed \(P\) and radius \(r>0\), this private estimate lies within \(r\)
 
 \subsection{Attribution and scope}\label{attribution-and-scope}
 
-Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao asked for the characterization in 2026. Their Theorem 4.7 treats two languages with finite intersection, and their Appendix H.1 gives the common-infinite-core sufficient condition. The induction proves necessity for every finite family. For infinite collections the geometric criterion retains the source's finite-witness assumption on \emph{admissible distributions}. \href{https://arxiv.org/abs/2604.07238v2}{Original question and resampling lemma} · \href{https://arxiv.org/abs/2601.23258}{Agnostic statistical generation}
+Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao asked for the characterization in 2026. Their Theorem 4.7 treats two languages with finite intersection, and their Appendix H.1 gives the common-infinite-core sufficient condition. The induction proves necessity for every finite family. For infinite collections the geometric criterion retains the source's finite-witness assumption on \emph{admissible distributions}. Original question and resampling lemma~\cite{ref1} · Agnostic statistical generation~\cite{ref2}
 
+\paragraph{Formal verification.} A finite nonempty family of infinite languages admits pure-private generation with exponentially decreasing error on every admissible law exactly when the languages have infinite common intersection. This is the finite-family theorem. The local criterion for countably infinite families is separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PrivateWitness.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PrivateWitness.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/private-generation-without-witness-bound/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Xiaoyu Li, Andi Han, Jiaojiao Jiang and Junbin Gao. On the Price of Privacy for Language Identification and Generation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2604.07238v2}{arXiv:2604.07238v2}.
+\bibitem{ref2} Mikael Møller Høgsgaard and Chirag Pabbaraju. Agnostic Language Identification and Generation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2601.23258}{arXiv:2601.23258}.
+\end{thebibliography}
 \end{document}

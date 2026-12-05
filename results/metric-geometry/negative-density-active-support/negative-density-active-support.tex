@@ -1,10 +1,33 @@
 \documentclass[11pt]{article}\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{Negative signed equilibrium density can lie inside the positive optimizer's support}\author{Wentao Li}\date{Research draft, November 2026}
-\begin{document}\maketitle
+\title{Negative signed equilibrium density can lie inside the positive optimizer's support}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/negative-density-active-support/negative-density-active-support.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Negative signed equilibrium density can lie inside the positive optimizer's support}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 Finch asked whether negative signed equilibrium density for Euclidean distance must lie in a gap of the maximizing probability's support. Seven integer-coordinate points give the opposite signs at one point. Replacing the points by small round circles gives a smooth compact Euclidean curve on which a whole component has negative signed density and positive probability density.
 \end{abstract}
+
+\paragraph{Why the two signs settle the issue.} The two optimization problems use the same point set. Strict opposite signs at the same point certify that negativity of its signed mass need not exclude it from the support of the optimal probability.
+
 For a compact set with Euclidean distance, put $I(p)=\iint |x-y|\,dp(x)dp(y)$. The signed problem maximizes $I$ over finite signed measures of mass one, and the positive problem maximizes it over probabilities. Finch \cite[Section 7, Question 5]{f} asks whether negativity for the first excludes support for the second. We address the general question for the Euclidean kernel. The smooth counterexample below has seven connected components, and makes no assertion about support along any particular ellipse.
 \begin{theorem}There is a compact smooth embedded union of circles such that its signed equilibrium is strictly negative on an entire circle and its unique maximizing probability is strictly positive on that circle. Already seven Euclidean points suffice for the sign discrepancy.\end{theorem}
 \begin{proof}
@@ -32,4 +55,10 @@ For the smooth version attach to each center $x_i$ its own two-dimensional plane
 The two indicated mass intervals follow by rational comparison. For the inactive row the program checks $z_j^0>h$ and $\sum_{j\in S}(D^0_{4j}+1/B)(z_j^0+h)<1$. These tests are strict, including the small positive mass on point 3. No root approximation is used without an error bound.
 \paragraph{Priority.} Finch posed the general support question in November 2026 and observed aligned signs on his numerical examples. His examples and the classical variational characterization motivate the test. Independent mathematical review and formal verification are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
-\begin{thebibliography}{1}\bibitem{f} S. Finch. \href{https://arxiv.org/abs/2611.31045}{When positivity matters: maximal distance integrals on curves and surfaces} (2026).\end{thebibliography}\end{document}
+
+\paragraph{Formal verification.} Finch's exclusion assertion fails on the explicit seven-point configuration and on a compact smooth union of seven circles in Euclidean 17-space. Genuine finite signed-measure and probability optimizers have densities of opposite sign over an entire component. No main conjecture or claimed counterexample remains unverified.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/NegativeActiveSupport.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/NegativeActiveSupport.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/negative-density-active-support/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}\bibitem{f} S. Finch. \href{https://arxiv.org/abs/2611.31045}{When positivity matters: maximal distance integrals on curves and surfaces} (2026).\end{thebibliography}
+\end{document}

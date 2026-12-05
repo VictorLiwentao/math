@@ -1,11 +1,34 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{A six-point counterexample to the small-scale diversity conjecture for curvature measures}\author{Wentao Li}\date{Research draft, November 2026}
-\begin{document}\maketitle
+\title{A six-point counterexample to the small-scale diversity conjecture for curvature measures}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/92327bba1fba5d778ffa820801faca2317bf47ad/results/graph-theory/curvature-diversity-limit/curvature-diversity-limit.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={A six-point counterexample to the small-scale diversity conjecture for curvature measures}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 The graph metric on $K_{3,3}$ has a unique probability of constant distance potential. No small-scale diversity-maximizing measures approach it. For every balanced complete multipartite graph with at least three vertices per part we give the full transition law. For compact spaces of negative type which admit a probability of constant distance potential, every small-scale cluster point is such a probability.
 \end{abstract}
+
+\paragraph{Separating the two measures.} The graph is transitive on its six vertices. The curvature measure respects that symmetry, whereas on the indicated scale a maximizing diversity measure must choose one of the two sides.
+
 Roff and Willerton \cite[Remark 5.14]{rw} conjectured that a Steinerberger curvature measure on a finite or compact metric space can be obtained as a small-scale limit of diversity-maximizing probabilities. A curvature measure $p$ has $\int d(x,y)\,dp(y)$ constant on the whole space \cite{s}. For the kernel $Z_t(x,y)=e^{-td(x,y)}$, diversity of order two is the reciprocal of $E_t(p)=\iint Z_t\,dp\,dp$. Every simultaneous diversity maximizer minimizes this energy, and the general maximum-diversity theorem supplies simultaneous maximizers \cite{lr,lm}. Thus exclusion already at order two suffices.
 \begin{theorem}
 Take the shortest-path metric on the complete $r$-partite graph with $m$ vertices per part, $r\ge2$, $m\ge3$. Its unique curvature probability is uniform. For $0<t<\log(m-1)$ the order-two maximizers are exactly the $r$ probabilities uniform on one part. At $t=\log(m-1)$ they are all mixtures of these probabilities. For $t>\log(m-1)$ the uniform probability on the entire graph is the unique maximizer. All listed measures in fact maximize every order simultaneously.
@@ -27,10 +50,16 @@ Uniformly over all probabilities, $E_t(p)=1-tI(p)+O(t^2\operatorname{diam}(X)^2)
 \end{proof}
 \paragraph{Scope and priority.} The conjecture was added in the November 4 revision. The signed maximal-energy conjecture in Section 6 is a different question covered by Pendyala \cite{p}. The general diversity and energy principles used here are prior work. Our disproof concerns the curvature limit even when the proposed equilibrium exists, is unique and has full support. Independent review and formal verification are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
+
+\paragraph{Formal verification.} On the shortest-path metric of K\ensuremath{{}\_3},\ensuremath{{}\_3} the unique constant-distance-potential probability is uniform, and no sequence of order-two diversity-maximizing probabilities at positive scales tending to zero converges to it. The complete order-two transition holds on every balanced complete multipartite graph with at least two parts and at least three vertices per part. The simultaneous-maximizer assertion for all diversity orders and the separate compact negative-type theorem remain outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MultipartiteCurvature.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MultipartiteCurvature.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/curvature-diversity-limit/comparator.json}{Comparator targets}.
+
 \begin{thebibliography}{5}
 \bibitem{rw} E. Roff and S. Willerton. \href{https://arxiv.org/abs/2607.05349v2}{The microscopic weighting on a metric space}, v2 (2026).
 \bibitem{s} S. Steinerberger. \href{https://arxiv.org/abs/2602.19311}{Distance equilibrium measures and curvature in metric spaces} (2026).
 \bibitem{lm} T. Leinster and M. Meckes. \href{https://arxiv.org/abs/1512.06314}{Maximizing diversity in biology and beyond}. Entropy 18 (2016).
 \bibitem{lr} T. Leinster and E. Roff. \href{https://doi.org/10.1093/qmath/haab003}{The maximum entropy of a metric space}. Q. J. Math. 72 (2021).
 \bibitem{p} V. S. Pendyala. \href{https://arxiv.org/abs/2610.13958}{Thirteen results in magnitude theory} (2026).
-\end{thebibliography}\end{document}
+\end{thebibliography}
+\end{document}

@@ -10,6 +10,7 @@ on:
       - 'catalogue.json'
       - 'results/**/*.tex'
       - 'results/**/*.pdf'
+      - 'results/**/*.png'
   pull_request:
     paths: *release_paths
 
@@ -34,8 +35,8 @@ jobs:
       - run: python3 scripts/reproduce_release.py --edition third
       - run: python3 scripts/reproduce_release.py --edition fourth
       - run: python3 scripts/reproduce_release.py --edition fifth
-      - name: Rebuild the manuscripts scored above 70 and check their references
-        run: python3 scripts/reproduce_release.py --score-above 70
+      - name: Rebuild the manuscripts scored above 60 and check their references
+        run: python3 scripts/reproduce_release.py --score-above 60
 
   proofs:
     name: Proofs / ${{ matrix.group }}

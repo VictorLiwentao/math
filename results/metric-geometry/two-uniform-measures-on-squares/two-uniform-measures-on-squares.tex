@@ -11,8 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Two unique uniform measures give different weights to a square}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/two-uniform-measures-on-squares/two-uniform-measures-on-squares.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Two unique uniform measures give different weights to a square}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the disjoint union of a Euclidean square and a supremum-norm square, the diversity and covering-net measures are both unique. They assign the Euclidean square masses 4/(4+$\pi$) and 8/(8+3$\surd$3), respectively.
+\end{abstract}
+
+\paragraph{Source of the question.} Tom Leinster and Emily Roff (Section 10, Question (4), comparison with Ostrovsky and Sirota)~\cite{ref1}.
+
+\paragraph{Why the two squares get different weights.} Within each component the local geometry controls the relevant asymptotic mass. Comparing the relative normalizations across components gives distinct limits for energy minimization and minimum covering nets.
+
 \paragraph{Question.} Leinster and Roff ask how their uniform probability compares with the uniform measures of Ostrovsky and Sirota. The former minimizes similarity energy at increasing scale; the latter takes weak limits of counting probabilities on minimum-cardinality nets of shrinking radius. We give a compact space on which both limits are unique, with different exact masses.
 \begin{theorem}
 Let $X=A\sqcup B$, where $A$ and $B$ are unit squares with, respectively, Euclidean and supremum distance. Set every cross-distance to $3$. Both uniform measures are ordinary normalized area within each component. Their probabilities on $A$ are respectively
@@ -35,9 +63,17 @@ For any prescribed component mass $b$ the minimum joint energy is $b^2/D_t(A)+(1
 For small radius $\epsilon$ the covering numbers add across components. Kershner's planar circle-covering theorem states that a fixed positive-area rectangle of area $a$ needs $(2/(3\sqrt3)+o(1))a/\epsilon^2$ Euclidean disks of radius $\epsilon$. Allowing centers outside the rectangle does not improve the minimum: coordinatewise projection back onto it does not increase Euclidean distance to its points. For the supremum norm the constant is $1/4$, by the area lower bound and a square grid cover. Whether open or closed balls are used gives the same asymptotics by rescaling $\epsilon$ by a factor tending to one.
 These estimates also give equidistribution for every choice of optimal centers. In each cell of a fixed grid, take a rectangle shrunk inward by a fixed margin $\eta>0$. For sufficiently small $\epsilon$ its covering balls must have centers in the cell interior, giving a lower bound by its own covering number with unrestricted centers. Divide by the total covering number of the component and then let $\eta\downarrow0$. Each cell has limiting lower fraction at least its area, forcing equality in all cells, including any deterministic allocation of their boundaries. Thus the weak limit is unique. The Euclidean component's fraction is $[2/(3\sqrt3)]/[2/(3\sqrt3)+1/4]=8/(8+3\sqrt3)$. It differs from the energy fraction since $2\pi\ne3\sqrt3$.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/1908.11184}{T. Leinster and E. Roff (2019), Section 10(4)};
-\href{https://arxiv.org/abs/1403.5725}{E. Ostrovsky and L. Sirota (2014), Section 2};
-\href{https://doi.org/10.2307/2371320}{R. Kershner (1939), The Number of Circles Covering a Set};
-\href{https://arxiv.org/abs/1606.00095}{T. Leinster and M. Meckes, Theorem 4.14}. The difference comes from the classical planar covering density, which enters the net limit while the energy limit uses the kernel integral.
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+T. Leinster and E. Roff (2019), Section 10(4)~\cite{ref1};
+E. Ostrovsky and L. Sirota (2014), Section 2~\cite{ref2};
+R. Kershner (1939), The Number of Circles Covering a Set~\cite{ref3};
+T. Leinster and M. Meckes, Theorem 4.14~\cite{ref4}. The difference comes from the classical planar covering density, which enters the net limit while the energy limit uses the kernel integral.
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Tom Leinster and Emily Roff. The maximum entropy of a metric space. \emph{The Quarterly Journal of Mathematics} 72 (2021), 1271--1309. \href{https://arxiv.org/abs/1908.11184}{arXiv:1908.11184}. \href{https://doi.org/10.1093/qmath/haab003}{doi:\nolinkurl{10.1093/qmath/haab003}}.
+\bibitem{ref2} E. Ostrovsky and L. Sirota. Uniform measures on the arbitrary compact metric spaces, with applications. \emph{Preprint} (2014). \href{https://arxiv.org/abs/1403.5725}{arXiv:1403.5725}.
+\bibitem{ref3} Richard Kershner. The Number of Circles Covering a Set. \emph{American Journal of Mathematics} 61 (1939), 665. \href{https://doi.org/10.2307/2371320}{doi:\nolinkurl{10.2307/2371320}}.
+\bibitem{ref4} Tom Leinster and Mark W. Meckes. The magnitude of a metric space: from category theory to geometric measure theory. \emph{Measure Theory in Non-Smooth Spaces} (2017), 156-193. \href{https://arxiv.org/abs/1606.00095}{arXiv:1606.00095}; \href{https://doi.org/10.1515/9783110550832-005}{doi:\nolinkurl{10.1515/9783110550832-005}}.
+\end{thebibliography}
 \end{document}

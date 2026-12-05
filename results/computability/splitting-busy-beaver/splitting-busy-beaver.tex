@@ -11,12 +11,30 @@
 \newcommand{\om}{\mathbb N}
 \title{Splitting the Busy Beaver runtime}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/df2f264c1d76a448eae038102f038db618706d42/results/computability/splitting-busy-beaver/splitting-busy-beaver.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Ord and Aaronson asked whether the growth of the two-symbol Busy Beaver can be split between two incomplete functions which jointly recover it from arbitrary upper bounds. We partition the halting transition tables themselves. Each colour's maximal running time eventually dominates every computable function. The record from all the other colours together cannot compute any upper bound for that colour. The full record is the pointwise maximum. For arbitrary sets of colours the problems of finding an upper bound are ordered exactly by inclusion, for both uniform and nonuniform oracle reduction. A total computable finite colouring of machine descriptions cannot give such a split. The construction also gives a relative incompleteness statement for arithmetic theories supplied with the exact records of the other colours.
 \end{abstract}
+
+\paragraph{Why the maximum still has Busy Beaver growth.} Splitting the machines partitions the competitors for each record, so taking the pointwise maximum recovers the unrestricted record. The substantive separation concerns what a record from one side can compute about the other.
 
 \section{Which machines carry the record?}
 Use ordinary deterministic, two-symbol Turing machines on a blank tape. A halting time counts steps through the halt. Tables of bounded order form an effectively listable finite set. We may take canonical representatives under state renaming and reflection, retaining the indicated start state. Let $H$ denote the set of indices of halting tables in this numbering. Its many-one degree is the complete computably enumerable (c.e.) degree, by effective compilation of ordinary programs. Write $\BB(n)$ for the maximum time among tables of at most $n$ states. An unused state preserves a computation, so this is the classical $n$-state record.
@@ -103,6 +121,10 @@ If for every $x_1$ some tuple extending $x_1$ has colour 1, search for such a tu
 \end{proof}
 
 Thus even a single change of a provisional syntax colour is enough to cross the obstruction.
+
+\paragraph{Formal verification.} In every effective universal programming system with computable bounded simulation, some class of any total computable finite coloring has a many-one complete halting problem. Every pointwise upper bound on that color's runtime record computes the full halting problem. The result is also instantiated for Mathlib's universal program interpreter. The construction of the countably infinite partial computable coloring of binary transition tables, its high incomplete degrees and the exact upper-bound reducibility lattice are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/FiniteColorRecords.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/FiniteColorRecords.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/splitting-busy-beaver-finite-colors/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{frontier} S. Aaronson. \href{https://doi.org/10.1145/3427361.3427369}{The Busy Beaver Frontier}. SIGACT News 51(3), 2020, 32--54, Theorem 5.

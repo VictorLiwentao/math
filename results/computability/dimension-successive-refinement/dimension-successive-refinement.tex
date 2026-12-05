@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,graphicx}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -13,11 +13,34 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Optimal distance to dimension one fails to characterize worst-case dimension loss}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/dimension-successive-refinement/dimension-successive-refinement.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Optimal distance to dimension one fails to characterize worst-case dimension loss}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 Goh, Miller, Soskova and Westrick ask whether a sequence as close as possible to effective dimension one must be as far as possible from lower dimensions. We disprove this implication. A two-stage covering of a fair random sequence realizes two optimal rates simultaneously and keeps the reconstructions closer to one another than the known worst-case distance.
 \end{abstract}
+
+\paragraph{Source of the question.} Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick (Question 4.7, first implication)~\cite{ref1}.
+
+\paragraph{The two approximations.} A sequence may attain the optimal distance bound to dimension one while having a closer approximation at a lower dimension. Keeping both distances under control requires linking the two refinement stages.
+
 \section{Counterexamples}
 Let $H$ be binary entropy, $H^{-1}$ its inverse on $[0,1/2]$, and $D_a=H^{-1}(1-a)$. Write $A_a$ for the sequences of effective Hausdorff dimension $a$, given by $\liminf_n K(X\restriction n)/n$, and $d$ for the Besicovitch distance (upper density of disagreements). A sequence $X$ of dimension $s$ is called optimally dimension $s$ in Question 4.7 if $d(X,A_1)=D_s$.
 \begin{theorem}
@@ -55,8 +78,13 @@ Finally put $c=1-2^{s-1}$ and choose $0<t<\min(s,1-H(c))$, a nonempty interval. 
 \]
 This contradicts the first implication asked in Question 4.7.
 \end{proof}
-\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, \href{https://arxiv.org/abs/2307.11690}{Redundancy of information: lowering dimension}, Question 4.7 and Theorem 1.3(4) (2023 preprint; \href{https://doi.org/10.1016/j.jcss.2025.103732}{journal version}).
-W. H. R. Equitz and T. M. Cover, \href{https://isl.stanford.edu/~cover/papers/paper94.pdf}{Successive refinement of information}, IEEE Trans. Inform. Theory 37 (1991), 269--275. The source-coding construction is classical. The application above concerns the geometry of effective-dimension classes in the published computability question.
+\paragraph{Sources.} J. L. Goh, J. S. Miller, M. I. Soskova and L. Westrick, Redundancy of information: lowering dimension~\cite{ref1}, Question 4.7 and Theorem 1.3(4) (2023 preprint; journal version~\cite{ref1}).
+W. H. R. Equitz and T. M. Cover, Successive refinement of information~\cite{ref2}, IEEE Trans. Inform. Theory 37 (1991), 269--275. The source-coding construction is classical. The application above concerns the geometry of effective-dimension classes in the published computability question.
 
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick. Redundancy of information: Lowering effective dimension. \emph{Journal of Computer and System Sciences} 157 (2026), 103732. \href{https://arxiv.org/abs/2307.11690}{arXiv:2307.11690}; \href{https://doi.org/10.1016/j.jcss.2025.103732}{doi:\nolinkurl{10.1016/j.jcss.2025.103732}}.
+\bibitem{ref2} William H. R. Equitz and Thomas M. Cover. Successive refinement of information. \emph{IEEE Transactions on Information Theory 37, 269--275} (1991). \href{https://isl.stanford.edu/~cover/papers/paper94.pdf}{Source}.
+\end{thebibliography}
 \end{document}

@@ -2,14 +2,36 @@
 \usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
-\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
+\newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{ref1}}
 \newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
 \title{Asymmetric distributions with smooth Dupin floating bodies at every level}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{November 2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/asymmetric-smooth-floating-bodies/asymmetric-smooth-floating-bodies.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Asymmetric distributions with smooth Dupin floating bodies at every level}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}All nontrivial Tukey contours can have strictly positive curvature for distributions without a center of symmetry. We prove a stability theorem for compactly supported perturbations of a Gaussian which preserve all directional medians, including perturbations giving strongly log-concave densities.\end{abstract}
 
-\paragraph{Question.} \gems{}, Problems 6 and 17 (18 in the \gemsnew{}), asks for further classes of distributions with smooth depth contours or Dupin floating bodies at all levels. Earlier results cover important centrally symmetric classes; see \href{https://arxiv.org/abs/1809.10925}{Nagy, Sch\"utt and Werner}. A Dupin body at level $\alpha$ has probability $\alpha$ beyond every supporting hyperplane.
+\paragraph{Two notions of symmetry.} A floating condition prescribes how much mass a moving hyperplane cuts off. Central symmetry would impose a pointwise identity on the density. The examples preserve the former across all nontrivial levels while violating the latter.
+
+\paragraph{Question.} \gems{}, Problems 6 and 17 (18 in the \gemsnew{}), asks for further classes of distributions with smooth depth contours or Dupin floating bodies at all levels. Earlier results cover important centrally symmetric classes; see Nagy, Sch\"utt and Werner~\cite{ref2}. A Dupin body at level $\alpha$ has probability $\alpha$ beyond every supporting hyperplane.
 \begin{theorem}Let $g\in C_c^\infty(\R^d)$ have integral zero over every halfspace bounded by a plane through zero, and let $f_\epsilon=\phi_d+\epsilon g$ for the standard Gaussian $\phi_d$, $d\ge2$. For sufficiently small $|\epsilon|$ every central region with $0<\alpha<1/2$ has smooth boundary of positive principal curvatures. Every supporting plane cuts off mass exactly $\alpha$. The median is zero and every other point has a unique minimizing halfspace.\end{theorem}
 \begin{proof}
 Opposite halfspaces give $\int g=0$. The density is positive for small $\epsilon$ by compact support. Write $F_\epsilon(u,s)=\Prb_{f_\epsilon}(u\cdot X\le s)$ for $|u|=1$, and parametrize the upper quantiles by Gaussian radius $r\ge0$:
@@ -26,5 +48,11 @@ For fixed $r>0$, the matrix $\nabla_S^2 q+qI$ on tangent vectors is now positive
 By the halfspace definition $K$ is exactly the depth region at $\alpha=1-\Phi(r)$. At its supporting planes the projected probabilities are precisely the defining quantiles. These regions shrink to zero at $r\downarrow0$ and exhaust space at infinity. Every nonzero point lies on the boundary of its own depth region (strict positivity of projection densities and compactness of directions), whose unique normal gives its unique minimizing direction.
 \end{proof}
 \paragraph{Asymmetric examples.} Take a nonzero spherical harmonic $Y(\theta)=\mathrm{Re}((\theta_1+i\theta_2)^3)$, and let $g(r\theta)=b(r)Y(\theta)$ for a nonzero smooth function supported in an annulus with $\int b(r)r^{d-1}dr=0$ (subtract suitable disjoint radial bumps). Each angular ray then has zero perturbation mass. The first moment remains zero by angular orthogonality, and $g$ is odd, so no center of symmetry exists. For small $\epsilon$ the perturbed density is even strongly log-concave, since $g/\phi_d$ has bounded derivatives and compact support. The result answers the existence question beyond central symmetry. It does not give a classification of all measures with Dupin floating bodies.
-\paragraph{Status.} Research draft. Independent mathematical review, priority confirmation and Lean verification are pending.
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Stanislav Nagy. PRIMUS GeMS: Some Open Problems. \emph{Problem list} (2019). \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Source}.
+\bibitem{ref2} Stanislav Nagy, Carsten Schütt and Elisabeth M. Werner. Halfspace depth and floating body. \emph{Statistics Surveys} 13 (2019), 52-118. \href{https://arxiv.org/abs/1809.10925}{arXiv:1809.10925}; \href{https://doi.org/10.1214/19-SS123}{doi:\nolinkurl{10.1214/19-SS123}}.
+\end{thebibliography}
 \end{document}

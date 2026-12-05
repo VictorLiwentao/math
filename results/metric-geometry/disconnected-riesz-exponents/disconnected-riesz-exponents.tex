@@ -13,14 +13,35 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A circle metric with disconnected Riesz minimizing exponents}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/disconnected-riesz-exponents/disconnected-riesz-exponents.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={A circle metric with disconnected Riesz minimizing exponents}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 The exponents for which uniform measure minimizes Riesz energy can have arbitrarily many connected components, already for a rotation-invariant metric on the circle bi-Lipschitz equivalent to arc length. This answers Peter Grabner's Question 5.1 in the metric class specified in the UP24 proceedings.
 \end{abstract}
+
+\paragraph{Why three exponents suffice.} Minimization at the first and third exponents together with loss of minimality at the intermediate exponent rules out an interval. Producing arbitrarily many components requires repeating that separation within one metric for each prescribed count.
+
 \section*{The question}
-For a sphere or projective space with a distance equivalent to geodesic distance, Grabner asks whether optimality of uniform probability at one positive exponent $s_*$ implies optimality at every larger integrable exponent. See \href{https://arxiv.org/abs/2504.04845}{Manskova, \emph{Open problems UP24}, Section 5}, reporting the 2024 question in 2025, and \href{https://arxiv.org/abs/2410.22104}{Bilyk and Grabner} for singular kernels on homogeneous spaces. Our metric is an increasing function of angular distance. The standard geodesic and chordal metrics are separate special cases.
+For a sphere or projective space with a distance equivalent to geodesic distance, Grabner asks whether optimality of uniform probability at one positive exponent $s_*$ implies optimality at every larger integrable exponent. See Manskova, \emph{Open problems UP24}, Section 5~\cite{ref1}, reporting the 2024 question in 2025, and Bilyk and Grabner~\cite{ref2} for singular kernels on homogeneous spaces. Our metric is an increasing function of angular distance. The standard geodesic and chordal metrics are separate special cases.
 \begin{theorem}
 For each integer $m\ge2$ there is a single such metric on $S^1$ with the following property. Writing $p=1/(m+1)$, normalized length $\sigma$ minimizes $\iint\rho(x,y)^{-s}\,d\mu(x)d\mu(y)$ at $s=jp$ for $1\le j\le m$, and fails to minimize at $s=(j+1/2)p$ for $1\le j<m$.
 \end{theorem}
@@ -41,5 +62,12 @@ For $\beta=j+1/2$ consider $k=j+2$. The $k$th cosine coefficient of $(1+a\cos u)
 
 \paragraph{Priority and scope.} The positive-definite kernel criterion and the product theorem are classical. The counterexample uses a local singularity to realize their noninteger-power obstruction by a genuine distance with the prescribed small-scale geometry. A search of the question, its cited paper and later work did not locate this construction for the published question.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/DisconnectedRieszMetric.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} Proves the manuscript's clipped-distance construction gives a genuine metric with explicit bi-Lipschitz bounds, on every bounded metric space satisfying the stated height-profile hypotheses. The alternating minimizing and nonminimizing Riesz exponents for a single circle metric require the Fourier, integrability and energy arguments.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/DisconnectedRieszMetric.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/DisconnectedRieszMetric.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/disconnected-riesz-metric/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Maryna Manskova. Open problems UP24. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2504.04845}{arXiv:2504.04845}.
+\bibitem{ref2} Dmitriy Bilyk and Peter Grabner. Positive definite singular kernels on two-point homogeneous spaces. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2410.22104}{arXiv:2410.22104}.
+\end{thebibliography}
 \end{document}

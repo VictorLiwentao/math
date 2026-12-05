@@ -7,12 +7,33 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Finite symmetries of binary relations on amorphous sets}}
 \title{Finite symmetries of binary relations on amorphous sets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8fede23433449e907aefe5f1d1f3145b6d6b0bff/results/set-theory/amorphous-binary-symmetries/amorphous-binary-symmetries.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 In ZF, every finite collection of unary and binary relations on an amorphous set has a common nonidentity automorphism of finite support avoiding any prescribed finite set. In particular the rigid relation principle excludes amorphous sets. This answers Problem 3 of Howard and Tachtsis.
 \end{abstract}
+
+\paragraph{Source of the question.} Paul Howard and Eleftherios Tachtsis (\S{}6, Problem 3)~\cite{ref1}.
+
+\paragraph{Simultaneous preservation.} The involution must preserve every named relation and fix each named point at the same time. Constructing separate automorphisms for the individual relations would be insufficient.
+
 \section{Finite rows and exceptional columns}
 An amorphous set $A$ is infinite and each of its subsets is finite or cofinite. A rigid relation admits only the identity automorphism. Strong rigidity also excludes nonidentity endomorphisms. We use two elementary observations. Removing finitely many elements from $A$ leaves an amorphous set. Every function from an amorphous set to $\omega$ has finite image: if its image were infinite, divide its increasing enumeration into even and odd positions and take the two preimages. Each preimage is infinite.
 \paragraph{Theorem.} Given a structure on $A$ in a finite unary and binary relational language and a finite $F\subset A$, there is a nonidentity automorphism of order two fixing $F$ and moving only finitely many points.
@@ -23,5 +44,16 @@ For a fixed root the vertices at each finite graph distance form a finite set, b
 Some two distinct components have the same type, since $A'$ is infinite. Choose one isomorphism between them, act by it in one direction and by its inverse in the other, and fix every remaining vertex and $E$ pointwise. There are no cross-component off-diagonal $S$-edges. The unary data recover all incidences with $E$ and the row complements. The resulting involution preserves all original relations and moves only the two finite components.\hfill$\square$
 \section{Consequence and comparison}
 Apply the theorem with one binary predicate and $F=\varnothing$. If every set has a rigid binary relation, then there is no amorphous set. The same follows from the strongly rigid relation principle. No choice of an infinite sequence of components or of isomorphisms has been made.
-\paragraph{Sources.} Paul Howard and Eleftherios Tachtsis, \emph{On rigid relation principles in set theory without the axiom of choice}, Fund. Math. 232 (2016), 199--226, \href{https://doi.org/10.4064/fm960-12-2015}{especially Problem 3 and Theorem 2.2}. The authors distinguish the two directions of the implication. Moses Goldstern's \href{https://mathoverflow.net/a/70732}{2011 observation} treats a stronger amorphousness hypothesis. J. K. Truss, \emph{The structure of amorphous sets} (1995), \href{https://www.sciencedirect.com/science/article/pii/016800729400024W}{Ann. Pure Appl. Logic}, develops the general theory of finite partitions and projective examples. Y. Hu, R. Mao and G. Shen, \url{https://arxiv.org/abs/2510.13508}, Lemma 4.1, prove equality definability in arbitrary finite arity on strictly amorphous sets and use finite row closures. This note gives a binary-language proof for every amorphous set. Independent review of proof and priority is pending.
+\paragraph{Sources.} Paul Howard and Eleftherios Tachtsis, \emph{On rigid relation principles in set theory without the axiom of choice}, Fund. Math. 232 (2016), 199--226, especially Problem 3 and Theorem 2.2~\cite{ref1}. The authors distinguish the two directions of the implication. Moses Goldstern's 2011 observation~\cite{ref2} treats a stronger amorphousness hypothesis. J. K. Truss, \emph{The structure of amorphous sets} (1995), Ann. Pure Appl. Logic~\cite{ref3}, develops the general theory of finite partitions and projective examples. Y. Hu, R. Mao and G. Shen, \cite{ref4}, Lemma 4.1, prove equality definability in arbitrary finite arity on strictly amorphous sets and use finite row closures. This note gives a binary-language proof for every amorphous set. Independent review of proof and priority is pending.
+
+\paragraph{Formal verification.} On any infinite set all of whose subsets are finite or cofinite, every finite unary and binary relational language admits a common nonidentity involutive automorphism fixing any prescribed finite set and moving only finitely many points. A second theorem proves the same phenomenon for internal structures on any amorphous finite-point-support action. No part of the stated symmetry theorem remains open. The formalization proves the external mathematical statements in Lean and does not formalize the syntax of ZF.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/BinaryRelationsOnAmorphousSets.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/BinaryRelationsOnAmorphousSets.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/amorphous-binary-symmetries/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Paul Howard and Eleftherios Tachtsis. On rigid relation principles in set theory without the axiom of choice. \emph{Fundamenta Mathematicae} (2015), 1-28. \href{https://doi.org/10.4064/fm960-12-2015}{doi:\nolinkurl{10.4064/fm960-12-2015}}.
+\bibitem{ref2} Moses Goldstern. Answer to “Does every set admit a rigid binary relation?”. \emph{MathOverflow} (2011). \href{https://mathoverflow.net/a/70732}{Source}.
+\bibitem{ref3} J. K. Truss. The structure of amorphous sets. \emph{Annals of Pure and Applied Logic} (1995). \href{https://www.sciencedirect.com/science/article/pii/016800729400024W}{Source}.
+\bibitem{ref4} Yifan Hu, Ruihuan Mao and Guozhen Shen. Amorphous sets and dual Dedekind finiteness. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2510.13508}{arXiv:2510.13508}.
+\end{thebibliography}
 \end{document}

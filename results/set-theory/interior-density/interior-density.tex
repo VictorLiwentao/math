@@ -8,12 +8,33 @@
 \setlength{\parskip}{.5em}
 \setlength{\emergencystretch}{2em}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{November 22, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/020cf04816d6cde2f0c6f6ffc0597660c2f0e311/results/set-theory/interior-density/interior-density.pdf}{November 22, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \title{One family suffices for all interior densities}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={One family suffices for all interior densities}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
-Valderrama proved that the density-disruption number for one interior density is independent of the chosen density and extended the equality to sets of at most \(\aleph_1\) densities. Question 4.2 asks if allowing the whole interval can consistently increase that cardinal or its relative-density reaping analogue. Both equalities hold in ZFC. \href{https://arxiv.org/abs/2506.21059}{Valderrama, 2025, Theorem 2.9, Corollary 2.10 and Question 4.2} · \href{https://arxiv.org/abs/2410.21102}{Brech, Brendle and Telles, 2024} · \href{https://doi.org/10.1017/jsl.2023.62}{Farkas, Klausner and Lischka, §5}
+\begin{abstract}
+Any nonempty set of interior input densities gives the same reaping and permutation cardinals as the single density 1/2, with unrestricted permutation outputs.
+\end{abstract}
+
+\paragraph{Replacing an interior density.} The splitting construction must work for the full family of sets tested by the cardinal invariant. Producing a split for a single set would not justify the equality of cardinals.
+
+Valderrama proved that the density-disruption number for one interior density is independent of the chosen density and extended the equality to sets of at most \(\aleph_1\) densities. Question 4.2 asks if allowing the whole interval can consistently increase that cardinal or its relative-density reaping analogue. Both equalities hold in ZFC. Valderrama, 2025, Theorem 2.9, Corollary 2.10 and Question 4.2~\cite{ref1} · Brech, Brendle and Telles, 2024~\cite{ref2} · Farkas, Klausner and Lischka, §5~\cite{ref3}
 
 \textbf{Statement.} For a nonempty \(X\subseteq(0,1)\), let \(\mathfrak r_X\) be the least size of a family of infinite sets \(R\) such that for every \(p\in X\) and infinite coinfinite \(S\), at least one relative density \(d_R(S)\) either fails to exist or differs from \(p\). Let \(\mathfrak{dd}_{X,\mathrm{all}}\) be the least size of a permutation family changing the density of each set whose density is in \(X\), with oscillation an allowed output. Then \[
  \mathfrak r_X=\mathfrak r_{\{1/2\}},\qquad
@@ -30,5 +51,15 @@ Add \(\omega\) to the initial family. At stage \(\alpha\) put into a test family
 
 At a countable stage test all composed permutations \(\theta_{\pi[C]}\circ\pi\) for old finite cells \(C\) and \(\pi\in\Pi\). Their number is still below the cardinal: countably many permutations preserve density \(1/2\) for a common fair-coin set almost surely. Hence there is a set \(S_\alpha\) of some ordinary density \(p_\alpha\in(0,1)\) with that same density under all test permutations. Consequently \(\pi[S_\alpha]\) splits each \(\pi[C]\) with relative density \(p_\alpha\). Multiplication gives the required frequencies at the next stage. Repeat through \(\omega_1\) and use the same threshold construction. Permutations preserve the Boolean operations and the membership-bit description of \(T\), so \(d(\pi[T])=q\) for every \(\pi\in\Pi\), including the identity. Taking \(q=1/2\) gives the reverse cardinal inequality as before.
 
-\textbf{Scope and priority.} Fixed biases, countable unions of bias requirements, and the permutation coding have precedents in the sources. The transfinite construction deals with biases chosen by successive witnesses and gives a single atomless distribution on the extracted bits for every original test. The theorem treats arbitrary nonempty input sets of interior densities with unrestricted output types. The dual permutation cardinals and restricted output types impose different requirements. Provisional significance \textbf{62/100} if correct and new. Independent proof and priority review are pending.
+\textbf{Scope and priority.} Fixed biases, countable unions of bias requirements, and the permutation coding have precedents in the sources. The transfinite construction deals with biases chosen by successive witnesses and gives a single atomless distribution on the extracted bits for every original test. The theorem treats arbitrary nonempty input sets of interior densities with unrestricted output types. The dual permutation cardinals and restricted output types impose different requirements. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} For every nonempty X \ensuremath{\subseteq} (0,1), both the relative-density reaping number and the permutation density-disruption number equal their respective values for the singleton target 1/2. Permutations may change an existing density to an oscillating one. The dual permutation cardinals and restrictions on output densities are separate questions.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/InteriorCardinals.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/InteriorCardinals.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/interior-density/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} David Valderrama. Splitting Families, Reaping Families, and Families of Permutations Associated with Asymptotic Density. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2506.21059}{arXiv:2506.21059}.
+\bibitem{ref2} Christina Brech, Jörg Brendle and Márcio Telles. Density cardinals. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2410.21102}{arXiv:2410.21102}.
+\bibitem{ref3} BARNABÁS FARKAS, LUKAS DANIEL KLAUSNER and MARC LISCHKA. More on halfway new cardinal characteristics. \emph{The Journal of Symbolic Logic} 90 (2025), 1324-1339. \href{https://doi.org/10.1017/jsl.2023.62}{doi:\nolinkurl{10.1017/jsl.2023.62}}.
+\end{thebibliography}
 \end{document}

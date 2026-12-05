@@ -2,19 +2,40 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
-\usepackage[margin=.9in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \usepackage[colorlinks=true,urlcolor=blue!60!black]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.5em}
 \setlength{\emergencystretch}{2em}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{November 22, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/72c3dd1616616cf88f017726d71693ce6e3cbcf7/results/set-theory/rainbow-implies-konig/rainbow-implies-konig.pdf}{November 22, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \title{Rainbow Ramsey for triples implies König's lemma without choice}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Rainbow Ramsey for triples implies König's lemma without choice}}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
-Banerjee, Gopaulsingh and Molnár ask whether the global bounded rainbow Ramsey theorem implies König's lemma in ZF or ZFA. Forster and Truss studied the corresponding choice question for ordinary Ramsey colorings. The proof here uses the equality relation of a bounded coloring. \href{https://arxiv.org/abs/2401.02215}{Question 8.3, 2024} · \href{https://doi.org/10.1007/s00153-006-0025-z}{Forster and Truss, 2007}
+\begin{abstract}
+Global rainbow Ramsey at every arity from three upward implies König's lemma in ZF. For pairs with multiplicity at least three, König's lemma is equivalent to countable choice for pairs under the rainbow hypothesis.
+\end{abstract}
+
+\paragraph{Arity and multiplicity.} The higher-arity implication and the pair equivalence have different hypotheses. In the pair case the bound on color multiplicity is part of the Ramsey principle used to recover choice.
+
+Banerjee, Gopaulsingh and Molnár ask whether the global bounded rainbow Ramsey theorem implies König's lemma in ZF or ZFA. Forster and Truss studied the corresponding choice question for ordinary Ramsey colorings. The proof here uses the equality relation of a bounded coloring. Question 8.3, 2024~\cite{ref1} · Forster and Truss, 2007~\cite{ref2}
 
 \textbf{Theorem.} In ZF and in ZFA, for every finite \(m\ge3\) and \(b\ge2\), the global principle \(\mathrm{RRT}^m_b\) implies countable choice for finite sets, hence König's lemma. Here \(\mathrm{RRT}^m_b\) says that on every infinite set, every coloring of its \(m\)-element subsets with at most \(b\) inputs of each color is injective on all the \(m\)-element subsets of some infinite subset. König's lemma concerns arbitrary infinite, locally finite, connected graphs. For \(m=2\) and \(b\ge3\) we also prove that, under the rainbow hypothesis, König's lemma is equivalent to countable choice for pairs. The unconditional implication for pairs remains open in this argument.
 
@@ -69,5 +90,14 @@ Thus for pair colorings with multiplicity at least three the remaining implicati
 
 \textbf{Verification.} The accompanying finite check enumerates the triple matching on three symmetric groups, two elementary abelian groups and two odd cyclic groups. It checks relabeling invariance, disjoint color classes and subgroup collisions. The general finite lemma, the choice argument and the pair reduction are proved above.
 
-\textbf{Scope and priority.} The implication holds simultaneously as a ZF theorem schema for every finite arity from three upward and every finite multiplicity from two upward. The triple construction uses two independent permutation differences. An unordered pair has only a single difference up to inversion, leaving the pair case unresolved. Proposed significance \textbf{69/100} for deriving a standard choice principle from the global rainbow theorem across these arities and reducing the pair case at multiplicities of at least three to choice for pairs. Independent proof and priority review are pending.
+\textbf{Scope and priority.} The implication holds simultaneously as a ZF theorem schema for every finite arity from three upward and every finite multiplicity from two upward. The triple construction uses two independent permutation differences. An unordered pair has only a single difference up to inversion, leaving the pair case unresolved. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} For every arity m $\ge$ 3 and multiplicity b $\ge$ 2, the global bounded rainbow principle in finite-point-support permutation semantics gives countable choice for finite sets and a supported infinite simple ray in every infinite connected locally finite graph. The implication is proved in general finite-support permutation interpretations. A formal derivation from the axioms of arbitrary pure ZF or ZFA models and the manuscript's separate pair-coloring reduction are outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/RainbowKonig.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/RainbowKonig.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/rainbow-implies-konig/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Amitayu Banerjee, Alexa Gopaulsingh and Zalán Molnár. On the Rainbow Ramsey theorem and the Canonical Ramsey Theorem for pairs without AC. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2401.02215}{arXiv:2401.02215}.
+\bibitem{ref2} T. E. Forster and J. K. Truss. Ramsey’s theorem and König’s Lemma. \emph{Archive for Mathematical Logic} 46 (2006), 37-42. \href{https://doi.org/10.1007/s00153-006-0025-z}{doi:\nolinkurl{10.1007/s00153-006-0025-z}}.
+\end{thebibliography}
 \end{document}

@@ -7,12 +7,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Deciding efficient generation for pairs of deterministic context-free languages}}
 \title{Deciding efficient generation for pairs of deterministic context-free languages}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/learning-theory/efficient-generation-context-free-pairs/efficient-generation-context-free-pairs.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 For a pair of deterministic context-free languages with infinite intersection, an unrestricted computable generator can always make zero mistakes. Deciding whether a polynomial-time generator can do this is $\Sigma^0_2$-complete. The same classification holds if one allows randomization and an arbitrary finite uniform bound on the expected number of mistakes. A fixed pair can force linearly many expected mistakes on arbitrarily long compatible prefixes. These statements concern explicit string output.
 \end{abstract}
+
+\paragraph{Source of the question.} Xiaoyu Li, Andi Han, Dai Shi, Jiaojiao Jiang and Junbin Gao (\S{}5.2, hardness for natural classes and efficient closure generation)~\cite{ref1}.
+
+\paragraph{Why the intersection promise matters.} The two languages are deterministic and have infinite intersection. The undecidability result therefore concerns the existence of an efficient generator under a promise that already supplies infinitely many common strings.
 
 \paragraph{Setting.} Two languages over a fixed finite alphabet are given by deterministic pushdown automata. A target presents its strings in any complete enumeration without repetition. After seeing distinct strings $x_1,\ldots,x_j$ the generator writes a string. It makes a mistake if it repeats a presented string or misses the target. The time per round is bounded by a fixed polynomial in $S_j=1+\sum_{i\le j}(1+|x_i|)$. A polynomial and an algorithm may depend on the given pair. We allow internal memory and, for randomized algorithms, independent fair bits. A uniform mistake bound is one finite bound across both targets, all texts and all horizons. If the intersection is infinite, exhaustive search in it always finds an unseen word.
 
@@ -37,5 +57,14 @@ If $W_e$ is infinite, fix any polynomial-time generator. On all sufficiently lat
 
 Using a pulse in every phase also gives a single fixed pair on which the expected lower bound through round $T$ is $(T-O_G(1))/2$ on one of the two extensions. In contrast, for a fixed finite family of regular languages with infinite common intersection there is a polynomial-time zero-mistake algorithm. Its fixed product automaton has an accepting path with a nonempty pumpable loop. Pumping it $j+1$ different numbers of times gives $j+1$ distinct common words of length $O(j+1)$, one of which is fresh.
 
-\paragraph{Scope and priority.} X. Li, A. Han, D. Shi, J. Jiang and J. Gao pose hardness for natural language classes and structural criteria for efficient closure generation in §5.2, \url{https://arxiv.org/abs/2608.05029}. Our theorem gives an unconditional standard running-time obstruction for deterministic context-free languages. Its cause is the length of the next safe output. Their oracle-query model permits arbitrary local computation, so our theorem does not transfer to that cost measure. M. Arenas, P. Barcel\'o, L. Cofr\'e and A. Kozachinskiy use split computation-history checks with a finite intersection for their sample-complexity lower bound, \url{https://proceedings.mlr.press/v306/arenas26a.html}. Here the intersection is always infinite and the distribution of checkpoint lengths encodes finiteness. Independent proof and priority review are pending.
+\paragraph{Scope and priority.} X. Li, A. Han, D. Shi, J. Jiang and J. Gao pose hardness for natural language classes and structural criteria for efficient closure generation in §5.2, \cite{ref1}. Our theorem gives an unconditional standard running-time obstruction for deterministic context-free languages. Its cause is the length of the next safe output. Their oracle-query model permits arbitrary local computation, so our theorem does not transfer to that cost measure. M. Arenas, P. Barcel\'o, L. Cofr\'e and A. Kozachinskiy use split computation-history checks with a finite intersection for their sample-complexity lower bound, \cite{ref2}. Here the intersection is always infinite and the distribution of checkpoint lengths encodes finiteness. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} Two fixed deterministic context-free languages over a four-symbol alphabet have infinite intersection. For every randomized generator with polynomially bounded output length, there is a constant N such that for each horizon T some target and complete repetition-free presentation give at least max(T-N,0)/2 expected mistakes through T. The uniform Sigma-zero-two completeness theorem for the two decision problems and the upper algorithm for finite regular families are outside this theorem.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PushdownGeneration.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PushdownGeneration.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/efficient-generation-context-free-pairs/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Xiaoyu Li, Andi Han, Dai Shi, Jiaojiao Jiang and Junbin Gao. On Computational Hardness of Mistake-Bounded Language Generation: A Random-Oracle Query Separation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2608.05029}{arXiv:2608.05029}.
+\bibitem{ref2} Marcelo Arenas, Pablo Barcelo, Luis Cofré and Alexander Kozachinskiy. Language Generation in the Limit: Complexity Barriers and Implications for Learning. \emph{International Conference on Machine Learning} (2026), 3423--3433. \href{https://proceedings.mlr.press/v306/arenas26a.html}{Proceedings}.
+\end{thebibliography}
 \end{document}

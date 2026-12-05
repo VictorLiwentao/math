@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,11 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Depth tested by the convex hull of the same sample}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/depth-tested-by-sample-hull/depth-tested-by-sample-hull.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
 
-\paragraph{Question.}\href{https://arxiv.org/abs/2610.26108}{Molchanov and Nagy (2026), Figure 6 and Sections 7--8}, use the same data both to form the empirical measure and to choose a convex testing body. They flag the additional analysis required. Their Theorems 2.12 and 4.7 treat separate perturbations of the law and the body. We first combine the two estimates and then study a hull with unbounded limiting radius.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Depth tested by the convex hull of the same sample}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For compact support the empirical depth tested by the sample hull converges uniformly to its population counterpart. For Gaussian data the hull expands without a bounded limit, and the same statistic converges uniformly to ordinary Tukey depth with an explicit rate.
+\end{abstract}
+
+\paragraph{Which depth is the limit.} For compactly supported data the hull has a fixed population target. For Gaussian data its expansion changes the limiting family of tests. The resulting comparison is with ordinary halfspace depth.
+
+\paragraph{Question.}Molchanov and Nagy (2026), Figure 6 and Sections 7--8~\cite{ref1}, use the same data both to form the empirical measure and to choose a convex testing body. They flag the additional analysis required. Their Theorems 2.12 and 4.7 treat separate perturbations of the law and the body. We first combine the two estimates and then study a hull with unbounded limiting radius.
 \begin{theorem}Set $d_K(y;P)=1-\sup_{y\notin K+c}P(K+c)$ for a compact convex body $K$. Put $b_K(t)=\sup_c P(\{z:\operatorname{dist}(z,\partial(K+c))\le t\})$. If $d_H(L,K)\le r$ and the Prokhorov distance between $Q$ and $P$ is less than $s$, then for every $\epsilon>0$,
 \[
  \sup_y |d_L(y;Q)-d_K(y;P)|\le s+b_K(2r+s+\epsilon).
@@ -49,5 +74,11 @@ Let $\Delta_n$ be the maximum of the empirical discrepancies on all Euclidean ba
 Since $\Phi(|y|)-\Phi(T)\le P(|X|>M)$ and the normal density is bounded, this is at most $1-\Phi(|y|)+C\delta+2P(|X|>M)+\Delta_n$. Conversely each closed convex translate excluding $y$ misses a closed halfspace through $y$, by strict separation. Thus $d_{K_n}(y;P_n)$ is at least empirical Tukey depth, which is uniformly at least $1-\Phi(|y|)-\Delta_n$. The radial Gaussian tail estimate at $M$ is $O_d((1+M)^dR^{-4})$, and $\delta=O_d(\log R/R)$. All estimates are simultaneous in $y$. Nonsingular affine maps take translates of the sample hull to translates of the image hull and preserve halfspaces.\end{proof}
 \paragraph{Context.} The original paper studies dilation of a fixed smooth testing body toward halfspace depth. The random Gaussian hull here is polyhedral and depends on the same observations as its translate counts; the inner and outer ball bounds avoid any independence assumption. The displayed rate is an upper bound.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SampleHullUniformConsistency.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} For compact nonempty convex testing bodies, the uniform depth difference is bounded by the Lévy--Prokhorov error plus a boundary-band term determined by the original law. For iid observations of compact support whose convex hull has null boundary under every translation, the empirical depth formed from the same sample and its hull converges almost surely to the population depth uniformly over all queries. The separate Gaussian growing-hull convergence rate remains outside the checked targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/SampleHullUniformConsistency.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SampleHullUniformConsistency.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/depth-tested-by-sample-hull/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Ilya Molchanov and Stanislav Nagy. Depth based on translates of a convex body: geometry, floating bodies, and empirical theory. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.26108}{arXiv:2610.26108}.
+\end{thebibliography}
 \end{document}

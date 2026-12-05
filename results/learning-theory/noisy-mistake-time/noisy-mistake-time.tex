@@ -23,10 +23,31 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Simultaneous noisy mistake and last-mistake bounds for finite language classes}}
 \title{Simultaneous noisy mistake and last-mistake bounds for finite language classes}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Research draft}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/noisy-mistake-time/noisy-mistake-time.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
-Kleinberg, Peale and Reingold ask if the finite-class noisy mistake bound of Lemma 7.1 is compatible with a bounded time of last mistake. There are N infinite languages on a countable domain. At time n+1 the learner must output an element outside the n distinct past demonstrations, before the next distinct demonstration arrives. Write \(E_h(n)\) and \(M_h(n)\) for demonstration and output errors relative to h. \href{https://arxiv.org/abs/2605.10809}{2026 paper, §§7.1 and 8}
+\begin{abstract}
+One generator retains the finite-class noisy mistake bound at every horizon and has a bounded time of last mistake for every unknown finite noise budget.
+\end{abstract}
+
+\paragraph{One generator for all horizons.} A finite bound on the total number of errors does not itself bound when the final error occurs. The theorem controls the last-error time while using the same generator for unknown finite noise budgets.
+
+Kleinberg, Peale and Reingold ask if the finite-class noisy mistake bound of Lemma 7.1 is compatible with a bounded time of last mistake. There are N infinite languages on a countable domain. At time n+1 the learner must output an element outside the n distinct past demonstrations, before the next distinct demonstration arrives. Write \(E_h(n)\) and \(M_h(n)\) for demonstration and output errors relative to h. 2026 paper, §§7.1 and 8~\cite{ref1}
 
 \textbf{Theorem.} For every 0\textless γ≤3/4 one deterministic generator, without receiving the corruption budget, satisfies the source's bound \(M_h(n)\le(1+2\gamma)E_h(n)+(\log_2 N)/\gamma\) at all horizons. Moreover it never again errs against h once n is sufficiently large and \(E_{h}\)(n) stays below a fixed positive fraction of n.~For streams with at most b errors its last mistake has a bound depending only on the fixed class, γ and b, independent of when those errors occur. The bound below need not minimize that time.
 
@@ -42,4 +63,11 @@ Against a particular h, post-switch errors are at most δ times its warm-up erro
 
 \textbf{Status.} The weighted warm-up is the classical algorithm in the source, with constants retained explicitly. The post-switch use of limited capacities supplies the last-mistake guarantee. The countably infinite class tradeoff and the smallest possible last-mistake time are separate. Independent proof and priority review are pending.
 
+\paragraph{Formal verification.} For every nonempty finite family on a countable domain and every 0 < \ensuremath{\gamma} $\le$ 3/4, one deterministic rule outputs fresh points and satisfies M $\le$ (1+2\ensuremath{\gamma})E + log$_2$(N)/\ensuremath{\gamma} at every horizon for every target. From a class-dependent time on, its next output belongs to every target with sufficiently low empirical error. Every bounded corruption budget therefore admits a uniform last-mistake time for that same rule. The sharpest possible last-mistake time and the tradeoff for countably infinite families are separate questions.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/NoisyMistakeTime.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/NoisyMistakeTime.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/noisy-mistake-time/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Jon Kleinberg, Charlotte Peale and Omer Reingold. Mistake-Bounded Language Generation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2605.10809}{arXiv:2605.10809}.
+\end{thebibliography}
 \end{document}

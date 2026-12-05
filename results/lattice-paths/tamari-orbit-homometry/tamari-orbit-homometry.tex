@@ -11,8 +11,34 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \title{Equal-length Tamari orbits with unequal down-degree totals}
 \author{Wentao Li}
-\date{November 20, 2026}
-\begin{document}\maketitle
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/lattice-paths/tamari-orbit-homometry/tamari-orbit-homometry.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two ordinary Tamari orbits of length 22 have down-degree totals 45 and 46. The same obstruction holds in all alternate Tamari lattices for the same boundary.
+\end{abstract}
+
+\paragraph{Source of the question.} Colin Defant and James Lin (Conjecture 10.2) \ensuremath{\cdot} Sen-Peng Eu, Vei-Cheng Hioe and Yi-Lin Lee, 2026 (Conjecture 5.1, homometry assertion)~\cite{ref1,ref2}.
+
+\paragraph{A short test for homomesy.} The two orbit lengths agree, so division by the common length cannot erase the discrepancy between their down-degree totals. The corresponding averages are \(45/22\) and \(46/22\).
+
 For a finite lattice the down-degree of an element is the number of its lower covers. Defant and Lin conjectured that on each $\nu$-Tamari lattice any two rowmotion orbits of equal length have equal total down-degree (homometry). This is weaker than requiring a common average for all orbits.
 \begin{theorem}On the ordinary $\nu$-Tamari lattice for $\nu=EN^3E^3NEN$, two orbits have length 22 and down-degree sums 46 and 45. The same failure holds for every alt increment vector for this path.\end{theorem}
 The border path $\nu$ bounds the partition $\lambda=(5,4,1,1,1)$. First take the distributive lattice of subdiagrams of $\lambda$, recording an ideal by row lengths $u=(u_1,\ldots,u_5)$ from the top. Its down-degree $d(u)$ is the number of distinct positive row lengths, because one last cell can be removed at each such length. The minimal missing cells are $(i,u_i+1)$ for $u_i<\lambda_i$ and $i=1$ or $u_{i-1}>u_i$ (with the inequality $u_i<\lambda_i$ required in all cases). Let $A(u)$ denote that set. Rowmotion generates the ideal below $A(u)$, so
@@ -29,9 +55,20 @@ The following are cyclic lists. Each string represents the five row lengths.
 \end{verbatim}
 Applying the displayed rule gives the next entry, including wrap-around. Each list has 22 distinct entries and they are disjoint. Summing $d(u)$ gives respectively 46 and 45. In the path convention, nesting can reverse the subdiagram order. Duality preserves these totals: it reverses rowmotion up to the natural identification and interchanges up- and down-degree, which have equal orbit sums because the minimal missing cells become the maximal cells of the next ideal.
 
-Theorem 1.1 of \href{https://arxiv.org/abs/2609.12983}{Adenbaum, Barnard, Ceballos, Chenevière, Defant, Hopkins, Müller, Rubey and Striker} gives an orbit-length and down-degree-sum preserving bijection between the distributive nesting lattice and each alt $\nu$-Tamari lattice, including ordinary $\mathrm{Tam}(\nu)$. Thus the witness disproves Defant--Lin's unrestricted conjecture and the homometry assertion of \href{https://arxiv.org/abs/2605.29431}{Eu, Hioe and Lee, Conjecture 5.1}. Their conjecture also includes independence of the increment vector, which the transfer theorem establishes.
+Theorem 1.1 of Adenbaum, Barnard, Ceballos, Chenevière, Defant, Hopkins, Müller, Rubey and Striker~\cite{ref3} gives an orbit-length and down-degree-sum preserving bijection between the distributive nesting lattice and each alt $\nu$-Tamari lattice, including ordinary $\mathrm{Tam}(\nu)$. Thus the witness disproves Defant--Lin's unrestricted conjecture and the homometry assertion of Eu, Hioe and Lee, Conjecture 5.1~\cite{ref2}. Their conjecture also includes independence of the increment vector, which the transfer theorem establishes.
 
 \paragraph{Direct check in the ordinary lattice.} The included program independently builds all 62 paths above $\nu$, computes the ordinary valley rotations and labels each cover $x\lessdot y$ by the minimum of $\{z:z\le y,\ z\not\le x\}$. For a cover this equals the minimum of $\{z:z\vee x=y\}$. Semidistributive rowmotion sends the up-label set at an element to the equal down-label set at its image. The full list of (length, down-degree sum) is $(6,12),(12,25),(22,45),(22,46)$, each once.
 
-\paragraph{Original question.} Colin Defant and James Lin (2022), Conjecture 10.2. \url{https://arxiv.org/abs/2208.10464}.
-\medskip\noindent\textit{Research draft prepared with assistance from OpenAI Codex. Independent review pending.}\end{document}
+\paragraph{Original question.} Colin Defant and James Lin (2022), Conjecture 10.2. \cite{ref1}.
+\medskip\noindent\textit{Research draft prepared with assistance from OpenAI Codex. Independent review pending.}
+
+\paragraph{Formal verification.} On the \ensuremath{\nu}-Tamari lattice with \ensuremath{\nu}=EN$^3$E$^3$NEN, there are two distinct rowmotion orbits of length 22 whose down-degree sums are 45 and 46. The same pair of orbit statistics occurs for all eight permitted alternative increment vectors on this path. The conjecture is refuted; no assertion of smallest possible witness size or classification of other border paths is made.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TamariHomometry.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TamariHomometry.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/tamari-orbit-homometry/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Colin Defant and James Lin. Rowmotion on $m$-Tamari and BiCambrian Lattices. \emph{Preprint} (2022). \href{https://arxiv.org/abs/2208.10464}{arXiv:2208.10464}.
+\bibitem{ref2} Sen-Peng Eu, Vei-Cheng Hioe and Yi-Lin Lee. Rowmotion on hook and two-row alt $\nu$-Tamari lattices. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2605.29431}{arXiv:2605.29431}.
+\bibitem{ref3} Ben Adenbaum, Emily Barnard, Cesar Ceballos, Clément Chenevière, Colin Defant, Sam Hopkins, Matthias Müller, Martin Rubey and Jessica Striker. Invariance of rowmotion for variants of the Tamari lattice. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2609.12983}{arXiv:2609.12983}.
+\end{thebibliography}
+\end{document}

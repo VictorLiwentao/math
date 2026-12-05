@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -13,16 +13,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{An isolated outer sphere for power-confined Riesz equilibrium}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/riesz-isolated-outer-sphere/riesz-isolated-outer-sphere.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={An isolated outer sphere for power-confined Riesz equilibrium}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}
 For a Riesz gas confined by a radial power, the outermost support sphere carries positive mass and is separated from all inner mass whenever $-2<s<d-5$. Combined with the known one-sphere threshold, this proves disconnectedness throughout the subthreshold regime in this range, including the case $s=d-6$ asked about by Chafaï.
 \end{abstract}
+
+\paragraph{What disconnection requires.} Mass on the outermost sphere alone would allow additional support accumulating against it. The separation estimate gives an open annulus free of charge and therefore distinguishes a genuine second component when inner charge is present.
+
 \section*{A separated outer sphere}
-Minimize $I_s(\mu)+2\int V\,d\mu$ on probabilities in $\RR^d$ with $K_s(z)=|z|^{-s}/s$ for $s\ne0$ and $K_0(z)=-\log|z|$, and $V(x)=\gamma |x|^\alpha$, $\gamma>0$, $\alpha>\max(0,-s)$. Djalil Chafaï raised the disconnected-support question for $s=d-6$ in \href{https://coulomb.sciencesconf.org/data/pages/Chafai.pdf}{his 2022 lecture, final open questions}. Robert Womersley and Edward Saff asked about subthreshold supports at UP24 in 2024 (\href{https://arxiv.org/abs/2504.04845}{Question 1.3}), illustrating them with a five-dimensional example.
+Minimize $I_s(\mu)+2\int V\,d\mu$ on probabilities in $\RR^d$ with $K_s(z)=|z|^{-s}/s$ for $s\ne0$ and $K_0(z)=-\log|z|$, and $V(x)=\gamma |x|^\alpha$, $\gamma>0$, $\alpha>\max(0,-s)$. Djalil Chafaï raised the disconnected-support question for $s=d-6$ in his 2022 lecture, final open questions~\cite{ref1}. Robert Womersley and Edward Saff asked about subthreshold supports at UP24 in 2024 (Question 1.3~\cite{ref2}), illustrating them with a five-dimensional example.
 \begin{theorem}
-If $-2<s<d-5$, the largest support radius $R$ is positive and isolated among the support radii. The mass at radius $R$ is a positive multiple of uniform sphere measure. Consequently the support is disconnected whenever the equilibrium is not a single sphere. In particular, this holds for every admissible $\alpha$ below the sharp one-sphere threshold of \href{https://arxiv.org/abs/2405.00120}{Chafaï, Matzke, Saff, Vu and Womersley}.
+If $-2<s<d-5$, the largest support radius $R$ is positive and isolated among the support radii. The mass at radius $R$ is a positive multiple of uniform sphere measure. Consequently the support is disconnected whenever the equilibrium is not a single sphere. In particular, this holds for every admissible $\alpha$ below the sharp one-sphere threshold of Chafaï, Matzke, Saff, Vu and Womersley~\cite{ref3}.
 \end{theorem}
 \begin{proof}
 We use the standard existence, uniqueness, compactness and Euler equilibrium conditions for this confining problem, as in the cited threshold theorem. Rotation invariance makes the unique measure $\mu$ a mixture of uniform sphere measures with a probability $\lambda$ of radii. $R>0$: for $s\ge0$ a point mass has infinite energy, and for $s<0$ a sufficiently small trial sphere has negative objective since $\alpha>-s$. Write $U=K_s*\mu$ and $F(r)=U(r)+\gamma r^\alpha-C$, choosing the Euler constant so $F=0$ at $\lambda$-almost every radius. We will use continuity near $R$ to extend this to every support radius near $R$.
@@ -47,5 +68,13 @@ If distinct support radii accumulated at $R$, repeated Rolle's theorem on a sequ
 \end{proof}
 \paragraph{Interpretation.} The argument proves the gap without specifying the inner measure or the number of inner components. The single-sphere threshold is prior work and enters only to determine when the inner component must exist. The mechanism here is the sign of the surviving exterior spherical-mean coefficients after applying an Euler differential operator.
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/RieszOuterSphere.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} The manuscript's Euler differential operator has nonnegative exterior mode coefficients across the full parameter range, including s=0. From local$C^{k+2}$regularity, contact on the radius support and the displayed differentiated exterior series, the outer support radius is isolated and has strictly positive mass. Derivation of regularity and the differentiated exterior series for the actual spherical Riesz kernel, and derivation of radial contact and compact support from the original Euclidean minimization, remain outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/RieszOuterSphere.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/RieszOuterSphere.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/riesz-isolated-outer-sphere/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Djalil Chafaï, Edward B. Saff and Robert S. Womersley. Riesz energy problems and integral identities: unexpected phenomena for equilibrium measures. \emph{Lecture slides} (2022). \href{https://coulomb.sciencesconf.org/data/pages/Chafai.pdf}{Source}.
+\bibitem{ref2} Maryna Manskova. Open problems UP24. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2504.04845}{arXiv:2504.04845}.
+\bibitem{ref3} Djalil Chafaï, Ryan W. Matzke, Edward B. Saff, Minh Quan H. Vu and Robert S. Womersley. Riesz Energy with a Radial External Field: When is the Equilibrium Support a Sphere? \emph{Potential Analysis} 63 (2024), 705-738. \href{https://arxiv.org/abs/2405.00120}{arXiv:2405.00120}; \href{https://doi.org/10.1007/s11118-024-10186-w}{doi:\nolinkurl{10.1007/s11118-024-10186-w}}.
+\end{thebibliography}
 \end{document}

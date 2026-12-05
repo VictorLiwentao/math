@@ -11,8 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{What the Shannon Rogers-Shephard deficit controls}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
-\begin{document}\maketitle
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/rogers-shephard-deficit-topology/rogers-shephard-deficit-topology.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={What the Shannon Rogers-Shephard deficit controls}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At fixed dimension a small deficit forces total-variation closeness to an exponential product and local uniform closeness of its potential inside the cone. Both relative-entropy distances to every extremizer can nevertheless be infinite.
+\end{abstract}
+
+\paragraph{Source of the question.} Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (Section VIII-C, stability)~\cite{ref1}.
+
+\paragraph{Strength of the topology.} Small deficit controls probability mass and the potential on compact subsets of the interior. Relative entropy can still be infinite, since it is sensitive to support or tail behavior beyond those comparisons.
+
 \paragraph{Question.} Han, Zhan, Zhou and Zhu ask which deviations from an affine potential and a simplicial support can be controlled by the Shannon deficit in fixed dimension. We give a qualitative modulus and show that two often stronger metrics can both be infinite at arbitrarily small deficit.
 \begin{theorem}
 Fix $d$ and $a,b>0$ with $a+b=1$. Write $\Delta(f)=h(X)-h(aX-bX')$ for a log-concave density $f$ and an independent copy $X'$. Normalize to mean zero and identity covariance. Put $Q=(-1,\infty)^d$, let $g(x)=\exp(-\sum_i(x_i+1))\mathbf1_Q(x)$, and let $V=-\log f$ use the upper semicontinuous representative of $f$. Given compact $K\subset Q$, there is a modulus tending to zero with $\Delta$ such that, for sufficiently small $\Delta$, some rotation or reflection $U\in O(d)$ satisfies
@@ -32,8 +60,15 @@ On the line consider the normalized density proportional to $e^{-V_j(x)}$, where
 Each potential is convex and finite everywhere. Its exponential converges almost everywhere to $e^{-x}\mathbf1_{x>0}$, and is dominated by $e^{-x-((-x)_+)^2}$ for $j\ge1$. Thus normalization constants and all fixed moments converge. Take $d$ independent copies, then subtract their means and whiten. The resulting isotropic densities converge weakly to $g$, so $\Delta\to0$ by the continuity already proved. Every invertible affine transformation still has full support, which has infinite Hausdorff distance from any translated proper full-dimensional simplicial cone.
 If $q$ is any nondegenerate affine exponential product, the full support of $f_j$ implies $D(f_j\|q)=\infty$. Conversely on an interior solid subcone of its translated support $q(x)\ge c e^{-C|x|}$. For each fixed $j$ one has $-\log f_j(x)\ge \exp(c_j|x|^2)$ for all sufficiently large $|x|$: at least one original product coordinate has magnitude proportional to $|x|$ and its potential has this growth; the other potentials are bounded below. Therefore $\int q(-\log f_j)=\infty$ and $D(q\|f_j)=\infty$. Both conclusions hold however the candidate extremizer is chosen.
 \paragraph{Sources.}
-\href{https://arxiv.org/abs/2610.15716}{B.-X. Han, G. Zhan, C. Zhou and Z.-N. Zhu (2026), Section VIII-C and Theorems 4 and 6};
-\href{https://arxiv.org/abs/0908.4400}{M. Cule and R. Samworth, convergence properties of log-concave densities};
-\href{https://doi.org/10.1002/rsa.20135}{L. Lov\'asz and S. Vempala, the geometry of log-concave functions} (the theorem here only uses fixed-dimensional estimates).
-\paragraph{Status.} Research draft. Independent proof review, priority confirmation and Lean verification are pending.
+B.-X. Han, G. Zhan, C. Zhou and Z.-N. Zhu (2026), Section VIII-C and Theorems 4 and 6~\cite{ref1};
+M. Cule and R. Samworth, convergence properties of log-concave densities~\cite{ref2};
+L. Lov\'asz and S. Vempala, the geometry of log-concave functions~\cite{ref3} (the theorem here only uses fixed-dimensional estimates).
+
+\paragraph{Verification.} This edition gives a written proof. No Lean formalization accompanies it.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu. Sharp Rogers--Shephard Inequalities for R\'enyi Entropy. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.15716}{arXiv:2610.15716}.
+\bibitem{ref2} Madeleine Cule and Richard Samworth. Theoretical properties of the log-concave maximum likelihood estimator of a multidimensional density. \emph{Preprint} (2009). \href{https://arxiv.org/abs/0908.4400}{arXiv:0908.4400}.
+\bibitem{ref3} László Lovász and Santosh Vempala. The geometry of logconcave functions and sampling algorithms. \emph{Random Structures \& Algorithms} 30 (2006), 307-358. \href{https://doi.org/10.1002/rsa.20135}{doi:\nolinkurl{10.1002/rsa.20135}}.
+\end{thebibliography}
 \end{document}

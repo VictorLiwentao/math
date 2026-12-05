@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Hajnal's product theorem without the ultrafilter lemma}}
 \newtheorem{theorem}{Theorem}
@@ -13,12 +13,30 @@
 \newcommand{\Fix}{\mathrm{Fix}}
 \title{Hajnal's product theorem without the ultrafilter lemma}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/bd855e7481773177088369defcfaf5d8db49c6e7/results/set-theory/hajnal-products-without-choice/hajnal-products-without-choice.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Banerjee and Gyenis asked whether the finite-chromatic versus infinite-chromatic graph product theorem implies the ultrafilter lemma for any finite first chromatic number greater than three. In the basic Fraenkel model the product theorem holds simultaneously for all finite chromatic numbers, although even choice for pairs fails. The proof descends a product coloring to the product of two orbit graphs by placing supports independently. In the other direction, a model of pure ZF with dependent choice has graphs of chromatic numbers $k$ and $\aleph_0$ whose categorical product is bipartite, simultaneously for every $k\ge3$. Indeed both factors can have chromatic number $\aleph_0$. The failure survives dependent choice up to any prescribed ordinal bound.
 \end{abstract}
+
+\paragraph{Two distinct choice questions.} The finite-color assertion quantifies over a fixed finite palette at a time. The countably chromatic example requires a separate consistency argument and concerns a different product assertion.
 
 \section{The two consistency results}
 The categorical product $G\times H$ has vertex set $V(G)\times V(H)$ and an edge exactly when both coordinate pairs are edges. The chromatic number, when it exists, is the least palette cardinality under injections. For finite $k$, let $P_k$ assert
@@ -84,6 +102,10 @@ with $K_m$ on the indicated ordinal. Projection gives an $m$-coloring. If some n
 Use the model of Lemma~\ref{matrix}, including ordinary $\DC$. The product $G(\mathcal A,m)\times G(\mathcal B,n)$ maps to the two-colored matching product by forgetting the ordinal coordinates. It contains an edge. Hence it has chromatic number exactly two, as claimed in Theorem~\ref{main}.
 
 Finally $\AC_2$ implies $P_3$ in ZF: an odd-cycle-free graph can be two-colored by selecting one of the two bipartitions on each nontrivial connected component and assigning a fixed color at isolates. Each factor of chromatic number greater than two therefore contains a finite odd cycle. Traversing each odd cycle sufficiently many times gives closed walks of a common odd length (take the product of their lengths). Together these give an odd closed walk in the product, ruling out a two-coloring. Thus the specific alternative in \cite[Question 6.2]{b} asking for $\AC_2$ with failure of $P_3$ is impossible. Part 1 separates the reverse implication in ZFA.
+
+\paragraph{Formal verification.} On the basic finite-support atoms, a product with an internally infinitely chromatic graph has the same finite colorability spectrum as its first factor, although a supported proper filter has no internally supported ultrafilter extension. For arbitrary graphs, choice for pairs implies the three-color product assertion. The metamathematical passage from nominal actions to a material model of ZFA, the long-dependent-choice variants and the pure-ZF negative consistency theorem are outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/HajnalSeparation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/HajnalSeparation.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/hajnal-products-without-choice/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{bg} A. Banerjee and Z. Gyenis, \emph{Chromatic number of the product of graphs, graph homomorphisms, antichains and cofinal subsets of posets without AC}, Comment. Math. Univ. Carolin. 62 (2021), 361--382. \href{https://doi.org/10.14712/1213-7243.2021.028}{Article}.

@@ -12,14 +12,34 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={An unattained zero training loss for a scalar deep ReLU network}}
 \title{An unattained zero training loss for a scalar deep ReLU network}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 21, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/finite-data-relu-nonattainment/finite-data-relu-nonattainment.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 A scalar network with hidden widths one and two has squared-loss infimum zero on 30 rational examples. No weights interpolate the examples.
 \end{abstract}
+
+\paragraph{Source of the question.} Eloi Martinet and Leon Bungert (Section 5, finite-data question and equation (10))~\cite{ref1}.
+
+\paragraph{Infimum and interpolation.} The example requires both a sequence of networks whose losses tend to zero and an obstruction to any exact interpolant. Either assertion alone would be compatible with attainment of a minimum.
+
 \section*{Question}
-Martinet and Bungert ask in Section~5 whether learning problems on finite data always have solutions in a fixed shallow or deep scalar ReLU architecture. Take the ordinary fully connected, biased architecture of their equation~(10), two inputs, two hidden layers of widths one and two, and one affine output. We use unregularized squared error.
+Martinet and Bungert~\cite{ref1} ask in Section~5 whether learning problems on finite data always have solutions in a fixed shallow or deep scalar ReLU architecture. Take the ordinary fully connected, biased architecture of their equation~(10), two inputs, two hidden layers of widths one and two, and one affine output. We use unregularized squared error.
 
 \paragraph{Theorem.} On the following 30 distinct rational inputs this network has training-loss infimum zero and no minimizing weights. Let
 \[
@@ -41,14 +61,18 @@ If $b=0$, the five labels at $x=0$ would have to agree. Suppose $b\ne0$. On each
 
 \paragraph{Mechanism.} The varying projection $x+ey$ resolves differences in the second coordinate on the first column. The slope $1/e$ retains those differences while the projection tends to one common value on that column. On the other columns only the first coordinate survives. The finite collection of constant output levels forces the contradiction for a fixed projection.
 
-\paragraph{Earlier results and scope.} Lim, Micha\l ek and Qi previously gave a finite-data ReLU example with vector output. Le, Riccietti and Gribonval proved attainment on any finite set for a one-hidden-layer scalar ReLU network, including with fixed sparsity. Martinet and Bungert proved nonclosedness for scalar networks with two hidden layers on a continuous domain and separately raised the finite-data question. The theorem supplies a fully connected, scalar-output, finite-data counterexample. Its obstruction concerns fixed widths.
+\paragraph{Earlier results and scope.} Lim, Micha\l ek and Qi~\cite{ref2} previously gave a finite-data ReLU example with vector output. Le, Riccietti and Gribonval~\cite{ref3} proved attainment on any finite set for a one-hidden-layer scalar ReLU network, including with fixed sparsity. Martinet and Bungert proved nonclosedness for scalar networks with two hidden layers on a continuous domain and separately raised the finite-data question. The theorem supplies a fully connected, scalar-output, finite-data counterexample. Its obstruction concerns fixed widths.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2611.09887}{Eloi Martinet and Leon Bungert (2026), Section 5, finite-data question and equation (10)}.
-\item \href{https://doi.org/10.1007/s00365-021-09545-2}{Lim, Micha\l{}ek and Qi, Best k-Layer Neural Network Approximations}.
-\item \href{https://arxiv.org/abs/2306.02666}{Le, Riccietti and Gribonval, scalar one-hidden-layer result (2023)}.
-\item \href{https://arxiv.org/abs/2610.31264}{Kassing, continuous-target nonattainment (2026)}.
-\end{itemize}
-{\small Research draft. Independent verification of the proof and its priority is pending.}
+Kassing treats nonattainment for a continuous target~\cite{ref4}.
+
+\paragraph{Formal verification.} On the explicit six-by-five rational grid, every biased fully connected scalar network of widths 2 $\to$ 1 $\to$ 2 $\to$ 1 has positive squared loss, while the infimum over all real weights and biases is zero. The finite-data question for this architecture is settled by the example.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/FiniteDataRelu.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/FiniteDataRelu.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/finite-data-relu-nonattainment/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{4}
+\bibitem{ref1} Eloi Martinet and Leon Bungert. On the (non-)closedness of the set of ReLU networks. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.09887}{arXiv:2611.09887}.
+\bibitem{ref2} Lek-Heng Lim, Mateusz Michałek and Yang Qi. Best k-Layer Neural Network Approximations. \emph{Constructive Approximation} 55 (2022), 583-604. \href{https://doi.org/10.1007/s00365-021-09545-2}{doi:\nolinkurl{10.1007/s00365-021-09545-2}}.
+\bibitem{ref3} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. Does a sparse ReLU network training problem always admit an optimum? \emph{Preprint} (2023). \href{https://arxiv.org/abs/2306.02666}{arXiv:2306.02666}.
+\bibitem{ref4} Sebastian Kassing. Deep ReLU Networks Can Fail the Best Approximation Property for Continuous Target Functions. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.31264}{arXiv:2610.31264}.
+\end{thebibliography}
 \end{document}

@@ -1,10 +1,33 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}\title{Which polygonal numbers admit twisted Graham partitions?}\author{Wentao Li}\date{Research draft, November 2026}
+\newtheorem{theorem}{Theorem}\title{Which polygonal numbers admit twisted Graham partitions?}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/85062cae3158b053acc7b7dd46acefbc69d9a4df/results/number-theory/twisted-polygonal-partitions/twisted-polygonal-partitions.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Which polygonal numbers admit twisted Graham partitions?}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
 \begin{abstract}For every odd prime $p$ and every polygon size $m\ge3$, we classify the sufficiently large integers admitting a Legendre-twisted $m$-gonal Graham partition. They form the single progression $1\pmod d$ for an explicit $d\in\{1,3,5,7,9\}$. This disproves the unrestricted eventual existence suggested by Kim, Kim, Lee, Lee, Park and Park and gives an effective constructive replacement.
 \end{abstract}
+
+\paragraph{What effective sufficiency adds.} A congruence condition first excludes impossible weights. To characterize the eventual feasible set one must also construct partitions beyond a threshold on every admitted residue class.
+
 Write $P(k)=k+(m-2)\binom k2$ and let $\chi$ denote the Legendre symbol modulo $p$, including $\chi(k)=0$ at multiples of $p$. In the authors' convention repeated indices are allowed. A multiset has weight $\sum P(k)$ and signed reciprocal sum $\sum \chi(k)/k$. An admissible partition has signed reciprocal sum one. The original paper proves positive results for $m=3,4,5$ under its stated prime restrictions and suggests eventual unrestricted existence for $m\ge6$ \cite[Section 4]{k}.
 \begin{theorem}Define $d$ by the following disjoint rules.
 \[
@@ -34,6 +57,12 @@ For $d>1$, the identities just obtained give $A(k)\equiv\chi(k)\pmod d$ for ever
 
 For sufficiency divide $S$ by $d$ to obtain a set of coprime positive integers. Let $e=P(p)/d$ and $B=\max S/d$. In the directed residue graph modulo $e$ with the normalized weights as increments, each residue is reachable from 0: a submonoid of a finite group is a subgroup and the gcd of the generators is one. A shortest path in number of edges visits no residue twice and has at most $e-1$ edges. Its weight is at most $(e-1)B$. Append copies of the generator $e$ to reach any larger target in that residue. Every weight $n=1\pmod d$ with $(n-1)/d\ge(e-1)B$ is therefore admissible. Since $P(k)\le m k^2$ and $k\le2p$ in the construction, $e\le mp^2/d$ and $B\le16mp^3/d$. This gives the stated bound. The same paths construct a partition, using binary multiplicities for repeated blocks if desired. For fixed $m,p$, after the finite residue computation this takes polynomial time in $\log n$ with compressed output.
 
-The finite script checks the block gcd and congruences independently over a range of primes and polygons. The proof treats all parameters. The elementary block method has precedents in the original paper. The uniform classification and bound address its final question. A search found no earlier classification. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/TwistedGrahamClassification.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+The finite script checks the block gcd and congruences independently over a range of primes and polygons. The proof treats all parameters. The elementary block method has precedents in the original paper. The uniform classification and bound address its final question. A search found no earlier classification. Independent mathematical review and priority confirmation are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.
-\begin{thebibliography}{1}\bibitem{k} B. Kim, J.~Y. Kim, C.~G. Lee, S.~J. Lee, P.-S. Park and Y.~K. Park. \href{https://doi.org/10.1515/math-2023-0134}{On Graham partitions twisted by the Legendre symbol}. Open Math. 21 (2023), article 20230134.\end{thebibliography}\end{document}
+
+\paragraph{Formal verification.} For every odd prime p and polygon size m$\ge$3, all admissible weights are 1 modulo the manuscript's explicit modulus in$\{1,3,5,7,9\}$. Every weight in that progression at least 1+16m$^2$p\ensuremath{{}^5} is admissible. The earlier prime-three package supplies the standalone thirteen-gonal counterexample. The informal runtime comment about constructing binary multiplicities is not a separate complexity theorem here.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/TwistedGrahamClassification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/TwistedGrahamClassification.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/twisted-polygonal-partitions-classification/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}\bibitem{k} B. Kim, J.~Y. Kim, C.~G. Lee, S.~J. Lee, P.-S. Park and Y.~K. Park. \href{https://doi.org/10.1515/math-2023-0134}{On Graham partitions twisted by the Legendre symbol}. Open Math. 21 (2023), article 20230134.\end{thebibliography}
+\end{document}

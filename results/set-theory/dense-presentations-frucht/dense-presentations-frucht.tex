@@ -1,18 +1,38 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=1.02in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
 \setlength{\emergencystretch}{2em}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Dense presentations of the basic Fraenkel model}}
 \title{Dense presentations of the basic Fraenkel model}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/set-theory/dense-presentations-frucht/dense-presentations-frucht.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 The finite-support permutation model of Fraenkel has a presentation by a group containing no nonidentity internal permutations. Since Frucht's theorem fails there, this refutes Pinsky's proposed converse to his internal-automorphism obstruction. The converse holds for pointwise-closed permutation groups with the finite-support filter.
 \end{abstract}
+
+\paragraph{Source of the question.} Brian Pinsky (\S{}5, Conjecture 13 in the arXiv version)~\cite{ref1}.
+
+\paragraph{Two meanings of symmetry.} The symmetries belonging to the permutation model need not exhaust the permutations used to present it. This distinction is needed both for the failure of the proposed converse and for the positive result with closed groups.
 
 \paragraph{Question.} Start in a choice ground of set theory with atoms. A permutation group $G$ of the atom set $A$ acts on sets by recursion. For the finite-support filter let $M(G)$ consist of the hereditarily symmetric sets: a set has a finite support $E\subseteq A$ if all permutations in the pointwise stabilizer $G_{(E)}$ fix it. In Pinsky's terminology an internal permutation is a member of $G$ whose graph belongs to the model. His Conjecture~13 (arXiv version) says that whenever Frucht's theorem fails in a permutation model, every subgroup in the defining filter contains a nontrivial internal permutation. The filter is allowed to be more general in his question.
 
@@ -28,5 +48,13 @@ Here are details of converting this internally rigid structure into the rigid gr
 
 For clarity a rigid simple graph encoding needs to prevent automorphisms of its own marker gadgets. Make an element node for each element, a node per true relation tuple, and one incidence node per argument position joined to its tuple and its element. Use distinct colours for the roles, relation names and positions. Add a uniquely coloured universal anchor and subdivide each skeleton edge once, giving subdivisions their own colour. At each skeleton vertex attach two odd cycles sharing just this vertex, one of length three and one of length $5+2i$ for colour $i$. In each cycle append a leaf to one specified neighbour of the attachment. The initial subdivided skeleton is bipartite. Its vertices are recovered as the intersections of pairs of odd cycles, and their colours by the longer cycle lengths. Each cycle with its attachment and marked neighbour fixed has only the identity automorphism. Thus restriction and extension give exactly the automorphisms of the original structure. All steps use tagged tuples, finite indices and the previously supplied listing. Point the graph at its anchor. The graphs constructed for atoms are internally rigid and pairwise nonisomorphic, as a single internally defined indexed family. Pinsky's atom-labelling theorem now gives Frucht's theorem in $M(G)$. Together with his obstruction this proves the conjectured criterion for closed finite-support presentations.
 
-\paragraph{Source and priority.} B. Pinsky, \emph{Frucht's theorem without choice}, §5, Conjecture~13, \url{https://arxiv.org/abs/2305.11382v1}. The failure of Frucht's theorem in the basic Fraenkel model and the sufficient condition using graph labels are his results. Our counterexample changes the presenting group and identifies why closedness restores the converse. Independent proof and priority review are pending.
+\paragraph{Source and priority.} B. Pinsky, \emph{Frucht's theorem without choice}, §5, Conjecture~13, \cite{ref1}. The failure of Frucht's theorem in the basic Fraenkel model and the sufficient condition using graph labels are his results. Our counterexample changes the presenting group and identifies why closedness restores the converse. Independent proof and priority review are pending.
+
+\paragraph{Formal verification.} The countably generated free group has a dense faithful action on countably many atoms whose presenting group has no nonidentity internal permutations. Frucht fails for this presentation: the internal group of functions from the atoms to the symmetric group on three letters cannot be the full internal automorphism group of a simple graph. The presentation yields exactly the basic Fraenkel hereditarily symmetric objects. The ancillary criterion for closed presentations is separate. The Lean model uses explicit finite-support group actions and hereditarily symmetric objects in an extensional hierarchy with atoms, rather than a proof of all the axioms of ZFA.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/DenseFrucht.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/DenseFrucht.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/dense-presentations-frucht/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Brian Pinsky. Frucht's Theorem without Choice. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2305.11382v1}{arXiv:2305.11382v1}.
+\end{thebibliography}
 \end{document}

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,9 +11,37 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Conditional curvature tests for iterated marginals}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/iterated-marginal-hessian/iterated-marginal-hessian.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Conditional curvature tests for iterated marginals}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact quadratic variational test for the Hessian of a log-marginal composes in every hidden-block order. If curvature is required after all tilts and inverse temperatures, the pointwise Schur condition is also necessary.
+\end{abstract}
+
+\paragraph{Source of the question.} Shuya Yu (Section 5.2, questions after Theorem 5.2.2)~\cite{ref1}.
+
+\paragraph{Why elimination order matters.} A blockwise lower bound can deteriorate when applied repeatedly. Using the exact Hessian variational identity makes the successive eliminations compatible across the different orders.
+
 \paragraph{Question.} Yu asks for a necessary and sufficient conditional criterion for a lower Hessian bound after marginalization and a calculus for repeated marginalization (Section 5.2, following Theorem 5.2.2). The pointwise Schur complement is sufficient; it can miss the true curvature by an arbitrarily large amount.
 \begin{theorem}
 Write $F(x)=-\log\int e^{-U(x,y)}dy$ and $\EE_x$ for the conditional average at $x$. Suppose $U$ is smooth, its full Hessian bounded locally in $x$ uniformly in the hidden coordinates, and its hidden Hessian uniformly positive locally in $x$. For a fixed visible vector $v$,
@@ -41,8 +69,17 @@ The first remains above $3/2$, while the second is unbounded below.
 \paragraph{A converse for all tilts.}
 If a matrix $H_0$ bounds the visible Hessian below after \emph{every} hidden linear tilt and every inverse temperature $\beta\ge1$, with potentials $-\beta^{-1}\log\int e^{-\beta(U-\ell\cdot y)}dy$, then $U_{xx}-U_{xy}U_{yy}^{-1}U_{yx}\succeq H_0$ pointwise. Indeed taking $\beta\to\infty$ by Laplace's principle preserves convexity after subtracting $x^TH_0x/2$ and yields the minimum of $U-\ell\cdot y$. At any $(x_0,y_0)$ choose $\ell=U_y(x_0,y_0)$. Strong hidden convexity and implicit differentiation give the Hessian of this minimum at $x_0$ as the displayed Schur complement. Conversely the Schur bound means $U-x^TH_0x/2$ is jointly convex, so every tilted marginal has the desired bound by Pr\'ekopa. This last equivalence is local on convex visible domains with the stated regularity.
 \paragraph{Sources.}
-\href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{S. Yu (2026), Section 5.2, pp.\ 77--78};
-\href{https://arxiv.org/abs/1106.0709}{E. Carlen, D. Cordero-Erausquin and E. Lieb, asymmetric covariance estimates};
-\href{https://arxiv.org/abs/2610.34289}{\emph{Remarks on the Brascamp--Lieb inequality}, second-variation formulas}. The diffusion identity and the classical local approach to Pr\'ekopa are prior work. The theorem assembles them into conditional block tests and a converse under tilts. It does not propose a finite-dimensional curvature-dimension theory for diffusion semigroups.
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MarginalSchurExample.lean}{Lean proof of a supporting result}. Independent mathematical review and priority confirmation are pending.
+S. Yu (2026), Section 5.2, pp.\ 77--78~\cite{ref1};
+E. Carlen, D. Cordero-Erausquin and E. Lieb, asymmetric covariance estimates~\cite{ref2};
+\emph{Remarks on the Brascamp--Lieb inequality}, second-variation formulas~\cite{ref3}. The diffusion identity and the classical local approach to Pr\'ekopa are prior work. The theorem assembles them into conditional block tests and a converse under tilts. It does not propose a finite-dimensional curvature-dimension theory for diffusion semigroups.
+
+\paragraph{Formal verification.} For the smooth two-variable potential y$^2$/2+x sin(ky)+x$^2$ the true marginal Hessian at zero stays above 3/2 while the averaged pointwise Schur complement falls below any prescribed bound. Both exact formulas and the uniform hidden Hessian bound are proved. The general multiblock variational identity, its operator-core argument, and the all-temperature/all-tilt converse are outside these targets.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/MarginalSchurExample.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/MarginalSchurExample.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/iterated-marginal-hessian/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Shuya Yu. Volume, entropy, and concentration in convex geometry and high-dimensional probability. \emph{Ph.D. dissertation, University of Delaware} (2026). \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Dissertation}.
+\bibitem{ref2} Eric A. Carlen, Dario Cordero-Erausquin and Elliott H. Lieb. Asymmetric Covariance Estimates of Brascamp-Lieb Type and Related Inequalities for Log-concave Measures. \emph{Preprint} (2011). \href{https://arxiv.org/abs/1106.0709}{arXiv:1106.0709}.
+\bibitem{ref3} Dario Cordero-Erausquin, Galyna V. Livshyts and Liran Rotem. Remarks on the Brascamp--Lieb inequality. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2610.34289}{arXiv:2610.34289}.
+\end{thebibliography}
 \end{document}

@@ -11,12 +11,30 @@
 \newcommand{\Prob}{\mathbb P}
 \title{Which languages can a private learner identify in the limit?}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/9d124d48bd1dcd7f3e237a737819f3ccb465ab8c/results/learning-theory/private-language-identification/private-language-identification.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 For a countable family of infinite languages, pure differentially private identification from every repetition-free enumeration is possible exactly when distinct languages have finite intersection. This closes the gap between the adversarial identification bounds of Mehrotra, Velegkas, Yu and Zhou (COLT 2026). With lists of size $k$, the criterion is finite intersection of every $k+1$ distinct languages. The same theorems hold under a finite uniform R\'enyi privacy bound of any order greater than one. With unrestricted repetitions the corresponding intersections must be empty. When every word repeats infinitely, fixed positive additive privacy slack recovers the classical list identification criterion. The lower bound preserves a closed event of the output transcript while inserting arbitrarily late evidence for a target. If $d$ is the largest number of jointly overlapping languages, the optimal worst-case success probability is $\min(1,k/d)$, with value zero for unbounded $d$.
 \end{abstract}
+
+\paragraph{The enumeration convention.} The presentation contains no repetitions. Finite pairwise intersections then bound how long two different languages can support the same distinct observations, while an infinite common part supports the privacy obstruction.
 
 \section{Model and classification}
 Let $U$ be countable and let $\mathcal L=(L_i)$ be a finite or countable family of distinct infinite subsets of $U$. An enumeration has range exactly its target language. At time $t$ a causal randomized learner outputs a list of at most $k$ indices using the first $t$ inputs. Success for target $i$ means that for some finite $T$ every list from time $T$ onward contains $i$. We require probability one for every fixed valid enumeration. For $k=1$ this is Gold's eventual identification criterion \cite{gold}. The list criterion follows Charikar, Pabbaraju and Tewari \cite[Def.~5]{cpt}.
@@ -102,6 +120,10 @@ In the nonprivate model Charikar et al.\ proved that list identification of widt
 
 \paragraph{Priority and scope.}
 The single-index upper bound on repetition-free texts and the lower bound under finite one-sided difference are due to Mehrotra et al.\ \cite{mv}. Their proof of Theorem C.5 explicitly uses distinct inputs, and their discussion also covers bounded multiplicities. We distinguish the unrestricted presentation convention because an infinitely repeated common word changes the answer. The statistical privacy problem of Li et al.\ \cite{stat} concerns sampled data. Wang and Ye \cite{uniform} study private uniform generation. Our results concern adversarial enumeration and identification of the language itself.
+
+\paragraph{Formal verification.} When s languages share an infinite subset, the optimal worst-case success probability for private identification with k slots is k/s. With unrestricted repetitions, a single shared word suffices. A private learner attains the bound. This is the finite common-intersection minimax theorem. The paper also treats countable families and classifies almost-sure identification.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PrivateIdentification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PrivateIdentification.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/private-language-identification/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{gold} E. M. Gold, \emph{Language identification in the limit}, Information and Control 10 (1967), 447--474. \href{https://doi.org/10.1016/S0019-9958(67)91165-5}{Article}.

@@ -12,13 +12,33 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Stable graph refinement without a homomorphism-count characterization}}
 \title{Stable graph refinement without a homomorphism-count characterization}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/stable-refinement-counts/stable-refinement-counts.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 A local update that caps neighbor counts has no such characterization, even on connected graphs. A second counterexample retains all neighbor multiplicities after local triangle initialization.
 \end{abstract}
-Zhang, Gai, Du, Ye, He and Wang conjecture that stable color refinement as a general message-passing principle suffices for graph distinguishability to be expressible by ordinary graph homomorphism counts (Appendices B and F.1). For finite simple unlabeled graphs write $h_F(G)=|\operatorname{Hom}(F,G)|$. A representing family $\mathcal F$ must have $G\equiv H$ under the architecture if and only if $h_F(G)=h_F(H)$ for every $F\in\mathcal F$. In particular, every member must individually be invariant under the architecture's equivalence.
+
+\paragraph{Source of the question.} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendices B and F.1)~\cite{ref1}.
+
+\paragraph{What a count characterization would force.} An update that discards multiplicities can identify neighborhoods with genuinely different counts. The second construction shows how the initialization itself can cause an obstruction even if later updates preserve every multiplicity.
+
+Zhang, Gai, Du, Ye, He and Wang~\cite{ref1} conjecture that stable color refinement as a general message-passing principle suffices for graph distinguishability to be expressible by ordinary graph homomorphism counts (Appendices B and F.1). For finite simple unlabeled graphs write $h_F(G)=|\operatorname{Hom}(F,G)|$. A representing family $\mathcal F$ must have $G\equiv H$ under the architecture if and only if $h_F(G)=h_F(H)$ for every $F\in\mathcal F$. In particular, every member must individually be invariant under the architecture's equivalence.
 
 \paragraph{Theorem.} For every fixed cap $c\ge2$, the following local stable refinement admits no such family, even on connected input graphs. Initially give every vertex the same color. Update injectively from its previous color and the counts of neighbors of each previous color, with each count truncated at $c$. Read out the histogram of stable colors. Equivalently, compare the two graphs by refinement on their disjoint union. Refinement only splits classes and stabilizes on every finite graph. A cap is a local message-passing operation: sum one indicator per neighbor and apply $u\mapsto u-(u-c)_+$.
 
@@ -28,11 +48,15 @@ Zhang, Gai, Du, Ye, He and Wang conjecture that stable color refinement as a gen
 
 Furthermore $h_F(G[K_m])$ is a polynomial in $m$. Sum over assignments of the vertices of $F$ to fibers such that every edge maps within one fiber or across adjacent fibers. The number of lifts of each assignment is the product of the chromatic polynomials of the induced subgraphs within its fibers, evaluated at $m$. At $m=1$ this recovers $h_F(G)$. The two polynomials therefore differ for some integer $m\ge3$, excluding $F$. Finally $C_6$ and two disjoint triangles have the same forest counts (both are 2-regular on six vertices) and different triangle bits. Even the full family of invariant counts fails to recover this refinement. The first construction uses only ordinary neighbor messages and already proves the stated counterexample.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/ec702dd6e83b2113a43614685a7e2ac6-Abstract-Conference.html}{Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (2024), Appendices B and F.1}.
-\item \href{https://arxiv.org/abs/2304.07011}{Daniel Neuen, Homomorphism-Distinguishing Closedness for Graphs of Bounded Tree-Width}.
-\item \href{https://arxiv.org/abs/2404.15421}{Jesse Comer, related homomorphism profiles for modal languages}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+Neuen studies homomorphism-distinguishing closedness for bounded treewidth~\cite{ref2}. Comer develops related homomorphism descriptions for modal languages~\cite{ref3}.
+
+\paragraph{Formal verification.} For every cap of at least two, no family of ordinary homomorphism counts determines exactly the graphs identified by neighbor-color refinement with truncated counts. This holds even if every comparison is restricted to two connected finite simple graphs on the same vertex set. The separate strengthening that uses triangle initialization and then retains every neighbor multiplicity is outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/CappedRefinement.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/CappedRefinement.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/stable-refinement-counts/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang. Beyond Weisfeiler-Lehman: A Quantitative Framework for GNN Expressiveness. \emph{International Conference on Learning Representations} (2024), 53674--53746. \href{https://proceedings.iclr.cc/paper_files/paper/2024/hash/ec702dd6e83b2113a43614685a7e2ac6-Abstract-Conference.html}{Proceedings}.
+\bibitem{ref2} Daniel Neuen. Homomorphism-Distinguishing Closedness for Graphs of Bounded Tree-Width. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2304.07011}{arXiv:2304.07011}.
+\bibitem{ref3} Jesse Comer. Lov\'asz Theorems for Modal Languages. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2404.15421}{arXiv:2404.15421}.
+\end{thebibliography}
 \end{document}

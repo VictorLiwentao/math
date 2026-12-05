@@ -11,11 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Generalization bounds for balls on manifolds with near-quadratic charts}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/quadratic-chart-ball-generalization/quadratic-chart-ball-generalization.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
 
-\paragraph{Conjecture.} \href{https://arxiv.org/abs/2611.13337}{Bhusal et al. (2026), after Theorem 4.6}, propose replacing closeness to a tangent plane by $C^1$ closeness to a quadratic graph. Balls are ambient Euclidean balls centered on the data manifold.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={Generalization bounds for balls on manifolds with near-quadratic charts}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A uniform$C^1$error bound relative to the tangent quadratic suffices for an ambient ball shell estimate and an intrinsic-dimensional sampling bound. The quadratic part may have large slope on the chart.
+\end{abstract}
+
+\paragraph{Controlling the shell.} A tangent quadratic need not have small slope everywhere on the chosen chart. The uniform first-derivative error controls the departure from that quadratic in the shell estimate used for sampling.
+
+\paragraph{Conjecture.} Do et al. (2026), after Theorem 4.6~\cite{ref1}, propose replacing closeness to a tangent plane by $C^1$ closeness to a quadratic graph. Balls are ambient Euclidean balls centered on the data manifold.
 \begin{theorem}Let $M$ be an embedded $m$-manifold with finite positive Hausdorff volume $v$. At every center suppose that in tangent coordinates $M\cap B_R$ agrees with the part in $B_R$ of $(z,f(z))$, $|z|<R$, where $f(0)=0$ and $f=Q+e$ is $C^1$. Here $Q$ is homogeneous quadratic, $\sup_{|u|=1}|Q(u)|\le K$, and $\sup\|De\|_{\rm op}\le\eta\le1/3$. A probability $P$ on $M$ has density at most $A$. Put $L=2KR+\eta$. For $0<\delta<r$ and $r+\delta<R$, uniformly in $x\in M$,
 \[
  P(B_{r+\delta}(x)\setminus B_{r-\delta}(x))\le
@@ -29,5 +54,11 @@ For $0<\delta<R$ the normalized volume of $B_\delta(x)$ is at least $\omega_m\de
 \]
 using $1/2+(3/2)a^2-a>0$ for $a\ge0$. Since $s(t)\ge t$, the shell occupies a base radial interval of length at most $4\delta$ on each ray, all within radius $R$. Integrating in polar coordinates gives the asserted bound, including either boundary convention. Conversely $s(t)\le t\sqrt{1+L^2}$, so the graph over the base ball of radius $\delta/\sqrt{1+L^2}$ lies in the ambient ball. The lower Jacobian bound gives the volume estimate. For fixed $0<r<R$ choose a shell cutoff below $\min(r,R-r)$ to obtain the hypotheses of the source's covering theorem. Uniform $C^{2,\alpha}$ bounds in tangent coordinates imply the stated residual derivative control on sufficiently small charts by Taylor's theorem.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/QuadraticChartGeneralization.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} Uniformly over all centers on a set with the paper's orthogonal near-quadratic charts, the closed shell has probability at most$4m\omega_m A(1+L^2)^{m/2}R^{m-1}\delta$, and the normalized ball volume is at least$\omega_m\delta^m/[v(1+L^2)^{m/2}]$. These are the two geometric inputs to the cited generalization theorem. The two claimed quantitative inequalities are proved. The learning-theoretic consequence invokes the cited external covering theorem, whose proof is outside the manuscript.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/QuadraticChartGeneralization.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/QuadraticChartGeneralization.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/quadratic-chart-ball-generalization/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{1}
+\bibitem{ref1} Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev and Stephan Wojtowytsch. VC-dimension and generalization in geometric machine learning with applications to active learning. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2611.13337}{arXiv:2611.13337}.
+\end{thebibliography}
 \end{document}

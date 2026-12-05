@@ -7,12 +7,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Corrector orders of weightwise almost perfectly balanced Boolean functions}}
 \title{Corrector orders of weightwise almost perfectly balanced Boolean functions}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8848ec3ce38bd472dfb45b799d9cb25c4950a749/results/cryptography/weightwise-corrector-order/weightwise-corrector-order.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Grenouilloux, Li and M\'eaux conjectured that the corrector order of a weightwise almost perfectly balanced Boolean function in $n$ variables is at most the binary Hamming weight of $n$ minus one. For every $n$ containing $b$ disjoint runs of 51 consecutive one-bits, every integer from the conjectured maximum through $b$ above it occurs. In particular the upper bound fails on a set of dimensions of natural density one. The construction starts from Richard Stong's spectral-null polynomial and uses independent choices of slice imbalances.
 \end{abstract}
+
+\paragraph{Source of the question.} Martin Grenouilloux, Chunlei Li and Pierrick Méaux (Conjecture 1, the nonexistence clause for correctors)~\cite{ref1}.
+
+\paragraph{From a seed to density one.} An individual signed polynomial with high multiplicity gives a finite seed. The lifting and exceptional-set estimates are what turn that seed into a density-one family of dimensions.
 
 \section{Realizing a prescribed signed polynomial}
 Write $t(n)$ for the number of ones in the binary expansion of a positive integer $n$. Put $E_j=\{x\in\{0,1\}^n:|x|=j\}$, and define
@@ -25,17 +45,17 @@ The Walsh coefficient at $a$ is $W_f(a)=\sum_x(-1)^{f(x)+a\cdot x}$. A $k$-corre
 \[
 \sum_{a} W_f(a)y^{|a|}=(1+y)^n P_f\!\left(\frac{1-y}{1+y}\right).
 \]
-The substitution sends $y=0$ to $z=1$ with nonzero first derivative. Thus if $P_f$ has exact zero multiplicity $m\ge1$ at $1$, $f$ has exact corrector order $m-1$. This identity is also the generating-function form of the original authors' Krawtchouk and moment characterization [1]. Individual Walsh coefficients occur in the definition of resilience; cancellation of their sums gives the distinct corrector condition.
+The substitution sends $y=0$ to $z=1$ with nonzero first derivative. Thus if $P_f$ has exact zero multiplicity $m\ge1$ at $1$, $f$ has exact corrector order $m-1$. This identity is also the generating-function form of the original authors' Krawtchouk and moment characterization \cite{ref1}. Individual Walsh coefficients occur in the definition of resilience; cancellation of their sums gives the distinct corrector condition.
 
 \section{An exact seed of multiplicity 52}
-Stong constructed a length-$2^{51}$ Littlewood polynomial divisible by $(z-1)^{52}$ [2, preprint Theorem 7.1]. A length-$L$ Littlewood polynomial has one coefficient in $\{-1,1\}$ at each exponent $0,\dots,L-1$. We need exact multiplicity to address the literal nonexistence clause of Conjecture 1. Here is a compact certificate using Stong's four block lengths. Write $p_L$ for factors with the following lengths and exact orders:
+Stong constructed a length-$2^{51}$ Littlewood polynomial divisible by $(z-1)^{52}$ \cite[preprint, Theorem 7.1]{ref2}. A length-$L$ Littlewood polynomial has one coefficient in $\{-1,1\}$ at each exponent $0,\dots,L-1$. We need exact multiplicity to address the literal nonexistence clause of Conjecture 1. Here is a compact certificate using Stong's four block lengths. Write $p_L$ for factors with the following lengths and exact orders:
 \[
 \begin{array}{c|rrrrrrrr}
  L&16&48&112&144&192&208&272&8192\\ \hline
  \mathrm{ord}_1p_L&4&6&7&8&9&8&8&13.
 \end{array}
 \]
-The two powers of two use $\prod_{j=0}^{\log_2 L-1}(1-z^{2^j})$. The other six sign words, with their published sources [2,3], are reproduced in the companion verifier. Exactness for a word $e_0,\ldots,e_{L-1}$ is tested by summing $\sum_i e_i\binom ih$ up to and including the first nonzero sum.
+The two powers of two use $\prod_{j=0}^{\log_2 L-1}(1-z^{2^j})$. The other six sign words, with their published sources \cite{ref2,ref3}, are reproduced in the companion verifier. Exactness for a word $e_0,\ldots,e_{L-1}$ is tested by summing $\sum_i e_i\binom ih$ up to and including the first nonzero sum.
 
 For $p$ of length $L$, the product $p(z)q(z^L)$ has length $L\,\mathrm{length}(q)$, still has signs at every exponent, and has exact order equal to the sum of the two orders. Use that product successively on each of the following lists of lengths; an exponent in parentheses denotes repetitions.
 \[
@@ -57,8 +77,15 @@ Realizing the product slice by slice produces a WAPB function of exact corrector
 
 In fact, for each fixed positive $r$, the dimensions admitting an excess of at least $r$ have natural density one. Look at the bottom $51m$ bits, grouped into $m$ aligned blocks. In a complete residue system modulo $2^{51m}$ the number of all-one blocks has the binomial distribution with parameters $m,2^{-51}$. Thus the upper natural density of the dimensions failing the assertion is bounded by $\Pr[\mathrm{Bin}(m,2^{-51})<r]$ for every $m$. This tends to zero as $m$ tends to infinity. The density statement concerns asymptotic dimensions and the existence of functions there.
 
-\paragraph{Sources and priority.}
-[1] M. Grenouilloux, C. Li and P. M\'eaux, \emph{On the Resilience Order of Weightwise Almost Perfectly Balanced Functions}, WAIFI 2026, Definitions 4 and 7, Theorems 1--2, Conjecture 1 and Remark 2. \href{https://doi.org/10.1007/978-3-032-27574-5_13}{Published paper}; \href{https://orbilu.uni.lu/handle/10993/68301}{author manuscript}.
-[2] J. Buhler, S. Golan, R. Pratt and S. Wagon, \emph{Littlewood polynomials, spectral-null codes, and equipowerful partitions}, Math. Comp. 90 (2021), 1435--1453. The four-block seed is credited there to R. Stong. The table and theorem numbers used here refer to \href{https://arxiv.org/abs/1912.03491v1}{the 2019 preprint}, especially Table 5 and Theorem 7.1.
-[3] D. Berend and S. Golan, \emph{Littlewood polynomials with high order zeros}, Math. Comp. 75 (2006), 1541--1552, the displayed antisymmetric polynomial of length 112. The contribution claimed here is the WAPB counterexample, its exact-order realization, and its extension to binary supports of density one. Independent review of proof and priority is pending.
+The contribution claimed here is the WAPB counterexample, its exact-order realization, and its extension to binary supports of density one. Independent review of proof and priority is pending.
+
+\paragraph{Formal verification.} At dimension$2^{51}-1$a weightwise almost perfectly balanced Boolean function has exact corrector order 51, exceeding the proposed bound of 50. At dimensions$2^{51r}-1$every order 51r+j-1 occurs for 0 $\le$ j $\le$ r and r positive. The extension to arbitrary dimensions with separated one-bit runs and the density-one estimate are separate.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/WeightwiseCorrector.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/WeightwiseCorrector.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/weightwise-corrector-order/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Grenouilloux, C. Li and P. M\'eaux, \emph{On the Resilience Order of Weightwise Almost Perfectly Balanced Functions}, WAIFI 2026, Definitions 4 and 7, Theorems 1--2, Conjecture 1 and Remark 2. \href{https://doi.org/10.1007/978-3-032-27574-5_13}{Published paper}; \href{https://orbilu.uni.lu/handle/10993/68301}{author manuscript}.
+\bibitem{ref2} J. Buhler, S. Golan, R. Pratt and S. Wagon, \emph{Littlewood polynomials, spectral-null codes, and equipowerful partitions}, Math. Comp. 90 (2021), 1435--1453. The four-block seed is credited there to R. Stong. The table and theorem numbers used here refer to \href{https://arxiv.org/abs/1912.03491v1}{the 2019 preprint}, especially Table 5 and Theorem 7.1.
+\bibitem{ref3} D. Berend and S. Golan, \emph{Littlewood polynomials with high order zeros}, Math. Comp. 75 (2006), 1541--1552, the displayed antisymmetric polynomial of length 112.
+\end{thebibliography}
 \end{document}

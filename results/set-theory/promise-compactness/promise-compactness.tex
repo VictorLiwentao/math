@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[letterpaper,margin=.96in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Integer weights and promise compactness without choice}}
 \newtheorem{theorem}{Theorem}
@@ -10,13 +10,36 @@
 \newcommand{\UL}{\mathrm{UL}}
 \title{Integer weights and promise compactness without choice}
 \author{Wentao Li}
-\date{\small Research draft prepared with assistance from OpenAI GPT-6.2 Astra}
+\date{small Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/984701b8ffb171cad6f1581735e71ca4ddde1491/results/set-theory/promise-compactness/promise-compactness.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
 \pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 We answer Questions 6.3, 6.5 and 6.6 of Bodor. The compactness principle taking local exact-one satisfiability on triples to a global not-all-equal solution is strictly weaker than the ultrafilter lemma. Among the prime sizes, it implies choice for triples alone. At the other extreme, a single finite promise template can have symmetric polymorphisms of every arity in any prescribed finite list and still have compactness equivalent to the ultrafilter lemma. A bounded-essential-arity minion image with no constants suffices for that equivalence over ZF.
 \end{abstract}
+
+\paragraph{Source of the question.} Bertalan Bodor (Q6.3, Q6.5 and Q6.6)~\cite{bodor}.
+
+\paragraph{Two tests for a compactness principle.} One construction separates promise compactness from choice for pairs. Another tests how much compactness can be forced even when the algebraic template admits a symmetric operation.
 
 \section{Statements}
 Let $A,B$ be finite relational structures of the same finite signature, with $A\to B$. Write $K_{A,B}$ for the assertion that if every finite part of an instance $I$ maps to $A$, then $I$ maps to $B$. Write $\UL$ for the ultrafilter lemma, equivalently the Boolean prime ideal theorem, or compactness for propositional logic. In ZF, $\UL$ gives every $K_{A,B}$ by first obtaining a solution in $A$. A polymorphism of arity $m$ is a homomorphism $A^m\to B$, and it is cyclic if cycling its arguments leaves it unchanged. Symmetry under every permutation implies cyclicity. These are operations from a strict template to a weak one; repeated composition is not available in general.
@@ -84,7 +107,11 @@ For completeness, in that model each ground vertex $a$ is represented by its fib
 Write $\mathbb Z_1[A]$ for the integer affine combinations of the formal base vectors $e_a$ of total coefficient one. For each relation, take as its lifted relation the integer affine combinations of its strict tuples, coordinatewise. Suppose this lifted structure maps to $B$. In the pure model of \cite{companion}, $K_{A,B}$ holds, simultaneously for all such finite pairs, while $K_{2\mathrm{SAT}}$ fails. Indeed a strict solution fixed by the expanded Ramsey group gives, on the space of linear extensions, a locally constant $A$-valued function at each variable. Integrate its basis vector $e_a$ with the invariant signed integer charge of total one. At every constraint the joint vector is in the stipulated affine hull, by the finite clopen partition according to tuples. Composing with the given map gives an invariant weak solution. Apply Lemma~\ref{lifting}. For exact-one itself the lift yields three integer coordinates summing to one; thresholding at $1/3$ is the familiar integer-affine rounding. The polynomial-time algorithm on finite instances and the role of infinite-domain intermediaries are classical \cite{bg,barto}. This consequence concerns infinite instances over ZF.
 
 \paragraph{Status.}
-These are proposed proofs. The mass construction is independent of the companion forcing theorem. The separation part uses its pure-set construction. The original questions and later searches were checked for priority. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/PromiseCompactness.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+These are proposed proofs. The mass construction is independent of the companion forcing theorem. The separation part uses its pure-set construction. The original questions and later searches were checked for priority. Independent mathematical review and priority confirmation are pending.
+
+\paragraph{Formal verification.} For every positive integer mass, local strict satisfiability of the endpoint and partial-addition constraints implies a global mass-valued solution exactly when the ultrafilter extension principle holds. For every finite list of positive arities, one such template has fully symmetric polymorphisms of all these arities. The distinct exact-one versus not-all-equal separation and its transfer to pure ZF are outside these declarations.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PromiseCompactness.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PromiseCompactness.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/promise-compactness-ultrafilters/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{bodor} B. Bodor, \emph{Equivalences of promise compactness principles}, Questions 6.3, 6.5 and 6.6, \href{https://arxiv.org/abs/2604.08365}{arXiv:2604.08365}, 2026.

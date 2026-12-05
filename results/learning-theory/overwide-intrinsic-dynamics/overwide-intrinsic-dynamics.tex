@@ -12,14 +12,34 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={When does an overwide matrix factorization have intrinsic training dynamics?}}
 \title{When does an overwide matrix factorization have intrinsic training dynamics?}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/overwide-intrinsic-dynamics/overwide-intrinsic-dynamics.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 A single matrix rank test decides whether training from a fixed initialization admits a product-dependent gradient metric. Failure can already be witnessed with smooth autonomous losses.
 \end{abstract}
+
+\paragraph{Source of the question.} Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval (following Theorem 3.9 (ICLR 2026))~\cite{ref1}.
+
+\paragraph{Testing a proposed metric.} At a fixed initialization, a metric depending only on the product must give compatible velocities whenever the factors produce the same product. The rank test detects whether such a description exists.
+
 \section*{When can the product predict its own gradient metric?}
-Marcotte, Peyré and Gribonval, after Theorem 3.9, leave open the width regime $r>\max(n,m)$ for $Z=UV^\top$, $U\in\mathbb R^{n\times r}$, $V\in\mathbb R^{m\times r}$. Both factors have full row rank. Their question is whether, for a fixed initialization, there is one local operator function $K(Z)$ valid for every choice of loss. Write
+Marcotte, Peyré and Gribonval, after Theorem 3.9~\cite{ref1}, leave open the width regime $r>\max(n,m)$ for $Z=UV^\top$, $U\in\mathbb R^{n\times r}$, $V\in\mathbb R^{m\times r}$. Both factors have full row rank. Their question is whether, for a fixed initialization, there is one local operator function $K(Z)$ valid for every choice of loss. Write
 \[
  T=\begin{pmatrix}U\\ V\end{pmatrix},\quad
  H=TT^\top=\begin{pmatrix}P&Z\\ Z^\top&Q\end{pmatrix},\quad
@@ -50,11 +70,15 @@ Along the curve $\nabla f=-A$. Extend the scalar data smoothly past both endpoin
 
 \textbf{Two full-rank examples.} With $r\ge n+m$ choose a positive definite $H=\operatorname{diag}(pI_n,qI_m)$, $p,q>0$. Its stabilizer contains the entire block rotation group, so the dimension is exactly $nm$, and the test passes despite the nonscalar parameter-space imbalance. If instead all diagonal entries in each block are distinct and $\max(n,m)>1$, the skew diagonal generators move $H$ within at least one diagonal block in addition to the $nm$ independent off-diagonal motions. The test fails. For intermediate widths it requires the same single linear rank computation. The scalar-scalar exception is consistent with the source's Proposition 3.10.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://arxiv.org/abs/2508.07370}{Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval (2025), following Theorem 3.9 (ICLR 2026)}.
-\item \href{https://arxiv.org/abs/2307.00144}{Marcotte, Gribonval and Peyré, Abide by the Law and Follow the Flow}.
-\item \href{https://www.gpeyre.com/blog/2026/11/12/intrinsic-factor-training-dynamics/}{Gabriel Peyré, Training dynamics and matrix factorization, November 2026}.
-\end{itemize}
-{\small Research draft. Independent review of the argument and priority is pending.}
+The conservation-law framework is developed by Marcotte, Gribonval and Peyré~\cite{ref2}. Peyré also discusses the question from the point of view of intrinsic training dynamics~\cite{ref3}.
+
+\paragraph{Formal verification.} At a fixed overwide initialization of full row rank, a loss-independent metric is a local function of the matrix product along all autonomous gradient flows exactly when the J-skew Gram action has rank nm. The positive case gives a smooth metric for concatenations and the negative case excludes even a discontinuous common metric. The manuscript's local metric observable is the entire linear operator A \ensuremath{\mapsto} PA+AQ evaluated along each training path. The negative direction uses constant and quadratic autonomous losses and their first three derivatives as an alternative to the manuscript's open-reachability argument. The 1,611-line standalone reference is verified locally and exceeds the registry's single-file submission limit.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/OverwideIntrinsicDynamics.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/OverwideIntrinsicDynamics.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/overwide-intrinsic-dynamics/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{3}
+\bibitem{ref1} Sibylle Marcotte, Gabriel Peyré and Rémi Gribonval. Intrinsic training dynamics of deep neural networks. \emph{Preprint} (2025). \href{https://arxiv.org/abs/2508.07370}{arXiv:2508.07370}.
+\bibitem{ref2} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré. Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2307.00144}{arXiv:2307.00144}.
+\bibitem{ref3} Gabriel Peyré. Intrinsic dynamics of overparameterized dynamics. \emph{Research note} (2026). \href{https://www.gpeyre.com/blog/2026/11/12/intrinsic-factor-training-dynamics/}{Source}.
+\end{thebibliography}
 \end{document}

@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.83in]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,12 +12,32 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Finite determination of generic local ReLU realization fibers}}
 \title{Finite determination of generic local ReLU realization fibers}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{November 20, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-local-fibers/relu-local-fibers.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
 \begin{document}
 \maketitle
 \begin{abstract}
 Near almost every parameter, a finite batch determines agreement on the entire input space. The local fiber dimension is the number of parameters minus the functional dimension.
 \end{abstract}
+
+\paragraph{Source of the question.} J. Elisenda Grigsby, Kathryn Lindsey and David Rolnick (Section 2, functional-dimension conjecture and Lemma F.6)~\cite{ref1}.
+
+\paragraph{Agreement off the batch.} A finite batch fixes only finitely many evaluations a priori. The local assertion identifies a neighborhood where those evaluations determine the full function, turning a rank computation into a statement about the parameter fiber.
+
 \section*{Question and result}
 Fix a fully connected feedforward ReLU network with independent real weights and biases, input space $\mathbb R^d$, and parameter space $\mathbb R^D$. Write $f_p$ for its realized function. The output may be affine or marked with a ReLU. The functional dimension $r(p)$ is the supremum of the ranks of the parameter Jacobians of finite output-evaluation batches at inputs where the joint realization is smooth. A hidden unit has a positive rescaling symmetry. Hidden units of one layer may also be permuted. Grigsby, Lindsey and Rolnick conjecture that almost every parameter with no other realization symmetry attains the functional-dimension upper bound.
 
@@ -42,16 +62,20 @@ The slice dimension is $D-r$. At each $u\in V$, every smooth batch evaluation is
 \section*{The symmetry count}
 In the affine-output convention, exclude zero hidden biases, another null algebraic set. The positive scaling group has dimension $H$ and acts freely there: the bias of hidden unit $j$ is multiplied by its own scale $s_j$. Thus each orbit is an $H$-dimensional smooth semialgebraic submanifold, locally parametrized by the scaled biases. The orbit under both scalings and permutations is a finite union of such submanifolds. If this union is the full realization fiber, its local dimension at $p$ is $H$, since it contains the scaling orbit through $p$ and a finite union has dimension bounded by the largest constituent. The preceding fiber theorem gives $r(p)=D-H$.\hfill$\square$
 
-\paragraph{Prior work.} Decisive batches and interpolation of affine pieces are in Grigsby et al., Sections~5.2--5.3. Grigsby, Lindsey and Rolnick's Lemma~F.6 addresses an open ball of symmetry-identifiable points. Stock and Gribonval gave finite-sample local identifiability criteria under nondegeneracy assumptions. Grigsby and Lindsey's 2024 batch fiber product theorem concerns a fixed batch. Flinth, Mereta and Pernice established semialgebraicity results for identifiable open sets. The finite list of affine values on a connected level slice above passes from sample agreement to whole-function agreement, including near parameters with other symmetries. The conclusion is local in parameters and gives no universal finite test for arbitrary distant parameters.
+\paragraph{Prior work.} Decisive batches and interpolation of affine pieces are in Grigsby et al., Sections~5.2--5.3~\cite{ref2}. Grigsby, Lindsey and Rolnick's Lemma~F.6~\cite{ref1} addresses an open ball of symmetry-identifiable points. Stock and Gribonval~\cite{ref3} gave finite-sample local identifiability criteria under nondegeneracy assumptions. Grigsby and Lindsey's 2024 batch fiber product theorem~\cite{ref4} concerns a fixed batch. Flinth, Mereta and Pernice~\cite{ref5} established semialgebraicity results for identifiable open sets. The finite list of affine values on a connected level slice above passes from sample agreement to whole-function agreement, including near parameters with other symmetries. The conclusion is local in parameters and gives no universal finite test for arbitrary distant parameters.
 
-\section*{Sources}
-\begin{itemize}
-\item \href{https://proceedings.mlr.press/v202/grigsby23a.html}{J. Elisenda Grigsby, Kathryn Lindsey and David Rolnick (2023), Section 2, functional-dimension conjecture and Lemma F.6}.
-\item \href{https://arxiv.org/abs/2209.04036}{Grigsby et al., Functional dimension of feedforward ReLU neural networks}.
-\item \href{https://arxiv.org/abs/2107.09370}{Stock and Gribonval, An Embedding of ReLU Networks and an Analysis of their Identifiability}.
-\item \href{https://arxiv.org/abs/2410.17191}{Grigsby and Lindsey, On Functional Dimension and Persistent Pseudodimension}.
-\item \href{https://arxiv.org/abs/2606.02826}{Flinth, Mereta and Pernice, On the identifiability and semi-algebraicity of ReLU neuromanifolds}.
-\item \href{https://arxiv.org/abs/2605.03601}{Grillo and Mont\'ufar, Most ReLU Networks Admit Identifiable Parameters}.
-\end{itemize}
-{\small Research draft. Independent verification of the proof and its priority is pending.}
+Grillo and Montúfar study identifiable parameterizations~\cite{ref6}.
+
+\paragraph{Formal verification.} For any finite feedforward vector-valued ReLU network, a dense open full-Lebesgue-measure set of parameters admits neighborhoods on which equality on a finite fixed input batch is equivalent to equality on the entire input space. The smooth-manifold conclusion, the dimension formula in terms of functional rank, and the corollary about rescaling and permutation symmetries remain outside this package.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/GenericLocalReluFibers.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/GenericLocalReluFibers.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-local-fibers/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{6}
+\bibitem{ref1} Elisenda Grigsby, Kathryn Lindsey and David Rolnick. Hidden Symmetries of ReLU Networks. \emph{International Conference on Machine Learning} (2023), 11734--11760. \href{https://proceedings.mlr.press/v202/grigsby23a.html}{Proceedings}.
+\bibitem{ref2} J. Elisenda Grigsby, Kathryn Lindsey, Robert Meyerhoff and Chenxi Wu. Functional dimension of feedforward ReLU neural networks. \emph{Advances in Mathematics} 482 (2025), 110636. \href{https://arxiv.org/abs/2209.04036}{arXiv:2209.04036}; \href{https://doi.org/10.1016/j.aim.2025.110636}{doi:\nolinkurl{10.1016/j.aim.2025.110636}}.
+\bibitem{ref3} Pierre Stock and Rémi Gribonval. An Embedding of ReLU Networks and an Analysis of Their Identifiability. \emph{Constructive Approximation} 57 (2023), 853-899. \href{https://arxiv.org/abs/2107.09370}{arXiv:2107.09370}; \href{https://doi.org/10.1007/s00365-022-09578-1}{doi:\nolinkurl{10.1007/s00365-022-09578-1}}.
+\bibitem{ref4} J. Elisenda Grigsby and Kathryn Lindsey. On Functional Dimension and Persistent Pseudodimension. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2410.17191}{arXiv:2410.17191}.
+\bibitem{ref5} Axel Flinth, Stefano Mereta and Michele Pernice. On the identifiability and semi-algebraicity of ReLU neuromanifolds. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2606.02826}{arXiv:2606.02826}.
+\bibitem{ref6} Moritz Grillo and Guido Montúfar. Most ReLU Networks Admit Identifiable Parameters. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2605.03601}{arXiv:2605.03601}.
+\end{thebibliography}
 \end{document}

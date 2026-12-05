@@ -11,11 +11,36 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp root interval for the Delannoy transformation}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{November 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/algebraic-combinatorics/sharp-delannoy-root-interval/sharp-delannoy-root-interval.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
 \pdftrailerid{}
-\begin{document}\maketitle
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
 
-\paragraph{Source.}\href{https://arxiv.org/abs/2607.01572}{Mao and Wang (2026), Section 4}, give a failing cubic and ask for conditions preserving real-rootedness. We characterize the intervals with right endpoint zero on which a root-location hypothesis alone works in every degree. The divided-difference representation was also used in the \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mao-wang-2026-delannoy-square-negative-roots.html}{Omega Institute notes on the matrix square}.
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vskip .85em
+    {\normalsize\begin{tabular}[t]{c}\@author\end{tabular}\par}
+    \vskip .4em
+    {\small\@date\par}
+  \end{center}\vskip .7em}
+\makeatother
+\definecolor{paperlink}{HTML}{234963}
+\hypersetup{colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfdisplaydoctitle=true,pdfauthor={Wentao Li}}
+\hypersetup{pdftitle={The sharp root interval for the Delannoy transformation}}
+\setlength{\emergencystretch}{3em}
+\pdftrailerid{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Delannoy transformation preserves real-rootedness in every degree for inputs with roots in [-C, 0] exactly when C is at most 1 +$\sqrt{2}$. Every larger interval fails already on powers of one linear polynomial.
+\end{abstract}
+
+\paragraph{Sharpness of the interval.} Preservation on the asserted interval is a statement for arbitrary input polynomials. Failure beyond the endpoint can be witnessed within the much smaller family consisting of powers of one linear factor.
+
+\paragraph{Source.}Mao and Wang (2026), Section 4~\cite{ref1}, give a failing cubic and ask for conditions preserving real-rootedness. We characterize the intervals with right endpoint zero on which a root-location hypothesis alone works in every degree. The divided-difference representation was also used in the Omega Institute notes on the matrix square~\cite{ref2}.
 \begin{theorem}Write $D(x^j)=P_j(x)$ for the row polynomials of the Delannoy triangle of Mao and Wang. For $C\ge0$, every real polynomial with roots in $[-C,0]$ has real-rooted image under $D$ if and only if $C\le b=1+\sqrt2$. For $C<b$ and positive degree the image has simple negative roots. Every $c>b$ gives non-real zeros of $D((x+c)^n)$ for all sufficiently large $n$.\end{theorem}
 \begin{proof}
 We may assume monic input $p$ of degree $n\ge1$. With $z,w$ the two roots of $Z^2-(1+x)Z-x$ and $f(z)=zp(z)$,
@@ -36,5 +61,12 @@ For $x<-b^2$ take $z=-s$ with $s>b$, $w=-r$, $r=(s+1)/(s-1)$. Here $1<r<b<c$ and
 \]
 Where the original signs agree, taking logarithms preserves zero multiplicity. The derivative is a sum of five simple rational terms, with numerator of degree at most four. It is not identically zero since $L(s)$ diverges at infinity. Rolle's theorem on the two intervals gives at most six roots with multiplicity in total. For $-a^2<x<0$ the two roots $z,w$ are positive and $f$ is strictly increasing on the positive axis. For $x\ge0$ the output has positive constant and nonnegative coefficients. At a double root the quotient equals $f'(z)=(z+c)^{n-1}(c+(n+1)z)$; at $a$ this is positive and at $-b$ it is nonzero for all sufficiently large $n$. Altogether at most $12+2n\alpha/\pi<n$ roots can be real for sufficiently large $n$ since $\alpha<\pi/2$.\end{proof}
 
-\paragraph{Status.} Research draft. The catalogue links a \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/SharpDelannoyInterval.lean}{Lean proof of a main theorem}. Independent mathematical review and priority confirmation are pending.
+\paragraph{Formal verification.} The Delannoy transformation preserves real-rootedness on every input with roots in [-C,0] precisely for 0 $\le$ C $\le$ 1 +$\sqrt{2}$. The manuscript's preservation equivalence, strict interior conclusion, and optimality are complete.
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/SharpDelannoyInterval.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/SharpDelannoyInterval.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/sharp-delannoy-root-interval/comparator.json}{Comparator targets}.
+
+\begin{thebibliography}{2}
+\bibitem{ref1} Jianxi Mao and Lijie Wang. The Narayana transformation. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2607.01572}{arXiv:2607.01572}.
+\bibitem{ref2} The Omega Institute. Negative roots of the original Delannoy matrix square. \emph{Public proof notes} (2026). \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/mao-wang-2026-delannoy-square-negative-roots.html}{Source}.
+\end{thebibliography}
 \end{document}
