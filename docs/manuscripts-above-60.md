@@ -253,6 +253,8 @@ The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (Open
 
 ## Reproduction
 
+The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47506627796/job/145632266224) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/solved-problems/commit/21f8c1fc59e02cbd9a2d55229afee622ae3c2de5).
+
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
 This edition contains 576 pages, 619 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
