@@ -65,7 +65,12 @@ The Gram matrix $G=(\langle u_x,u_y\rangle)$ has positive semidefinite entrywise
 \paragraph{Testing signed weights.} For coefficients \(c_i\) of either sign the constant term in the kernel expansion contributes \(e^{-2t}(\sum_i c_i)^2\). Each higher term is a nonnegative multiple of \(\|\sum_i c_i u_i^{\otimes k}\|^2\). For mass-one weights the constant term alone is \(e^{-2t}\), uniformly over the finite sample.
 
 \section{Intrinsic volume and compactness}
-The vertices converge to $e_0$. Their closed convex hull is compact: for every $\epsilon>0$ approximate the vertices by a finite $\epsilon$-net, approximate their convex hull by the convex hull of that net, and use completeness. For the affine span $F_N$ of the first $N$ moving vertices and $e_0$, write coordinates $s_j=x_j$, $1\le j\le N$, with $x_0=1-\sum s_j$. The induced norm on differences is $\sum_j|s_j|+|\sum_j s_j|$. The section contains the simplex $S_N=\operatorname{conv}(0,a_1e_1,\ldots,a_Ne_N)$ in these coordinates.
+There is an explicit description of the closure:
+\[
+ K=\Big\{(1-\textstyle\sum_{i\ge1}x_i,x_1,x_2,\ldots):
+       x_i\ge0,\quad \sum_{i\ge1}x_i/a_i\le1\Big\}.
+\]
+Finite convex combinations satisfy the inequality since \(x_i/a_i\) is the coefficient of vertex \(i\); Fatou preserves it under norm limits. Conversely, truncate after \(N\) and move the discarded mass to coordinate zero. This produces a finite convex combination (use the unused coefficient at \(e_0\)). Its distance to the original vector is \(2\sum_{i>N}x_i\le2a_{N+1}\). The finite simplices are compact and the error tends to zero uniformly. The closed set is thus totally bounded and complete. For the affine span $F_N$ of the first $N$ moving vertices and $e_0$, write coordinates $s_j=x_j$, $1\le j\le N$, with $x_0=1-\sum s_j$. The induced norm on differences is $\sum_j|s_j|+|\sum_j s_j|$. The section contains the simplex $S_N=\operatorname{conv}(0,a_1e_1,\ldots,a_Ne_N)$ in these coordinates.
 For a norm $\|v\|=\sum_j|\ell_j(v)|$ on a finite-dimensional real space, Meckes's Proposition 2.3 at $m=1$ gives $\mu_1(C)=2\sum_j\operatorname{length}(\ell_j(C))$. Indeed each nonzero linear form supplies its unit direction and its Euclidean norm as weight in the generating measure; the projected width times that weight is the range of the form. This includes the additional linear form $\sum_j s_j$ on $F_N$. Thus
 \[
  \mu_1^{F_N}(K\cap F_N)\ \ge\ \mu_1^{F_N}(S_N)
@@ -89,6 +94,8 @@ The formal witness is the closed convex hull of the pinned probability vectors. 
 \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L52}{Reader statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean#L418}{Proof in Lean} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/submissions/probability-simplex-magnitude/comparator.json}{Comparator targets}. Independent mathematical review and priority confirmation are pending.
 
 \small
+
+\href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/ProbabilitySimplexWidthCounterexample.lean#L541}{Proof of \nolinkurl{standard_intrinsic}}.
 
 \begin{thebibliography}{9}
 \bibitem{ref1} Mark W. Meckes. Magnitude and Holmes–Thompson intrinsic volumes of convex bodies. \emph{Canadian Mathematical Bulletin} 66 (2022), 854--867. \href{https://arxiv.org/abs/2206.02600}{arXiv:2206.02600}; \href{https://doi.org/10.4153/S0008439522000728}{doi:\nolinkurl{10.4153/S0008439522000728}}.

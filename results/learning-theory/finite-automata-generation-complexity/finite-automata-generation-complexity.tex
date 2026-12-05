@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=20mm,bottom=20mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \setlength{\emergencystretch}{2em}
@@ -28,7 +28,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the full class of infinite binary languages recognized by at most$s$states, the worst-case uniform sample complexity$T(s)$satisfies$\log_2\log_2\log_2 T(s)=\Theta(s\log s)$.
+For the full class of infinite binary languages recognized by at most $s$ states, the worst-case uniform sample complexity $T(s)$ satisfies $\log_2\log_2\log_2 T(s)=\Theta(s\log s)$.
 \end{abstract}
 
 \section*{Question}
@@ -58,7 +58,7 @@ For each $i\in[k]$, another machine checks that a record of index $i$ is followe
 
 For each address $w$ add a language $L_w$ imposing the following condition on well-formed words: between any two instructions addressed to $w$ there must be an instruction with a lexicographically smaller address. There is an $O(k)$-state DFA for this test. To compare one address with $w$, it keeps the first non-equal comparison, if any. While still equal it counts the current unary index $i$. On reading $b$, the transition out of state $i$ goes directly to a countdown state for $w(i)$. Scanning $a^j$ and its terminal $c$ distinguishes $j<w(i)$, equality and $j>w(i)$. After a mismatch the comparator skips the rest of the instruction until the payload.
 
-At the payload a smaller address clears one flag, equality sets it (rejecting if already set), and a larger address leaves it alone. Reset the comparator there. The counter is reused across records; its product with finitely many flags still has $O(k)$ states. Unused transitions on malformed input may go to a sink, since separate syntax languages enforce validity. Each $L_w$ accepts arbitrarily many copies of a different address. Two copies of $w$ with no intervening address distinguish $L_w$ from every $L_v$ for $v\ne w$ and from every syntax checker. Replacing the fixed alphabet by a fixed-length injective binary code multiplies the state count by an absolute constant and preserves intersections: a decoder rejects invalid codes and incomplete final tokens. Thus the number $n$ of distinct languages satisfies $N\le n\le N+O(k)$ and every automaton uses at most $Ck$ states for a single absolute $C$.
+At the payload a smaller address clears one flag, equality sets it (rejecting if already set), and a larger address leaves it alone. Reset the comparator there. Once a run has length greater than $k$, its exact length is irrelevant to any equality with an index in $[k]$. All such counter states may be merged. The counter is reused across records; its product with finitely many flags still has $O(k)$ states. Unused transitions on malformed input may go to a sink, since separate syntax languages enforce validity. Each $L_w$ accepts arbitrarily many copies of a different address. Two copies of $w$ with no intervening address distinguish $L_w$ from every $L_v$ for $v\ne w$ and from every syntax checker. Replacing the fixed alphabet by a fixed-length injective binary code multiplies the state count by an absolute constant and preserves intersections: a decoder rejects invalid codes and incomplete final tokens. Thus the number $n$ of distinct languages satisfies $N\le n\le N+O(k)$ and every automaton uses at most $Ck$ states for a single absolute $C$.
 
 \section*{Length and cardinality}
 In the common intersection the least address can occur at most once. Removing it splits the sequence into at most two sequences satisfying the same rule on the remaining addresses. Induction gives a maximum of $2^N-1$ instructions, so the intersection is finite. Equality is attained: take a maximum sequence on the larger addresses, then the least address, then a second copy of the sequence. Every pair of equal addresses lying on opposite sides is separated by the least address. The empty alphabet starts the induction. The $2^N-1$ payloads can be independently chosen, producing at least $2^{2^N-1}$ distinct words. This proves the stated family lower bound and, by monotonicity, the lower bound on $T(s)$ upon taking $k=\lfloor s/C\rfloor$.
@@ -67,9 +67,9 @@ For the upper bound there are at most $D=s^{O(s)}$ binary automata with at most 
 
 The reset rule and the finite-intersection argument originate in the source's proof of Theorem 4.2. Its fixed binary address comparison consumes one state per address bit and makes the parameter bound degenerate at large family sizes. The change here is the self-indexed unary record and the lookup transition carrying an entire table row. The state bound is on each individual language; a product for the syntax is never charged to a single DFA.
 
-\paragraph{Formal verification.} For all s $\ge$ 40000 the double binary logarithm of the full s-state family's uniform sample complexity lies between$s^{s/500}$and$s^{5s}$. The triple logarithm has order s log s. Explicit binary families of between$k^k$and$k^k+k$languages, each recognized with at most 100k states, have finite intersection containing at least$2^{2^{k^k}-1}$words. The constants in the explicit inequalities are not optimized.
+\paragraph{Formal verification.} For all s $\ge$ 40000 the double binary logarithm of the full s-state family's uniform sample complexity lies between $s^{s/500}$ and$s^{5s}$. The triple logarithm has order s log s. Explicit binary families of between $k^k$ and$k^k+k$languages, each recognized with at most 100k states, have finite intersection containing at least$2^{2^{k^k}-1}$words. The constants in the explicit inequalities are not optimized.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/AutomataGenerationComplexity.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/AutomataGenerationComplexity.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/finite-automata-generation-complexity/comparator.json}{Comparator targets}.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/AutomataGenerationComplexity.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/AutomataGenerationComplexity.lean#L169}{Proof of \nolinkurl{complexity_upper}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/finite-automata-generation-complexity/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{abck} M. Arenas, P. Barcel\'o, L. Cofr\'e and A. Kozachinskiy, \emph{Language Generation in the Limit: Complexity Barriers and Implications for Learning}, Proposition 2.3 and Theorem 4.2. \url{https://arxiv.org/abs/2511.05759}. ICML 2026, \url{https://proceedings.mlr.press/v306/arenas26a.html}.

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr,tikz}
@@ -71,7 +71,12 @@ The first equality counts the signed products on either side of each cut. The pr
 \[
  2-E(\nu)\ge\frac{3\pi}{16\sqrt2}\int(h^2-q)^2\,d\sigma .
 \]
-Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. The integral is therefore at least $1/2-4/\pi^2$. Using $\pi>3$ and $\sqrt2<3/2$ yields $2-E(\nu)>1/48$, uniformly. In particular $E(\nu)\le95/48$.
+Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. Its orthogonal projection onto that span is its mean \(2/\pi\); its mean square is \(1/2\). Thus
+\[
+ 2-E(\nu)\ge \frac{3\pi}{16\sqrt2}\left(\frac12-\frac4{\pi^2}\right)
+ > \frac38\left(\frac12-\frac49\right)=\frac1{48}.
+\]
+This lower bound uses only \(\pi>3\) and \(\sqrt2<3/2\) and holds for every normalized signed weight, however large its total variation. In particular $E(\nu)\le95/48$.
 
 \section{A rational certificate at one scale}
 \paragraph{From a signed distance bound to an exponential kernel bound.}
@@ -82,7 +87,12 @@ Suppose a finite set has distance matrix \(D\) and every normalized signed vecto
 \]
 Here \(A^{\circ k}\) is the entrywise power. The series converges entrywise in a fixed finite dimension; the cone of positive semidefinite matrices is closed. Testing real weights of total mass one and taking the supremum over finite samples gives \(\operatorname{Mag}(tQ)\le e^{tM}\) whenever the distance bound is uniform over samples.
 
-For the square the previous section gives \(M=95/48\). With \(tM<1\), the exponential series yields \(e^{tM}\le(1-tM)^{-1}\). Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
+For the square the previous section gives \(M=95/48\). With \(tM<1\), the exponential series yields \(e^{tM}\le(1-tM)^{-1}\). Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. On an interval \([0,\ell]\) the measure \(\mu=(\delta_0+\delta_\ell+dx)/2\) satisfies
+\[
+ 2\int e^{-|x-y|}\,d\mu(y)
+ =e^{-x}+e^{-(\ell-x)}+(1-e^{-x})+(1-e^{-(\ell-x)})=2 .
+\]
+Its mass is \(1+\ell/2\). For the lower bound it is enough to approximate the normalized measure by atomic probabilities on interval partitions of mesh tending to zero: continuity of the kernel gives energy tending to \(1/(1+\ell/2)\). This proves the lower bound for both magnitude and maximum diversity from their finite-sample definitions. Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. Maximum diversity increases under inclusion and is bounded by magnitude; the positive interval test therefore gives the same reversal.
 
 \section{The remaining exponents}
 Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero and its a.e.\ second derivative
@@ -98,7 +108,7 @@ Aishwarya records both the conjecture and the positive $p=1$ result \cite[Theore
 \section{Formal statement and verification}
 The target \texttt{euclidean\_counterexample} asserts midpoint equality and the three rational inequalities for both magnitude and maximum diversity. Lean represents planar points by complex numbers. For the lower estimate its proof assigns equal positive mass to the four corners of each rectangle. The written argument uses an inscribed interval instead. The target \texttt{all\_exponents} quantifies over real $1<p\le2$ and permits the width and scale to depend on $p$. The bundled Python calculation checks only the final rational comparison.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L90}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/MadimanAllExponents.lean#L816}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/MadimanAllExponents.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/madiman-all-exponents/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L90}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/MadimanAllExponents.lean#L816}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/MadimanAllExponents.lean#L65}{Proof of \nolinkurl{all_exponents}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/madiman-all-exponents/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/solved-problems/blob/main/docs/research-release.md}{Release record and reproduction commands}. Independent mathematical review and priority confirmation are pending.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}

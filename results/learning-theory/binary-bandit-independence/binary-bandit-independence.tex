@@ -34,7 +34,7 @@ Hanneke and Yang ask whether ZFC decides learnability for all binary-valued band
 \section{An example on the usual Borel interval}
 Take $X=[0,1]$ with its Borel sets. Let the possible winning sets be the nonempty open subsets $U$ of $X$ for which the losing set $F=X\setminus U$ has cardinality at most $\aleph_1$. The reward for an arm is its indicator of membership in $U$. This is one parameter-free class definition in ZFC. Individual rewards have open supports. Eligibility of a closed losing set uses a cardinal bound and can change between models.
 
-\paragraph{Theorem 1.} This binary bandit is learnable if and only if $2^{\aleph_0}>\aleph_1$. When it is learnable, a single uniform output with zero queries achieves reward one almost surely for each target.
+\paragraph{Theorem 1.} This binary bandit is learnable if and only if $2^{\aleph_0}>\aleph_1$. When it is learnable, a single uniform output with zero queries is optimal almost surely for each target. Its reward is one for each nonempty winning set and zero for the identically zero reward.
 
 \emph{Proof.} If CH fails then every eligible closed $F$ is countable. Indeed, the perfect-set theorem for closed subsets of the line~\cite[Section 6]{kechris} says that every uncountable closed set contains a nonempty perfect subset and therefore has size continuum. Thus Lebesgue sampling attains the claimed reward.
 
@@ -49,7 +49,7 @@ On $Y=[0,1]\times\{0,1\}$, a target specifies a bit $h(x)$ at all but countably 
 
 \paragraph{Theorem 2.} This bandit is learnable exactly when there is a countably additive probability measure on the full power set of $[0,1]$ vanishing on singletons.
 
-\emph{Proof.} Given such a measure, draw $x$ from it and guess a fair independent bit. The success probability is $1/2$ for every target since the undefined real coordinates are countable. Independent repetitions identify a winning arm with probability arbitrarily close to one.
+\emph{Proof.} Given such a measure, draw $x$ from it and guess a fair independent bit. For each nonempty winning graph the success probability is $1/2$ since the undefined real coordinates are countable. Independent repetitions identify a winning arm with probability arbitrarily close to one.
 
 Conversely, run a strategy achieving error $1/2$ with budget $m$ on all-zero responses. Pad the list of queries and its output to length $m+1$ with a fixed arm. The uniform mixture $P$ of their real-coordinate marginal laws is a probability on the full power set. Let $D$ be the countable set of points with positive $P$-mass. If $P(D)=1$, almost surely every arm on the list has real coordinate in $D$.
 
@@ -62,12 +62,12 @@ Under CH no such measure exists. Here is the Ulam matrix argument on $\omega_1$.
 \section*{Formal verification}
 Two explicit binary bandits have exact criteria. The open-target bandit on the Borel interval is learnable exactly when the continuum exceeds $\aleph$$_1$. The partial-label bandit on the interval times a bit is learnable exactly when the full powerset of the interval supports a countably additive probability vanishing on points. The alternative countable-outdegree orientation test and the Ulam-matrix obstruction under CH are also proved. The external relative-consistency theorems for ZFC and for a measurable cardinal are separate.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/BinaryBanditBoth.lean#L155}{\texttt{learnable\_iff\_not\_CH}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/BinaryBanditBoth.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/binary-bandit-independence/comparator.json}{Comparator targets}.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/BinaryBanditBoth.lean#L155}{\texttt{learnable\_iff\_not\_CH}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/BinaryBandit.lean#L111}{Proof of \nolinkurl{learnable_iff_not_CH}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/binary-bandit-independence/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{hy} S. Hanneke and L. Yang. \emph{Bandit Learnability can be Undecidable}. COLT 2023, \S\S5,7. \href{https://proceedings.mlr.press/v195/hanneke23d.html}{Proceedings and full paper}.
 \bibitem{hw} S. Hanneke and K. Wang. \emph{A Complete Characterization of Learnability for Stochastic Noisy Bandits}. ALT 2025. \href{https://proceedings.mlr.press/v272/hanneke25c.html}{Proceedings}.
-\bibitem{sol} R. M. Solovay. \emph{Real-valued measurable cardinals}. Axiomatic Set Theory, Proc. Sympos. Pure Math. XIII, Part I (1971), 397--428. See also S. Fuchino, N. Greenberg and S. Shelah, \href{https://arxiv.org/abs/math/0601087}{Models of real-valued measurability}.
+\bibitem{sol} R. M. Solovay. \emph{Real-valued measurable cardinals}. Axiomatic Set Theory, Proc. Sympos. Pure Math. XIII, Part I (1971), 397--428. See also S. Fuchino, N. Greenberg and S. Shelah, \href{https://arxiv.org/abs/math/0601087}{Models of real-valued measurability}; \href{https://doi.org/10.1016/j.apal.2006.04.003}{published version}.
 \bibitem{kechris} A. S. Kechris. \href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical Descriptive Set Theory}}. Graduate Texts in Mathematics 156, Springer, 1995, Section 6.
 \end{thebibliography}
 \end{document}

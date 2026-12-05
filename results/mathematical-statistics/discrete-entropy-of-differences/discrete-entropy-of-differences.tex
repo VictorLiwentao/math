@@ -44,7 +44,7 @@
 If $X$ and $X'$ are independent copies of a log-concave integer law on consecutive sites, the law of $X-X'$ majorizes the vector obtained by replacing each mass $p_i$ by two masses $p_i/2$. This single comparison bounds the increase in every R\'enyi entropy by $\log 2$, including Shannon entropy and the endpoint orders. The universal constant is optimal.
 \end{abstract}
 
-The logarithm is natural, so the additive constant $\log 2$ equals one bit. A split mass vector is the law of an independent fair bit appended to $X$. Comparing the largest partial sums to those of this vector yields all of the entropy inequalities from the same order relation. Consecutive support is part of the hypothesis and permits an infinite interval. Splitting an atom of mass $p$ into two atoms of mass $p/2$ is exactly the operation that appending such a bit performs.
+The logarithm is natural, so the additive constant $\log 2$ equals one bit. A split mass vector is the law of an independent fair bit appended to $X$. Comparing the largest partial sums to those of this vector yields all of the entropy inequalities from the same order relation. Consecutive support is part of the hypothesis and permits an infinite interval.
 
 \section{Question} For independent copies $X,X'$ of an integer-valued log-concave law, Han, Zhan, Zhou and Zhu~\cite{ref1} ask whether $H(X-X')-H(X)\le\log2$. We prove a majorization that yields this inequality at every entropy order.
 \begin{theorem}
@@ -55,7 +55,7 @@ Majorization means that every sum of the $k$ largest entries is at least the cor
 Fix an integer $m\ge1$. Compare a sample from $P=\mathcal L(X)$ to one from $Q=\mathcal L(X-m)$. Larger observations favor $P$: the ratio $p_i/p_{i+m}$ is nondecreasing by log-concavity, with the usual conventions at the support ends. The curve for threshold tests (horizontal axis: probability under $Q$ of declaring $P$; vertical axis: the same probability under $P$) is concave.
 
 Indeed its successive segment slopes are the likelihood ratios in decreasing order, with randomization to split ties. Its greatest vertical distance above the diagonal is $Q_X(m)$: the excess at an integer threshold is exactly the probability of the length-$m$ block between the thresholds for $X$ and $X-m$. This also follows for unbounded supports by limits.
-If a concave curve from $(0,0)$ to $(1,1)$ has greatest vertical excess $v$, the chords joining the endpoints to a point of greatest excess enclose area $(1+v)/2$ below them. Vertical boundary segments are permitted. Thus $2\,\mathrm{AUC}-1\ge Q_X(m)$. The area is $\PP(X>X'-m)+\frac12\PP(X=X'-m)$ by integrating threshold tests and splitting ties uniformly. By symmetry of $D$,
+If a concave curve from $(0,0)$ to $(1,1)$ has greatest vertical excess $v$, the chords joining the endpoints to a point of greatest excess enclose area $(1+v)/2$ below them. Vertical boundary segments are permitted. Thus $2\,\mathrm{AUC}-1\ge Q_X(m)$. The rank-probability identity of Bamber~\cite{bamber} gives area $\PP(X>X'-m)+\frac12\PP(X=X'-m)$ by integrating threshold tests and splitting ties uniformly. By symmetry of $D$,
 \[
  2\,\mathrm{AUC}-1=\PP(-m<D\le m).
 \]
@@ -70,7 +70,7 @@ For a log-concave density on the line the same threshold experiment with a real 
 \[
  \PP(|X-X'|\le s)\ge\sup_a \PP(a\le X\le a+s).
 \]
-The right side is the mass of the $s$ highest-density units of length, by interval superlevel sets. Hence the difference density majorizes the density formed by placing half the decreasing rearrangement of $f$ on each half-line, using $f^\downarrow(|x|)/2$. Its entropy is $h_\alpha(X)+\log2$. One-sided exponential inputs attain equality for all orders, including $0<\alpha<1$. This also follows by tensorization for products of independent one-dimensional laws at every positive order. The arbitrary dependent higher-dimensional problem below order one is separate.
+For completeness, among measurable sets of length \(s\) a maximizing set for \(f\) can be chosen as an interval: take the points above a density threshold and fill any remaining length from its boundary level, choosing an interval on the plateau. Equivalently the supremum equals \(\int_0^s f^\downarrow(v)\,dv\), by layer cake. If the support has length below \(s\), enlarge it to such an interval. The centered interval \([-s,s]\) has length \(2s\), and for \(g(x)=f^\downarrow(|x|)/2\) one has \(\int_{-s}^s g=\int_0^s f^\downarrow\). The supremum of the difference law over all sets of length \(2s\) therefore dominates the corresponding supremum for \(g\), whether or not one identifies its maximizing sets. Hence the difference density majorizes the density formed by placing half the decreasing rearrangement of $f$ on each half-line, using $f^\downarrow(|x|)/2$. Its entropy is $h_\alpha(X)+\log2$. One-sided exponential inputs attain equality for all orders, including $0<\alpha<1$. This also follows by tensorization for products of independent one-dimensional laws at every positive order. The arbitrary dependent higher-dimensional problem below order one is separate.
 \paragraph{Sources.}
 Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-B, equation (63), and VIII-A, crediting Jiange Li for proposing the discrete problem~\cite{ref1};
 Fu and Li, positive sums and monotone discrete min-entropy~\cite{ref3}. Han et al.\ give the geometric example and the continuous all-dimensional inequality for orders at least one. J. Melbourne and T. Tkocz (2020), Theorem 6.2 and equation (56)~\cite{ref2}, already gave an order-dependent bound for unrestricted log-concave masses, including one nat at Shannon order, sharp estimates at orders two and infinity, and the geometric sharpness limit. Melbourne and Palafox-Castillo treated monotone masses at orders at least two. The present proof uses the classical area interpretation of the monotone likelihood-ratio test.
@@ -82,9 +82,12 @@ The order comparison is formulated on arbitrary finite subsets of $\{0,1\}\times
 
 \small
 
+\href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/IntegerDifferenceMajorization.lean#L271}{Proof of \nolinkurl{event_difference}}.
+
 \begin{thebibliography}{9}
 \bibitem{ref1} B. Han, G. Zhan, C. Zhou and Z. Zhu. \href{https://arxiv.org/abs/2610.15716}{\emph{Sharp Rogers--Shephard Inequalities for R\'enyi Entropy}}. arXiv:2610.15716 (2026).
-\bibitem{ref2} J. Melbourne and T. Tkocz. \href{https://arxiv.org/abs/2005.10930}{\emph{Reversals of R\'enyi Entropy Inequalities under Log-Concavity}}. arXiv:2005.10930 (2020).
+\bibitem{ref2} J. Melbourne and T. Tkocz. \href{https://arxiv.org/abs/2005.10930}{\emph{Reversals of R\'enyi Entropy Inequalities under Log-Concavity}}. arXiv:2005.10930 (2020). \emph{IEEE Transactions on Information Theory} 67 (2021), 45--51; \href{https://doi.org/10.1109/tit.2020.3024025}{published version}.
 \bibitem{ref3} Z. Fu and J. Li. \href{https://arxiv.org/abs/2510.09206}{\emph{A reverse entropy power inequality for i.i.d. log-concave random variables}}. arXiv:2510.09206 (2025).
+\bibitem{bamber} D. Bamber. \href{https://doi.org/10.1016/0022-2496(75)90001-2}{The area above the ordinal dominance graph and the area below the receiver operating characteristic graph}. \emph{Journal of Mathematical Psychology} 12 (1975), 387--415.
 \end{thebibliography}
 \end{document}

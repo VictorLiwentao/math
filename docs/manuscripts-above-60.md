@@ -4,6 +4,8 @@ Wentao Li and GPT-6.2 Astra (OpenAI) · December 5, 2026 · 209 manuscripts
 
 This edition covers every manuscript whose highest catalogue significance estimate exceeds 60. Each paper links its first archived PDF on the title page. A full date printed in that edition is labeled “Original manuscript.” When it gives only a month or year, “Original PDF archived” gives the day of the first Git commit containing it. “Last revised” dates the current manuscript.
 
+The [proof review](manuscript-proof-review.md) covers the other 207 papers, including the original statement, any endpoint qualifications, and the scope of the formal companion.
+
 The compact-magnitude paper now computes the norm of its interpolating functional and explains how the order of the two limits enters its lower bound. The radial-mixtures paper proves the moving-wall inequality through collisions, including labels that follow the same path.
 
 The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (OpenAI). The [previous bibliography](https://github.com/VictorLiwentao/solved-problems/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/citations.bib) credited OpenAI GPT-6.2 Astra on 82 original drafts and OpenAI Codex on 243. Each current BibTeX entry retains its original drafting credit.
@@ -253,11 +255,9 @@ The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (Open
 
 ## Reproduction
 
-The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47506627796/job/145632266224) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/solved-problems/commit/21f8c1fc59e02cbd9a2d55229afee622ae3c2de5).
-
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
-This edition contains 576 pages, 619 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
+This edition contains 583 pages, 629 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
 
 Run the following command with the [release workflow’s Debian toolchain](../.github/workflows/research-release.yml).
 
@@ -265,4 +265,4 @@ Run the following command with the [release workflow’s Debian toolchain](../.g
 python3 scripts/reproduce_release.py --score-above 60
 ```
 
-[Previous December 5 edition](https://github.com/VictorLiwentao/solved-problems/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/docs/manuscripts-above-60.md) · [December 4 edition of all 209 manuscripts](https://github.com/VictorLiwentao/solved-problems/blob/78f94643d44af1d694a85a3afdec609759930ee3/docs/manuscripts-above-60.md) · [Earlier edition covering scores above 70](manuscripts-above-70.md) · [Lean declarations and exclusions](../lean/README.md#checked-declarations) · [Machine-readable index](manuscripts-above-60.json)
+[Edition before this proof review](https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/docs/manuscripts-above-60.md) · [Earlier December 5 edition](https://github.com/VictorLiwentao/solved-problems/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/docs/manuscripts-above-60.md) · [December 4 edition of all 209 manuscripts](https://github.com/VictorLiwentao/solved-problems/blob/78f94643d44af1d694a85a3afdec609759930ee3/docs/manuscripts-above-60.md) · [Earlier edition covering scores above 70](manuscripts-above-70.md) · [Lean declarations and exclusions](../lean/README.md#checked-declarations) · [Machine-readable index](manuscripts-above-60.json)

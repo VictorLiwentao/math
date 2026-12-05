@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -101,7 +101,7 @@ Let $k$ coordinates be specified and let $M$ be their largest target. Empty and 
 
 Choose a representation with a minimum number $s$ of distinct nonzero generators. Its $2^s$ subset sums are all distinct. Otherwise remove common indices from two subsets of equal sum. Both resulting subsets are nonempty because the generators are nonnegative and nonzero. Subtract the least multiplicity on the first subset from each of its multiplicities, and add the same amount to each on the second. This preserves the total and reduces the support.
 
-Hence $2^s\le(sM+1)^k$, since every coordinate of a subset sum is at most $sM$. For fixed $k$ this gives $s=O_k(\log(M+2))$: in $s\le k(\log_2(s+1)+\log_2(M+1))$, the first term on the right is at most $s/2$ for all sufficiently large $s$. Each multiplicity is at most $M$. The rows and multiplicities now have polynomial binary length and the required sums can be verified by integer arithmetic.
+Hence $2^s\le(sM+1)^k$, since every coordinate of a subset sum is at most $sM$. For fixed $k$ this gives $s=O_k(\log(M+2))$: in $s\le k(\log_2(s+1)+\log_2(M+1))$, the first term on the right is at most $s/2$ for all sufficiently large $s$. Each multiplicity is at most $M$. For this bound omit the zero row, which contributes nothing in any coordinate. A nonzero row has a positive integer in some coordinate, so its multiplicity cannot exceed that coordinate's prescribed total. Repeated rows can be combined before the certificate is written in binary. The rows and multiplicities now have polynomial binary length and the required sums can be verified by integer arithmetic.
 \end{proof}
 
 \section{The reduction}
@@ -135,7 +135,7 @@ The binary NP-completeness question is explicitly posed in the conclusion of \ci
 \section*{Formal verification}
 For the manuscript's eleven concrete uncoloured patterns, a finite graph realizes the prescribed quadratic input if and only if there are natural numbers x and y satisfying $ax^2+by=c$. Every projection of the family has an exact finite-table characterization and a certificate with at most $k(\lfloor\log_2(M+1)\rfloor+1)$ rows, every multiplicity and coordinate at most M. The patterns are connected and have at most 84 vertices. The original package proves the exact count-vector spectrum, bounded certificates, and the quadratic-equation reduction for the eleven fixed patterns. The companion proves that every realizable projected vector has a connected finite host of treedepth at most 29. The full machine-model NP-completeness classification and the separate unary bounded-pathwidth construction remain outside these packages. \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/FixedHomomorphismCounts.lean}{Earlier count-vector and certificate proof}.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/HomCountsAtDepth29.lean#L830}{\texttt{connected\_depth29}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/SolvedProblems/HomCountsAtDepth29.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/fixed-homomorphism-reconstruction-connected-hosts/comparator.json}{Comparator targets}.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/Statements/HomCountsAtDepth29.lean#L830}{\texttt{connected\_depth29}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/HomCountsAtDepth29.lean#L423}{Proof of \nolinkurl{link_irrefl}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/ee2406684ef925e867b018fda22730cbbb264cdf/lean/submissions/fixed-homomorphism-reconstruction-connected-hosts/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{bh} J. B\"oker, L. H\"artel, N. Runde, T. Seppelt and C. Standke.

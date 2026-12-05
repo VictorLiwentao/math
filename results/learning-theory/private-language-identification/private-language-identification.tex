@@ -67,7 +67,7 @@ Suppose $x$ enumerates an infinite subset of $L$ without repetitions. For any Bo
 \begin{proof}
 A probability on a countable discrete product sequence space is inner regular (the space is Polish). Choose a closed $C\subseteq B$ with $P_x(C)>P_x(B)-\eta/2$. List $L$ without repetition as $b_1,b_2,\ldots$. Construct streams $x^0=x,x^1,\ldots$ with increasing frozen prefixes. At stage $j$, if $b_j$ is already in $x^{j-1}$, extend the frozen prefix far enough to contain it and leave the stream unchanged. Otherwise apply Lemma~\ref{closed} on $x^{j-1}$ with loss $\eta 2^{-j-1}$. Replace one entry beyond both the resulting time and the previously frozen prefix by $b_j$, then freeze through that location. Always advance the frozen prefix by at least one. Each stream has values in $L$ and in the repetition-free case an inserted word was absent, so injectivity persists. Every $b_j$ occurs in the frozen prefix by its stage. Thus the limit $y$ is a valid enumeration. The same construction works from the constant stream when repetitions are allowed.
 
-For fixed $T$ the input prefixes of $x^j$ eventually agree with $y$ through $T$. Hence $P_y(C_T)=P_{x^j}(C_T)\ge P_{x^j}(C)\ge P_x(C)-\eta/2$ for all sufficiently large $j$. Taking $T\to\infty$ gives $P_y(B)\ge P_y(C)\ge P_x(B)-\eta$.
+The event defined by the first $T$ output rounds depends only on the corresponding finite input history and the learner randomness. Equal input histories therefore induce the same probability on that event. For fixed $T$ the input prefixes of $x^j$ eventually agree with $y$ through $T$. Hence $P_y(C_T)=P_{x^j}(C_T)\ge P_{x^j}(C)\ge P_x(C)-\eta/2$ for all sufficiently large $j$. Taking $T\to\infty$ gives $P_y(B)\ge P_y(C)\ge P_x(B)-\eta$.
 \end{proof}
 
 \begin{theorem}\label{minimax}
@@ -125,13 +125,13 @@ The single-index upper bound on repetition-free texts and the lower bound under 
 
 \paragraph{Formal verification.} When s languages share an infinite subset, the optimal worst-case success probability for private identification with k slots is k/s. With unrestricted repetitions, a single shared word suffices. A private learner attains the bound. This is the finite common-intersection minimax theorem. The paper also treats countable families and classifies almost-sure identification.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PrivateIdentification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PrivateIdentification.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/private-language-identification/comparator.json}{Comparator targets}.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PrivateIdentification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/PrivateIdentification.lean#L77}{Proof of \nolinkurl{private_identification_minimax}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/private-language-identification/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}
 \bibitem{gold} E. M. Gold, \emph{Language identification in the limit}, Information and Control 10 (1967), 447--474. \href{https://doi.org/10.1016/S0019-9958(67)91165-5}{Article}.
 \bibitem{mv} A. Mehrotra, G. Velegkas, X. Yu and F. Zhou, \emph{Differentially Private Language Generation and Identification in the Limit}, COLT 2026. \href{https://proceedings.mlr.press/v336/mehrotra26b.html}{Proceedings}, \href{https://arxiv.org/abs/2604.08504}{full paper}.
 \bibitem{cpt} M. Charikar, C. Pabbaraju and A. Tewari, \emph{A Characterization of List Language Identification in the Limit}, COLT 2026. \href{https://proceedings.mlr.press/v336/charikar26a.html}{Proceedings}.
-\bibitem{mir} I. Mironov, \emph{R\'enyi Differential Privacy}, CSF 2017. \href{https://arxiv.org/abs/1702.07476}{Preprint}.
+\bibitem{mir} I. Mironov, \emph{R\'enyi Differential Privacy}, CSF 2017. \href{https://arxiv.org/abs/1702.07476}{Preprint}; \href{https://doi.org/10.1109/csf.2017.11}{published version}.
 \bibitem{stat} X. Li, A. Han, J. Jiang and J. Gao, \emph{On the Price of Privacy for Language Identification and Generation}, 2026. \href{https://arxiv.org/abs/2604.07238}{Preprint}.
 \bibitem{uniform} D. Wang and P. Ye, \emph{Private Uniform Language Generation}, 2026. \href{https://arxiv.org/abs/2611.00797}{Preprint}.
 \end{thebibliography}

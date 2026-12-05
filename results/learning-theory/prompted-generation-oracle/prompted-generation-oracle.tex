@@ -117,7 +117,7 @@ The following are equivalent for an oracle $X$.
 \begin{proof}
 Suppose (1) holds. For each $K$ there is a finite legal input history $h$ such that every nonempty finite legal continuation for $K$ has marginal success probability at least $1/2$ at its last round. To see this, suppose no such history exists. Repeatedly append the next word in a fixed exhaustive text for $K$ with the empty prompt, then a finite legal continuation with marginal success below $1/2$ at its last round. The empty prompt is always legal because $K$ is infinite.
 
-The resulting fixed exhaustive stream has a subsequence of marginal success probabilities below $1/2$. Almost-sure eventual correctness forces these marginals to converge to one. This is a probabilistic form of a locking-history argument \cite{blum,liwitness}.
+The resulting fixed exhaustive stream has a subsequence of marginal success probabilities below $1/2$. Under eventual correctness the success indicators converge to one almost surely. Their uniform bound by one permits passage to expectations by dominated convergence. Almost-sure eventual correctness forces these marginals to converge to one. This is a probabilistic form of a locking-history argument \cite{blum,liwitness}.
 
 To compute $b(S,p)$, consider each input history $g$ of binary encoding length at most $|S|$ for which all its observations belong to $S$ and every prompt in $g$ has a witness in $S$ that had not yet been observed at that round of $g$. Include the empty history. Extend $g$ by presenting all words of $S$ in a fixed order with empty prompts, then repeat its first sample word with prompt $p$. If $(S,p)$ is possible, the entire simulation is legal for any target witnessing possibility.
 
@@ -183,7 +183,7 @@ The upper bound in Theorem~\ref{degree} is an application of Kleinberg and Mulla
 
 \paragraph{Formal verification.} For a countable indexed family of infinite languages with uniformly decidable membership, eventual generation with an oracle, deterministic or almost surely randomized, is equivalent to a partial oracle-computable bound on fresh answer lengths. This covers the countable-family criterion. The two-candidate Turing-degree theorem and polynomial-time results are separate.
 
-\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PromptBound.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/SolvedProblems/PromptBound.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/prompted-generation-oracle/comparator.json}{Comparator targets}.
+\href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/PromptBound.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/PromptBound.lean#L13}{Proof of \nolinkurl{lengthCriterion}} \(\cdot\) \href{https://github.com/VictorLiwentao/solved-problems/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/prompted-generation-oracle/comparator.json}{Comparator targets}.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{km} J. Kleinberg and S. Mullainathan, \emph{Language Generation in the Limit}, full version, 2024, Sections 7.1--7.2 and Theorem 7.5. \href{https://arxiv.org/pdf/2404.06757v1}{arXiv:2404.06757v1}.
