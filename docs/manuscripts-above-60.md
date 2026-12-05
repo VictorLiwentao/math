@@ -249,6 +249,8 @@ This edition covers every manuscript whose highest catalogue significance estima
 
 ## Reproduction
 
+The [GitHub Actions build](https://github.com/VictorLiwentao/solved-problems/actions/runs/47457178756/job/145473482706) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/solved-problems/commit/c38fcbb57b8a118fe313eaf3cca04db119a00dc9).
+
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
 This edition contains 567 pages, 609 bibliography entries across the papers, and 109 companion Python checks. The machine-readable index records the PDF hash, original date and its basis, source of the question, and scope of formal verification for each manuscript.
