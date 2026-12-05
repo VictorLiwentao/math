@@ -36,7 +36,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Balls on hyperbolic surfaces can realize every finite labeling}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/metric-geometry/hyperbolic-quotient-ball-capacity/hyperbolic-quotient-ball-capacity.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/metric-geometry/hyperbolic-quotient-ball-capacity/hyperbolic-quotient-ball-capacity.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
@@ -48,11 +48,12 @@ For each finite labeling problem we construct a closed hyperbolic surface on whi
 \section{Balls below and above the injectivity scale}
 A family of balls strictly shatters probes $p_1,\ldots,p_m$ if, for every subset of the probes, some ball contains its members in its interior and leaves the other probes strictly outside. Do et al. prove that the VC dimension of the ball families in their Theorem~3.8 is $d+1$ when the radius bound is less than one third of the injectivity radius of a complete $d$-dimensional constant-curvature manifold~\cite[\S3.4]{do}. They ask how large it can be on quotients beyond that regime. We vary the topology while keeping curvature identically $-1$.
 
-\paragraph{The gap used for shattering.} In the finite incidence graph the relevant distances are exactly one and two. After gluing, only the adjacent upper bound and the nonadjacent lower bound are needed. Keeping a strict interval between those two estimates is sufficient for one radius to work for every subset of probes in the gadget.
-
 \begin{theorem}For every $m$ there is a closed orientable hyperbolic surface on which balls of one common radius strictly shatter $m$ points. There is also one complete hyperbolic surface on which balls of unrestricted radii have infinite VC dimension.\end{theorem}
 \section{Transferring strict inequalities from a graph}
 \begin{proof}Make a finite connected simple graph with probe vertices $p_i$, $1\le i\le m$, and vertices $q_S$ for all subsets of the probes. Add precisely the incidence edges between those two classes, and one auxiliary vertex adjacent to every other vertex. Distances from $q_S$ to $p_i$ in the graph are one on incidences and two otherwise.
+
+\paragraph{The margin needed for transfer.} In a finite shattering diagram choose the minimum positive gap between a tested distance and its intended threshold. Perturbing all tested distances by less than half this gap leaves every membership decision unchanged. Only the distances in the finite diagram need this accuracy; a uniform approximation to distances everywhere on the surface is a stronger requirement.
+
 For each graph vertex of degree $b$ take a hyperbolic genus-one surface with $b$ labeled geodesic boundaries of common length $\ell$. Construct it by a pants decomposition with internal cuff lengths one. Glue corresponding labeled boundaries by orientation-reversing isometries along the graph edges. The result is a closed hyperbolic surface. Each glued cuff has a disjoint collar of half-width $w=\operatorname{arcsinh}(1/\sinh(\ell/2))$, by the hyperbolic collar lemma~\cite[Chapter~4]{buser}. Choose a representative in the remaining core of each vertex surface. Representatives can be chosen so the distance inside each chamber from its representative to a point of any outer collar rim is bounded uniformly as $\ell\downarrow0$ for this finite graph. Here are details. In a pair of pants the common perpendicular between cuffs of lengths $a,b$ has length $s$ satisfying
 \[
  \cosh s=\frac{\cosh(c/2)+\cosh(a/2)\cosh(b/2)}{\sinh(a/2)\sinh(b/2)},
@@ -64,7 +65,9 @@ Adjacent representatives can therefore be joined with length at most $2w+C$ for 
 \section{A genus obstruction}
 \begin{theorem}On any closed orientable smooth surface of genus $g$, if balls shatter $m\ge3$ points, then $(m-3)(m-4)\le12g$.\end{theorem}
 \begin{proof}For every pair choose a ball containing the pair and excluding all other probes. Enlarge its radius slightly to make all inequalities strict. Connect the center to both selected points by paths shorter than this enlarged radius. On the surface approximate this finite collection, fixing endpoints, by piecewise smooth paths in general position, retaining the strict length bound. For instance use polygonal paths on a sufficiently fine smooth triangulation and make their finitely many segments transverse in charts. Their union, subdivided at intersections and all marked points, is a finite embedded weighted graph. Intrinsic graph distances cannot undercut surface distances. Thus each pair still has a center strictly nearer both its members than any third probe. Components without probes may be discarded.
-Assign each graph vertex to its nearest probe, breaking ties by a fixed probe order. Every assigned cell is connected: a shortest path to its assigned probe keeps the same assignment by triangle inequalities and the tie convention. Along paths from a witnessing center to the selected probes only these two labels can occur (take shortest paths and subtract the distance traveled from the strict inequalities). Thus their two cells are adjacent. Contracting the cells gives a $K_m$ minor, which embeds in the surface. Euler's edge bound $m(m-1)/2\le3m-6+6g$ gives the claim. This is the Voronoi-minor argument used for graph balls, applied after an embedded finite approximation; see Bousquet et al.~\cite{graph}.\end{proof}
+Assign each graph vertex to its nearest probe, breaking ties by a fixed probe order. Every assigned cell is connected: a shortest path to its assigned probe keeps the same assignment by triangle inequalities and the tie convention. Along paths from a witnessing center to the selected probes only these two labels can occur (take shortest paths and subtract the distance traveled from the strict inequalities).
+
+Thus their two cells are adjacent. Contracting the cells gives a $K_m$ minor, which embeds in the surface. Euler's edge bound $m(m-1)/2\le3m-6+6g$ gives the claim. This is the Voronoi-minor argument used for graph balls, applied after an embedded finite approximation; see Bousquet et al.~\cite{graph}.\end{proof}
 
 
 \clearpage

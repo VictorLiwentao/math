@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Finite Gaussian moments determine an entire ReLU function}}
 \title{Finite Gaussian moments determine an entire ReLU function}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/global-relu-moments/global-relu-moments.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/global-relu-moments/global-relu-moments.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -53,7 +53,12 @@ All functions are integrable for $|t|$ small, uniformly with an exponential tail
 where there are at most $N$ vertex terms after grouping. The recurrence proves the identity off denominator zeros and analytic continuation fills those zeros.
 
 \subsection*{Multiplicity at the origin}
-If the tested moments agree, $H^{(j)}(0)=0$ for $0\le j\le K$ by multinomial expansion. The same vanishing holds for $DH$. The right side above satisfies a constant-coefficient homogeneous differential equation with monic operator $\prod_b(\partial_t-a\cdot b)^{2N+1}$ of order at most $K+1$. Its zero initial data force it identically zero. Hence $H=0$ near zero. This holds for every generic $a$. Equivalently every homogeneous Taylor polynomial of the multivariate Laplace transform vanishes on a dense set of directions, hence is zero. The transform vanishes near the origin. For each real direction its one-dimensional transform extends to a complex strip around the imaginary axis by the exponential tail. The identity theorem and Fourier uniqueness give $g\,d\mu=0$; positivity of the input density and continuity give $g=0$ everywhere.
+
+If \(P(t)e^{ct}\) has \(\deg P\le m\), then \((d/dt-c)^{m+1}\) annihilates it. The product of these commuting operators over the distinct exponents annihilates their sum. A solution of the resulting monic constant-coefficient equation is determined by its initial derivatives up to one less than the order, which explains the multiplicity bound even when several vertices give the same exponent.
+
+If the tested moments agree, $H^{(j)}(0)=0$ for $0\le j\le K$ by multinomial expansion. The same vanishing holds for $DH$. The right side above satisfies a constant-coefficient homogeneous differential equation with monic operator $\prod_b(\partial_t-a\cdot b)^{2N+1}$ of order at most $K+1$. Its zero initial data force it identically zero.
+
+Hence $H=0$ near zero. This holds for every generic $a$. Equivalently every homogeneous Taylor polynomial of the multivariate Laplace transform vanishes on a dense set of directions, hence is zero. The transform vanishes near the origin. For each real direction its one-dimensional transform extends to a complex strip around the imaginary axis by the exponential tail. The identity theorem and Fourier uniqueness give $g\,d\mu=0$; positivity of the input density and continuity give $g=0$ everywhere.
 
 \subsection*{Compression}
 The finite vector $m(\theta)$ of moments is locally Lipschitz as a function of the parameters: on bounded parameter sets ReLU's Lipschitz property bounds parameter differences in the output by a constant times $(1+\|x\|)\|\theta-\theta'\|$, by induction over layers. The normalized nonzero secants of the moment image are covered by countably many Lipschitz images of bounded subsets of $\mathbb R^{2P}$, restricting to bounded parameters and secant length bounded below. Write $J$ for the original number of moments. For normalized secants $s$ with $|s_j|\ge1/\sqrt J$, the matrices $A$ with $As=0$ are parameterized by all columns except column $j$, solving for that column linearly. On bounded pieces this is Lipschitz in $s$ and the free entries. For $m=2P+1$ rows the exceptional matrices are thus covered by countably many Lipschitz images of dimension at most $2P+m(J-1)<mJ$. They have Lebesgue measure zero. If $m>J$, the same conclusion also follows directly from generic full column rank. Each compressed measurement is an integral of $f$ against a single fixed polynomial under $\mu$.

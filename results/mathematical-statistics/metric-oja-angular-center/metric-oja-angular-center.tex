@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A stochastically smallest angle cosine can miss the metric Oja median}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/metric-oja-angular-center/metric-oja-angular-center.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/metric-oja-angular-center/metric-oja-angular-center.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -49,11 +49,14 @@ For clarity let $F_x(\alpha)$ denote the CDF of the smaller angle, $0\le\alpha\l
  -(1+a/2)\cos\theta-(a/2)\cos3\theta .
 \]
 The density of the signed angle difference is the circular autocorrelation of $f_x$, relative to uniform measure. The constant and mean-zero parts have zero cross term. Autocorrelating each first-order harmonic halves its squared amplitude. Integrating over $[-\alpha,\alpha]$ therefore gives
-\[
+\begin{equation}\label{eq:angular-gap}
  F_B-F_A=\frac{t^2}{2\pi}\left[
  ((1+a/2)^2-s^2(1-a/2)^2)\sin\alpha+
  \tfrac34 a^2(1-s^2)\sin3\alpha\right]+E .
-\]
+\end{equation}
+
+\paragraph{Size of the third harmonic.} The identity \(\sin(3\alpha)=3\sin\alpha-4\sin^3\alpha\) gives \(|\sin(3\alpha)|\le3|\sin\alpha|\). Thus the third-harmonic correction in the expansion in~\eqref{eq:angular-gap} has magnitude at most \(9a^2|1-s^2||\sin\alpha|/4\) inside the brackets. Its order in \(a\) can be compared directly with the first harmonic before the remainder is estimated.
+
 The autocorrelation error is uniformly $O_a(t^3)$ with integral zero over the full circle, so $|E|\le C_a t^3\min(\alpha,\pi-\alpha)$. The first coefficient is $a/2+O(a^2)$ and $|\sin3\alpha|\le3\sin\alpha$. This proves $F_A<F_B$ throughout the open interval, including near its endpoints.
 
 It remains to compare with every point on the curve. At $a=0$, directions to a uniform circle as seen from a boundary point are uniform on a semicircle. For small $a$ the direction density on its inward semicircle is uniformly $(1+O(a))/\pi$ at every boundary point. Here are details. Write the curve in complex notation as $z(\theta)$. The ratio $(z(\theta)-z(\phi))/(e^{i\theta}-e^{i\phi})$ extends in $C^1$ over the diagonal, is $1+O(a)$ in $C^1$ by the integral formula for divided differences, and has a single-valued small argument. The derivative of the chord angle in $\theta$ is thus $1/2+O(a)$ on $(\phi,\phi+2\pi)$. Its endpoint limits are opposite tangent directions and its total range is a semicircle. Change variables to obtain the density bound. For $v=\alpha/\pi$ the angular CDF on a uniform semicircle is $2v-v^2$. For $v\le1/2$ this is at least $3v/2$; for $v\ge1/2$ its upper tail is at most $(1-v)/2$. The perturbed boundary probabilities and tails are within multiplicative $1+O(a)$ of these quantities. At $A$ they are within factors $1+O_a(t)$ of $v$ and $1-v$, respectively. Choosing $a,t$ as above gives $F_A<F_x$ for every boundary site and every interior threshold. Coincidences with sampled sites have probability zero. \end{proof}

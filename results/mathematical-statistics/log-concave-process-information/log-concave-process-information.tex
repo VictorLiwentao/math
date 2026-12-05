@@ -36,7 +36,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{An infinite log-concave process with non-Gaussian information fluctuations}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/log-concave-process-information/log-concave-process-information.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/log-concave-process-information/log-concave-process-information.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
@@ -46,8 +46,6 @@ We construct one log-concave process whose information variance divided by prefi
 \end{abstract}
 \section{Information content and the central-limit question}
 Let $f_n$ be the joint density of the first $n$ coordinates of a random sequence $X$. Its information content is the random variable $I_n=-\log f_n(X_1,\ldots,X_n)$. For a log-concave density in $n$ dimensions, Fradelizi, Madiman and Wang bound the variance of this variable by $n$~\cite{fmw}. Thus linear variance is a natural scale. Dongbin Li asked whether a positive limit of $\operatorname{Var}(I_n)/n$ forces $(I_n-\mathbb E I_n)/\sqrt{\operatorname{Var}(I_n)}$ to converge in law to a standard normal~\cite[\S3.3, Conjecture~9]{li}. Li proved this for independent coordinates~\cite[Proposition~3.3.1]{li}.
-
-\paragraph{At the end of a block.} The two fluctuations have different origins. The independent power-exponential coordinates produce the Gaussian term by a triangular-array central limit theorem. The common width variable survives in all the uniform coordinates, which is how a bounded random summand remains visible at the same normalization.
 
 \begin{theorem}
 There is such a process, all of whose finite coordinate projections have densities, with $\operatorname{Var} I_n/n\to 1/4$. Along a subsequence its standardized information tends to the convolution of a Gaussian and an independent bounded nonconstant variable, scaled to variance one. That limit is non-Gaussian.
@@ -60,6 +58,9 @@ For an integer $m\ge1$ let $c=1/16$, $a=c/\sqrt m$. The first coordinate $Z$ has
  H=Z^2/2,\quad L=\log(1+aZ),\quad v_j=\operatorname{Var}(H+jL),\quad
  b_j=\tfrac12-(v_j-v_{j-1}).
 \]
+
+\paragraph{Successive variance increments.} Writing \(H+jL=(H+(j-1)L)+L\) gives \(v_j-v_{j-1}=2\operatorname{Cov}(H,L)+(2j-1)\operatorname{Var}(L)\). The correction at position \(j\) thus depends only on two moments of the block law. Summing the increments telescopes, so it is possible to control every prefix of a block as well as its terminal variance.
+
 In fact $|v_j-v_{j-1}|<1/4$: put $D=a/(1-a)\le1/(15\sqrt m)$. Then $|L|\le D$, $\operatorname{sd}(H)\le1/2$ and the absolute increment is bounded by $D+2mD^2<1/4$. Thus $1/4<b_j<3/4$, ensuring log-concavity of the individual $W_j$. By substitution $|W_j|^{1/b_j}$ is $\mathrm{Gamma}(b_j,1)$, of variance $b_j$. These gamma variables have uniformly bounded absolute third centered moments, for example by the gamma fourth moment formula.
 \section{Log-concavity and variance at every coordinate}
 After revealing $j$ uniform variables the joint log-density contributed by $Z,Y_1,\dots,Y_j$ is a constant plus $-z^2/2-j\log(1+az)$ on the convex set $|z|\le1$, $0\le y_i\le1+az$. Its second derivative in $z$ is at most $-1+ma^2/(1-a)^2<0$. Multiplication by the independent power-exponential densities preserves log-concavity. Up to constants the information after $j$ full pairs is $H+jL+\sum_{i\le j}|W_i|^{1/b_i}$. Its variance telescopes to $v_0+j/2$. Immediately before $W_j$ the variance differs from this by $b_j$. Hence the difference between prefix variance and one quarter of prefix length is bounded by an absolute constant for every block and every prefix.

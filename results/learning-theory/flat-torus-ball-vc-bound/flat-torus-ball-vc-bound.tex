@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A quadratic VC bound for balls on every flat torus}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/flat-torus-ball-vc-bound/flat-torus-ball-vc-bound.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/flat-torus-ball-vc-bound/flat-torus-ball-vc-bound.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -38,10 +38,11 @@
 
 \paragraph{Conjecture.} Do et al. (2026), following Lemma 3.9~\cite{r1}, bound the standard lattice case and conjecture a quadratic bound uniform over lattices.
 
-\paragraph{Counting lifts in a fundamental domain.} A ball in a flat torus is tested by minimizing Euclidean distance over lattice translates. Counting sign patterns directly would introduce infinitely many comparisons. The packing estimate reduces the tests at each probe to a uniformly bounded finite family before the sign-pattern estimate is applied.
-
 \begin{theorem}For every full-rank lattice $\Lambda\subset\RR^d$, open or closed metric balls of arbitrary radii in $\RR^d/\Lambda$ have VC dimension at most $16(d+1)^2$.\end{theorem}
 \begin{proof}Let $V$ be the closed Voronoi cell of the origin. It is centrally symmetric and convex, and its translates tile space with disjoint interiors. Choose representatives $x_i,c\in V$ for each probe and the prospective center. Some closest lift $x_i+\lambda$ to $c$ satisfies $c-x_i-\lambda\in V$. Thus $\lambda\in V-V-V=3V$. There are at most $4^d$ candidates in $\Lambda\cap3V$, since their translates of $\operatorname{int}V$ are disjoint subsets of $4V$. This one list works for every probe and center, including in the presence of ties.
+
+The count of \(4^d\) uses only packing by disjoint translates of the fundamental cell. For each fixed sign pattern on these translates, the trace on the quotient is obtained by taking an \emph{or} over the lifts of each probe. This operation can merge sign patterns, so the upstairs arrangement gives an upper bound for the number of downstairs traces.
+
 Lift the ball parameters to $(c,t)$ with $t=r^2-|c|^2$. Each test for $w=x_i+\lambda$ becomes the affine inequality $2\langle c,w\rangle+t\ge |w|^2$. Membership of probe $i$ is the disjunction of its tests. For a finite sample, perturb the radius infinitesimally upward for closed balls and downward for open balls so all comparisons are strict; for the empty trace one may take $t$ sufficiently negative. Avoid the finitely many exact ties among all tests. Dichotomies on $m$ probes are consequently bounded by the number of chambers of $N=m4^d$ hyperplanes in dimension $D=d+1$. This is at most $\sum_{j=0}^D\binom Nj\le(eN/D)^D$ when $N\ge D$, by the standard hyperplane arrangement bound~\cite{r2} (induct on the last hyperplane). At $m=16D^2$, the exponent $\log_2(eN/D)=2d+\log_2(16eD)<16D$, giving fewer than $2^m$ chambers. The same bound holds for any subclass of fixed-radius balls.\end{proof}
 
 \begin{figure}[ht]

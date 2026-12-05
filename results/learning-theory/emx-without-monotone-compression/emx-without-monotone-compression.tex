@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={EMX learnability without bounded monotone compression}}
 \title{EMX learnability without bounded monotone compression}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/emx-without-monotone-compression/emx-without-monotone-compression.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/emx-without-monotone-compression/emx-without-monotone-compression.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -29,8 +29,6 @@
 \section{The question and the separation}
 Ben-David, Hrube\v{s}, Moran, Shpilka and Yehudayoff ask whether EMX learnability implies monotone compression for families that need not be union bounded \cite[\S7, Question 1]{emx}. A proper EMX learner uses independent draws from an unknown distribution $P$ to choose $H$ in a given family $\mathcal F$ with $P(H)$ within $\epsilon$ of $\sup_{F\in\mathcal F}P(F)$ with probability at least $1-\delta$. A size-$d$ monotone reconstruction rule must return a member of $\mathcal F$ containing the entire realizable sample from at most $d$ of its entries. The source allows the rule to depend on the sample-size bound and the transmitted sequence to be ordered and to contain repetitions.
 
-\paragraph{Learning versus reconstructing a sample.} An EMX learner must return a hypothesis of nearly optimal probability mass with high probability, while a monotone compression scheme must cover every admissible input sample by the reconstruction from its selected entries. Rare inputs can therefore impose substantial compression costs even when a learner has a uniform guarantee.
-
 \paragraph{Theorem.} There is a countable family of finite sets on a countable domain that is properly EMX-learnable for all $\epsilon,\delta>0$, but has no bounded-size monotone reconstruction rule, even in the sample-size-dependent sense.
 
 \section{Construction and learning rule}
@@ -50,6 +48,9 @@ Use every point of $H=B_t\setminus S$ once as a sample, so all these samples in 
  \binom{N_t}{t}\ \ge\ (N_t/t)^t=2^{t^2},\qquad
  \log_2((d+1)N_t^d)=\log_2(d+1)+d(t+\log_2 t).
 \]
+
+A decoder receiving at most \(d\) points from \(N_t\) sites has at most \((d+1)N_t^d\) possible unordered inputs. Their binary logarithm grows only linearly in \(t\) for fixed \(d\), up to a logarithmic term; the family that must be distinguished has logarithm at least \(t^2\). Hence any fixed decoding budget eventually misses a target.
+
 For every fixed $d$ this fails for sufficiently large $t$. It still fails with a fixed finite auxiliary alphabet of messages. The same $m$ was used for every counting comparison, so even a different decoder at each size cannot help. In particular the union-boundedness hypothesis in the known implication has genuine content. The construction has infinite VC dimension and leaves the finite-VC proper compression question separate.
 
 \section{The optimal size as the sample grows}
@@ -59,7 +60,9 @@ In fact if $d(m)$ is the least compression size valid for samples of length at m
 \]
 Order the rows of each block cyclically, and also put a fixed cyclic order on the points of the block. For a nonempty realizable sample $S$ all entries come from one block. If some row is untouched, pick a touched row whose cyclic successor is untouched. Transmit any one sample point in the touched row. The decoder omits the successor row and thus reconstructs a member of $\mathcal F$ covering $S$.
 
-If all rows are touched, $m\ge2^t$. In the cyclic order on points, each nonempty run of points outside $S$ immediately follows a point of $S$. These runs contain at least $t$ points altogether by realizability. Choose initial portions of runs of total length exactly $t$. For each portion of length $\ell$, transmit its preceding sample point $\ell$ times. The decoder uses the multiplicity of each transmitted point to recover its omitted portion, then takes the complement of the resulting $t$ points in the block. This takes exactly $t\le\log_2 m$ symbols and the two formats are distinguished by their lengths since $t\ge2$. For malformed codes take any fixed hypothesis; the empty sample also permits an arbitrary hypothesis. Thus $d(m)\le\max(1,\lfloor\log_2 m\rfloor)$ for $m\ge1$.
+If all rows are touched, $m\ge2^t$. In the cyclic order on points, each nonempty run of points outside $S$ immediately follows a point of $S$. These runs contain at least $t$ points altogether by realizability. Choose initial portions of runs of total length exactly $t$.
+
+For each portion of length $\ell$, transmit its preceding sample point $\ell$ times. The decoder uses the multiplicity of each transmitted point to recover its omitted portion, then takes the complement of the resulting $t$ points in the block. This takes exactly $t\le\log_2 m$ symbols and the two formats are distinguished by their lengths since $t\ge2$. For malformed codes take any fixed hypothesis; the empty sample also permits an arbitrary hypothesis. Thus $d(m)\le\max(1,\lfloor\log_2 m\rfloor)$ for $m\ge1$.
 
 For the reverse bound choose the largest $t$ with $t(2^t-1)\le m$. Then $t=\log_2m-O(\log\log m)$ and the earlier counting argument gives $d(m)(t+\log_2 t)+\log_2(d(m)+1)\ge t^2$. Inserting the upper bound in the last logarithm yields $d(m)\ge\log_2m-O(\log\log m)$, as claimed.
 

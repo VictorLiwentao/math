@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=18mm,top=18mm,bottom=17mm]{geometry}
+\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,8 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A sharp one-bit bound for differences of log-concave integers}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/mathematical-statistics/discrete-entropy-of-differences/discrete-entropy-of-differences.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
-
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/mathematical-statistics/discrete-entropy-of-differences/discrete-entropy-of-differences.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -53,12 +52,17 @@ Let $p$ be a log-concave probability mass on a consecutive interval of integers 
 \end{theorem}
 Majorization means that every sum of the $k$ largest entries is at least the corresponding sum for the comparison vector. Write $Q_X(m)$ for the sum of the $m$ largest masses, with $Q_X(0)=0$. Unimodality ensures this is the largest probability of a consecutive block of $m$ sites.
 \section{A shift as a binary experiment}
-Fix an integer $m\ge1$. Compare a sample from $P=\mathcal L(X)$ to one from $Q=\mathcal L(X-m)$. Larger observations favor $P$: the ratio $p_i/p_{i+m}$ is nondecreasing by log-concavity, with the usual conventions at the support ends. The curve for threshold tests (horizontal axis: probability under $Q$ of declaring $P$; vertical axis: the same probability under $P$) is concave. Indeed its successive segment slopes are the likelihood ratios in decreasing order, with randomization to split ties. Its greatest vertical distance above the diagonal is $Q_X(m)$: the excess at an integer threshold is exactly the probability of the length-$m$ block between the thresholds for $X$ and $X-m$. This also follows for unbounded supports by limits.
+Fix an integer $m\ge1$. Compare a sample from $P=\mathcal L(X)$ to one from $Q=\mathcal L(X-m)$. Larger observations favor $P$: the ratio $p_i/p_{i+m}$ is nondecreasing by log-concavity, with the usual conventions at the support ends. The curve for threshold tests (horizontal axis: probability under $Q$ of declaring $P$; vertical axis: the same probability under $P$) is concave.
+
+Indeed its successive segment slopes are the likelihood ratios in decreasing order, with randomization to split ties. Its greatest vertical distance above the diagonal is $Q_X(m)$: the excess at an integer threshold is exactly the probability of the length-$m$ block between the thresholds for $X$ and $X-m$. This also follows for unbounded supports by limits.
 If a concave curve from $(0,0)$ to $(1,1)$ has greatest vertical excess $v$, the chords joining the endpoints to a point of greatest excess enclose area $(1+v)/2$ below them. Vertical boundary segments are permitted. Thus $2\,\mathrm{AUC}-1\ge Q_X(m)$. The area is $\PP(X>X'-m)+\frac12\PP(X=X'-m)$ by integrating threshold tests and splitting ties uniformly. By symmetry of $D$,
 \[
  2\,\mathrm{AUC}-1=\PP(-m<D\le m).
 \]
-Indeed this equals $1-2\PP(D>m)-\PP(D=m)$. The interval in the display contains $2m$ integers. The $2m$ largest masses of $D$ therefore sum to at least $Q_X(m)$, the corresponding sum for the doubled vector. No assertion about the ordering of the difference masses is needed. At odd indices use concavity of cumulative decreasingly ordered masses and linear interpolation between the adjacent even indices for the doubled vector. This proves majorization.
+Indeed this equals $1-2\PP(D>m)-\PP(D=m)$. The interval in the display contains $2m$ integers. The $2m$ largest masses of $D$ therefore sum to at least $Q_X(m)$, the corresponding sum for the doubled vector. No assertion about the ordering of the difference masses is needed. It remains to compare the odd indices.
+
+\paragraph{The odd partial sums.} Let \(s_j\) denote the sum of the \(j\) largest difference masses and \(t_j\) the corresponding doubled-vector sum. The middle pair in the doubled vector has equal entries, so \(2t_{2m+1}=t_{2m}+t_{2m+2}\). Since \(s_{j+1}-s_j\) is nonincreasing, \(2s_{2m+1}\ge s_{2m}+s_{2m+2}\ge2t_{2m+1}\), also for \(m=0\) with both zeroth sums set to zero.
+
 \section{Entropy and sharpness}
 Schur concavity of R\'enyi and Shannon entropy gives the bounds. For infinite support this follows equally from the integral characterization of majorization by $\sum_i(p_i-b)_+$ and truncation of the concave or convex entropy integrands. Log-concave integer masses have exponential tails whenever their support is infinite; Shannon and every strictly positive order are finite. At order zero the assertion uses the extended support-size convention. For $p_i=(1-r)r^i$, $i\ge0$, the difference has mass $(1-r)r^{|j|}/(1+r)$. The entropy difference at Shannon order is $\log(1+r)-r\log r/(1+r)$, tending to $\log2$ as $r\uparrow1$. At finite positive orders other than one, taking the power sums of these two geometric mass functions gives a difference of $[\log(1+r^\alpha)-\alpha\log(1+r)]/(1-\alpha)$, with the same limit. At order infinity the gain is $\log(1+r)$. At order zero use the uniform law on a long finite interval, whose difference has $2n-1$ sites from an interval of $n$ sites.
 \section{Continuous consequence}

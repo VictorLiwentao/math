@@ -24,14 +24,12 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}Two perpendicular rectangles have a square as their Minkowski midpoint. At scale $1/1000$ the magnitude of this square is strictly smaller than the geometric mean of the two rectangle magnitudes, reversing Madiman's proposed inequality. We separate the values by rational bounds. The same obstruction gives counterexamples for every $1<p\le2$ and for maximum diversity. A mismatch between the support function of a square and a quadratic form gives the strict gap.\end{abstract}
 \section{Question and main result} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$. Aishwarya records the proposal as a personal communication in May 2015 and states it publicly in his 2021 dissertation (p.~12, also p.~102). We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
-
-\paragraph{The role of the orientation.} The two rectangles have equal magnitude by rotation. Consequently the proposed geometric-mean bound would force their Minkowski midpoint to have at least that same magnitude. The midpoint is a square. This reduces the disproof to a comparison of two explicit shapes at one common scale.
 
 \begin{theorem}
 In the Euclidean plane let $t=1/1000$, $\epsilon=1/100$, $Q=[-1,1]^2$,
@@ -76,11 +74,15 @@ The first equality counts the signed products on either side of each cut. The pr
 Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. The integral is therefore at least $1/2-4/\pi^2$. Using $\pi>3$ and $\sqrt2<3/2$ yields $2-E(\nu)>1/48$, uniformly. In particular $E(\nu)\le95/48$.
 
 \section{A rational certificate at one scale}
-If $D$ is a finite distance matrix in $Q$ and $M=95/48$, the matrix $M\mathbf1\mathbf1^T-D$ is positive semidefinite: for weights of nonzero sum normalize to mass one and apply the preceding bound, and use continuity for zero sum. The entrywise exponential power series and Schur's product theorem give
+\paragraph{From a signed distance bound to an exponential kernel bound.}
+Suppose a finite set has distance matrix \(D\) and every normalized signed vector has distance energy at most \(M\). Put \(A=M\mathbf1\mathbf1^T-D\). For \(w\) of nonzero total mass the assumed inequality after normalization says \(w^TAw\ge0\). Vectors of zero sum follow by continuity. The Schur product theorem~\cite{schur} then gives
 \[
- (e^{-tD_{ij}})_{ij}\succeq e^{-tM}\mathbf1\mathbf1^T .
+ (e^{-tD_{ij}})_{ij}-e^{-tM}\mathbf1\mathbf1^T
+ =e^{-tM}\sum_{k\ge1}\frac{t^k}{k!} A^{\circ k}\succeq0.
 \]
-Hence the similarity energy at mass one is at least $e^{-tM}$ and $\operatorname{Mag}(tQ)\le e^{tM}\le(1-tM)^{-1}$. Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
+Here \(A^{\circ k}\) is the entrywise power. The series converges entrywise in a fixed finite dimension; the cone of positive semidefinite matrices is closed. Testing real weights of total mass one and taking the supremum over finite samples gives \(\operatorname{Mag}(tQ)\le e^{tM}\) whenever the distance bound is uniform over samples.
+
+For the square the previous section gives \(M=95/48\). With \(tM<1\), the exponential series yields \(e^{tM}\le(1-tM)^{-1}\). Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. Its magnitude is $1+(2-\epsilon)t$ (the endpoint half-masses plus half Lebesgue measure form a weighting for the kernel on an interval). Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. The interval weighting is positive, so its maximum diversity equals its magnitude. Maximum diversity increases under inclusion and is bounded by magnitude, which proves the same reversal for maximum diversity.
 
 \section{The remaining exponents}
 Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero and its a.e.\ second derivative
@@ -103,5 +105,6 @@ The target \texttt{euclidean\_counterexample} asserts midpoint equality and the 
 \bibitem{aish} G. Aishwarya. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Some information-theoretic notions of size in the metric setting}. Ph.D. dissertation, University of Delaware (2021), pp.~12, 83, 102 and reference 38, crediting M. Madiman (May 2015).
 \bibitem{li} W. Li. \href{https://github.com/VictorLiwentao/solved-problems/tree/13ee6c96fe787df40363670d4ddbfb0923d9cfb8/results/metric-geometry/magnitude-first-variation}{Ellipsoids are the equality cases in the first-variation bound for magnitude}. Earlier research draft, projection-moment argument (2026).
 \bibitem{pend} V. S. Pendyala. \href{https://arxiv.org/abs/2610.13958}{Thirteen results in magnitude theory}. arXiv:2610.13958 (2026).
+\bibitem{schur} I. Schur. \href{https://doi.org/10.1515/crll.1911.140.1}{Bemerkungen zur Theorie der beschr\"ankten Bilinearformen mit unendlich vielen Ver\"anderlichen}. \emph{Journal f\"ur die reine und angewandte Mathematik} 140 (1911), 1--28.
 \end{thebibliography}
 \end{document}

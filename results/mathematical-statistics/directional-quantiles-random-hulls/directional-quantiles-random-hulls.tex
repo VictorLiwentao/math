@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A directional quantile criterion for random-hull concentration}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/directional-quantiles-random-hulls/directional-quantiles-random-hulls.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/directional-quantiles-random-hulls/directional-quantiles-random-hulls.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -36,8 +36,6 @@
 \begin{abstract}For a centrally symmetric continuous positive density in fixed dimension, we characterize concentration of the convex hull of independent observations about its floating body. The criterion is uniform in direction and compares two upper-tail quantiles whose probabilities differ by a constant factor. It allows the shape of the comparison body to depend on the sample size.\end{abstract}
 \paragraph{Question.} Fresen~\cite{r1} proves concentration of random convex hulls around floating bodies for log-concave laws. Nagy (2019), Problem 9~\cite{r2}, asks for extensions. We give a necessary and sufficient condition for origin-symmetric laws with continuous positive density on $\RR^d$, in fixed dimension. The conclusion is convergence in probability with dilations about the specified origin.
 
-\paragraph{Why the direction must be uniform.} Convergence of a directional maximum for each fixed normal leaves open the possibility of an exceptional normal moving with sample size. The random hull is determined by all supporting directions at once. The quantile condition and the normalization by the comparison body are designed to control those moving directions.
-
 \begin{theorem}Let $q_u(p)$ be the upper $p$-tail quantile of $\langle u,X\rangle$ and put $K_n=\bigcap_{|u|=1}\{x:u\cdot x\le q_u(1/n)\}$. For the iid sample hull $H_n$ the following are equivalent:
 \begin{enumerate}
 \item For every $\epsilon>0$, $(1-\epsilon)K_n\subset H_n\subset(1+\epsilon)K_n$ with probability tending to one (take $0<\epsilon<1$).
@@ -54,6 +52,9 @@ Under condition 2 all the directional quantiles at $a/n$ are $(1+o(1))h_{K_n}(u)
 \[
  \sup_u\PP\bigl(|h_{H_n}(u)/h_{K_n}(u)-1|>\epsilon\bigr)\longrightarrow0.
 \]
+
+\paragraph{Which probability is uniform.} The bound controls \(\sup_u\Pr(E_u)\) for the directional relative-error events \(E_u\). It permits a deterministic sequence of directions depending on \(n\). A simultaneous random-direction maximum would involve \(\Pr(\bigcup_u E_u)\), a different quantity for which the displayed supremum supplies no union estimate.
+
 To obtain simultaneous control, apply a linear change of coordinates depending on $n$ so the John ellipsoid of the symmetric $K_n$ is the unit ball. Then $B\subset K_n\subset \sqrt d B$. The last probability statement is invariant under these changes by positive homogeneity (including for directions depending on $n$). On a fixed $\eta$-net the bound holds simultaneously by a union bound. On that event $H_n\subset 2\sqrt d(1-\eta)^{-1}B$ if the relative error on the net is less than one: test a maximum-length vertex against its nearest net direction. Support functions of bounded sets are Lipschitz with constant their outer radius. Choosing the net and its error sufficiently small, using $h_{K_n}\ge1$, gives condition 1.
 
 Conversely, on the event of condition 1 all directional support values are trapped between $(1\pm\epsilon)h_{K_n}$. A quantile $q_u(a/n)$ has limiting maximum-CDF value $e^{-a}\in(0,1)$ independently of $u$. If it fell outside that interval along any sequence of directions, one tail probability for the maximum would be bounded below away from zero, contradicting condition 1 (enlarge the interval slightly if necessary). Apply this to $a,b$ and send $\epsilon$ to zero.

@@ -13,7 +13,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{A prescribed Bernoulli random witnesses every admissible distance}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/prescribed-bernoulli-dimension-witness/prescribed-bernoulli-dimension-witness.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/prescribed-bernoulli-dimension-witness/prescribed-bernoulli-dimension-witness.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -39,8 +39,6 @@ Goh, Miller, Soskova and Westrick asked whether an arbitrarily prescribed Bernou
 \section{Statement}
 Let $H$ be binary entropy in bits and use its inverse on $[0,1/2]$. Let $A_t$ be the sequences of effective Hausdorff dimension $t$, where $\dim X=\liminf_n K(X\restriction n)/n$ and $K$ is prefix complexity. Write $d(X,Y)$ for the upper asymptotic density of disagreements, and $d(X,A)$ for the infimum of such distances.
 
-\paragraph{Why prescribing the target is stronger.} The Bernoulli-random sequence is supplied before constructing a sequence of lower effective dimension. Blockwise joint counts prescribe their distance. A separate complexity lower bound is needed to ensure that no sequence of the target dimension lies closer than the prescribed one.
-
 \begin{theorem}
 Let $0\le s\le t\le1$, $p=H^{-1}(t)$, and let $Y$ be any Bernoulli $p$-Martin-L\"of random sequence. For every
 \[
@@ -65,13 +63,20 @@ In a block of length $m$, choose a two-by-two integer count table that agrees wi
 \]
 Indeed each neighbor count is the product of the two binomial coefficients obtained by allocating ones within the two fixed symbol classes.
 
-Put $L=\min(|T_U|,\max(2^{\lfloor am\rfloor},\lceil24m/\rho\rceil))$. There is a subset $B\subseteq T_U$ of size $L$ in which every $v$ has at least $L\rho/2$ neighbors. This is immediate for the full set. Otherwise take a uniform subset of size $L$: the hypergeometric lower-tail bound is $\exp(-L\rho/8)$ for each $v$, and there are at most $2^m$ words to cover. Choose the lexicographically first working subset by exhaustive search; its specification uses just the counts and $\lfloor am\rfloor$, costing $O(\log(m+1))$ bits. In particular no real probability or rate needs a computable name. We have $\log L=am+o(m)$, including at the endpoints of the rate interval. Every candidate list of neighbors in $B$ has log size at least $(a-I(U;V))m-o(m)$.
+Put $L=\min(|T_U|,\max(2^{\lfloor am\rfloor},\lceil24m/\rho\rceil))$. There is a subset $B\subseteq T_U$ of size $L$ in which every $v$ has at least $L\rho/2$ neighbors. This is immediate for the full set. Otherwise take a uniform subset of size $L$: the hypergeometric lower-tail bound is $\exp(-L\rho/8)$ for each $v$, and there are at most $2^m$ words to cover. Choose the lexicographically first working subset by exhaustive search; its specification uses just the counts and $\lfloor am\rfloor$, costing $O(\log(m+1))$ bits.
 
-With $Y$ fixed, choose $X$ independently and uniformly from the candidate list in each block. Its block index in $B$ gives $K(X\restriction N_j)\le aN_j+o(N_j)$ because the total table overhead is $O(j\log(j+1))$. Let $P_j$ be the product of the candidate-list sizes in the first $j$ blocks. Conditional on this fixed $Y$, each possible prefix of $X$ has probability $1/P_j$. By counting programs, the probability that $K(X\restriction N_j\mid Y\restriction N_j)<\log P_j-3\log(N_j+1)$ is at most $2/(N_j+1)^3$. Thus one sequence of choices satisfies the complementary lower bound for all large $j$. On the other hand, given the prefix of $X$, describing the tables and indexing the corresponding $Y$-neighbors costs at most $H(V\mid U)N_j+o(N_j)$. By the chain rule with $O(\log N_j)$ slack,
+In particular no real probability or rate needs a computable name. We have $\log L=am+o(m)$, including at the endpoints of the rate interval. Every candidate list of neighbors in $B$ has log size at least $(a-I(U;V))m-o(m)$.
+
+With $Y$ fixed, choose $X$ independently and uniformly from the candidate list in each block. Its block index in $B$ gives $K(X\restriction N_j)\le aN_j+o(N_j)$ because the total table overhead is $O(j\log(j+1))$. Let $P_j$ be the product of the candidate-list sizes in the first $j$ blocks. Conditional on this fixed $Y$, each possible prefix of $X$ has probability $1/P_j$. By counting programs, the probability that $K(X\restriction N_j\mid Y\restriction N_j)<\log P_j-3\log(N_j+1)$ is at most $2/(N_j+1)^3$.
+
+Thus one sequence of choices satisfies the complementary lower bound for all large $j$. On the other hand, given the prefix of $X$, describing the tables and indexing the corresponding $Y$-neighbors costs at most $H(V\mid U)N_j+o(N_j)$. By the chain rule with $O(\log N_j)$ slack,
 \[
  K(X\restriction N_j)\ge
  [H(V)+a-I(U;V)-H(V\mid U)]N_j-o(N_j)=aN_j-o(N_j).
 \]
+
+For a joint type the identity \(H(V)=I(U;V)+H(V\mid U)\) is exact. Substitution cancels the two apparent entropy losses, leaving \(aN_j-o(N_j)\) rather than a smaller complexity rate. Keeping the same joint type in both terms is necessary for this cancellation.
+
 Between consecutive endpoints the extra block has length $o(N_j)$, preserving both the complexity rate and the joint frequency limits.
 \end{proof}
 

@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
 \urlstyle{same}
@@ -23,7 +23,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A logarithmic gap between empirical risk minimizers under label symmetry}}
 \title{A logarithmic gap between empirical risk minimizers under label symmetry}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/symmetric-erm/symmetric-erm.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/symmetric-erm/symmetric-erm.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -54,7 +54,12 @@ On a sample consisting only of the original background, the bad ERM uses the ide
 
 For the good ERM, on a consistent sample pick any permutation that permits a consistent fit. Under its inverse, a single nonbackground observation in a block specifies that block's entire mask. Set unobserved masks and blocks with only background observations to empty. This rule fits the sample. On unrealizable samples choose any empirical minimizer. A reconstructed classifier is specified by the permutation and at most B labeled sample indices, one per block exhibiting a nonbackground label. The decoder uses empty masks elsewhere. For m ≥ 2B the probability of risk exceeding 1/4 is at most
 \[ K!\left(\sum_{j=0}^{B}{m\choose j}\right)(3/4)^{m-B}.\]
-Indeed fix the indices and permutation and condition on the labeled observations at those indices. If its risk exceeds 1/4, the hypothesis agrees with all remaining independent draws with probability at most the last factor. Take the union bound. Inconsistent decoder inputs can be assigned an arbitrary classifier. Since log(K!) ≤ K log K ≤ B and the binomial sum is at most \((em/B)^B\), this is at most 1/4 for every m ≥ cB with a universal c (for example c=64). Finally the Natarajan dimension d is between B and Br. The same coordinate in each block is shattered by the background and the fixed singleton code for that position, and the domain has Br points. Thus log d is of order r and the ratio is \(\Omega(\log d)\). This covers a family with d tending to infinity at fixed accuracy and confidence.
+
+For fixed \(K,B\), the sum of the first \(B+1\) binomial coefficients is at most \((B+1)m^B\) for \(m\ge1\). The displayed probability bound thus vanishes at least as fast as a fixed polynomial times \((3/4)^m\). Fixing the parameters before sending \(m\) to infinity is essential here.
+
+Indeed fix the indices and permutation and condition on the labeled observations at those indices. If its risk exceeds 1/4, the hypothesis agrees with all remaining independent draws with probability at most the last factor. Take the union bound. Inconsistent decoder inputs can be assigned an arbitrary classifier. Since log(K!) ≤ K log K ≤ B and the binomial sum is at most \((em/B)^B\), this is at most 1/4 for every m ≥ cB with a universal c (for example c=64).
+
+Finally the Natarajan dimension d is between B and Br. The same coordinate in each block is shattered by the background and the fixed singleton code for that position, and the domain has Br points. Thus log d is of order r and the ratio is \(\Omega(\log d)\). This covers a family with d tending to infinity at fixed accuracy and confidence.
 
 \paragraph{Scope.} Written proof. Searched the original title, the numbered questions, symmetric ERM gaps, the Cantor class and tight Natarajan bounds. The specific symmetric separation was not located in that search. Independent mathematical review and priority confirmation are pending.
 

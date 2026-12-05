@@ -22,7 +22,7 @@
 \newcommand{\R}{\mathbb R}
 \title{The shortest prediction interval has infinite identifiable elicitation complexity}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/shortest-interval-complexity/shortest-interval-complexity.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/shortest-interval-complexity/shortest-interval-complexity.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -41,12 +41,12 @@
 
 Suppose that a report is determined by $d$ expectations after a single observation. Any two laws with all $d$ equations zero at the same report must also give the same value after applying a link to that report. A perturbation of the standard Gaussian preserves those equations and changes the shortest interval's length. The argument works for each finite $d$.
 
-\paragraph{What a dimensional lower bound excludes.} Fix any finite collection of identification equations. The construction varies a smooth density while holding these equations fixed at the chosen report. A change in the required interval length then defeats every link from that report, even a discontinuous link.
-
 \section{Question} Rafael Frongillo and Ian A. Kash identify the complexity of the smallest prediction interval as open in their 2018 preprint, discussion~\cite{r1}, and again in Section 6 of the Biometrika version. Their identifiable complexity uses a single observation and finitely many real-valued moment conditions. Previous direct scoring obstructions appear in Fissler, Frongillo, Hlavinov\'a and Rudloff, Theorem 4.16~\cite{r2}. Their Proposition 4.20 uses a function-valued identification condition. The modal interval studied by Dearborn and Frongillo~\cite{r3} instead fixes the width.
 \begin{theorem}Fix $0<\alpha<1$. Even on smooth positive densities with $(\log f)''<-1/2$, no finite-dimensional strictly identifiable report followed by any link yields the shortest $\alpha$-interval length. The same conclusion holds for the interval itself and hence for the identifiable elicitation complexity.\end{theorem}
 \begin{proof}
 Suppose $T$ works and let $f$ be the standard normal density. At $r=T(f)$, write the identification coordinates as $v_j(y)$, $1\le j\le k$. Their expectations at $f$ are zero, finite Lebesgue integrals. Since $f$ is bounded below locally, $v_j$ are locally integrable. Write $I=[a,b]$ for the centered interval of $f$-mass $\alpha$ and $L=b-a$. The normal density has its unique maximum-mass window at this centered location for fixed length $L$, so $L$ is its shortest feasible length.
+
+\paragraph{Why moving the best window is sufficient.} If a mass-preserving perturbation makes one window of the old optimal length carry strictly more than \(\alpha\), continuous dependence of its mass on either endpoint permits shortening it slightly while keeping mass at least \(\alpha\). Thus one strict window inequality changes the value of the shortest-length functional; it is unnecessary to identify the new optimal window.
 
 Choose a bounded open neighborhood of the two endpoints and let $h$ range over compactly supported smooth functions there. Impose the finite system
 \[
@@ -56,7 +56,9 @@ Some solution satisfies $h(b)-h(a)\ne0$. Otherwise the linear functional $h\maps
 
 Set $g=f+\epsilon h$. For small nonzero $\epsilon$ this is positive, smooth, normalized, and satisfies $(\log g)''<-1/2$: on a fixed compact containing the support this follows by $C^2$ continuity and a positive lower bound on $f$, and outside it nothing changes. These perturbations approach $f$ in every fixed smooth seminorm as $\epsilon\to0$. The constrained expectations imply $T(g)=r$. The old interval still has mass $\alpha$, but the derivative at $s=a$ of $\int_s^{s+L}g$ is $g(b)-g(a)=\epsilon(h(b)-h(a))\ne0$. Some translate therefore has strictly greater mass, and continuity allows shortening it while retaining at least $\alpha$. The length has changed at fixed report.
 \end{proof}
-For clarity, shortest intervals exist and are unique on the class in the theorem. For each fixed width $\ell>0$ the ratio $g(s+\ell)/g(s)$ decreases strictly from above one to below one by strong log-concavity. The window mass has one maximizer. Its maximum is continuous and strictly increasing in $\ell$ from zero to one (the density is bounded and positive). Thus the endpoints at the prescribed mass are also unique. If a convex domain of distributions is required, use a sufficiently small $C^2$ ball of normalized additive smooth perturbations of $f$ supported in a fixed compact containing the endpoints. All satisfy the same curvature bound. The argument here does not require an eliciting loss for the intermediate: identification alone forces the contradiction.
+For clarity, shortest intervals exist and are unique on the class in the theorem. For each fixed width $\ell>0$ the ratio $g(s+\ell)/g(s)$ decreases strictly from above one to below one by strong log-concavity. The window mass has one maximizer. Its maximum is continuous and strictly increasing in $\ell$ from zero to one (the density is bounded and positive).
+
+Thus the endpoints at the prescribed mass are also unique. If a convex domain of distributions is required, use a sufficiently small $C^2$ ball of normalized additive smooth perturbations of $f$ supported in a fixed compact containing the endpoints. All satisfy the same curvature bound. The argument here does not require an eliciting loss for the intermediate: identification alone forces the contradiction.
 \section*{Formal correspondence}
 The reader statement permits an arbitrary report type and link. Each equation takes one real observation. The model consists of normalized positive smooth densities with $(\log f)''<-1/2$. The proof package also constructs perturbations in the Gaussian report fiber and excludes links to the entire interval. The impossibility concerns identifiable intermediate reports under the stated integrability conditions.
 

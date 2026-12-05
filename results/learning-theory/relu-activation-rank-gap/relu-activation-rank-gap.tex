@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={An exponential gap between activation rank and polynomial Jacobian rank}}
 \title{An exponential gap between activation rank and polynomial Jacobian rank}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-activation-rank-gap/relu-activation-rank-gap.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-activation-rank-gap/relu-activation-rank-gap.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -52,11 +52,16 @@ Let $t_0=x\in(0,1)$. Implement successive iterations of the tent map by
  h_{j,1}=\max(2t_{j-1}-1,0),\qquad
  t_j=1-h_{j,0}-h_{j,1}.
 \]
+
+On \([0,1]\) the update reads \(t_j=1-|2t_{j-1}-1|\). For every \(u\in(0,1)\), its two preimages \(u/2\) and \(1-u/2\) are strictly on opposite sides of the hinge. Composing the chosen inverse branches realizes any finite strict itinerary without hitting a breakpoint.
+
 Each $t_j$ is an affine expression in the hidden features, so its use at the next layer requires no extra neuron. On each open half of $(0,1)$ exactly one unit is on and $t\mapsto 1-|2t-1|$ maps that half bijectively onto $(0,1)$. Every binary word of length $L$ is therefore the itinerary of an interior point $x_w>0$. For instance start at $t_L=1/2$ and use the inverse branches $y\mapsto y/2$ and $y\mapsto1-y/2$ in reverse order. Use a scalar affine output with both incoming weights nonzero.
 
 For every word $w$, select the path from the input through the indicated neuron in each layer to the output. On the row for $x_w$ this column has entry $x_w$. On any other row that path contains an inactive neuron. The selected rows and columns form a diagonal $2^L$-by-$2^L$ matrix with positive diagonal. Every preactivation tested at these finitely many points has strict sign, so the same diagonal submatrix persists throughout a nonempty parameter neighborhood. The source's full-measure genericity and supertransversality theorem supplies parameters there meeting its hypotheses; all batch points are jointly smooth there.
 
-There are four parameters in the first layer, six in each of $L-1$ subsequent hidden layers and three at the output. Polynomial-ring row independence implies independence over the fraction field, by clearing denominators. Hence $r_R(J)\le D=6L+1$. Already $L=6$ gives $64>37$. There is also a separation with fewer samples than parameters. For each hidden unit, multiply its incoming variables and bias by a positive scalar and divide its outgoing weights by that scalar. Every path polynomial is invariant, since a path using that neuron contains one incoming factor and one outgoing factor. Differentiating the scaling at one gives a symbolic null vector for $J$. The $2L$ such vectors are independent over the fraction field: in the coordinate of each hidden bias only its own vector is nonzero. Thus $r_R(J)\le D-2L=4L+1$. At $L=5$ retain any 22 of the 32 diagonal rows and matching columns. Their activation rank is 22 while $r_R(J)\le21$, even though there are 31 parameters.
+There are four parameters in the first layer, six in each of $L-1$ subsequent hidden layers and three at the output. Polynomial-ring row independence implies independence over the fraction field, by clearing denominators. Hence $r_R(J)\le D=6L+1$. Already $L=6$ gives $64>37$. There is also a separation with fewer samples than parameters.
+
+For each hidden unit, multiply its incoming variables and bias by a positive scalar and divide its outgoing weights by that scalar. Every path polynomial is invariant, since a path using that neuron contains one incoming factor and one outgoing factor. Differentiating the scaling at one gives a symbolic null vector for $J$. The $2L$ such vectors are independent over the fraction field: in the coordinate of each hidden bias only its own vector is nonzero. Thus $r_R(J)\le D-2L=4L+1$. At $L=5$ retain any 22 of the 32 diagonal rows and matching columns. Their activation rank is 22 while $r_R(J)\le21$, even though there are 31 parameters.
 
 \section*{Real-linear dependence}
 With the masks fixed, write $E_Z^R=A m$, where $m$ is the vector of complete-path monomials (source Lemma~7.3). Distinct complete paths give distinct nonconstant monomials, since edge variables are independent and an ordered path in a layered graph is recovered from its edges. This includes the one-edge output-bias path. For real coefficients $c_i$, the identity $c^TJ=0$ means that every partial derivative of $c^TA m$ vanishes. In characteristic zero this polynomial is constant. It has no constant term, so distinctness of its monomials forces $c^TA=0$. The converse follows by differentiating. Thus the real row-relation spaces coincide.\hfill$\square$

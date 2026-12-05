@@ -25,8 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Which limits can information content have?}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits/information-fluctuation-limits.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
-
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits/information-fluctuation-limits.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -62,7 +61,9 @@ Write $f\propto e^{-U}$ with $\inf U=0$, choosing a lower semicontinuous convex 
 \]
 Indeed $l_n(z)=C-\sqrt n\,z+n\log g(\EE S+\sqrt n\,z)$ and $(\log g)''\le -(g'/g)^2\,ds$ by concavity. The last inequality follows also by locally smoothing $g$ and passing to the limit.
 
-Suppose the centered variables converge weakly along some sequence of dimensions to a nondegenerate law. Closure of log-concavity gives a density on the interval of a nondegenerate one-dimensional limit. Almost-everywhere density convergence and the local uniform convergence theorem for concave functions on the interior of their domain give $l_n\to l=\log p$ uniformly on compact subintervals of the interior of the limiting support (Cule and Samworth, Proposition 2, cited below). On any strictly smaller compact interval, the secant slope bounds on a concave function then bound $|l_n'|$ by a common constant a.e. Testing the displayed inequality against a nonnegative smooth function supported there gives $l''\le-dz$. Thus $l(z)+z^2/2$ is concave on the support interior and extends as a log-concave factor, with zero density outside. The limiting mean is zero: the bound $\operatorname{Var}I\le n$ of Fradelizi, Madiman and Wang gives uniform integrability of the first moments. A degenerate limit must therefore be zero.
+Suppose the centered variables converge weakly along some sequence of dimensions to a nondegenerate law. Closure of log-concavity gives a density on the interval of a nondegenerate one-dimensional limit. Almost-everywhere density convergence and the local uniform convergence theorem for concave functions on the interior of their domain give $l_n\to l=\log p$ uniformly on compact subintervals of the interior of the limiting support (Cule and Samworth, Proposition 2, cited below). On any strictly smaller compact interval, the secant slope bounds on a concave function then bound $|l_n'|$ by a common constant a.e. Testing the displayed inequality against a nonnegative smooth function supported there gives $l''\le-dz$.
+
+Thus $l(z)+z^2/2$ is concave on the support interior and extends as a log-concave factor, with zero density outside. The limiting mean is zero: the bound $\operatorname{Var}I\le n$ of Fradelizi, Madiman and Wang gives uniform integrability of the first moments. A degenerate limit must therefore be zero.
 
 \section{Sufficiency}
 First suppose $V$ is finite convex and $L$-Lipschitz. On $\RR^n$ give $X$ radial potential
@@ -77,7 +78,14 @@ There is nevertheless a CLT whenever $\operatorname{Var}I/n\to1$. More quantitat
 \[
  W_2(S-\EE S,G_{n+1}-\EE G_{n+1})\le\sqrt{n-\operatorname{Var}I}.
 \]
-Here is a direct proof. The ratio of the density of $S$ to the unshifted gamma density is proportional to $(g(s)/s)^n$ on $s>0$, nonincreasing since $g$ is concave and nonnegative at its right limit at zero. Hence $\EE S\le n+1$ by the one-crossing criterion for stochastic order. Shift the gamma by $b=\EE S-(n+1)\le0$ to match means. Where the $S$ density exceeds the shifted gamma density one must have $s\ge0$ and $g(s)>C(s-b)$ for a positive constant $C$. This is an interval. If the two densities differ, equal mass and equal mean force negative differences on both sides of this interval, which consequently has two finite endpoints. Subtract from a convex test function its chord between these endpoints: the resulting function is nonpositive inside and nonnegative outside. Integration yields $S\preceq_{\rm cx}G_{n+1}+b$. Strassen's martingale coupling theorem gives a coupling with $\EE[G_{n+1}+b\mid S]=S$. Its mean squared discrepancy is the variance difference $(n+1)-(\operatorname{Var}I+1)$. This proves the bound. Divide by $\sqrt n$, use the independent exponential coupling of $S$ to $I$ and the usual gamma CLT. Thus the Gaussian limit holds at the upper endpoint, whereas the exact variance examples above rule it out at every fixed interior fraction.
+Here is a direct proof. The ratio of the density of $S$ to the unshifted gamma density is proportional to $(g(s)/s)^n$ on $s>0$, nonincreasing since $g$ is concave and nonnegative at its right limit at zero. Hence $\EE S\le n+1$ by the one-crossing criterion for stochastic order. Shift the gamma by $b=\EE S-(n+1)\le0$ to match means. Where the $S$ density exceeds the shifted gamma density one must have $s\ge0$ and $g(s)>C(s-b)$ for a positive constant $C$. This is an interval. If the two densities differ, equal mass and equal mean force negative differences on both sides of this interval, which consequently has two finite endpoints. Subtract from a convex test function its chord between these endpoints: the resulting function is nonpositive inside and nonnegative outside. Integration yields $S\preceq_{\rm cx}G_{n+1}+b$. Strassen's martingale coupling theorem~\cite{strassen} gives a coupling with $\EE[G_{n+1}+b\mid S]=S$. Write \(T=G_{n+1}+b\). Since \(\mathbb E[ST]=\mathbb E[S^2]\), expansion gives
+\[
+ \mathbb E[(T-S)^2]=\mathbb E[T^2]-\mathbb E[S^2]
+ =\operatorname{Var}(T)-\operatorname{Var}(S)
+ =n-\operatorname{Var}(I).
+\]
+The middle equality uses the matched means. Centering both variables therefore gives the stated \(W_2\) bound. Divide by $\sqrt n$, use the independent exponential coupling of $S$ to $I$ and the usual gamma CLT. Thus the Gaussian limit holds at the upper endpoint, whereas the exact variance examples above rule it out at every fixed interior fraction.
+
 \paragraph{Scope and sources.} The exact cutoffs answer Conjecture 8; the limit classification describes the larger class without a prescribed variance. A Gaussian base gives a second version of the cutoff example: its squared radius divided by two has the gamma law with shape $n/2$. The same conditioning and continuity proof realizes every fixed $0<\beta<1/2$ with that base. The process question requires a distinct argument. Dongbin Li, dissertation (2023), pp.~75--76~\cite{ref1};
 Fradelizi, Madiman and Wang, sharp varentropy and concentration~\cite{ref2};
 Cule and Samworth, convergence of log-concave densities~\cite{ref3};
@@ -92,5 +100,6 @@ The written construction conditions a radial gamma variable on a ball, chooses t
 \bibitem{ref1} Dongbin Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{\emph{A study of information content in linear and metric spaces}}. University of Delaware dissertation, 2023, Conjecture~8.
 \bibitem{ref2} Matthieu Fradelizi, Mokshay Madiman and Liyao Wang. Optimal Concentration of Information Content for Log-Concave Densities. \emph{Progress in Probability} (2016), 45--60. \href{https://arxiv.org/abs/1508.04093}{arXiv:1508.04093}; \href{https://doi.org/10.1007/978-3-319-40519-3_3}{doi:\nolinkurl{10.1007/978-3-319-40519-3_3}}.
 \bibitem{ref3} M. Cule and R. Samworth. \href{https://doi.org/10.1214/09-EJS505}{\emph{Theoretical properties of the log-concave maximum likelihood estimator of a multidimensional density}}. Electronic Journal of Statistics 4 (2010), 254--270.
+\bibitem{strassen} V. Strassen. \href{https://doi.org/10.1214/aoms/1177700153}{The existence of probability measures with given marginals}. \emph{Annals of Mathematical Statistics} 36 (1965), 423--439.
 \end{thebibliography}
 \end{document}

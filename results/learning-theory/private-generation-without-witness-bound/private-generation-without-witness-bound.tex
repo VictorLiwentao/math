@@ -13,7 +13,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Private generation without a public witness bound}}
 \title{Private generation without a public witness bound}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/private-generation-without-witness-bound/private-generation-without-witness-bound.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cdce9ba17370df0ec8981d9db36ce548fa9d0ffa/results/learning-theory/private-generation-without-witness-bound/private-generation-without-witness-bound.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -58,6 +58,9 @@ For every \(\eta>0\) there is a \textbf{finite multiset of points of \(U\)} whos
 
 \textbf{Two privacy inequalities.} Let \(Y\) denote the output under iid \(P\). By independently replacing one coordinate, privacy in both directions gives, for every sample position \(i\),
 \[ e^{-\varepsilon}\,\mathbb E P(Y)\ \le\ \Pr(Y=X_i)\ \le\ e^\varepsilon\,\mathbb E P(Y).\]
+
+\paragraph{The independent replacement.} After one input is replaced by an independent observation, the original \(X_i\) is independent of the output \(Y'\) on the modified sample. Conditional on \(Y'\), the probability of a match is \(P(\{Y'\})\). Averaging converts the collision probability to expected atom mass, to which the privacy comparison applies.
+
 Indeed the untouched copy of \(X_i\) is independent of the output on the replaced data. Together with a union bound, exponential generation error is equivalent to exponentially small \(\mathbb E f_P(Y)\) for a private mechanism (the discrepancy is at most a factor \(1+ne^\varepsilon\) in one direction and \(1+e^\varepsilon\) in the other). For a fixed \(P\), under input \(Q\) the expectation of this same \(f_P\) is at most \([1+(e^\varepsilon-1)\|P-Q\|_{\rm TV}]^n\) times its expectation under \(P\). This follows by conditioning on all but one coordinate, using the privacy ratio for a nonnegative test, then telescoping the coordinate replacements.
 
 \textbf{Necessity.} Group laws into increasing strata so that for \(P\in\mathcal P_j\), \(\mathbb E_P f_P(Y)\le e^{-n/j}\) whenever \(n\ge j\). Enlarge \(j\) as needed to absorb constants and onset times. Choose \(\rho_j\) with \((e^\varepsilon-1)\rho_j<1/(2j)\). For \(n\ge k\) the law of the output at \(Q\) has average \(f_P\) at most \(e^{-n/(2k)}\) simultaneously over \(\mathcal A(Q,k)\). Every law on a countable set is arbitrarily well approximated in total variation by a uniform law on a finite multiset. Since \(0\le f_P\le1\), this gives the required list.

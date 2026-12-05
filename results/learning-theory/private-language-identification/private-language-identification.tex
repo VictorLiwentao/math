@@ -11,7 +11,7 @@
 \newcommand{\Prob}{\mathbb P}
 \title{Which languages can a private learner identify in the limit?}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/9d124d48bd1dcd7f3e237a737819f3ccb465ab8c/results/learning-theory/private-language-identification/private-language-identification.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/9d124d48bd1dcd7f3e237a737819f3ccb465ab8c/results/learning-theory/private-language-identification/private-language-identification.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -34,12 +34,12 @@
 For a countable family of infinite languages, pure differentially private identification from every repetition-free enumeration is possible exactly when distinct languages have finite intersection. This closes the gap between the adversarial identification bounds of Mehrotra, Velegkas, Yu and Zhou (COLT 2026). With lists of size $k$, the criterion is finite intersection of every $k+1$ distinct languages. The same theorems hold under a finite uniform R\'enyi privacy bound of any order greater than one. With unrestricted repetitions the corresponding intersections must be empty. When every word repeats infinitely, fixed positive additive privacy slack recovers the classical list identification criterion. The lower bound preserves a closed event of the output transcript while inserting arbitrarily late evidence for a target. If $d$ is the largest number of jointly overlapping languages, the optimal worst-case success probability is $\min(1,k/d)$, with value zero for unbounded $d$.
 \end{abstract}
 
-\paragraph{The enumeration convention.} The presentation contains no repetitions. Finite pairwise intersections then bound how long two different languages can support the same distinct observations, while an infinite common part supports the privacy obstruction.
-
 \section{Model and classification}
 Let $U$ be countable and let $\mathcal L=(L_i)$ be a finite or countable family of distinct infinite subsets of $U$. An enumeration has range exactly its target language. At time $t$ a causal randomized learner outputs a list of at most $k$ indices using the first $t$ inputs. Success for target $i$ means that for some finite $T$ every list from time $T$ onward contains $i$. We require probability one for every fixed valid enumeration. For $k=1$ this is Gold's eventual identification criterion \cite{gold}. The list criterion follows Charikar, Pabbaraju and Tewari \cite[Def.~5]{cpt}.
 
 Write $P_x$ for the law of the whole sequence of output lists on input $x$. Privacy applies to all input streams. Two are neighbours when they differ at a single time. Pure $\varepsilon$-differential privacy under continual release requires $P_{x'}(A)\le e^\varepsilon P_x(A)$ for every neighbouring pair and every measurable transcript event. Mehrotra et al.\ \cite[Thms.~1.5, C.5]{mv} proved that finite pairwise intersections suffice for identification on repetition-free enumerations and that infinite intersection precludes identification if at least one directed difference is finite. Their lower bound leaves open two languages with infinite intersection and \emph{both} directed differences infinite. They also ask about weaker privacy notions.
+
+\paragraph{Measurability of eventual inclusion.} Eventual inclusion of a fixed language is a countable union over start times of countable intersections of output-coordinate events. Privacy for the entire transcript therefore applies to this event directly, although no fixed finite time decides whether it occurs.
 
 \begin{theorem}\label{main}
 Fix $k\ge1$ and $\varepsilon>0$. On repetition-free enumerations the family is privately identifiable with lists of size $k$ if and only if every $k+1$ distinct members have finite common intersection. The criterion also holds when every word may appear any finite number of times. If arbitrary repetitions are permitted, the criterion is that every $k+1$ distinct members have empty common intersection.
@@ -97,7 +97,9 @@ For every prescribed $\varepsilon>0$ the supremum, over all pure $\varepsilon$-p
 The same value holds under any prescribed positive finite R\'enyi budget of order $\alpha>1$. There is a learner attaining the value.
 \end{theorem}
 \begin{proof}
-Theorem~\ref{minimax} gives the upper bound, taking arbitrarily large finite subfamilies if $d=\infty$. If $d=\infty$ the lower bound zero is automatic. Suppose $d<\infty$ and use the disjoint noisy blocks in the proof of Theorem~\ref{main}, with the acceptance threshold and noise tolerance there set using $d$ in place of $k$. For each tested index $i$ maintain its cost, equal to $i$ plus the cumulative number of blocks in which it was tested and failed the threshold. Rank all tested indices by increasing cost, breaking ties by increasing index. On the almost-sure event of eventually accurate noises, the true index has bounded cost and hence eventually constant cost. Let $S$ be the set of all indices with bounded cost on this transcript.
+Theorem~\ref{minimax} gives the upper bound, taking arbitrarily large finite subfamilies if $d=\infty$. If $d=\infty$ the lower bound zero is automatic. Suppose $d<\infty$ and use the disjoint noisy blocks in the proof of Theorem~\ref{main}, with the acceptance threshold and noise tolerance there set using $d$ in place of $k$.
+
+For each tested index $i$ maintain its cost, equal to $i$ plus the cumulative number of blocks in which it was tested and failed the threshold. Rank all tested indices by increasing cost, breaking ties by increasing index. On the almost-sure event of eventually accurate noises, the true index has bounded cost and hence eventually constant cost. Let $S$ be the set of all indices with bounded cost on this transcript.
 
 There are at most $d$ indices in $S$. Otherwise $d+1$ fixed indices would all pass in every sufficiently late block. Each misses at most $3n_h/(8d)$ inputs in such a block, so all their languages share at least $n_h(1-3(d+1)/(8d))\ge n_h/4$ positions there. This contradicts the defining intersection bound in either text model. The set $S$ is thus finite and contains the true index. Eventually its members occupy the first $|S|$ ranks in a fixed order. In fact their costs stabilize, say with maximum $M$. Every competing index greater than $M$ has cost greater than $M$, and the finitely many other competitors have diverging cost. Eventually they too cost more than $M$.
 

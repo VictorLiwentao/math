@@ -25,7 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Finite samples can lose magnitude continuity at a singleton}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/finite-sample-magnitude-discontinuity/finite-sample-magnitude-discontinuity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/finite-sample-magnitude-discontinuity/finite-sample-magnitude-discontinuity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 
 \makeatletter
@@ -46,8 +46,6 @@ Finite subsets of a single compact convex tractable subset of $L^1[0,1]$ converg
 \end{abstract}
 \paragraph{Question.} Kali\v{s}nik and Le\v{s}nik conjectured that magnitude is continuous on the finite subsets of any tractable subspace of $L_1$, with the Hausdorff metric. The companion conjecture about compact subsets has a prior counterexample with an infinite limiting set. We disprove the finite-subset assertion at a single point.
 
-\paragraph{A useful contrast within the construction.} Hausdorff closeness to the origin controls the lengths of individual spokes. The weighting equation also counts how many spokes there are. Letting their number increase while their lengths shrink leaves a contribution that can be computed exactly at scale one.
-
 \begin{theorem}
 There is a compact convex tractable $T\subset L_1[0,1]$ containing finite sets $F_n\to\{0\}$ with
 \[
@@ -55,12 +53,18 @@ There is a compact convex tractable $T\subset L_1[0,1]$ containing finite sets $
  \operatorname{Mag}(\{0\})=1.
 \]
 \end{theorem}
+
 Take the $n$ indicators of the intervals of the uniform $n$-partition of $[0,1]$, and add the zero function to form $F_n$. They have norm $1/n$, and different indicators in a single partition have distance $2/n$. The union of the $F_n$ is compact because the finite levels shrink to zero. Its closed convex hull $T$ is compact by total boundedness of convex hulls of totally bounded sets in a Banach space. Its elements take values in $[0,1]$ almost everywhere.
 \section{Tractability of the single ambient space}
-Every closed ball of $T$ is compact. To verify finite magnitude, map $f\in T$ to the indicator of its subgraph in the square $[0,1]^2$, and subtract the constant $1/2$ there. The resulting vector has squared $L^2$ norm exactly $1/4$, and squared Hilbert distances are the original $L_1$ distances. Consequently on every finite subset the similarity at scale $t$ is $e^{-t/2}\exp(2t G_{ij})$, with $G$ its matrix of centered Hilbert inner products. By the Schur product theorem its exponential dominates the all-ones matrix in the positive semidefinite order before multiplying by the prefactor. Thus every signed mass-one vector has energy at least $e^{-t/2}$. Since $L_1$ is of negative type its exponential kernels on distinct sites are strictly positive definite; the magnitude is the reciprocal minimum signed energy and is bounded by $e^{t/2}$. This proves finite magnitude for $T$ and all its closed balls, precisely the required tractability.
+Every closed ball of $T$ is compact. To verify finite magnitude, map $f\in T$ to the indicator of its subgraph in the square $[0,1]^2$, and subtract the constant $1/2$ there. The resulting vector has squared $L^2$ norm exactly $1/4$, and squared Hilbert distances are the original $L_1$ distances. Consequently on every finite subset the similarity at scale $t$ is $e^{-t/2}\exp(2t G_{ij})$, with $G$ its matrix of centered Hilbert inner products.
+
+By the Schur product theorem its exponential dominates the all-ones matrix in the positive semidefinite order before multiplying by the prefactor. Thus every signed mass-one vector has energy at least $e^{-t/2}$. Since $L_1$ is of negative type its exponential kernels on distinct sites are strictly positive definite; the magnitude is the reciprocal minimum signed energy and is bounded by $e^{t/2}$. This proves finite magnitude for $T$ and all its closed balls, precisely the required tractability.
 \section{Exact value on each level}
 Write $r=e^{-1/n}$. The root-to-leaf similarities are $r$, and distinct leaves have similarity $r^2$. A weighting $w$ solves $Zw=\mathbf1$. Assign each leaf weight $1/(1+r)$ and the root weight $1-nr/(1+r)$. The root row is one. A leaf row equals $r(1-nr/(1+r))+(1+(n-1)r^2)/(1+r)=1$. The sum of the weights is $1+n(1-r)/(1+r)$, as claimed. Since $d_H(F_n,\{0\})=1/n$, this disproves continuity on finite subsets of the same compact convex tractable ambient space. The ambient space itself has the one-point property by the bound above. Changing the underlying interval length to $L$ replaces the limiting excess $1/2$ by $L/2$.
 \section{Comparison with the star-shaped argument}
+
+Taylor expansion at zero gives \(n\tanh(1/(2n))=1/2-1/(24n^2)+O(n^{-4})\). Thus the excess over the singleton survives even though the first correction to its limiting excess tends to zero quadratically. The number of leaves grows in the same expression as their distances shrink.
+
 Every nonempty compact subset of $T$ itself has the one-point property, by the same uniform bound at scale $t$. Thus the forward implications in Proposition 3.9 of arXiv v2 (March 2026) would contradict the finite levels above. In that proof $\delta B^T(0,1)\subset B^T(0,\delta)$ gives a \emph{lower} bound on the larger ball's magnitude; the one-point property of the scaled unit ball supplies no upper bound on the larger ball. A normed vector space has equality of these balls, whereas a star-shaped subset need only satisfy the inclusion. This identifies the step where the example departs from the claimed implication.
 \paragraph{Sources.}
 S. Kali\v{s}nik and D. Le\v{s}nik (first posted 2025), Definition 3.2 and Conjecture 5.1~\cite{r1};

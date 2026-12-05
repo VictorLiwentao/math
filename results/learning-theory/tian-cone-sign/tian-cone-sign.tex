@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue!60!black]{hyperref}
 \usepackage{xcolor}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The cone-sign conjecture for two ReLU neurons}}
@@ -9,7 +9,7 @@
 \setlength{\parskip}{0.5em}
 \title{The cone-sign conjecture for two ReLU neurons}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI Codex}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0c88a2d4e8e739a6fef38fe9f9329b980f7c77c8/results/learning-theory/tian-cone-sign/tian-cone-sign.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0c88a2d4e8e739a6fef38fe9f9329b980f7c77c8/results/learning-theory/tian-cone-sign/tian-cone-sign.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -97,6 +97,8 @@ It is strictly increasing as a function of $z$ since $P,D>0$ and $z\cot z$ decre
 \section*{Noncollinear critical points with one teacher inside}
 Immediately after Theorem 4, Tian asks about stationary points with exactly one teacher inside the student cone. Such in-plane critical points exist even with linearly independent teachers and students. The following construction gives a continuous family of strict saddles of positive loss.
 
+\paragraph{From curvature to a descent direction.} At a critical configuration with the stated second derivative, a feasible direction \(v\) with \(v^T\nabla^2L\,v<0\) gives \(L(w+tv)-L(w)=t^2v^T\nabla^2L\,v/2+o(t^2)<0\) for sufficiently small nonzero \(t\). Vanishing of the angular first variation alone would leave this sign undetermined.
+
 Let $x$ denote a teacher direction inside and $y$ one outside; take their lengths to be $1$ and $\rho>0$. For independent student directions the two angular residual equations reduce to
 \[
  F(x)+\rho F(y)=0,\qquad F(b-x)+\rho F(b-y)=0 .
@@ -115,13 +117,17 @@ For the interior derivative the required inequality, by differentiating $F$ at $
 \[
  \frac{g(2q)}{\pi-h(2q)}>\cot q-\frac1{\pi-q}.
 \]
-Equivalently $[\pi-h(2q)]/[(\pi-q)^2\sin^2 q]$ must be strictly increasing. Put $U=q\csc^2q-\cot q$. The last quotient is $2(\pi-2q+U)/(\pi-q)^2$. The sign of its derivative is the sign of $(\pi-q)U'+2U-2q$. Since $3(\sin q-q\cos q)-\sin^3q$ vanishes at zero and has derivative $3\sin q(q-\sin q\cos q)>0$, we have $U'=2\csc^2q(1-q\cot q)>2/3$ and $U>2q/3$ by integration from zero. Thus $(\pi-q)U'+2U-2q>2(\pi-2q)/3>0$. This proves the inequality. The implicit function theorem now gives a local branch $y(x)$ with $y(q)=\pi+q$ and $y'(q)=R'(q)/R'(\pi+q)<0$. For $x\ne q$ sufficiently near $q$, this ensures $y(x)\ne x+\pi$. One teacher stays strictly inside and the other strictly outside. The positive student lengths persist by continuity. Thus the two teacher directions and the two student directions are each linearly independent, for every opening $b$. The loss is positive because the teacher has a genuine kink on a hyperplane where the student function is locally affine at generic points.
+Equivalently $[\pi-h(2q)]/[(\pi-q)^2\sin^2 q]$ must be strictly increasing. Put $U=q\csc^2q-\cot q$. The last quotient is $2(\pi-2q+U)/(\pi-q)^2$. The sign of its derivative is the sign of $(\pi-q)U'+2U-2q$. Since $3(\sin q-q\cos q)-\sin^3q$ vanishes at zero and has derivative $3\sin q(q-\sin q\cos q)>0$, we have $U'=2\csc^2q(1-q\cot q)>2/3$ and $U>2q/3$ by integration from zero.
+
+Thus $(\pi-q)U'+2U-2q>2(\pi-2q)/3>0$. This proves the inequality. The implicit function theorem now gives a local branch $y(x)$ with $y(q)=\pi+q$ and $y'(q)=R'(q)/R'(\pi+q)<0$. For $x\ne q$ sufficiently near $q$, this ensures $y(x)\ne x+\pi$. One teacher stays strictly inside and the other strictly outside. The positive student lengths persist by continuity. Thus the two teacher directions and the two student directions are each linearly independent, for every opening $b$. The loss is positive because the teacher has a genuine kink on a hyperplane where the student function is locally affine at generic points.
 
 There is a negative-curvature direction at the midpoint for every $b$, after allowing the two lengths to adapt. Rotate both students by $t$ with opening fixed and choose the positive lengths $r_1(t),r_2(t)$ from the radial normal equations. These lengths depend smoothly on $t$ near zero. In the relative coordinate system the teachers have angles $x=q-t$, $y=\pi+q-t$. The derivative of the profiled loss is a fixed positive multiple of
 \[
  -r_1(t)[F(x)+\rho F(y)]+r_2(t)[F(b-x)+\rho F(b-y)] .
 \]
-To verify this identity, radial optimality eliminates the length derivatives. Increasing the first student angle differentiates its teacher kernel to $g(x)$ and its student cross-kernel to $g(b)$, giving the first residual with negative sign. Increasing the second student angle gives the reflected residual with positive sign. Both have the same factor $1/A$ times the Gaussian kernel normalization. At $t=0$ both bracketed sums vanish and $r_1=r_2=r$. Differentiating once more yields a positive multiple of $2r[F'(q)+\rho F'(\pi+q)]<0$. Since the full gradient vanishes there, this is a strictly negative Hessian direction. By continuity of the Hessian at these configurations, the nearby noncollinear stationary branch for every $b$ also consists of strict saddles.
+To verify this identity, radial optimality eliminates the length derivatives. Increasing the first student angle differentiates its teacher kernel to $g(x)$ and its student cross-kernel to $g(b)$, giving the first residual with negative sign. Increasing the second student angle gives the reflected residual with positive sign. Both have the same factor $1/A$ times the Gaussian kernel normalization. At $t=0$ both bracketed sums vanish and $r_1=r_2=r$. Differentiating once more yields a positive multiple of $2r[F'(q)+\rho F'(\pi+q)]<0$.
+
+Since the full gradient vanishes there, this is a strictly negative Hessian direction. By continuity of the Hessian at these configurations, the nearby noncollinear stationary branch for every $b$ also consists of strict saddles.
 
 \section*{Consequence and priority}
 Tian's elimination condition for a stationary point is a positive weighted sum of these residuals equal to zero. In particular, teachers strictly on the same side of the student's cone-membership test cannot satisfy that condition. The argument establishes the conditional theorem in the paper on its stated in-plane domain. Configurations with one teacher inside and one outside can have competing signs. A global classification of stationary points or an online training guarantee would require additional arguments.

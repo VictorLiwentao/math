@@ -10,7 +10,7 @@
 \newcommand{\Pp}{\mathbb P}
 \title{Private generation in the limit on uncountable collections}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ff37960f7e9977f2ffa01797a05aafc3397be9c9/results/learning-theory/private-generation-uncountable/private-generation-uncountable.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ff37960f7e9977f2ffa01797a05aafc3397be9c9/results/learning-theory/private-generation-uncountable/private-generation-uncountable.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -34,8 +34,6 @@ Every countable collection of infinite languages admits pure differentially priv
 \end{abstract}
 
 \paragraph{Source of the question.} Anay Mehrotra, Grigoris Velegkas, Xifan Yu and Felix Zhou (uncountable collections in \S{}5)~\cite{mvyz}.
-
-\paragraph{Why eventual success is fragile.} The ordinary generator can use its single observation to distinguish choices that privacy couples. The second family makes the additive privacy allowance visible as an exact probability rather than a bound on sample size.
 
 \section{Model and statements}
 An enumeration $x=(x_t)_{t\ge1}$ of an infinite language $L$ lists all its elements. A causal randomized generator outputs a word $w_t$ at time $t$. It succeeds if, for some finite time, every subsequent $w_t$ belongs to $L\setminus\{x_1,\ldots,x_t\}$. All lower bounds here use injective enumerations fixed independently of the realized random bits. The positive results allow repetitions. Utility is the infimum of the success probabilities over all targets and enumerations. Neighboring input streams differ in one coordinate. For output transcript laws $P_x$ the privacy requirement is
@@ -63,7 +61,9 @@ We include the late-edit argument used in our note on private language identific
 For every Borel transcript event $B$ and $\eta>0$, there is an injective enumeration $y$ of $L$ with $P_y(B)\ge P_x(B)-\eta$.
 \end{lemma}
 \begin{proof}
-By inner regularity on the countable discrete word product, take a closed $F\subseteq B$ losing less than $\eta/2$ in probability under $P_x$. Let $F_T$ require that the first $T$ outputs extend to a member of $F$. Since $F_T\downarrow F$, on a given input $z$ we can make $\omega(P_z(F_T\setminus F))$ arbitrarily small. Editing a single input after $T$ preserves $P_z(F_T)$ by causality, so the decrease in $P_z(F)$ is at most this small quantity. Enumerate $L$ in a fixed order. For each next word already in the current stream, freeze a longer prefix containing it. If it is absent, replace one unprotected entry sufficiently far out by that word, and freeze through the edit. Advance the frozen length at every stage and spend at most $\eta 2^{-j-1}$ on edit $j\ge1$. All streams are injective, lie in $L$, and every required word is eventually frozen. Their limit is an enumeration $y$. Each $F_T$ has the same probability on $y$ as on every sufficiently late intermediate stream. Taking $T\to\infty$ gives the assertion.
+By inner regularity on the countable discrete word product, take a closed $F\subseteq B$ losing less than $\eta/2$ in probability under $P_x$. Let $F_T$ require that the first $T$ outputs extend to a member of $F$. Since $F_T\downarrow F$, on a given input $z$ we can make $\omega(P_z(F_T\setminus F))$ arbitrarily small. Editing a single input after $T$ preserves $P_z(F_T)$ by causality, so the decrease in $P_z(F)$ is at most this small quantity. Enumerate $L$ in a fixed order.
+
+For each next word already in the current stream, freeze a longer prefix containing it. If it is absent, replace one unprotected entry sufficiently far out by that word, and freeze through the edit. Advance the frozen length at every stage and spend at most $\eta 2^{-j-1}$ on edit $j\ge1$. All streams are injective, lie in $L$, and every required word is eventually frozen. Their limit is an enumeration $y$. Each $F_T$ has the same probability on $y$ as on every sufficiently late intermediate stream. Taking $T\to\infty$ gives the assertion.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{columns}]
@@ -75,6 +75,9 @@ For the lower bound use constants $c\ge1$ and $0<a\le1$ such that $P_x(E)\le cP_
  \le \frac c{M_i}\sum_{j\in D_i}Q(j)^a
  \le c M_i^{-a}.
 \]
+
+\paragraph{Averaging over a column.} For \(0<a\le1\) and nonnegative numbers with sum at most one, concavity gives \(M^{-1}\sum_{j=1}^M q_j^a\le(M^{-1}\sum_j q_j)^a\le M^{-a}\). Applied conditionally to the selected column, this estimate holds regardless of the behavior already exposed in other columns.
+
 The last step uses concavity and $\sum_{j\in D_i}Q(j)\le1$. Thus $\Pp(w_t\in L)<\eta$ for every $t$, averaging over both inputs and generator randomness. By Fatou's lemma the probability of eventually always outputting members of $L$ is at most $\eta$. Fix a selection with conditional probability of infinitely many nonmembers at least $1-\eta$ (or arbitrarily close). On that fixed selection nonmembership infinitely often is a Borel event depending only on outputs. Lemma~\ref{extend} gives a full enumeration preserving its probability up to $\eta$. Let $\eta\downarrow0$.
 \end{proof}
 
@@ -90,9 +93,13 @@ For the upper bound let a rule guarantee $p_j$ whenever column $j$ is cofinite. 
 
 For $|J|=1$, continue by listing the remainder of the unique column outside $H$. This is a legal target. On eventual success the output at every sufficiently large time lies in that column and is still unseen at that time. By Fatou's lemma a sufficiently late last round supplies the claim.
 
-For the step, reserve $j\in J$ and write $J'=J\setminus\{j\}$. Construct one infinite continuation in stages. Append the least remaining allowed height in $C_j$. Apply the induction hypothesis to $J'$ from this new prefix, excluding $H$ and all words protected at earlier stages. With probability at least $p(J')-b_h$ there is an output in $U_{J'}$ during this stage absent from the prefix at its end. The discrete word space is countable. Hence we can choose a finite set of such still-absent words so that, with probability at least $p(J')-2b_h$, one of them was output during this stage. Protect them permanently by excluding them from future inputs. Take $b_h\downarrow0$. Choices use the rule's laws and never its realized outputs.
+For the step, reserve $j\in J$ and write $J'=J\setminus\{j\}$. Construct one infinite continuation in stages. Append the least remaining allowed height in $C_j$. Apply the induction hypothesis to $J'$ from this new prefix, excluding $H$ and all words protected at earlier stages. With probability at least $p(J')-b_h$ there is an output in $U_{J'}$ during this stage absent from the prefix at its end. The discrete word space is countable.
 
-The continuation enumerates a language cofinite in $C_j$. Let $E$ be the event of outputting a protected witness in infinitely many of its respective stages. The inequality $\Pp(\limsup E_h)\ge\limsup\Pp(E_h)$ gives $\Pp(E)\ge p(J')$. Every protected witness is permanently outside the language. Consequently $E$ is disjoint from eventual success, which has probability at least $p_j$. On $E$, at all sufficiently late horizons a previous output during the continuation is a permanently absent member of $U_J$. On eventual success, at all sufficiently late horizons the output at the horizon itself is an unseen member of $U_J$: any target word outside $U_J$ was present in the initial prefix. Applying Fatou to the union of these two disjoint events proves the finite extension claim at some late horizon. Induction is complete. Its claimed probability cannot exceed one, giving $p(J)\le1$ for every finite $J$. Taking the supremum proves the bound on the sum. A uniform positive lower bound on infinitely many columns is thus impossible. A full-support lottery still gives positive success for each individual target.
+Hence we can choose a finite set of such still-absent words so that, with probability at least $p(J')-2b_h$, one of them was output during this stage. Protect them permanently by excluding them from future inputs. Take $b_h\downarrow0$. Choices use the rule's laws and never its realized outputs.
+
+The continuation enumerates a language cofinite in $C_j$. Let $E$ be the event of outputting a protected witness in infinitely many of its respective stages. The inequality $\Pp(\limsup E_h)\ge\limsup\Pp(E_h)$ gives $\Pp(E)\ge p(J')$. Every protected witness is permanently outside the language.
+
+Consequently $E$ is disjoint from eventual success, which has probability at least $p_j$. On $E$, at all sufficiently late horizons a previous output during the continuation is a permanently absent member of $U_J$. On eventual success, at all sufficiently late horizons the output at the horizon itself is an unseen member of $U_J$: any target word outside $U_J$ was present in the initial prefix. Applying Fatou to the union of these two disjoint events proves the finite extension claim at some late horizon. Induction is complete. Its claimed probability cannot exceed one, giving $p(J)\le1$ for every finite $J$. Taking the supremum proves the bound on the sum. A uniform positive lower bound on infinitely many columns is thus impossible. A full-support lottery still gives positive success for each individual target.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{tag}]

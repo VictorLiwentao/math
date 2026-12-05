@@ -10,7 +10,7 @@
 \hypersetup{pdftitle={How precisely must one measure resistance to recover every missing edge?},pdfauthor={Wentao Li}}
 \title{How precisely must one measure resistance\\ to recover every missing edge?}
 \author{Wentao Li\\\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/18759fec943887832ad2c13a2a74b86d40064f7f/results/graph-theory/resistance-completion/resistance-completion.pdf}{November 27, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/18759fec943887832ad2c13a2a74b86d40064f7f/results/graph-theory/resistance-completion/resistance-completion.pdf}{November 27, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -37,8 +37,6 @@ In a connected simple graph on $n$ labeled vertices, suppose the adjacency matri
 Bennett, Black, Nayyeri and Warton~\cite{r1} first posted their graph-inference problem in 2025. Their ALT 2026 paper asks in Section 1.1 whether graph completion can combine a subquadratic number of queries in $k$ with polynomial running time. Theorem 37 gives exact recovery by enumerating a finite alphabet after $k$ queries. Section 6.3 and Theorem 39 identify the weighted solution as the minimizer of a log-determinant objective and discuss polynomial convergence of numerical optimization. We use that objective and prove a discrete decoding guarantee with an explicit noise radius and a rational bit-complexity bound. Earlier, Hoskins, Musco, Musco and Tsourakakis~\cite{r2} studied inference from partial and noisy resistance data in a different observation model.
 
 Let $U$ be the $k$ missing unordered pairs. All other conductances are known nonnegative rationals. The unknown conductance on each pair belongs to the same explicitly listed rational alphabet $A=\{a_0<\cdots<a_s\}\subset[0,W]$, and all known conductances are at most $W$. Zero represents an absent edge. The true graph is connected. Assume $n\ge2$, $k\ge1$, $s\ge1$, since the other cases require no inference. Put $\Delta=\min_i(a_{i+1}-a_i)>0$. For every $e\in U$, the one query supplies a rational $y_e$ with $|y_e-\res_e(w)|\le\eta$, where $w$ denotes the vector of true conductances on $U$.
-
-\paragraph{Decoding from one observation per pair.} The unknown conductances lie in a discrete alphabet. The decoder uses the resistance errors to separate the actual alphabet point from competing assignments. The lower bound uses a pair of distinct graphs with nearby readings, which addresses the information available even to a decoder with unlimited computation.
 
 \paragraph{Exact decoding theorem.}
 If $\eta<\Delta/(nW)^2$, a deterministic algorithm recovers $w$ in polynomial bit time from these $k$ readings. The time is polynomial in $n,k$ and the encoding lengths of the rational data including a promised rational error bound $\eta$. In the unweighted case take $A=\{0,1\}$ and $W=1$. In particular, exact readings suffice for polynomial-time exact completion.
@@ -102,6 +100,9 @@ Writing $r_n$ for the supremum of the uniformly decodable error radii for this s
 \[
             1/n^2\le r_n\le 1/[n(n-2)],\qquad \lim_{n\to\infty} n^2 r_n=1 .
 \]
+
+Multiplying the bounds on \(r_n\) by \(n^2\) gives an interval from one to \(n/(n-2)\), of width \(2/(n-2)\) for \(n>2\). Thus the leading constant is forced even though the two finite-order bounds need not agree.
+
 The upper bound concerns querying the missing pairs themselves. It leaves other choices of queried pairs unrestricted by this example.
 
 

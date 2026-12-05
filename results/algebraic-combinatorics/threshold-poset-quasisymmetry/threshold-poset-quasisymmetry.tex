@@ -12,7 +12,7 @@
 \DeclareMathOperator{\QSym}{QSym}
 \title{Which threshold-labeled posets are quasisymmetric?}
 \author{Wentao Li}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/threshold-poset-quasisymmetry/threshold-poset-quasisymmetry.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/threshold-poset-quasisymmetry/threshold-poset-quasisymmetry.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{xcolor}
@@ -38,8 +38,6 @@
 Every nonzero quasisymmetric output reduces to strict, weak and deleted edges. Finite forbidden patterns characterize the labelings. General computable thresholds give an undecidable recognition problem.
 \end{abstract}
 
-\paragraph{The input to recognition.} The finite forbidden-pattern test reconstructs conditions from the undecorated poset. Allowing arbitrary computable thresholds changes the input model and leads to a separate undecidability assertion.
-
 Let $P$ be a nonempty finite poset on $n$ vertices with covers $e=(u,v)$ pointing upward. Give $e$ a weakly increasing function $f_e:\mathbb N_{>0}\to\mathbb Z\cup\{\infty\}$. A tableau is a map $a$ to the positive integers with $a(u)\le f_e(a(v))$. Its weight is $\prod_u x_{a(u)}$. Write $K_f$ for the sum. Lam and Pylyavskyy, Problem 7.1~\cite{ref1} ask which such sums are quasisymmetric. We give a normal form and a finite forbidden-pattern criterion on the threshold functions, including the computability limits of testing it.
 
 \begin{theorem}Every quasisymmetric $K_f$ is either zero or the enumerator of a constraint system on the vertices of $P$ obtained by retaining each cover as strict or weak, or deleting it. For a fixed $P$ the full class of quasisymmetric threshold labelings is defined by avoidance of an effectively constructible finite list of simultaneous edge-comparison patterns.\end{theorem}
@@ -48,6 +46,9 @@ If some threshold is bounded above by a finite constant, restrict all colors to 
 \[
  b_{j+1}> f_e(b_j),\qquad f_e(b_{j+1})\ge b_j .
 \]
+
+\paragraph{Effectiveness of a proposed witness.} The condition on \(b_{j+1}\) involves the threshold at the already chosen \(b_j\). Each such evaluation is effective for a computable threshold. Certifying one proposed next entry is therefore distinct from deciding whether an appropriate witness exists at every stage.
+
 Finiteness, unboundedness and monotonicity allow simultaneous choice at every step. On this alphabet $b_i\le f_e(b_j)$ holds for $i<j$, fails for $i>j$, and has fixed truth value on the diagonal. We obtain the claimed comparison system by relabeling the $b_i$ consecutively. A quasisymmetric function agrees with its restriction to, and renumbering of, any infinite subalphabet. Conversely every such comparison system has a quasisymmetric output because its constraints depend only on relative order and equality. Each can itself be realized using thresholds $i,i-1,\infty$. This describes the possible outputs; a distinct recognition test determines whether a given labeling produces one.
 
 \paragraph{Computing the forbidden list from the undecorated poset.}
@@ -55,7 +56,9 @@ For $1\le s\le n$ form all abstract patterns consisting of one nondecreasing vec
 
 Precompute its histogram as follows. For each surjection $g:V(P)\twoheadrightarrow[s]$ retain it if $g(u)\le r_e(g(v))$ on every cover. Increment the bin indexed by $(|g^{-1}(1)|,\ldots,|g^{-1}(s)|)$. For each possible normal form $H$ (each edge strict, weak or deleted, and the additional zero model), calculate its reference histogram for each $s$ by this same finite rule: the row entries are $j-1,j,s$, respectively; all bins are zero for the zero model. Mark the abstract patterns whose histograms differ from the one for $H$ as bad for $H$.
 
-A labeling passes precisely when some one $H$ has no occurring bad pattern. Indeed the first paragraph provides a single $H$ at every alphabet size if $K_f$ is quasisymmetric. For the reverse direction, every monomial of degree $n$ uses $s\le n$ colors. Its coefficient is exactly the corresponding histogram bin on those colors. Passing therefore gives equality with $K_H$. A single forbidden list can be bounded by $2n$ ordered integer positions. Enumerate all patterns on at most $2n$ colors and compute histograms on each of their ordered subalphabets of at most $n$ colors (restrict and re-index the comparisons). Forbid the pattern whenever two subalphabets of equal size have different histograms. Indeed any failed quasisymmetry identity has two witnessing alphabets, each of size at most $n$, and their union realizes a forbidden pattern. Conversely such a pattern certifies an actual coefficient discrepancy. This bound controls the number of positions in the certificate; their numerical values can be unbounded.
+A labeling passes precisely when some one $H$ has no occurring bad pattern. Indeed the first paragraph provides a single $H$ at every alphabet size if $K_f$ is quasisymmetric. For the reverse direction, every monomial of degree $n$ uses $s\le n$ colors. Its coefficient is exactly the corresponding histogram bin on those colors. Passing therefore gives equality with $K_H$. A single forbidden list can be bounded by $2n$ ordered integer positions. Enumerate all patterns on at most $2n$ colors and compute histograms on each of their ordered subalphabets of at most $n$ colors (restrict and re-index the comparisons). Forbid the pattern whenever two subalphabets of equal size have different histograms.
+
+Indeed any failed quasisymmetry identity has two witnessing alphabets, each of size at most $n$, and their union realizes a forbidden pattern. Conversely such a pattern certifies an actual coefficient discrepancy. This bound controls the number of positions in the certificate; their numerical values can be unbounded.
 
 \paragraph{Recognition and rigidity.}
 For thresholds with Presburger-definable graphs (with a separate predicate for infinity), pattern occurrence is an existential query in Presburger arithmetic, hence decidable. For total computable thresholds the quasisymmetry property is co-recursively enumerable on the promise of monotone total inputs: a discrepancy of two finite coefficient counts can be enumerated. It is already co-r.e.-hard for one cover. Given a machine, let $f(i)=i+1$ if it halts within $i$ steps and $i$ otherwise. This is total, nondecreasing and finite. If it never halts the enumerator is quasisymmetric. If it halts, an adjacent pair of sufficiently large colors can appear in both orders across the cover, whereas two colors separated by two can appear in only one order. Their squarefree coefficients differ. This is a reduction from nonhalting and proves undecidability.

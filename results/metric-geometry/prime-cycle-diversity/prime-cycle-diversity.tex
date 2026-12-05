@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Consecutive residues minimize magnitude and maximum diversity of sumsets}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/03cf5a5953d993d35c6eb77d3b3ee9ef796716a5/results/metric-geometry/prime-cycle-diversity/prime-cycle-diversity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/03cf5a5953d993d35c6eb77d3b3ee9ef796716a5/results/metric-geometry/prime-cycle-diversity/prime-cycle-diversity.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -39,8 +39,6 @@ On every prime cycle with unit graph distances and similarity exp(-distance), co
 \end{abstract}
 
 \paragraph{Source of the question.} Gautam Aishwarya (Section 3.2.5, question after Proposition 3.2.47)~\cite{ref1}.
-
-\paragraph{Which kernel is optimized.} A periodic comparison kernel identifies the gain for a nonconsecutive set. That gain must survive the passage back to the actual graph-distance kernel before the sumset comparison can be applied.
 
 \paragraph{Problem.} Aishwarya asks whether the magnitude or maximum diversity of a sumset in $\mathbb Z/p\mathbb Z$ is minimized by taking consecutive residues for the summands of the prescribed sizes. The graph has unit edges and the specified similarity is $e^{-d}$. We prove both comparisons in that normalization.
 
@@ -80,6 +78,9 @@ $\epsilon_N=(q^{h+1}+q^N)/(1-q^N)$. Consequently the minimum probability energy 
 \[
  D_{\max}(I_k)-V\le \frac{V^2\epsilon_N}{1-V\epsilon_N}.
 \]
+
+If energy is bounded below by \(V^{-1}-\epsilon_N>0\), its reciprocal is at most \(V/(1-V\epsilon_N)\). Subtracting \(V\) gives the error \(V^2\epsilon_N/(1-V\epsilon_N)\). The positive denominator is essential when transferring a kernel perturbation to a diversity estimate.
+
 For clarity, here are strict rational bounds for this comparison. The elementary estimates $0.36787<q<0.36788$ give $\Delta>0.1558$. For $N=7$ the largest possible $V$ occurs at $k=5$ by monotonicity under inclusion. Then $V=4f(1)+f(3)<2.754$ and $\epsilon_7<0.01925$, which give a bound below $0.155$. For odd $N\ge9$, use $V\le U_N=1+0.47(N-3)$ and $\epsilon_N\le e_N=1.06(0.368)^{(N+1)/2}$. The latter follows by factoring $q^{h+1}$ and using $h\ge4$. At $N=9$, $U_N^2 e_N/(1-U_N e_N)<0.12$. Thereafter $U_{N+2}/U_N<1.25$, and $1.25^2(0.368)<1$, so both $U_N^2e_N$ and $U_Ne_N$ decrease. This proves $D_{\max}(S)>D_{\max}(I_k)$ for every nonarc.
 
 \paragraph{Signed magnitude.} We check that $K$ has a positive weighting in this range. The inverse quadratic form above gives $\|G^{-1}\|_\infty\le(1+q)/(1-q)<2.17$, where the norm is maximum absolute row sum. By summing geometric tails on the whole cycle,

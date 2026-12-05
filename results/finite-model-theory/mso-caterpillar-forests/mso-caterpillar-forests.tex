@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Monadic second-order convergence for caterpillar forests}}
 \title{Monadic second-order convergence for caterpillar forests}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/finite-model-theory/mso-caterpillar-forests/mso-caterpillar-forests.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5fe32a7d007bf35456a2e73113e49c0cd122104b/results/finite-model-theory/mso-caterpillar-forests/mso-caterpillar-forests.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -32,9 +32,9 @@ Every monadic second-order sentence has a limiting probability in the uniform la
 
 \paragraph{Source of the question.} Peter Heinig, Tobias Müller, Marc Noy and Anusch Taraz (\S{}6, the caterpillar-forest prediction immediately before Conjecture 6.3)~\cite{ref1}.
 
-\paragraph{From components to a limit law.} A uniform forest is assembled from components, whereas a monadic second-order sentence is a global assertion. The component-count criterion provides the bridge between the random enumeration and logical convergence.
+\paragraph{Component criterion.} A decomposable labelled class contains exactly the disjoint unions of multisets of its allowed connected graphs, with the empty union admitted. Write $A(z)=\sum a_nz^n$ for its exponential generating function, so $n!a_n$ is the number on $[n]$. Suppose $a_n>0$ eventually and $a_{n-1}/a_n\to\rho\in(0,\infty)$. Fix a rank $q$. The finitely many MSO types of rank $q$ partition the connected graphs. Write $C_i(z)$ for the EGF of the allowed connected graphs of type $i$.
 
-\paragraph{Component criterion.} A decomposable labelled class contains exactly the disjoint unions of multisets of its allowed connected graphs, with the empty union admitted. Write $A(z)=\sum a_nz^n$ for its exponential generating function, so $n!a_n$ is the number on $[n]$. Suppose $a_n>0$ eventually and $a_{n-1}/a_n\to\rho\in(0,\infty)$. Fix a rank $q$. The finitely many MSO types of rank $q$ partition the connected graphs. Write $C_i(z)$ for the EGF of the allowed connected graphs of type $i$. Suppose each $C_i$ either diverges at $\rho$ or has radius of convergence strictly exceeding $\rho$. Then the probability of every sentence of rank $q$ converges. In particular it suffices if each $C_i$ extends meromorphically to a neighbourhood of the closed disk of radius $\rho$.
+Suppose each $C_i$ either diverges at $\rho$ or has radius of convergence strictly exceeding $\rho$. Then the probability of every sentence of rank $q$ converges. In particular it suffices if each $C_i$ extends meromorphically to a neighbourhood of the closed disk of radius $\rho$.
 
 To prove this, the EGF for a fixed unlabelled connected graph $H$ is $w_H(z)=z^{|H|}/|\operatorname{Aut}H|$. For finitely many such connected graphs, the joint falling factorial moment of their component counts, with multiplicities $m_H$, is
 \[
@@ -42,6 +42,8 @@ To prove this, the EGF for a fixed unlabelled connected graph $H$ is $w_H(z)=z^{
                \prod_H |\operatorname{Aut}H|^{-m_H},
 \]
 with out-of-range coefficients zero. This follows by marking an ordered list of distinct components of each kind. Smoothness makes these moments converge to those of independent Poisson variables of means $w_H(\rho)$. The Poisson laws are moment-determinate, giving joint convergence.
+
+\paragraph{Where the automorphism factor enters.} On any fixed \(h\) labels an unlabelled component \(H\) has \(h!/|\operatorname{Aut}H|\) distinct labelled realizations. The factor \(h!\) cancels the denominator incurred in choosing its label set. One inverse automorphism factor remains for each designated component.
 
 If $C_i$ has radius exceeding $\rho$, choose $s>\rho$ below that radius. There is a constant $B$ such that $a_{n-k}/a_n\le B s^k$ for all sufficiently large $n$ and $0\le k\le n$. Multiply successive ratio bounds for large indices and absorb the finitely many initial coefficients into $B$, allowing zero initial coefficients. The expected number of type-$i$ components of size greater than $h$ is at most $B\sum_{k>h}[z^k]C_i(z)\,s^k$, tending to zero uniformly. Finite truncation thus yields independent Poisson limits with means $C_i(\rho)$ for all these types jointly. If $C_i(\rho)=\infty$, its components from finite lists alone converge to Poisson variables of arbitrarily large means. For any fixed threshold the full count exceeds it with probability tending to one. If $C_i(\rho)<\infty$ and $C_i$ is meromorphic as above, it cannot have a pole at the positive point $\rho$. Its radius is at least $\rho$ by coefficientwise domination by $A$. Pringsheim's theorem for nonnegative coefficients rules out radius exactly $\rho$, giving the stated sufficient condition.
 

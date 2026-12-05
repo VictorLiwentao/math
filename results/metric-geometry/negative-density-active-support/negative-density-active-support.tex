@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}\usepackage[margin=1in]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{Negative signed equilibrium density can lie inside the positive optimizer's support}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/negative-density-active-support/negative-density-active-support.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\title{Negative signed equilibrium density can lie inside the positive optimizer's support}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/92327bba1fba5d778ffa820801faca2317bf47ad/results/metric-geometry/negative-density-active-support/negative-density-active-support.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{xcolor}
@@ -26,8 +26,6 @@
 Finch asked whether negative signed equilibrium density for Euclidean distance must lie in a gap of the maximizing probability's support. Seven integer-coordinate points give the opposite signs at one point. Replacing the points by small round circles gives a smooth compact Euclidean curve on which a whole component has negative signed density and positive probability density.
 \end{abstract}
 
-\paragraph{Why the two signs settle the issue.} The two optimization problems use the same point set. Strict opposite signs at the same point certify that negativity of its signed mass need not exclude it from the support of the optimal probability.
-
 For a compact set with Euclidean distance, put $I(p)=\iint |x-y|\,dp(x)dp(y)$. The signed problem maximizes $I$ over finite signed measures of mass one, and the positive problem maximizes it over probabilities. Finch \cite[Section 7, Question 5]{f} asks whether negativity for the first excludes support for the second. We address the general question for the Euclidean kernel. The smooth counterexample below has seven connected components, and makes no assertion about support along any particular ellipse.
 \begin{theorem}There is a compact smooth embedded union of circles such that its signed equilibrium is strictly negative on an entire circle and its unique maximizing probability is strictly positive on that circle. Already seven Euclidean points suffice for the sign discrepancy.\end{theorem}
 \begin{proof}
@@ -46,12 +44,17 @@ Write $D$ for their distance matrix and $S=\{1,2,3,5,6,7\}$. For $A$ the full in
 \]
 The potential of $p_{\rm all}$ is constant. On $S$ the potential of $p_S$ is constant and off $S$ it is strictly smaller. These conditions certify, respectively, the unique signed and positive maxima: for any admissible competitor $q$, expand $I(q)-I(p)=2I(p,q-p)+I(q-p)$. The linear term is zero in the signed problem and nonpositive in the positive one. The quadratic term is strictly negative for a nonzero signed perturbation of zero mass, by strict negative type of Euclidean distance \cite[Lemma A.2]{f}.
 
-For the smooth version attach to each center $x_i$ its own two-dimensional plane $P_i$ orthogonal to the center space and all the other planes. In $\mathbb R^{3+14}$ take the circles $C_i=x_i+\varepsilon S^1(P_i)$. The cross distances between $C_i$ and $C_j$ are constant $\sqrt{D_{ij}^2+2\varepsilon^2}$. The mean distance from a point of $C_i$ to its normalized uniform probability is $4\varepsilon/\pi$. Replace $D$ by the matrix with these cross distances and this new diagonal. This matrix and its $S$ submatrix tend to the certified invertible matrices as $\varepsilon\downarrow0$. Thus their inverses and normalized masses persist continuously and all the strict signs persist. Distribute those masses uniformly on their circles: the signed potential is constant everywhere, while the positive potential is constant on the supported circles and strictly smaller on the omitted circle. The same energy argument, for arbitrary finite signed measures, proves optimality and uniqueness. Circle 3 has both asserted signs.
+For the smooth version attach to each center $x_i$ its own two-dimensional plane $P_i$ orthogonal to the center space and all the other planes. In $\mathbb R^{3+14}$ take the circles $C_i=x_i+\varepsilon S^1(P_i)$. The cross distances between $C_i$ and $C_j$ are constant $\sqrt{D_{ij}^2+2\varepsilon^2}$. The mean distance from a point of $C_i$ to its normalized uniform probability is $4\varepsilon/\pi$. Replace $D$ by the matrix with these cross distances and this new diagonal. This matrix and its $S$ submatrix tend to the certified invertible matrices as $\varepsilon\downarrow0$.
+
+Thus their inverses and normalized masses persist continuously and all the strict signs persist. Distribute those masses uniformly on their circles: the signed potential is constant everywhere, while the positive potential is constant on the supported circles and strictly smaller on the omitted circle. The same energy argument, for arbitrary finite signed measures, proves optimality and uniqueness. Circle 3 has both asserted signs.
 \end{proof}
 \paragraph{Exact certificate.} For ease of checking, the companion program uses only integer square roots and rational arithmetic. Here is its algorithm in full mathematical terms. For $B=10^{12}$ set $D^0_{ij}=\lfloor\sqrt{B^2\sum_l(x_{il}-x_{jl})^2}\rfloor/B$. On each index set of size $n$, invert $D^0_A$ by rational elimination, set $z^0=(D^0_A)^{-1}\mathbf1$, and compute $e=\|(D_A^0)^{-1}\|_\infty n/B$. The program checks $e<1$. The Neumann bound gives $\|z-z^0\|_\infty\le h=e\|z^0\|_\infty/(1-e)$. For $s=\mathbf1^Tz^0>nh$ and $p_i^0=z_i^0/s$ this gives
 \[
  |p_i-p_i^0|\le (h+|p_i^0|nh)/(s-nh).
 \]
+
+If each of \(n\) unnormalized entries moves by at most \(h\), their sum moves by at most \(nh\). A nominal sum \(s>nh\) therefore stays positive. The normalized interval certifies the sign of a coordinate only if its error bound is smaller than the absolute nominal coordinate.
+
 The two indicated mass intervals follow by rational comparison. For the inactive row the program checks $z_j^0>h$ and $\sum_{j\in S}(D^0_{4j}+1/B)(z_j^0+h)<1$. These tests are strict, including the small positive mass on point 3. No root approximation is used without an error bound.
 \paragraph{Priority.} Finch posed the general support question in November 2026 and observed aligned signs on his numerical examples. His examples and the classical variational characterization motivate the test. Independent mathematical review and formal verification are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.

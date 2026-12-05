@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{On-manifold centers can shatter arbitrarily many points on an almost flat graph}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/graph-centered-ball-shattering/graph-centered-ball-shattering.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/learning-theory/graph-centered-ball-shattering/graph-centered-ball-shattering.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -37,13 +37,14 @@
 
 \paragraph{Question.} Theorem 3.12 of Do et al. (2026)~\cite{r1} allows centers outside the data graph. The question immediately following it restricts both centers and data to the graph, with ambient Euclidean distance.
 
-\paragraph{Why a small deformation suffices.} The unperturbed distances used in the construction sit at the unit threshold. Moving the graph a small amount can therefore prescribe which side of the threshold a probe lies on. The strict inequalities need hold at only finitely many center--probe pairs for each prescribed sample size.
-
 \begin{theorem}Given $n\ge1$, finite $k$, and $\eta>0$, some compactly supported smooth $f:\RR^4\to\RR^n$ of $C^k$ norm below $\eta$ has $n$ unit-norm points on its graph strictly shattered by ambient unit balls centered on the graph. All witnessing centers may lie in any prescribed neighborhood of zero.\end{theorem}
 \begin{proof}Fix orthogonal two-planes in the base. In the first choose $n$ distinct unit directions $u_i$ and in the second $2^n$ distinct unit directions $v_\sigma$ indexed by all sign vectors. Choose a small fixed $s>0$ and put $r=\sqrt{1-s^2-(n+1)\epsilon^2}$. At the base probes $ru_i$ prescribe heights $\epsilon e_i$, and at the centers $sv_\sigma$ prescribe heights $\epsilon\sigma$. Orthogonality gives exactly
 \[
  |(ru_i,\epsilon e_i)-(sv_\sigma,\epsilon\sigma)|^2=1-2\epsilon^2\sigma_i .
 \]
+
+At threshold one the two squared distances in the construction differ from the threshold by exactly \(2\epsilon^2\) on opposite sides. Any subsequent perturbation changing each tested squared distance by less than \(2\epsilon^2\) preserves the encoded subset. The strictness holds separately for each of the finitely many signs.
+
 For fixed $s,n$ all these base locations stay separated as $\epsilon\downarrow0$. Disjoint smooth cutoff functions of a fixed support radius therefore realize the values with all derivatives through order $k$ bounded by $C(n,s,k)\epsilon$.
 It remains to normalize the probes while preserving those distances. Translate all prescribed heights by $w=t{\bf1}$, choosing the positive solution of $nt^2+2t\epsilon=s^2+n\epsilon^2$. Then $r^2+|w+\epsilon e_i|^2=1$ for all $i$ and $|w|\le\sqrt{s^2+n\epsilon^2}$. Accomplish the common translation by adding $w$ times a smooth compactly supported cutoff equal to one on the base ball of radius two, of $C^k$ norm at most $C_k$. First take $s$ sufficiently small for the requested norm and center neighborhood. Then take $\epsilon$ sufficiently small for the disjoint cutoffs. This makes the entire norm small and places every center within the requested neighborhood while preserving all signs.\end{proof}
 

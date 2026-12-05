@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Path feedback arc sets in tournaments are NP-complete}}
 \title{Path feedback arc sets in tournaments are NP-complete}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5bfd57866ae89644810b0d68f0476223b4918648/results/graph-theory/path-feedback-tournaments/path-feedback-tournaments.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5bfd57866ae89644810b0d68f0476223b4918648/results/graph-theory/path-feedback-tournaments/path-feedback-tournaments.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -30,15 +30,17 @@
 Deciding whether deleting the arcs of one undirected path makes a tournament acyclic is NP-complete, even given an ordering of backward degree at most two.
 \end{abstract}
 
-\paragraph{The promise on the input order.} A path may be chosen after the tournament is given. The restricted backward degree instead describes an order supplied with the input. Keeping these roles separate is essential to the hardness statement.
-
 \section{The decision problem}
 A feedback arc set of a tournament $T$ is a set of arcs whose deletion leaves an acyclic digraph. Aboulker, Aubian and Lopes asked for the complexity when the undirected graph of those arcs is a path \cite[Problem 4.4]{aal}. We prove NP-completeness, even on tournaments supplied with an ordering whose backward arcs have maximum degree two. The matching case has a polynomial recognition algorithm \cite{dir}.
+
+Given the ordered vertices of a proposed path, one can check distinctness and identify the tournament arc on each consecutive pair. A topological ordering of the remaining digraph certifies acyclicity by one comparison per arc. Both certificates and all checks have polynomial size independently of the reduction.
 
 For an order $\sigma$, let $B_\sigma$ consist of the arcs pointing from a later vertex to an earlier one, with orientations forgotten. A tournament admits a path feedback arc set exactly when some $B_\sigma$ is a linear forest (a vertex-disjoint union of paths, allowing isolated vertices). In one direction, take a topological order after deleting the path. Every backward arc belongs to that path. Conversely, list the components of a linear forest, traverse each from one end to the other, and join consecutive ends. A tournament contains the requisite edge between every pair. Removing the arcs of this spanning path removes every backward arc. This also handles the convention that the path must span. The order is a polynomial certificate.
 
 \section{Two ordering facts}
-Let $U_q$ have vertices $0,\ldots,q-1$, with arcs going forward in the natural order except on consecutive pairs, whose arcs go backward. For $q\ge5$, the backward edges of a matching order use one of the two alternating patterns of consecutive pairs. Both patterns are attainable. This is the sparse-ordering theorem of Davot, Isenmann, Roy and Thiebaut \cite[Theorem 4 of the preprint]{dir}. For the reduction only the following local fact is needed. On five consecutive vertices the only matching orders, in zero-based coordinates, are $(0,2,1,4,3)$ and $(1,0,3,2,4)$. The enumeration below verifies this claim. Overlapping five-vertex intervals share four vertices and distinguish the two parities on their common consecutive pairs. Thus a single parity holds throughout the block. Conversely, swap all disjoint neighboring pairs of the parity one wants to point forward. All comparisons at distance at least two retain their direction. Precisely the other parity is backward.
+Let $U_q$ have vertices $0,\ldots,q-1$, with arcs going forward in the natural order except on consecutive pairs, whose arcs go backward. For $q\ge5$, the backward edges of a matching order use one of the two alternating patterns of consecutive pairs. Both patterns are attainable. This is the sparse-ordering theorem of Davot, Isenmann, Roy and Thiebaut \cite[Theorem 4 of the preprint]{dir}.
+
+For the reduction only the following local fact is needed. On five consecutive vertices the only matching orders, in zero-based coordinates, are $(0,2,1,4,3)$ and $(1,0,3,2,4)$. The enumeration below verifies this claim. Overlapping five-vertex intervals share four vertices and distinguish the two parities on their common consecutive pairs. Thus a single parity holds throughout the block. Conversely, swap all disjoint neighboring pairs of the parity one wants to point forward. All comparisons at distance at least two retain their direction. Precisely the other parity is backward.
 \begin{verbatim}
 from itertools import permutations, combinations
 for p in permutations(range(5)):
@@ -64,7 +66,9 @@ Every designated cross-block edge has five forward two-arc paths through interve
 
 \paragraph{Soundness.} Read a truth value from the parity in each block. If a clause is false, all three port pairs are backward. Together with the three forced edges they form an undirected six-cycle on six distinct ports. A linear forest cannot contain this cycle.
 
-\paragraph{Completeness.} For a satisfying assignment, concatenate the alternating orders realizing its parities, keeping guards and leaves in place. The only backward edges are the forced edges and the internal matchings. A cycle cannot visit a leaf. It cannot visit a nonport either, since that vertex has at most one backward edge apart from its leaf. On the ports, the only possible edges are the three forced edges of each clause and its literal pairs that survive. Distinct clauses use disjoint ports. For each satisfied clause an edge of its six-cycle is absent. Thus the backward graph is a linear forest. The same concatenation with \emph{any} assignment gives a degree-two order for the promised version, including on unsatisfiable inputs. The two directions and membership in NP prove the theorem.
+\paragraph{Completeness.} For a satisfying assignment, concatenate the alternating orders realizing its parities, keeping guards and leaves in place. The only backward edges are the forced edges and the internal matchings. A cycle cannot visit a leaf. It cannot visit a nonport either, since that vertex has at most one backward edge apart from its leaf. On the ports, the only possible edges are the three forced edges of each clause and its literal pairs that survive. Distinct clauses use disjoint ports.
+
+For each satisfied clause an edge of its six-cycle is absent. Thus the backward graph is a linear forest. The same concatenation with \emph{any} assignment gives a degree-two order for the promised version, including on unsatisfiable inputs. The two directions and membership in NP prove the theorem.
 
 \paragraph{Scope and priority.} The two-order block belongs to \cite{dir}. The forest and tree hardness results of \cite{aal} do not imply hardness under the path restriction. Here forced edges test clauses by undirected cycles at backward degree two. The accompanying program checks the five-vertex lemma and the reduction on signed sample formulas. Independent mathematical and priority review is pending.
 

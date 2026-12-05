@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[margin=0.91in]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{3em}
@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={When does an overwide matrix factorization have intrinsic training dynamics?}}
 \title{When does an overwide matrix factorization have intrinsic training dynamics?}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/overwide-intrinsic-dynamics/overwide-intrinsic-dynamics.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/overwide-intrinsic-dynamics/overwide-intrinsic-dynamics.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -52,9 +52,14 @@ Gradients push down by $M_H(A)=PA+AQ$. All matrices in the following test are co
  \mathcal D_H:\{\Xi:\Xi^\top J+J\Xi=0\}\longrightarrow
  \operatorname{Sym}_{n+m},\quad \Xi\mapsto\Xi H+H\Xi^\top .
 \]
+
+\paragraph{The tangent action on the Gram matrix.} For an infinitesimal factor symmetry \(g(t)=I+t\Xi+O(t^2)\), differentiating \(g(t)Hg(t)^T\) at zero gives \(\Xi H+H\Xi^T\). Differentiating \(g(t)^TJg(t)=J\) gives the linear constraint in the domain of the displayed map. Thus the test is linear in the unknown tangent direction even when the underlying orbit is nonlinear.
+
 The local metric is a function of the product along all gradient arcs from the initialization if and only if $\operatorname{rank}\mathcal D_H=nm$. In the positive case this function is smooth and works for concatenations of gradient arcs. In the negative case even a single common function for all smooth autonomous losses is impossible. This tests exceptional and rank-deficient stacked Grams as well as the generic regime.
 
-\textbf{Orbit and observable.} A linear loss with sign chosen appropriately generates $T'=B_A T$, $B_A=\left(\begin{smallmatrix}0&A\\ A^\top&0\end{smallmatrix}\right)$. The $B_A$ generate the Lie algebra of $SO_0(n,m)$: their commutators with shared column (respectively row) produce every elementary skew rotation in the first (respectively second) diagonal block and zero in the other. This works also if one block is one-dimensional. Thus the Gram stays on the congruence orbit $\mathcal O$ of $H$ under this group, and its dimension is $\operatorname{rank}\mathcal D_H$. The projection $\pi:\mathcal O\to\mathbb R^{n\times m}$ onto the off-diagonal block is a submersion near the initial point: on $B_A$ its differential is $M_H(A)$, invertible since $P,Q>0$. Hence the tested rank is at least $nm$.
+\textbf{Orbit and observable.} A linear loss with sign chosen appropriately generates $T'=B_A T$, $B_A=\left(\begin{smallmatrix}0&A\\ A^\top&0\end{smallmatrix}\right)$. The $B_A$ generate the Lie algebra of $SO_0(n,m)$: their commutators with shared column (respectively row) produce every elementary skew rotation in the first (respectively second) diagonal block and zero in the other. This works also if one block is one-dimensional.
+
+Thus the Gram stays on the congruence orbit $\mathcal O$ of $H$ under this group, and its dimension is $\operatorname{rank}\mathcal D_H$. The projection $\pi:\mathcal O\to\mathbb R^{n\times m}$ onto the off-diagonal block is a submersion near the initial point: on $B_A$ its differential is $M_H(A)$, invertible since $P,Q>0$. Hence the tested rank is at least $nm$.
 
 If equality holds, $\pi$ is a local diffeomorphism on the orbit. Its local inverse gives $K(Z)=M_{\pi^{-1}(Z)}$. This statement applies throughout a sufficiently small factor neighborhood. For detail, choose a ball about the initial output compactly inside a local inverse chart's image. A continuous orbit trajectory starting on that sheet cannot leave the sheet while its projection remains inside the ball: the section is open in the orbit there and its graph over the closed smaller ball is compact, hence closed. Gradient trajectories are continuous in the orbit topology by the linear evolution for $T$. This also proves the assertion for concatenated arcs.
 

@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
 \definecolor{inklink}{HTML}{154972}
@@ -19,7 +19,7 @@
 \newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{r1}}
 \newcommand{\gemsnew}{2025 GeMS update~\cite{r2}}
 \title{The Tukey depth of a uniform triangle determines its distribution}\author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/triangle-tukey-characterization/triangle-tukey-characterization.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/triangle-tukey-characterization/triangle-tukey-characterization.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 
 \makeatletter
@@ -44,13 +44,17 @@ Halfspace depth retains just the smallest halfspace probability at a point. Equa
 \section{Question} Stanislav Nagy asks this explicitly as Problem~1 in both the 2019 and 2025 editions~\cite{r1,r2}. Rousseeuw and Ruts computed triangular depth contours; see Nagy, Sch\"utt and Werner, Data depth and floating body~\cite{r3}, discussion of their triangle example. Smooth-contour characterization theorems do not apply directly because these contours have corners.
 \begin{lemma}Let a compactly supported signed measure $\sigma$ on $\R^2$ have zero projection measure on $(-\infty,T)$ under $(z,w)\mapsto z+h w$ for all $h$ in a neighborhood of zero. Then $\sigma$ vanishes on $\{z<T\}$.\end{lemma}
 \begin{proof}
-For each test function $\phi\in C_c^\infty(-\infty,T)$ differentiate $\int\phi(z+h w)d\sigma=0$ $j$ times in $h$ at zero. Thus the $j$th distributional derivative of the projection of $w^j\sigma$ onto $z$ is zero on that half-line. For $j=0$ the projection is zero there, and for $j>0$ it is a polynomial distribution of degree at most $j-1$. Compact support forces the polynomial to vanish. Hence $\int g(z)w^j\,d\sigma=0$ for any compactly supported continuous $g$ on the half-line and all $j$. On a rectangle containing the support, approximate a continuous test function supported where $z<T$ uniformly by polynomials in $z,w$, multiplied by a cutoff in $z$ equal to one on its support and supported below $T$. The integrals are zero. This proves the lemma.
+For each test function $\phi\in C_c^\infty(-\infty,T)$ differentiate $\int\phi(z+h w)d\sigma=0$ $j$ times in $h$ at zero. Thus the $j$th distributional derivative of the projection of $w^j\sigma$ onto $z$ is zero on that half-line. For $j=0$ the projection is zero there, and for $j>0$ it is a polynomial distribution of degree at most $j-1$. Compact support forces the polynomial to vanish.
+
+Hence $\int g(z)w^j\,d\sigma=0$ for any compactly supported continuous $g$ on the half-line and all $j$. On a rectangle containing the support, approximate a continuous test function supported where $z<T$ uniformly by polynomials in $z,w$, multiplied by a cutoff in $z$ equal to one on its support and supported below $T$. The integrals are zero. This proves the lemma.
 \end{proof}
 \begin{theorem}The uniform law $P$ on a nondegenerate triangle is determined among all Borel probabilities by its Tukey depth.\end{theorem}
 \begin{proof}
 For any full-dimensional law the closure of its positive-depth set is its closed convex support. In fact, at an interior point every open halfplane through the point has positive mass, and the infimum is positive by lower semicontinuity in the direction and compactness. Outside the closed convex support a separating halfplane has zero mass. A law $Q$ with the given depth must be full-dimensional since its positive-depth set contains an open set. Hence $Q$ is supported on the same closed triangle. Use affine coordinates so that its vertices are $(0,0),(1,0),(0,1)$.
 
 We give the needed contour formula. At an interior point with barycentric coordinates $(1-s-t,s,t)$, if the first is strictly largest the depth is $4st$. Indeed a cap at the origin with edge intercepts $a,b\le1$ satisfies $s/a+t/b=1$, and its mass $ab$ is at least $4st$, attained by $a=2s,b=2t$ since $s,t<1/2$. For caps isolating either other vertex the analogous product bound is at least $4st$. A cap containing two vertices is the complement of a cap at the remaining vertex, up to a null chord. In coordinates based there the excluded product is $t'a^2/(a-s')$, a convex function of its allowable intercept $a>s'$ (where $s',t'>0$ are the point coordinates). Its maximum is at an endpoint, when the line passes through another vertex, and the retained area is then itself a one-vertex triangle cap. This proves the formula. The level curve is locally the smooth hyperbola $4st=\alpha$. At $(s,t)$ the unique inward normal is proportional to $(t,s)$.
+
+From \(s/a+t/b=1\) one gets \((s/a)(t/b)\le1/4\), or \(ab\ge4st\). Equality requires \(s/a=t/b=1/2\), fixing both intercepts. Relative to the reference triangle the cap has mass \(ab\). Thus recovering the equality case also determines a specific cut from the depth value, information an unrestricted infimum would normally lose.
 
 For a compact law $Q$ and nonzero $v$ write $q_Q(v,\alpha)=\inf\{z:Q(v\cdot X\le z)\ge\alpha\}$. Its depth region is $\bigcap_{|v|=1}\{x:v\cdot x\ge q_Q(v,\alpha)\}$. The map $v\mapsto q_Q(v,\alpha)$ is Lipschitz, since all outcomes lie in a fixed ball and their projection changes by at most its radius times the change in direction. At a boundary point at least one inequality is tight by compactness. At a smooth boundary point the tight direction must be the unique inward normal. Thus $Q$ and $P$ have the same directional quantile at every such tangency, even if $Q$ has atoms. Positive rescaling permits unnormalized normal vectors.
 

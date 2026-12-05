@@ -13,7 +13,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The ball-to-annulus transition for power-confined Riesz gases}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/riesz-ball-annulus/riesz-ball-annulus.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/riesz-ball-annulus/riesz-ball-annulus.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -39,8 +39,6 @@ For power confinement and $s=d-3\ge0$, the Riesz equilibrium support is a solid 
 \section*{The ball-to-annulus transition}
 Use the kernels $K_s(z)=|z|^{-s}/s$ for $s\ne0$ and $K_0(z)=-\log |z|$. Fix $d\ge2$, $\gamma>0$, $\alpha>\max(0,-s)$, write $V(x)=\gamma |x|^\alpha$, and minimize $\iint K_s(x-y)d\mu(x)d\mu(y)+2\int Vd\mu$. The primary conjecture concerns $s=d-3\ge0$ for \emph{all} positive powers. [Chafaï, Saff and Womersley (2022), Section 2.1.3~\cite{r1}.]
 
-\paragraph{Excluding holes in the radial support.} Rotational invariance puts the problem on the half-line of radii, but allows several disconnected bands. The variational inequality in a candidate radial gap is therefore decisive. After internal gaps have been excluded, the behavior at the origin distinguishes a ball from an annulus.
-
 \begin{theorem}
 Suppose $\max(-2,d-4)<s<d-2$. The support radii form one closed interval. For $\alpha\le2$ the interval begins at zero, and for $\alpha>2$ it begins at positive radius. If $d-3\le s<d-2$, the interval is nondegenerate. In particular the entire support has the ball or full-dimensional annular shape predicted at $s=d-3\ge0$.
 \end{theorem}
@@ -52,13 +50,18 @@ Put $p=s+2\in(d-2,d)$ and $H(r)=\int|re_1-y|^{-p}d\mu(y)$. The distributional ra
  \Delta F=A r^{\alpha-2}-B H(r),\qquad
  A=\gamma\alpha(\alpha+d-2)>0,\quad B=d-2-s>0 .
 \]
+
+\paragraph{The radial Laplacian on a gap.} For a smooth radial potential on an open annulus one has \((r^{d-1}F'(r))'=r^{d-1}\Delta F(r)\). Integrating between two positive radii in a gap turns a strict sign for the Laplacian into strict monotonicity of the radial flux. This argument only uses derivatives off the charged support, where the kernel expansion is valid.
+
 Both terms are locally integrable, also at the origin. On any gap $(a,b)$ in the radii, $H$ is a positive mixture of powers of $r$. Indeed the angular average with source radius $z$ is
 \[
  \max(r,z)^{-p}\sum_{j=0}^\infty
  \frac{(p/2)_j((p-d+2)/2)_j}{(d/2)_j\,j!}
  \left(\frac{\min(r,z)}{\max(r,z)}\right)^{2j}.
 \]
-This is the hypergeometric spherical mean formula, obtained by the Taylor series of the spherical average in the smaller radius and the identity $\Delta |x|^{-p}=p(p-d+2)|x|^{-p-2}$. All coefficients are positive. Sources inside the gap's inner endpoint give powers $r^{-p-2j}$ and those outside the outer endpoint give $r^{2j}$. Consequently $H(r)/r^{\alpha-2}$ is convex as a function of $\log r$, being a positive mixture of exponentials. It cannot be constant on a gap: some source radius is positive, and its expansion has at least two distinct powers with positive coefficients. The equilibrium cannot be a point mass at zero, by infinite energy for $s\ge0$, or the smaller objective of a sufficiently small trial sphere for $s<0$.
+This is the hypergeometric spherical mean formula, obtained by the Taylor series of the spherical average in the smaller radius and the identity $\Delta |x|^{-p}=p(p-d+2)|x|^{-p-2}$. All coefficients are positive. Sources inside the gap's inner endpoint give powers $r^{-p-2j}$ and those outside the outer endpoint give $r^{2j}$.
+
+Consequently $H(r)/r^{\alpha-2}$ is convex as a function of $\log r$, being a positive mixture of exponentials. It cannot be constant on a gap: some source radius is positive, and its expansion has at least two distinct powers with positive coefficients. The equilibrium cannot be a point mass at zero, by infinite energy for $s\ge0$, or the smaller objective of a sufficiently small trial sphere for $s<0$.
 
 Suppose $0<a<b$ are endpoints of a gap in the support. Then $F(a)=F(b)=F'(a)=F'(b)=0$. By the convexity just proved the region in the gap where $\Delta F\ge0$ is an interval. If it fails to reach $a$, $\Delta F<0$ on an initial subinterval, giving $F'<0$ there by $(r^{d-1}F')'=r^{d-1}\Delta F$, contrary to $F\ge0$. If it fails to reach $b$, backward integration from $F'(b)=0$ likewise gives $F<0$ just to the left of $b$. Therefore $\Delta F\ge0$ across the entire gap. The two zero endpoint fluxes force $\Delta F=0$ throughout it, contradicting nonconstancy of $H/r^{\alpha-2}$.
 

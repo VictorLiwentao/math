@@ -23,7 +23,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Simultaneous noisy mistake and last-mistake bounds for finite language classes}}
 \title{Simultaneous noisy mistake and last-mistake bounds for finite language classes}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/noisy-mistake-time/noisy-mistake-time.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/noisy-mistake-time/noisy-mistake-time.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -53,6 +53,9 @@ Kleinberg, Peale and Reingold ask if the finite-class noisy mistake bound of Lem
 
 \textbf{Warm-up.} A type is the membership vector of a point across the N languages. Let \(P=2^N\) and let F be the total number of points of finite types, finite since there are at most P types. Put δ=γ/9 and choose an integer n₀ so large that (1+δ)F+P+1 \textless{} δ n₀/2. For n₀ rounds run weighted prediction: initialize each target weight to one, choose a fresh point maximizing the weight of targets containing it, then multiply each weight by (1+η) for an output mistake and by (1−η) for a demonstration mistake, where \(\eta=2^\gamma-1\). The sum of weights never increases: expanding both factors drops a nonpositive product term, and the next demonstration was an available output choice. Thus on every warm-up prefix
 \[M_h\le aE_h+\frac{\log_2 N}{\gamma},\qquad a=\frac{-\log(1-\eta)}{\log(1+\eta)}.\]
+
+When the noise count \(E_h\) is bounded by a common finite budget, the displayed inequality gives a uniform bound on the number of mistakes over all horizons \(h\). Such an inequality by itself would allow the final mistake to occur arbitrarily late. This is why the switching argument also controls when its last exceptional phase can end.
+
 In this formula log₂ is base two. Here a ≤ 1+16γ/9. Indeed \((a-1)\gamma\log 2=-\log(1-(2^\gamma-1)^2)\). The quotient of the right side by γ² is nondecreasing by its power series with nonnegative coefficients. At γ=3/4 the squared term is below 1/2 (since \(2^{3/4}<1.7\)), giving the bound (16/9)log 2 for that quotient.
 
 \textbf{After the switch.} Keep a usage count for each infinite type, initially zero. If a type has appeared u times in the warm-up and v times afterwards, permit at most \(\lfloor\delta u+(1+\delta)v\rfloor\) uses of that type. Compute these capacities after n observations, before output n+1. Call h protected when \(E_h(n)\le \delta n/[4(1+\delta)N]\). Choose a type with unused capacity contained in every protected language, output one fresh point of it, and spend one use.

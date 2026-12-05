@@ -13,7 +13,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Optimal distance to dimension one fails to characterize worst-case dimension loss}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/dimension-successive-refinement/dimension-successive-refinement.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/ead6e245ad6c3f36913d9c67827f0d9b3da9dcd0/results/computability/dimension-successive-refinement/dimension-successive-refinement.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -39,8 +39,6 @@ Goh, Miller, Soskova and Westrick ask whether a sequence as close as possible to
 
 \paragraph{Source of the question.} Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick (Question 4.7, first implication)~\cite{ref1}.
 
-\paragraph{The two approximations.} A sequence may attain the optimal distance bound to dimension one while having a closer approximation at a lower dimension. Keeping both distances under control requires linking the two refinement stages.
-
 \section{Counterexamples}
 Let $H$ be binary entropy, $H^{-1}$ its inverse on $[0,1/2]$, and $D_a=H^{-1}(1-a)$. Write $A_a$ for the sequences of effective Hausdorff dimension $a$, given by $\liminf_n K(X\restriction n)/n$, and $d$ for the Besicovitch distance (upper density of disagreements). A sequence $X$ of dimension $s$ is called optimally dimension $s$ in Question 4.7 if $d(X,A_1)=D_s$.
 \begin{theorem}
@@ -51,11 +49,15 @@ For every $0<t<s<1$ and every fair-coin Martin-L\"of random $Y$, there exist $Z\
 \]
 In particular, for each $0<s<1$ there are optimally dimension-$s$ sequences for which the worst-case assertion of Question 4.7 fails.
 \end{theorem}
+
 \begin{proof}
 Put $r=(D_t-D_s)/(1-2D_s)$, which lies strictly between zero and $1/2$. Take the binary Markov chain $(U,V,W)$ where $U$ is fair, $V=U\oplus B_r$ and $W=V\oplus B_{D_s}$, with independent noise bits. Then $\Pr(U\ne W)=D_t$,
 \[
  I(U;W)=t,\quad I(U,V;W)=I(V;W)=s,\quad I(V;W\mid U)=s-t.
 \]
+
+For \(0<D_s<D_t<1/2\), multiplying \((D_t-D_s)/(1-2D_s)<D_t\) by its positive denominator reduces it to \(D_s(1-2D_t)>0\). Thus the second-stage improvement is strict throughout the interior range used in the construction.
+
 Here and below log rates are in bits. These are the binary symmetric successive-refinement parameters of Equitz and Cover. We provide the block construction because the desired theorem is pointwise in an infinite random sequence.
 
 Split $Y$ into successive blocks of lengths $m=1,2,\ldots$. Their one-frequencies tend to $1/2$ by Hoeffding's inequality and the effective Borel--Cantelli lemma. In each block fix integer counts for the eight atoms of $(U,V,W)$ consistent with the observed counts of $W$. Within each of the two $W$ columns round the four conditional proportions and allocate any remainder. The resulting normalized tables tend to the displayed joint law. They can be included literally in descriptions for $O(\log(m+1))$ bits per block.

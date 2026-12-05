@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Binary bandit learnability and the continuum hypothesis}}
 \title{Binary bandit learnability and the continuum hypothesis}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/binary-bandit-independence/binary-bandit-independence.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/binary-bandit-independence/binary-bandit-independence.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -36,9 +36,11 @@ Take $X=[0,1]$ with its Borel sets. Let the possible winning sets be the nonempt
 
 \paragraph{Theorem 1.} This binary bandit is learnable if and only if $2^{\aleph_0}>\aleph_1$. When it is learnable, a single uniform output with zero queries achieves reward one almost surely for each target.
 
-\emph{Proof.} If CH fails then every eligible closed $F$ is countable. Indeed, the perfect-set theorem for closed subsets of the line says that every uncountable closed set contains a nonempty perfect subset and therefore has size continuum. Thus Lebesgue sampling attains the claimed reward.
+\emph{Proof.} If CH fails then every eligible closed $F$ is countable. Indeed, the perfect-set theorem for closed subsets of the line~\cite[Section 6]{kechris} says that every uncountable closed set contains a nonempty perfect subset and therefore has size continuum. Thus Lebesgue sampling attains the claimed reward.
 
-Under CH every nonempty open set is eligible. Fix any randomized strategy with budget $m$, and run its random coins along the branch where every answer is zero. Include its final output in the list of at most $m+1$ arms on this branch. For $k$ pairwise disjoint nonempty open intervals, the sum of the probabilities that this list meets each interval is at most $m+1$. Choose an interval whose probability is at most $(m+1)/k$. On the event that the list misses this interval the real run against its indicator follows the zero branch through the output. Its expected reward is therefore at most $(m+1)/k$. Taking $k>2(m+1)$ rules out even accuracy $1/2$. Finite zero histories are legal for this argument since an open interval can avoid any finite list. This proves the equivalence. By the independence of CH, consistency of ZFC suffices for the relative independence conclusion.\hfill$\square$
+Under CH every nonempty open set is eligible. Fix any randomized strategy with budget $m$, and run its random coins along the branch where every answer is zero. Include its final output in the list of at most $m+1$ arms on this branch. For disjoint nonempty open intervals \(I_1,\ldots,I_k\), let \(H_j\) indicate that the all-zero list hits \(I_j\). For each realization of the coins, at most \(m+1\) intervals are hit.
+
+Hence \(\sum_j\Pr(H_j=1)=\mathbb E\sum_j H_j\le m+1\). This estimate includes adaptive queries and the final output because the list is formed with the answers already fixed. Choose an interval whose probability is at most $(m+1)/k$. On the event that the list misses this interval the real run against its indicator follows the zero branch through the output. Its expected reward is therefore at most $(m+1)/k$. Taking $k>2(m+1)$ rules out even accuracy $1/2$. Finite zero histories are legal for this argument since an open interval can avoid any finite list. This proves the equivalence. By the independence of CH, consistency of ZFC suffices for the relative independence conclusion.\hfill$\square$
 
 There is an equivalent combinatorial description of the same class. Allow a losing set when the complete graph on its points has an orientation in which each vertex has at most countably many outgoing neighbours. A well-order of type at most $\omega_1$ gives the orientation toward earlier vertices. Conversely, on a set larger than $\aleph_1$, start with $\aleph_1$ vertices. Their outgoing neighbourhoods together have size at most $\aleph_1$. A vertex outside their union and the starting set must point to every one of the starting vertices. This proves the equivalence without mentioning CH in the eligibility rule.
 
@@ -49,7 +51,9 @@ On $Y=[0,1]\times\{0,1\}$, a target specifies a bit $h(x)$ at all but countably 
 
 \emph{Proof.} Given such a measure, draw $x$ from it and guess a fair independent bit. The success probability is $1/2$ for every target since the undefined real coordinates are countable. Independent repetitions identify a winning arm with probability arbitrarily close to one.
 
-Conversely, run a strategy achieving error $1/2$ with budget $m$ on all-zero responses. Pad the list of queries and its output to length $m+1$ with a fixed arm. The uniform mixture $P$ of their real-coordinate marginal laws is a probability on the full power set. Let $D$ be the countable set of points with positive $P$-mass. If $P(D)=1$, almost surely every arm on the list has real coordinate in $D$. Taking the target undefined on $D$ and constantly zero elsewhere gives zero reward on that event, a contradiction. Normalizing $P$ outside $D$ gives the desired measure. Equivalently, one can use the binary hitting-measure criterion of Hanneke and Yang.\hfill$\square$
+Conversely, run a strategy achieving error $1/2$ with budget $m$ on all-zero responses. Pad the list of queries and its output to length $m+1$ with a fixed arm. The uniform mixture $P$ of their real-coordinate marginal laws is a probability on the full power set. Let $D$ be the countable set of points with positive $P$-mass. If $P(D)=1$, almost surely every arm on the list has real coordinate in $D$.
+
+Taking the target undefined on $D$ and constantly zero elsewhere gives zero reward on that event, a contradiction. Normalizing $P$ outside $D$ gives the desired measure. Equivalently, one can use the binary hitting-measure criterion of Hanneke and Yang.\hfill$\square$
 
 Under CH no such measure exists. Here is the Ulam matrix argument on $\omega_1$. Choose injections $e_\beta:\beta\to\mathbb N$ for each countable ordinal $\beta$. Put $A_{\alpha j}=\{\beta>\alpha:e_\beta(\alpha)=j\}$. For fixed $j$ these are pairwise disjoint in $\alpha$, so at most countably many have positive measure. Choose $\alpha$ outside the union over $j$ of these countable exceptional sets. Its entire tail $\bigcup_j A_{\alpha j}$ is null, whereas its complement is countable and null as well. In the other direction Solovay showed, starting from a measurable cardinal, that one can force a model where a diffuse probability on all subsets of the continuum exists \cite{sol}. The additional consistency hypothesis applies only to this second example. Its reward functions can be arbitrary partial labelings, whereas the first example uses open winning sets throughout.
 
@@ -64,5 +68,6 @@ Two explicit binary bandits have exact criteria. The open-target bandit on the B
 \bibitem{hy} S. Hanneke and L. Yang. \emph{Bandit Learnability can be Undecidable}. COLT 2023, \S\S5,7. \href{https://proceedings.mlr.press/v195/hanneke23d.html}{Proceedings and full paper}.
 \bibitem{hw} S. Hanneke and K. Wang. \emph{A Complete Characterization of Learnability for Stochastic Noisy Bandits}. ALT 2025. \href{https://proceedings.mlr.press/v272/hanneke25c.html}{Proceedings}.
 \bibitem{sol} R. M. Solovay. \emph{Real-valued measurable cardinals}. Axiomatic Set Theory, Proc. Sympos. Pure Math. XIII, Part I (1971), 397--428. See also S. Fuchino, N. Greenberg and S. Shelah, \href{https://arxiv.org/abs/math/0601087}{Models of real-valued measurability}.
+\bibitem{kechris} A. S. Kechris. \href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical Descriptive Set Theory}}. Graduate Texts in Mathematics 156, Springer, 1995, Section 6.
 \end{thebibliography}
 \end{document}

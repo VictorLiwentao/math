@@ -25,7 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{How often can wet-part bounds for random hulls hold?}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/wet-part-good-sample-sizes/wet-part-good-sample-sizes.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/7a21122841e749c36a87f6979afea220a06976f3/results/mathematical-statistics/wet-part-good-sample-sizes/wet-part-good-sample-sizes.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 
 \makeatletter
@@ -60,7 +60,11 @@ for every fixed $C,c>0$. In the other direction, for every nonatomic law on $\RR
 \end{theorem}
 \begin{proof}Let $R_k=3^k$ for $k\ge1$. Choose decreasing tail masses $s_k=\tfrac12\exp(2-2^k)$, shell masses $p_k=s_k-s_{k+1}$, and put the remaining half of the mass in a standard planar Gaussian. Give shell $k$ a radial smooth bump supported on $R_k<|x|<R_k+h_k$. Choose $0<h_k<1/10$ so that a halfspace tangent to radius $R_k$ captures at most $s_{k+1}$ of that shell. This is possible since each circle up to radius $R_k+h_k$ contributes a fraction at most $\pi^{-1}\arccos(R_k/(R_k+h_k))$. The density is locally a finite sum and $\sum_k p_k(R_k+1)^m<\infty$ for all $m$.
 
-Put $s=s_{k+1}$. For large $k$ the Gaussian mass outside radius $R_k$ is at most $s$. Any halfspace containing any point of radius at most $R_k+h_k$ takes at least $s/4$ from the outer shells, since its boundary can be moved to that point and $(R_k+h_k)/R_{k+1}<1/2$. Thus $w(c/n)\le2s$ when $n>4c/s$. For each point on shell $k$ its outward radial halfspace takes at most $3s$ (own shell, outer shells and Gaussian). If it receives no sample the point is missed. Consequently $M_n\ge p_k(1-3s)^n\ge p_k e^{-6sn}$. For $n\le N_k=\lfloor\log(p_k/s)/(12s)\rfloor$ the last bound is at least $\sqrt{p_ks}$. Since $p_k/s\to\infty$, every integer in $(4c/s,N_k]$ is eventually bad and the fraction of good integers up to $N_k$ tends to zero.
+For any fixed integer \(m\), the \(k\)-th shell contributes at most \(s_k(3^k+1)^m\) to the \(m\)-th radial moment. The logarithm of this bound is at most \(-2^k+O_m(k)\). Its sum is finite, independently of how much the individual shell thicknesses are decreased later in the construction.
+
+Put $s=s_{k+1}$. For large $k$ the Gaussian mass outside radius $R_k$ is at most $s$. Any halfspace containing any point of radius at most $R_k+h_k$ takes at least $s/4$ from the outer shells, since its boundary can be moved to that point and $(R_k+h_k)/R_{k+1}<1/2$. Thus $w(c/n)\le2s$ when $n>4c/s$. For each point on shell $k$ its outward radial halfspace takes at most $3s$ (own shell, outer shells and Gaussian). If it receives no sample the point is missed.
+
+Consequently $M_n\ge p_k(1-3s)^n\ge p_k e^{-6sn}$. For $n\le N_k=\lfloor\log(p_k/s)/(12s)\rfloor$ the last bound is at least $\sqrt{p_ks}$. Since $p_k/s\to\infty$, every integer in $(4c/s,N_k]$ is eventually bad and the fraction of good integers up to $N_k$ tends to zero.
 
 For the positive statement, a nonatomic law has an atomless projection in almost every direction: integrate the event $\langle u,X-Y\rangle=0$ over independent $X,Y$ and unit $u$, using $\PP(X=Y)=0$ (in dimension one use the law itself). A halfspace of mass $t$ consists entirely of points with depth at most $t$, hence $w(t)\ge t$. By Hayakawa, Lyons and Oberhauser~\cite{r2}, for depth $\delta>0$ a block of $\lceil(3d+1)/\delta\rceil$ observations contains the point in its hull with probability at least $1/2$. Independent blocks give a miss probability at most $\min(1,2e^{-b_dn\delta})$ with $b_d=(\log2)/(3d+2)$.
 
@@ -70,7 +74,9 @@ Set $w_j=w(2^{-j})$, $B_j=qj+\log_2 w_j$, and take weak running records starting
 \]
 Every full dyadic interval contributes $\log2+O(2^{-j})$ to logarithmic mass. Omitting one partial interval does not affect the lower limit. This proves the assertion.
 \end{proof}
-\section{The literal coefficient-one inequality} For the final question of Section 2.4, if one reads Theorem 1.1 literally as $M_n\le w(c/n)$, the authors' own two-circle law already fails eventually for every $c$. Give the unit circle mass $p\in(0,1)$ and the circle of radius $1/2$ the remaining mass, uniformly in angle. Outer points have zero depth, while any halfspace containing an inner point takes at least $p/3$ from the outer circle. Thus $w(c/n)=p$ eventually. Almost surely the finite hull covers zero outer-circle mass, and with positive probability all observations lie strictly in the right half-plane, missing at least half the inner mass. Hence $M_n>p$ for every finite $n$. The logarithmic-density theorem above treats the constant-factor alternative stated as (2.2) by the authors.
+\section{The literal coefficient-one inequality} For the final question of Section 2.4, if one reads Theorem 1.1 literally as $M_n\le w(c/n)$, the authors' own two-circle law already fails eventually for every $c$. Give the unit circle mass $p\in(0,1)$ and the circle of radius $1/2$ the remaining mass, uniformly in angle. Outer points have zero depth, while any halfspace containing an inner point takes at least $p/3$ from the outer circle.
+
+Thus $w(c/n)=p$ eventually. Almost surely the finite hull covers zero outer-circle mass, and with positive probability all observations lie strictly in the right half-plane, missing at least half the inner mass. Hence $M_n>p$ for every finite $n$. The logarithmic-density theorem above treats the constant-factor alternative stated as (2.2) by the authors.
 
 \paragraph{Priority and scope.} The sparse-shell mechanism is due to the five original authors. The long intervals, smooth full-support realization, and complementary record-scale estimate address their density question. The recent Giannopoulos--Pafis doubling theorem~\cite{r3} and the separate work of Pafis cited there concern estimates uniform over all scales under doubling. Our positive statement uses the constant-factor formulation (2.2). The counterexample also rules out a positive natural density with the constant inside the argument alone.
 

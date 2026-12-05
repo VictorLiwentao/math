@@ -22,7 +22,7 @@
 \newcommand{\R}{\mathbb R}
 \title{A two-observation forecast that cannot extend to dependent pairs}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/iid-forecast-extension/iid-forecast-extension.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/630cdca9880aa80495a027517d4d5630bce8b7fd/results/learning-theory/iid-forecast-extension/iid-forecast-extension.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -41,8 +41,6 @@
 
 \paragraph{Source.} Multiple-Observation Elicitation, COLT 2017~\cite{r1}, Section 3. Remark~6 and the paragraph following it ask whether an elicitable property on product laws extends to the joint simplex. Definition~5 specifies identifiability for a dimension-constrained report. The impossibility below already holds for identification. The enlarged domain is the full joint simplex, including dependent pairs.
 
-\paragraph{Changing the domain of a forecast.} Product laws sit inside the simplex of all joint laws on two observations. A scalar intermediate report on that larger simplex has to satisfy one identification equation there and still recover the original forecast on the product laws. The proof tests these requirements near the uniform product.
-
 \begin{theorem}Put $u=p_1-p_2$, $v=p_3-1/3$, and $T(p)=v/(u^2+1/6)$. Then $T$ has the two asserted properties.\end{theorem}
 \begin{proof}
 On pairs let $d(i)=\mathbf1_{i=1}-\mathbf1_{i=2}$, $B(i,j)=1/6+d(i)d(j)$ and $A(i,j)=(\mathbf1_{i=3}+\mathbf1_{j=3})/2-1/3$. Under independence their means are $u^2+1/6$ and $v$. Thus $Br^2-2Ar$ has unique expected minimizer $T$, identified by the mean of $A-rB$.
@@ -53,9 +51,14 @@ We spell out a local coordinate for any such partition. At $q_0$ pick a short cl
 
 Apply it near the uniform product $q_0$. On product laws use coordinates $(u,r)$ where $v=r(u^2+1/6)$ and $r=T(p)$, in a small rectangle around $(0,0)$. If $t(p\otimes p)$ varied with $u$ for some $r$, two fixed $u$ values would have distinct intersection coordinates for every $r$ in a neighborhood. The ranges on the horizontal segments would then give uncountably many disjoint nondegenerate real intervals: disjointness follows because one report cannot link to different $r$. This is impossible by countability of the rationals. Thus for each local $r$ there is one extended fiber plane on the entire corresponding curve segment.
 
-A nonzero affine equation on symmetric joint laws restricts on $p\otimes p$ to a nonzero polynomial $Q(u,v)$ of degree at most two. Injectivity follows by homogenizing in $p_1,p_2,p_3$: the coefficients of the six distinct monomials $p_i p_j$ recover the six symmetric entries of the affine functional (constants absorbed using total mass one). A homogeneous quadratic vanishing on the simplex vanishes on its positive cone. For each $r\ne0$, the restriction of the fiber equation vanishes along $v=r(u^2+1/6)$. Substitution and polynomial division by the monic linear polynomial in $v$ show that $Q$ is divisible by $v-r(u^2+1/6)$. Total degrees force a nonzero constant multiple. Injectivity now forces the full plane to be $\E_q A-r\E_q B=0$.
+A nonzero affine equation on symmetric joint laws restricts on $p\otimes p$ to a nonzero polynomial $Q(u,v)$ of degree at most two. Injectivity follows by homogenizing in $p_1,p_2,p_3$: the coefficients of the six distinct monomials $p_i p_j$ recover the six symmetric entries of the affine functional (constants absorbed using total mass one). A homogeneous quadratic vanishing on the simplex vanishes on its positive cone.
+
+For each $r\ne0$, the restriction of the fiber equation vanishes along $v=r(u^2+1/6)$. Substitution and polynomial division by the monic linear polynomial in $v$ show that $Q$ is divisible by $v-r(u^2+1/6)$. Total degrees force a nonzero constant multiple. Injectivity now forces the full plane to be $\E_q A-r\E_q B=0$.
 
 All these distinct planes contain the same interior law. Take $q_*=\tfrac34 q_0+\tfrac14 q_{\rm swap}$ where $q_{\rm swap}$ puts mass $1/3$ at each of $(1,2),(2,1),(3,3)$. Both have uniform marginals and $\E_{q_*}d(i)d(j)=-1/6$. Hence both $\E_{q_*}A$ and $\E_{q_*} B$ vanish. The planes for two distinct nonzero local $r$ intersect in $D$, contradicting identifiability.
+
+For independent draws the denominator has expectation \(1/6+(\mathbb E d)^2\ge1/6\). Under a coupling with the same one-dimensional marginals, the product term instead has expectation \((\mathbb E d)^2+\operatorname{Cov}(d(i),d(j))\). A negative covariance can cancel the constant even when neither marginal changes. This is precisely what the interior intersection of report planes tests.
+
 \end{proof}
 The counterexample concerns preservation of report dimension on the full simplex. A larger report can always retain both expectations separately, and $q_*$ need not belong to the convex hull of product laws.
 

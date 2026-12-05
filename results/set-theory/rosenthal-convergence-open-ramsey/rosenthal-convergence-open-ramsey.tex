@@ -13,7 +13,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Pointwise convergence as homogeneity for one open set}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/rosenthal-convergence-open-ramsey/rosenthal-convergence-open-ramsey.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/rosenthal-convergence-open-ramsey/rosenthal-convergence-open-ramsey.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -39,8 +39,6 @@ For a sequence in a Rosenthal compactum the entire family of convergent subseque
 
 \paragraph{Source of the question.} Carlos Uzcátegui Aylwin (Examples 10.14(b) and (c))~\cite{ref1}.
 
-\paragraph{One coloring for all subsequences.} The coloring is fixed before the subsequence is specified. Its homogeneous behavior must encode all the convergent subsequences simultaneously, which is stronger than choosing a coloring adapted to each one.
-
 \begin{theorem}
 Let $K$ be a Rosenthal compactum and $(f_n)$ a sequence in it. There is an open $O\subseteq[\omega]^\omega$ such that, for each infinite $H$, the sequence indexed by $H$ converges in $K$ exactly when $[H]^\omega\subseteq O$. No $[H]^\omega$ is contained in the complement of $O$. In particular $\mathrm{hom}(O)$ equals the convergence family.
 \end{theorem}
@@ -51,9 +49,14 @@ Identify $L\in[\omega]^\omega$ with its increasing enumeration $(l_j)$. Let $D$ 
 \[
 z(j)\le l_j,\qquad v^z_{l_{2j}}\le a^z,\qquad v^z_{l_{2j+1}}\ge b^z \quad(j\in\omega).
 \]
+
+\paragraph{The oscillation witness.} If one subsequence of a real evaluation is bounded above by \(a\) and an interleaved subsequence is bounded below by \(b>a\), the evaluation cannot converge: intervals of radius less than \((b-a)/2\) cannot contain both tails. Producing one evaluation with this property is enough to witness failure of pointwise convergence.
+
 The joint condition is closed by continuity, including when the coordinate index varies discretely. Moreover its projection $D$ is closed. If $L_i\to L$ and $z_i$ witness membership, the $j$-th coordinates of the $z_i$ have a common finite bound, since $(L_i(j))_i$ is eventually constant. Extract a convergent subsequence by a diagonal argument in the product of those finite ranges and pass to the limit.
 
-Take $O=[\omega]^\omega\setminus D$. If $H$ converges, so do all its subsequences, and none admits an oscillation witness. Conversely if $H$ fails to converge, some evaluation coordinate fails to converge: if they all converged, the pointwise limit would belong to the compact and hence closed $K$. At that coordinate the values are bounded by compactness. Fix rational thresholds strictly between the lower and upper limits and fix \emph{one} code $z$ for the coordinate and thresholds. Choose alternating low and high indices in $H$ recursively so far out that $l_j\ge z(j)$ at every step. Then $L\subseteq H$ lies in $D$. Finally every subsequence has a further convergent subsequence by the sequential compactness of Rosenthal compacta (the Bourgain--Fremlin--Talagrand theorem). Such a subsequence belongs to $O$, excluding the opposite homogeneous color. Every open $O$ is a union of finite-prefix cylinders, giving the requested family of finite sets.
+Take $O=[\omega]^\omega\setminus D$. If $H$ converges, so do all its subsequences, and none admits an oscillation witness. Conversely if $H$ fails to converge, some evaluation coordinate fails to converge: if they all converged, the pointwise limit would belong to the compact and hence closed $K$. At that coordinate the values are bounded by compactness. Fix rational thresholds strictly between the lower and upper limits and fix \emph{one} code $z$ for the coordinate and thresholds. Choose alternating low and high indices in $H$ recursively so far out that $l_j\ge z(j)$ at every step. Then $L\subseteq H$ lies in $D$.
+
+Finally every subsequence has a further convergent subsequence by the sequential compactness of Rosenthal compacta (the Bourgain--Fremlin--Talagrand theorem). Such a subsequence belongs to $O$, excluding the opposite homogeneous color. Every open $O$ is a union of finite-prefix cylinders, giving the requested family of finite sets.
 \end{proof}
 \begin{theorem}
 For every analytic almost disjoint family $\mathcal A\subseteq[\omega]^\omega$, there is an open $O$ with $\mathrm{hom}(O)\subseteq I(\mathcal A)\cup I(\mathcal A)^\perp$. More precisely its homogeneous sets are exactly the infinite sets almost contained in one member of $\mathcal A$ or meeting every member finitely.

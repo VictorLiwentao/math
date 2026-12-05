@@ -25,7 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Sharp fixed-order deviations for GUE Schatten norms}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/gue-schatten-deviation/gue-schatten-deviation.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/mathematical-statistics/gue-schatten-deviation/gue-schatten-deviation.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 
 \makeatletter
@@ -45,8 +45,6 @@
 For each fixed $1\le p<\infty$ we give matching upper and lower exponential bounds for relative deviations of the Schatten $p$-norm of a Gaussian Hermitian matrix. Above $p=2$ the upper tail can be realized by a single large entry. Lean verifies the deterministic estimate used to identify the typical norm scale.
 \end{abstract}
 \paragraph{Question.} In Section 5.4 of her dissertation, Yu asks for the exponent governing concentration of the Schatten norms of the Gaussian unitary ensemble. We determine the upper-deviation exponent up to constants over the entire relative-deviation interval for every fixed finite real $p\ge1$.
-
-\paragraph{Two mechanisms for a large norm.} For fixed order above two, an exceptionally large matrix entry can already increase the norm. A bound for a typical spectrum therefore needs a separate estimate for the cost of a rare large entry. The deterministic estimate used for normalization and the probabilistic tail estimates have different roles.
 
 \begin{theorem}
 Let $G$ be the standard Gaussian in the real Hilbert space of complex Hermitian $n\times n$ matrices with Hilbert--Schmidt norm. Put $F=\|G\|_{S_p}$ and $M=\EE F$. For $0<\epsilon<1$ let
@@ -70,6 +68,9 @@ For $p\le2$, $F$ is $n^{1/p-1/2}$-Lipschitz in the Hilbert--Schmidt norm by the 
  \le C_p\left(\Big[\sum_i|\lambda_i(A)|^{2p-2}\Big]^{1/2}r+r^p\right)
  \le C_p(n^{p/2}r+r^p).
 \]
+
+Given a target deviation \(u>0\), choose \(r=c_p\min\{u/n^{p/2},u^{1/p}\}\) with \(c_p\) small. Both terms in the deviation bound are then at most the required fraction of \(u\). Substitution into the Gaussian tail explains the minimum of the quadratic and stretched-exponential rates.
+
 Indeed $\big||a+b|^p-|a|^p\big|\le C_p(|a|^{p-1}|b|+|b|^p)$ and $\|b\|_p\le\|b\|_2$. Each of the two sets obtained by intersecting the operator-norm bound with $U\le m$ or $U\ge m$ has Gaussian probability at least $0.4$. Gaussian isoperimetry therefore gives, for $r\ge1$,
 \[
  \PP\{|U-m|>C_p(n^{p/2}r+r^p)\}\le C e^{-c r^2}.
@@ -77,7 +78,9 @@ Indeed $\big||a+b|^p-|a|^p\big|\le C_p(|a|^{p-1}|b|+|b|^p)$ and $\|b\|_p\le\|b\|
 Integration gives $\EE|U-m|^j\le C_{p,j}n^{pj/2}$ for fixed $j\ge1$. For all $U\ge0$,
 $|U^{1/p}-m^{1/p}|\le m^{1/p-1}|U-m|$, since $z^{1/p}\ge z$ for $0\le z\le1$ and $z^{1/p}\le z$ for $z\ge1$. Thus $\operatorname{Var}F\le C_p(S/n)^2$ and $|M-m^{1/p}|\le C_p S/n$. For $\epsilon\ge C_p/n$, a deviation of $F$ of size $\epsilon M$ implies a deviation of $U$ of size $c_p\epsilon S^p$. Choosing $r$ a sufficiently small multiple of $\min(n\epsilon,\sqrt n(n\epsilon)^{1/p})$ gives the stated exponent. Smaller $\epsilon$ is absorbed by the prefactor.
 \section{Two lower bounds}
-Write $G=R\Theta$ in polar coordinates. Here $R$ and $\Theta$ are independent, $R$ is chi with $n^2$ degrees of freedom, $\EE R\asymp n$ and $\operatorname{Var}R\asymp1$. The upper variance bound already obtained, also valid for $p\le2$ by Gaussian Poincar\'e, gives $F\ge M(1-C_p/n)$ with probability at least $0.9$. At the same time $R\le(\EE R)(1+C/n)$ with probability at least $0.9$. Hence a set of directions of probability at least $0.8$ has $\|\Theta\|_{S_p}\ge(M/\EE R)(1-C'_p/n)$. On these directions it suffices to have $R>(\EE R)(1+C''_p(\epsilon+1/n))$, for sufficiently large $n$. The chi density $c_D r^{D-1}e^{-r^2/2}$ for $D=n^2$ gives probability at least $c_p\exp[-C_p(1+n^2\epsilon^2)]$: integrate on a unit interval above this threshold, using that the density at its mode is bounded below and the negative log-density has second derivative $1+(D-1)/r^2\le2$ above the mode. Finitely many small $n$ are covered by adjusting constants. This proves the Gaussian lower bound. Independence gives in addition $\operatorname{Var} F\ge \operatorname{Var}(R)(\EE\|\Theta\|_{S_p})^2\ge c_p (M/n)^2$.
+Write $G=R\Theta$ in polar coordinates. Here $R$ and $\Theta$ are independent, $R$ is chi with $n^2$ degrees of freedom, $\EE R\asymp n$ and $\operatorname{Var}R\asymp1$. The upper variance bound already obtained, also valid for $p\le2$ by Gaussian Poincar\'e, gives $F\ge M(1-C_p/n)$ with probability at least $0.9$. At the same time $R\le(\EE R)(1+C/n)$ with probability at least $0.9$.
+
+Hence a set of directions of probability at least $0.8$ has $\|\Theta\|_{S_p}\ge(M/\EE R)(1-C'_p/n)$. On these directions it suffices to have $R>(\EE R)(1+C''_p(\epsilon+1/n))$, for sufficiently large $n$. The chi density $c_D r^{D-1}e^{-r^2/2}$ for $D=n^2$ gives probability at least $c_p\exp[-C_p(1+n^2\epsilon^2)]$: integrate on a unit interval above this threshold, using that the density at its mode is bounded below and the negative log-density has second derivative $1+(D-1)/r^2\le2$ above the mode. Finitely many small $n$ are covered by adjusting constants. This proves the Gaussian lower bound. Independence gives in addition $\operatorname{Var} F\ge \operatorname{Var}(R)(\EE\|\Theta\|_{S_p})^2\ge c_p (M/n)^2$.
 For $p>2$ take the upper-left $(n-1)$ principal submatrix $A$ and the last diagonal Gaussian $g$, which are independent. Convexity of the Schatten norm under block pinching gives $F^p\ge\operatorname{tr}|A|^p+|g|^p$ (average $G$ with its conjugate by the diagonal sign flip). By eigenvalue interlacing, $0\le U-\operatorname{tr}|A|^p\le 2\|G\|_{\rm op}^p$: integrate positive and negative eigenvalue counting functions against $p t^{p-1}$. The preceding moment bounds and $|M^p-m|\le C_p n^{p/2}$ give $\EE\operatorname{tr}|A|^p\ge M^p-C_p n^{p/2}$. Applying the same deviation estimate in dimension $n-1$ shows $\operatorname{tr}|A|^p\ge M^p-C'_p n^{p/2}$ with probability at least $1/2$. For $n\epsilon\ge1$ it consequently suffices to have $|g|\ge C_p\sqrt n(n\epsilon)^{1/p}$, which costs at most $C_p n^{1+2/p}\epsilon^{2/p}$ in the negative logarithm. Below this range the radial bound suffices. Taking the better of the two lower bounds completes the proof.
 \paragraph{Sources and significance.}
 S. Yu (2026), Section 5.4, equations (5.13) and (5.15)~\cite{r1};

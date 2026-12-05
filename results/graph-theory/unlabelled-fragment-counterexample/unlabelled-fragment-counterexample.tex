@@ -10,7 +10,7 @@
 \newcommand{\frag}{\operatorname{frag}}
 \title{Unbounded fragments in unlabelled bridge-addable graph classes}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/398b79eb472ed344c5dcfa8f338e5237fc17b943/results/graph-theory/unlabelled-fragment-counterexample/unlabelled-fragment-counterexample.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/398b79eb472ed344c5dcfa8f338e5237fc17b943/results/graph-theory/unlabelled-fragment-counterexample/unlabelled-fragment-counterexample.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -125,9 +125,12 @@ Apply Lemma~\ref{many} to raw seeds with $D>\lambda_i^{t_i}$ and keep the result
 \[
  4b_i M_i (32^{1/t_i}/\alpha_i)^{b_i}<2^{-i-2}.
 \]
-The strict upper margin ensures this is possible.
 
-For the inventory through stage $i$, the total weight of all vertex-rooted connected graphs at $x=1/\alpha_i$ is at most one. To see this, use induction on the height of the tree of seeds viewed from the seed containing the root, starting with no available branches. The bound for each earlier stage $j$ is at most $2^{-j-2}$ since $x\le1/\alpha_j$, while the singleton contributes at most $4x$. These bounds sum to less than one. Increasing the height and using monotone convergence proves the claim. The same argument at $x=1/64$, now summing all the stage bounds, works for the entire class. The total weight of unrestricted graphs there is less than four by the multiset bound, since the count of unrooted connected types is bounded by the rooted count.
+Indeed \(M_i\le 2\lambda_i^{b_i}\), so the left side is bounded by \(8b_i(\lambda_i32^{1/t_i}/\alpha_i)^{b_i}\). The parenthesized constant is less than one before \(m\) is chosen. The exponential decay dominates the linear factor while \(b_i=t_iq_im\) grows.
+
+For the inventory through stage $i$, the total weight of all vertex-rooted connected graphs at $x=1/\alpha_i$ is at most one. To see this, use induction on the height of the tree of seeds viewed from the seed containing the root, starting with no available branches. The bound for each earlier stage $j$ is at most $2^{-j-2}$ since $x\le1/\alpha_j$, while the singleton contributes at most $4x$. These bounds sum to less than one. Increasing the height and using monotone convergence proves the claim.
+
+The same argument at $x=1/64$, now summing all the stage bounds, works for the entire class. The total weight of unrestricted graphs there is less than four by the multiset bound, since the count of unrooted connected types is bounded by the rooted count.
 
 For the dominance test at stage $i$, apply the previous-inventory bound at $x=1/\alpha_{i-1}$, valid for the singleton inventory as well. Abbreviate $b=b_i$, $t=t_i$ and $M=M_i$. There are at most $4\alpha_{i-1}^{2b}$ old graphs of order $2b$. Graphs of order $2b$ with exactly one new seed number at most $4M32^{b/t}\alpha_{i-1}^b$: fix its type, decorate its exchangeable sites by old branches, add an unattached old forest of total weight at most four, and extract the contribution of order $b$ outside the new seed. Both estimates are $o(M^2)$ as this stage's $m$ increases, by the lower margin in the choice of $t$. We may therefore impose the same dominance condition as before. The two-new-seed count proves the fragment bound unchanged.
 

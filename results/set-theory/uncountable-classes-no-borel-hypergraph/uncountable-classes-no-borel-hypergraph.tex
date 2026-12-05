@@ -26,8 +26,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Continuum-sized classes without a Borel hypergraph}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/uncountable-classes-no-borel-hypergraph/uncountable-classes-no-borel-hypergraph.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
-
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/c41e38481c2da9ff5d47b6444acb1bd82b568936/results/set-theory/uncountable-classes-no-borel-hypergraph/uncountable-classes-no-borel-hypergraph.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -48,8 +47,6 @@ Arant, Kechris and Lutz ask whether uncountable equivalence classes suffice for 
 
 Question~4 asks for an example with all classes uncountable. The witness here lives on a fixed product of Baire space, a two-point space, and Cantor space. Its classes have cardinality continuum. At arity $n$ a candidate family of edges is a Borel predicate on $n$-tuples. Connectivity means the existence of a finite chain of shared edges; the allowed arities range over all finite $n$.
 
-\paragraph{What a hypergraph witness must provide.} Having continuum-sized classes leaves many vertices available for each proposed edge. A Borel generating hypergraph would additionally give a single Borel test for all its finite edges. The diagonal construction uses that uniform test to defeat the proposed generator on one fiber.
-
 \section{The diagonal}
 Set $D=2^\omega$ and let $X=\omega^\omega\times\{0,1\}\times D$. Code Borel predicates on $\bigsqcup_{n\ge1}X^n$ by reals $c$ using the usual countable well-founded expression trees with basic clopen leaves, countable union and complement. Malformed codes or codes with an infinite descending branch are called invalid. Invalidity is analytic. Every Borel family of finite unordered edges can be represented by a valid code taking all enumerations of its edges. Write $H_c$ for the predicate of a valid code. Our analytic equivalence relation will never connect distinct first coordinates.
 
@@ -59,7 +56,7 @@ In the $c$-fiber, group all vertices with last coordinate outside $P_c$ into one
 
 This defines an analytic relation. For vertices in the same fiber, ask either for a witness of invalidity or for a real transcript satisfying the arithmetic recursion tests below and putting the two vertices in the same class by the rule above. In a valid fiber the transcript exists and gives unique answers. In an invalid fiber the first disjunct already makes every pair equivalent. In particular one never conjoins a universal well-foundedness check with the existential transcript.
 
-Suppose $H$ were a generating Borel family on $X$, and take a valid symmetric code $c$ for it. If $b_c=1$, one of its edges crosses two distinct classes. If $b_c=0$, vertices with different tags inside $P_c$ belong to one class but no edge inside that class crosses the tags. An edge leaving the class would itself violate the defining requirement on a generating hypergraph. Thus no chain of edges connects the tags. This rules out $H$ in both cases.
+Suppose $H$ were a generating Borel family on $X$, and take a valid symmetric code $c$ for it. If \(b_c=1\), the mixed-tag edge joins two distinct classes. If \(b_c=0\), fix two vertices of opposite tags with last coordinates in \(P_c\). A chain connecting them inside their common class must use a first edge that changes the tag. All vertices of that edge lie over \(P_c\), contradicting the definition of the bit. A chain that leaves the class also fails to generate the specified relation. This rules out $H$ in both cases.
 
 \section{Making the edge test decidable from the transcript}
 For each arity, each mixed tag pattern and each equality pattern of the last coordinates consistent with distinct vertices, substitute $(c,i_j,z_{k_j})$ into $H_c$. The distinct coordinate variables are $z_1,\ldots,z_l$. This gives countably many Borel predicates $B$ on $D^l$. The substitutions are continuous and allowed to use the given real $c$.
@@ -68,7 +65,9 @@ For every such predicate we calculate an open set $O$ and a countable sequence o
 
 List all the exceptional closed sets from all the patterns in one sequence, remembering each arity. Inside $[0]\subset D$ construct a binary splitting tree of basic clopen cylinders. At stage $m$ refine each of the current cylinders into two disjoint nonempty subcylinders of length at least $m+1$. In addition, for each of the first $m$ exceptions of arity $l$, require every ordered product of $l$ \emph{distinct} new cylinders to miss that closed set. These finitely many requirements can be met: in the product of all new variables each forbidden inverse image under projection onto distinct coordinates is closed nowhere dense, since the projection is open. Choose disjoint initial sibling cylinders first, then shrink inside this open product. Keep a nonempty open gap in every parent between stages, for instance by reserving a third disjoint subcylinder at each split. Take the first finite list satisfying the requirements in a fixed enumeration. All the tests are arithmetic since a product of cylinders is compact and the complement of an exception is given as an open set.
 
-The intersection of the resulting finite unions is a perfect nowhere dense set $P_c$. Each tuple of pairwise distinct points eventually lies in pairwise distinct cylinders. It therefore avoids every listed exception of its arity. For each pattern, on the distinct tuples from $P_c$, the truth of $B$ equals membership in its recorded open set $O$. Existence of such a tuple in $O$ can be tested by asking for some finite stage and an ordered list of distinct cylinders at it whose product lies in $O$. Every cylinder in the splitting tree contains a path, and every distinct tuple in an open set has such a product neighborhood. Taking the disjunction over the countable pattern list gives exactly $b_c$, by a number-quantifier formula. The equality patterns cover the important case of opposite tags on the \emph{same} last coordinate. All operations after the node recursion are again deterministic arithmetic transcript conditions, as required.
+The intersection of the resulting finite unions is a perfect nowhere dense set $P_c$. Each tuple of pairwise distinct points eventually lies in pairwise distinct cylinders. It therefore avoids every listed exception of its arity. For each pattern, on the distinct tuples from $P_c$, the truth of $B$ equals membership in its recorded open set $O$. Existence of such a tuple in $O$ can be tested by asking for some finite stage and an ordered list of distinct cylinders at it whose product lies in $O$. Every cylinder in the splitting tree contains a path, and every distinct tuple in an open set has such a product neighborhood.
+
+Taking the disjunction over the countable pattern list gives exactly $b_c$, by a number-quantifier formula. The equality patterns cover the important case of opposite tags on the \emph{same} last coordinate. All operations after the node recursion are again deterministic arithmetic transcript conditions, as required.
 
 \clearpage
 \section*{The obstruction in the coded fiber}
@@ -87,7 +86,7 @@ A path leaving $P_0\cup P_1$ in the second case already crosses a class
 boundary. Thus larger edges or paths through other fibers cannot repair
 the failure.
 
-\paragraph{Source.} T. Arant, A. S. Kechris and P. Lutz, Borel graphable equivalence relations~\cite{ref1} (2024), section on hypergraphability; \href{https://doi.org/10.1016/j.aim.2025.110765}{journal version}, Question 4. Their positive results include all orbit relations of Polish group actions and show why non-Borel countable-class examples do not answer this question. The perfect-set construction here is the category fusion underlying Mycielski's theorem. The diagonal choice of the partition and the analytic treatment of invalid codes are what make it an obstruction for all Borel edge families at once.
+\paragraph{Source.} T. Arant, A. S. Kechris and P. Lutz, Borel graphable equivalence relations~\cite{ref1} (2024), section on hypergraphability; \href{https://doi.org/10.1016/j.aim.2025.110765}{journal version}, Question 4. Their positive results include all orbit relations of Polish group actions and show why non-Borel countable-class examples do not answer this question. The perfect-set construction here is the category fusion underlying Mycielski's theorem~\cite{mycielski}. The diagonal choice of the partition and the analytic treatment of invalid codes are what make it an obstruction for all Borel edge families at once.
 
 \section*{Formal correspondence}
 The main target quantifies over a separate Borel predicate at every finite arity and over every proposed generating family. Unordered finite edges can be encoded by their enumerations. The diagonal package proves the obstruction on the fiber indexed by a proposed code and the cardinality of the classes. The full package constructs the analytic relation and excludes all Borel generators, without assuming a uniform finite bound on edge size.
@@ -98,5 +97,6 @@ The main target quantifies over a separate Borel predicate at every finite arity
 
 \begin{thebibliography}{9}
 \bibitem{ref1} T. Arant, A. S. Kechris and P. Lutz. \href{https://arxiv.org/abs/2409.08624v1}{\emph{Borel graphable equivalence relations}}. arXiv:2409.08624v1 (2024).
+\bibitem{mycielski} J. Mycielski. \href{https://doi.org/10.4064/fm-55-2-139-147}{Independent sets in topological algebras}. \emph{Fundamenta Mathematicae} 55 (1964), 139--147.
 \end{thebibliography}
 \end{document}

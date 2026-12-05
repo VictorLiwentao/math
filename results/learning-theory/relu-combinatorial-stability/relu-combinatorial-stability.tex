@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Generic combinatorial stability of deep ReLU networks}}
 \title{Generic combinatorial stability of deep ReLU networks}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/relu-combinatorial-stability/relu-combinatorial-stability.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/relu-combinatorial-stability/relu-combinatorial-stability.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -35,8 +35,6 @@ At almost every choice of weights and biases, small perturbations preserve the e
 \end{abstract}
 
 \paragraph{Source of the question.} J. Elisenda Grigsby, Kathryn Lindsey, Robert Meyerhoff and Chenxi Wu (Section 5.2 and Definition 5.3)~\cite{ref1}.
-
-\paragraph{Why a simultaneous trivialization is needed.} Preserving the homeomorphism type of each activation region separately would leave their incidences undetermined. Keeping the activation signs in a single parameterized family makes the identifications agree on common faces.
 
 \section*{Question}
 For a fixed fully connected feedforward ReLU architecture with biases, Grigsby, Lindsey, Meyerhoff and Wu~\cite{ref1} ask whether Lebesgue-almost every parameter is combinatorially stable in the sense of their Definition~5.3. Their definition asks for a continuous family of ambient homeomorphisms preserving the dimensions, face incidences and ternary labels of the canonical cells. The input space is the whole Euclidean space.
@@ -65,9 +63,9 @@ Let $U$ be the union of the interiors of these parts. Its complement lies in the
 \]
 is jointly continuous and semialgebraic, and $\Phi(p,x)=x$. For every $u$ it maps each relative interior $A_s(p)$ homeomorphically onto $A_s(u)$. Taking closures maps the corresponding closed cells onto one another and preserves face containment in both directions. Their dimensions agree by invariance of dimension on relative interiors. Thus $\Phi$ satisfies the full definition.\hfill$\square$
 
+\paragraph{Compatibility on common faces.} All restrictions use the same ambient map \(h_u^{-1}\circ h_p\). A homeomorphism takes the closure of each cell to the closure of its image; it also preserves intersections of these closures. Hence the incidence relation is transported simultaneously with the sign labels, including lower-dimensional faces shared by several maximal cells.
+
 \paragraph{Relation to prior work.} The original conjecture appeared in 2022 and remains in the revised paper. Finkel, Fu and Wu~\cite{ref2} distinguish pattern stability from combinatorial stability. Their November 2026 preprint proves generic pattern stability at every depth in the bias-free setting and describes the remaining passage to combinatorial stability. The simultaneous ambient trivialization above supplies that passage directly for biased networks, and the same proof applies within the bias-free parameter space by applying Hardt there.
-
-
 
 \paragraph{Formal verification.} For a fixed ReLU architecture in any finite input dimension, outside finitely many proper polynomial zero loci, nearby parameters admit a jointly continuous family of ambient homeomorphisms preserving every ternary activation cell, its closure, its small inductive dimension, and face incidence. The base homeomorphism is the identity. The manuscript additionally states semialgebraicity of the homeomorphism family. The checked theorem asserts joint continuity of both the forward and inverse maps.
 

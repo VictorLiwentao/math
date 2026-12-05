@@ -14,7 +14,7 @@
 \newcommand{\ind}{\mathbf1}
 \title{A process criterion for universal multiclass online learning}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/6fbea3d3822099cbb744b38b728dae27f30ee2a2/results/learning-theory/universal-multiclass-processes/universal-multiclass-processes.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/6fbea3d3822099cbb744b38b728dae27f30ee2a2/results/learning-theory/universal-multiclass-processes/universal-multiclass-processes.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -74,6 +74,9 @@ Each $B_N(G)$ can be computed as a supremum of finite sums. Choose finitely many
 
 \section{A minimax identity on a target subfamily}
 A soft rule $q$ assigns a probability distribution $q_h$ on labels at each history. Its soft loss on an observed label $y$ is $1-q_h(y)$. Write $\ell_T(q,f)$ for the mean of these losses through $T$ on the sampled instance path.
+
+\paragraph{Why a shared history is relevant.} At a fixed observed history the learner must use the same prediction distribution for every target compatible with that history. In a weighted mixture over targets, expected loss is therefore optimized after combining the label weights at that history. Optimizing the predictor separately for each target would illegitimately disclose the hidden target.
+
 \begin{lemma}\label{game}
 For nonempty $G$,
 \[
@@ -154,7 +157,9 @@ and take the cover in \eqref{D} over the set of all environments. Call the resul
 $D_{\rm ag}$ is the attained randomized minimax value of $\E[(\limsup_T R_T(A,f))_+]$. In particular it vanishes exactly when an agnostically strongly consistent randomized rule exists. The value also holds if past predictions inform the responses while the present random draw is hidden from the present response and the instance marginal stays $\mu$.
 \end{theorem}
 \begin{proof}
-For a soft rule the test loss is $\sum_{h,y} p(h,y)(1-q_h(y))-c$, with minimum $b_{\rm ag}(p,c)$. The option to abstain makes the supremum over endpoint choices on $[N,M]$ the expected positive part of maximum soft regret there. The same compactness and finite minimax proof as Lemma~\ref{game} gives the infimum of the uniform expected positive tail supremum over a subfamily of environments, with a soft rule attaining it. Decreasing tail suprema and countable covers give the lower bound on the asymptotic value exactly as in Theorem~\ref{main}: on each fixed joint path, the positive part of the limsup of the coin-averaged regret is at most the coin expectation of the positive part of the limsup. For the upper bound aggregate the soft rules from all the covers. The comparator losses cancel in \eqref{agg}. Sampling fresh predictions recovers soft regret up to a term tending to zero almost surely. The same upper bound applies to a nonanticipating response strategy: its interaction induces one of the joint laws under consideration for the soft-loss bound, and the current random draw is conditionally independent of the current response given the information for the prediction and response. The externally fixed laws already give the lower bound.
+For a soft rule the test loss is $\sum_{h,y} p(h,y)(1-q_h(y))-c$, with minimum $b_{\rm ag}(p,c)$. The option to abstain makes the supremum over endpoint choices on $[N,M]$ the expected positive part of maximum soft regret there. The same compactness and finite minimax proof as Lemma~\ref{game} gives the infimum of the uniform expected positive tail supremum over a subfamily of environments, with a soft rule attaining it. Decreasing tail suprema and countable covers give the lower bound on the asymptotic value exactly as in Theorem~\ref{main}: on each fixed joint path, the positive part of the limsup of the coin-averaged regret is at most the coin expectation of the positive part of the limsup.
+
+For the upper bound aggregate the soft rules from all the covers. The comparator losses cancel in \eqref{agg}. Sampling fresh predictions recovers soft regret up to a term tending to zero almost surely. The same upper bound applies to a nonanticipating response strategy: its interaction induces one of the joint laws under consideration for the soft-loss bound, and the current random draw is conditionally independent of the current response given the information for the prediction and response. The externally fixed laws already give the lower bound.
 \end{proof}
 
 \begin{proposition}\label{sep}
@@ -163,7 +168,9 @@ For every nonnegative nondecreasing $g(T)\to\infty$ there are a closed concept c
 \begin{proof}
 Set $X_t=t$. Pick increasing header times $s_j\ge j^2$ with $g(s_j)\ge j$ and at least one payload position between successive headers. Before the first header the target is fixed. In block $j$ choose any word of length $s_{j+1}-s_j-1$ from an alphabet of $j+1$ payload symbols. Its full word is encoded in the label at $s_j$, followed by the individual symbols in order. Use a countable label set including such codes and a distinct blank. The class consists of all concatenations of the blocks. Each violation is detected on a finite prefix, so the class is closed. A learner decodes each header, making errors only at headers, at most $g(T)$ through time $T$.
 
-Now replace each header by the blank in the observed responses. The original target comparator errs only at headers, which have zero density. For the lower bound draw all payload symbols independently and uniformly from their respective block alphabets. Conditional on the past, the chance of a correct prediction on a payload symbol in block $j$ is at most $1/(j+1)$, even for a randomized learner. By the bounded martingale-difference strong law the fraction of correct predictions tends to zero almost surely. Fubini's theorem gives a fixed payload sequence for which this holds almost surely over the particular learner's coins. Thus regret tends to one. The construction concerns a single process, whereas \cite[Theorems D.6, D.9]{hw} quantify over all processes. Encoding side information in large labels also occurs in other settings, for example \cite{hk}.
+Now replace each header by the blank in the observed responses. The original target comparator errs only at headers, which have zero density. For the lower bound draw all payload symbols independently and uniformly from their respective block alphabets. Conditional on the past, the chance of a correct prediction on a payload symbol in block $j$ is at most $1/(j+1)$, even for a randomized learner.
+
+By the bounded martingale-difference strong law the fraction of correct predictions tends to zero almost surely. Fubini's theorem gives a fixed payload sequence for which this holds almost surely over the particular learner's coins. Thus regret tends to one. The construction concerns a single process, whereas \cite[Theorems D.6, D.9]{hw} quantify over all processes. Encoding side information in large labels also occurs in other settings, for example \cite{hk}.
 \end{proof}
 
 \paragraph{Relation to earlier characterizations.}

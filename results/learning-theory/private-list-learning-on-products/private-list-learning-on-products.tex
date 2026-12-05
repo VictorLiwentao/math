@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
-\usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}
+\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Private list learning can fail at both dimensions one}}
 \newtheorem{theorem}{Theorem}
@@ -12,7 +12,7 @@
 \newcommand{\MD}{\operatorname{MD}}
 \title{Private list learning can fail at both dimensions one}
 \author{Wentao Li}
-\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/483b5417a38603f67abdd1cd0f7d948f9982ad1b/results/learning-theory/private-list-learning-on-products/private-list-learning-on-products.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{\small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/483b5417a38603f67abdd1cd0f7d948f9982ad1b/results/learning-theory/private-list-learning-on-products/private-list-learning-on-products.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -47,7 +47,9 @@ For every $k\ge2$ there is a finite-support class on $\N^2$ with label set $\{0,
 \end{theorem}
 Give every point label zero except for finite blocks $B_1,\ldots,B_k$ of points carrying their respective labels. If $i<j$, require every point of $B_i$ to be strictly less in \emph{both} coordinates than every point of $B_j$. Within $B_1$ the two coordinates increase together, while within $B_2$ the second decreases as the first increases. In each later block the coordinates increase together. Coordinates are distinct within each nonempty block. Empty blocks are allowed.
 
-No two distinct points can both have constant label 1 in one witness and both have constant label 2 in another: the required comparisons are opposite. This gives $\MD_k\le1$. For the online bound, initially omit only label 2. After the first mistake, at a point $z$ of label 2, omit label 2 at every point strictly southwest of $z$ and omit label 1 everywhere else. Both decisions are safe by the block rules. Hence there is at most one mistake, which prevents a shattered tree of depth two. Since all constant labels on a single point are possible, both dimensions equal one. The privacy conclusion follows from the next two sections.
+No two distinct points can both have constant label 1 in one witness and both have constant label 2 in another: the required comparisons are opposite. This gives $\MD_k\le1$. For the online bound, initially omit only label 2. After the first mistake, at a point $z$ of label 2, omit label 2 at every point strictly southwest of $z$ and omit label 1 everywhere else. Both decisions are safe by the block rules.
+
+Hence there is at most one mistake, which prevents a shattered tree of depth two. Since all constant labels on a single point are possible, both dimensions equal one. The privacy conclusion follows from the next two sections.
 
 \section{A packing bound for approximate privacy}
 We use a threshold pattern in probability measures, as in \cite[Appendix C]{hmst}. The following clipping argument permits the additive privacy parameter to scale linearly with the jump.
@@ -87,13 +89,17 @@ For every $L$ there are finite sets $X_1,\ldots,X_r$ of size $L$ in their respec
 \[
  |a(S,z,y)-p_v(y)|\le\tau
 \]
-for all template samples in this rectangle and all fresh-coordinate queries in it of rank $v$. To see this, color each tuple of $(m+1)$-element subsets, one per axis, by the finite table of omission probabilities rounded to mesh $\tau$. For each rank vector select the coordinate at that rank as the query and fill the other values according to the template. Record all $q$ selected labels. The finite product Ramsey theorem gives a monochromatic rectangle with each axis of size $L$. For completeness the product form follows by induction from the finite Ramsey theorem. Fix sufficiently large finite sets for the first $r-1$ axes using the induction hypothesis for the given color count. Color a subset on the last axis by its full table over those fixed sets; ordinary Ramsey makes that table constant on an arbitrarily prescribed finite subset of the last axis. The induction hypothesis now gives the other $r-1$ homogeneous sets.
+for all template samples in this rectangle and all fresh-coordinate queries in it of rank $v$. To see this, color each tuple of $(m+1)$-element subsets, one per axis, by the finite table of omission probabilities rounded to mesh $\tau$.
+
+For each rank vector select the coordinate at that rank as the query and fill the other values according to the template. Record all $q$ selected labels. The finite product Ramsey theorem gives a monochromatic rectangle with each axis of size $L$. For completeness the product form follows by induction from the finite Ramsey theorem. Fix sufficiently large finite sets for the first $r-1$ axes using the induction hypothesis for the given color count. Color a subset on the last axis by its full table over those fixed sets; ordinary Ramsey makes that table constant on an arbitrarily prescribed finite subset of the last axis. The induction hypothesis now gives the other $r-1$ homogeneous sets.
 
 Take $L$ arbitrarily large and choose a spaced sample in the rectangle, leaving a free coordinate value immediately before each chosen value on every axis. For each of the $q$ labels there is a training point of that label whose omission probability is at most $2q/(200q^2)=1/(100q)$, by the empirical error bound. At any fixed training point the sum of the $q$ omission probabilities is at least one. Choose a label $y$ with omission at least $1/q$ there. We now have a low and a high marginal for the same $y$.
 
 For each of the two training points separately, replace its record by the same label at slightly smaller coordinates on every axis, preserving the template. The old point is a fresh-coordinate query on the neighbouring data. By privacy its low marginal increases to at most $e^{0.1}/(100q)+\delta$ and its high marginal remains at least $e^{-0.1}(1/q-\delta)$ in the respective replacements. After rounding, two cells of the rank grid therefore have $p_v(y)$ values differing by at least $1/(2q)$. The grid is connected by unit axis steps and has diameter $rm$. Two adjacent cells have a jump of at least $1/(2qrm)$ in this label.
 
-Suppose these cells straddle the coordinate value of training index $s$ on axis $j$. Place all other training values on this axis so as to leave a long interval of unused values in which that value can vary without changing the template. Place all values on the other axes in the specified order, leaving a spare query value in the rank gap prescribed by the two cells on each such axis. This is possible also for the outermost gaps. For each free value $t_i$ in increasing order in the long interval, let $S_i$ put the varying coordinate of record $s$ at $t_i$. Thus all $S_i$ are pairwise neighbouring. Let $E_l$ be the event that $y$ is omitted at a point whose coordinate on axis $j$ is $t_l$ and whose other coordinates are the fixed spare values. For $l<i$ and $l>i$ the marginals of $A(S_i)$ lie within $\tau$ of the two different cell values. Complement all events if needed to make the higher value occur for $l>i$.
+Suppose these cells straddle the coordinate value of training index $s$ on axis $j$. Place all other training values on this axis so as to leave a long interval of unused values in which that value can vary without changing the template. Place all values on the other axes in the specified order, leaving a spare query value in the rank gap prescribed by the two cells on each such axis. This is possible also for the outermost gaps.
+
+For each free value $t_i$ in increasing order in the long interval, let $S_i$ put the varying coordinate of record $s$ at $t_i$. Thus all $S_i$ are pairwise neighbouring. Let $E_l$ be the event that $y$ is omitted at a point whose coordinate on axis $j$ is $t_l$ and whose other coordinates are the fixed spare values. For $l<i$ and $l>i$ the marginals of $A(S_i)$ lie within $\tau$ of the two different cell values. Complement all events if needed to make the higher value occur for $l>i$.
 
 Their midpoint separates the two sides with margin at least $\gamma=1/(8qrm)$, using the jump bound and the rounding error. The number of free values can be made at least $L-m$, hence arbitrarily large. Lemma~\ref{packing} gives a uniform finite upper bound since $\delta<2\gamma$. It does not require the rank cells, the label, or their midpoint to be the same at different $L$. This contradiction proves the empirical statement.
 
@@ -129,8 +135,11 @@ The three least positive list lengths for which $\LD_\ell$ is finite, $\MD_\ell$
  |\operatorname{range}\Phi|.
 \]
 \end{theorem}
+
 \begin{proof}
 For the last equality take any $q$ distinct colors and fix one representative cell of each color. Allocate balanced sample groups to these cells. On every axis order the training coordinates by their required level in that axis, breaking ties arbitrarily. Each placement admits suitable nondecreasing $f_j$ (fill the gaps monotonically), hence Theorem~\ref{template} excludes every smaller private list length. Listing the range gives zero error.
+
+On a chain of inputs, monotonicity of each coordinate restricts the order in which its levels can occur. Thus the labels realized by the whole restriction lie in the image of one ordered path through the product of the level sets. Counting all labels in the unrestricted product would discard the constraint used for this part of the comparison.
 
 For the middle equality, a signed chain with $q$ distinct colors has a subchain listing those colors once in some order. On a sequence of $n$ points whose axis coordinates follow the prescribed signs, any monotone assignment from that ordered color set is realized by filling in the corresponding coordinate levels. Conversely, a sufficiently long shattered sequence for $\MD_\ell$ has a subsequence of $\ell+1$ points with homogeneous signs on every coordinate: apply finite Ramsey to pairs of indices with at most $3^r$ sign vectors (including ties). A monotone assignment displaying all $\ell+1$ colors on that subsequence extends to the rest of the sequence by repeated colors. The corresponding level vectors form a signed chain displaying all those colors.
 

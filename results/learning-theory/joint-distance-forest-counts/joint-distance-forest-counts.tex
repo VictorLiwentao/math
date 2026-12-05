@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={What shortest paths and resistance can count together}}
 \title{What shortest paths and resistance can count together}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/joint-distance-forest-counts/joint-distance-forest-counts.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/joint-distance-forest-counts/joint-distance-forest-counts.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -53,20 +53,29 @@ On eliminating path interiors in $I+Q$, a length-$s$ path with sign product $\ta
 
 Interpret $C$ as a Gaussian covariance. Terminals are independent. Given their values, interiors of distinct sides are independent with means linear in the two terminals of the side. The change of signs replaces one terminal value by its negative in the conditional means on just that side. The conditional covariance is unchanged. Thus all variances and within-side interior covariances remain unchanged. Covariances for interiors on different sides use at most one common terminal, and can only change sign. A terminal--interior covariance involving the changed terminal and side changes sign; all other terminal--interior covariances agree. Off-diagonal terminal covariances vanish.
 
-For each $u,v$, pair the two vertices over $v$ as seen from a fixed sheet over $u$. The two resistances agree as an unordered pair by this calculation. Adjacency can be matched \emph{at the same time}. An interior edge between two interiors has unchanged sign and covariance. An edge between a terminal and an interior changes sign precisely on a twisted end, where its covariance also changes sign. For a direct terminal edge the covariance is zero, so its resistance does not depend on the sheet. All nonadjacent base pairs have no lift edges in either graph. Within the same fiber, pair the identical sheet with itself to preserve distance zero. Since every remaining nonneighbor has distance two, this matches the full distance pairs fiber by fiber. The cone sees the same diagonals in both graphs. Starting even from one distinct color per base fiber and one for the cone, induction matches all rounds and preserves equality of colors within each fiber. Forget these auxiliary colors to obtain the claimed equivalence.
+For each $u,v$, pair the two vertices over $v$ as seen from a fixed sheet over $u$. The two resistances agree as an unordered pair by this calculation. Adjacency can be matched \emph{at the same time}. An interior edge between two interiors has unchanged sign and covariance. An edge between a terminal and an interior changes sign precisely on a twisted end, where its covariance also changes sign. For a direct terminal edge the covariance is zero, so its resistance does not depend on the sheet. All nonadjacent base pairs have no lift edges in either graph. Within the same fiber, pair the identical sheet with itself to preserve distance zero.
+
+Since every remaining nonneighbor has distance two, this matches the full distance pairs fiber by fiber. The cone sees the same diagonals in both graphs. Starting even from one distinct color per base fiber and one for the cone, induction matches all rounds and preserves equality of colors within each fiber. Forget these auxiliary colors to obtain the claimed equivalence.
 
 \subsection*{Counting arbitrary cyclic patterns}
-For every graph $K$ with at most $|V(F)|$ vertices, each map $K\to B$ has either zero lifts or $2^{c(K)}$ lifts, where $c$ counts components. Fix a sheet per component root and propagate along a spanning forest. The consistency conditions are positive products along images of the fundamental cycles. In the first signing every such test passes. A cycle image is a closed walk of length $\le |V(F)|<s$. Erase immediate backtracks, including across the seam of the walk. A remaining nonempty reduced walk visiting a long-path interior must traverse an entire long path, since the interior degrees are two. Thus only positive direct edges remain. In the second signing each map has at most as many lifts as before. For $K=F$ the inclusion of the direct template gives a strict loss, since one cycle maps to a negative cycle.
+For every graph $K$ with at most $|V(F)|$ vertices, each map $K\to B$ has either zero lifts or $2^{c(K)}$ lifts, where $c$ counts components. Fix a sheet per component root and propagate along a spanning forest. The consistency conditions are positive products along images of the fundamental cycles. In the first signing every such test passes. A cycle image is a closed walk of length $\le |V(F)|<s$. Erase immediate backtracks, including across the seam of the walk. A remaining nonempty reduced walk visiting a long-path interior must traverse an entire long path, since the interior degrees are two.
+
+Thus only positive direct edges remain. In the second signing each map has at most as many lifts as before. For $K=F$ the inclusion of the direct template gives a strict loss, since one cycle maps to a negative cycle.
 
 For either lift,
 \[
  \mathrm{hom}(F,\mathrm{cone}(A))=
  \sum_{I\subseteq V(F)\ \mathrm{independent}}\mathrm{hom}(F-I,A).
 \]
+
+In a homomorphism to a loopless cone, the inverse image of the apex is independent. Conversely, after that independent set has been specified, every map of the remaining graph into the base that preserves edges extends uniquely by sending the removed vertices to the apex. This yields the cone identity including the empty apex fiber.
+
 Choose the preimage of the cone vertex to see the identity. Every term can only decrease with the twist and the empty-set term strictly decreases. This proves the negative assertion for every nonforest.
 
 \subsection*{Forests and the converse}
-Joint refinement recovers ordinary neighbor refinement by selecting shortest distance one and retaining the old color from distance zero. Rooted tree counts obey the recursion that multiplies, over root branches, the sum of branch counts over root neighbors. Thus all tree counts are invariant, and multiplication gives forests. Yet the cube and the eight-cycle with antipodal chords are connected cubic graphs on eight vertices, hence agree on every forest count ($8^{c}3^{e}$ for $c$ components and $e$ edges). In the cube some pairs are distance three, while in the chorded cycle every pair is within two edges. The joint model separates them. Any representing family could contain only forests, so it cannot separate this pair.
+Joint refinement recovers ordinary neighbor refinement by selecting shortest distance one and retaining the old color from distance zero. Rooted tree counts obey the recursion that multiplies, over root branches, the sum of branch counts over root neighbors.
+
+Thus all tree counts are invariant, and multiplication gives forests. Yet the cube and the eight-cycle with antipodal chords are connected cubic graphs on eight vertices, hence agree on every forest count ($8^{c}3^{e}$ for $c$ components and $e$ edges). In the cube some pairs are distance three, while in the chorded cycle every pair is within two edges. The joint model separates them. Any representing family could contain only forests, so it cannot separate this pair.
 
 \subsection*{Relationship to earlier work}
 The shortest-path-only argument in this catalogue uses coning to force diameter two. Its witnesses have no guarantee on resistance. The earlier resistance-only construction cancels a path at zero spectral shift and can be separated by shortest paths. The cancellation here is at unit shift after grounding the cone. It preserves adjacency jointly with resistance, which is necessary for handling the two encodings together. The ICLR 2025 spectral-invariant classification~\cite{r3} concerns architectures with access to spectral data beyond these two distances.

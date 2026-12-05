@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={An unattained zero training loss for a scalar deep ReLU network}}
 \title{An unattained zero training loss for a scalar deep ReLU network}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/finite-data-relu-nonattainment/finite-data-relu-nonattainment.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/finite-data-relu-nonattainment/finite-data-relu-nonattainment.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -36,8 +36,6 @@ A scalar network with hidden widths one and two has squared-loss infimum zero on
 
 \paragraph{Source of the question.} Eloi Martinet and Leon Bungert (Section 5, finite-data question and equation (10))~\cite{ref1}.
 
-\paragraph{Infimum and interpolation.} The example requires both a sequence of networks whose losses tend to zero and an obstruction to any exact interpolant. Either assertion alone would be compatible with attainment of a minimum.
-
 \section*{Question}
 Martinet and Bungert~\cite{ref1} ask in Section~5 whether learning problems on finite data always have solutions in a fixed shallow or deep scalar ReLU architecture. Take the ordinary fully connected, biased architecture of their equation~(10), two inputs, two hidden layers of widths one and two, and one affine output. We use unregularized squared error.
 
@@ -53,6 +51,8 @@ Write $r(s)=\max(0,s)$. For $0<e<1$, take first hidden feature $h=r(x+ey)$ and t
  f_e(x,y)=e^{-1}r(h)+(1-e^{-1})r(h-e)
 \]
 equals $y$ on the first column. On the other five columns it equals $x+1+e(y-1)$. Thus its error at every point is at most $e$ and the sum of squared errors tends to zero.
+
+For \(e>0\), \(e^{-1}(r(h)-r(h-e))\) is zero for \(h\le0\), equals \(h/e\) for \(0<h<e\), and is one for \(h\ge e\). The extra term \(r(h-e)\) supplies the continuation outside the transition layer. The coefficients can therefore diverge while values on every fixed sample site converge.
 
 \section*{Why interpolation is impossible}
 Every network with these widths is $g(ax+by+c)$ for some continuous piecewise-affine $g:\mathbb R\to\mathbb R$ with at most four affine intervals: on the negative half-line the bottleneck output is zero, and on the positive half-line each of the two next preactivations contributes at most one breakpoint. This count also covers zero weights and coincident roots.

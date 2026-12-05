@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Which language collections attain Pareto-optimal generation times?}}
 \title{Which language collections attain Pareto-optimal generation times?}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5bfd57866ae89644810b0d68f0476223b4918648/results/learning-theory/pareto-generation-orders/pareto-generation-orders.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5bfd57866ae89644810b0d68f0476223b4918648/results/learning-theory/pareto-generation-orders/pareto-generation-orders.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -30,8 +30,6 @@
 A well-order test characterizes exactly which countable collections attain Pareto-optimal generation times and recovers every attainable optimal profile in the unrestricted model.
 \end{abstract}
 
-\paragraph{What is optimized.} A profile assigns generation times to individual members of the collection. Pareto optimality compares these times coordinate by coordinate, so an optimal profile cannot generally be identified from a single worst-case deadline.
-
 \section{Question and conventions}
 Charikar and Pabbaraju ask which countable collections admit an attainable Pareto-optimal vector of non-uniform generation times \cite[Introduction and \S3.4]{cp}. Let $L_i$ be infinite subsets of a countably infinite universe $U$, indexed by a finite or countably infinite set $I$. As in their Definitions 3 and 4, a deadline $d_i\ge1$ counts distinct inputs. After seeing a finite positive prefix with content $S\subseteq L_i$ and $|S|\ge d_i$, a generator must output a member of $L_i\setminus S$. Input repetitions are allowed. Every such prefix extends to an exhaustive presentation of $L_i$. We work with unrestricted mathematical decision rules. An effective oracle implementation is a separate issue. A profile is feasible if one generator meets every coordinate, and attainable Pareto optimality means coordinatewise minimality among feasible profiles. A generator meeting a minimal profile must attain its least success times exactly. Duplicate languages may be identified: their least success times always agree.
 
@@ -42,6 +40,8 @@ Choose a well-order of the languages of order type at most $\omega^2$. Starting 
  C(S)=\bigcap_{j\in A(S)} L_j,
 \]
 using $U$ as the empty intersection. Look at all such samples for which $L_i\cap C(S)=S$. Give $i$ the label one plus the supremum of their sizes, with $\sup\varnothing=0$. Reject if that supremum is infinite. At every limit cut, including the end when it is a limit, test every nonempty finite $S\subseteq U$: using all indices before the cut to form $A(S)$, reject if $C(S)=S$. The same final test can harmlessly be made at a successor end.
+
+\paragraph{Limit stages of the deadline recursion.} At a limit stage the union of the previous compatible partial profiles is a function because no earlier deadline is reset. The feasibility condition at a new index must be tested against all of these predecessors. A test only on finite initial segments would omit precisely this limit-stage requirement.
 
 \paragraph{Theorem.} The collection admits an attainable Pareto optimum if and only if at least one such order passes. Its successful orders yield exactly all attainable Pareto profiles. The criterion uses only incidence, intersections and well-orders. Decidability on effective presentations is outside its scope.
 
@@ -63,7 +63,9 @@ Let $\mathcal E$ be a countable family of pairwise inclusion-incomparable subset
  \{v\}\quad(v\in V),\qquad E\setminus\{v\}\quad(v\in E),\qquad
  E\cap F\quad(E,F\in\mathcal E,\ E\ne F).
 \]
-This universe is countably infinite and every language is infinite. A sample containing a copied point has an unseen twin. A sample with two distinct markers has an unseen copy of their common support. These options work for every language containing the sample. The remaining samples are single markers. At the marker for $E$, the active languages are the vertices of $E$ with deadline one. If any $v\in E$ has a higher deadline, a copy of $E\setminus\{v\}$ works. If all of $E$ is active, only its marker belongs to every active language: no other support contains $E$, by incomparability and the edge size assumption. Thus a vector is feasible exactly when the vertices with deadlines above one form a transversal. Uniform deadline two always works, and optimal profiles are precisely the vectors assigning two on an inclusion-minimal transversal and one elsewhere.
+This universe is countably infinite and every language is infinite. A sample containing a copied point has an unseen twin. A sample with two distinct markers has an unseen copy of their common support. These options work for every language containing the sample. The remaining samples are single markers.
+
+At the marker for $E$, the active languages are the vertices of $E$ with deadline one. If any $v\in E$ has a higher deadline, a copy of $E\setminus\{v\}$ works. If all of $E$ is active, only its marker belongs to every active language: no other support contains $E$, by incomparability and the edge size assumption. Thus a vector is feasible exactly when the vertices with deadlines above one form a transversal. Uniform deadline two always works, and optimal profiles are precisely the vectors assigning two on an inclusion-minimal transversal and one elsewhere.
 
 \paragraph{Scope and priority.} This concerns the ordinary adversarial positive-data model. Charikar and Pabbaraju supply finite-prefix guarantees, a sufficient criterion for their exact schedule, and two impossibility examples. The GenLimitLib formalization covers those results and corrects details of the construction and examples \cite{formal}. The well-order test allows arbitrary active-family intersections and detects failures first appearing at a limit. Independent mathematical and priority review is pending.
 

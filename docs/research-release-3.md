@@ -1,6 +1,6 @@
 # Research release · Papers 16–25
 
-The [December 4 manuscript index](manuscripts-above-70.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
+The [manuscript index](manuscripts-above-60.md) links the current PDFs. Verification records below identify the editions tested at their recorded revisions.
 
 Wentao Li · December 2026
 

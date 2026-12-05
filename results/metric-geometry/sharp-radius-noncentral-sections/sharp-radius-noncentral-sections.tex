@@ -24,14 +24,12 @@
 \DeclareMathOperator{\relint}{relint}
 \title{The sharp radius for noncentral sections in arbitrary codimension}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}For every dimension $d\ge1$, the closed Euclidean ball of radius $\sqrt3$ lies in a specified superlevel set of every even isotropic log-concave density. An isotropic cube shows that the radius is optimal. Applying the density estimate to a marginal gives a lower bound for translated sections of symmetric convex bodies in every codimension. The proof uses the directional variance of a uniform convex body and a single level chosen independently of direction.\end{abstract}
 \section{Question and main result} In Section~5.3.3 (pp.~80--81) of her 2026 dissertation, Shuya Yu asks how far from the origin a multidimensional even isotropic log-concave density retains a uniform lower bound. This controls noncentral sections in arbitrary codimension. The one-dimensional endpoint is $\sqrt3$. We obtain that same closed radius simultaneously in all dimensions.
-
-\paragraph{Where the sharp radius enters.} The level of the density has to work in every direction at once. Choosing a separate level for each direction would give no ball inclusion. The upper semicontinuous representative also matters at the boundary, where the pointwise assertion includes equality of the radius.
 
 \begin{theorem}
 Let $f$ be the upper semicontinuous representative of an even log-concave probability density of covariance $I$ on $\RR^d$. Put $a_d=\sqrt{(d+1)(d+2)}$. Then
@@ -49,7 +47,15 @@ Fix a unit vector $u$ and write $h(s)=\max_{x\in K_s}\langle x,u\rangle$. It is 
 \[
  \|h(S)\|_2\le A+B\|S\|_2\le A+Ba_d=h(a_d).
 \]
-Conditional on $S=s$, $\langle X,u\rangle$ is symmetric unimodal on $[-h(s),h(s)]$. This follows by slicing the uniform convex body, with the interval case immediate. Any such density is a mixture of uniform densities on symmetric subintervals by layer cake. Its second moment is at most $h(s)^2/3$. Therefore
+\paragraph{The one-dimensional constant.}
+For a symmetric unimodal density \(p\) on \([-h,h]\), almost every positive superlevel set is a symmetric interval \([-r(a),r(a)]\) up to endpoints. Layer cake gives
+\begin{equation}\label{eq:uniform-section-moment}
+ \int x^2p(x)\,dx=\int_0^\infty \frac{2r(a)^3}{3}\,da
+ \le \frac{h^2}{3}\int_0^\infty 2r(a)\,da=\frac{h^2}{3}.
+\end{equation}
+The uniform density on the entire interval gives equality. This is the step that fixes the numerical radius independently of the dimension.
+
+Conditional on $S=s$, $\langle X,u\rangle$ is symmetric unimodal on $[-h(s),h(s)]$. In dimension \(d\ge2\), the \((d-1)\)-st root of the slice volume is concave on the interior of its support by the Brunn--Minkowski inequality~\cite{gardner}. Symmetry therefore makes the slice volume nonincreasing on the positive half-axis. In dimension one the conditional law is uniform on an interval. Applying~\eqref{eq:uniform-section-moment} with $h=h(s)$ bounds its conditional second moment. Therefore
 \[
  1=\EE\langle X,u\rangle^2\le \tfrac13\EE h(S)^2\le h(a_d)^2/3.
 \]
@@ -70,5 +76,6 @@ The target \texttt{density\_theorem} gives both inequalities of Theorem~1 in pos
 \bibitem{yu} S. Yu. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Volume, entropy, and concentration in convex geometry and high-dimensional probability}. Ph.D. dissertation, University of Delaware (2026), Section 5.3.3, pp.~80--81.
 \bibitem{mtw} J. Melbourne, T. Tkocz and K. Wyczesany. \href{https://doi.org/10.1142/S0219199725500336}{A R\'enyi entropy interpretation of anti-concentration and noncentral sections of convex bodies}. Communications in Contemporary Mathematics 28 (2026), 2550033.
 \bibitem{jmn} J. Jakimiuk, D. Murawski and P. Nayar. \href{https://arxiv.org/abs/2606.26318}{Lower bounds on non-central sections of isotropic convex bodies}. arXiv:2606.26318 (2026).
+\bibitem{gardner} R. J. Gardner. \href{https://doi.org/10.1090/S0273-0979-02-00941-2}{The Brunn--Minkowski inequality}. \emph{Bulletin of the American Mathematical Society} 39 (2002), 355--406.
 \end{thebibliography}
 \end{document}

@@ -24,7 +24,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Every small-scale magnitude limit occurs on a compact $L_1$ space}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
@@ -35,8 +35,6 @@ For a metric space $(K,d)$, write $tK=(K,td)$. Its magnitude at scale $t$ is the
  \frac{(\sum_i w_i)^2}{\sum_{i,j}w_iw_j e^{-t d(v_i,v_j)}} .
 \]
 For our $L_1$ metric this is the usual positive-definite magnitude. A nonempty space has the one-point property when this quantity tends to one as $t\downarrow0$. The singleton test always gives a lower bound of one.
-
-\paragraph{Two orders of limits.} Fixing a finite sample before sending the scale to zero gives magnitude one. The compact space tests all finite samples at each scale, so the sample that detects the excess may change with the scale. The construction uses an upper bound uniform over samples and a scale-dependent signed test for the lower bound.
 
 \begin{theorem}
 For every real $L>1$ there is a countable compact set $K\subset L_1$, with just one accumulation point, such that $\operatorname{Mag}(tK)<\infty$ at every $t>0$ and
@@ -51,12 +49,32 @@ Fix $c=2\sqrt{L-1}>0$. Use a measure space consisting of two disjoint unit inter
  a_i,\qquad b_j,\qquad a_i+b_j+p_{ijk}.
 \]
 Their $L^1$ norms are at most $2/n+c/n^2$. This gives compactness and the asserted accumulation behavior. A countable disjoint union of intervals defines a standard $\sigma$-finite $L_1$ space and embeds linearly isometrically in $L_1[0,1]$ by rescaling each interval into a disjoint subinterval with the compensating density factor. We do all indicator calculations before this embedding.
+\subsection*{The limit on a fixed sample}
+Let \(F\) be any nonempty finite subset of \(K\). Its indicators are constant on the finitely many atoms of the partition they generate on the union of their supports. Discard null atoms and let \(m_1,\ldots,m_q\) be the remaining atom masses. Reading off the indicator values gives an isometric embedding of \(F\) into \(\{0,1\}^q\) with distance \(\sum_jm_j|x_j-y_j|\). The empty list of masses corresponds to the singleton at zero.
+
+The similarity matrix of this cube is a tensor product with one factor
+\[
+  \begin{pmatrix}1&e^{-tm_j}\\ e^{-tm_j}&1\end{pmatrix}
+\]
+per coordinate. Its row sum is \(\prod_j(1+e^{-tm_j})\), so the constant weighting is the reciprocal of that product. Monotonicity under inclusion now gives
+\[
+  1\le \operatorname{Mag}(tF)\le
+      \prod_{j=1}^q\frac{2}{1+e^{-tm_j}}\longrightarrow 1.
+\]
+Finiteness of \(q\) is used before taking the limit; the argument provides no uniform estimate as the sample grows.
+
 \section{An interpolant bounds every finite sample}
 Treat the original indicators $v$ as points in $H=L^2$. Then $d(v,w)=\|v-w\|_H^2$. With $s_v=\langle v,\mathbf1_A\rangle$, $r_v=\langle v,\mathbf1_B\rangle$, every constructed point satisfies
 \[
  \|v\|_H^2=s_v+r_v+c s_v r_v .
 \]
-Put $E(v,w)=\exp(2t\langle v,w\rangle)$, with feature vectors $\phi(v)$ (the direct sum of symmetric tensor powers with coefficients $\sqrt{(2t)^j/j!}$). The similarity matrix is $E$ conjugated diagonally by $\exp(-t\|v\|^2)$. Thus a linear functional on the features satisfying $L(\phi(v))=e^{t\|v\|^2}$ gives the upper bound $\operatorname{Mag}(tK)\le\|L\|^2$, by the minimum signed energy formula on each finite subset.
+Put $E(v,w)=\exp(2t\langle v,w\rangle)$, with feature vectors $\phi(v)$ (the direct sum of symmetric tensor powers with coefficients $\sqrt{(2t)^j/j!}$). The similarity matrix is $E$ conjugated diagonally by $\exp(-t\|v\|^2)$. To see the consequence for signed weights, set \(\psi(v)=e^{-t\|v\|^2}\phi(v)\). Its Gram matrix is the similarity matrix. If \(L(\phi(v))=e^{t\|v\|^2}\), then \(L(\psi(v))=1\), so for every finite sample
+\[
+ \left|\sum_i w_i\right|^2
+ =\left|L\left(\sum_i w_i\psi(v_i)\right)\right|^2
+ \le \|L\|^2\sum_{i,j}w_iw_j e^{-td(v_i,v_j)}.
+\]
+It remains to construct \(L\) and estimate its norm uniformly over the sample.
 The vectors $\mathbf1_A,\mathbf1_B$ are orthonormal. Let $P$ denote projection on the private coordinates, and define $\ell_t$ to be constant on each private interval of level $n$, with value
 \[
  d_{n,t}=\frac{n^2}{c}\big(e^{tc/n^2}-1-tc/n^2\big).
@@ -67,7 +85,7 @@ This vector is in $L^2$: $d_{n,t}\le C_{c,t}/n^2$ by Taylor's formula and the to
  \big(1+tc\,s_vr_v+\langle\ell_t,Pv\rangle\big).
 \]
 For a combined point $s_v=r_v=1/n$, the parenthesis is exactly $e^{tc/n^2}$. For a single marker or the origin it is one. Thus $h_t(v)=e^{t\|v\|^2}$ at every site.
-Here are the norm and limiting constant. For two real orthonormal coordinates extended to complex variables $z,w$, an entire function $f(z,w)=\sum f_{ij}z^iw^j$ has squared feature-functional norm $\sum|f_{ij}|^2 i!j!/(2t)^{i+j}$. Equivalently this is $\EE|f(Z/\sqrt{2t},W/\sqrt{2t})|^2$ for independent standard complex Gaussians of density $e^{-|z|^2}/\pi$, by monomial orthogonality. Hence the squared norm of $e^{t(s+r)}(1+tc\,sr)$ is finite for each $t$ and tends to $\EE|1+cZW/2|^2=1+c^2/4$. Dominated convergence follows from the Gaussian density and the at-most-linear real exponent after scaling. The private-coordinate term is a tensor product with squared norm $\|e^{t(s+r)}\|^2\|\ell_t\|^2/(2t)=O_c(t^3)$ near zero, and is orthogonal to the first term. Orthogonal projection extends this certificate to the full feature space. We have proved finite magnitude at every scale and an upper limit of $1+c^2/4$. Every closed ball of $K$ is compact with finite magnitude by monotonicity, proving tractability. Any nonempty finite sample occupies finite total measure; subtracting half the indicator of its union puts its indicator vectors on a single sphere of radius $\rho$. Expansion of the exponential Gram matrix then gives $\operatorname{Mag}(tF)\le e^{2t\rho^2}$.
+\paragraph{Cost of the mixed term.} For two real orthonormal coordinates extended to complex variables $z,w$, an entire function $f(z,w)=\sum f_{ij}z^iw^j$ has squared feature-functional norm $\sum|f_{ij}|^2 i!j!/(2t)^{i+j}$. Equivalently this is $\EE|f(Z/\sqrt{2t},W/\sqrt{2t})|^2$ for independent standard complex Gaussians of density $e^{-|z|^2}/\pi$, by monomial orthogonality. Hence the squared norm of $e^{t(s+r)}(1+tc\,sr)$ is finite for each $t$ and tends to $\EE|1+cZW/2|^2=1+c^2/4$. Dominated convergence follows from the Gaussian density and the at-most-linear real exponent after scaling. The private-coordinate term is a tensor product with squared norm $\|e^{t(s+r)}\|^2\|\ell_t\|^2/(2t)=O_c(t^3)$ near zero, and is orthogonal to the first term. Orthogonal projection extends this certificate to the full feature space. We have proved finite magnitude at every scale and an upper limit of $1+c^2/4$. Every closed ball of $K$ is compact with finite magnitude by monotonicity, proving tractability. Any nonempty finite sample occupies finite total measure; subtracting half the indicator of its union puts its indicator vectors on a single sphere of radius $\rho$. Expansion of the exponential Gram matrix then gives $\operatorname{Mag}(tF)\le e^{2t\rho^2}$.
 \section{A signed test at fixed scale}
 For each level form the vector
 \[
@@ -78,6 +96,12 @@ Every interpolating functional has $L(\phi(0))=1$ and
 \[
  L(W_n)=n^2\left[e^{t(2/n+c/n^2)}-2e^{t/n}+1\right]\longrightarrow t^2+ct .
 \]
+More explicitly, the mixed difference splits into
+\[
+ n^2(e^{t/n}-1)^2+n^2 e^{2t/n}(e^{tc/n^2}-1).
+\]
+The terms tend to \(t^2\) and \(tc\), respectively. Although the private intervals disappear from the limiting squared norm of \(W_n\), their contribution to the interpolated value survives.
+
 On a finite set the squared norm of the least-norm interpolant is exactly its magnitude, by inverting the similarity matrix after diagonal conjugation. Projecting this interpolant on the two orthogonal tests therefore gives $\operatorname{Mag}(tK)\ge1+L(W_n)^2/\|W_n\|^2$. Let $n\to\infty$ at each fixed $t$ to obtain $\operatorname{Mag}(tK)\ge1+(t+c)^2/4$. Its lower limit agrees with the upper limit calculated above. Exchanging the limits in $n$ and $t$ would lose the gap.
 \section{Relation to previous work}
 Leinster and Meckes prove the one-point property for compact sets in finite-dimensional $L_1$ settings \cite{lm}. Here the growing finite levels belong to a single infinite-dimensional ambient space. Roff and Yoshinaga study small-scale phenomena for finite metric spaces \cite{ry}. The fixed-sample limit in Theorem~1 separates our construction from a finite-space counterexample.

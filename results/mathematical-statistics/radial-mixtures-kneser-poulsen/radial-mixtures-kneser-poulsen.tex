@@ -24,14 +24,12 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Radial mixtures under contractions of their centers}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
 \begin{abstract}Contracting the centers of a planar mixture of integrable decreasing radial profiles increases every excess-mass integral and preserves total mass. For common independent noise this holds for arbitrary planar signal laws under a $1$-Lipschitz map. In higher dimensions we require a contracting motion in two extra dimensions. The geometric step characterizes the set functions whose integrals over ball coverage increase along every such motion. Entropy inequalities follow by testing the resulting majorization order.\end{abstract}
 \section{Question and main result} Can moving possible signals closer increase the entropy observed after adding radial noise? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera ask in Question~1 (2022) for sufficient hypotheses, including radial symmetry or unconditionality, for an entropy comparison. We address the radial setting. The Gaussian comparison for arbitrary contractions in every dimension is due to Aishwarya and Li. We give a geometric criterion valid for arbitrary radial nonincreasing noise, even for different noise profiles at different signals.
-
-\paragraph{The comparison being made.} A layer of a radially decreasing density is a ball. Moving centers therefore first gives a problem about overlapping balls at specified heights. Integrating the comparison over heights is the step that passes from moving sets to distributions and hence to the excess-mass order.
 
 \begin{theorem}
 Suppose two finite configurations $(x_i),(y_i)$ in $\RR^d$ are joined, after the standard embedding into $\RR^{d+2}$, by a piecewise analytic motion with all pairwise distances nonincreasing. For integrable nonnegative radial nonincreasing profiles $g_i$, define
@@ -57,12 +55,18 @@ Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is th
 Indeed in the intersection for $T\supseteq\{i,j\}$ the farthest-point wall is the part with $\pi_i\le s$ and $\pi_k\le\pi_i$ for $k\in T\setminus\{i,j\}$. Its total coefficient is $\sum_{U\subseteq A(z)}c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z))$. Neither the hyperplane nor this coefficient depends on $s$. One may first use generic squared radii to avoid coincident bisectors; approximation gives the final volume inequalities for all radii since boundaries have measure zero. For generic radii ties of three powers along a whole wall are absent for a.e.\ motion time, by Fubini in the radii. Coincident centers on a time interval can be handled directly: within each intersection retain only the smallest concentric ball. With distinct radii a discarded ball cannot have greatest power on a wall where the smaller concentric ball is also present. Thus all terms with distinct active centers still sum by the same rule, and pairs with identical centers have zero distance derivative. Isolated collisions are harmless by continuity. On smooth pieces the intersection volumes are locally absolutely continuous in time (bound the symmetric difference by the swept shells of the moving balls); piecewise analytic motions here are taken smooth up to the ends of each piece, or by endpoint limits.
 
 \section{Recovering endpoint volumes}
+To see why the sign of an individual intersection coefficient would give the wrong test, take three balls. On the \(i,j\) wall the coefficient is \(c_{\{i,j\}}\) when the third power is greater, and \(c_{\{i,j\}}+c_{\{1,2,3\}}\) when it is smaller. Supermodularity requires both wall coefficients to be nonnegative; the three-way coefficient may itself be negative. This cancellation explains why the same derivative argument covers hinge functions.
+
 For supermodular $H$ every integral in the formula is nonnegative and nondecreasing in $s$. Because $d'_{ij}\le0$, the endpoint difference $J_D(1,s)-J_D(0,s)$ is nondecreasing in $s$ after integration along the path. At an endpoint the centers all lie in $\RR^d$. Slice in the two extra coordinates and use polar area $\pi\,du$ at squared radius $u$. If $J_d(q,v)$ uses squared radii $r_i^2+v$ and an empty ball when this is negative, then
 \[
  J_D(q,s)=\pi\int_{-\infty}^{s} J_d(q,v)\,dv .
 \]
 The integrand is continuous at $v=0$ by dominated convergence, as boundaries have $d$-volume zero. Differentiating the nondecreasing endpoint difference on the right at zero gives $J_d(y,0)\ge J_d(x,0)$. This is the two-extra-dimension argument of Bezdek and Connelly with the mixed differences retained on each wall.
-For necessity isolate any pair $i,j$ and set $A$. Move two equal small balls from disjoint positions symmetrically toward the origin until they overlap. Fix large balls indexed by $A$ at the origin containing the entire swept small balls. Give the remaining balls radius zero and center zero. This is a continuous contraction even in the original space. Only the overlap term changes after the fixed individual small-ball volumes cancel. Its coefficient is exactly $\Delta_i\Delta_j H(A)$, proving necessity.
+For necessity isolate any pair $i,j$ and set $A$. Move two equal small balls from disjoint positions symmetrically toward the origin until they overlap. Fix large balls indexed by $A$ at the origin containing the entire swept small balls. Give the remaining balls radius zero and center zero. This is a continuous contraction even in the original space. Writing \(v\) for their overlap volume, and suppressing all fixed terms, the integral is
+\[
+ v\,[H(A\cup\{i,j\})-H(A\cup\{i\})-H(A\cup\{j\})+H(A)].
+\]
+This follows by partitioning the swept region into points covered by neither, one, or both of the two small balls. Their individual volumes stay fixed while \(v\) increases from zero. If the mixed difference were negative, this contraction would strictly decrease the integral. This proves necessity.
 For the planar statement an explicit motion in $\RR^2\oplus\RR^2$ is
 \[
  p_i(\theta)=\left(\tfrac{x_i+y_i}{2}+

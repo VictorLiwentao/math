@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The loss normalization in a ReLU curvature conjecture}}
 \title{The loss normalization in a ReLU curvature conjecture}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/relu-curvature-normalization/relu-curvature-normalization.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/31234e878d7916da04eba74bbc9913efbba5df4e/results/learning-theory/relu-curvature-normalization/relu-curvature-normalization.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -57,9 +57,13 @@ All three are nonnegative, with $T$ integrated as a Gaussian surface measure. Th
 \[
  b^\top\nabla^2 L(w)b=\mathbb E[(B+U)^2+(B+D)T].
 \]
-To justify the formula, mollify each ReLU in its scalar argument. For the regular first-derivative term use dominated convergence. For each mollified second-derivative term integrate first in the direction normal to its row. The residual is continuous, the approximated residual converges uniformly, and Gaussian polynomial moments dominate the resulting integral. The same reasoning works on a neighborhood where all row lengths are bounded below. Along any weight line it identifies the classical second derivative by integrating the smooth identities twice and using continuity of the hyperplane integrals of the residual. In the displayed formula the product $(B+D)T$ uses this continuous representative. Put $1_{\{s>0\}}=0$ at $s=0$ throughout, so its splitting into $BT$ and $DT$ is unambiguous.
+To justify the formula, mollify each ReLU in its scalar argument. For the regular first-derivative term use dominated convergence. For each mollified second-derivative term integrate first in the direction normal to its row. The residual is continuous, the approximated residual converges uniformly, and Gaussian polynomial moments dominate the resulting integral.
 
-Write $b_h=\beta_he_i+v_h$, $v_h\perp e_i$, $\tau_h=\|v_h\|$. All constants below can depend on the fixed minimum. For small displacements $a_h+\beta_h$ is bounded away from zero. When $\tau_h>0$, $Y=v_h\cdot X/\tau_h$ is standard normal independent of $s$. A sign flip forces $|s|\le C\tau_h|Y|$, hence $|h_h|\le C\tau_h|Y|$. Using $|B|\le G\|X\|$ and integrating first over this interval in $s$ gives $|\mathbb E BU|\le CG\sum_h\tau_h^2$. Explicitly, write $X=se_i+Yv_h/\tau_h+Z$ with independent Gaussian $Z$; the remaining moments of $(1+|Y|+\|Z\|)|Y|^2$ are bounded. The same estimate holds for $|\mathbb E BT|$ by substituting $s=-\tau_hY/(a_h+\beta_h)$ into each surface integral with Jacobian $1/(a_h+\beta_h)$. If $\tau_h=0$, there is no flip or surface contribution. Finally on $1\le Y\le2$ and $-\tau_h/(2(a_h+\beta_h))<s<0$ a flip occurs and $h_h\ge c\tau_h$ after reducing the neighborhood if necessary. This event has probability at least $c'\tau_h$. Nonnegativity of the summands of $U$ yields $\mathbb E U^2\ge c''\sum_h\tau_h^3$.
+The same reasoning works on a neighborhood where all row lengths are bounded below. Along any weight line it identifies the classical second derivative by integrating the smooth identities twice and using continuity of the hyperplane integrals of the residual. In the displayed formula the product $(B+D)T$ uses this continuous representative. Put $1_{\{s>0\}}=0$ at $s=0$ throughout, so its splitting into $BT$ and $DT$ is unambiguous.
+
+Write $b_h=\beta_he_i+v_h$, $v_h\perp e_i$, $\tau_h=\|v_h\|$. All constants below can depend on the fixed minimum. For small displacements $a_h+\beta_h$ is bounded away from zero. When $\tau_h>0$, $Y=v_h\cdot X/\tau_h$ is standard normal independent of $s$. A sign flip forces $|s|\le C\tau_h|Y|$, hence $|h_h|\le C\tau_h|Y|$. Using $|B|\le G\|X\|$ and integrating first over this interval in $s$ gives $|\mathbb E BU|\le CG\sum_h\tau_h^2$. Explicitly, write $X=se_i+Yv_h/\tau_h+Z$ with independent Gaussian $Z$; the remaining moments of $(1+|Y|+\|Z\|)|Y|^2$ are bounded.
+
+The same estimate holds for $|\mathbb E BT|$ by substituting $s=-\tau_hY/(a_h+\beta_h)$ into each surface integral with Jacobian $1/(a_h+\beta_h)$. If $\tau_h=0$, there is no flip or surface contribution. Finally on $1\le Y\le2$ and $-\tau_h/(2(a_h+\beta_h))<s<0$ a flip occurs and $h_h\ge c\tau_h$ after reducing the neighborhood if necessary. This event has probability at least $c'\tau_h$. Nonnegativity of the summands of $U$ yields $\mathbb E U^2\ge c''\sum_h\tau_h^3$.
 
 Using $\sum\tau_h^2\le(\sum\tau_h^3)^{1/2}(\sum\tau_h)^{1/2}$ and Young's inequality we obtain
 \[
@@ -80,6 +84,9 @@ Here the two students are orthogonal, the matched student--teacher angle is $\ar
 \[
  b^\top\nabla^2L(w(t))b=t^2L''(t)=B_*-\frac{2}{\pi}t^3+O(t^4).
 \]
+
+If a difference equals \(-2t^3/\pi+O(t^4)\), divide by \(t^3\) for \(t>0\). The quotient tends to \(-2/\pi\), so the difference is strictly negative throughout a punctured right neighborhood of zero. The cubic sign produces actual violations arbitrarily close to the reference minimum.
+
 In fact $L^{\prime\prime}(t)-(1-1/\pi)=(2/\pi)[1-(1+t)/(1+t^2)^2]$. It is strictly negative whenever $t^3+2t<1$. This addresses the precise local curvature bound. The source's approximate theorem allows an error term and its statement survives this example.
 
 Zhou, Ge and Jin analyze local convergence~\cite{ref2}. Zhu, Liu and Cevher study gradient descent and feature balance in two-layer networks~\cite{ref3}. Here the compared quantities are computed at a common perturbed parameter.

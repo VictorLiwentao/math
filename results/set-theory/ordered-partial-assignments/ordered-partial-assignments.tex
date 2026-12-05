@@ -10,7 +10,7 @@
 \newcommand{\Hom}{\operatorname{Hom}}
 \title{Promise reductions and partial assignments without finite choice}
 \author{Wentao Li}
-\date{small Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/bd2e1ece0b85ef93ae4a348872977bb393b54ed7/results/set-theory/ordered-partial-assignments/ordered-partial-assignments.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/bd2e1ece0b85ef93ae4a348872977bb393b54ed7/results/set-theory/ordered-partial-assignments/ordered-partial-assignments.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -36,8 +36,6 @@
 \begin{abstract}
 Bodor asks whether finite choice can be removed from the partial-assignment theorem and weak-minion reduction used for promise compactness. We prove the arbitrary-infinite-input theorem and the compactness implication in ZF. We index a query by a finite set together with a local order, and let larger queries accommodate all presentations of their subqueries. This gives a definable least local refinement on each query. We also characterize the elementary exceptional case for a finite reduction on every input and identify the minimum-domain convention needed for the fixed-arity partial-assignment statement.
 \end{abstract}
-
-\paragraph{Where choice could enter a reduction.} Compactness is asserted on arbitrary underlying sets. A construction which first orders the variables or selects representatives from infinitely many fibers would impose an additional set-theoretic assumption.
 
 \section{Partial assignments in ZF}
 Bodor's Question 6.4 refers to his Theorems 5.4 and 5.13 \cite{bodor}. His Definitions 5.11--5.12 use exact query sizes. We first state an ordered strengthening, keeping track of the size hypothesis. We work in ZF. Fix a finite nonempty alphabet $n=\{0,\ldots,n-1\}$ and $m\geq1$.
@@ -75,9 +73,13 @@ Only finiteness of these bounds matters.
 
 For $X$ of size $a_i$, call an assignment $f:X\to n$ admissible at level $i>0$ if some set $W$ of size at most $\ell_i$ satisfies the following: every presented $k_i$-set containing $X\cup W$ has a list member extending $f$.
 
-\emph{First case.} Suppose at some level $i>0$ every $a_i$-set admits such an assignment. On each presented $a_i$-query $Z$ take its least admissible assignment; this gives a singleton system $L$. On a presented $b_i$-set $Y$, collect witnesses $W$ for the chosen assignments of \emph{all} $N(b_i,a_i)$ ordered subqueries. For this individual $Y$ only finite choice is involved. Extend their union with $Y$ to a presented $k_i$-set. Among the possible restrictions to $Y$ of its $I_i$-list take the least; call the resulting $b_i$-system $J$. Each $J(Y)$ has size at most $d_i$ and contains a match to the singleton answer on each presented subquery. Thus $(J,L)$ is consistent. Induction gives an $m$-solution of $J$ or $L$. An $m$-solution of $L$ passes to $J$: extend the witnessing $a_i$-query for each $m$-set to any $b_i$-query and use the match with its unique $L$-answer. An $m$-solution of $J$ passes to $I_i$ by the defining restriction for each $J$-query.
+\emph{First case.} Suppose at some level $i>0$ every $a_i$-set admits such an assignment. On each presented $a_i$-query $Z$ take its least admissible assignment; this gives a singleton system $L$. On a presented $b_i$-set $Y$, collect witnesses $W$ for the chosen assignments of \emph{all} $N(b_i,a_i)$ ordered subqueries. For this individual $Y$ only finite choice is involved. Extend their union with $Y$ to a presented $k_i$-set. Among the possible restrictions to $Y$ of its $I_i$-list take the least; call the resulting $b_i$-system $J$. Each $J(Y)$ has size at most $d_i$ and contains a match to the singleton answer on each presented subquery.
+
+Thus $(J,L)$ is consistent. Induction gives an $m$-solution of $J$ or $L$. An $m$-solution of $L$ passes to $J$: extend the witnessing $a_i$-query for each $m$-set to any $b_i$-query and use the match with its unique $L$-answer. An $m$-solution of $J$ passes to $I_i$ by the defining restriction for each $J$-query.
 
 \emph{Second case.} For each $i>0$ fix a bad $a_i$-set $X_i$ on which no assignment is admissible. This makes just $r$ choices. Let $X=\bigcup_i X_i$. Call $f:X\to n$ robust if, for every $W$ of size at most $\ell_0$, there is a presented $k_0$-query containing $X\cup W$ with a list member extending $f$. If such an $f$ exists, fix one. Otherwise fix any $f$ on $X$ and collect sets $W_t$ witnessing the failure of robustness for each of the finitely many assignments $t:X\to n$. Every $k_0$-query containing $X\cup\bigcup_tW_t$ has empty list. This also handles systems in which some lists are empty from the outset.
+
+\paragraph{Finite choice in the exceptional case.} Choosing one counterexample at each of a fixed finite list of levels uses only the finite choice theorem of ZF, obtained by induction on the length of the list. Taking their finite union is therefore legitimate. No selection of one counterexample for every finite subset of the possibly unordered ambient domain follows from this argument or is needed here.
 
 We construct smaller systems $J_i$ at arities $p_i$, together with sets of extension witnesses. Do this from level $r$ down to $0$. For a presented query $Y$ of size $p_i$, choose an already allowed extension witness for each presented $p_{i+1}$-subquery of $Y$. Omit that step for $i=r$. Let $W$ be the union of $Y$ with the underlying outer queries of these witnesses. Then $|W|\leq\ell_i$. For $i>0$ the nonadmissibility of $f|_{X_i}$ provides a presented $k_i$-query $U$ containing $W\cup X_i$ such that no list member agrees with $f$ on $X_i$. The candidate list at $Y$ is $I_i(U)|_Y$.
 
@@ -113,7 +115,9 @@ Finally, when $B$ accepts every instance, $\Pol(A,B)$ contains all arities of on
 \end{proof}
 
 \paragraph{The empty-relation boundary in the original definition.}
-Bodor permits empty relations in Section 2 and takes positive-arity minions. Let both $A$ and $B$ be the one-point structure with a full unary relation, and let both $C$ and $D$ be the one-point structure with an empty unary relation. Both polymorphism minions have exactly one operation of each positive arity, and are isomorphic. Every instance maps to $B$ while an input with an asserted unary relation does not map to $D$. Consequently the all-input finite-reduction conclusion as literally printed is false even in ZFC. Theorem~\ref{reduction} gives the general compactness conclusion, the exact condition for the all-input reduction, and the nondegenerate reduction without finite choice. Thus neither small-domain nor empty-relation conventions hide a use of a choice principle in the infinitary result.
+Bodor permits empty relations in Section 2 and takes positive-arity minions. Let both $A$ and $B$ be the one-point structure with a full unary relation, and let both $C$ and $D$ be the one-point structure with an empty unary relation. Both polymorphism minions have exactly one operation of each positive arity, and are isomorphic. Every instance maps to $B$ while an input with an asserted unary relation does not map to $D$.
+
+Consequently the all-input finite-reduction conclusion as literally printed is false even in ZFC. Theorem~\ref{reduction} gives the general compactness conclusion, the exact condition for the all-input reduction, and the nondegenerate reduction without finite choice. Thus neither small-domain nor empty-relation conventions hide a use of a choice principle in the infinitary result.
 
 \paragraph{Verification and priority.}
 This is a proposed proof, building on the partial-assignment induction in \cite{bbko,bodor} and the weak-minion framework of \cite{bk}. The changes are the independent orders on queries, retaining witnesses for every ordered subquery, and the treatment of an empty top list. The simultaneous least-list definitions work on arbitrary sets, including ones carrying no linear order. The finite verification checks the defining consistency and solution assertions in both literal boundary examples and the ordered singleton base case. Independent mathematical review and priority confirmation are pending.

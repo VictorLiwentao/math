@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Finite determination of generic local ReLU realization fibers}}
 \title{Finite determination of generic local ReLU realization fibers}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-local-fibers/relu-local-fibers.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/ade3b08fe3cdfd441921b39094c3b89d9e903fca/results/learning-theory/relu-local-fibers/relu-local-fibers.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -45,6 +45,9 @@ Fix a fully connected feedforward ReLU network with independent real weights and
 \[
  f_{p_1}|_Z=f_{p_2}|_Z\quad\Longleftrightarrow\quad f_{p_1}=f_{p_2}\text{ on }\mathbb R^d.
 \]
+
+Within the neighborhood where the finite test is decisive, the level set of the evaluation map at the batch agrees exactly with the full realization fiber. At a constant-rank point the former is a submanifold of codimension equal to the evaluation rank. The dimension conclusion needs both identifications; constant rank alone only describes the finite-batch fiber.
+
 Every local realization fiber in this neighborhood is a smooth submanifold of dimension $D-r(p)$ after shrinking $V$. In particular, if the full fiber of $p$ contains only its rescalings and permutations, then $r(p)=D-H$, where $H$ counts the hidden units with rescaling symmetry and the output convention is the affine one of the original conjecture.
 
 \section*{A finite polynomial map}
@@ -52,7 +55,9 @@ Fix a strict sign at every marked unit and formally substitute its corresponding
 
 For each partial mask, each next preactivation is an affine form of $x$ with parameter-polynomial coefficients. Its constant coefficient includes the unit's own free bias with coefficient one. Discard the zero sets of these finitely many nonzero constant-coefficient polynomials. At each remaining parameter, the inputs at which some actual preactivation vanishes lie in a finite union of proper affine hyperplanes: one can evaluate using any compatible mask for earlier zero gates. In particular the strict inputs are dense. The same argument applies with a marked output; an affine output requires no sign test.
 
-For each possible list of occurring masks stack all the associated affine output coefficients in a single polynomial map $C$. On a further open full-measure set its Jacobian rank is locally constant, by removing the lower-rank loci for these finitely many polynomial maps (the identically rank-zero case requires no removal). Let $p$ be in the intersection of the open sets just constructed. For each occurring mask choose $d+1$ affinely independent inputs strictly inside its region. These inputs form $Z$. Shrink the parameter neighborhood so every chosen input retains its mask. Affine interpolation then gives a fixed linear recovery of $C$ from $f|_Z$ there, and conversely $f|_Z$ is a fixed linear function of $C$. In particular both Jacobians have the same rank $r$.
+For each possible list of occurring masks stack all the associated affine output coefficients in a single polynomial map $C$. On a further open full-measure set its Jacobian rank is locally constant, by removing the lower-rank loci for these finitely many polynomial maps (the identically rank-zero case requires no removal). Let $p$ be in the intersection of the open sets just constructed.
+
+For each occurring mask choose $d+1$ affinely independent inputs strictly inside its region. These inputs form $Z$. Shrink the parameter neighborhood so every chosen input retains its mask. Affine interpolation then gives a fixed linear recovery of $C$ from $f|_Z$ there, and conversely $f|_Z$ is a fixed linear function of $C$. In particular both Jacobians have the same rank $r$.
 
 \section*{Why the batch determines the function locally}
 Take a constant-rank coordinate box $V$ at $p$ for $C$ with connected slices as its level sets. Fix any level slice and any input $x$. On that slice the output $f_u(x)$ belongs to a fixed \emph{finite} set, the list of affine formulas specified by $C$ evaluated at $x$. This remains true when $x$ is on a cell boundary: approximate $x$ by strict inputs at fixed $u$ and pass to a subsequence with common mask. The map $u\mapsto f_u(x)$ is continuous, hence constant on the slice. This holds separately for every input $x$. Two parameters in $V$ agree on $Z$ exactly when they lie on the same slice, giving the claimed equivalence.

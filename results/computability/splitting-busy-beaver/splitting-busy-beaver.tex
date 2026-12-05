@@ -11,7 +11,7 @@
 \newcommand{\om}{\mathbb N}
 \title{Splitting the Busy Beaver runtime}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/df2f264c1d76a448eae038102f038db618706d42/results/computability/splitting-busy-beaver/splitting-busy-beaver.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/df2f264c1d76a448eae038102f038db618706d42/results/computability/splitting-busy-beaver/splitting-busy-beaver.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -33,8 +33,6 @@
 \begin{abstract}
 Ord and Aaronson asked whether the growth of the two-symbol Busy Beaver can be split between two incomplete functions which jointly recover it from arbitrary upper bounds. We partition the halting transition tables themselves. Each colour's maximal running time eventually dominates every computable function. The record from all the other colours together cannot compute any upper bound for that colour. The full record is the pointwise maximum. For arbitrary sets of colours the problems of finding an upper bound are ordered exactly by inclusion, for both uniform and nonuniform oracle reduction. A total computable finite colouring of machine descriptions cannot give such a split. The construction also gives a relative incompleteness statement for arithmetic theories supplied with the exact records of the other colours.
 \end{abstract}
-
-\paragraph{Why the maximum still has Busy Beaver growth.} Splitting the machines partitions the competitors for each record, so taking the pointwise maximum recovers the unrestricted record. The substantive separation concerns what a record from one side can compute about the other.
 
 \section{Which machines carry the record?}
 Use ordinary deterministic, two-symbol Turing machines on a blank tape. A halting time counts steps through the halt. Tables of bounded order form an effectively listable finite set. We may take canonical representatives under state renaming and reflection, retaining the indicated start state. Let $H$ denote the set of indices of halting tables in this numbering. Its many-one degree is the complete computably enumerable (c.e.) degree, by effective compilation of ordinary programs. Write $\BB(n)$ for the maximum time among tables of at most $n$ states. An unused state preserves a computation, so this is the classical $n$-state record.
@@ -61,6 +59,8 @@ For computable $I,J$ the same inclusion criterion holds for $B_I\le_T B_J$ and f
 \end{theorem}
 Taking even and odd colours answers the original two-function question. Both records grow faster than every computable function. Each oracle fails to compute an upper bound on the other, while the pointwise maximum of any pair of bounds suffices to decide halting.
 
+Every eligible machine falls into exactly one piece. Given both individual records at an input, one comparison returns the unrestricted record. This identity alone supplies no procedure to compute either record from the other, since the halting competitors on the other side are still unknown.
+
 \section{Splitting a computable enumeration}
 We give the required version of the classical Sacks low splitting construction \cite{sacks}. A set $V$ is low when its diagonal halting problem $V'$ is Turing-equivalent to the ordinary halting problem $\emptyset'$. Every low c.e. set is incomplete, by strictness of the jump.
 \begin{lemma}\label{low}
@@ -71,13 +71,17 @@ Fix a computable priority ordering of pairs $(i,e)$ of order type $\omega$. Requ
 
 When a new $x$ arrives, consider the active requirements with use greater than $x$ and with $i\le x$. If there is one, give $x$ the colour $i$ of the highest-priority such requirement. Otherwise give it colour zero. Cancel every active computation whose oracle receives $x$ below its use. Enumerate $W$ without repetition, handling one arrival at a time. All current memberships of $V_i$ are computable from the finite table of earlier arrivals and colours.
 
-By induction every requirement suffers only finitely many cancellations. For a fixed $(i,e)$ there are only finitely many arrivals $x<i$. After the finitely many higher requirements have settled, their final active uses are finite. Only finitely many distinct arrivals lie below any of these uses. At every subsequent threatening arrival the requirement's own colour is selected, or another requirement asking for the same colour is served. Thus once it next activates it stays active. An eventually active computation is correct, and genuine convergence on the final oracle eventually appears because its finitely many oracle answers stabilize. The active bit is consequently a computable approximation to $V_i'(e)$ with a limit, so $V_i'\le_T\emptyset'$. The reverse inequality holds for every oracle.
+By induction every requirement suffers only finitely many cancellations. For a fixed $(i,e)$ there are only finitely many arrivals $x<i$. After the finitely many higher requirements have settled, their final active uses are finite. Only finitely many distinct arrivals lie below any of these uses. At every subsequent threatening arrival the requirement's own colour is selected, or another requirement asking for the same colour is served.
+
+Thus once it next activates it stays active. An eventually active computation is correct, and genuine convergence on the final oracle eventually appears because its finitely many oracle answers stabilize. The active bit is consequently a computable approximation to $V_i'(e)$ with a limit, so $V_i'\le_T\emptyset'$. The reverse inequality holds for every oracle.
 \end{proof}
 
 \section{A common source of fast computations}
 Two classical degree-theoretic results supply an ingredient. Harrington constructed a high noncuppable c.e. degree $\mathbf d$: for every incomplete c.e. degree $\mathbf a$, $\mathbf d\vee\mathbf a<\mathbf 0'$. See Jockusch and Shore \cite{js}. Robinson's theorem gives a c.e. representative $D$ of that high degree with a dominant settling function \cite{robinson,csima}. Fix a computable enumeration of $D$ and let $m(k)$ be the last stage at which an element $j\le k$ enters, or zero in the absence of such an entry. For every computable $f$, eventually $m(k)>f(k)$.
 
-Reserve a decidable family of tables $T_{i,j}$ for pairs $i,j\in\om$. The table halts exactly when $j$ enters $D$, and then takes at least its entry stage in steps. It runs the fixed enumerator stage by stage, performing at least one machine step per stage. These tables may be required to have pairwise distinct state counts $p(i,j)$, increasing unboundedly with $j$ for each $i$, and at least $i+1$. To see this, order pairs by a standard computable pairing increasing in each argument, compile the indicated table, then pad it by unreachable states to a count strictly above all preceding counts. The reserved family is decidable: generate this sequence up to the input state count and compare canonical tables. All state counts and inverse tests here are effective; their efficiency plays no role.
+Reserve a decidable family of tables $T_{i,j}$ for pairs $i,j\in\om$. The table halts exactly when $j$ enters $D$, and then takes at least its entry stage in steps. It runs the fixed enumerator stage by stage, performing at least one machine step per stage. These tables may be required to have pairwise distinct state counts $p(i,j)$, increasing unboundedly with $j$ for each $i$, and at least $i+1$.
+
+To see this, order pairs by a standard computable pairing increasing in each argument, compile the indicated table, then pad it by unreachable states to a count strictly above all preceding counts. The reserved family is decidable: generate this sequence up to the input state count and compare canonical tables. All state counts and inverse tests here are effective; their efficiency plays no role.
 
 A halting reserved table $T_{i,j}$ gets colour $i$. For all residual halting tables apply Lemma~\ref{low} to their c.e. set $W$, using their ordinary canonical indices $x$. This yields the promised partial computable colouring. One can extend it to a total limit-computable colouring, with at most one change at each table, by initially displaying zero.
 
@@ -101,13 +105,17 @@ Suppose $I,J$ are incomparable computable sets of colours. The strict lead set
 \[
                  L=\{n:B_I(n)>B_J(n)\}
 \]
-is infinite. Otherwise $B_J$, after a finite change, bounds $B_I$. With $B_J$ as oracle, $L$ is c.e.: enumerate the increasing stage approximations to $B_I(n)$ and compare them to $B_J(n)$. Thus the trailing record computes an infinite increasing sequence of positions at which it trails. The set $L$ has no infinite subset c.e. relative to $B_I$. From such an enumeration the leading record could, for any $n$, find $v\ge n$ in $L$ and use $B_I(v)$ as an upper bound on $B_J(n)$. Indeed $B_I$ joined with \emph{any} infinite subset of $L$ computes $B_J$. This gives an asymmetric answer to the follow-up in Ord's comment 213 about locating a subsequence of leads.
+is infinite. Otherwise $B_J$, after a finite change, bounds $B_I$. With $B_J$ as oracle, $L$ is c.e.: enumerate the increasing stage approximations to $B_I(n)$ and compare them to $B_J(n)$. Thus the trailing record computes an infinite increasing sequence of positions at which it trails. The set $L$ has no infinite subset c.e. relative to $B_I$. From such an enumeration the leading record could, for any $n$, find $v\ge n$ in $L$ and use $B_I(v)$ as an upper bound on $B_J(n)$.
+
+Indeed $B_I$ joined with \emph{any} infinite subset of $L$ computes $B_J$. This gives an asymmetric answer to the follow-up in Ord's comment 213 about locating a subsequence of leads.
 
 \begin{corollary}\label{theories}
 Let $J$ be a computable set of colours omitting $i$. Let $T$ be an arithmetically sound theory extending Peano arithmetic whose theorems are enumerable relative to $B_J$. Then at all sufficiently large $n$, $T$ proves no concrete upper bound $B_{\{i\}}(n)\le b$. In particular every true such upper bound is independent of $T$ at those orders. This applies, subject to arithmetical soundness, to ZFC supplied with the exact records of every remaining colour, uniformly.
 \end{corollary}
 \begin{proof}
-The displayed bounds are arithmetical sentences in a fixed effective syntax: the c.e. list of halts receiving colour $i$ must never contain a table at this order or smaller with more than $b$ steps. If concrete bounds were provable at infinitely many orders, a $B_J$-oracle proof enumeration could, on input $n$, find a theorem bounding the record at some $v\ge n$. Its numerical bound would work at $n$ by monotonicity and soundness, against Theorem~\ref{main}. Soundness also precludes proving the negation of a true bound. For the final application take $J=-i$. Its aggregate record uniformly computes all the individual records for $j\ne i$ by bounded simulation and colour recovery, so the additional axioms can be enumerated in this oracle.
+The displayed bounds are arithmetical sentences in a fixed effective syntax: the c.e. list of halts receiving colour $i$ must never contain a table at this order or smaller with more than $b$ steps. If concrete bounds were provable at infinitely many orders, a $B_J$-oracle proof enumeration could, on input $n$, find a theorem bounding the record at some $v\ge n$. Its numerical bound would work at $n$ by monotonicity and soundness, against Theorem~\ref{main}. Soundness also precludes proving the negation of a true bound.
+
+For the final application take $J=-i$. Its aggregate record uniformly computes all the individual records for $j\ne i$ by bounded simulation and colour recovery, so the additional axioms can be enumerated in this oracle.
 \end{proof}
 
 \section{Why a finite colour cannot always be read before running}

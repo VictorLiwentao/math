@@ -24,7 +24,7 @@
 \newcommand{\UU}{\mathcal U}
 \title{Rado selection and the Boolean prime ideal theorem in ZF}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI GPT-6.2 Astra}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/99b39c1d9e9b97203fcedc8e2bfe0ecd5982eaa5/results/set-theory/rado-prime-ideal/rado-prime-ideal.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/99b39c1d9e9b97203fcedc8e2bfe0ecd5982eaa5/results/set-theory/rado-prime-ideal/rado-prime-ideal.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -53,8 +53,6 @@ Rado's selection lemma (RL) takes as input a family $\mathcal A$ of nonempty fin
 \]
 This is the usual selection lemma of Rado \cite{rado}, Form 99 in Howard--Rubin. One can equivalently use a family indexed by an arbitrary set $J$, tagging each answer $x$ to query $j$ by $(j,x)$ to make the answer sets distinct. The Boolean prime ideal theorem (BPI) asserts that each nontrivial Boolean algebra admits a homomorphism to the two-element Boolean algebra.
 
-\paragraph{The order of the choices.} Rado's premise supplies compatible finite-domain data in the form stated below. The argument must extract a common global object without first choosing an ordering for every finite set. This explains why the construction uses unordered samples and why the axiom audit of the formal statement is relevant.
-
 \begin{theorem}\label{main}
 Over pure ZF, RL and BPI are equivalent. Over ZFA, BPI is equivalent to RL together with the assertion that every set of atoms is linearly orderable.
 \end{theorem}
@@ -69,6 +67,8 @@ In ZFA, RL is equivalent to the existence of a fine ultrafilter on $\Fin(T)$ for
 Fix $I=\Fin(T)$ and use the disjoint query sets $\{0\}\times T$ and $\{1\}\times\mathcal P(I)$. Queries of the first kind have just a dummy answer. Queries of the second kind have answers $0,1$. For each finite query set $D$, let $a_D=\{t:(0,t)\in D\}$. At each $(1,B)\in D$, prescribe the answer $\mathbf1_B(a_D)$. This defines the complete family of input functions.
 
 Let $h(B)$ be the answer to $(1,B)$ given by RL. Request simultaneously the queries for $B,B',B\cap B'$. In an extension witnessing their answers they are evaluated at a single $a_E$. Hence $h(B\cap B')=h(B)h(B')$. The same reasoning gives $h(I)=1$, $h(\varnothing)=0$ and $h(I\setminus B)=1-h(B)$. Thus $\UU=\{B:h(B)=1\}$ is an ultrafilter. Requesting $(0,t)$ together with $(1,C_t)$ ensures $t\in a_E$, so $h(C_t)=1$.
+
+\paragraph{The finite-intersection test.} For any finite list \(B_1,\ldots,B_k\), repeated binary intersection gives \(h(\bigcap_j B_j)=\prod_j h(B_j)\). Hence accepted sets have the finite intersection property, since \(h(\varnothing)=0\). Complementation then accepts exactly one of each complementary pair. All of these identities have finite witnesses; no simultaneous choice of witnesses over the Boolean algebra is required.
 
 Conversely, take a fine ultrafilter on $\Fin(\mathcal A)$. For $A\in\mathcal A$ the cone of domains containing $A$ is partitioned into the finitely many cells $\{D:A\in D,\ c_D(A)=x\}$, $x\in A$. Exactly one cell belongs to the ultrafilter. Its unique label defines $c(A)$. The intersection of the selected cells for $A\in D$ belongs to the ultrafilter and hence contains a witness $E$ extending $D$. For empty $D$ take $E=\varnothing$.
 \end{proof}
@@ -94,7 +94,9 @@ For each $b$ the set of samples giving $v(b)$ belongs to $\UU$. Constants are re
 
 Conversely, the cones $C_t$ generate a proper filter since every finite set of requirements is realized by the sample consisting of those points. BPI extends this filter to an ultrafilter (apply BPI to the quotient of $\mathcal P(\Fin(T))$ by its dual ideal). Lemma~\ref{fine} gives RL. This converse works with atoms as well.
 
-In ZFA suppose each set of urelements can be linearly ordered. For the chosen $T$ fix one order of the atoms in $T$. Place all these atoms below every set and order the sets by their membership ranks, placing the empty set above the atoms. In Lemma~\ref{order} the available lower domain now contains all the atoms of $T$ and all sets of smaller rank. Every member of a set being compared is in this domain, and extensionality holds between sets. The same recursion and Boolean construction therefore apply. Finally BPI gives linear orderability of any set $A$ by propositional compactness. Introduce comparisons on pairs from $A$ and impose the axioms of a strict total order. Every finite list of axioms can be satisfied by ordering its finite domain. Propositional compactness follows from BPI by taking the Boolean algebra of formulas modulo the filter of axioms. This proves necessity for sets of atoms.
+In ZFA suppose each set of urelements can be linearly ordered. For the chosen $T$ fix one order of the atoms in $T$. Place all these atoms below every set and order the sets by their membership ranks, placing the empty set above the atoms. In Lemma~\ref{order} the available lower domain now contains all the atoms of $T$ and all sets of smaller rank. Every member of a set being compared is in this domain, and extensionality holds between sets.
+
+The same recursion and Boolean construction therefore apply. Finally BPI gives linear orderability of any set $A$ by propositional compactness. Introduce comparisons on pairs from $A$ and impose the axioms of a strict total order. Every finite list of axioms can be satisfied by ordering its finite domain. Propositional compactness follows from BPI by taking the Boolean algebra of formulas modulo the filter of axioms. This proves necessity for sets of atoms.
 \end{proof}
 
 \begin{corollary}
@@ -108,7 +110,9 @@ This answers Tachtsis \cite[Section~4]{tac} and Banerjee \cite[Question~6.6]{ban
 \section{Comparison with local results}
 Pincus and Blass, in Blass \cite{blass}, localized BPI to a seed $S$ witnessing small violations of choice. Every nonempty set is then a surjective image of $S\times\eta$ for some ordinal $\eta$. Their regular ultrafilter lives on finite \emph{sequences} from $S$ (see also Ransom \cite[Theorem~3.5]{ransom}). Each sequence supplies its own order. Ryan-Smith \cite[Section~3.6]{ryan} states a reflection using unordered finite subsets of a seed. Here is how the rank construction gives that unordered seed formulation in pure ZF.
 
-Suppose $S$ is a seed and $\UU$ is fine on $\Fin(S)$. Take a transitive set $T$ containing $S$ as a subset, and fix a surjection $p:S\times\eta\to T$ when $T$ is nonempty. Repeat the rank recursion of Lemma~\ref{order}. For each sample $a\in\Fin(S)$ use an ordinal-indexed sequence of finite lists. At position $\xi<\eta$ list the points of $p[a\times\{\xi\}]$ of smaller rank in their already constructed order. For each set in the layer record its binary word on each list. Compare the records at the least ordinal where their words differ, using the finite lexicographic comparison there. This gives a total preorder on each sample, including ties if all records coincide. A distinguishing member $t$ of two different sets has a preimage $(s,\xi)$, so the cone of $s$ separates the records. The same ultrafilter and transitivity proof orders $T$. Its restriction to $S$ supplies the increasing enumeration of each finite subset of $S$. Pushing $\UU$ along that enumeration gives a fine ultrafilter on the finite sequences from $S$, to which the Pincus--Blass theorem applies. The proof of Theorem~\ref{main} itself makes no small-violations assumption.
+Suppose $S$ is a seed and $\UU$ is fine on $\Fin(S)$. Take a transitive set $T$ containing $S$ as a subset, and fix a surjection $p:S\times\eta\to T$ when $T$ is nonempty. Repeat the rank recursion of Lemma~\ref{order}. For each sample $a\in\Fin(S)$ use an ordinal-indexed sequence of finite lists. At position $\xi<\eta$ list the points of $p[a\times\{\xi\}]$ of smaller rank in their already constructed order.
+
+For each set in the layer record its binary word on each list. Compare the records at the least ordinal where their words differ, using the finite lexicographic comparison there. This gives a total preorder on each sample, including ties if all records coincide. A distinguishing member $t$ of two different sets has a preimage $(s,\xi)$, so the cone of $s$ separates the records. The same ultrafilter and transitivity proof orders $T$. Its restriction to $S$ supplies the increasing enumeration of each finite subset of $S$. Pushing $\UU$ along that enumeration gives a fine ultrafilter on the finite sequences from $S$, to which the Pincus--Blass theorem applies. The proof of Theorem~\ref{main} itself makes no small-violations assumption.
 
 \paragraph{Status.} This is a proposed proof of the pure-ZF implication. The converse, the result with the additional finite-choice axiom, the separation with atoms, and the seed-local theorems are prior work. The argument deriving an order from one ultrafilter on a transitive set is the step presented here. The proof and its priority await independent review.
 \section*{Formal correspondence}

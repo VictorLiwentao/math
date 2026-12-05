@@ -4,7 +4,7 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \title{Triangular Graham partitions beyond the last exception}
-\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/85062cae3158b053acc7b7dd46acefbc69d9a4df/results/number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/85062cae3158b053acc7b7dd46acefbc69d9a4df/results/number-theory/triangular-graham-partitions/triangular-graham-partitions.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -39,6 +39,9 @@ At scale $k$ let an interval $[A,B]$ of integer weights consist entirely of witn
 \[
  D_q(k)=qT_{qk}-T_k=((q^3-1)k^2+(q^2-1)k)/2.
 \]
+
+\paragraph{When two integer intervals join.} For attainable integer weights containing \([a,b]\), a disjoint optional piece of weight \(w\) also gives \([a+w,b+w]\). These intervals cover every integer between \(a\) and \(b+w\) whenever \(w\le b-a+1\). Equality is allowed because the intervals then meet at consecutive integers. This is the elementary no-gap test in the extension step.
+
 Split four marked copies with $q=2$ and mark the resulting eight copies of $2k$. Of the remaining four, split any $j$ with $q=3$, where $0\le j\le4$, and leave the rest unmarked. The five translated intervals have offsets $4D_2(k)+jD_3(k)$. If $W=B-A\ge4D_2(k)$, they cover the entire next interval
 \[
  [A+4D_2(k),\ B+4D_2(k)+4D_3(k)].
@@ -58,7 +61,9 @@ For completeness, unrestricted exhaustive enumeration confirms Kim's exclusion o
 \section*{How many partitions exist?}
 \begin{theorem}There are constants $c,C>0$ such that $e^{c n^{1/3}}\le G_t(n)\le e^{C n^{1/3}}$ for every sufficiently large $n$.
 \end{theorem}
-\begin{proof}By Martin's dense Egyptian fraction theorem \cite{martin}, for all large $X$ some set $S\subseteq[1,X]$ with $|S|\ge c_0 X$ has reciprocal mass $1/2$. For each $j\in S$ choose independently whether to keep $j$ or split it into two copies of $2j$. The resulting multisets are distinct. At the smallest original index where two choices differ, contributions from smaller indices coincide and larger indices cannot contribute. The total weight is at most $2X T_{2X}\le6X^3$ for integral $X\ge1$. Some common weight $w$ has at least $2^{c_0X}/(6X^3+1)$ witnesses. Take $X=\lfloor(n/12)^{1/3}\rfloor$. For all sufficiently large $n$, $n-w\ge n/2\ge14808$. Append a fixed mass-$1/2$ witness of weight $n-w$ to each selection of weight $w$. Addition of a fixed multiset preserves distinctness.
+\begin{proof}By Martin's dense Egyptian fraction theorem \cite{martin}, for all large $X$ some set $S\subseteq[1,X]$ with $|S|\ge c_0 X$ has reciprocal mass $1/2$. For each $j\in S$ choose independently whether to keep $j$ or split it into two copies of $2j$. The resulting multisets are distinct.
+
+At the smallest original index where two choices differ, contributions from smaller indices coincide and larger indices cannot contribute. The total weight is at most $2X T_{2X}\le6X^3$ for integral $X\ge1$. Some common weight $w$ has at least $2^{c_0X}/(6X^3+1)$ witnesses. Take $X=\lfloor(n/12)^{1/3}\rfloor$. For all sufficiently large $n$, $n-w\ge n/2\ge14808$. Append a fixed mass-$1/2$ witness of weight $n-w$ to each selection of weight $w$. Addition of a fixed multiset preserves distinctness.
 
 For the upper bound drop the mass constraint. For $t>0$ the number of triangular partitions is at most $\exp(tn)\prod_{k\ge1}(1-e^{-tT_k})^{-1}$. The log of the product is at most $\sum_{h\ge1}h^{-1}\sum_{k\ge1}\exp(-ht k^2/2)\le C_1t^{-1/2}\sum_{h\ge1}h^{-3/2}$ by the Gaussian integral. Taking $t=n^{-2/3}$ proves the result.\end{proof}
 \section*{Polynomial weights and arbitrary rational mass}
@@ -67,7 +72,9 @@ The counting argument extends to every polynomial covered by the prior existence
 \end{theorem}
 \begin{proof}Put $D_q(k)=qf(qk)-f(k)$ and choose an integer $s>2^{d+1}+1$. As $k\to\infty$, $D_4(k)/D_2(k)\to 2^{d+1}+1$ and $(D_2(2k)-D_2(k))/D_2(k)\to2^d-1$. Choose $K$ large enough that these increments are positive, $D_2(2k)-D_2(k)\le D_4(k)\le sD_2(k)$ for $k\ge K$, and $2s/K<\alpha$. Apply the polynomial Egyptian sum theorem \cite{price} at mass $\alpha-2s/K$ and the fixed lower cutoff. Append $2s$ marked copies of $K$ to a fixed starting interval of width at least $sD_2(K)$. Split $s$ marked copies at ratio 2 and any $j$ of the remaining $s$ at ratio 4. The next interval has its lower endpoint increased by $sD_2(k)$ and width increased by $sD_4(k)$. The two inequalities prove overlap and preserve the width invariant. There are $O(\log n)$ levels and each adds only a fixed number of parts.
 
-For the count, apply Martin at mass $\alpha/2$ as in the triangular proof. If the cutoff is $L$, fix once and for all an integer $h>L$ and apply Martin at mass $h\alpha/2$, multiplying every resulting denominator by $h$. The selectable sets now have $\gg X$ indices bounded by $hX$. The same split at ratio two gives distinct multisets of total $f$-weight at most $C X^{d+1}$. Choose $X$ of order $n^{1/(d+1)}$ so that this is at most $n/2$. At their common weight append a fixed correction of mass $\alpha/2$ using \cite{price}. For the upper bound $f(k)\ge c k^d$ on the allowed indices, so the logarithm of the unconstrained product is at most $C't^{-1/d}\sum_{j\ge1}j^{-1-1/d}$. Choose $t=n^{-d/(d+1)}$. All constants can depend on the cutoff.\end{proof}
+For the count, apply Martin at mass $\alpha/2$ as in the triangular proof. If the cutoff is $L$, fix once and for all an integer $h>L$ and apply Martin at mass $h\alpha/2$, multiplying every resulting denominator by $h$. The selectable sets now have $\gg X$ indices bounded by $hX$.
+
+The same split at ratio two gives distinct multisets of total $f$-weight at most $C X^{d+1}$. Choose $X$ of order $n^{1/(d+1)}$ so that this is at most $n/2$. At their common weight append a fixed correction of mass $\alpha/2$ using \cite{price}. For the upper bound $f(k)\ge c k^d$ on the allowed indices, so the logarithm of the unconstrained product is at most $C't^{-1/d}\sum_{j\ge1}j^{-1-1/d}$. Choose $t=n^{-d/(d+1)}$. All constants can depend on the cutoff.\end{proof}
 
 Kim's concluding discussion also asks about growth. The theorem determines its stretched-exponential order. A leading constant for $\log G_t(n)$ is a finer question. A search found no earlier proof of Kim's Conjecture 1. Independent mathematical review and priority confirmation are pending.
 \paragraph{Acknowledgement.} Prepared with assistance from OpenAI GPT-6.2 Astra.

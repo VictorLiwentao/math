@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Recovering every purely atomic law from simplicial depth by slicing}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/mathematical-statistics/atomic-simplicial-depth-inversion/atomic-simplicial-depth-inversion.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/96a3109ceb55eb100429f6afad7928b6c2e28974/results/mathematical-statistics/atomic-simplicial-depth-inversion/atomic-simplicial-depth-inversion.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -37,8 +37,6 @@
 
 \paragraph{Question and convention.} Laketa and Nagy (2023)~\cite{r1} study reconstruction for data and atomic laws under additional conditions. Nagy, Problem 25~\cite{r2}, asks about all probability laws. We prove identification within the class of all purely atomic laws. Throughout, sample the vertices independently with replacement; the convex hull is closed and retains its lower-dimensional faces, including singletons.
 
-\paragraph{What a jump measures.} On a line, the left jump of coverage by a closed interval counts its left endpoint, even for a singleton. Atomicity makes the set of possible endpoints countable on each slice. Summing the jumps removes one spatial dimension while preserving exactly the information needed to repeat the operation.
-
 \begin{theorem}Let $P$ be a countably supported probability law on $\RR^d$ and fix $k\ge1$. The function $g(x)=\PP(x\in\conv(X_1,\ldots,X_k))$ determines $P$ within the class of countably supported probability laws. In particular this holds for ordinary simplicial depth $k=d+1$. The reconstruction requires neither the atoms nor their number as inputs.\end{theorem}
 \begin{proof}Write $C=\conv(X_1,\ldots,X_k)$. Only countably many different compact polytopes $C$ occur, regardless of the closure of the support. Fix a projection along a unit vector $v$ and $z\in v^\perp$. For each possible polytope the section on $z+\RR v$ is empty or a closed bounded interval, possibly a singleton. If its endpoints in the nonempty case are $L,R$, then for every $t$
 \[
@@ -53,6 +51,9 @@ Here a sum of nonnegative numbers is its supremum over finite subsums, so this d
 \[
  \sum_{s\le t}J_u(s)=\PP(\min_i\langle u,X_i\rangle\le t)=1-(1-F_u(t))^k .
 \]
+
+\paragraph{Inverting a jump distribution.} If \(J(t)\) is the cumulative distribution of the minimum of the \(k\) independent projections, then \(1-F_u(t)=(1-J(t))^{1/k}\). There is a unique nonnegative root, including when \(J(t)=1\). Using the right-continuous cumulative function retains the mass of an atom at \(t\); replacing it by its left limit would recover a different endpoint value.
+
 This recovers each projected distribution function by a nonnegative $k$th root. The Cram\'er--Wold theorem~\cite{r3} finishes the proof. When $d=1$ only the final jump calculation is needed.\end{proof}
 \paragraph{A two-atom inversion.} On the line, put mass $a$ at $0$ and $1-a$ at $1$, with $0<a<1$. For two draws the closed interval covers $0$ with probability $2a-a^2$, any interior point with probability $2a(1-a)$, and $1$ with probability $1-a^2$. Thus the two left jumps are $2a-a^2$ and $(1-a)^2$. The first jump recovers $a=1-\sqrt{1-(2a-a^2)}$. In particular, an observed depth need not itself be the mass of an atom.
 

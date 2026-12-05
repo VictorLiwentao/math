@@ -13,7 +13,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Optimal Manhattan cities have sharp asymptotic mean distance}
 \author{Wentao Li\\[2pt]\small Prepared with assistance from OpenAI Codex}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/optimal-manhattan-city/optimal-manhattan-city.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/8ae30530fe3ddd9f535e3df478656deb5aa2cdbf/results/metric-geometry/optimal-manhattan-city/optimal-manhattan-city.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -37,19 +37,24 @@
 For cities of volume one in $\RR^n$, the minimum mean Manhattan distance divided by $n$ tends to $2/e^2$. The same constant holds if the traveler distribution is chosen adversarially after the city is specified. At each fixed dimension the uniform-traveler problem has a unique minimizing shape up to translation and null sets.
 \end{abstract}
 
-\paragraph{Two traveler laws.} The mean-distance problem samples travelers uniformly from the city. The worst-case version permits another law supported on the city. Equal asymptotic constants require controlling both sampling conventions.
-
 \section*{Two ways to sample a city}
 Bender, Bender, Demaine and Fekete investigated planar cities and proposed the higher-dimensional problem in the closing discussion of their paper~\cite{ref1} (first published online in 2003, journal issue 2004). For unit-volume measurable $K$ let $A(K)=\EE\|X-X'\|_1$ for independent uniform travelers. For compact $K$ let $M(K)$ be the supremum of the same quantity over all i.i.d.\ traveler laws on $K$.
+
+\paragraph{Reducing the cost to marginals.} For independent travelers \(X,X'\), \(\mathbb E\|X-X'\|_1=\sum_j\mathbb E|X_j-X'_j|\). Each summand depends only on one marginal of the chosen traveler law. No independence among coordinates of an individual traveler is needed.
+
 \begin{theorem}
 The infima of $A(K)$ and of $M(K)$ over their respective unit-volume classes, divided by $n$, both converge to $2/e^2$ as $n\to\infty$. Each is at least $2n/e^2$ before division. The infimum of $A$ is attained at a convex body and is unique up to translations and sets of measure zero.
 \end{theorem}
 \begin{proof}[Shape and uniqueness]
 Relax the uniform-traveler problem to probability densities $0\le f\le1$. A bounded-energy minimizing sequence is tight after translating its marginal medians to zero: the expected distance to a median in one coordinate is at most the expected pairwise distance in that coordinate. Weak limits retain the density cap; the nonnegative cost integral is lower semicontinuous. A minimizer thus exists and has finite first moment.
 
-For a minimizer let $U(x)=\int\|x-y\|_1 f(y)\,dy$. By differentiating the energy along linear mixtures with competing feasible densities of finite first moment, $f$ minimizes $\int Ug$ under the density cap. The function $U$ is continuous, convex and coercive. Its minimum set is a product of marginal median sets, to which $f$ gives zero mass: each coordinate has an atomless law and gives zero mass to its median interval. The bathtub principle now makes $f$ the indicator of a bounded convex sublevel set of volume one. Indeed the filling threshold lies strictly above the minimum, and each such level surface has zero volume, being the boundary of a convex body. In particular every relaxed minimizer is uniform on a body.
+For a minimizer let $U(x)=\int\|x-y\|_1 f(y)\,dy$. By differentiating the energy along linear mixtures with competing feasible densities of finite first moment, $f$ minimizes $\int Ug$ under the density cap. The function $U$ is continuous, convex and coercive. Its minimum set is a product of marginal median sets, to which $f$ gives zero mass: each coordinate has an atomless law and gives zero mass to its median interval. The bathtub principle now makes $f$ the indicator of a bounded convex sublevel set of volume one.
 
-Take two minimizing bodies and the quadratic-cost Brenier map $T$ between their uniform densities. We use the classical interior regularity theorem for transport between convex domains with constant positive densities: the map is smooth in the interior of the source with symmetric positive definite derivative and $\det DT=1$. See Caffarelli, \emph{The regularity of mappings with a convex potential}~\cite{ref2}. The midpoint map $S=(I+T)/2$ is injective by monotonicity. Its Jacobian is $\prod_i\big((1+\lambda_i)/2\big)\ge\prod_i\sqrt{\lambda_i}=1$, where $\lambda_i$ are the eigenvalues of $DT$. Its pushforward therefore satisfies the same density cap. The triangle inequality on paired travelers gives midpoint energy at most the mean endpoint energy. Thus its density too must be an indicator, and its Jacobian equals one almost everywhere. Equality in every scalar arithmetic--geometric mean bound forces every $\lambda_i=1$. Smoothness on the connected interior gives $T(x)=x+b$. This proves uniqueness. In particular, after centering, the optimal city inherits all signed coordinate permutations.
+Indeed the filling threshold lies strictly above the minimum, and each such level surface has zero volume, being the boundary of a convex body. In particular every relaxed minimizer is uniform on a body.
+
+Take two minimizing bodies and the quadratic-cost Brenier map $T$ between their uniform densities. We use the classical interior regularity theorem for transport between convex domains with constant positive densities: the map is smooth in the interior of the source with symmetric positive definite derivative and $\det DT=1$. See Caffarelli, \emph{The regularity of mappings with a convex potential}~\cite{ref2}. The midpoint map $S=(I+T)/2$ is injective by monotonicity. Its Jacobian is $\prod_i\big((1+\lambda_i)/2\big)\ge\prod_i\sqrt{\lambda_i}=1$, where $\lambda_i$ are the eigenvalues of $DT$. Its pushforward therefore satisfies the same density cap. The triangle inequality on paired travelers gives midpoint energy at most the mean endpoint energy.
+
+Thus its density too must be an indicator, and its Jacobian equals one almost everywhere. Equality in every scalar arithmetic--geometric mean bound forces every $\lambda_i=1$. Smoothness on the connected interior gives $T(x)=x+b$. This proves uniqueness. In particular, after centering, the optimal city inherits all signed coordinate permutations.
 \end{proof}
 \begin{proof}[Sharp constant]
 For a real variable of density $g$, continuous cdf $F$ and finite entropy $h$, independence gives $\EE|Y-Y'|=2\int F(1-F)\,dy$. On the set where $g>0$ apply Jensen's inequality to $F(Y)(1-F(Y))/g(Y)$. The transform $F(Y)$ is uniform, so

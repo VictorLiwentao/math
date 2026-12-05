@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li},pdftitle={The homomorphism counts determined by shortest-path graph refinement}}
 \title{The homomorphism counts determined by shortest-path graph refinement}
 \author{Wentao Li\\{\small Prepared with assistance from OpenAI Codex}}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/shortest-path-homomorphisms/shortest-path-homomorphisms.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/solved-problems/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/shortest-path-homomorphisms/shortest-path-homomorphisms.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -36,8 +36,6 @@ Shortest-path refinement counts exactly the forests, yet distinguishes connected
 
 \paragraph{Source of the question.} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendix B and Definition 3.1)~\cite{ref1}.
 
-\paragraph{Why matching forests is decisive.} A representing family could contain only graphs whose counts are determined by the refinement. Once those graphs are identified as forests, a pair agreeing on all forest counts rules out every possible such family at once.
-
 \section*{Question and model}
 Zhang, Gai, Du, Ye, He and Wang~\cite{ref1} ask in Appendix~B for the homomorphism expressivity of distance-based graph neural networks and conjecture existence of such an expressivity class for stable color refinement. We consider the shortest-path distance Weisfeiler--Leman refinement (SPD-WL) of Zhang et al. on finite undirected simple graphs with a common initial vertex label. At each step a vertex receives an injective encoding of the multiset of pairs consisting of distance to another vertex and its previous color. Distance zero recovers the old color and unreachable vertices have distance $\infty$. Colors are compared canonically at the same rounds across graphs. A graph is read out by its multiset of stable vertex colors, equivalently by comparing all synchronized rounds until refinement stabilizes.
 
@@ -57,6 +55,9 @@ For any $t\ge0$ one has
  \mathrm{hom}(F,J_t(G))=\sum_{S\subseteq V(F)}
      \chi_{F[S]}(t)\,\mathrm{hom}(F-S,G).
 \]
+
+\paragraph{Counting maps into the joined clique.} For a graph homomorphism into the join of a clique of size \(t\) with \(G\), let \(S\) be the vertices landing in the clique. The induced graph on \(S\) has \(\chi_{F[S]}(t)\) allowed images, and the complementary map is any homomorphism into \(G\). Crossing edges impose no restriction because the two parts of the target are completely joined.
+
 Here $S$ is the preimage of the new clique, $\chi$ is the chromatic polynomial, and every cross edge is automatically respected. At $t=0$ only $S=\varnothing$ contributes. The difference between the two join counts is a polynomial whose constant term is the nonzero original difference. Some positive integer $t$ therefore preserves the difference. SPD-WL fails to count $F$ even on connected hosts.
 
 \section*{Why forests do not represent the model}

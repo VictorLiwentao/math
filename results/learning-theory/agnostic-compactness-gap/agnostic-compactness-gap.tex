@@ -13,7 +13,7 @@
 \newcommand{\N}{\mathbb N}
 \title{An unbounded compactness gap for agnostic transductive learning}
 \author{Wentao Li}
-\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cbb60178222112b3dbc71dd440afe51023585b05/results/learning-theory/agnostic-compactness-gap/agnostic-compactness-gap.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{small Prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/cbb60178222112b3dbc71dd440afe51023585b05/results/learning-theory/agnostic-compactness-gap/agnostic-compactness-gap.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -35,8 +35,6 @@
 \begin{abstract}
 Asilis, Devic, Dughmi, Sharan and Teng conjectured that finite projections can underestimate agnostic transductive error by more than the sharp realizable factor of two. We construct a single class of constant hypotheses with a bounded complete metric loss for which the full agnostic excess error is exactly one at every sample size, while all finite projections have error at most $\sqrt{2\log(n+1)/n}+2/n$. The lower bound allows randomized predictors. Conversely, if the label metric has diameter $D$ and a dense subset of size at most $\aleph_k$ for a finite $k$, the full error exceeds the supremum of the finite-projection errors by at most $D(k+1)/n$. Thus $\aleph_\omega$ is the exact first density at which qualitative compactness can fail for bounded metrics. The metric construction also gives a distribution-free agnostic PAC separation.
 \end{abstract}
-
-\paragraph{Why the common rate is insufficient.} The finite projections all obey one excess-error bound. The obstruction comes from a full class that can force unit excess error for every sample size, even with that uniformity across finite projections.
 
 \section{The learning question}
 In agnostic transductive prediction the learner knows $x_1,\ldots,x_n\in X$. Nature chooses arbitrary labels $y_1,\ldots,y_n$ in a metric space $(Y,d)$. At a uniformly random index $i$ the learner sees all labels except $y_i$ and predicts $a_i\in Y$. Its excess error is
@@ -65,12 +63,16 @@ Let $U$ be an infinite set of tokens. Make distinct atoms $o_u$ for $u\in U$ and
  d_0(o_u,o_v)=2,\qquad d_0(r_A,r_B)=1,\qquad
  d_0(r_A,o_u)=\begin{cases}1&u\in A,\\2&u\notin A.\end{cases}
 \]
-Give identical atoms distance zero. The triangle inequality follows since the nonzero distances lie in $[1,2]$. Let $Y$ be the countably supported probability measures on the atoms, with distance $W_1$ given by the infimum of expected $d_0$ over couplings. This is a complete metric of diameter two. Indeed total variation distance is the least mismatch probability of a coupling; consequently $\mathrm{TV}\le W_1\le2\mathrm{TV}$. Completeness follows from completeness of the probability simplex in $\ell_1$; the triangle inequality follows by gluing couplings. Finite rational measures are dense and the point masses at the $o_u$ are pairwise distance two. Hence the density of $Y$ is $|U|$ for infinite $U$. Two facts used below follow directly from couplings:
+Give identical atoms distance zero. The triangle inequality follows since the nonzero distances lie in $[1,2]$. Let $Y$ be the countably supported probability measures on the atoms, with distance $W_1$ given by the infimum of expected $d_0$ over couplings. This is a complete metric of diameter two.
+
+Indeed total variation distance is the least mismatch probability of a coupling; consequently $\mathrm{TV}\le W_1\le2\mathrm{TV}$. Completeness follows from completeness of the probability simplex in $\ell_1$; the triangle inequality follows by gluing couplings. Finite rational measures are dense and the point masses at the $o_u$ are pairwise distance two. Hence the density of $Y$ is $|U|$ for infinite $U$. Two facts used below follow directly from couplings:
 \[
  W_1(\delta_b,y)=\sum_z y(z)d_0(b,z),\qquad
  W_1\Big(\sum_j p_j a_j,y\Big)\le\sum_j p_j W_1(a_j,y)
 \]
 for finite mixtures. Take $X=\N$ and $H=\{h_A:A\in\Fin(U)\}$ with $h_A(x)=\delta_{r_A}$ at every input.
+
+For a point mass at \(r\), every coupling with a law \(y\) sends that same source point to the entire target distribution, leaving no transport choice. Its Wasserstein cost is \(\int d(r,z)\,dy(z)\). Thus differences of losses for two such hypotheses are integrals of pointwise distance differences under the same \(y\), which is the reduction used in the finite-class estimate.
 
 Fix any nonempty finite comparator list $\mathcal F\subseteq\Fin(U)$ and write $B=\bigcup\mathcal F$. For $A\in\mathcal F$, at any atom other than $r_A$ the distance from $r_B$ is at most the distance from $r_A$. This uses $A\subseteq B$ for the observation atoms. At $r_A$ the difference is at most one, so for \emph{every} outcome $y\in Y$
 \[
@@ -118,7 +120,9 @@ We use the stable form of the familiar finite-superset compression construction 
 
 Fix a tuple of inputs $x_1,\ldots,x_n$ and $\alpha>0$. Choose a dense $Z$ of the stated cardinality and quantize each $y$ to $q(y)\in Z$ at distance at most $\alpha$. For every nonempty finite $C\subseteq Z$, choose a finite list of hypotheses $H_C\subseteq H$ as follows. For each vector in $C^n$ include a comparator with mean loss within $\alpha$ of the infimum over $H$ on that vector and the fixed inputs. For the finite projection of $H_C$ onto those inputs choose a learner with excess at most $f_H(n)+\alpha$. Use an arbitrary nonempty list and a corresponding learner for $C=\varnothing$. All choices depend on the known tuple and $C$ alone.
 
-When $i$ is hidden, compute the hull of the distinct quantized visible labels. Use its chosen learner on those quantized labels. For a fixed full vector let $C_*$ be its full hull. At all but at most $k+1$ positions the deletion gives the same $C_*$: a repeated token remains present, and removal of a unique unmarked token leaves the hull unchanged. At all the matching positions the actual predictions agree with one fixed finite learner on the full quantized leave-one-out problem. Each of the other positions increases loss by at most $D$. Since the quantized vector belongs to $C_*^n$, the finite comparator costs at most the global optimum plus $\alpha$ there. Converting back to the original vector changes the mean prediction loss and the optimal comparator cost by at most $\alpha$ each. This bounds excess by $f_H(n)+4\alpha+D\min\{1,(k+1)/n\}$. Arbitrary $\alpha$ and the disclosed tuple give the theorem.
+When $i$ is hidden, compute the hull of the distinct quantized visible labels. Use its chosen learner on those quantized labels. For a fixed full vector let $C_*$ be its full hull. At all but at most $k+1$ positions the deletion gives the same $C_*$: a repeated token remains present, and removal of a unique unmarked token leaves the hull unchanged. At all the matching positions the actual predictions agree with one fixed finite learner on the full quantized leave-one-out problem. Each of the other positions increases loss by at most $D$.
+
+Since the quantized vector belongs to $C_*^n$, the finite comparator costs at most the global optimum plus $\alpha$ there. Converting back to the original vector changes the mean prediction loss and the optimal comparator cost by at most $\alpha$ each. This bounds excess by $f_H(n)+4\alpha+D\min\{1,(k+1)/n\}$. Arbitrary $\alpha$ and the disclosed tuple give the theorem.
 \end{proof}
 \begin{corollary}
 For bounded metric losses, $\aleph_\omega$ is the least density at which all finite projections can have uniformly vanishing agnostic error while the full error fails to vanish. For the construction above with any infinite token set $U$, $\err_H(n)\to0$ if and only if $|U|<\aleph_\omega$. In particular the learnability assertion for the fixed construction on $U=\mathbb R$ is independent of ZFC, in the usual relative-consistency sense.

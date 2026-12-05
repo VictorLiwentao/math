@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
-\title{How many different empirical Shannon entropies are there?}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/72a72c835bb669863c6f85bc4128aa1a25bc249e/results/number-theory/empirical-entropy-spectrum/empirical-entropy-spectrum.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\title{How many different empirical Shannon entropies are there?}\author{Wentao Li}\date{Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/72a72c835bb669863c6f85bc4128aa1a25bc249e/results/number-theory/empirical-entropy-spectrum/empirical-entropy-spectrum.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -27,8 +27,6 @@
 \end{abstract}
 Let $\sigma(N)$ count entropy values of unordered positive counts $t_i$ summing to $N$; let $\sigma_I(N)$ impose length $I$. We work with natural logs and exact real-valued entropy. Moon and Rosenberg \cite{mr} asked for the asymptotic count. Elgart and Rosenberg \cite[Sections 4--5]{er} bounded the leading unrestricted logarithmic constant within a factor $\sqrt2$, and bounded the fixed-length count up to logarithmic powers. We determine the constant and the fixed-length asymptotic. A multiplicative equivalent for the unrestricted count remains open.
 
-\paragraph{Turning entropy into arithmetic.} After the total count is fixed, equality of two empirical entropies is equivalent to equality of explicit products of integer powers. Prime valuations can therefore distinguish many count vectors. Counting all possible entropies and proving that collisions are rare among fixed-length vectors require different estimates for these valuations.
-
 \begin{theorem}\label{main}Let $Q(N)$ count all prime partitions of integers $0$ through $N$, including the empty partition. For $N\ge2$,
 \[
 0\le\log\sigma(N)-\log Q(N)=O(N^{1/3}\log(2N)).
@@ -45,14 +43,22 @@ Consequently, with $L=\log N$,
 Under the uniform distribution on unordered partitions of length $I$, the probability of having another partition of that length with the same entropy tends to zero.
 \end{theorem}
 \section*{Encoding the unrestricted spectrum}
-Since $H=\log N-N^{-1}\log\prod_i t_i^{t_i}$, its value corresponds bijectively (at fixed $N$) to the prime exponent vector $v_p=\sum_i t_i\nu_p(t_i)$. Padding prime partitions of weight at most $N$ with ones produces distinct vectors; their prime multiplicities are $v_p/p$. This known lower bound is also recorded by Elgart and Rosenberg. To prove the reverse bound up to the stated error, set $Y=N^{1/3}$. List parts larger than $Y^2$ in sorted order padded with zeroes. There are at most $\lfloor N^{1/3}\rfloor$ such parts, hence at most $(N+1)^{\lfloor N^{1/3}\rfloor}$ lists. Remove their known contribution. For the remaining parts record every $v_p$ with $p\le Y$. Each lies between zero and $N\log_2 N$, costing another $O(N^{1/3}\log(2N))$ bits altogether. A remaining part has at most one prime divisor larger than $Y$, counting multiplicities. It contributes its own weight to that coordinate. Thus $v_p=p b_p$ for $p>Y$ and $\sum_{p>Y}p b_p\le N$. The $b_p$ specify a single prime partition of weight at most $N$. These records determine the full vector, proving the first assertion of Theorem~\ref{main}.
+
+Unique factorization supplies the converse needed here. Equal exponent vectors give equal products even when the occupancy lists differ; a difference at any single prime gives different entropies at the same sample size.
+
+Since $H=\log N-N^{-1}\log\prod_i t_i^{t_i}$, its value corresponds bijectively (at fixed $N$) to the prime exponent vector $v_p=\sum_i t_i\nu_p(t_i)$. Padding prime partitions of weight at most $N$ with ones produces distinct vectors; their prime multiplicities are $v_p/p$. This known lower bound is also recorded by Elgart and Rosenberg. To prove the reverse bound up to the stated error, set $Y=N^{1/3}$. List parts larger than $Y^2$ in sorted order padded with zeroes. There are at most $\lfloor N^{1/3}\rfloor$ such parts, hence at most $(N+1)^{\lfloor N^{1/3}\rfloor}$ lists. Remove their known contribution.
+
+For the remaining parts record every $v_p$ with $p\le Y$. Each lies between zero and $N\log_2 N$, costing another $O(N^{1/3}\log(2N))$ bits altogether. A remaining part has at most one prime divisor larger than $Y$, counting multiplicities. It contributes its own weight to that coordinate. Thus $v_p=p b_p$ for $p>Y$ and $\sum_{p>Y}p b_p\le N$. The $b_p$ specify a single prime partition of weight at most $N$. These records determine the full vector, proving the first assertion of Theorem~\ref{main}.
 \section*{Evaluating the cumulative prime count}
 We include a derivation to fix the sign and precision of the lower-order term; corrected prime-partition asymptotics are also discussed by Bartel et al.\ \cite{bartel}. For $X>1$ put $Z(X)=\prod_p(1-e^{-p/X})^{-1}$ and $K=\pi^2/6$. Under independent geometric multiplicities with $\Pr(M_p=j)=(1-e^{-p/X})e^{-jp/X}$, let $W=\sum_p pM_p$. These sums are finite almost surely. We need
 \[
 \log Z=\frac{KX}{\log X}+O\!\left(\frac{X}{\log^2 X}\right),\qquad
 \E W\asymp\frac{X^2}{\log X},\qquad \Var W=O(X^3).
 \]
-For the first, integration by parts gives $\log Z=\int_0^\infty \pi(Xu)/(e^u-1)\,du$ with $\pi(x)$ the prime-counting function. Apply the classical prime number theorem $\pi(x)=x/\log x+O(x/\log^2x)$ on $X^{-1/2}\le u\le X^{1/2}$. Replacing $1/\log(Xu)$ by $1/\log X$ costs $O((1+|\log u|)/\log^2 X)$ there. The weighted log moment against $u/(e^u-1)$ is integrable. The lower tail costs $O(\sqrt X)$ by $\pi(t)\le t$, and the upper tail is exponentially small. The integral of $u/(e^u-1)$ is $K$. For the mean sum $p/(e^{p/X}-1)$, primes in $[X,2X]$ alone give the lower bound. Primes up to $X$ contribute $O(X^2/\log X)$; those in $[jX,(j+1)X]$, $j\ge1$, contribute $O((j+1)^2 e^{-j}X^2/\log X)$ by the same prime estimate. For the variance bound sum $p^2 e^{p/X}/(e^{p/X}-1)^2$ over all integers in place of primes. There are $O(X)$ terms of size $O(X^2)$ up to $X$, and the successive length-$X$ blocks have exponentially decaying bounds.
+
+For the first, integration by parts gives $\log Z=\int_0^\infty \pi(Xu)/(e^u-1)\,du$ with $\pi(x)$ the prime-counting function. Apply the classical prime number theorem $\pi(x)=x/\log x+O(x/\log^2x)$ on $X^{-1/2}\le u\le X^{1/2}$. Replacing $1/\log(Xu)$ by $1/\log X$ costs $O((1+|\log u|)/\log^2 X)$ there. The weighted log moment against $u/(e^u-1)$ is integrable. The lower tail costs $O(\sqrt X)$ by $\pi(t)\le t$, and the upper tail is exponentially small. The integral of $u/(e^u-1)$ is $K$.
+
+For the mean sum $p/(e^{p/X}-1)$, primes in $[X,2X]$ alone give the lower bound. Primes up to $X$ contribute $O(X^2/\log X)$; those in $[jX,(j+1)X]$, $j\ge1$, contribute $O((j+1)^2 e^{-j}X^2/\log X)$ by the same prime estimate. For the variance bound sum $p^2 e^{p/X}/(e^{p/X}-1)^2$ over all integers in place of primes. There are $O(X)$ terms of size $O(X^2)$ up to $X$, and the successive length-$X$ blocks have exponentially decaying bounds.
 
 Now $Q(N)\le Z(X)e^{N/X}$ for every $X$. Taking $X=\sqrt{3NL}/\pi$ and expanding the first estimate gives the stated upper bound, including the negative correction. For the converse choose $X$ so that $\E W=N-N^{5/6}$, possible by continuity and strict increase of the mean from zero to infinity. The mean estimate gives $X\asymp\sqrt{NL}$ and hence $\log X=(L+\log L)/2+O(1)$. Chebyshev's inequality puts probability at least $1/2$ on $N-2N^{5/6}\le W\le N$ for all large $N$. As each partition of weight $w$ has probability $e^{-w/X}/Z(X)$,
 \[

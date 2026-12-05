@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[a4paper,hmargin=25mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \hypersetup{pdftitle={Uncountable partial choice and bounded countable families},pdfauthor={Wentao Li}}
@@ -8,7 +8,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Uncountable partial choice and bounded countable families}
 \author{Wentao Li}
-\date{Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/6f0825ede3e2c78a148580890984c009fcc207eb/results/set-theory/bounded-countable-choice/bounded-countable-choice.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 4, 2026}
+\date{Research draft prepared with assistance from OpenAI GPT-6.2 Astra\\[2pt]Original PDF archived \href{https://github.com/VictorLiwentao/solved-problems/blob/6f0825ede3e2c78a148580890984c009fcc207eb/results/set-theory/bounded-countable-choice/bounded-countable-choice.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -34,8 +34,6 @@
 Howard and Tachtsis ask which sizes of finite sets admit countably infinite partial choice under their uncountable partial-choice hypothesis. Every finite size does. In fact the union of every countably indexed family of sets of uniformly bounded finite size is countable. The proof converts choices indexed by the points of a finite level into a bounded number of candidate tuples for a much longer initial segment. A deterministic diagonal subsequence makes the finite traces coherent; eventual bijectivity of the trace maps yields a single branch. The argument works in ZF and with atoms.
 \end{abstract}
 
-\paragraph{Why uniform boundedness matters.} The conclusion concerns a countable family whose finite sets share a cardinality bound. The proof converts uncountable partial choices into bounded finite approximations before extracting a choice on the countable family.
-
 \section{Partial choice on an uncountable domain}
 Countable means admitting an injection into $\omega$. For an uncountable $J$ one may or may not have an injection from $\omega$ into $J$.
 Let $P$ be the assertion that for every uncountable $J$ and every indexed family of nonempty finite sets $(B_j:j\in J)$, there is an uncountable $J'\subseteq J$ and a choice function on that subfamily. This is the hypothesis $\mathrm{PC}(>\aleph_0,<\aleph_0,\not\le\aleph_0)$ of Howard and Tachtsis \cite[Proposition~5.1(2)]{ht}. Their displayed hypothesis makes the additional assumption $\omega\hookrightarrow J$. To remove it, adjoin a disjoint countably infinite family of singleton queries; removing countably many such queries from an uncountable selected domain leaves an uncountable set. Tag each answer by its index to pass between indexed families and families of distinct, disjoint sets.
@@ -55,7 +53,7 @@ for a common integer $n$. In ZF there exists $b\in\prod_j B_j$.
 \begin{proof}
 For $i\ge k$ let $W_i|_k$ be the set of restrictions of its tuples to positions $j<k$. For fixed $k$ this trace takes only finitely many values: it belongs to the power set of the finite product $\prod_{j<k} B_j$. Construct infinite sets of indices $I_k$ recursively. Start with $I_0=I$ and the empty-length trace $S_0=\{\varnothing\}$. Given $I_k$, discard indices below $k+1$. Some trace at length $k+1$ occurs infinitely often among the remaining indices by the finite pigeonhole principle. Take the \emph{least natural index} whose trace occurs infinitely often, call its trace $S_{k+1}$, and let $I_{k+1}$ be the infinite subset of remaining indices with that trace. This rule specifies each next set uniquely; the sets of possible traces need no preassigned order.
 
-Every $S_k$ is nonempty of size at most $n$. Restricting from length $k+1$ to $k$ maps $S_{k+1}$ onto $S_k$, as one sees on any $i\in I_{k+1}\subseteq I_k$. The integer sequence $|S_k|$ is nondecreasing and bounded, so it is eventually constant. For some $k_0$ every subsequent restriction is bijective. Take one member of $S_{k_0}$. Its unique extensions at each later length form a branch by ordinary recursion. Their union belongs to the required product.
+Every $S_k$ is nonempty of size at most $n$. Restricting from length $k+1$ to $k$ maps $S_{k+1}$ onto $S_k$, as one sees on any $i\in I_{k+1}\subseteq I_k$. The integer sequence $|S_k|$ is nondecreasing and bounded, so it is eventually constant. Choose \(k_0\) at which the maximum of the finitely many attained sizes is first reached. For \(k\ge k_0\), the restriction \(S_{k+1}\to S_k\) is a surjection between finite sets of the same cardinality, hence has singleton fibers. Extending a prefix beyond this stage requires no further choices. Take one member of $S_{k_0}$. Its unique extensions at each later length form a branch by ordinary recursion. Their union belongs to the required product.
 \end{proof}
 
 \begin{lemma}\label{anchor}
