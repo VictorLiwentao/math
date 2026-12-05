@@ -23,4 +23,14 @@ For example, in the [Coulter–Do tableau-sum manuscript](../results/algebraic-c
 
 The bibliography now gives publisher links for 81 previously unlinked citations. Further entries identify classical results at their point of use, including the dependency-neighborhood Poisson bound, category uniformization, the bathtub principle, and the Mehler–Heine formula. Three papers citing Carlos Uzcátegui Aylwin’s survey also correct the author field.
 
+A fresh Lean 4.35.0 build covered the statement and proof modules for all 176 revised manuscripts with formal companions. For each target we compared its full Lean type in the reference and solution environments after erasing binder names and expression metadata. All 763 comparisons across 217 configurations matched (759 distinct declaration names). Lean’s `#print axioms` reported only subsets of `propext`, `Classical.choice`, and `Quot.sound`. The [declaration-by-declaration record](manuscript-lean-checks.tsv) gives the manuscript rank, comparator configuration, and the dependencies for each proof. At rank 207 the record includes the two set-driven learning targets in a shared configuration.
+
+The five formal release editions have an additional [GitHub Actions verification run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47516731938) on the same Lean sources. All 24 proof jobs passed. The [workflow](../.github/workflows/research-release.yml) lists the packages and reader statements in each job.
+
+To replay an individual package in the [pinned Lean environment](../lean/README.md), pass its configuration to the repository’s comparator. For example, the Gaussian-mixture scoring paper uses
+
+```sh
+python3 lean/check_proofs.py --config submissions/shortest-interval-positive-scores/comparator.json
+```
+
 The [reproduction record](manuscripts-above-60.md#reproduction) describes the PDF builds and companion computations. Finite checks certify only their stated instances. Independent review of the written proofs, their correspondence to the original questions, and priority remains open.
