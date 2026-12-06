@@ -18,7 +18,7 @@
 \newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
 \newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
 \title{Halfspace depth does not characterize distributions with finite moments of any prescribed order}\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
@@ -27,9 +27,23 @@
 \section{Question and main result} Problem~1 of Nagy \cite{gems} asks whether a finite expectation suffices to recover a law from its halfspace depth. His earlier stable-law counterexamples \cite{stable} have infinite first moments. His scatter-depth construction \cite[Theorem~4.1]{scatter} uses an exterior Radon null space to preserve a particular floating body. Here we localize changes of \emph{all} halfspace masses so they preserve the entire location depth. Kong and Zuo obtain characterization under smoothness assumptions on depth contours \cite{contours}; our smoothness hypothesis concerns the density. The order $k$ is prescribed before constructing the pair. The finite-expectation question remains in the \gemsnew{}. That list separately asks about the uniform law on a triangle. Our triangle is a starting point for a perturbation of a smooth law; its own identifiability is a different question.
 
 \begin{theorem}For every finite $k\ge1$ there is a nonconstant interval of smooth strictly positive probability densities on $\R^2$ with identical Tukey depths and identical moments of orders zero through $k$.\end{theorem}
-\section{Construction}
-Write $C_f(u,s)=P_f\{u\cdot X\le s\}$ for unit $u$, and $D_f(x)=\inf_u C_f(u,u\cdot x)$.
 
+For a unit vector $u$, let $C_f(u,s)$ be the mass of the halfplane
+$\{y:u\cdot y\le s\}$. The depth $D_f(x)=\inf_u C_f(u,u\cdot x)$
+retains only the smallest mass among halfplanes through $x$. This loss of information
+gives room to change the law. Start with a density whose greatest depth is strictly below
+$1/2$. Halfplanes near a median cut carry nearly half the mass, on either side, so none
+can determine the depth of a point on its boundary. A small change confined to those
+cuts is invisible to the entire depth function.
+
+The difficulty is to realize such a change by a single density on the plane: halfplane
+masses in different directions cannot be assigned independently. Lemma~\ref{lem:local}
+builds the perturbation by prescribing the Fourier transform on radial lines. The angular
+support selects the directions that may change. Differentiating a bump in the offset
+variable keeps those changes close to the median and makes all moments up to order $k$
+vanish. A tail bound then lets us add the signed perturbation while preserving positivity.
+
+\section{Where halfplane masses may change}
 \begin{lemma}[Inactive cuts]\label{lem:inactive-cuts}
 Let \(f\) be a probability density on the plane and let \(M=\sup_x D_f(x)\). Suppose a signed integrable perturbation \(h\) has total mass zero. Assume its halfplane integrals vanish except on cuts of \(f\)-mass at least \(M+2\eta\), where \(\eta>0\). If \(f+\epsilon h\) is a probability density and \(|\epsilon|\|h\|_1<\eta\), then \(D_{f+\epsilon h}=D_f\) everywhere.
 \end{lemma}
@@ -42,7 +56,16 @@ First construct a smooth baseline with $\sup D_f<1/2$ and a polynomial lower tai
 
 Choose $u_0$ and the median $m$ of its projection. Both orientations of its median line have mass $1/2$. Joint continuity of $C_f$ in $(u,s)$ follows by dominated convergence because lines are null. Thus there is a small directional arc $U$ disjoint from $-U$ and a bounded interval $J$ about $m$ such that all oriented cuts in $U\times J$ and its reflection $(-U)\times(-J)$ have mass greater than $M+2\eta$ for some $\eta>0$.
 
-\paragraph{A perturbation with localized projections.} Choose nonzero real bumps $a\in C_c^\infty(U)$ and $b\in C_c^\infty(J)$. Extend $a$ by zero. For an integer $L>s_0+4$ let $g=b^{(L)}$. Write $\widehat g(\tau)=\int e^{-i\tau s}g(s)\,ds$. For $\rho>0$ prescribe in polar frequency coordinates
+\section{Realizing the change by a density}
+\begin{lemma}[Localized perturbation]\label{lem:local}
+Let $U$ be an open arc of the unit circle disjoint from $-U$, let $J$ be a nonempty
+bounded open interval, and fix $s_0>k+2$. There exists a nonzero real smooth function
+$h$ on $\R^2$ with the following properties. Its halfplane integrals vanish outside
+$(U\times J)\cup((-U)\times(-J))$. Its mixed moments through order $k$ vanish,
+and $|h(x)|\le C(1+|x|)^{-N}$ for some integer $N>s_0$.
+\end{lemma}
+\begin{proof}
+Choose nonzero real bumps $a\in C_c^\infty(U)$ and $b\in C_c^\infty(J)$. Extend $a$ by zero. For an integer $L>s_0+4$ let $g=b^{(L)}$. Write $\widehat g(\tau)=\int e^{-i\tau s}g(s)\,ds$. For $\rho>0$ prescribe in polar frequency coordinates
 \[
  H(\rho u)=a(u)\widehat g(\rho)+a(-u)\widehat g(-\rho),\qquad H(0)=0 .
 \]
@@ -53,8 +76,11 @@ The Fourier slice identity~\cite[Chapter I]{helgason} follows here by testing th
   \int_{u\cdot x\le s}h(x)\,dx=a(u)B(s)-a(-u)B(-s).
 \]
 The minus sign comes from integrating the reflected derivative starting at \(-\infty\). Both terms are supported in the inactive patches. Along a direction with \(a(u)\ne0\) the second term vanishes, since the angular supports are disjoint. The first is nonzero for some \(s\), since a nonzero compactly supported bump cannot have an identically zero derivative of finite order.
-\paragraph{Preservation of depth and moments.} The decay bound and the lower bound on \(f\) give \(0<C_h=\sup_x |h(x)|/f(x)<\infty\). Thus for \(|\epsilon|<(2C_h)^{-1}\) we have \(f+\epsilon h\ge f/2>0\). The vanished moments of \(h\) give mass one and equality of every mixed moment through order \(k\). Choose $|\epsilon|\|h\|_1<\eta$. Lemma~\ref{lem:inactive-cuts} applies to the two reflected patches, giving equality of the entire depth functions. Distinct $\epsilon$ give distinct laws since $H\ne0$.
-\hfill$\square$
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+Apply Lemma~\ref{lem:local} to the two patches selected above. The decay bound and the lower bound on \(f\) give \(0<C_h=\sup_x |h(x)|/f(x)<\infty\). Thus for \(|\epsilon|<(2C_h)^{-1}\) we have \(f+\epsilon h\ge f/2>0\). The vanished moments of \(h\) give mass one and equality of every mixed moment through order \(k\). Choose $|\epsilon|\|h\|_1<\eta$. Lemma~\ref{lem:inactive-cuts} applies to the two reflected patches, giving equality of the entire depth functions. Distinct $\epsilon$ give distinct laws since $H\ne0$.
+\end{proof}
 The construction produces a separate family for each requested order. It leaves open whether simultaneously imposing all finite moments can restore characterization in suitable classes.
 \section{Formal statement and verification}
 The reference theorem \texttt{finite\_moment\_nonuniqueness} uses real coordinate pairs for the plane and takes the infimum over normalized nonzero halfplane normals. For each $k$ it gives an injectively parametrized interval of probability laws with smooth positive densities. It compares the full depth functions and the integrals of every coordinate monomial $x^iy^j$ with $i+j\le k$, including integrability. Its baseline places mass $7/24$ in each of three smooth patches and $1/8$ in a positive tail. This replaces the smoothed uniform triangle above. The localized perturbation and the margin on inactive cuts have separate reference declarations.
