@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](ramsey-finite-partition-model.pdf) · [LaTeX source](ramsey-finite-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/ramsey-finite-partition-model/citation.bib)
+[Proof (PDF)](ramsey-finite-partition-model.pdf) · [LaTeX source](ramsey-finite-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/ramsey-finite-partition-model/citation.bib)
 
 In Bruce’s model, subsets of the atoms modulo finite changes form an infinite poset with no infinite chain or antichain. Comparability gives a two-coloring with no infinite homogeneous set.
 

@@ -10,4 +10,4 @@ Convex hulls of fresh group-membership vectors characterize uniform and nonunifo
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](overlapping-representation.pdf) · [LaTeX source](overlapping-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/overlapping-representation/citation.bib)
+[Proof (PDF)](overlapping-representation.pdf) · [LaTeX source](overlapping-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/overlapping-representation/citation.bib)

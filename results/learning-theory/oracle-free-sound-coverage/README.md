@@ -14,4 +14,4 @@ A finite witness for a target must exclude every smaller candidate whose allowed
 
 **Proof status.** The written draft awaits independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](oracle-free-sound-coverage.pdf) · [LaTeX source](oracle-free-sound-coverage.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/oracle-free-sound-coverage/citation.bib)
+[Read the proof (PDF)](oracle-free-sound-coverage.pdf) · [LaTeX source](oracle-free-sound-coverage.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/oracle-free-sound-coverage/citation.bib)

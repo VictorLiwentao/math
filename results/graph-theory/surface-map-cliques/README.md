@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](surface-map-cliques.pdf) · [LaTeX source](surface-map-cliques.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/surface-map-cliques/citation.bib)
+[Read the proof (PDF)](surface-map-cliques.pdf) · [LaTeX source](surface-map-cliques.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/surface-map-cliques/citation.bib)
 
 ## Original question
 

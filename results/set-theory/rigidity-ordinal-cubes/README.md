@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](rigidity-ordinal-cubes.pdf) · [LaTeX](rigidity-ordinal-cubes.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/rigidity-ordinal-cubes/citation.bib)
+[Proof (PDF)](rigidity-ordinal-cubes.pdf) · [LaTeX](rigidity-ordinal-cubes.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/rigidity-ordinal-cubes/citation.bib)
 
 In ZF every subset of every ordinal-indexed binary cube has a rigid binary relation on its own points. The first Kinna–Wagner principle therefore implies the rigid relation principle.
 

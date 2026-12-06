@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](parking-excedances.pdf) · [LaTeX source](parking-excedances.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/parking-excedances/citation.bib)
+[Read the proof (PDF)](parking-excedances.pdf) · [LaTeX source](parking-excedances.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/parking-excedances/citation.bib)
 
 ## Original question
 

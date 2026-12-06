@@ -12,4 +12,4 @@ Original question, Tyler Arant, Alexander S. Kechris and Patrick Lutz (2024), Qu
 
 ## Formal statement and proof
 
-All classes have cardinality continuum. The obstruction allows edges of arbitrary finite size. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L67) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/UncountableClassesNoBorelHypergraph.lean#L47) · [Release and reproduction instructions](../../../docs/research-release-2.md)
+All classes have cardinality continuum. The obstruction allows edges of arbitrary finite size. [Read the statement](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L67) · [Open the proof](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/UncountableClassesNoBorelHypergraph.lean#L47) · [Release and reproduction instructions](../../../docs/research-release-2.md)

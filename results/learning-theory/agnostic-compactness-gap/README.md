@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](agnostic-compactness-gap.pdf) · [LaTeX source](agnostic-compactness-gap.tex) · [Reproducible finite checks](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/agnostic-compactness-gap/citation.bib)
+[Proof (PDF)](agnostic-compactness-gap.pdf) · [LaTeX source](agnostic-compactness-gap.tex) · [Reproducible finite checks](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/agnostic-compactness-gap/citation.bib)
 
 ## The conjecture
 

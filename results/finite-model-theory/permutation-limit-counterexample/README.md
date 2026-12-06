@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](permutation-limit-counterexample.pdf) · [LaTeX source](permutation-limit-counterexample.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/permutation-limit-counterexample/citation.bib)
+[Read the proof (PDF)](permutation-limit-counterexample.pdf) · [LaTeX source](permutation-limit-counterexample.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/finite-model-theory/permutation-limit-counterexample/citation.bib)
 
 ## The question
 

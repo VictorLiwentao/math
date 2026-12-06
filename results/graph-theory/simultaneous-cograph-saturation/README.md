@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](simultaneous-cograph-saturation.pdf) · [LaTeX](simultaneous-cograph-saturation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/simultaneous-cograph-saturation/citation.bib)
+[Proof (PDF)](simultaneous-cograph-saturation.pdf) · [LaTeX](simultaneous-cograph-saturation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/simultaneous-cograph-saturation/citation.bib)
 
 Countably infinitely many hosts are necessary and sufficient even for connected nontrivial cographs. Two explicit maximal families characterize which targets can share a host with the three-vertex path.
 

@@ -14,4 +14,4 @@ The source distinguishes a unique median from a median segment. The later proble
 
 ## Formal statement and proof
 
-An open set of fifteen-point samples in four dimensions has positive Gaussian probability and a unique off-sample median. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L64) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/EvenDimensionalTukeyMedians.lean#L714) · [Release and verification](../../../docs/research-release-3.md)
+An open set of fifteen-point samples in four dimensions has positive Gaussian probability and a unique off-sample median. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L64) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/EvenDimensionalTukeyMedians.lean#L714) · [Release and verification](../../../docs/research-release-3.md)

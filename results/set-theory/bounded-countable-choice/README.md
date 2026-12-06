@@ -1,6 +1,6 @@
 # Uncountable partial choice and bounded countable families
 
-**Wentao Li and GPT-6.2 Astra (OpenAI)**. [Paper (PDF)](bounded-countable-choice.pdf) · [LaTeX source](bounded-countable-choice.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/bounded-countable-choice/citation.bib)
+**Wentao Li and GPT-6.2 Astra (OpenAI)**. [Paper (PDF)](bounded-countable-choice.pdf) · [LaTeX source](bounded-countable-choice.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/bounded-countable-choice/citation.bib)
 
 Howard and Tachtsis assume that from an uncountable family of nonempty finite sets one can choose on an uncountable subfamily. They ask which finite sizes then permit infinitely many choices from a countable family. They proved the cases of pairs and four-element sets. [Original paper, Proposition 5.3 and Section 8, Question 2](https://arxiv.org/abs/2410.18229)
 

@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](path-feedback-tournaments.pdf) · [LaTeX](path-feedback-tournaments.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/path-feedback-tournaments/citation.bib)
+[Proof (PDF)](path-feedback-tournaments.pdf) · [LaTeX](path-feedback-tournaments.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/path-feedback-tournaments/citation.bib)
 
 Deciding whether deleting the arcs of one undirected path makes a tournament acyclic is NP-complete, even given an ordering of backward degree at most two.
 

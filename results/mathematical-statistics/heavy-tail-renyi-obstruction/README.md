@@ -12,4 +12,4 @@ Original question, Shuya Yu (2026), Section 5.1.4, Remark 12 and Section 5.1.5. 
 
 ## Formal statement and proof
 
-The sharp cutoff for a finite envelope under positive power concavity. The optimal finite envelope remains open. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L38) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/RenyiPowerCutoff.lean#L89) · [Release and verification](../../../docs/research-release-3.md)
+The sharp cutoff for a finite envelope under positive power concavity. The optimal finite envelope remains open. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L38) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/RenyiPowerCutoff.lean#L89) · [Release and verification](../../../docs/research-release-3.md)

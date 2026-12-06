@@ -14,4 +14,4 @@ Original question by Rafael Frongillo and Ian A. Kash (2018), discussion of the 
 
 ## Formal statement and proof
 
-No finite family of one-observation identification equations can yield the shortest interval length through a link. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L105) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ShortestIntervalIdentification.lean#L559) · [Release and verification](../../../docs/research-release-3.md)
+No finite family of one-observation identification equations can yield the shortest interval length through a link. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L105) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ShortestIntervalIdentification.lean#L559) · [Release and verification](../../../docs/research-release-3.md)

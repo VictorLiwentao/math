@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](bounded-jump-automaton.pdf) · [LaTeX source](bounded-jump-automaton.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/bounded-jump-automaton/citation.bib)
+[Read the proof (PDF)](bounded-jump-automaton.pdf) · [LaTeX source](bounded-jump-automaton.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/permutation-patterns/bounded-jump-automaton/citation.bib)
 
 ## Original question
 

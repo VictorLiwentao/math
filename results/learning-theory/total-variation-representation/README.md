@@ -10,4 +10,4 @@ For countable partitions and countable target families, total-variation represen
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](total-variation-representation.pdf) · [LaTeX source](total-variation-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/total-variation-representation/citation.bib)
+[Proof (PDF)](total-variation-representation.pdf) · [LaTeX source](total-variation-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/total-variation-representation/citation.bib)

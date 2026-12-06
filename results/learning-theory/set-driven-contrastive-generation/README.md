@@ -12,7 +12,7 @@ The learner reconstructs a virtual history from the observed pairs. Each time a 
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](set-driven-contrastive-generation.pdf) · [LaTeX source](set-driven-contrastive-generation.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/set-driven-contrastive-generation/citation.bib)
+[Read the proof (PDF)](set-driven-contrastive-generation.pdf) · [LaTeX source](set-driven-contrastive-generation.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/set-driven-contrastive-generation/citation.bib)
 
 ## Lean formalization
 

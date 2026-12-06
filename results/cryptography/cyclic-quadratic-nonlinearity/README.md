@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](cyclic-quadratic-nonlinearity.pdf) · [LaTeX](cyclic-quadratic-nonlinearity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/cyclic-quadratic-nonlinearity/citation.bib)
+[Proof (PDF)](cyclic-quadratic-nonlinearity.pdf) · [LaTeX](cyclic-quadratic-nonlinearity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/cyclic-quadratic-nonlinearity/citation.bib)
 
 The proposed nonlinearity formula for u fails at every multiple of four from 24 onward. An explicit Walsh coefficient gives a gap of at least 16ℓ − 88 in dimension 4ℓ, and the maximum Walsh magnitude has exponential growth rate 3/4 on a base-two logarithmic scale per variable.
 

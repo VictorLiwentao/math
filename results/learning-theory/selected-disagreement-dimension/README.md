@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](selected-disagreement-dimension.pdf) · [LaTeX source](selected-disagreement-dimension.tex) · [Finite check](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/selected-disagreement-dimension/citation.bib)
+[Proof (PDF)](selected-disagreement-dimension.pdf) · [LaTeX source](selected-disagreement-dimension.tex) · [Finite check](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/selected-disagreement-dimension/citation.bib)
 
 A fixed regularizer PAC learns even though hypotheses it actually selects can shatter arbitrarily large sets of disagreements with one target.
 

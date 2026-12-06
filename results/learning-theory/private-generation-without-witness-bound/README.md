@@ -12,7 +12,7 @@ For a finite family, the proof changes the sampling distribution one language at
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](private-generation-without-witness-bound.pdf) · [LaTeX source](private-generation-without-witness-bound.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/private-generation-without-witness-bound/citation.bib)
+[Read the proof (PDF)](private-generation-without-witness-bound.pdf) · [LaTeX source](private-generation-without-witness-bound.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/private-generation-without-witness-bound/citation.bib)
 
 ## Lean formalization
 

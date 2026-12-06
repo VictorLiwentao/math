@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](lazy-beaver-runtime-spectrum.pdf) · [LaTeX source](lazy-beaver-runtime-spectrum.tex) · [Finite checks](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/lazy-beaver-runtime-spectrum/citation.bib)
+[Read the proof (PDF)](lazy-beaver-runtime-spectrum.pdf) · [LaTeX source](lazy-beaver-runtime-spectrum.tex) · [Finite checks](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/computability/lazy-beaver-runtime-spectrum/citation.bib)
 
 ## How many runtimes can the tables encode?
 

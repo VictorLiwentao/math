@@ -14,4 +14,4 @@ Original question by Rafael Frongillo and Ian A. Kash (2015), Conjecture 14. [Or
 
 ## Formal statement and proof
 
-Strict propriety, nowhere separability and failure of the invertibly linked ratio representation for the three-outcome forecast. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L88) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L178) · [Release and verification](../../../docs/research-release-5.md)
+Strict propriety, nowhere separability and failure of the invertibly linked ratio representation for the three-outcome forecast. [Reader statement](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L88) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/NonseparableForecast.lean#L178) · [Release and verification](../../../docs/research-release-5.md)

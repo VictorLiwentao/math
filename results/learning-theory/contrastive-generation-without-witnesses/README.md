@@ -14,7 +14,7 @@ Two fixed targets and a countable family of auxiliary targets share finite sets 
 
 The checker verifies the membership patterns, crossing partners and output branches on finite representatives of the construction. [Run the finite check](verify.py)
 
-[Read the proof (PDF)](contrastive-generation-without-witnesses.pdf) · [LaTeX source](contrastive-generation-without-witnesses.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/contrastive-generation-without-witnesses/citation.bib)
+[Read the proof (PDF)](contrastive-generation-without-witnesses.pdf) · [LaTeX source](contrastive-generation-without-witnesses.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/contrastive-generation-without-witnesses/citation.bib)
 
 ## Lean formalization
 

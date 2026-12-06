@@ -1,6 +1,6 @@
 # Rado selection and the Boolean prime ideal theorem in ZF
 
-**Wentao Li and GPT-6.2 Astra (OpenAI)**. [Paper (PDF)](rado-prime-ideal.pdf) · [LaTeX source](rado-prime-ideal.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/rado-prime-ideal/citation.bib)
+**Wentao Li and GPT-6.2 Astra (OpenAI)**. [Paper (PDF)](rado-prime-ideal.pdf) · [LaTeX source](rado-prime-ideal.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/rado-prime-ideal/citation.bib)
 
 Howard and Tachtsis asked whether Rado’s original selection lemma implies the Boolean prime ideal theorem in ordinary set theory without choice. Howard’s earlier separation used a model with atoms. The Boolean prime ideal theorem is equivalent to propositional compactness and to the ultrafilter lemma. [Howard (1984)](https://doi.org/10.1002/malq.19840300902) · [Howard and Tachtsis (2014), §1](https://doi.org/10.1007/s00153-014-0390-y)
 
@@ -12,4 +12,4 @@ In set theory with atoms, the proof identifies the extra hypothesis exactly. Tog
 
 ## Formal statement and proof
 
-The formal packages check the abstract material equivalence, its instantiation on mathlib pure sets, and the version with an orderability hypothesis for atoms. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L106) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/RadoZFSet.lean#L33) · [Release and verification](../../../docs/research-release-4.md)
+The formal packages check the abstract material equivalence, its instantiation on mathlib pure sets, and the version with an orderability hypothesis for atoms. [Reader statement](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L106) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/RadoZFSet.lean#L33) · [Release and verification](../../../docs/research-release-4.md)

@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](ideal-psm-prime-alphabets.pdf) · [LaTeX](ideal-psm-prime-alphabets.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/ideal-psm-prime-alphabets/citation.bib)
+[Proof (PDF)](ideal-psm-prime-alphabets.pdf) · [LaTeX](ideal-psm-prime-alphabets.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/ideal-psm-prime-alphabets/citation.bib)
 
 Gives the complete list and exact count of connected nondegenerate ideal PSM functions for every prime alphabet. The functions come from affine differences, point–hyperplane incidence in projective spaces, and one exceptional table on eleven symbols. For arbitrary finite alphabet size, a Latin square admits ideal PSM exactly when it is a relabelled group table.
 

@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](weightwise-corrector-order.pdf) · [LaTeX](weightwise-corrector-order.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/weightwise-corrector-order/citation.bib)
+[Proof (PDF)](weightwise-corrector-order.pdf) · [LaTeX](weightwise-corrector-order.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/weightwise-corrector-order/citation.bib)
 
 For any fixed positive excess, a set of dimensions of natural density one admits weightwise almost perfectly balanced functions whose corrector order exceeds the conjectured bound by exactly that amount.
 

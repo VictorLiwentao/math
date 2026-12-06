@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](finite-automata-generation-complexity.pdf) · [LaTeX source](finite-automata-generation-complexity.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/finite-automata-generation-complexity/citation.bib)
+[Proof (PDF)](finite-automata-generation-complexity.pdf) · [LaTeX source](finite-automata-generation-complexity.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/finite-automata-generation-complexity/citation.bib)
 
 For the full class of infinite binary languages recognized by at most $s$ states, the worst-case uniform sample complexity $T(s)$ satisfies $\log_2\log_2\log_2 T(s)=\Theta(s\log s)$.
 

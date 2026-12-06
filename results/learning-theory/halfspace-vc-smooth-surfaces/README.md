@@ -14,4 +14,4 @@ The statistical obstruction concerns uniform approximation of the full compariso
 
 ## Formal statement and proof
 
-Strict shattering for smooth perturbations of the hyperbolic plane and flat torus. Compact real-analytic finiteness is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L124) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicPlaneComparisons.lean#L1509) · [Release and verification](../../../docs/research-release-5.md)
+Strict shattering for smooth perturbations of the hyperbolic plane and flat torus. Compact real-analytic finiteness is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L124) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/HyperbolicPlaneComparisons.lean#L1509) · [Release and verification](../../../docs/research-release-5.md)

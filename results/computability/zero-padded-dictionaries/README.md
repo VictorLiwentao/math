@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](zero-padded-dictionaries.pdf) · [LaTeX](zero-padded-dictionaries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/zero-padded-dictionaries/citation.bib)
+[Proof (PDF)](zero-padded-dictionaries.pdf) · [LaTeX](zero-padded-dictionaries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/computability/zero-padded-dictionaries/citation.bib)
 
 A bounded-zero-run subdictionary criterion characterizes padded unavoidability. Recognition is decidable for regular dictionaries, Σ⁰₂-complete for primitive recursive indices and Σ⁰₃-complete for enumerable indices.
 

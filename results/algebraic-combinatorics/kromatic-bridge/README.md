@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](kromatic-bridge.pdf) · [LaTeX source](kromatic-bridge.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/kromatic-bridge/citation.bib)
+[Read the proof (PDF)](kromatic-bridge.pdf) · [LaTeX source](kromatic-bridge.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/kromatic-bridge/citation.bib)
 
 ## Original question
 

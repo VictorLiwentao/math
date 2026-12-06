@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](malicious-verifier-proximity.pdf) · [LaTeX](malicious-verifier-proximity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/malicious-verifier-proximity/citation.bib)
+[Proof (PDF)](malicious-verifier-proximity.pdf) · [LaTeX](malicious-verifier-proximity.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/malicious-verifier-proximity/citation.bib)
 
 In the polylogarithmic regime, honest-verifier statistical proofs of proximity admit statistical simulation against arbitrary verifier strategies. The transformation applies to the original graph expansion and bipartiteness promises and keeps verification polynomial in log input length, security parameter and inverse proximity.
 

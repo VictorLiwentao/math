@@ -12,4 +12,4 @@ Original question, Tom Leinster and Mark Meckes (2016), Section 5, Question (5),
 
 ## Formal statement and proof
 
-The normalized signed defect for the explicit adjacent boxes tends to −1/(96π²). [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L120) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/BoxMagnitudeCut.lean#L25) · [Release and verification](../../../docs/research-release-3.md)
+The normalized signed defect for the explicit adjacent boxes tends to −1/(96π²). [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L120) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/BoxMagnitudeCut.lean#L25) · [Release and verification](../../../docs/research-release-3.md)

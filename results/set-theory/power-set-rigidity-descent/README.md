@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](power-set-rigidity-descent.pdf) · [LaTeX](power-set-rigidity-descent.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/power-set-rigidity-descent/citation.bib)
+[Proof (PDF)](power-set-rigidity-descent.pdf) · [LaTeX](power-set-rigidity-descent.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/power-set-rigidity-descent/citation.bib)
 
 Relative to the consistency of ZF, an amorphous set can have a rigid power set while every binary relation on the underlying set has a nontrivial automorphism.
 

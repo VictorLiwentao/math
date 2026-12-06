@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](dense-presentations-frucht.pdf) · [LaTeX](dense-presentations-frucht.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/dense-presentations-frucht/citation.bib)
+[Proof (PDF)](dense-presentations-frucht.pdf) · [LaTeX](dense-presentations-frucht.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/dense-presentations-frucht/citation.bib)
 
 Frucht's theorem can fail in a permutation model even when the presenting group has no nonidentity internal permutation. The proposed converse holds for closed groups with finite supports.
 

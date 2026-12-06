@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](projective-shuffle-majority.pdf) · [LaTeX](projective-shuffle-majority.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/projective-shuffle-majority/citation.bib)
+[Proof (PDF)](projective-shuffle-majority.pdf) · [LaTeX](projective-shuffle-majority.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/projective-shuffle-majority/citation.bib)
 
 One uniform permutation from a 60-element group suffices. Turning over all six cards reveals exactly the majority bit. Over larger projective lines, the same construction realizes precisely the three-party predicates expressible as an XOR of pairwise terms, with one marked point per sender.
 

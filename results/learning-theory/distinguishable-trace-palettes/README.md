@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](distinguishable-trace-palettes.pdf) · [LaTeX](distinguishable-trace-palettes.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/distinguishable-trace-palettes/citation.bib)
+[Proof (PDF)](distinguishable-trace-palettes.pdf) · [LaTeX](distinguishable-trace-palettes.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/distinguishable-trace-palettes/citation.bib)
 
 The strong trace condition requires arbitrarily many colors as alphabet size grows, already for finite collections of languages containing only one-letter words.
 

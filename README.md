@@ -365,9 +365,9 @@ Scores are [significance estimates out of 100](docs/scores-and-sources.md). With
 
 To reproduce a result, follow its Lean declaration or run the Python script linked in its field. [Lean toolchain and instructions](lean/README.md#reproduce-the-checks) · [Run the Python checks or rebuild a PDF](docs/verification.md)
 
-**Citations.** Each manuscript has a joint BibTeX entry with a permanent link to the cited version. The source index credits the original proposer and dates the question. [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/citations.bib) · [Collection citation](CITATION.cff) · [Scores and sources](docs/scores-and-sources.md)
+**Citations.** Each manuscript has a joint BibTeX entry with a permanent link to the cited version. The source index credits the original proposer and dates the question. [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/citations.bib) · [Collection citation](CITATION.cff) · [Scores and sources](docs/scores-and-sources.md)
 
-**For search tools and AI agents.** The catalogue contains titles, summaries, original attributions and versioned manuscript links. [Raw JSON](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/catalogue.json) · [Agent guide](llms.txt)
+**For search tools and AI agents.** The catalogue contains titles, summaries, original attributions and versioned manuscript links. [Raw JSON](https://raw.githubusercontent.com/VictorLiwentao/math/main/catalogue.json) · [Agent guide](llms.txt)
 
 ## Expository notes
 
@@ -376,4 +376,4 @@ Two companion notes give alternative proofs of published results.
 - [Local regularizers and PAC learning](docs/expositions/affine-local-regularization/) gives an affine proof of Eric Hou’s separation. [Hou’s paper](https://arxiv.org/abs/2607.23449)
 - [Two countability principles for partial orders](docs/expositions/poset-countability/) gives direct proofs of two results of Eleftherios Tachtsis. [Tachtsis’s paper](https://doi.org/10.1007/s00605-023-01933-z)
 
-[Archive of the ten original note paths](https://github.com/VictorLiwentao/solved-problems/tree/f5bcb6167a737e6a70c1965b3635db963adc792c)
+[Archive of the ten original note paths](https://github.com/VictorLiwentao/math/tree/f5bcb6167a737e6a70c1965b3635db963adc792c)

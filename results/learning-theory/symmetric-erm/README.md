@@ -10,6 +10,6 @@ Two proper empirical risk minimizers on one label-symmetric class have realizabl
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](symmetric-erm.pdf) · [LaTeX source](symmetric-erm.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/symmetric-erm/citation.bib)
+[Proof (PDF)](symmetric-erm.pdf) · [LaTeX source](symmetric-erm.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/symmetric-erm/citation.bib)
 
 [Finite check](verify.py). Exhausts all realizable partial samples of a two-block example and checks the decoder.

@@ -12,4 +12,4 @@ The proof compares two ways to write a vector’s coordinates in positional nota
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](abelian-refinement-density.pdf) · [LaTeX source](abelian-refinement-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/abelian-refinement-density/citation.bib)
+[Read the proof (PDF)](abelian-refinement-density.pdf) · [LaTeX source](abelian-refinement-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/abelian-refinement-density/citation.bib)

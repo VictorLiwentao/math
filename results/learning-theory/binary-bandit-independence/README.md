@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](binary-bandit-independence.pdf) · [LaTeX](binary-bandit-independence.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/binary-bandit-independence/citation.bib)
+[Proof (PDF)](binary-bandit-independence.pdf) · [LaTeX](binary-bandit-independence.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/binary-bandit-independence/citation.bib)
 
 For an explicit class of binary rewards with open winning sets, learnability is equivalent over ZFC to the failure of the continuum hypothesis.
 

@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](hurwitz-root-asymptotics.pdf) · [LaTeX source](hurwitz-root-asymptotics.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/hurwitz-root-asymptotics/citation.bib)
+[Read the proof (PDF)](hurwitz-root-asymptotics.pdf) · [LaTeX source](hurwitz-root-asymptotics.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/hurwitz-root-asymptotics/citation.bib)
 
 ## Original question
 

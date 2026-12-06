@@ -12,4 +12,4 @@ Original question, Vida Zamanifarizhandi and Joni Virta (2024), Section 2, robus
 
 ## Formal statement and proof
 
-The universal escape infima for open and closed lenses, with the tie assumption on open lenses, and their sharpness. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L78) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/LensMedianBreakdown.lean#L98) · [Release and verification](../../../docs/research-release-5.md)
+The universal escape infima for open and closed lenses, with the tie assumption on open lenses, and their sharpness. [Reader statement](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L78) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/LensMedianBreakdown.lean#L98) · [Release and verification](../../../docs/research-release-5.md)

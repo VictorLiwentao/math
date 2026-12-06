@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](efficient-generation-context-free-pairs.pdf) · [LaTeX](efficient-generation-context-free-pairs.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/efficient-generation-context-free-pairs/citation.bib)
+[Proof (PDF)](efficient-generation-context-free-pairs.pdf) · [LaTeX](efficient-generation-context-free-pairs.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/efficient-generation-context-free-pairs/citation.bib)
 
 Even for two deterministic context-free languages with infinite intersection, deciding whether a polynomial-time generator has a finite uniform expected mistake bound is Σ⁰₂-complete. The deterministic zero-mistake question has the same degree.
 

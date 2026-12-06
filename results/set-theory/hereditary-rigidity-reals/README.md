@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](hereditary-rigidity-reals.pdf) · [LaTeX](hereditary-rigidity-reals.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/hereditary-rigidity-reals/citation.bib)
+[Proof (PDF)](hereditary-rigidity-reals.pdf) · [LaTeX](hereditary-rigidity-reals.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/hereditary-rigidity-reals/citation.bib)
 
 Consistently with ZF and dependent choice, every binary relation on the reals has a countable restriction with a shift automorphism. Hereditary rigidity can fail to pass from a set to its power set.
 

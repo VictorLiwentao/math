@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](conditional-disclosure-noise-bound.pdf) · [LaTeX](conditional-disclosure-noise-bound.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/conditional-disclosure-noise-bound/citation.bib)
+[Proof (PDF)](conditional-disclosure-noise-bound.pdf) · [LaTeX](conditional-disclosure-noise-bound.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/conditional-disclosure-noise-bound/citation.bib)
 
 The graph bound can strictly exceed the best possible linear noise rate. On the Li–Sun graph it gives 4/7, while every linear scheme has rate at most 14/25. An entropy argument relates noise to communication along every unqualified path and applies to nonlinear messages as well.
 

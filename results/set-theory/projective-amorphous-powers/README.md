@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](projective-amorphous-powers.pdf) · [LaTeX](projective-amorphous-powers.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/projective-amorphous-powers/citation.bib)
+[Proof (PDF)](projective-amorphous-powers.pdf) · [LaTeX](projective-amorphous-powers.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/projective-amorphous-powers/citation.bib)
 
 For an amorphous set, some positive finite power of its power set admits a noninjective self-surjection exactly when the set is of projective type. In that case every positive finite power does.
 
@@ -22,4 +22,4 @@ Encode one self-map by a countable language on the original set. If algebraic cl
 
 ## Formal statement and proof
 
-Lean covers the finite-support permutation interpretation and particular pure-membership lemmas. The general theorem in ZF is in the written argument. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L137) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ProjectivePermutation.lean#L14) · [Release and verification](../../../docs/research-release-3.md)
+Lean covers the finite-support permutation interpretation and particular pure-membership lemmas. The general theorem in ZF is in the written argument. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L137) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/ProjectivePermutation.lean#L14) · [Release and verification](../../../docs/research-release-3.md)

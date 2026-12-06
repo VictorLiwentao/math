@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](measurable-dilworth.pdf) · [LaTeX source](measurable-dilworth.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/measurable-dilworth/citation.bib)
+[Proof (PDF)](measurable-dilworth.pdf) · [LaTeX source](measurable-dilworth.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/measurable-dilworth/citation.bib)
 
 Bosek, Grytczuk and Lonc asked whether a measurable poset of width $k$ can be partitioned into $k$ measurable chains after deleting a null set. This draft gives a counterexample of width two in which every measurable chain has measure zero. It uses the definition of ordered probability space cited in the question. [Conjecture 3](https://arxiv.org/abs/2004.02162) · [Definition 1.3 of Hladký, Máthé, Patel and Pikhurko](https://doi.org/10.1090/S0002-9947-2015-06299-0)
 

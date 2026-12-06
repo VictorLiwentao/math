@@ -12,7 +12,7 @@ The learner adds the size of each candidate’s hole to its violation count. Whe
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](contrastive-progress-and-corruption.pdf) · [LaTeX source](contrastive-progress-and-corruption.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/contrastive-progress-and-corruption/citation.bib)
+[Read the proof (PDF)](contrastive-progress-and-corruption.pdf) · [LaTeX source](contrastive-progress-and-corruption.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/contrastive-progress-and-corruption/citation.bib)
 
 ## Lean formalization
 

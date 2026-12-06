@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](bouncer-tape-inclusion.pdf) · [LaTeX source](bouncer-tape-inclusion.tex) · [Checker](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/bouncer-tape-inclusion/citation.bib)
+[Read the proof (PDF)](bouncer-tape-inclusion.pdf) · [LaTeX source](bouncer-tape-inclusion.tex) · [Checker](verify.py) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/computability/bouncer-tape-inclusion/citation.bib)
 
 ## The question
 

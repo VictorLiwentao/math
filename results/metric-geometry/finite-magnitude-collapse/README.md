@@ -16,4 +16,4 @@ The [finite-star construction](../finite-sample-magnitude-discontinuity/) gives 
 
 ## Formal statement and proof
 
-One sequence of finite subsets retains the full ambient magnitude at every positive scale. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L39) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FiniteMagnitudeCollapse.lean#L906) · [Release and verification](../../../docs/research-release-4.md)
+One sequence of finite subsets retains the full ambient magnitude at every positive scale. [Reader statement](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L39) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FiniteMagnitudeCollapse.lean#L906) · [Release and verification](../../../docs/research-release-4.md)

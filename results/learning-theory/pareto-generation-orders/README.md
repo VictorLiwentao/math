@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](pareto-generation-orders.pdf) · [LaTeX](pareto-generation-orders.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/pareto-generation-orders/citation.bib)
+[Proof (PDF)](pareto-generation-orders.pdf) · [LaTeX](pareto-generation-orders.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/pareto-generation-orders/citation.bib)
 
 A well-order test characterizes exactly which countable collections attain Pareto-optimal generation times and recovers every attainable optimal profile in the unrestricted model.
 

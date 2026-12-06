@@ -14,7 +14,7 @@ The adversary reserves a quota in each block of target words and immediately rep
 
 The checker exhausts generator moves on a finite board and tests the quota invariant after each response. [Run the finite check](verify.py)
 
-[Read the proof (PDF)](singleton-core-density.pdf) · [LaTeX source](singleton-core-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/singleton-core-density/citation.bib)
+[Read the proof (PDF)](singleton-core-density.pdf) · [LaTeX source](singleton-core-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/singleton-core-density/citation.bib)
 
 ## Lean formalization
 

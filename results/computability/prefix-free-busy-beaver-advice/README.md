@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](prefix-free-busy-beaver-advice.pdf) · [LaTeX source](prefix-free-busy-beaver-advice.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/prefix-free-busy-beaver-advice/citation.bib)
+[Read the proof (PDF)](prefix-free-busy-beaver-advice.pdf) · [LaTeX source](prefix-free-busy-beaver-advice.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/computability/prefix-free-busy-beaver-advice/citation.bib)
 
 ## What one more program bit can tell us
 

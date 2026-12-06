@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](amorphous-sets-finite-partition-model.pdf) · [LaTeX source](amorphous-sets-finite-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/amorphous-sets-finite-partition-model/citation.bib)
+[Proof (PDF)](amorphous-sets-finite-partition-model.pdf) · [LaTeX source](amorphous-sets-finite-partition-model.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/amorphous-sets-finite-partition-model/citation.bib)
 
 At every rank in Bruce’s model, each infinite set splits into two infinite subsets. This rules out amorphous sets even though infinite Dedekind-finite sets exist there.
 

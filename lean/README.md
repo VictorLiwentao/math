@@ -29,13 +29,13 @@ High-scoring manuscripts awaiting a main proof include [The power loci of Lebesg
 
 ## Original 192-draft milestone
 
-Of the 192 drafts in the original catalogue, **174 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 18, 16 have partial proofs and 2 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/solved-problems/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
+Of the 192 drafts in the original catalogue, **174 have at least one main theorem proved in Lean**. Each manuscript counts once. Of the remaining 18, 16 have partial proofs and 2 have no indexed Lean proof. The table identifies the theorem and records any other claims still open. [Original catalogue](https://github.com/VictorLiwentao/math/blob/301b7647e4e374e625e11f78684c40e0e06595af/catalogue.json)
 
-The move from 160 to 170 added 39 checked declarations across 10 manuscripts in 10 comparison packages. [Changes since the 160-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/5e659e9421a56ad60327f5874ed33df76979af19...f61c35f359254c64a99e5873803f6efac19b7992)
+The move from 160 to 170 added 39 checked declarations across 10 manuscripts in 10 comparison packages. [Changes since the 160-draft milestone](https://github.com/VictorLiwentao/math/compare/5e659e9421a56ad60327f5874ed33df76979af19...f61c35f359254c64a99e5873803f6efac19b7992)
 
-The move from 140 to 160 added 66 checked declarations across 20 manuscripts in 21 comparison packages. [Changes since the 140-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/c03fcadcca61333354234c7594943322e96beacd...d004a6305d2e4df18ef93455dbd3f61251abae12)
+The move from 140 to 160 added 66 checked declarations across 20 manuscripts in 21 comparison packages. [Changes since the 140-draft milestone](https://github.com/VictorLiwentao/math/compare/c03fcadcca61333354234c7594943322e96beacd...d004a6305d2e4df18ef93455dbd3f61251abae12)
 
-The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [Changes since the 120-draft milestone](https://github.com/VictorLiwentao/solved-problems/compare/b36ab3a69bb88e721de71f9d47f6573bf3095622...91ed08e332fa73df560e986baa61a99b1fc6df6e)
+The move from 120 to 140 added 68 checked declarations across 20 manuscripts. [Changes since the 120-draft milestone](https://github.com/VictorLiwentao/math/compare/b36ab3a69bb88e721de71f9d47f6573bf3095622...91ed08e332fa73df560e986baa61a99b1fc6df6e)
 
 ## Checked declarations
 

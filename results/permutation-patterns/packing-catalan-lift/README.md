@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](packing-catalan-lift.pdf) · [LaTeX source](packing-catalan-lift.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/packing-catalan-lift/citation.bib)
+[Read the proof (PDF)](packing-catalan-lift.pdf) · [LaTeX source](packing-catalan-lift.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/permutation-patterns/packing-catalan-lift/citation.bib)
 
 ## Original question
 

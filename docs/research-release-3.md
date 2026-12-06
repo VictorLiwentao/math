@@ -31,7 +31,7 @@ The reader statements define the probabilities, variational quantities, and grou
 
 ## Verification record
 
-The 25 comparator packages contain 69 target entries covering 68 distinct declarations. The one repeated declaration computes the half-line energy for the common-face term. Each package has its own three-kernel transcript. The verification record also gives the ten PDF hashes, the axioms of each reader derivation, and the exact proof and paper revisions. [Verification record](research-release-3/verification.json) · [Raw transcripts](research-release-3/transcripts/) · [Hosted run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47240920715)
+The 25 comparator packages contain 69 target entries covering 68 distinct declarations. The one repeated declaration computes the half-line energy for the common-face term. Each package has its own three-kernel transcript. The verification record also gives the ten PDF hashes, the axioms of each reader derivation, and the exact proof and paper revisions. [Verification record](research-release-3/verification.json) · [Raw transcripts](research-release-3/transcripts/) · [Hosted run](https://github.com/VictorLiwentao/math/actions/runs/47240920715)
 
 ## Reproduce the release
 

@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](amorphous-binary-symmetries.pdf) · [LaTeX](amorphous-binary-symmetries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/amorphous-binary-symmetries/citation.bib)
+[Proof (PDF)](amorphous-binary-symmetries.pdf) · [LaTeX](amorphous-binary-symmetries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/amorphous-binary-symmetries/citation.bib)
 
 Every finite list of binary relations on an amorphous set has a common nonidentity involution of finite support, even after naming any finite set of points. Both rigidity principles in Problem 3 exclude amorphous sets.
 

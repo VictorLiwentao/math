@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](multibracketed-lie-characters.pdf) · [LaTeX source](multibracketed-lie-characters.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/multibracketed-lie-characters/citation.bib)
+[Read the proof (PDF)](multibracketed-lie-characters.pdf) · [LaTeX source](multibracketed-lie-characters.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/multibracketed-lie-characters/citation.bib)
 
 ## Original question
 

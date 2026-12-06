@@ -12,4 +12,4 @@ The upper bound chooses a slower-growing search horizon in the published private
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](shrinking-privacy-identification.pdf) · [LaTeX source](shrinking-privacy-identification.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/shrinking-privacy-identification/citation.bib)
+[Read the proof (PDF)](shrinking-privacy-identification.pdf) · [LaTeX source](shrinking-privacy-identification.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/shrinking-privacy-identification/citation.bib)

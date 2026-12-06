@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](bounded-displacement-identification.pdf) · [LaTeX source](bounded-displacement-identification.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/bounded-displacement-identification/citation.bib)
+[Proof (PDF)](bounded-displacement-identification.pdf) · [LaTeX source](bounded-displacement-identification.tex) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/bounded-displacement-identification/citation.bib)
 
 Finite witnesses characterize exactly which countable language families can be identified from full, noiseless enumerations of bounded displacement.
 

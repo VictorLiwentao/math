@@ -10,4 +10,4 @@ The halting oracle suffices to return completed robust tell-tales and can be nec
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](effective-contrastive-witnesses.pdf) · [LaTeX source](effective-contrastive-witnesses.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/effective-contrastive-witnesses/citation.bib)
+[Proof (PDF)](effective-contrastive-witnesses.pdf) · [LaTeX source](effective-contrastive-witnesses.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/effective-contrastive-witnesses/citation.bib)

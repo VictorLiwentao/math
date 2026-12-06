@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](universal-planar-spectrum.pdf) · [LaTeX source](universal-planar-spectrum.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/universal-planar-spectrum/citation.bib)
+[Proof (PDF)](universal-planar-spectrum.pdf) · [LaTeX source](universal-planar-spectrum.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/finite-model-theory/universal-planar-spectrum/citation.bib)
 
 The *spectrum* of a sentence is the set of positive integers that occur as the sizes of its finite models. In Open Question 19, Durand, Jones, Makowsky and More ask whether one spectrum can represent every other spectrum and suggest first-order reductions for the finite-set version. [Original question, p. 531](https://doi.org/10.2178/bsl.1804020)
 

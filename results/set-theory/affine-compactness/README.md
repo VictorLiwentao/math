@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](affine-compactness.pdf) · [LaTeX source](affine-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/affine-compactness/citation.bib)
+[Proof (PDF)](affine-compactness.pdf) · [LaTeX source](affine-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/affine-compactness/citation.bib)
 
 If every finite part of a system of parity equations has a solution, must the whole system have one? ZFC says yes. It gives the same answer for 2-SAT. Over ZF, which omits the axiom of choice, each global assertion is a choice principle of its own. Li and coauthors showed that 2-SAT compactness does not imply parity compactness. They left the reverse implication open immediately after Theorem 5. [Original question and Boolean classification](https://arxiv.org/pdf/2609.33873)
 
@@ -26,4 +26,4 @@ The source search covered the 2017 compactness paper, the CSP dichotomy paper, T
 
 ## Formal statement and proof
 
-The formal positive theorem constructs the invariant charge and yields an affine solution under homogeneous Ramsey-expansion hypotheses. A separate theorem gives the finite-support obstruction for 2-SAT. Transfer to pure ZF is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L96) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/AffineCompactPositive.lean#L45) · [Release and verification](../../../docs/research-release-5.md)
+The formal positive theorem constructs the invariant charge and yields an affine solution under homogeneous Ramsey-expansion hypotheses. A separate theorem gives the finite-support obstruction for 2-SAT. Transfer to pure ZF is in the manuscript. [Reader statement](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L96) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/AffineCompactPositive.lean#L45) · [Release and verification](../../../docs/research-release-5.md)

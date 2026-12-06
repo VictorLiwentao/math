@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](adjacent-jump-limit.pdf) · [LaTeX source](adjacent-jump-limit.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/permutation-patterns/adjacent-jump-limit/citation.bib)
+[Read the proof (PDF)](adjacent-jump-limit.pdf) · [LaTeX source](adjacent-jump-limit.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/permutation-patterns/adjacent-jump-limit/citation.bib)
 
 ## The two questions
 

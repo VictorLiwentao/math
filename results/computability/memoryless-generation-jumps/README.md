@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](memoryless-generation-jumps.pdf) · [LaTeX](memoryless-generation-jumps.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/computability/memoryless-generation-jumps/citation.bib)
+[Proof (PDF)](memoryless-generation-jumps.pdf) · [LaTeX](memoryless-generation-jumps.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/computability/memoryless-generation-jumps/citation.bib)
 
 When examples may repeat arbitrarily, the exact universal oracle for memoryless set-valued generation is the first Turing jump for decidable presentations and the second for enumerable ones. The thresholds hold for every fixed sliding window.
 

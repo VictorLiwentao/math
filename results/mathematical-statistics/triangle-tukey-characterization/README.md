@@ -14,4 +14,4 @@ Original question by Stanislav Nagy (2019), Problem 1, the uniform-triangle ques
 
 ## Formal statement and proof
 
-Any competing probability law with the same depths on the plane equals the uniform law. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L52) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/TriangleDepthIdentification.lean#L1219) · [Release and verification](../../../docs/research-release-3.md)
+Any competing probability law with the same depths on the plane equals the uniform law. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L52) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/TriangleDepthIdentification.lean#L1219) · [Release and verification](../../../docs/research-release-3.md)

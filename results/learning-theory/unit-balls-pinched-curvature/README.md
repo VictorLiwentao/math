@@ -14,4 +14,4 @@ Original question, Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev a
 
 ## Formal statement and proof
 
-One near-flat metric realizes every labeling on arbitrarily large samples at radius one. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L80) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/PinchedFlatTorus.lean#L651) · [Release and verification](../../../docs/research-release-3.md)
+One near-flat metric realizes every labeling on arbitrarily large samples at radius one. [Reader statement](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/Statements/ThirdResearchRelease.lean#L80) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/705afb29fab6528c308c268bf0d1c646026b00f3/lean/SolvedProblems/PinchedFlatTorus.lean#L651) · [Release and verification](../../../docs/research-release-3.md)

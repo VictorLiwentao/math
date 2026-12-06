@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](ordered-choice-dilworth.pdf) · [LaTeX source](ordered-choice-dilworth.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/ordered-choice-dilworth/citation.bib)
+[Proof (PDF)](ordered-choice-dilworth.pdf) · [LaTeX source](ordered-choice-dilworth.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/ordered-choice-dilworth/citation.bib)
 
 Two published questions ask what follows from choice for families indexed by a linearly ordered set in set theory with atoms. This draft proves Dilworth’s theorem from that assumption and gives a model where the Erdős–Dushnik–Miller principle fails even with dependent choice. [Dilworth question, §6.5](https://dml.cz/handle/10338.dmlcz/151857) · [Partition question, §6.4](https://doi.org/10.4064/ba221221-6-6)
 

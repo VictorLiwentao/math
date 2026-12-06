@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](emx-without-monotone-compression.pdf) · [LaTeX](emx-without-monotone-compression.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/emx-without-monotone-compression/citation.bib)
+[Proof (PDF)](emx-without-monotone-compression.pdf) · [LaTeX](emx-without-monotone-compression.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/emx-without-monotone-compression/citation.bib)
 
 A countable family of finite sets is properly EMX-learnable, yet compressing samples of length up to m takes asymptotically log₂ m sample entries.
 

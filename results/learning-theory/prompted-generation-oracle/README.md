@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](prompted-generation-oracle.pdf) · [LaTeX source](prompted-generation-oracle.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/prompted-generation-oracle/citation.bib)
+[Proof (PDF)](prompted-generation-oracle.pdf) · [LaTeX source](prompted-generation-oracle.tex) · [Finite checks](verify.py) · [Research catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/prompted-generation-oracle/citation.bib)
 
 ## Can a learner eventually complete every valid prompt?
 

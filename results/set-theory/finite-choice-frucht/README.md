@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](finite-choice-frucht.pdf) · [LaTeX](finite-choice-frucht.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/finite-choice-frucht/citation.bib)
+[Proof (PDF)](finite-choice-frucht.pdf) · [LaTeX](finite-choice-frucht.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/finite-choice-frucht/citation.bib)
 
 Choice for families of nonempty finite sets suffices to realize every group as the automorphism group of a simple graph in ZFA. All five implications in Pinsky’s list follow.
 
@@ -22,4 +22,4 @@ Choose one member of each finite family of subsets of the label set. A moving au
 
 ## Formal statement and proof
 
-A finite-subset selector gives a simple graph with any prescribed automorphism group. Companion targets connect four further hypotheses to the construction. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L137) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/FiniteFruchtPrinciples.lean#L93) · [Release and verification](../../../docs/research-release-5.md)
+A finite-subset selector gives a simple graph with any prescribed automorphism group. Companion targets connect four further hypotheses to the construction. [Reader statement](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/Statements/FifthResearchRelease.lean#L137) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/19f955060147325a5f259a3d7db0c3d39b9da313/lean/SolvedProblems/FiniteFruchtPrinciples.lean#L93) · [Release and verification](../../../docs/research-release-5.md)

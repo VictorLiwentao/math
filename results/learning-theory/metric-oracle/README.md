@@ -10,4 +10,4 @@ On the real line, adaptive membership and finite-sample ERM value queries can fa
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](metric-oracle.pdf) · [LaTeX source](metric-oracle.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/metric-oracle/citation.bib)
+[Proof (PDF)](metric-oracle.pdf) · [LaTeX source](metric-oracle.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/metric-oracle/citation.bib)

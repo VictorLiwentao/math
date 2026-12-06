@@ -7,8 +7,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "https://github.com/VictorLiwentao/solved-problems"
-RAW = "https://raw.githubusercontent.com/VictorLiwentao/solved-problems"
+REPO = "https://github.com/VictorLiwentao/math"
+RAW = "https://raw.githubusercontent.com/VictorLiwentao/math"
 DRAFT_LINK = re.compile(r"\]\(((?:\.\./results/[\w-]+/)?[\w-]+/)(?:README\.md)?\)")
 WEB_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 LEGACY_FIELD_ANCHORS = {

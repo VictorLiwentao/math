@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](type-d-interlacing.pdf) · [LaTeX source](type-d-interlacing.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/type-d-interlacing/citation.bib)
+[Read the proof (PDF)](type-d-interlacing.pdf) · [LaTeX source](type-d-interlacing.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/type-d-interlacing/citation.bib)
 
 ## Original question
 

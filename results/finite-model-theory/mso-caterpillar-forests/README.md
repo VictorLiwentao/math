@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](mso-caterpillar-forests.pdf) · [LaTeX](mso-caterpillar-forests.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/finite-model-theory/mso-caterpillar-forests/citation.bib)
+[Proof (PDF)](mso-caterpillar-forests.pdf) · [LaTeX](mso-caterpillar-forests.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/finite-model-theory/mso-caterpillar-forests/citation.bib)
 
 Every monadic second-order sentence has a limiting probability in a uniform labelled forest of caterpillars. A component-count criterion extends the result to smooth definable forest classes within bounded distance of paths.
 

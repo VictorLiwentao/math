@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](rational-dyck-run-return.pdf) · [LaTeX source](rational-dyck-run-return.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/lattice-paths/rational-dyck-run-return/citation.bib)
+[Read the proof (PDF)](rational-dyck-run-return.pdf) · [LaTeX source](rational-dyck-run-return.tex) · [Result catalogue](../../../README.md) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/lattice-paths/rational-dyck-run-return/citation.bib)
 
 ## Original question
 

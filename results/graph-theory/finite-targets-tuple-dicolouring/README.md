@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](finite-targets-tuple-dicolouring.pdf) · [LaTeX](finite-targets-tuple-dicolouring.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/finite-targets-tuple-dicolouring/citation.bib)
+[Proof (PDF)](finite-targets-tuple-dicolouring.pdf) · [LaTeX](finite-targets-tuple-dicolouring.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/finite-targets-tuple-dicolouring/citation.bib)
 
 For k-tuple n-dicolouring a finite circular-homomorphism target exists exactly for k in {1, 2, n−1, n}. A finite acyclic-homomorphism target exists exactly for k in {1, n}.
 

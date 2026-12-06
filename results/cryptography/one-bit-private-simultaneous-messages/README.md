@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](one-bit-private-simultaneous-messages.pdf) · [LaTeX](one-bit-private-simultaneous-messages.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/cryptography/one-bit-private-simultaneous-messages/citation.bib)
+[Proof (PDF)](one-bit-private-simultaneous-messages.pdf) · [LaTeX](one-bit-private-simultaneous-messages.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/cryptography/one-bit-private-simultaneous-messages/citation.bib)
 
 A Boolean output admits exact, perfectly private simultaneous messages with a one-bit evaluator precisely when fixing one designated party’s input makes every slice an XOR of single-party functions. For three or more single-bit senders, the only symmetric examples are parity, its complement and the two constants.
 

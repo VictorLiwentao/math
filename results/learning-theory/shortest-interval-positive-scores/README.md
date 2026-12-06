@@ -14,4 +14,4 @@ Original question by Jonas Brehmer and Tilmann Gneiting (2020), question after T
 
 ## Formal statement and proof
 
-The theorem fixes the covered mass, permits arbitrary report dependence of the loss, and requires finite expected scores. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L103) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FiniteGaussianIntervalScores.lean#L2039) · [Release and reproduction instructions](../../../docs/research-release-2.md)
+The theorem fixes the covered mass, permits arbitrary report dependence of the loss, and requires finite expected scores. [Read the statement](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L103) · [Open the proof](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FiniteGaussianIntervalScores.lean#L2039) · [Release and reproduction instructions](../../../docs/research-release-2.md)

@@ -14,4 +14,4 @@ The [companion construction](../finite-magnitude-collapse/) addresses the same f
 
 ## Formal statement and proof
 
-The finite stars have limiting magnitude 3/2 at scale one, while their Hausdorff limit has magnitude one. [Reader statement](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L34) · [Proof in Lean](https://github.com/VictorLiwentao/solved-problems/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FiniteSampleMagnitude.lean#L132) · [Release and verification](../../../docs/research-release-4.md)
+The finite stars have limiting magnitude 3/2 at scale one, while their Hausdorff limit has magnitude one. [Reader statement](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/Statements/FourthResearchRelease.lean#L34) · [Proof in Lean](https://github.com/VictorLiwentao/math/blob/be710db8d819f8795f16094f92f5bd3e6c07eddc/lean/SolvedProblems/FiniteSampleMagnitude.lean#L132) · [Release and verification](../../../docs/research-release-4.md)

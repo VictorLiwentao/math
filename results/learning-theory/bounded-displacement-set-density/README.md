@@ -12,7 +12,7 @@ A smaller candidate can mimic the target while it can fill every rank deadline. 
 
 **Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
 
-[Read the proof (PDF)](bounded-displacement-set-density.pdf) · [LaTeX source](bounded-displacement-set-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/bounded-displacement-set-density/citation.bib)
+[Read the proof (PDF)](bounded-displacement-set-density.pdf) · [LaTeX source](bounded-displacement-set-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/bounded-displacement-set-density/citation.bib)
 
 ## Lean formalization
 

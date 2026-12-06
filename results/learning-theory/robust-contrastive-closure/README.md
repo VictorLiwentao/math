@@ -14,7 +14,7 @@ At a prefix, the possible targets come from deleting up to the corruption budget
 
 The checker compares edge deletion with direct violation counts and tests all length-five streams of representative pairs. [Run the finite check](verify.py)
 
-[Read the proof (PDF)](robust-contrastive-closure.pdf) · [LaTeX source](robust-contrastive-closure.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/robust-contrastive-closure/citation.bib)
+[Read the proof (PDF)](robust-contrastive-closure.pdf) · [LaTeX source](robust-contrastive-closure.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/robust-contrastive-closure/citation.bib)
 
 ## Lean formalization
 

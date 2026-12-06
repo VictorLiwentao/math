@@ -12,4 +12,4 @@ Original question, André Nies (2019), slide 34, repeated as Shanghai Problem 17
 
 ## Formal statement and proof
 
-A sentence is fixed for each level. The computable example concerns the theory of the full inverse-limit group. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondReleaseTowers.lean#L66) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProfiniteProjectiveCompleteness.lean#L21) · [Release and reproduction instructions](../../../docs/research-release-2.md)
+A sentence is fixed for each level. The computable example concerns the theory of the full inverse-limit group. [Read the statement](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondReleaseTowers.lean#L66) · [Open the proof](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/ProfiniteProjectiveCompleteness.lean#L21) · [Release and reproduction instructions](../../../docs/research-release-2.md)

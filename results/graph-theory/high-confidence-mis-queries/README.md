@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](high-confidence-mis-queries.pdf) · [LaTeX](high-confidence-mis-queries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/high-confidence-mis-queries/citation.bib)
+[Proof (PDF)](high-confidence-mis-queries.pdf) · [LaTeX](high-confidence-mis-queries.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/high-confidence-mis-queries/citation.bib)
 
 For inverse-polynomial failure the optimal nonadaptive query count is Θ(min{n², Δ² log n}) across all maximum degrees, ruling out the proposed improved bound.
 

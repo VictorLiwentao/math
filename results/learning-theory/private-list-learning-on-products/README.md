@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](private-list-learning-on-products.pdf) · [LaTeX source](private-list-learning-on-products.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/private-list-learning-on-products/citation.bib)
+[Proof (PDF)](private-list-learning-on-products.pdf) · [LaTeX source](private-list-learning-on-products.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/private-list-learning-on-products/citation.bib)
 
 A list learner can name several labels and succeeds if the true one is among them. Hanneke, Moran, Schefler and Tsubari asked whether two necessary conditions together suffice for differentially private list learning. Their list Littlestone dimension measures the depth of a realizable mistake tree. Their monotone dimension measures how many ordered points can realize every monotone assignment of the chosen labels. [COLT 2025 open question](https://proceedings.mlr.press/v291/hanneke25d.html)
 

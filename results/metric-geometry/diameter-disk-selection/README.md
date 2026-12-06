@@ -14,4 +14,4 @@ Original question by Stanislav Nagy (2025), Problem 29, the first selection ques
 
 ## Formal statement and proof
 
-The exact maximum is 1/2 minus 1/194400000, and the origin is its unique maximizer. [Read the statement](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L88) · [Open the proof](https://github.com/VictorLiwentao/solved-problems/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FifthHarmonicDiskSelection.lean#L42) · [Release and reproduction instructions](../../../docs/research-release-2.md)
+The exact maximum is 1/2 minus 1/194400000, and the origin is its unique maximizer. [Read the statement](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/Statements/SecondResearchRelease.lean#L88) · [Open the proof](https://github.com/VictorLiwentao/math/blob/42dd13126a7a7ee455872f2c5c06ff40443ffad0/lean/SolvedProblems/FifthHarmonicDiskSelection.lean#L42) · [Release and reproduction instructions](../../../docs/research-release-2.md)

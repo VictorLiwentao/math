@@ -29,7 +29,7 @@ Two distinctions affect how these results should be cited. The Banach-space manu
 
 ## Verification record
 
-The record gives the source revision, the SHA-256 of each PDF, the exact theorem names, and the axioms Lean reports for each one. For example, the equivalence-relation lemma in the hypergraph diagonal argument uses no axioms. The theorem giving its classes continuum cardinality uses the three listed above. The raw transcripts preserve that distinction. [Machine-readable record](research-release-2/verification.json) · [Raw transcripts](research-release-2/transcripts/) · [GitHub Actions run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47235451307)
+The record gives the source revision, the SHA-256 of each PDF, the exact theorem names, and the axioms Lean reports for each one. For example, the equivalence-relation lemma in the hypergraph diagonal argument uses no axioms. The theorem giving its classes continuum cardinality uses the three listed above. The raw transcripts preserve that distinction. [Machine-readable record](research-release-2/verification.json) · [Raw transcripts](research-release-2/transcripts/) · [GitHub Actions run](https://github.com/VictorLiwentao/math/actions/runs/47235451307)
 
 ## Reproduce the release
 

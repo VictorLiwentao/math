@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](domination-cobipartite-obstructions.pdf) · [LaTeX](domination-cobipartite-obstructions.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/graph-theory/domination-cobipartite-obstructions/citation.bib)
+[Proof (PDF)](domination-cobipartite-obstructions.pdf) · [LaTeX](domination-cobipartite-obstructions.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/graph-theory/domination-cobipartite-obstructions/citation.bib)
 
 Forbidding any fixed induced co-bipartite graph gives an incremental-polynomial algorithm for minimal domination in incomparability graphs. Under ETH this exactly characterizes the tractable hereditary subclasses.
 

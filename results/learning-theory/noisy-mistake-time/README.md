@@ -10,6 +10,6 @@ One generator retains the finite-class noisy mistake bound at every horizon and 
 
 **Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
 
-[Proof (PDF)](noisy-mistake-time.pdf) · [LaTeX source](noisy-mistake-time.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/learning-theory/noisy-mistake-time/citation.bib)
+[Proof (PDF)](noisy-mistake-time.pdf) · [LaTeX source](noisy-mistake-time.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/noisy-mistake-time/citation.bib)
 
 [Finite check](verify.py). Exercises the post-switch capacity invariant and per-language debit bounds.

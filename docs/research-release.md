@@ -16,7 +16,7 @@ These are the five highest-scoring manuscripts in the catalogue. Each paper give
 
 ## What the kernels checked
 
-GitHub Actions runs the PDF builds and the proof checks on a fresh runner when a release source, proof, or toolchain changes. The first run is public. [Workflow](../.github/workflows/research-release.yml) · [Run for this edition](https://github.com/VictorLiwentao/solved-problems/actions/runs/47230379572)
+GitHub Actions runs the PDF builds and the proof checks on a fresh runner when a release source, proof, or toolchain changes. The first run is public. [Workflow](../.github/workflows/research-release.yml) · [Run for this edition](https://github.com/VictorLiwentao/math/actions/runs/47230379572)
 
 The short statement file imports mathlib alone. It defines the five propositions directly, including the signed-weight supremum for magnitude, the halfplane infimum for depth, and the excess-mass integrals for majorization. A separate module derives each proposition from the research proofs. The original comparator references are more extensive and contain proofs themselves. The short statements give readers a second way to inspect what was proved. [Statements](../lean/Statements/DecemberRelease.lean) · [Derivations](../lean/SolvedProblems/DecemberRelease.lean)
 
@@ -40,4 +40,4 @@ python3 scripts/reproduce_release.py --lean-only --fetch-cache
 python3 scripts/reproduce_release.py --lean-only madiman-magnitude-brunn-minkowski
 ```
 
-The broader archive correction covers 78 additional PDFs that previously described Lean verification as pending. Of these, 58 link to a proof of a main theorem and 20 link to a supporting result. Their existing mathematical arguments and verification records supplied the scope labels. All 83 revised PDFs reproduced byte for byte in a second build. [Catalogue](../results/README.md) · [PDF and paper revision](https://github.com/VictorLiwentao/solved-problems/tree/38e269dce998f5ad823d7d9b7c2102be4096a236/results)
+The broader archive correction covers 78 additional PDFs that previously described Lean verification as pending. Of these, 58 link to a proof of a main theorem and 20 link to a supporting result. Their existing mathematical arguments and verification records supplied the scope labels. All 83 revised PDFs reproduced byte for byte in a second build. [Catalogue](../results/README.md) · [PDF and paper revision](https://github.com/VictorLiwentao/math/tree/38e269dce998f5ad823d7d9b7c2102be4096a236/results)

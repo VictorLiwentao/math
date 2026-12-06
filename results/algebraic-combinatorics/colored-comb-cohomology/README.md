@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Read the proof (PDF)](colored-comb-cohomology.pdf) · [LaTeX source](colored-comb-cohomology.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/algebraic-combinatorics/colored-comb-cohomology/citation.bib)
+[Read the proof (PDF)](colored-comb-cohomology.pdf) · [LaTeX source](colored-comb-cohomology.tex) · [Verification script](verify.py) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/algebraic-combinatorics/colored-comb-cohomology/citation.bib)
 
 ## Original question
 

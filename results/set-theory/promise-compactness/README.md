@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI)
 
-[Proof (PDF)](promise-compactness.pdf) · [LaTeX source](promise-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/solved-problems/main/results/set-theory/promise-compactness/citation.bib)
+[Proof (PDF)](promise-compactness.pdf) · [LaTeX source](promise-compactness.tex) · [Finite verification](verify.py) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/set-theory/promise-compactness/citation.bib)
 
 A promise compactness principle asks for a global solution under a weaker rule when every finite part can satisfy a stronger rule. Bodor posed three questions about how much choice these principles need. The draft gives two constructions. [Questions 6.3, 6.5 and 6.6](https://arxiv.org/abs/2604.08365)
 

@@ -30,7 +30,7 @@ Ten manuscripts, ranked by their existing catalogue scores with ties ordered alp
 
 ## Verification record
 
-All 19 jobs passed at the [tested revision](https://github.com/VictorLiwentao/solved-problems/commit/e2477cf13fe8e77650b82327022920974f651721). The clean build reproduced the ten committed PDFs byte for byte. Twelve comparator packages covering 36 distinct declarations passed Lean’s default kernel, nanoda and con-ron. The ten reader derivations also passed their axiom audit. The record gives the SHA-256 of each PDF, each formal configuration, and each transcript. [Hosted run](https://github.com/VictorLiwentao/solved-problems/actions/runs/47263487534) · [Verification record](research-release-4/verification.json) · [Raw transcripts](research-release-4/transcripts/)
+All 19 jobs passed at the [tested revision](https://github.com/VictorLiwentao/math/commit/e2477cf13fe8e77650b82327022920974f651721). The clean build reproduced the ten committed PDFs byte for byte. Twelve comparator packages covering 36 distinct declarations passed Lean’s default kernel, nanoda and con-ron. The ten reader derivations also passed their axiom audit. The record gives the SHA-256 of each PDF, each formal configuration, and each transcript. [Hosted run](https://github.com/VictorLiwentao/math/actions/runs/47263487534) · [Verification record](research-release-4/verification.json) · [Raw transcripts](research-release-4/transcripts/)
 
 ## Reproduce the release
 
