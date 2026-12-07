@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
-\usepackage{lmodern,xcolor,fancyhdr}
+\usepackage[a4paper,hmargin=24mm,top=22mm,bottom=22mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,fancyhdr,tikz}
 \definecolor{inklink}{HTML}{154972}
 \usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Halfspace depth does not characterize distributions with finite moments of any prescribed order},pdfdisplaydoctitle=true}
@@ -34,7 +34,28 @@ retains only the smallest mass among halfplanes through $x$. This loss of inform
 gives room to change the law. Start with a density whose greatest depth is strictly below
 $1/2$. Halfplanes near a median cut carry nearly half the mass, on either side, so none
 can determine the depth of a point on its boundary. A small change confined to those
-cuts is invisible to the entire depth function.
+cuts is invisible to the entire depth function. Figure~\ref{fig:triangle} shows the gap for the law from which we construct the smooth example.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.65cm,y=2.65cm,font=\small]
+\begin{scope}
+\fill[inklink!19] (0,0)--(1,0)--(.5,.5)--cycle;
+\draw[black!75] (0,0)--(1,0)--(0,1)--cycle;
+\draw[inklink,thick] (0,0)--(.52,.52);
+\fill (1/3,1/3) circle[radius=1.5pt];
+\node[anchor=north] at (.49,-.06) {Median cut: mass $1/2$};
+\end{scope}
+\begin{scope}[xshift=4.4cm]
+\fill[inklink!19] (0,0)--(2/3,0)--(0,2/3)--cycle;
+\draw[black!75] (0,0)--(1,0)--(0,1)--cycle;
+\draw[inklink,thick] (2/3,0)--(0,2/3);
+\fill (1/3,1/3) circle[radius=1.5pt];
+\node[anchor=north] at (.49,-.06) {Vertex cut: mass $4/9$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two cuts through the centroid of the uniform right triangle. Reflection across the median exchanges the two halves. The vertex cut encloses a similar triangle with side ratio $2/3$. Thus the median cannot give the infimum at this point.}\label{fig:triangle}
+\end{figure}
 
 The difficulty is to realize such a change by a single density on the plane: halfplane
 masses in different directions cannot be assigned independently. Lemma~\ref{lem:local}
@@ -52,7 +73,7 @@ For each \(x\), the halfplane mass through \(x\) is continuous in its unit norma
 \end{proof}
 
 \paragraph{An inactive family of halfplanes.}
-First construct a smooth baseline with $\sup D_f<1/2$ and a polynomial lower tail. Start with the uniform law on the triangle with vertices $(0,0),(1,0),(0,1)$. Its maximum depth is at most $4/9$: outside the triangle the depth is zero; inside, the largest barycentric coordinate $\lambda_i$ is at least $1/3$, and the halfplane through the point parallel to the opposite edge and containing vertex $i$ has mass $(1-\lambda_i)^2\le4/9$. Convolve the density with a smooth compactly supported approximate identity and mix in a small positive multiple of the normalized density $(1+|x|^2)^{-s_0/2}$ with $s_0>k+2$. The resulting $f$ can be made arbitrarily close to the triangle law in total variation, which uniformly bounds differences of depths. For any two laws the depth functions differ pointwise by at most their total variation distance: each defining halfplane probability differs by at most that distance, and taking an infimum preserves this bound. Choose the smoothing and mixing so the distance is less than \(1/36\). Then \(M\le4/9+1/36=17/36<1/2\), while $f(x)\ge c(1+|x|)^{-s_0}$.
+First construct a smooth baseline with $\sup D_f<1/2$ and a polynomial lower tail. Start with the uniform law on the triangle with vertices $(0,0),(1,0),(0,1)$. Its maximum depth is at most $4/9$: outside the triangle the depth is zero; inside, the largest barycentric coordinate $\lambda_i$ is at least $1/3$, and the halfplane through the point parallel to the opposite edge and containing vertex $i$ has mass $(1-\lambda_i)^2\le4/9$. Convolve the density with a smooth compactly supported approximate identity and mix in a small positive multiple of the normalized density $(1+|x|^2)^{-s_0/2}$ with $s_0>k+2$. The resulting $f$ can be made arbitrarily close to the triangle law in total variation. This controls depth uniformly: each halfplane probability changes by at most the total variation distance, and the same bound survives taking the infimum. Choose the smoothing and mixing so the distance is less than \(1/36\). Then \(M\le4/9+1/36=17/36<1/2\), while $f(x)\ge c(1+|x|)^{-s_0}$.
 
 Choose $u_0$ and the median $m$ of its projection. Both orientations of its median line have mass $1/2$. Joint continuity of $C_f$ in $(u,s)$ follows by dominated convergence because lines are null. Thus there is a small directional arc $U$ disjoint from $-U$ and a bounded interval $J$ about $m$ such that all oriented cuts in $U\times J$ and its reflection $(-U)\times(-J)$ have mass greater than $M+2\eta$ for some $\eta>0$.
 
@@ -69,7 +90,7 @@ Choose nonzero real bumps $a\in C_c^\infty(U)$ and $b\in C_c^\infty(J)$. Extend 
 \[
  H(\rho u)=a(u)\widehat g(\rho)+a(-u)\widehat g(-\rho),\qquad H(0)=0 .
 \]
-This is Hermitian, nonzero, and rapidly decreasing with all derivatives away from zero at infinity. Since $\widehat g$ has a zero of order at least $L$ at zero, its Cartesian derivatives of order $j<L$ off zero are $O(\rho^{L-j})$ there. They extend continuously by zero through order $L-1$, by induction using the difference quotient. For any integer $s_0<N<L-1$, $H$ and its derivatives through order $N$ are integrable. Its inverse Fourier transform $h$ is real and $C^\infty$ (all frequency moments are integrable). Integrating by parts $N$ times along a largest coordinate of $x$ gives $|h(x)|\le C(1+|x|)^{-N}$. Fourier inversion gives $\widehat h=H$; in particular all moments through order $k$ vanish, by differentiating at zero.
+This is Hermitian, nonzero, and rapidly decreasing with all derivatives away from zero at infinity. Since $\widehat g$ has a zero of order at least $L$ at zero, the Cartesian derivatives of $H$ of order $j<L$ off zero are $O(\rho^{L-j})$ there. They extend continuously by zero through order $L-1$, by induction using the difference quotient. For any integer $s_0<N<L-1$, $H$ and its derivatives through order $N$ are integrable. Its inverse Fourier transform $h$ is real and $C^\infty$ (all frequency moments are integrable). Integrating by parts $N$ times along a largest coordinate of $x$ gives $|h(x)|\le C(1+|x|)^{-N}$. Fourier inversion gives $\widehat h=H$; in particular all moments through order $k$ vanish, by differentiating at zero.
 
 The Fourier slice identity~\cite[Chapter I]{helgason} follows here by testing the pushforward against \(e^{-i\tau s}\): the projection of \(h(x)\,dx\) onto \(u\) has transform \(H(\tau u)\), hence has density $a(u)g(s)+a(-u)g(-s)$ by one-dimensional Fourier uniqueness. More explicitly, with \(B=b^{(L-1)}\), the signed mass of the oriented halfplane is
 \[
