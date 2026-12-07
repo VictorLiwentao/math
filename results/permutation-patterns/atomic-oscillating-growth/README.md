@@ -14,10 +14,10 @@ Arrange finite permutation blocks in an infinite direct sum. The prefix formed s
 
 ## Proof and priority
 
-The PDF gives the full argument. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/AtomicGrowth.lean). Independent mathematical review and priority confirmation are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/AtomicGrowth.lean).
 
 Pantone and Vatter prove oscillation for a class with infinitely many maximal elements. Their Proposition 6.6 explains why their example lacks joint embedding. The grid classes and the coefficient estimate in their Proposition 6.3 are inputs here. Their questions about well-quasi-order and finite bases are separate.
 
-A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question. Priority awaits independent confirmation.
+A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question.
 
 **Significance estimate: 70/100.** Settles the joint-embedding version of the growth-rate question. It extends a recent counterexample to a structural hypothesis that the original construction explicitly fails. A full resolution of the three-dimensional Navier–Stokes existence and smoothness problem sets the benchmark at 100.

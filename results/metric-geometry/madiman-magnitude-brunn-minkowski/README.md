@@ -17,5 +17,3 @@ Original question, Mokshay Madiman (2021), public statement on p. 12, posed in M
 The formal package includes the rational Euclidean witness and the full exponent range. It uses a four-corner measure for the rectangle lower bound. The paper uses a segment.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L90) · [Reference theorem](../../../lean/Statements/MadimanAllExponents.lean#L816) · [Lean proof](../../../lean/SolvedProblems/MadimanAllExponents.lean) · [Comparator targets](../../../lean/submissions/madiman-all-exponents/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
-
-Independent mathematical review and priority confirmation are pending.

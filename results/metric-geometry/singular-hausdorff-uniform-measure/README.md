@@ -8,4 +8,4 @@ A path-connected compact Euclidean set of finite positive two-dimensional Hausdo
 
 Original question, Tom Leinster and Emily Roff (2019), Section 10, Question (3). [Source](https://arxiv.org/abs/1908.11184)
 
-**Significance estimate 66/100.** Gives mutual singularity even when both probabilities exist on a connected set. The construction isolates the distinction between packing at small scales and Hausdorff mass. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 66/100.** Gives mutual singularity even when both probabilities exist on a connected set. The construction isolates the distinction between packing at small scales and Hausdorff mass.

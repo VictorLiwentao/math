@@ -14,4 +14,4 @@ For each finite simple graph G, a single connected test graph of polynomial size
 
 Hogan, Scott, Tamitegama and Tan proved reconstruction from the whole colouring graph at a sufficiently large palette and ruled out a fixed finite family of test graphs. Here a single induced-copy polynomial is chosen for the particular graph. [Their paper](https://arxiv.org/abs/2402.04237)
 
-**Significance 69/100.** Answers the graph-dependent reconstruction question for every finite simple graph. A fixed finite family of probes for all graphs is already known to be insufficient. Independent proof and priority review is pending.
+**Significance 69/100.** Answers the graph-dependent reconstruction question for every finite simple graph. A fixed finite family of probes for all graphs is already known to be insufficient.

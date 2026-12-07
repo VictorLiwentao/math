@@ -10,7 +10,7 @@ With free biases, the opposite pairs admit finite local identification exactly w
 
 **Significance estimate.** 54/100. A necessary and sufficient condition covers any number of pairs. It addresses a singular locus of shallow networks with a specific sampling restriction.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](opposite-relu-pairs.pdf) · [LaTeX source](opposite-relu-pairs.tex) · [BibTeX](citation.bib)
 

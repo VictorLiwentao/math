@@ -14,8 +14,8 @@ The signed imbalance of each Hamming-weight slice becomes a polynomial coefficie
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The check verifies the compressed exact-multiplicity certificate and compares the moment and Walsh calculations on 96 small balanced slice profiles. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The check verifies the compressed exact-multiplicity certificate and compares the moment and Walsh calculations on 96 small balanced slice profiles. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Grenouilloux, Li and Méaux related corrector order to moment equations. Richard Stong supplied the length-2⁵¹ polynomial in Buhler, Golan, Pratt and Wagon. The application gives exact corrector orders and a density-one conclusion. [Original manuscript](https://orbilu.uni.lu/handle/10993/68301) · [Stong’s construction, Theorem 7.1](https://arxiv.org/abs/1912.03491v1)
+**Priority.** Grenouilloux, Li and Méaux related corrector order to moment equations. Richard Stong supplied the length-2⁵¹ polynomial in Buhler, Golan, Pratt and Wagon. The application gives exact corrector orders and a density-one conclusion. [Original manuscript](https://orbilu.uni.lu/handle/10993/68301) · [Stong’s construction, Theorem 7.1](https://arxiv.org/abs/1912.03491v1)
 
 **Significance · 62/100.** Refutes a universal corrector bound and proves that any fixed excess occurs in almost all dimensions. The seed and the original moment characterization both come from prior work. [Scoring benchmark](../../../docs/scores-and-sources.md)

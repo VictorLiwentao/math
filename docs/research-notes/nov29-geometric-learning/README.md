@@ -2,7 +2,7 @@
 
 Wentao Li · November 29, 2026 · Prepared with assistance from OpenAI Codex
 
-Six drafts address different questions in Bhusal, Do, Merkurjev, Miller and Wojtowytsch’s November 2026 paper. The other four concern statistical depth. The scores are editorial estimates of significance conditional on correctness and priority. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 6 and a supporting result for 2 of the 10 catalogue papers linked here. [Geometric learning paper](https://arxiv.org/abs/2611.13337) · [Score scale](../../scores-and-sources.md)
+Six drafts address different questions in Bhusal, Do, Merkurjev, Miller and Wojtowytsch’s November 2026 paper. The other four concern statistical depth. The scores are editorial estimates of significance conditional on correctness and priority. The [Lean register](../../../lean/README.md) records a main theorem for 6 and a supporting result for 2 of the 10 catalogue papers linked here. [Geometric learning paper](https://arxiv.org/abs/2611.13337) · [Score scale](../../scores-and-sources.md)
 
 | Score | Proposed result | Scope of the argument |
 | ---: | --- | --- |

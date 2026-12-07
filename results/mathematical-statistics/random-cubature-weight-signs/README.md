@@ -8,4 +8,4 @@ At interpolation size, the probability of a nonnegative spherical cubature rule 
 
 Original question, Jordi Marzo (2024), UP24 Question 6.1, recorded in 2025. [Source](https://arxiv.org/abs/2504.04845)
 
-**Significance estimate 63/100.** Answers the positivity part of the question in both named sampling models using a covering obstruction. The sizes of negative weights are a separate issue. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 63/100.** Answers the positivity part of the question in both named sampling models using a covering obstruction. The sizes of negative weights are a separate issue.

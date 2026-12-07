@@ -2,7 +2,7 @@
 
 Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
 
-These ten manuscripts study what gradient flow preserves, which completion a partially observed network selects, and how training behaves when its weights grow without bound. Six give proposed answers to specific published or publicly posted questions. Four prove additional results about broader questions. All links below lead to the arguments and the original sources. Proof and priority await independent review.
+These ten manuscripts study what gradient flow preserves, which completion a partially observed network selects, and how training behaves when its weights grow without bound. Six give proposed answers to specific published or publicly posted questions. Four prove additional results about broader questions. All links below lead to the arguments and the original sources.
 
 The scores estimate mathematical significance conditional on correctness and novelty, with the Riemann hypothesis and three-dimensional Navier–Stokes at 100. They refer to the result in the manuscript. The [Lean register](../../../lean/README.md) records a main theorem for 6 of the 6 catalogue papers linked here.
 

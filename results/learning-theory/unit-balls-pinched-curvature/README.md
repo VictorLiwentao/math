@@ -10,7 +10,7 @@ Original question, Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev a
 
 [Exact finite geometry check](verify.py) · The fixed radius equals one in both constructions. [Original theorem and open question](https://arxiv.org/abs/2611.13337)
 
-**Significance estimate 82/100.** Answers the fixed-scale question with one metric and unbounded shattering. The original paper varied the compact metric with the desired shattering size. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/PinchedHyperbolicBalls.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 82/100.** Answers the fixed-scale question with one metric and unbounded shattering. The original paper varied the compact metric with the desired shattering size. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/PinchedHyperbolicBalls.lean).
 
 ## Formal statement and proof
 

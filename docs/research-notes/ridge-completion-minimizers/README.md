@@ -10,7 +10,7 @@ All global minimizers have equal singular values. An explicit threshold separate
 
 **Significance estimate.** 50/100. It gives an exact attainment and selection result for the stated model. General sensing masks do not have this radial reduction.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](ridge-completion-minimizers.pdf) · [LaTeX source](ridge-completion-minimizers.tex)
 

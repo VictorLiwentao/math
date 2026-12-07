@@ -8,4 +8,4 @@ Conditional continuous a priori complexity determines minimum probability-bounde
 
 Original question, Andrei Romashchenko, Alexander Shen and Marius Zimand (2021), Question 25. [Source](https://doi.org/10.1145/3510382.3510389)
 
-**Significance estimate 62/100.** Gives a finite-word formula for both standard tests, building on earlier extension bounds and an infinite-sequence characterization. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/ExpectationDeficiencyUpper.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 62/100.** Gives a finite-word formula for both standard tests, building on earlier extension bounds and an infinite-sequence characterization. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/ExpectationDeficiencyUpper.lean).

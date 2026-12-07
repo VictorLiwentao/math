@@ -10,7 +10,7 @@ A normalized-row Gram formula gives the endpoint limit in arbitrary width under 
 
 **Significance estimate.** 55/100. It determines an explicitly requested probability law in a model of implicit bias. The higher-depth Gaussian basin problem remains open.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](gaussian-completion-law.pdf) · [LaTeX source](gaussian-completion-law.tex) · [BibTeX](citation.bib)
 

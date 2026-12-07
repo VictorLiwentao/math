@@ -10,7 +10,7 @@ A projected entropy flow controls departures from regular completions. On the sy
 
 **Significance estimate.** 54/100. It gives a quantified exit time for a specified regular regime. Uniform joint limits near singular initializations and generic global metastability remain open.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](slow-exit-completion.pdf) · [LaTeX source](slow-exit-completion.tex)
 

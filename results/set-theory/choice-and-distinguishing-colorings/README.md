@@ -26,4 +26,4 @@ The three-page proof gives the ZF construction and both directions of the equiva
 python3 verify.py
 ~~~
 
-The cardinal obstruction for ordinary graph coloring is due to Galvin and Komjáth. Rigid graph constructions without choice also feature in Pinsky's work. I found no earlier resolution of the proper distinguishing vertex clause in the sources checked. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DistinguishingColoringEquivalence.lean). Independent mathematical review and priority confirmation are pending. [Pinsky on Frucht's theorem in ZF](https://arxiv.org/abs/2305.11382)
+The cardinal obstruction for ordinary graph coloring is due to Galvin and Komjáth. Rigid graph constructions without choice also feature in Pinsky's work. I found no earlier resolution of the proper distinguishing vertex clause in the sources checked. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DistinguishingColoringEquivalence.lean). [Pinsky on Frucht's theorem in ZF](https://arxiv.org/abs/2305.11382)

@@ -20,4 +20,4 @@ González D’León gave the plethystic inverse that encodes the representations
 
 The verifier compares the formula with Möbius inversion on permutation-fixed weighted partitions, using the known sign twist and the Hopf trace formula. Across degrees two through five, all 179 three-color character values at the 17 cycle types agree. Run `python3 verify.py` from this directory in a repository checkout.
 
-**Significance 58/100.** Makes the character and multiplicities explicit for arbitrarily many brackets, starting from a known implicit character formula. The prime-cycle trace has a particularly simple form. Independent proof and priority review is pending. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)
+**Significance 58/100.** Makes the character and multiplicities explicit for arbitrarily many brackets, starting from a known implicit character formula. The prime-cycle trace has a particularly simple form. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)

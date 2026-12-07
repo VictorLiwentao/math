@@ -10,7 +10,7 @@ The point mass is the unique minimizer and the only law satisfying the equilibri
 
 **Significance estimate.** 60/100. It resolves the stated continuum conjecture for all finite depths and all the proposed Schatten exponents. The finite-width minimizer and the entropy concavity theorem were already known.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](mean-field-dirac-law.pdf) · [LaTeX source](mean-field-dirac-law.tex) · [BibTeX](citation.bib)
 

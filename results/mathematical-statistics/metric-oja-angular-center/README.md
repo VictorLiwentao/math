@@ -8,4 +8,4 @@ On a compact subset of the Euclidean plane, one site has strictly smaller angle 
 
 Original question, Vida Zamanifarizhandi and Joni Virta (2024), Section 6(c), the angle-center conjecture. [Source](https://arxiv.org/abs/2411.11580)
 
-**Significance estimate 72/100.** Refutes an explicit conjecture under a strong form of stochastic dominance. The restricted set of admissible sites is essential to this planar example. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 72/100.** Refutes an explicit conjecture under a strong form of stochastic dominance. The restricted set of admissible sites is essential to this planar example.

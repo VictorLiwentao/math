@@ -10,7 +10,7 @@ The surviving dimension is exactly the number of bipartite components for degree
 
 **Significance estimate.** 54/100. It gives an exact obstruction to a specific universality proposal. The later practical algorithm samples a subset of cards and lies outside the disproof.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](vertex-deletion-constraint-rank.pdf) · [LaTeX source](vertex-deletion-constraint-rank.tex) · [BibTeX](citation.bib)
 

@@ -10,4 +10,4 @@ Original question, Petra Laketa and Stanislav Nagy (2023), characterization and 
 
 The reconstruction uses all pointwise values, including boundary values. [General problem](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf) · [Finite exact example](verify.py)
 
-**Significance estimate 75/100.** Provides an inversion on the entire purely atomic class. The published general identification problem for arbitrary probability measures extends beyond this result. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/AtomicSimplicialInversion.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 75/100.** Provides an inversion on the entire purely atomic class. The published general identification problem for arbitrary probability measures extends beyond this result. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/AtomicSimplicialInversion.lean).

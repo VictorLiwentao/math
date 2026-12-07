@@ -8,7 +8,7 @@ One log-concave process has absolutely continuous finite projections and informa
 
 Original question, Dongbin Li (2023), Conjecture 9, Section 3.3. [Source](https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69)
 
-**Significance estimate 77/100.** Resolves the projectively consistent version separately. The dependent blocks achieve the required variance even between subsequence endpoints. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/LogConcaveProcessInformation.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 77/100.** Resolves the projectively consistent version separately. The dependent blocks achieve the required variance even between subsequence endpoints. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/LogConcaveProcessInformation.lean).
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)
 

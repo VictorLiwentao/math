@@ -10,6 +10,6 @@ The upper bound chooses a slower-growing search horizon in the published private
 
 **Significance estimate: 66/100.** Closes a gap between two privacy scales for an entire family of statistical rates. The upper bound uses the published mechanism.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 [Read the proof (PDF)](shrinking-privacy-identification.pdf) · [LaTeX source](shrinking-privacy-identification.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/shrinking-privacy-identification/citation.bib)

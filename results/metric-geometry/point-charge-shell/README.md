@@ -8,4 +8,4 @@ Above the critical charge, a repulsive point charge leaves exactly one central h
 
 Original question, Peter Dragnev, Ramón Orive, Edward Saff and Franck Wielonsky (2025), Conjecture 3.5. [Source](https://arxiv.org/abs/2501.01208)
 
-**Significance estimate 70/100.** Completes a named conjecture with a short convexity argument. The critical charge and the one-dimensional theorem are due to the original authors. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 70/100.** Completes a named conjecture with a short convexity argument. The critical charge and the one-dimensional theorem are due to the original authors.

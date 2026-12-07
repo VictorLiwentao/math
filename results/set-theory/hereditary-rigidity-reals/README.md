@@ -14,8 +14,8 @@ Color each unordered pair by both directed incidences and both loop bits. In a m
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Galvin’s perfect-set theorem and the regularity models of Solovay and Shelah supply the prior machinery. The application is to the two hereditary-rigidity questions. [Galvin’s theorem, §19](https://doi.org/10.1007/978-1-4612-4190-4) · [Shelah](https://shelah.logic.at/papers/176/)
+**Priority.** Galvin’s perfect-set theorem and the regularity models of Solovay and Shelah supply the prior machinery. The application is to the two hereditary-rigidity questions. [Galvin’s theorem, §19](https://doi.org/10.1007/978-1-4612-4190-4) · [Shelah](https://shelah.logic.at/papers/176/)
 
 **Significance · 60/100.** Gives two independence results using classical regularity and partition theorems. Problem 4 receives 60/100 and its power-set consequence in Problem 6 receives 52/100. [Scoring benchmark](../../../docs/scores-and-sources.md)

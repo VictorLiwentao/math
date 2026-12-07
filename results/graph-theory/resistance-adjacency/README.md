@@ -20,7 +20,7 @@ The same examples also give a tight quadratic lower bound for **exact planarity*
 
 ## Verification and priority
 
-The Python script inverts whole grounded graph Laplacians over the rationals and checks every pair in 44 paired networks. The probability argument in the manuscript covers arbitrary orders and adaptive randomized algorithms. The formal lower and upper bounds are linked below. Independent mathematical review is pending.
+The Python script inverts whole grounded graph Laplacians over the rationals and checks every pair in 44 paired networks. The probability argument in the manuscript covers arbitrary orders and adaptive randomized algorithms. The formal lower and upper bounds are linked below.
 
 A search for subsequent work on designated-pair adjacency in the effective-resistance query model located the authors' preprint and conference paper. The classical quadratic lower bound for reconstructing a whole tree from distances has a different output requirement. No earlier resolution of the specified-edge question was located. [Reyzin and Srivastava, ALT 2007](https://doi.org/10.1007/978-3-540-75225-7_24)
 

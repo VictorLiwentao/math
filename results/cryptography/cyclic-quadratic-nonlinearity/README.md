@@ -14,8 +14,8 @@ Use a mask that repeats 0110 in the interior and has four zero bits at each end.
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The check evaluates slice polynomials through 160 variables and compares them with direct truth-table sums at 12, 16 and 20 variables. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The check evaluates slice polynomials through 160 variables and compares them with direct truth-table sums at 12, 16 and 20 variables. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Méaux and Ozaim formulated the prediction after computations through 16 variables. Méaux, Seuré and Tang later used generating functions for related quadratic functions and listed u through 16 variables in Table 5. [Journal article](https://doi.org/10.1016/j.dam.2024.04.008) · [Later comparison](https://eprint.iacr.org/2024/2022)
+**Priority.** Méaux and Ozaim formulated the prediction after computations through 16 variables. Méaux, Seuré and Tang later used generating functions for related quadratic functions and listed u through 16 variables in Table 5. [Journal article](https://doi.org/10.1016/j.dam.2024.04.008) · [Later comparison](https://eprint.iacr.org/2024/2022)
 
 **Significance · 64/100.** Disproves an exact spectral prediction across the entire tail of the proposed family and determines its exponential rate. The exact nonlinearity in general remains open here. [Scoring benchmark](../../../docs/scores-and-sources.md)

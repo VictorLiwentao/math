@@ -2,7 +2,7 @@
 
 Wentao Li and GPT-6.2 Astra (OpenAI) · December 1, 2026
 
-Nine manuscripts give proposed answers to ten published questions. Uzcátegui's two questions about Rosenthal compacta and almost disjoint families share a bounded oscillation witness and appear in one paper. Each manuscript below includes its argument and primary sources. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 4 and a supporting result for 2 of the 9 catalogue papers linked here.
+Nine manuscripts give proposed answers to ten published questions. Uzcátegui's two questions about Rosenthal compacta and almost disjoint families share a bounded oscillation witness and appear in one paper. Each manuscript below includes its argument and primary sources. The [Lean register](../../../lean/README.md) records a main theorem for 4 and a supporting result for 2 of the 9 catalogue papers linked here.
 
 | Original question | Conclusion of the draft | Impact estimate |
 | --- | --- | ---: |

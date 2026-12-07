@@ -15,5 +15,3 @@ Original question, Sara Kališnik and Davorin Lešnik (2025), Section 3, questio
 The formal proof uses Bernoulli events and private atoms. The paper gives a different witness for the same limit using two grids of intervals. Both include the fixed nonempty finite-sample conclusion.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L29) · [Reference theorem](../../../lean/Statements/CompactTractableMagnitudeGap.lean#L770) · [Lean proof](../../../lean/SolvedProblems/CompactTractableMagnitudeGap.lean) · [Comparator targets](../../../lean/submissions/compact-tractable-one-point-gap/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
-
-Independent mathematical review and priority confirmation are pending.

@@ -15,5 +15,3 @@ Original question, Shuya Yu (2026), Section 5.3.3, level-set inclusion (5.3.3). 
 The formal package covers the density estimate, the section bound in orthogonal product coordinates, and sharpness of the radius. The numerical density constant is a lower bound.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L67) · [Reference theorem](../../../lean/Statements/SharpRadiusSections.lean#L1040) · [Lean proof](../../../lean/SolvedProblems/SharpRadiusSections.lean) · [Comparator targets](../../../lean/submissions/sharp-radius-all-sections/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
-
-Independent mathematical review and priority confirmation are pending.

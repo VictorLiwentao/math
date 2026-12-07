@@ -10,7 +10,7 @@ Wentao Li · December 1, 2026 · Prepared with assistance from OpenAI Codex
 | Romashchenko, Shen and Zimand (2021), Question 25 | A formula on one finite word gives the minimum probability-bounded deficiency among its infinite extensions to constant precision. A second formula gives logarithmic precision for expectation-bounded deficiency, with a matching obstruction. [Proof](../../../results/computability/finite-prefix-randomness-deficiency/) | 62 |
 | Romashchenko, Shen and Zimand (2021), polynomial-length part of Question 4 | An exponential number of condition bits is necessary for every Martin-Löf random oracle at all sufficiently large lengths. Unrestricted finite simulation remains open. [Proof](../../../results/computability/oracle-complexity-finite-conditions/) | 58 |
 
-The scores are editorial estimates conditional on correctness and priority, with the 3D Navier–Stokes problem at 100. Each manuscript identifies the statement proved and earlier results used. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 1 and a supporting result for 2 of the 5 catalogue papers linked here.
+The scores are editorial estimates conditional on correctness and priority, with the 3D Navier–Stokes problem at 100. Each manuscript identifies the statement proved and earlier results used. The [Lean register](../../../lean/README.md) records a main theorem for 1 and a supporting result for 2 of the 5 catalogue papers linked here.
 
 ## Priority and scope
 

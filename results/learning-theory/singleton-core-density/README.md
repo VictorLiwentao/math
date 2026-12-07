@@ -10,7 +10,7 @@ The adversary reserves a quota in each block of target words and immediately rep
 
 **Significance estimate: 47/100.** A quota strategy gives the matching obstruction against every generator and identifies a consequential density convention.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 The checker exhausts generator moves on a finite board and tests the quota invariant after each response. [Run the finite check](verify.py)
 

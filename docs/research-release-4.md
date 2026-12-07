@@ -34,7 +34,7 @@ All 19 jobs passed at the [tested revision](https://github.com/VictorLiwentao/ma
 
 ## Reproduce the release
 
-The first command builds all ten PDFs and compares them byte for byte with the release. It also runs the six companion scripts. The second builds the ten reader derivations, reports their axiom dependencies, and replays the twelve comparator packages using Lean’s default kernel, nanoda, and con-ron. Every PDF links to its reader statement, proof, and comparator at a fixed Git revision. Independent mathematical review and priority confirmation are pending. [Workflow](../.github/workflows/research-release.yml) · [Reader statements](../lean/Statements/FourthResearchRelease.lean) · [Derivations](../lean/SolvedProblems/FourthResearchRelease.lean)
+The first command builds all ten PDFs and compares them byte for byte with the release. It also runs the six companion scripts. The second builds the ten reader derivations, reports their axiom dependencies, and replays the twelve comparator packages using Lean’s default kernel, nanoda, and con-ron. Every PDF links to its reader statement, proof, and comparator at a fixed Git revision. [Workflow](../.github/workflows/research-release.yml) · [Reader statements](../lean/Statements/FourthResearchRelease.lean) · [Derivations](../lean/SolvedProblems/FourthResearchRelease.lean)
 
 ```sh
 python3 scripts/reproduce_release.py --edition fourth

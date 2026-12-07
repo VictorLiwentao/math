@@ -2,7 +2,7 @@
 
 Wentao Li · November 22, 2026 · Five research drafts prepared with assistance from OpenAI Codex
 
-Five manuscripts present proposed answers to ten questions. The table identifies the source of each question and groups answers that share a proof. Scores are editorial estimates on the collection's 1–100 scale, conditional on correctness and priority. Independent proof and priority review are pending.
+Five manuscripts present proposed answers to ten questions. The table identifies the source of each question and groups answers that share a proof. Scores are editorial estimates on the collection's 1–100 scale, conditional on correctness and priority.
 
 | # | Who asked and when | Question | Proposed answer | Score |
 | ---: | --- | --- | --- | ---: |

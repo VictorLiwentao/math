@@ -8,4 +8,4 @@ An F-sigma base for a countable topology puts its nowhere dense ideal at Borel c
 
 Original question, Carlos Uzcátegui Aylwin (2019), Question 6.3. [Source](https://doi.org/10.18273/revint.v37n1-2019009)
 
-**Significance estimate 58/100.** The proof sharpens a coanalytic upper bound to the optimal Borel level using finite hitting sets. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NowhereDenseCompleteness.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 58/100.** The proof sharpens a coanalytic upper bound to the optimal Borel level using finite hitting sets. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NowhereDenseCompleteness.lean).

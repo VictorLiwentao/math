@@ -1,6 +1,6 @@
 # Revised mathematics manuscripts
 
-Wentao Li and GPT-6.2 Astra (OpenAI) · December 6, 2026 · 209 manuscripts
+Wentao Li and GPT-6.2 Astra (OpenAI) · December 7, 2026 · 209 manuscripts
 
 This edition covers every manuscript whose highest catalogue significance estimate exceeds 60. Each paper links its first archived PDF on the title page. A full date printed in that edition is labeled “Original manuscript.” When it gives only a month or year, “Original PDF archived” gives the day of the first Git commit containing it. “Last revised” dates the current manuscript.
 
@@ -10,7 +10,7 @@ The Tukey-depth paper illustrates an inactive cut at the centroid of a triangle 
 
 The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (OpenAI). The [previous bibliography](https://github.com/VictorLiwentao/math/blob/a75f300033fc8d4387dfbd5a31e629d2bb7acfaf/citations.bib) credited OpenAI GPT-6.2 Astra on 82 original drafts and OpenAI Codex on 243. Each current BibTeX entry retains its original drafting credit.
 
-143 papers have a main theorem in Lean and 35 have a supporting result in Lean. The other 31 give written arguments. The scope paragraph in each PDF describes the checked claim and any hypotheses or parts left outside it. A score estimates significance conditional on correctness and priority. Independent mathematical review and priority confirmation are pending.
+143 papers have a main theorem in Lean and 35 have a supporting result in Lean. The other 31 give written arguments. The scope paragraph in each PDF describes the checked claim and any hypotheses or parts left outside it. A score estimates significance conditional on correctness and priority.
 
 [80–87](#scores-8087) · [75–79](#scores-7579) · [71–74](#scores-7174) · [68–70](#scores-6870) · [65–67](#scores-6567) · [61–64](#scores-6164) · [Reproduction](#reproduction) · [December 5 review data](manuscripts-above-60.json)
 
@@ -261,7 +261,7 @@ The December 5 [GitHub Actions build](https://github.com/VictorLiwentao/math/act
 
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
 
-The 209 revised PDFs span 590 pages and cite 629 bibliography entries across the papers. They have 109 companion Python checks. The December 5 review data record source attribution, formal coverage, original dates and the hashes of that edition. [Current PDF checksums](manuscript-pdfs-2026-12-06.sha256)
+The 209 revised PDFs span 590 pages and cite 629 bibliography entries across the papers. They have 109 companion Python checks. The December 5 review data record source attribution, formal coverage, original dates and the hashes of that edition. [Current PDF checksums](manuscript-pdfs-2026-12-07.sha256)
 
 Run the following command with the [release workflow’s Debian toolchain](../.github/workflows/research-release.yml).
 

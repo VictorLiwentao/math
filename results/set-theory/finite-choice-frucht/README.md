@@ -14,9 +14,9 @@ Choose one member of each finite family of subsets of the label set. A moving au
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Pinsky provided the earlier bounds and colored Cayley construction. Chen and Ju subsequently related Frucht’s theorem to embeddings into rigid graphs. [Author’s revision](https://sites.math.rutgers.edu/~bp466/frucht.pdf) · [Chen and Ju](https://arxiv.org/abs/2607.23891v2)
+**Priority.** Pinsky provided the earlier bounds and colored Cayley construction. Chen and Ju subsequently related Frucht’s theorem to embeddings into rigid graphs. [Author’s revision](https://sites.math.rutgers.edu/~bp466/frucht.pdf) · [Chen and Ju](https://arxiv.org/abs/2607.23891v2)
 
 **Significance · 76/100.** Finds one weak-choice hypothesis that settles five stated implications, including the ordering principle. Pinsky had already shown why choosing separately for each fixed family size is insufficient. [Scoring benchmark](../../../docs/scores-and-sources.md)
 

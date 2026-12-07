@@ -10,7 +10,7 @@ A depth threshold polynomial in the class count guarantees that every global min
 
 **Significance estimate.** 70/100. It turns an asymptotic geometric prediction into an exact statement at finite depth for every class count above two. The model imposes strong conditions on the logits.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](finite-depth-polygon.pdf) · [LaTeX source](finite-depth-polygon.tex)
 

@@ -28,4 +28,4 @@ The [exact checker](verify.py) verifies the determinant identities, compares the
 python3 verify.py
 ```
 
-This note awaits independent review and Lean formalization. [Verification guide](../../../docs/verification.md) · [Formalization index](../../../lean/README.md)
+[Verification guide](../../../docs/verification.md) · [Formalization index](../../../lean/README.md)

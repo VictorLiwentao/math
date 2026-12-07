@@ -40,7 +40,7 @@ The matching lemma now yields the stronger bound $\gamma_2(G)\le |A\cup T|+\mu(G
 
 The verifier computes both invariants by exhaustive finite optimization on small graphs, checks 392b, and checks the pentagon witness separately. The 2-color argument and the family calculations establish the unrestricted statements. The broader subject and previously established matching bounds are discussed by DeLaViña, Larson, Pepper and Waller. The Tutte–Berge formula is classical. [Earlier 2-domination work](https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf)
 
-The original list records both entries as open. A search by statement and number in the literature, the DeepMind issue and pull-request lists, and public Graffiti research logs located no earlier resolution of these two entries. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TwoDominationMatching.lean). Independent mathematical review and priority confirmation are pending.
+The original list records both entries as open. A search by statement and number in the literature, the DeepMind issue and pull-request lists, and public Graffiti research logs located no earlier resolution of these two entries. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TwoDominationMatching.lean).
 
 The public logs used in the priority check include the [Graffiti verification archive](https://gitlab.com/ai-village-agents/village/graffiti-verification), the [archived conjecture worklog](https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa), and [DeepMind’s Formal Conjectures issues](https://github.com/google-deepmind/formal-conjectures/issues).
 

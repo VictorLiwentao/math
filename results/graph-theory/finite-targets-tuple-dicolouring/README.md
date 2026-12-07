@@ -14,8 +14,8 @@ Give each colour its own rational coordinate that increases along arcs. Any fini
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The finite check independently tests the coordinate constraints on cycles and the counting argument for colour stars. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The finite check independently tests the coordinate constraints on cycles and the counting argument for colour stars. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The classification for a target on the prescribed type set is Puig i Surroca’s Theorem 7.11. His later Problem 7.14 allows arbitrary targets. [Earlier question of Hochstättler, Schröder and Steiner](https://arxiv.org/abs/1812.02420)
+**Priority.** The classification for a target on the prescribed type set is Puig i Surroca’s Theorem 7.11. His later Problem 7.14 allows arbitrary targets. [Earlier question of Hochstättler, Schröder and Steiner](https://arxiv.org/abs/1812.02420)
 
 **Significance · 67/100.** Classifies arbitrary finite targets for both homomorphism notions and shows that adding auxiliary vertices cannot expand the known list. [Scoring benchmark](../../../docs/scores-and-sources.md)

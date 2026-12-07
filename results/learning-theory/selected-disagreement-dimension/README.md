@@ -14,11 +14,11 @@ Give each finite disagreement set its own marker. One labeled marker makes the m
 
 ## Proof and priority
 
-The PDF gives the full argument. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SelectedProbability.lean). Independent mathematical review and priority confirmation are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SelectedProbability.lean).
 
 Example 5.8 of the source treats all lower-ranked hypotheses. Definition 5.9 restricts to hypotheses actually selected on some sample. Here a one-point sample selects each witness uniquely. Earlier multiclass ERM separations already use revealing labels. The conclusion concerns the particular successful regularizer. [Daniely, Sabato, Ben-David and Shalev-Shwartz](https://jmlr.org/papers/v16/daniely15a.html)
 
-A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question. Priority awaits independent confirmation.
+A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question.
 
 **Significance estimate: 57/100.** Gives a negative answer to a proposed converse for hard structural risk minimization. It distinguishes the complexity of all possible selections from the candidates one sample can name. A full resolution of the three-dimensional Navier–Stokes existence and smoothness problem sets the benchmark at 100.
 

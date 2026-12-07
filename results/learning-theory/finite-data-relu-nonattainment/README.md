@@ -8,7 +8,7 @@ A scalar network with hidden widths one and two has squared-loss infimum zero on
 
 **Significance estimate.** 67/100. Settles finite-sample attainment negatively even for a small, fully connected scalar network. Shallow scalar attainment and vector-output counterexamples were already known.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 21, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 21, 2026 found the following related results.
 
 Lim, Michałek and Qi gave a finite-data counterexample with vector output. Le, Riccietti and Gribonval proved finite-data attainment for scalar one-hidden-layer networks. Kassing and Martinet–Bungert studied continuous-domain obstructions.
 

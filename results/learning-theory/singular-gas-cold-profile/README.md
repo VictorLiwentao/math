@@ -10,7 +10,7 @@ At every finite depth, each continuum equilibrium concentrates at the predicted 
 
 **Significance estimate.** 63/100. It identifies a full fluctuation profile for this continuum model, beyond concentration alone. Microscopic finite-matrix statistics require a different limit.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](singular-gas-cold-profile.pdf) · [LaTeX source](singular-gas-cold-profile.tex) · [BibTeX](citation.bib)
 

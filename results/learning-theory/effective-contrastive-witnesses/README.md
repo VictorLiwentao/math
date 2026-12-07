@@ -8,6 +8,6 @@ The halting oracle suffices to return completed robust tell-tales and can be nec
 
 **Significance estimate.** 56/100. It locates an exact computational obstruction for a witness required by a recent learning theorem.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](effective-contrastive-witnesses.pdf) · [LaTeX source](effective-contrastive-witnesses.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/effective-contrastive-witnesses/citation.bib)

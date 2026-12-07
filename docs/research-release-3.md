@@ -35,7 +35,7 @@ The 25 comparator packages contain 69 target entries covering 68 distinct declar
 
 ## Reproduce the release
 
-The first command builds each PDF twice in a clean directory, compares its bytes with the release, and runs the four accompanying finite checks. The second command builds the ten reader derivations, reports their axiom dependencies and runs the selected comparator packages through Lean's default kernel, nanoda and con-ron. The toolchain and PDF environment match the pinned versions used in the previous releases. Independent mathematical review and priority confirmation are pending. [Workflow](../.github/workflows/research-release.yml) · [Lean toolchain](../lean/lean-toolchain) · [Dependency lock](../lean/lake-manifest.json)
+The first command builds each PDF twice in a clean directory, compares its bytes with the release, and runs the four accompanying finite checks. The second command builds the ten reader derivations, reports their axiom dependencies and runs the selected comparator packages through Lean's default kernel, nanoda and con-ron. The toolchain and PDF environment match the pinned versions used in the previous releases. [Workflow](../.github/workflows/research-release.yml) · [Lean toolchain](../lean/lean-toolchain) · [Dependency lock](../lean/lake-manifest.json)
 
 ```sh
 python3 scripts/reproduce_release.py --edition third

@@ -8,7 +8,7 @@ Width-two ReLU networks with $L$ hidden layers have batches of activation rank $
 
 **Significance estimate.** 64/100. Gives an exponential obstruction to a proposed comparison for an entire family of deep networks, and identifies the exact real-coefficient rank under the same path expansion.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 The construction uses the classical iterated tent map. The new comparison uses a diagonal complete-path submatrix and distinguishes the two coefficient rings in the question. The separate conjecture about persistent pseudodimension remains open.
 

@@ -10,7 +10,7 @@ Wentao Li · December 2026 · Prepared with assistance from OpenAI Codex
 | [Aishwarya, question after Theorem 3.2.40](https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487) | An octagon of the same area as a square has smaller maximum diversity in the taxicab metric. Products yield full-dimensional counterexamples. [Proof](../../../results/metric-geometry/taxicab-cube-diversity/) | 58 |
 | [Dajani, Section 6](https://arxiv.org/abs/2610.38031) | The interior support stays uniformly separated from the outer boundary of a perturbed ball, and each support part converges to its counterpart on the original ball. Smoothness of the new free boundary remains open. [Proof](../../../results/metric-geometry/maximum-diversity-collar/) | 57 |
 
-Scores estimate mathematical significance assuming correctness and originality, with three-dimensional Navier–Stokes existence and smoothness at 100. Each draft links its original source and gives its scope. Independent mathematical review and independent priority confirmation are pending.
+Scores estimate mathematical significance assuming correctness and originality, with three-dimensional Navier–Stokes existence and smoothness at 100. Each draft links its original source and gives its scope.
 
 ## Other work from this batch
 

@@ -8,4 +8,4 @@ A compact space satisfies the weak finite-sample weighting and conductance condi
 
 Original question, Karel Devriendt (2025), Definition 5.1 and Question 5.2. [Source](https://arxiv.org/abs/2510.14684v3)
 
-**Significance estimate 63/100.** Gives a trace-compatible answer to an open-ended definitions question. It links the finite matrices to classical resistance theory and recovers their weights from a single probability. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 63/100.** Gives a trace-compatible answer to an open-ended definitions question. It links the finite matrices to classical resistance theory and recovers their weights from a single probability.

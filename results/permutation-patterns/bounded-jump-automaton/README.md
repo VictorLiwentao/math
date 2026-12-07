@@ -33,7 +33,7 @@ Running the checker compares the algorithm with direct enumeration at each lengt
 python3 verify.py
 ~~~
 
-A search found no prior general solution to the two questions in §9.2. Earlier work gives finite-state descriptions for individual patterns. Independent human review is pending. [Earlier 132 case](https://arxiv.org/abs/2605.23519) · [Algorithm and checker](verify.py)
+A search found no prior general solution to the two questions in §9.2. Earlier work gives finite-state descriptions for individual patterns. [Earlier 132 case](https://arxiv.org/abs/2605.23519) · [Algorithm and checker](verify.py)
 
 ## Lean formalization
 

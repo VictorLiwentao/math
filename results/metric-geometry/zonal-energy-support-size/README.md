@@ -8,4 +8,4 @@ At a fixed first negative harmonic degree, one smooth spherical kernel forces si
 
 Original question, Dmitriy Bilyk (2024), UP24 Problem 4.1, recorded in 2025. [Source](https://arxiv.org/abs/2504.04845)
 
-**Significance estimate 53/100.** Identifies the limit of a proposed criterion for general kernels. It leaves the more restrictive frame-energy discreteness conjecture open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 53/100.** Identifies the limit of a proposed criterion for general kernels. It leaves the more restrictive frame-energy discreteness conjecture open.

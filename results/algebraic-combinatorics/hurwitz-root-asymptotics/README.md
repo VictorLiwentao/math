@@ -26,7 +26,7 @@ The alternating order of the negative limits also proves eventual interlacing wh
 
 The character formula expresses the generating function in factorization length as a rational function. The largest exponential term gives the limiting polynomial. To find the direction of motion, the proof computes the next term at each limiting root. At this order the connectedness condition subtracts exactly the terms obtained by isolating a fixed point. Consequently, at fixed degree and factorization length, the profile enters that correction only through the number of its fixed points.
 
-The leading limiting polynomial also follows by specializing an earlier large-genus theorem of Accadia, Lewański, and Ruzza. The contribution claimed here is the explicit next term for the connected polynomial and the resulting directions and rates. A literature search found no earlier derivation of this directional formula. Priority and the proof await independent review. [Accadia, Lewański, and Ruzza, Theorem 6](https://arxiv.org/abs/2604.12880)
+The leading limiting polynomial also follows by specializing an earlier large-genus theorem of Accadia, Lewański, and Ruzza. The contribution claimed here is the explicit next term for the connected polynomial and the resulting directions and rates. A literature search found no earlier derivation of this directional formula. [Accadia, Lewański, and Ruzza, Theorem 6](https://arxiv.org/abs/2604.12880)
 
 ## Reproducing the checks
 

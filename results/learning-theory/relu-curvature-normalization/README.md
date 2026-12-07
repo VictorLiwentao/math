@@ -10,7 +10,7 @@ The bound holds for the squared loss printed in equation (2). Arbitrarily close 
 
 **Significance estimate.** 68/100. The factor changes the truth value of an explicit COLT conjecture. Both arguments concern all sufficiently small neighborhoods, and the positive bound handles unequal positive neuron splits.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](relu-curvature-normalization.pdf) · [LaTeX source](relu-curvature-normalization.tex) · [BibTeX](citation.bib)
 

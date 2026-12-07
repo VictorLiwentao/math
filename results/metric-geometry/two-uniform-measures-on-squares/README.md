@@ -8,4 +8,4 @@ On the disjoint union of a Euclidean square and a supremum-norm square, the dive
 
 Original question, Tom Leinster and Emily Roff (2019), Section 10, Question (4), comparison with Ostrovsky and Sirota. [Source](https://arxiv.org/abs/1908.11184)
 
-**Significance estimate 61/100.** Distinguishes the two definitions even with uniqueness and exact limiting probabilities. The difference is explained by classical planar covering density. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 61/100.** Distinguishes the two definitions even with uniqueness and exact limiting probabilities. The difference is explained by classical planar covering density.

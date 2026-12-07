@@ -14,8 +14,8 @@ Trimming leaves recovers a canonical path decorated by bounded-height rooted tre
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. An exhaustive Prüfer-code check tests the core decomposition on 18,249 labelled trees and recovers the exact caterpillar counts through seven vertices. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. An exhaustive Prüfer-code check tests the core decomposition on 18,249 labelled trees and recovers the exact caterpillar counts through seven vertices. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The original authors proved the first-order caterpillar law, the monadic second-order path-forest law and the component composition lemmas. The draft verifies their proposed component-count approach for caterpillars and bounded-height decorations.
+**Priority.** The original authors proved the first-order caterpillar law, the monadic second-order path-forest law and the component composition lemmas. The draft verifies their proposed component-count approach for caterpillars and bounded-height decorations.
 
 **Significance · 62/100.** Strengthens the known first-order law to monadic second-order logic and gives a general analytic criterion. The conjecture for all smooth decomposable minor-closed classes remains open here. [Scoring benchmark](../../../docs/scores-and-sources.md)

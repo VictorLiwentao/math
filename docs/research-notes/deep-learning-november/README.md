@@ -2,7 +2,7 @@
 
 Wentao Li · With assistance from OpenAI Codex · November 2026
 
-Five manuscripts answer specific questions about graph refinement, sparse networks, adversarial training, identifiability and a proposed equilibrium density. Five companion notes prove results under the hypotheses stated below and identify the broader questions that remain open. All ten arguments and their priority await independent review. Scores estimate mathematical significance on the archive’s scale, with the Riemann hypothesis and three-dimensional Navier–Stokes at 100.
+Five manuscripts answer specific questions about graph refinement, sparse networks, adversarial training, identifiability and a proposed equilibrium density. Five companion notes prove results under the hypotheses stated below and identify the broader questions that remain open. Scores estimate mathematical significance on the archive’s scale, with the Riemann hypothesis and three-dimensional Navier–Stokes at 100.
 
 ## Direct answers
 

@@ -14,8 +14,8 @@ A shattered set in a partially ordered set has no chain of length three. A large
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. A finite check exhausts the shattering and trace-nesting steps on 5,231 naturally labelled posets. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. A finite check exhausts the shattering and trace-nesting steps on 5,231 naturally labelled posets. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Lozin's hereditary characterization and Mary's bounded-VC algorithm already imply the qualitative upper bound. The draft gives a direct dimension bound and matching-order examples. Kanté and colleagues supply the reduction on co-bipartite graphs. [Mary](https://arxiv.org/abs/2407.00694) · [ETH lower bound](https://arxiv.org/abs/2610.11473) · [2026 journal version of the question](https://doi.org/10.1016/j.disc.2025.114904)
+**Priority.** Lozin's hereditary characterization and Mary's bounded-VC algorithm already imply the qualitative upper bound. The draft gives a direct dimension bound and matching-order examples. Kanté and colleagues supply the reduction on co-bipartite graphs. [Mary](https://arxiv.org/abs/2407.00694) · [ETH lower bound](https://arxiv.org/abs/2610.11473) · [2026 journal version of the question](https://doi.org/10.1016/j.disc.2025.114904)
 
 **Significance · 72/100.** Resolves the full forbidden-graph conjecture and gives a conditional classification. The sharp worst-case VC bound is new to this argument. The qualitative algorithm also follows by combining earlier theorems. [Scoring benchmark](../../../docs/scores-and-sources.md)

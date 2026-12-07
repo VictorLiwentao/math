@@ -2,7 +2,7 @@
 
 Wentao Li · November 22, 2026 · Research drafts prepared with assistance from OpenAI Codex
 
-Seven manuscripts give proposed answers to ten questions or specified parts of questions. Three answers use the same random-forcing model, and two use the same obstruction for summable ideals. Each row identifies the original formulation and the axioms used. Independent checking of the proofs and a full priority review are pending.
+Seven manuscripts give proposed answers to ten questions or specified parts of questions. Three answers use the same random-forcing model, and two use the same obstruction for summable ideals. Each row identifies the original formulation and the axioms used.
 
 | # | Original question | Proposed answer | Significance |
 | ---: | --- | --- | ---: |

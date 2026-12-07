@@ -10,7 +10,7 @@ Track the alternating cycle containing the largest pair of labels. On this space
 
 Here the tableau vectors are defined by the authors’ interpolation recursion. Their simultaneous-eigenvector proposal and their conjecture about acting on arbitrary class vectors are separate assertions. [Earlier noncommutation result](https://www.trureturing.org/research/coulter-do-2025-deformed-jucys-murphy-noncommutation/).
 
-**Verification.** The check compares the matching recursion with Jack Gram–Schmidt orthogonalization at two rational parameters. It performs 14,384 exact coefficient comparisons through rank five. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument. Independent mathematical review, priority review and Lean formalization are pending.
+**Verification.** The check compares the matching recursion with Jack Gram–Schmidt orthogonalization at two rational parameters. It performs 14,384 exact coefficient comparisons through rank five. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument.
 
 **Significance.** 68 on the catalogue’s 100-point scale. Identifies the shape sum in every rank and yields an ordered symmetric-function identity on the identity matching. The simultaneous eigenbasis proposed in the same paper fails to exist in general.
 

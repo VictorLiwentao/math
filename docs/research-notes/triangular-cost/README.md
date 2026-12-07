@@ -2,7 +2,7 @@
 
 Wentao Li · November 2026 · Prepared with assistance from OpenAI GPT-6.2 Astra
 
-For $T_t=\binom t2$, let $\mu(n)$ be the minimum of $\sum t_i$ over representations $n=\sum T_{t_i}$, and set $\mu(0)=0$. Hashuga, Herbine and Jensen used this function for the Apéry sets, genera and Frobenius numbers of quadratic numerical semigroups. Section 10 asks for tighter bounds. Reznick studied the inverse coverage problem for partitions with prescribed power sums. The cited works pose a direction rather than the eventual greedy statement below. Its independent priority is unconfirmed. [Hashuga, Herbine and Jensen](https://arxiv.org/abs/2009.01981) · [OEIS A336640](https://oeis.org/A336640) · [Reznick](https://doi.org/10.1016/0022-314X(89)90006-1)
+For $T_t=\binom t2$, let $\mu(n)$ be the minimum of $\sum t_i$ over representations $n=\sum T_{t_i}$, and set $\mu(0)=0$. Hashuga, Herbine and Jensen used this function for the Apéry sets, genera and Frobenius numbers of quadratic numerical semigroups. Section 10 asks for tighter bounds. Reznick studied the inverse coverage problem for partitions with prescribed power sums. The cited works pose a direction rather than the eventual greedy statement below. [Hashuga, Herbine and Jensen](https://arxiv.org/abs/2009.01981) · [OEIS A336640](https://oeis.org/A336640) · [Reznick](https://doi.org/10.1016/0022-314X(89)90006-1)
 
 ## Eventual exact recurrence
 

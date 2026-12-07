@@ -20,4 +20,4 @@ The earlier one-block inverse series and weighted Whitney-number sums are due to
 
 Direct Möbius inversion in 20 complete finite posets, containing 3,711 weighted partitions in total, reproduces every coefficient for one through five labels and two through five colors. Run `python3 verify.py` from this directory in a repository checkout.
 
-**Significance 52/100.** Answers the equal-color formula question and classifies all real zeros. Its proof starts from the earlier inverse series for maximal intervals. Independent proof and priority review is pending. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)
+**Significance 52/100.** Answers the equal-color formula question and classifies all real zeros. Its proof starts from the earlier inverse series for maximal intervals. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)

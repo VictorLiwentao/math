@@ -10,4 +10,4 @@ For any uniformly separated real set, let $N(r)$ count points with a distinct ne
 
 Original question by Sara Kališnik and Davorin Lešnik (2025), Conjecture 5.2, the necessity of boundedness. [Original source](https://arxiv.org/abs/2506.21128)
 
-**Significance estimate 64/100.** Settles the remaining implication of the proposed equivalence and gives a necessary and sufficient geometric criterion on uniformly separated real sets. The written proof awaits independent mathematical review and Lean verification. The priority assessment is provisional.
+**Significance estimate 64/100.** Settles the remaining implication of the proposed equivalence and gives a necessary and sufficient geometric criterion on uniformly separated real sets.

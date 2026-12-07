@@ -8,7 +8,7 @@ Every compact Euclidean set has a distributional microscopic weighting after tra
 
 Original question, Emily Roff and Simon Willerton (2026), Section 6.2–6.3, compact-set extension in fixed support coordinates. [Source](https://arxiv.org/abs/2607.05349v2)
 
-**Significance estimate 80/100.** Extends a finite-space and explicit-ball theory to arbitrary compact Euclidean support. Prior work established scalar first variation and finite-data flat limits. Independent mathematical review and priority confirmation are pending.
+**Significance estimate 80/100.** Extends a finite-space and explicit-ball theory to arbitrary compact Euclidean support. Prior work established scalar first variation and finite-data flat limits.
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)
 

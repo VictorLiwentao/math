@@ -8,6 +8,6 @@ Countable classes admit a target-dependent mistake cap on every vanishing-noise 
 
 **Significance estimate.** 47/100. It separates a uniform cap per target from merely having finitely many errors on each stream.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](vanishing-noise-budget.pdf) · [LaTeX source](vanishing-noise-budget.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/vanishing-noise-budget/citation.bib)

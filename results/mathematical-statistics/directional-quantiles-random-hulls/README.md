@@ -8,4 +8,4 @@ For symmetric positive continuous densities in fixed dimension, concentration ab
 
 Original question, Stanislav Nagy (2019), Problem 9, extending the multivariate Gnedenko law. [Source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 72/100.** An exact criterion extends a known log-concave law of large numbers. It identifies a broader class without giving rates for every member. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DirectionalQuantileHullCanonical.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 72/100.** An exact criterion extends a known log-concave law of large numbers. It identifies a broader class without giving rates for every member. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DirectionalQuantileHullCanonical.lean).

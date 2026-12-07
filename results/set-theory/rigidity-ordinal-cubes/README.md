@@ -14,8 +14,8 @@ Split cells using their first distinguishing coordinate. A small directed path o
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. An exhaustive test checks every subset of the three-bit cube and every candidate permutation. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. An exhaustive test checks every subset of the three-bit cube and every candidate permutation. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Hamkins and Palumbo handled sets of reals and certain products. Howard and Tachtsis proved rigidity for the whole cube. [2009 source](https://mathoverflow.net/questions/6262) · [Hamkins and Palumbo](https://arxiv.org/abs/1106.4635)
+**Priority.** Hamkins and Palumbo handled sets of reals and certain products. Howard and Tachtsis proved rigidity for the whole cube. [2009 source](https://mathoverflow.net/questions/6262) · [Hamkins and Palumbo](https://arxiv.org/abs/1106.4635)
 
 **Significance · 76/100.** Extends the theorem for sets of reals to arbitrary ordinal-indexed cubes and derives a global implication between two weak choice principles. [Scoring benchmark](../../../docs/scores-and-sources.md)

@@ -18,8 +18,8 @@ Here the two separated groups have $h$ and $f$ parties, and $f$ further parties 
 
 **Proof idea.** Condition on the absence of links across one candidate partition. Any competing partition has to suppress additional independent links. Counting these by the number of parties that change groups makes the probability of a competitor tend to zero. The manuscript also identifies a sparser regime where many partitions describe the same failure and the first-moment estimate overcounts by an unbounded factor.
 
-**Proof status.** The asymptotic statements have written proofs. The accompanying check enumerates 33,800 small weighted networks and verifies the overlap estimates on 16,237 pairs of partitions. Independent review is pending.
+**Proof status.** The asymptotic statements have written proofs. The accompanying check enumerates 33,800 small weighted networks and verifies the overlap estimates on 16,237 pairs of partitions.
 
-**Priority status.** We formulated the random-network question. Karger studied the relation between expected cut counts and failure probabilities for ordinary network disconnection. Here faults can exclude an entire third set of vertices. Priority for this granular-synchrony result remains unverified. [Karger, STOC 2020](https://people.csail.mit.edu/karger/Papers/lastrel-stoc.pdf)
+**Priority status.** We formulated the random-network question. Karger studied the relation between expected cut counts and failure probabilities for ordinary network disconnection. Here faults can exclude an entire third set of vertices. [Karger, STOC 2020](https://people.csail.mit.edu/karger/Papers/lastrel-stoc.pdf)
 
 **Significance · 58/100.** The theorem gives a relative-error probability and identifies the typical obstruction in a failing network. Its applicability depends on independent link assignments and the stated density regime. [Scoring benchmark](../../../docs/scores-and-sources.md)

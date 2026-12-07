@@ -10,7 +10,7 @@ The threshold has the predicted logarithmic and log-log terms and the stated add
 
 **Significance estimate.** 68/100. It derives a global threshold and the shape selected at coexistence in a nonlinear model of attention. The original authors predicted the constant.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](attention-large-inverse-temperature.pdf) · [LaTeX source](attention-large-inverse-temperature.tex) · [BibTeX](citation.bib)
 

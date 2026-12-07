@@ -8,7 +8,7 @@ For a fixed missing limit matrix, almost every tuple of more inputs than free pa
 
 **Significance estimate.** 60/100. Replaces an exponential grid with a parameter-linear threshold that works for arbitrary depth and fixed supports. It also gives a uniform generic-data statement for all missing matrices.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 21, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 21, 2026 found the following related results.
 
 The original paper provides the matrix-product criterion and the grid construction. The draft applies semialgebraic incidence dimension to the family of coincidence sets.
 

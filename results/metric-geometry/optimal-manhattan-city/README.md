@@ -8,4 +8,4 @@ A unit-volume optimal city is unique up to translation and null sets. Its minimu
 
 Original question, Carl Bender, Michael Bender, Erik Demaine and Sándor Fekete (2003), closing higher-dimensional question, 2004 journal issue. [Source](https://erikdemaine.org/papers/MinAvgDistance_JPhysA/)
 
-**Significance estimate 64/100.** Gives a sharp constant and uniqueness in a longstanding shape-optimization direction. The result leaves finite-dimensional optimal profiles implicit. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 64/100.** Gives a sharp constant and uniqueness in a longstanding shape-optimization direction. The result leaves finite-dimensional optimal profiles implicit.

@@ -14,4 +14,4 @@ The classification covers ordinary patterns, required position adjacencies and e
 
 The result classifies individual patterns in the positional sense used in Section 4.4. Linear combinations of counts and additional constraints on values are distinct questions.
 
-**Significance 58/100.** Completes the classification for individual position-vincular patterns, including endpoint anchors. The original paper had already established several positive and negative cases. Independent proof and priority review is pending.
+**Significance 58/100.** Completes the classification for individual position-vincular patterns, including endpoint anchors. The original paper had already established several positive and negative cases.

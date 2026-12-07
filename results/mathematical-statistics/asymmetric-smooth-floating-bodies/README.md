@@ -10,4 +10,4 @@ For small compact perturbations of a Gaussian preserving all directional medians
 
 Original question by Stanislav Nagy (2019), Problems 6 and 17, existence beyond the known symmetric families. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 68/100.** Supplies a new class for the stated existence questions and a stability argument covering every level. It leaves the full classification open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 68/100.** Supplies a new class for the stated existence questions and a stability argument covering every level. It leaves the full classification open.

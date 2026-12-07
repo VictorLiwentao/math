@@ -175,7 +175,7 @@ def build():
             label, module = proofs[folder]
             # An indexed proof makes the old blanket status inaccurate, including for partial coverage.
             for note in (bib_path.parent / "README.md", bib_path.parent / f"{slug}.tex"):
-                if re.search(r"Independent (?:proof review, priority confirmation|mathematical review, priority confirmation|review) and Lean verification are pending\.", note.read_text()):
+                if re.search(r"\bLean verification (?:is|are) pending\.", note.read_text()):
                     raise ValueError(f"Update the Lean coverage in {note.relative_to(ROOT)} to match {module}")
             lean_coverage = "Main theorem" if label == "✓ Main" else "Partial"
             lean_source = f"{REPO}/blob/main/{module}"
@@ -196,7 +196,7 @@ def build():
             "significance": {"scores": [int(s) for s in scores.split(" / ")], "rationale": rationale},
             "lean": {"coverage": lean_coverage, "source": lean_source},
             "python_check": f"{REPO}/blob/main/{folder}/verify.py" if folder in checks else None,
-            "status": "Research draft. Independent proof and priority review pending.",
+            "status": "Research draft.",
             "original_question": {
                 "source_year": int(year),
                 "attribution": WEB_LINK.sub(r"\1", attribution),

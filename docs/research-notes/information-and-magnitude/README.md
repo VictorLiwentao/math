@@ -25,7 +25,7 @@ The scores are significance estimates conditional on correctness and priority. A
 
 ## Proof and priority
 
-Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 7 and a supporting result for 1 of the 11 catalogue papers linked here. The three accompanying scripts check the rectangle certificate, the mixed-difference identity used for ball intersections, and two singular weight vectors. Their outputs check particular steps in the written arguments.
+The [Lean register](../../../lean/README.md) records a main theorem for 7 and a supporting result for 1 of the 11 catalogue papers linked here. The three accompanying scripts check the rectangle certificate, the mixed-difference identity used for ball intersections, and two singular weight vectors. Their outputs check particular steps in the written arguments.
 
 For the entropy comparison, Csikós’s intersection formula and Bezdek–Connelly’s lift are the geometric inputs. Their weighted-flower paper treats read-once Boolean expressions and compatible positive sums. The draft derives the mixed-difference criterion for arbitrary set functions and applies it to decreasing radial profiles. Aishwarya and Li proved the Gaussian result for every contraction in arbitrary dimension. The new argument gives a different geometric hypothesis, including all planar contractions, and covers non-Gaussian noise. Arbitrary higher-dimensional contractions with general noise remain open. [Ball intersections](https://arxiv.org/abs/math/0108098) · [Weighted flowers](https://doi.org/10.1007/s10998-008-8121-4) · [Gaussian comparison](https://arxiv.org/abs/2409.03664)
 

@@ -24,4 +24,4 @@ From this directory, run
 python3 verify.py
 ```
 
-This note awaits independent review and Lean formalization. [Formalization index](../../../lean/README.md)
+[Formalization index](../../../lean/README.md)

@@ -10,4 +10,4 @@ Integer coordinates and rational bounds for every matrix operation certify both 
 
 Original question by Steven Finch (2026), §7, Question 5. [Original source](https://arxiv.org/abs/2611.31045)
 
-**Significance estimate 62/100.** Certifies opposite signs in a single explicit example and transfers the obstruction to smooth disconnected curves. The support question was posed only recently. The written proof awaits independent mathematical review and Lean verification. The priority assessment is provisional.
+**Significance estimate 62/100.** Certifies opposite signs in a single explicit example and transfers the obstruction to smooth disconnected curves. The support question was posed only recently.

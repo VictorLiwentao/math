@@ -10,4 +10,4 @@ The distance integral operator is elliptic of order minus the dimension minus on
 
 Original question by Stefan Steinerberger (2026), §1.4, signed-measure question (4), with consequences for (2) and (3). [Original source](https://arxiv.org/abs/2602.19311)
 
-**Significance estimate 76/100.** Answers the smooth signed existence question in all dimensions and yields positive equilibria near spheres. The argument uses classical elliptic theory. The written proof awaits independent mathematical review and Lean verification. The priority assessment is provisional.
+**Significance estimate 76/100.** Answers the smooth signed existence question in all dimensions and yields positive equilibria near spheres. The argument uses classical elliptic theory.

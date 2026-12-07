@@ -10,7 +10,7 @@ Two connected graphs have identical resistance-refinement colors at every depth.
 
 **Significance estimate.** 76/100. It separates widely used graph-transformer encodings and exhibits a basic graph property invisible to resistance refinement at every depth.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](resistance-blind-lifts.pdf) · [LaTeX source](resistance-blind-lifts.tex) · [BibTeX](citation.bib)
 

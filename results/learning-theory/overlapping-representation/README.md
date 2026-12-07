@@ -8,6 +8,6 @@ Convex hulls of fresh group-membership vectors characterize uniform and nonunifo
 
 **Significance estimate.** 57/100. It extends the partition characterization to arbitrary countable group incidences.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](overlapping-representation.pdf) · [LaTeX source](overlapping-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/overlapping-representation/citation.bib)

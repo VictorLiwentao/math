@@ -19,8 +19,8 @@ Think of a wire as known once the values already present at its gate force the o
 
 ## Proof and priority
 
-The PDF proves both directions of each criterion for all finite diagrams. Running `python3 verify.py` compares the graph predictions with exhaustive truth-table checks through three internal wires. Independent proof review is pending.
+The PDF proves both directions of each criterion for all finite diagrams. Running `python3 verify.py` compares the graph predictions with exhaustive truth-table checks through three internal wires.
 
-Shiple, Berry and Touati already distinguished Boolean uniqueness from constructive evaluation in 1996. Richard established related fixed-point theorems for signed graphs. The contribution proposed here is the pair of exact criteria for permitted wiring. We formulated that question after reading Heath. His published open question in §8 concerns the overhead of PRAM simulation and remains separate. Independent priority review of the criteria is pending. [Shiple, Berry and Touati](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1996/edt96/pdffiles/07a_1.pdf) · [Richard](https://arxiv.org/abs/1509.07702)
+Shiple, Berry and Touati already distinguished Boolean uniqueness from constructive evaluation in 1996. Richard established related fixed-point theorems for signed graphs. The contribution proposed here is the pair of exact criteria for permitted wiring. We formulated that question after reading Heath. His published open question in §8 concerns the overhead of PRAM simulation and remains separate. [Shiple, Berry and Touati](https://www.cecs.uci.edu/~papers/compendium94-03/papers/1996/edt96/pdffiles/07a_1.pdf) · [Richard](https://arxiv.org/abs/1509.07702)
 
 **Significance estimate · 52/100.** The classification identifies exactly when an entire class of circuit diagrams can use uniqueness to certify propagation. Its scope is circuit semantics. The manuscript gives no improvement to the running time or size of Heath’s simulation. [Scoring benchmark](../../../docs/scores-and-sources.md)

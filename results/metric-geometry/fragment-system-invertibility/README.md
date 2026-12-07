@@ -10,4 +10,4 @@ A hypothetical null vector gives a signed measure with zero potential. Fourier p
 
 Original question by Sara Kališnik and Davorin Lešnik (2026), Question 8.1. [Original source](https://arxiv.org/abs/2609.26560)
 
-**Significance estimate 63/100.** Fully characterizes the solvability radii in an explicit recent question. The argument builds directly on the authors’ potential identity. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/CubicalFragmentSystem.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 63/100.** Fully characterizes the solvability radii in an explicit recent question. The argument builds directly on the authors’ potential identity. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/CubicalFragmentSystem.lean).

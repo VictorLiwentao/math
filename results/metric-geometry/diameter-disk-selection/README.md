@@ -10,7 +10,7 @@ The origin uniquely maximizes coverage. A fifth angular harmonic lowers its cove
 
 Original question by Stanislav Nagy (2025), Problem 29, the first selection question for diameter balls. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf)
 
-**Significance estimate 83/100.** Disproves a universal geometric selection bound with an exact maximum, even for a smooth distribution close to Gaussian. The optimal universal constant remains unknown. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DiskSelectionCounterexamples.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 83/100.** Disproves a universal geometric selection bound with an exact maximum, even for a smooth distribution close to Gaussian. The optimal universal constant remains unknown. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/DiskSelectionCounterexamples.lean).
 
 ## Formal statement and proof
 

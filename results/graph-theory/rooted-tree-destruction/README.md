@@ -14,4 +14,4 @@ Two nonisomorphic 39-vertex rooted trees have the same trivariate polynomial and
 
 Burghart supplied the smaller pair with equal admissible-subtree polynomials and the probability integral. The new step rearranges four copies of that pair.
 
-**Significance 63/100.** Resolves the principal outstanding invariant conjecture in the source. Its fringe-subtree argument then applies to asymptotically almost every rooted tree. Independent proof and priority review is pending.
+**Significance 63/100.** Resolves the principal outstanding invariant conjecture in the source. Its fringe-subtree argument then applies to asymptotically almost every rooted tree.

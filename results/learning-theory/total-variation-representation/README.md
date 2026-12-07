@@ -8,6 +8,6 @@ For countable partitions and countable target families, total-variation represen
 
 **Significance estimate.** 53/100. It settles the proposed change of distance for genuine partitions and separates it from worst-group error.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](total-variation-representation.pdf) · [LaTeX source](total-variation-representation.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/total-variation-representation/citation.bib)

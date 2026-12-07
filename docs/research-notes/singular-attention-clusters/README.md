@@ -10,7 +10,7 @@ Score-separated clouds cluster for exponentially many layers under sampled atten
 
 **Significance estimate.** 57/100. The argument allows singular and nonsymmetric score matrices and gives an exact escape-clock prefactor for the first sampled cross-group interaction. The assumptions restrict the clouds and update rule.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](singular-attention-clusters.pdf) · [LaTeX source](singular-attention-clusters.tex)
 

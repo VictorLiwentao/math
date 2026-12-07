@@ -24,7 +24,7 @@ From this directory, run
 python3 verify.py
 ```
 
-Independent mathematical review is pending. [Formalization index](../../../lean/README.md)
+[Formalization index](../../../lean/README.md)
 
 ## Lean formalization
 

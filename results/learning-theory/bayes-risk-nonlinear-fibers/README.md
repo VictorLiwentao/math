@@ -10,4 +10,4 @@ The forecast reports a direction and a height. Its level lines change direction 
 
 Original question by Rafael Frongillo and Ian A. Kash (2018), Bayes-risk conjecture in the discussion, later §6 of the Biometrika version. [Original source](https://arxiv.org/abs/1506.07212v2)
 
-**Significance estimate 74/100.** Disproves the proposed characterization of when a Bayes risk factors through a report. The example uses four outcomes and an explicit strictly eliciting loss. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NonlinearBayesRisk.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 74/100.** Disproves the proposed characterization of when a Bayes risk factors through a report. The example uses four outcomes and an explicit strictly eliciting loss. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NonlinearBayesRisk.lean).

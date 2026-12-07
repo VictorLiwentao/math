@@ -14,4 +14,4 @@ For every palette of size at least two, the same Bell graph can arise at the chr
 
 Hearn reports earlier Bell-graph coincidences due to Rozhoň and Šámal. This construction compares an optimal palette with a surplus palette.
 
-**Significance 41/100.** Answers an explicit recognition question with elementary witnesses, including a collision at identical palette and order. Independent proof and priority review is pending.
+**Significance 41/100.** Answers an explicit recognition question with elementary witnesses, including a collision at identical palette and order.

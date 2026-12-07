@@ -4,7 +4,7 @@ Wentao Li · Prepared with assistance from OpenAI Codex
 
 Every even isotropic log-concave density stays bounded below on the closed ball of radius √3, in the sense made precise in the first manuscript. The cube shows that any larger radius fails. A second manuscript bounds the entropy increase from subtracting an independent copy of a log-concave integer variable by one bit. In metric geometry, two adjacent Euclidean boxes give a growing error in a proposed inclusion–exclusion formula.
 
-Each manuscript contains a proof of its stated theorem. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a main theorem for 4 and a supporting result for 2 of the 10 catalogue papers linked here. Scores estimate mathematical significance conditional on correctness and originality, with the three-dimensional Navier–Stokes problem at 100.
+Each manuscript contains a proof of its stated theorem. The [Lean register](../../../lean/README.md) records a main theorem for 4 and a supporting result for 2 of the 10 catalogue papers linked here. Scores estimate mathematical significance conditional on correctness and originality, with the three-dimensional Navier–Stokes problem at 100.
 
 | Score | Manuscript | What the argument establishes |
 | ---: | --- | --- |

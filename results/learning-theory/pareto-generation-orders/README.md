@@ -14,8 +14,8 @@ Process the languages in a chosen order, giving each the earliest deadline compa
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. On 64 classes with infinite private tails, the program compares all greedy orders with every coordinatewise minimal feasible deadline vector. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. On 64 classes with infinite private tails, the program compares all greedy orders with every coordinatewise minimal feasible deadline vector. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The original paper gives a sufficient condition and examples of nonattainment. GenLimitLib formalizes earlier results from that paper. The theorem here concerns unrestricted generation rules and gives no decision procedure for an effective presentation. [ALT paper](https://proceedings.mlr.press/v313/charikar26a.html) · [GenLimitLib](https://github.com/pengzhang91/generation-in-the-limit-lib)
+**Priority.** The original paper gives a sufficient condition and examples of nonattainment. GenLimitLib formalizes earlier results from that paper. The theorem here concerns unrestricted generation rules and gives no decision procedure for an effective presentation. [ALT paper](https://proceedings.mlr.press/v313/charikar26a.html) · [GenLimitLib](https://github.com/pengzhang91/generation-in-the-limit-lib)
 
 **Significance · 63/100.** Gives a necessary and sufficient condition for the entire collection, including failures first visible at an infinite limit. The criterion is information-theoretic. [Scoring benchmark](../../../docs/scores-and-sources.md)

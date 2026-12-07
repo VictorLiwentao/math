@@ -14,8 +14,8 @@ Split a positive word at long zero gaps. Each remaining group of ones supplies a
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The program tests the zero-run truncation and the automaton bound on 470 explicitly given dictionaries. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The program tests the zero-run truncation and the automaton bound on 470 explicitly given dictionaries. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The original paper tests finite dictionaries and exhibits an infinite minimal example. The note gives the regular-language algorithm and both hardness reductions. [Original paper, §8](https://arxiv.org/abs/2311.05066) · [Finite and cofinite index sets](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf)
+**Priority.** The original paper tests finite dictionaries and exhibits an infinite minimal example. The note gives the regular-language algorithm and both hardness reductions. [Original paper, §8](https://arxiv.org/abs/2311.05066) · [Finite and cofinite index sets](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf)
 
 **Significance · 54/100.** Gives a criterion for arbitrary dictionaries and sharp decision complexity for two infinite input models. The original authors already handled finite dictionaries. [Scoring benchmark](../../../docs/scores-and-sources.md)

@@ -8,4 +8,4 @@ In ZF, selecting one point from each of countably many countably infinite sets a
 
 The proof starts with countably many rows of atoms. A support may contain finitely many entire rows and a set of density zero in each remaining row. This allows each row to be enumerated while preventing a single enumeration of their union. A small-index theorem for permutation groups reduces the graph argument to copies of individual rows. Infinite Ramsey theory then produces the required homogeneous set. The last section transfers the separation to pure ZF. [Dixon, Neumann and Thomas](https://doi.org/10.1112/blms/18.6.580)
 
-The negative implication is relative to the consistency of ZF. The manuscript gives a theoretical proof. Independent proof and priority review are pending. [Authors’ preprint](https://arxiv.org/abs/2410.18229)
+The negative implication is relative to the consistency of ZF. The manuscript gives a theoretical proof. [Authors’ preprint](https://arxiv.org/abs/2410.18229)

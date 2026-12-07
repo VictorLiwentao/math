@@ -8,7 +8,7 @@ Near almost every parameter, a finite batch determines agreement on the entire i
 
 **Significance estimate.** 66/100. Answers the symmetry conjecture and gives the dimension of the full local fiber even when additional symmetries occur. The determining batch depends on the neighborhood.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 The original paper proves an open-ball lemma for symmetry-identifiable parameters. Earlier work gives decisive batches, and later work treats fixed-batch fibers and identifiable open sets. The draft uses connected level sets of affine coefficients to obtain whole-function equivalence throughout a neighborhood.
 

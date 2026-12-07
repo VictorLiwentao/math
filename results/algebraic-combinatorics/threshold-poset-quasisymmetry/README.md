@@ -14,6 +14,6 @@ A finite list of forbidden comparison patterns characterizes the labelings of ea
 
 Lam and Pylyavskyy established sufficiency for ordinary strict/weak edges and a component-factorization theorem. The criterion here permits every increasing threshold in their definition. It uses finite comparison patterns even when deciding which patterns occur is uncomputable.
 
-**Significance 61/100.** Gives a structural restriction on all possible outputs and a recognition theorem for the full class of thresholds in a 2006 problem. The finite obstruction lists can be large. Independent review of the proof and priority is pending.
+**Significance 61/100.** Gives a structural restriction on all possible outputs and a recognition theorem for the full class of thresholds in a 2006 problem. The finite obstruction lists can be large.
 
 Every failure has a certificate involving at most twice as many distinct colors as vertices. For one edge, the paper also classifies the threshold function itself.

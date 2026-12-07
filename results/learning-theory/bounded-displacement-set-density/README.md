@@ -10,7 +10,7 @@ A smaller candidate can mimic the target while it can fill every rank deadline. 
 
 **Significance estimate: 55/100.** Characterizes a full range of density guarantees and extends an earlier deadline argument for exact identification.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 [Read the proof (PDF)](bounded-displacement-set-density.pdf) · [LaTeX source](bounded-displacement-set-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/bounded-displacement-set-density/citation.bib)
 

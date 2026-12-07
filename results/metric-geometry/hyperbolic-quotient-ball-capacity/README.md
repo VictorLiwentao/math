@@ -10,7 +10,7 @@ Original question, Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev a
 
 The common radius can depend on the desired shattering size. Constant-curvature small-ball bounds and the fixed unit-scale curvature question have different quantifiers.
 
-**Significance estimate 76/100.** Separates constant local curvature from global topology. The construction transfers finite graph incidence patterns into genuine hyperbolic distances. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/HyperbolicBallCapacity.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 76/100.** Separates constant local curvature from global topology. The construction transfers finite graph incidence patterns into genuine hyperbolic distances. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/HyperbolicBallCapacity.lean).
 
 ## Formal statement and proof
 

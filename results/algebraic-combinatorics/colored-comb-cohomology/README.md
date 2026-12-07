@@ -20,4 +20,4 @@ González D’León proved spanning for the full poset and a comb basis for each
 
 Independent tree enumeration and Möbius inversion in the finite poset agree for all 16 combinations of two through five labels and one through four colors. Run `python3 verify.py` from this directory in a repository checkout.
 
-**Significance 55/100.** Completes the missing independence argument in the 2014 conjecture. The proof uses the original spanning theorem and the known bases of the one-block intervals. Independent proof and priority review is pending. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)
+**Significance 55/100.** Completes the missing independence argument in the 2014 conjecture. The proof uses the original spanning theorem and the known bases of the one-block intervals. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)

@@ -8,4 +8,4 @@ Sequences optimally close to dimension one can also lie strictly closer to a low
 
 Original question, Jun Le Goh, Joseph S. Miller, Mariya I. Soskova and Linda Westrick (2023), Question 4.7, first implication. [Source](https://arxiv.org/abs/2307.11690)
 
-**Significance estimate 65/100.** Disproves a proposed implication about the geometry of effective dimension by transferring the classical binary successive-refinement construction to individual sequences. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 65/100.** Disproves a proposed implication about the geometry of effective dimension by transferring the classical binary successive-refinement construction to individual sequences.

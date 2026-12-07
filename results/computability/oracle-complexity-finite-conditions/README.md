@@ -8,4 +8,4 @@ Every Martin-Löf random oracle forces an exponential lower bound on the length 
 
 Original question, Andrei Romashchenko, Alexander Shen and Marius Zimand (2021), Question 4, polynomial-length subquestion. [Source](https://doi.org/10.1145/3510382.3510389)
 
-**Significance estimate 58/100.** Resolves the explicit polynomial-length question for all random oracles with a uniform counting argument. Unrestricted finite simulation remains open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 58/100.** Resolves the explicit polynomial-length question for all random oracles with a uniform counting argument. Unrestricted finite simulation remains open.

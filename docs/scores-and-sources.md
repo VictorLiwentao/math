@@ -6,7 +6,7 @@ The catalogue rates 325 research drafts on a 1–100 scale. A full resolution of
 
 On November 20, 2026, Anthropic mathematician Levent Alpöge announced a proposed proof of the Riemann hypothesis developed with Claude. On that date the Clay Mathematics Institute still listed the problem as unsolved. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [Clay’s problem page](https://www.claymath.org/millennium/Riemann-Hypothesis/)
 
-**Proof status.** The repository contains written arguments awaiting independent review. **Priority status.** Each source credits the people who posed the question or published the results that left a gap. Independent priority review is pending. The year dates the public source for that particular question or gap. Where the journal version came later, the table cites the earlier formulation.
+**Proof status.** The repository contains written arguments. **Priority status.** Each source credits the people who posed the question or published the results that left a gap. The year dates the public source for that particular question or gap. Where the journal version came later, the table cites the earlier formulation.
 
 [Computability](#computability) · [Cryptography](#cryptography) · [Set theory](#set-theory) · [Finite model theory](#finite-model-theory) · [Learning theory](#learning-theory) · [Graph theory](#graph-theory) · [Algebraic combinatorics](#algebraic-combinatorics) · [Lattice paths](#lattice-paths) · [Permutation patterns](#permutation-patterns) · [Number theory](#number-theory) · [Metric geometry](#metric-geometry) · [Mathematical statistics](#mathematical-statistics)
 

@@ -10,7 +10,7 @@ Triangular-hat sums and monotone decoders uniformly approximate every continuous
 
 **Significance estimate.** 62/100. It resolves the continuous approximation question and gives an explicit width bound at fixed spatial resolution. It uses classical lattice approximation and the authors’ order-separation theorem.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](monotone-set-universality.pdf) · [LaTeX source](monotone-set-universality.tex) · [BibTeX](citation.bib)
 

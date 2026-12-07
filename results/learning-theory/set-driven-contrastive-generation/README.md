@@ -10,7 +10,7 @@ The learner reconstructs a virtual history from the observed pairs. Each time a 
 
 **Significance estimate: 61/100.** Eliminates an entire information resource and yields a presentation-dependent witness criterion.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 [Read the proof (PDF)](set-driven-contrastive-generation.pdf) · [LaTeX source](set-driven-contrastive-generation.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/set-driven-contrastive-generation/citation.bib)
 

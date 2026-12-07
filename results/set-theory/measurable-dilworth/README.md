@@ -16,4 +16,4 @@ The paper also gives a counterexample on the usual Lebesgue square if only the c
 
 ## Proof and priority status
 
-The proof uses a transfinite construction, measurable envelopes, and the published Borel theorem. The planar construction follows a classical method. A finite simulation cannot test the measure-theoretic conclusion. Independent proof and priority review and Lean formalization are pending. [Sierpiński’s planar construction](https://doi.org/10.4064/fm-1-1-112-115)
+The proof uses a transfinite construction, measurable envelopes, and the published Borel theorem. The planar construction follows a classical method. A finite simulation cannot test the measure-theoretic conclusion. [Sierpiński’s planar construction](https://doi.org/10.4064/fm-1-1-112-115)

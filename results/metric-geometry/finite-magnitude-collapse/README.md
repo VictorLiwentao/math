@@ -10,7 +10,7 @@ In an example normalized to length one, the limiting magnitude is the square roo
 
 Original question by Sara Kališnik and Davorin Lešnik (2025), Conjecture 5.1, finite-subspace assertion. [Original source](https://arxiv.org/abs/2506.21128v2)
 
-**Significance estimate 79/100.** Resolves the remaining finite-limit assertion and exhibits the full size of the discontinuity in a compact convex ambient space. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteMagnitudeCollapse.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 79/100.** Resolves the remaining finite-limit assertion and exhibits the full size of the discontinuity in a compact convex ambient space. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteMagnitudeCollapse.lean).
 
 The [finite-star construction](../finite-sample-magnitude-discontinuity/) gives a simpler counterexample to the same clause at scale one.
 

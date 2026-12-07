@@ -14,8 +14,8 @@ The losing arms form a closed subset of the unit interval of size at most ℵ₁
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Hanneke and Yang proved independence for real-valued rewards and a hitting-measure criterion for binary rewards. The note applies classical set theory to two binary classes. Hanneke and Wang addressed the separate noisy-bandit question. [ALT 2025 paper](https://proceedings.mlr.press/v272/hanneke25c.html)
+**Priority.** Hanneke and Yang proved independence for real-valued rewards and a hitting-measure criterion for binary rewards. The note applies classical set theory to two binary classes. Hanneke and Wang addressed the separate noisy-bandit question. [ALT 2025 paper](https://proceedings.mlr.press/v272/hanneke25c.html)
 
 **Significance · 72/100.** Answers an explicit question at the intersection of learning theory and set theory. The first example needs only ordinary relative consistency, and its class definition uses a cardinality condition. [Scoring benchmark](../../../docs/scores-and-sources.md)

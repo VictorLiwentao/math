@@ -14,4 +14,4 @@ Two ordinary Tamari orbits of length 22 have down-degree totals 45 and 46. The s
 
 Eu, Hioe and Lee proposed the later extension. The transfer uses the invariance theorem of Adenbaum and coauthors. [Extension, 2026](https://arxiv.org/abs/2605.29431) · [Transfer theorem, 2026](https://arxiv.org/abs/2609.12983)
 
-**Significance 65/100.** Disproves a general conjecture about Tamari lattices and the homometry clause of a later extension. The witness verifies directly in the ordinary lattice and transfers to every increment vector for its path. Independent proof and priority review is pending.
+**Significance 65/100.** Disproves a general conjecture about Tamari lattices and the homometry clause of a later extension. The witness verifies directly in the ordinary lattice and transfers to every increment vector for its path.

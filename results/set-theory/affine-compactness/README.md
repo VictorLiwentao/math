@@ -22,7 +22,7 @@ The second theorem transfers all finite-template compactness principles of a fin
 
 The checker builds and independently verifies 22,095 deletion marginals modulo two across all ordered posets with one through five vertices. It also checks that each of the two possible uniform directions violates a four-point constraint. The manuscript supplies the integral argument and the forcing proof.
 
-The source search covered the 2017 compactness paper, the CSP dichotomy paper, Tardif’s 2026 paper, the September 2026 question and later records. I found no earlier proof of this direction. Independent proof and priority review are pending. [Rorabaugh, Tardif and Wehlau](https://lmcs.episciences.org/2663) · [Kátay, Tóth and Vidnyánszky](https://arxiv.org/abs/2310.00514) · [Tardif](https://lmcs.episciences.org/18764)
+The source search covered the 2017 compactness paper, the CSP dichotomy paper, Tardif’s 2026 paper, the September 2026 question and later records. I found no earlier proof of this direction. [Rorabaugh, Tardif and Wehlau](https://lmcs.episciences.org/2663) · [Kátay, Tóth and Vidnyánszky](https://arxiv.org/abs/2310.00514) · [Tardif](https://lmcs.episciences.org/18764)
 
 ## Formal statement and proof
 

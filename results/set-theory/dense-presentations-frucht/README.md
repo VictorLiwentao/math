@@ -14,8 +14,8 @@ A dense free group of permutations presents exactly the same finite-support mode
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Pinsky proved the sufficient obstruction and the atom-labelling theorem used in the converse. His author-hosted manuscript labels the same question Conjecture 12. [Author's manuscript](https://sites.math.rutgers.edu/~bp466/frucht.pdf)
+**Priority.** Pinsky proved the sufficient obstruction and the atom-labelling theorem used in the converse. His author-hosted manuscript labels the same question Conjecture 12. [Author's manuscript](https://sites.math.rutgers.edu/~bp466/frucht.pdf)
 
 **Significance · 69/100.** Refutes the proposed characterization and proves a positive criterion that explains the role of the presenting group. The model's failure of Frucht's theorem was already known. [Scoring benchmark](../../../docs/scores-and-sources.md)

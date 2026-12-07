@@ -10,7 +10,7 @@ A finite real-algebraic procedure decides uniform closedness on a cube at arbitr
 
 **Significance estimate.** 65/100. It answers the decision question for vector outputs and arbitrary fixed sparsity on the source domain. The template can be very large.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](relu-closedness-decision.pdf) · [LaTeX source](relu-closedness-decision.tex) · [BibTeX](citation.bib)
 

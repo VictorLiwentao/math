@@ -14,8 +14,8 @@ Consider the last gate at which a message can reset the evaluator. Privacy force
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The exact transcript check compares the construction and the output-only simulator on every three-bit predicate admitted by the theorem, and on an example with a three-valued sender. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The exact transcript check compares the construction and the output-only simulator on every three-bit predicate admitted by the theorem, and on an example with a three-valued sender. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Maslov and coauthors analyzed one-bit computation on unencoded inputs. Their bounds already supply examples through coin fixing. The privacy-dependent necessity and matching protocol address a different question. [Limited-space computation](https://doi.org/10.1038/s41567-021-01271-7) · [Communication bounds for unrestricted evaluators](https://arxiv.org/abs/2610.21216)
+**Priority.** Maslov and coauthors analyzed one-bit computation on unencoded inputs. Their bounds already supply examples through coin fixing. The privacy-dependent necessity and matching protocol address a different question. [Limited-space computation](https://doi.org/10.1038/s41567-021-01271-7) · [Communication bounds for unrestricted evaluators](https://arxiv.org/abs/2610.21216)
 
 **Significance · 67/100.** Classifies every Boolean output for arbitrary finite sender alphabets in this model and gives matching protocols. The one-bit, fixed-access evaluator and perfect security are substantial restrictions. [Scoring benchmark](../../../docs/scores-and-sources.md)

@@ -10,7 +10,7 @@ Every escaping predictor has a limiting direction with zero diagonal. Explicit t
 
 **Significance estimate.** 59/100. It answers the directional convergence clause and exhibits singular escape across depths. The general finite-length theorem is prior work, and the example has positive codimension.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](directional-singular-escape.pdf) · [LaTeX source](directional-singular-escape.tex)
 

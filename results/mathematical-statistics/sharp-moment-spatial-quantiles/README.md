@@ -10,4 +10,4 @@ A transverse variance lower bound controls the objective uniformly. A Pareto ray
 
 Original question by Dimitri Konen and Davy Paindaveine (2022), conjecture following Theorem 7.2. [Original source](https://doi.org/10.3150/21-BEJ1404)
 
-**Significance estimate 75/100.** Disproves the proposed weakening and identifies the sharp universal replacement. It treats the full unsettled power interval. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SharpSpatialPowerQuantiles.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 75/100.** Disproves the proposed weakening and identifies the sharp universal replacement. It treats the full unsettled power interval. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SharpSpatialPowerQuantiles.lean).

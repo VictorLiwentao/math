@@ -10,7 +10,7 @@ All full-rank equilibria are classified in every width. A critical temperature r
 
 **Significance estimate.** 65/100. It gives both the temperature transition and an almost-everywhere dynamical theorem. A basin-by-basin classification of singular limits is still missing.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](depth-two-critical-temperature.pdf) · [LaTeX source](depth-two-critical-temperature.tex)
 

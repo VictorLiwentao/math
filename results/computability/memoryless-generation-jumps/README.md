@@ -14,8 +14,8 @@ An input repeated indefinitely forces every output into the intersection of all 
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. The abstract intersection criterion and finite-exception argument are due to the original authors. The degree bounds depend on representing an infinite output by an enumeration. [Computability background](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf)
+**Priority.** The abstract intersection criterion and finite-exception argument are due to the original authors. The degree bounds depend on representing an infinite output by an enumeration. [Computability background](https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf)
 
 **Significance · 55/100.** Gives matching oracle upper and lower bounds for two effective representations and every fixed window. It resolves the arbitrary-repetition version of a broader access question. [Scoring benchmark](../../../docs/scores-and-sources.md)

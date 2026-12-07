@@ -10,4 +10,4 @@ Original question, Tom Leinster and Emily Roff (2019), Section 10, Question 2, m
 
 [Research report](../README.md)
 
-**Significance estimate 71/100.** Gives exact small-scale support across all polytopes and an all-scale restriction. The cube support problem at general radii remains open. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 71/100.** Gives exact small-scale support across all polytopes and an all-scale restriction. The cube support problem at general radii remains open.

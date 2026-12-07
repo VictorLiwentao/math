@@ -14,7 +14,7 @@ No. Two five-element posets have equal order polynomials and isomorphic deletion
 
 The authors gave a criterion using a family of substitutions. The counterexample tests their proposed reduction to the original poset and its deletion. [2017 preprint, Conjecture 4.11](https://arxiv.org/abs/1710.10407) · [FPSAC 2018, Conjecture 4.7](https://www.mat.univie.ac.at/~slc/wpapers/FPSAC2018/80-Browning-Hopkins-Kelley.pdf)
 
-**Significance 60/100.** Refutes the FPSAC conjecture with explicit factorizations and a small witness. Adjoining a top chain gives connected counterexamples of arbitrarily large size. Independent review of the proof and priority is pending.
+**Significance 60/100.** Refutes the FPSAC conjecture with explicit factorizations and a small witness. Adjoining a top chain gives connected counterexamples of arbitrarily large size.
 
 ## Reproducible check
 

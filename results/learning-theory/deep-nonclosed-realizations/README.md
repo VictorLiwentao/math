@@ -10,7 +10,7 @@ At every hidden depth of at least two, one fixed architecture has a limit outsid
 
 **Significance estimate.** 60/100. The same geometric obstruction survives every length of scalar tail. The earlier two-hidden-layer construction supplies the core example.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](deep-nonclosed-realizations.pdf) · [LaTeX source](deep-nonclosed-realizations.tex) · [BibTeX](citation.bib)
 

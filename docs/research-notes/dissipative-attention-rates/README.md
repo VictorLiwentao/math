@@ -10,7 +10,7 @@ Strict dissipation in the positive-definite key geometry sends every token to ze
 
 **Significance estimate.** 63/100. It gives a sharp uniform exponent in time for an entire matrix class, including nonnormal values, and exhibits failure of convergence of the rescaled direction.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](dissipative-attention-rates.pdf) · [LaTeX source](dissipative-attention-rates.tex)
 

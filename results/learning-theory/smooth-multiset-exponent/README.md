@@ -10,7 +10,7 @@ On multisets of size at most n the optimal lower-Hölder exponent is n for Gauss
 
 **Significance estimate.** 66/100. It turns a necessary smoothness obstruction into a sharp rate for common activations and yields a deterministic finite feature bank on each compact domain.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](smooth-multiset-exponent.pdf) · [LaTeX source](smooth-multiset-exponent.tex) · [BibTeX](citation.bib)
 

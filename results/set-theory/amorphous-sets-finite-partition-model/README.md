@@ -14,11 +14,11 @@ Permutations on half of an infinite block create an infinite orbit. If the orbit
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent mathematical review is pending.
+The PDF gives the full argument.
 
 Bruce proved that the atoms have no amorphous subset. Venkataramani credits Bruce with the arbitrary-rank question and records it as open in Table 1 and the discussion before Question 10.2. [Later statement](https://arxiv.org/abs/2610.29752)
 
-A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here. Priority awaits independent confirmation.
+A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here.
 
 **Significance estimate: 65/100.** Settles a decade-old question about arbitrary sets in a model without choice. The argument reaches beyond sets of atoms by analyzing group actions on arbitrary model objects. The 100-point benchmark is a full resolution of three-dimensional Navier–Stokes existence and smoothness.
 

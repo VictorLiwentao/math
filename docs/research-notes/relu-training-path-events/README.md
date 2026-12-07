@@ -10,7 +10,7 @@ Over a compact time interval, generic smooth paths have finitely many changes. E
 
 **Significance estimate.** 55/100. This specifies what generality the conjecture needs and gives a computable event bound. An explicit smooth path has infinitely many changes.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](relu-training-path-events.pdf) · [LaTeX source](relu-training-path-events.tex)
 

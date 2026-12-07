@@ -10,7 +10,7 @@ For positive-definite kernel and mobility matrices, three fixed-mass tokens can 
 
 **Significance estimate.** 65/100. It finds nonconvexity on a natural family of empirical measures in the opposite sign regime to the source theorem, even when the associated attention flow collapses to zero.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](twisted-attention-curvature.pdf) · [LaTeX source](twisted-attention-curvature.tex)
 

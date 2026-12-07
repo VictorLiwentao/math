@@ -37,7 +37,7 @@ The first edition and its proof transcripts are archived at the revision below. 
 
 ## Reproduce the release
 
-The first command rebuilds the ten PDFs, checks their bytes against the committed copies and runs the three companion scripts. Install SymPy for the Jack polynomial check. The second builds the reader derivations, reports their axiom dependencies and replays the 18 comparator packages using Lean’s default kernel, nanoda and con-ron. Independent mathematical review and priority confirmation are pending. [Workflow](../.github/workflows/research-release.yml) · [Reader statements](../lean/Statements/FifthResearchRelease.lean) · [Derivations](../lean/SolvedProblems/FifthResearchRelease.lean)
+The first command rebuilds the ten PDFs, checks their bytes against the committed copies and runs the three companion scripts. Install SymPy for the Jack polynomial check. The second builds the reader derivations, reports their axiom dependencies and replays the 18 comparator packages using Lean’s default kernel, nanoda and con-ron. [Workflow](../.github/workflows/research-release.yml) · [Reader statements](../lean/Statements/FifthResearchRelease.lean) · [Derivations](../lean/SolvedProblems/FifthResearchRelease.lean)
 
 ```sh
 python3 scripts/reproduce_release.py --edition fifth

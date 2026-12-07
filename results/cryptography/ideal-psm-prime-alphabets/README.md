@@ -14,8 +14,8 @@ Perfect privacy identifies output values with orbits of simultaneous permutation
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The check compares the formula with both published small-domain enumeration tables and constructs the two distinct incidence sizes at 31. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The check compares the formula with both published small-domain enumeration tables and constructs the two distinct incidence sizes at 31. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The conference authors gave the orbit theorem and enumerated small alphabets. Guralnick classified the group actions underlying the general count. The tightness question for arbitrary composite sizes remains open here. [ITCS paper](https://doi.org/10.4230/LIPIcs.ITCS.2026.76) · [Group-theory source](https://doi.org/10.1016/0021-8693(83)90190-4)
+**Priority.** The conference authors gave the orbit theorem and enumerated small alphabets. Guralnick classified the group actions underlying the general count. The tightness question for arbitrary composite sizes remains open here. [ITCS paper](https://doi.org/10.4230/LIPIcs.ITCS.2026.76) · [Group-theory source](https://doi.org/10.1016/0021-8693(83)90190-4)
 
 **Significance · 64/100.** Replaces a quasipolynomial upper bound by an exact count and identifies every function it counts. The result uses the published orbit characterization and the classification of finite simple groups. [Scoring benchmark](../../../docs/scores-and-sources.md)

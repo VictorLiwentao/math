@@ -8,4 +8,4 @@ At fixed dimension a small deficit forces total-variation closeness to an expone
 
 Original question, Bang-Xian Han, Guoqing Zhan, Chiyu Zhou and Zhuo-Nan Zhu (2026), Section VIII-C, stability. [Source](https://arxiv.org/abs/2610.15716)
 
-**Significance estimate 68/100.** Separates topologies of stability in a published question using the known equality classification. The modulus is qualitative. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 68/100.** Separates topologies of stability in a published question using the known equality classification. The modulus is qualitative.

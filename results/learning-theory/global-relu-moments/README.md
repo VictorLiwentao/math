@@ -10,7 +10,7 @@ For every fixed ReLU architecture, finitely many ordinary mixed Gaussian or prod
 
 **Significance estimate.** 73/100. One fixed list works for every parameter, including degenerate gates and changes of slope arbitrarily far from the origin. No uniform finite list of point evaluations can do that even for one ridge ReLU.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](global-relu-moments.pdf) · [LaTeX source](global-relu-moments.tex) · [BibTeX](citation.bib)
 

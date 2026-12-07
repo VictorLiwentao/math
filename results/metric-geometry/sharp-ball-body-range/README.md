@@ -10,7 +10,7 @@ Original question, Sergey G. Bobkov (2009), Section 2, following equation (2.5);
 
 Bobkov’s positive theorem supplies the complementary range. The question about Dupin floating bodies in his Section 6 remains separate. [Rational certificate](verify.py) · [Recent work on log-concave Ball bodies](https://arxiv.org/abs/2603.14134)
 
-**Significance estimate 79/100.** Identifies the exact universal exponent threshold even for densities with finite radial moments of every positive order and resolves the volume case raised explicitly by Bobkov. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SharpBallBodyRange.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 79/100.** Identifies the exact universal exponent threshold even for densities with finite radial moments of every positive order and resolves the volume case raised explicitly by Bobkov. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/SharpBallBodyRange.lean).
 
 ## Formal statement and proof
 

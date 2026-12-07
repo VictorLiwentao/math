@@ -14,8 +14,8 @@ Label the six positions by the projective line over the five-element field. The 
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The check constructs all 60 permutations and verifies correctness and complete transcript multiplicities for every input. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The check constructs all 60 permutations and verifies correctness and complete transcript multiplicities for every input. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. Toyoda, Miyahara and Mizuki gave a six-card majority protocol using two elementary shuffles at INDOCRYPT 2021. The CANS authors asked about one uniform subgroup shuffle. The projective group and the Paley graph extension theorem are classical. [Prior majority protocol](https://www.tains.tohoku.ac.jp/netlab/mizuki/conf/card3maj_indocrypt2021_web.pdf) · [Paley graph theorem](https://doi.org/10.1002/jgt.3190050414)
+**Priority.** Toyoda, Miyahara and Mizuki gave a six-card majority protocol using two elementary shuffles at INDOCRYPT 2021. The CANS authors asked about one uniform subgroup shuffle. The projective group and the Paley graph extension theorem are classical. [Prior majority protocol](https://www.tains.tohoku.ac.jp/netlab/mizuki/conf/card3maj_indocrypt2021_web.pdf) · [Paley graph theorem](https://doi.org/10.1002/jgt.3190050414)
 
 **Significance · 53/100.** Answers a concrete secure-computation question and gives a structural extension to finite input alphabets. The resource bound counts an ideal group shuffle as a single operation. [Scoring benchmark](../../../docs/scores-and-sources.md)

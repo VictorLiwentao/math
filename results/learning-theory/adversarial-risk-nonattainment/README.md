@@ -10,7 +10,7 @@ Two ReLU units approach the exact minimum robust absolute loss. Every continuous
 
 **Significance estimate.** 56/100. The obstruction applies at population level to continuous predictors of arbitrary capacity. It uses a particular loss and a simple threshold distribution.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](adversarial-risk-nonattainment.pdf) · [LaTeX source](adversarial-risk-nonattainment.tex) · [BibTeX](citation.bib)
 

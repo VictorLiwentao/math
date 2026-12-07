@@ -10,7 +10,7 @@ The negative logarithm of the optimal loss gap has order N to the power 1/s time
 
 **Significance estimate.** 69/100. It gives matching upper and lower rate scales, including a lower bound for the nonlinear loss itself. The model ties the classifier weights to the features.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](spherical-cross-entropy-rate.pdf) · [LaTeX source](spherical-cross-entropy-rate.tex) · [BibTeX](citation.bib)
 

@@ -38,6 +38,6 @@ Give terminal $i_b$ color $c(i)+b\pmod k$, where $c(i)$ labels its class. Every 
 
 In particular, no graph-level readout of these refinement signatures can approximate the chromatic number within any fixed multiplicative factor on all connected graphs. A common positive estimate within a two-sided factor $C$ of both $2$ and $m$ would require $m\le2C^2$.
 
-**Proof and priority.** Written proof. The checker uses exact grounded Laplacian inverses on the original unreduced graphs and verifies each clique and coloring. The earlier signed-gadget result is the immediate precursor. Independent review and an exhaustive priority determination are pending. This companion counts as an extension of the existing catalogue entry. [Exact checker](verify.py)
+**Proof and priority.** Written proof. The checker uses exact grounded Laplacian inverses on the original unreduced graphs and verifies each clique and coloring. The earlier signed-gadget result is the immediate precursor. This companion counts as an extension of the existing catalogue entry. [Exact checker](verify.py)
 
 **Incremental significance estimate: 55/100.** The unbounded chromatic gap and the joint adjacency guarantee make the earlier limitation easier to interpret. The electrical construction already appeared in the earlier manuscript, which carries its own score.

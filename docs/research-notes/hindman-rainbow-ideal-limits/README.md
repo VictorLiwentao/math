@@ -2,7 +2,7 @@
 
 Wentao Li · Research notes with OpenAI Codex assistance · November 22, 2026
 
-Three manuscripts give proposed complete answers to numbered questions. Two give theorems covering several clauses of broader questions. A sixth question has an answer that follows from earlier results. For the remaining four, the notes below identify a partial result or the exact point at which an approach falls short. All five new drafts await independent proof and priority review.
+Three manuscripts give proposed complete answers to numbered questions. Two give theorems covering several clauses of broader questions. A sixth question has an answer that follows from earlier results. For the remaining four, the notes below identify a partial result or the exact point at which an approach falls short.
 
 | Original question | Outcome | Significance / 100 |
 | --- | --- | ---: |

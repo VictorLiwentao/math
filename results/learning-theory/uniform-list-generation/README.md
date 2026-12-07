@@ -18,7 +18,7 @@ For general $r$, the faces of a simplex play the role of the endpoints, and the 
 
 For an arbitrary collection, the exact threshold for $k$ guesses is one more than the largest size of a finite common intersection whose subcollection still needs more than $k$ words to meet every language outside that intersection. The paper handles unbounded sizes and the empty-sample convention. This extends the ordinary closure dimension. [Raman, Li and Tewari, COLT 2025](https://proceedings.mlr.press/v291/raman25a.html)
 
-The checker compares the formula with direct list feasibility on small families, checks the pairwise intersections in the construction, and exhausts every two-coloring of the edges of the complete graphs on five and six vertices. The proof applies the classical finite Ramsey theorem at all list lengths. A literature search through November 19, 2026 found the published open question and related results on finite unions, without locating this separation. Priority remains provisional. Independent review is pending. [Related work on union closure](https://arxiv.org/abs/2506.18642)
+The checker compares the formula with direct list feasibility on small families, checks the pairwise intersections in the construction, and exhausts every two-coloring of the edges of the complete graphs on five and six vertices. The proof applies the classical finite Ramsey theorem at all list lengths. A literature search through November 19, 2026 found the published open question and related results on finite unions, without locating this separation. [Related work on union closure](https://arxiv.org/abs/2506.18642)
 
 ## Lean formalization
 

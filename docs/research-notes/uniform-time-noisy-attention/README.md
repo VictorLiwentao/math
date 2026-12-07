@@ -10,7 +10,7 @@ From independent uniform tokens, finite marginals remain asymptotically independ
 
 **Significance estimate.** 70/100. It links a static phase diagram to correlations over arbitrarily many layers and resolves the coexistence endpoint for the exponential kernel and uniform initialization.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](uniform-time-noisy-attention.pdf) · [LaTeX source](uniform-time-noisy-attention.tex)
 

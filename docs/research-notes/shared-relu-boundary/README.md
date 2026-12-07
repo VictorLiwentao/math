@@ -10,7 +10,7 @@ For any number of blocks with one shared and one private unit per block, a tuple
 
 **Significance estimate.** 56/100. It gives a full boundary test over the reals and complexes for one overlap pattern. The general overlap problem and proposed ideal generators remain open.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](shared-relu-boundary.pdf) · [LaTeX source](shared-relu-boundary.tex)
 

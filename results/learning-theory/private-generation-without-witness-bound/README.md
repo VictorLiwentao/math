@@ -10,7 +10,7 @@ For a finite family, the proof changes the sampling distribution one language at
 
 **Significance estimate: 62/100.** Extends a two-language obstruction to an exact finite-family classification and gives a geometric test for countable families.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 [Read the proof (PDF)](private-generation-without-witness-bound.pdf) · [LaTeX source](private-generation-without-witness-bound.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/private-generation-without-witness-bound/citation.bib)
 

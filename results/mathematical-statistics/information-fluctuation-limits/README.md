@@ -8,7 +8,7 @@ At every fixed variance fraction strictly between zero and one there are log-con
 
 Original question, Dongbin Li (2023), Conjecture 8, Section 3.3. [Source](https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69)
 
-**Significance estimate 84/100.** An exact classification replaces a conjectured universal central limit theorem. The concentration scale and sharp upper variance bound come from earlier work. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/InformationLimitClassification.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 84/100.** An exact classification replaces a conjectured universal central limit theorem. The concentration scale and sharp upper variance bound come from earlier work. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/InformationLimitClassification.lean).
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)
 

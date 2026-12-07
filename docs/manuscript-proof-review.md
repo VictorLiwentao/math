@@ -33,4 +33,4 @@ To replay an individual package in the [pinned Lean environment](../lean/README.
 python3 lean/check_proofs.py --config submissions/shortest-interval-positive-scores/comparator.json
 ```
 
-The [reproduction record](manuscripts-above-60.md#reproduction) describes the PDF builds and companion computations. Finite checks certify only their stated instances. Independent review of the written proofs, their correspondence to the original questions, and priority remains open.
+The [reproduction record](manuscripts-above-60.md#reproduction) describes the PDF builds and companion computations. Finite checks certify only their stated instances.

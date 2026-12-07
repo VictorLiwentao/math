@@ -10,4 +10,4 @@ Original question, Petra Laketa and Stanislav Nagy (2024), Lemma 7 and the pertu
 
 The dimension formula for generic column spans is due to Brakensiek, Gopi and Makam. The new step identifies which maximizing partitions are possible at a common relative-interior point. [Underlying theorem](https://arxiv.org/abs/2206.05256)
 
-**Significance estimate 65/100.** Answers the stated incidence question using an existing theorem from coding theory, then proves the constrained median-covering lemma. A companion draft constructs a unique non-data median. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/GenericSimplexTransversality.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 65/100.** Answers the stated incidence question using an existing theorem from coding theory, then proves the constrained median-covering lemma. A companion draft constructs a unique non-data median. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/GenericSimplexTransversality.lean).

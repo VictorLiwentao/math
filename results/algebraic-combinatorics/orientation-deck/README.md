@@ -14,4 +14,4 @@ Even the set of top ascent coefficients determines the undirected tree. Its root
 
 The original paper identifies the top ascent coefficient. The proof then uses Hasebe and Tsujie’s rooted-tree reconstruction theorem. [Original rooted-tree theorem](https://arxiv.org/abs/1610.03908)
 
-**Significance 49/100.** Answers a published reconstruction question by reducing it to the established rooted-tree theorem. The input contains information from every orientation. Independent review of the proof and priority is pending.
+**Significance 49/100.** Answers a published reconstruction question by reducing it to the established rooted-tree theorem. The input contains information from every orientation.

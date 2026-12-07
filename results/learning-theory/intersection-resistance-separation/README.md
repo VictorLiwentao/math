@@ -10,7 +10,7 @@ Cones over one cycle and over two shorter cycles have matching full-radius inter
 
 **Significance estimate.** 60/100. It establishes the missing direction of an explicit expressivity comparison by an infinite construction. The question concerns one structural encoding.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](intersection-resistance-separation.pdf) · [LaTeX source](intersection-resistance-separation.tex) · [BibTeX](citation.bib)
 

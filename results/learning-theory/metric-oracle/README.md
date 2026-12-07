@@ -8,6 +8,6 @@ On the real line, adaptive membership and finite-sample ERM value queries can fa
 
 **Significance estimate.** 51/100. It distinguishes membership testing from finding fresh valid points under a black-box interface.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](metric-oracle.pdf) · [LaTeX source](metric-oracle.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/metric-oracle/citation.bib)

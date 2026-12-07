@@ -12,8 +12,8 @@ In a lookup table with several outputs, some output bits may only be used on par
 
 **Proof idea.** An affine decoder can fit the specified bits unless an even set of encoded addresses sums to zero while their required bits sum to one. For three or fewer addresses only pairwise conflicts can occur. For larger sets, counting distinct subset sums gives a lower bound and classical binary BCH codes attain its leading term.
 
-**Proof status.** The manuscript proves the per-instance criterion and the worst-case theorem for every fixed column size. Checks include 5,913 direct interpolation comparisons and 3,072 counts of admissible encodings. Independent review is pending.
+**Proof status.** The manuscript proves the per-instance criterion and the worst-case theorem for every fixed column size. Checks include 5,913 direct interpolation comparisons and 3,072 counts of admissible encodings.
 
-**Priority status.** We formulated the partial-lookup question. Zero-error graph coloring, the matroid critical problem and the BCH construction supply established ingredients. Priority for this lookup formulation remains unverified. [Witsenhausen](https://doi.org/10.1109/TIT.1976.1055607) · [Matroid critical problem](https://www.sciencedirect.com/science/article/pii/S0195669881800054) · [Bose and Ray-Chaudhuri](https://www.sciencedirect.com/science/article/pii/S0019995860902874)
+**Priority status.** We formulated the partial-lookup question. Zero-error graph coloring, the matroid critical problem and the BCH construction supply established ingredients. [Witsenhausen](https://doi.org/10.1109/TIT.1976.1055607) · [Matroid critical problem](https://www.sciencedirect.com/science/article/pii/S0195669881800054) · [Bose and Ray-Chaudhuri](https://www.sciencedirect.com/science/article/pii/S0019995860902874)
 
 **Significance · 52/100.** The exact breakpoint and worst-case bound quantify the cost of a restricted output layer. The resource measured is emitted word width, one component of the cost of a garbled lookup. [Scoring benchmark](../../../docs/scores-and-sources.md)

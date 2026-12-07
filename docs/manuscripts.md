@@ -12,7 +12,7 @@ In the compact $L_1$ paper, two limits control the answer. Shrinking a fixed fin
 
 ## What the review established
 
-The revisions distinguish the published question, the argument given here, and the part encoded in Lean. Among the 116 papers below, 106 have a main theorem in Lean, six have a supporting result in Lean, and four have a written proof only. In Lean 4.35.0, 376 named declarations matched their statement modules after normalizing binder names and removing expression metadata. The audit records the axiom dependencies of each proof. Lean’s default kernel and the independent nanoda and con-ron kernels accepted the exported proof terms for all 376 declarations. Mathematical interpretation, priority and independent review remain separate questions. [Kernel verdicts](manuscript-review-checks.json) · [Declaration checks](remaining-manuscript-lean-checks.tsv) · [December 5 revision and checksums](remaining-manuscripts.json)
+The revisions distinguish the published question, the argument given here, and the part encoded in Lean. Among the 116 papers below, 106 have a main theorem in Lean, six have a supporting result in Lean, and four have a written proof only. In Lean 4.35.0, 376 named declarations matched their statement modules after normalizing binder names and removing expression metadata. The audit records the axiom dependencies of each proof. Lean’s default kernel and the independent nanoda and con-ron kernels accepted the exported proof terms for all 376 declarations. [Kernel verdicts](manuscript-review-checks.json) · [Declaration checks](remaining-manuscript-lean-checks.tsv) · [December 5 revision and checksums](remaining-manuscripts.json)
 
 Three examples show how to read the claims.
 
@@ -178,7 +178,7 @@ The expositions revisit known results. Each research note states its scope and c
 
 ## Reproducing the PDFs
 
-Verify the 351 PDFs in the December 6 proof-exposition revision with `sha256sum -c docs/manuscript-pdfs-2026-12-06.sha256` from the repository root. [Current PDF checksums](manuscript-pdfs-2026-12-06.sha256) · [Checksums before the exposition revision](https://github.com/VictorLiwentao/math/blob/447786e50422cc91aee479ebe39ee6f2a39bf795/docs/manuscript-pdfs-2026-12-06.sha256)
+Verify the 351 current PDFs with `sha256sum -c docs/manuscript-pdfs-2026-12-07.sha256` from the repository root. [December 7 PDF checksums](manuscript-pdfs-2026-12-07.sha256) · [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256)
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
 

@@ -10,4 +10,4 @@ The real report encodes a distribution. A single bounded identification equation
 
 Original question by Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner (2017), §5.2 norm-frontier question under Definition 5. [Original source](https://proceedings.mlr.press/v65/casalaina-martin17a.html)
 
-**Significance estimate 58/100.** Clarifies a consequential distinction between the unrestricted and smooth definitions. The encoding is discontinuous and gives no practical reduction in the data required to learn a distribution. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteAlphabetReports.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 58/100.** Clarifies a consequential distinction between the unrestricted and smooth definitions. The encoding is discontinuous and gives no practical reduction in the data required to learn a distribution. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteAlphabetReports.lean).

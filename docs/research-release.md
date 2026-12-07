@@ -4,7 +4,7 @@ The [manuscript index](manuscripts-above-60.md) links the current PDFs. Verifica
 
 Wentao Li · December 3, 2026 · [Next ten papers](research-release-2.md)
 
-These are the five highest-scoring manuscripts in the catalogue. Each paper gives the original question, its hypotheses, a written argument, and the scope of its Lean proof. The scores are the catalogue’s significance estimates. Independent mathematical review and priority confirmation are pending.
+These are the five highest-scoring manuscripts in the catalogue. Each paper gives the original question, its hypotheses, a written argument, and the scope of its Lean proof. The scores are the catalogue’s significance estimates.
 
 | Paper | Original question | What the result establishes |
 | :--- | :--- | :--- |

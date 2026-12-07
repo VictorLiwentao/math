@@ -10,7 +10,7 @@ Earlier counterexamples used densities with gaps. The proof holds the proposed o
 
 Original question by Jonas Brehmer and Tilmann Gneiting (2020), question after Theorem 3.8. [Original source](https://arxiv.org/abs/2007.05709)
 
-**Significance estimate 83/100.** Resolves an explicit question about a common forecasting model without imposing differentiability on the score. It concerns a specific interval forecast. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteGaussianIntervalScores.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 83/100.** Resolves an explicit question about a common forecasting model without imposing differentiability on the score. It concerns a specific interval forecast. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteGaussianIntervalScores.lean).
 
 ## Formal statement and proof
 

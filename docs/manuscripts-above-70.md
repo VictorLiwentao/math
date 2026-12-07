@@ -8,7 +8,7 @@ The table links the original question, the revised manuscript and the available 
 
 Each title page gives the latest revision date and links to the original PDF. Eight use the date printed on the first manuscript. The other 79 label the first Git commit date in Chicago time as “Original PDF archived.” For later editions, retain the original date and its link and update the last-revised date when the manuscript changes.
 
-**60** manuscripts have a main theorem in Lean, **20** have supporting results in Lean, and **7** have written proofs only. Each PDF identifies the scope of its verification. Independent mathematical review and priority confirmation are pending.
+**60** manuscripts have a main theorem in Lean, **20** have supporting results in Lean, and **7** have written proofs only. Each PDF identifies the scope of its verification.
 
 [Scores 80–87](#score-80-to-87) · [Scores 75–79](#score-75-to-79) · [Scores 71–74](#score-71-to-74) · [Reproduction](#reproduction)
 

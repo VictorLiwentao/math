@@ -14,8 +14,8 @@ In the binary vector-space permutation model, the only internal linear automorph
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Howard and Tachtsis proved upward preservation and used singleton incidence. Hu, Mao and Shen used the same vector-space model for dual Dedekind finiteness. [Vector-space model](https://arxiv.org/abs/2510.13508)
+**Priority.** Howard and Tachtsis proved upward preservation and used singleton incidence. Hu, Mao and Shen used the same vector-space model for dual Dedekind finiteness. [Vector-space model](https://arxiv.org/abs/2510.13508)
 
 **Significance · 67/100.** Gives a countermodel to the converse of the published power-set theorem and pinpoints the extra information that the power set can encode. [Scoring benchmark](../../../docs/scores-and-sources.md)

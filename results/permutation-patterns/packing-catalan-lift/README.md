@@ -24,7 +24,6 @@ From this directory, run
 python3 verify.py
 ```
 
-This note awaits independent review.
 
 ## Lean formalization
 

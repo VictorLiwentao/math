@@ -10,4 +10,4 @@ Original question, James Kuelbs and Joel Zinn (2013), positive halfspace-depth l
 
 The criterion uses the L² closure of the continuous linear observations and incorporates boundary points. [Original open direction](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 72/100.** Extends the covariance-space criterion to dependent log-concave laws and identifies a boundary phenomenon that continuous finite-dimensional probes alone do not reveal. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 72/100.** Extends the covariance-space criterion to dependent log-concave laws and identifies a boundary phenomenon that continuous finite-dimensional probes alone do not reveal.

@@ -8,4 +8,4 @@ The support dimension is an integer and is at least floor(s) + 1 for nonnegative
 
 Original question, Ryan Matzke (2024), UP24 Problem 3.1, recorded in 2025. [Source](https://arxiv.org/abs/2504.04845)
 
-**Significance estimate 64/100.** Improves the requested lower bound and identifies the exact dimension for integer exponents. The proof gives local Sobolev regularity on the largest charged faces. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 64/100.** Improves the requested lower bound and identifies the exact dimension for integer exponents. The proof gives local Sobolev regularity on the largest charged faces.

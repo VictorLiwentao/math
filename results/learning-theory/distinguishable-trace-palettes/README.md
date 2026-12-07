@@ -14,8 +14,8 @@ Take one language for every nonempty subset of an alphabet. Ramsey’s theorem m
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. The original paper proves a three-color lower bound for unrestricted trace functions and a sharp bound under a state-coloring restriction. A follow-up proves different bounds for language identification. [Follow-up paper](https://arxiv.org/abs/2607.11606) · [Higman’s lemma](https://doi.org/10.1112/plms/s3-2.1.326)
+**Priority.** The original paper proves a three-color lower bound for unrestricted trace functions and a sharp bound under a state-coloring restriction. A follow-up proves different bounds for language identification. [Follow-up paper](https://arxiv.org/abs/2607.11606) · [Higman’s lemma](https://doi.org/10.1112/plms/s3-2.1.326)
 
 **Significance · 58/100.** Raises the known three-color lower bound to an unbounded one for unrestricted trace functions. The growth rate and ordinary identification are separate questions. [Scoring benchmark](../../../docs/scores-and-sources.md)

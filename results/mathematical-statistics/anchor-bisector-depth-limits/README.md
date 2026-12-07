@@ -10,4 +10,4 @@ Original question, Stanislav Nagy (2025), Problem 15, centering question; Dai an
 
 [Dai and López-Pintado’s algorithm and rate](https://doi.org/10.1080/01621459.2021.2011298) · [Nagy’s centering question](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf)
 
-**Significance estimate 72/100.** Separates two errors in a published estimator and identifies a missing sampling term in its one-dimensional rate. The exact limiting law is derived for Gaussian data. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 72/100.** Separates two errors in a published estimator and identifies a missing sampling term in its one-dimensional rate. The exact limiting law is derived for Gaussian data.

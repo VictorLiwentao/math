@@ -14,8 +14,8 @@ In each block a hypothesis omits a small set of points. For learning it is enoug
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The finite check exhausts both encoding formats on 4,262 realizable samples. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The finite check exhausts both encoding formats on 4,262 realizable samples. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The original equivalence assumes union boundedness. Hanneke and Yang also use that assumption for their converse reduction. [2019 journal article](https://doi.org/10.1038/s42256-018-0002-3) · [COLT 2023 paper](https://proceedings.mlr.press/v195/hanneke23d.html)
+**Priority.** The original equivalence assumes union boundedness. Hanneke and Yang also use that assumption for their converse reduction. [2019 journal article](https://doi.org/10.1038/s42256-018-0002-3) · [COLT 2023 paper](https://proceedings.mlr.press/v195/hanneke23d.html)
 
 **Significance · 73/100.** Separates two notions of learnability in a question dating to 2017 and quantifies the gap. The separate finite-VC compression question remains open here. [Scoring benchmark](../../../docs/scores-and-sources.md)

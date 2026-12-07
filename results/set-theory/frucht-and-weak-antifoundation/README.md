@@ -14,9 +14,9 @@ A single application of Frucht's theorem supplies a rigid graph containing a cop
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Chen and Ju provide the reverse chain, the graph expansion and the earlier global and dependent-choice bounds. The draft supplies reusable labels from one set-sized instance of Frucht's theorem.
+**Priority.** Chen and Ju provide the reverse chain, the graph expansion and the earlier global and dependent-choice bounds. The draft supplies reusable labels from one set-sized instance of Frucht's theorem.
 
 **Significance · 76/100.** Identifies four previously distinguished principles and answers three published implication questions with one construction. The equivalence concerns weak representations of non-well-founded sets. [Scoring benchmark](../../../docs/scores-and-sources.md)
 

@@ -14,4 +14,4 @@ Equality of ζ is equivalent to equality of substring-composition multisets of t
 
 The binary words are due to Acharya, Das, Milenkovic, Orlitsky and Pan. The result identifies what their construction implies for the later switching question. [Original string construction](https://arxiv.org/abs/1403.2439)
 
-**Significance 60/100.** Characterizes equality of the invariant by a string reconstruction criterion and disproves its proposed converse to switching. Independent proof and priority review is pending.
+**Significance 60/100.** Characterizes equality of the invariant by a string reconstruction criterion and disproves its proposed converse to switching.

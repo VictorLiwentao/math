@@ -10,7 +10,7 @@ For Equation (442), applying the proposed operator to the degree-three element �
 
 The two scores follow the order of the conjectures in the original paper.
 
-**Verification.** The script reconstructs the rational change of basis from the Lax matrix and Jack scalar product. It verifies the required eleven nonzero traces and prints each term that contributes to the coefficient 16. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument. Independent mathematical review, priority review and Lean formalization are pending.
+**Verification.** The script reconstructs the rational change of basis from the Lax matrix and Jack scalar product. It verifies the required eleven nonzero traces and prints each term that contributes to the coefficient 16. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument.
 
 **Significance.** 52 / 62 on the catalogue’s 100-point scale. The score of 52 is for the short trace obstruction to the general differential formula in 6.12. The score of 62 is for refuting the independent factorization in 6.14 under its full goodness hypothesis, one degree beyond the author’s checks.
 

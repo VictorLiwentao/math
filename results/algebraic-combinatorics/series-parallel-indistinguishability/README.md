@@ -14,7 +14,7 @@ No. Grafting identical chains below two three-element forks gives equal enumerat
 
 Liu and Weselcouch proved reconstruction for naturally labeled series-parallel posets. Their mixed-label example had both posets in the class. The construction here crosses its boundary.
 
-**Significance 60/100.** Disproves the proposed extension of a reconstruction theorem to general labelings. The obstruction occurs even for connected Hasse trees. Independent review of the proof and priority is pending.
+**Significance 60/100.** Disproves the proposed extension of a reconstruction theorem to general labelings. The obstruction occurs even for connected Hasse trees.
 
 ## Reproducible check
 

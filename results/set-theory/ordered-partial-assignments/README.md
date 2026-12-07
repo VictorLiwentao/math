@@ -20,4 +20,4 @@ The published definition of an all-input reduction also has an exception when em
 
 ## Verification and priority
 
-The checker exhausts all 421,875 ordered singleton-list systems at the three-point base case and verifies the boundary constructions. The five-page proof handles the induction and arbitrary variable sets. The source search located the finite result and Bodor’s proof with finite choice. Independent proof and priority review and Lean formalization are pending. [Finite partial-assignment and promise-CSP framework](https://doi.org/10.1145/3457606)
+The checker exhausts all 421,875 ordered singleton-list systems at the three-point base case and verifies the boundary constructions. The five-page proof handles the induction and arbitrary variable sets. The source search located the finite result and Bodor’s proof with finite choice. [Finite partial-assignment and promise-CSP framework](https://doi.org/10.1145/3457606)

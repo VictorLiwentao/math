@@ -8,4 +8,4 @@ Howard and Tachtsis assume that from an uncountable family of nonempty finite se
 
 For each point of the ith set, ask for an entire tuple of choices through index i. Gathering the answers on one level gives a bounded number of candidate tuples. At each length, retain the first finite trace that recurs infinitely often. Indexing by natural numbers makes that step deterministic. The surviving finite sets of prefixes map onto each other. Their sizes eventually stabilize, at which point each prefix has a unique extension.
 
-The three-page manuscript proves the infinite statement directly. The authors’ separate Question 1 concerns families with no common bound on their sizes and remains outside the conclusion. Independent proof and priority review are pending. [Journal version](https://doi.org/10.4064/fm250514-20-7)
+The three-page manuscript proves the infinite statement directly. The authors’ separate Question 1 concerns families with no common bound on their sizes and remains outside the conclusion. [Journal version](https://doi.org/10.4064/fm250514-20-7)

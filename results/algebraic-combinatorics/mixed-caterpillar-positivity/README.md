@@ -14,7 +14,7 @@ A descent-preserving injection explains the comparison and extends it to any att
 
 The authors exhibited the five-vertex inequality. Their 2025 correction concerns the hypotheses of a different caterpillar theorem. [Corrected paper and diagram](https://www.linux.bucknell.edu/~pm040/Papers/P_partition_positivity.pdf) · [Published correction](https://doi.org/10.1007/s00026-025-00744-3)
 
-**Significance 46/100.** Gives a uniform explanation of the authors’ displayed inequality. The result addresses that question and allows side posets with arbitrary internal structure. Independent review of the proof and priority is pending.
+**Significance 46/100.** Gives a uniform explanation of the authors’ displayed inequality. The result addresses that question and allows side posets with arbitrary internal structure.
 
 ## Reproducible check
 

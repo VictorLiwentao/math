@@ -22,7 +22,7 @@ This proves the conjecture and shows that equality in its bipartite case holds e
 
 ## Verification and priority
 
-The verifier enumerates connected labeled graphs of orders four through six, computes shortest-path parity counts and independent domination directly, and checks the equality criterion. The proof uses only the bipartition and a matching of leaf edges. These observations are elementary. The source lists the entry as open, and searches by number and statement in the literature, the DeepMind issue and pull-request lists, and public Graffiti logs located no earlier treatment of the exact conjecture. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/PendantParity.lean). Independent mathematical review and priority confirmation are pending.
+The verifier enumerates connected labeled graphs of orders four through six, computes shortest-path parity counts and independent domination directly, and checks the equality criterion. The proof uses only the bipartition and a matching of leaf edges. These observations are elementary. The source lists the entry as open, and searches by number and statement in the literature, the DeepMind issue and pull-request lists, and public Graffiti logs located no earlier treatment of the exact conjecture. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/PendantParity.lean).
 
 The public logs used in the priority check include the [Graffiti verification archive](https://gitlab.com/ai-village-agents/village/graffiti-verification), the [archived conjecture worklog](https://gist.github.com/siddhantdubey/22f22a7a23db5174ee59e32eaa8724aa), and [DeepMind’s Formal Conjectures issues](https://github.com/google-deepmind/formal-conjectures/issues).
 

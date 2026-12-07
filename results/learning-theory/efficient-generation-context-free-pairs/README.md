@@ -14,8 +14,8 @@ Two pushdown automata check alternating steps of the same deterministic computat
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. Li and coauthors pose the natural-class direction after an oracle-query separation. Arenas and coauthors use split computation histories with finite intersection for sample lower bounds. The draft requires infinite intersection throughout and classifies efficient generation in the explicit-string model. [ICML 2026 paper](https://proceedings.mlr.press/v306/arenas26a.html)
+**Priority.** Li and coauthors pose the natural-class direction after an oracle-query separation. Arenas and coauthors use split computation histories with finite intersection for sample lower bounds. The draft requires infinite intersection throughout and classifies efficient generation in the explicit-string model. [ICML 2026 paper](https://proceedings.mlr.press/v306/arenas26a.html)
 
 **Significance · 65/100.** Gives an exact undecidability classification and a fixed-pair separation for explicit outputs. The lower bound measures running time and uses long shared strings. [Scoring benchmark](../../../docs/scores-and-sources.md)

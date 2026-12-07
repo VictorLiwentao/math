@@ -10,7 +10,7 @@ Two fixed targets and a countable family of auxiliary targets share finite sets 
 
 **Significance estimate: 57/100.** Refutes a proposed necessity condition that holds on every finite class.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 The checker verifies the membership patterns, crossing partners and output branches on finite representatives of the construction. [Run the finite check](verify.py)
 

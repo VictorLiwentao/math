@@ -8,6 +8,6 @@ Class-average distances give the two singular-curve weightings directly. A separ
 
 Original question, Emily Roff and Simon Willerton (2026), Examples 3.10–3.11 and Remark 3.12(2). [Source](https://arxiv.org/abs/2607.05349v2)
 
-**Significance estimate 50/100.** Answers the direct-computation question. The authors already reported both example vectors, and the general test can take factorial time. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/MicroscopicMomentDecision.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 50/100.** Answers the direct-computation question. The authors already reported both example vectors, and the general test can take factorial time. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/MicroscopicMomentDecision.lean).
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)

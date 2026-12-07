@@ -10,7 +10,7 @@ A local update that caps neighbor counts has no such characterization, even on c
 
 **Significance estimate.** 64/100. It refutes a general criterion in GNN expressivity using a local update. Existing positive results for standard 1-WL and its characterized relatives still apply.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](stable-refinement-counts.pdf) · [LaTeX source](stable-refinement-counts.tex) · [BibTeX](citation.bib)
 

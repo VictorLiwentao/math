@@ -10,4 +10,4 @@ A smooth invertible reparametrization of two probabilities satisfies the conject
 
 Original question by Rafael Frongillo and Ian A. Kash (2015), Conjecture 19. [Original source](https://proceedings.mlr.press/v40/Frongillo15.html)
 
-**Significance estimate 66/100.** Disproves a specific proposed test for elicitability, with an explicit false report. Other methods still elicit the forecast. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/CanonicalIdentificationIntegral.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 66/100.** Disproves a specific proposed test for elicitability, with an explicit false report. Other methods still elicit the forecast. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/CanonicalIdentificationIntegral.lean).

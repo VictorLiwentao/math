@@ -10,6 +10,6 @@ The proof compares two ways to write a vector’s coordinates in positional nota
 
 **Significance estimate: 48/100.** An entropy gap answers a structural density question for this specific family of compression models.
 
-**Proof status.** Written research draft awaiting independent review. **Priority status.** A targeted literature check found the original question and related work. Priority awaits independent review.
+**Proof status.** Written research draft. **Priority status.** A targeted literature check found the original question and related work.
 
 [Read the proof (PDF)](abelian-refinement-density.pdf) · [LaTeX source](abelian-refinement-density.tex) · [Download BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/abelian-refinement-density/citation.bib)

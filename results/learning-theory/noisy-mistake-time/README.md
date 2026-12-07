@@ -8,7 +8,7 @@ One generator retains the finite-class noisy mistake bound at every horizon and 
 
 **Significance estimate.** 66/100. The argument combines the published sharp-form mistake inequality with protection against arbitrarily late corrupt observations.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](noisy-mistake-time.pdf) · [LaTeX source](noisy-mistake-time.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/noisy-mistake-time/citation.bib)
 

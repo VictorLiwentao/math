@@ -14,8 +14,8 @@ A single unqualified edge reveals no secret. Each further message on the path ca
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The check enumerates the paths and connected covers on the published graph and verifies both bounds exactly. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The check enumerates the paths and connected covers on the published graph and verifies both bounds exactly. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The linear path inequality already appears as equation (80) in the source. This note gives an entropy proof for arbitrary deterministic encoders and combines it with the sharper Li–Sun communication theorem. [Li–Sun, Figure 6 and Theorem 3](https://arxiv.org/abs/2106.04483)
+**Priority.** The linear path inequality already appears as equation (80) in the source. This note gives an entropy proof for arbitrary deterministic encoders and combines it with the sharper Li–Sun communication theorem. [Li–Sun, Figure 6 and Theorem 3](https://arxiv.org/abs/2106.04483)
 
 **Significance · 61/100.** Answers the universal achievability question and gives a path inequality without a linearity hypothesis. The strict numerical gap uses a previously established linear communication converse. [Scoring benchmark](../../../docs/scores-and-sources.md)

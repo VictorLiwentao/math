@@ -8,7 +8,7 @@ Two proper empirical risk minimizers on one label-symmetric class have realizabl
 
 **Significance estimate.** 73/100. A shared label dictionary resolves a longstanding question about how much the choice of empirical minimizer can matter under symmetry.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](symmetric-erm.pdf) · [LaTeX source](symmetric-erm.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/symmetric-erm/citation.bib)
 

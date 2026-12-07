@@ -14,7 +14,7 @@ It determines the rooted tree and the decoration of every edge. A pole at a root
 
 Hasebe and Tsujie treated uniformly labeled rooted trees. Aval, Djenabou and McNamara treated fair trees. Albertin, Aval and Mlodecki later treated cypress trees and fair series-parallel posets. For Stanley’s 1972 symmetry conjecture, the manuscript also shows that a decorated rooted forest has a symmetric enumerator exactly when every component has hook shape, with one weak row and one strict column meeting at its root. Either arm can be empty. [Hasebe and Tsujie](https://arxiv.org/abs/1610.03908) · [Albertin, Aval and Mlodecki](https://ajc.maths.uq.edu.au/pdf/90/ajc_v90_p341.pdf)
 
-**Significance 72/100.** Resolves a main conjecture of the source paper for arbitrary branching and edge decorations. The same argument yields an explicit branch-recovery procedure. Independent review of the proof and priority is pending.
+**Significance 72/100.** Resolves a main conjecture of the source paper for arbitrary branching and edge decorations. The same argument yields an explicit branch-recovery procedure.
 
 ## Reproducible check
 

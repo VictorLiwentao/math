@@ -8,6 +8,6 @@ For an axis-connected finite vertex set and every compact set between it and its
 
 Original question, Gautam Aishwarya (2021), Section 4.1, extension of Lemma 3.3.3. [Source](https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487)
 
-**Significance estimate 62/100.** Extends the single-simplex identity to arbitrary connected coordinate-edge networks by prescribing all signed coordinate marginals. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 62/100.** Extends the single-simplex identity to arbitrary connected coordinate-edge networks by prescribing all signed coordinate marginals.
 
 [Research report and priority notes](../../../docs/research-notes/information-and-magnitude/)

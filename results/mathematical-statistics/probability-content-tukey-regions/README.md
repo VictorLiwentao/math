@@ -10,4 +10,4 @@ The two laws were constructed by Nagy. Fourier inversion gives their density rat
 
 Original question by Stanislav Nagy (2019), Problem 10, probability contents of depth regions. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 63/100.** Answers a separate identifiability question about region probabilities and rules out dimension-independent multiplicative recovery. It is a short consequence of a prior construction. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TukeyRegionProbabilityContents.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 63/100.** Answers a separate identifiability question about region probabilities and rules out dimension-independent multiplicative recovery. It is a short consequence of a prior construction. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TukeyRegionProbabilityContents.lean).

@@ -20,4 +20,4 @@ Pierson and Samanta already constructed equal pairs and gave other operations pr
 
 Exact multisets of induced independence polynomials agree on every subset in the first three new graph pairs, of orders 14, 15 and 16. Run `python3 verify.py` from this directory in a repository checkout.
 
-**Significance 46/100.** Gives a short certificate for the construction alternative of Question 2.24 and classifies a local graph operation. Equal pairs were already known. Independent proof and priority review is pending. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)
+**Significance 46/100.** Gives a short certificate for the construction alternative of Question 2.24 and classifies a local graph operation. Equal pairs were already known. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)

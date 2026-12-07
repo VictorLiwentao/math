@@ -2,7 +2,7 @@
 
 Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
 
-The main manuscript answers two questions from Yuandong Tian’s ICML 2017 paper on the population loss of two ReLU neurons. The second manuscript determines the limiting covariance rank in a Gaussian attention experiment posed by Castin and colleagues. The table records the precise disposition of ten questions. Scores are estimates of significance if the arguments are correct and new, with three-dimensional Navier–Stokes at 100. Independent proof and priority review are pending.
+The main manuscript answers two questions from Yuandong Tian’s ICML 2017 paper on the population loss of two ReLU neurons. The second manuscript determines the limiting covariance rank in a Gaussian attention experiment posed by Castin and colleagues. The table records the precise disposition of ten questions. Scores are estimates of significance if the arguments are correct and new, with three-dimensional Navier–Stokes at 100.
 
 | Question and original source | Outcome |
 | --- | --- |

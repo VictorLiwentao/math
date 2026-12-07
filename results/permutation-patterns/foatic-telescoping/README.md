@@ -14,4 +14,4 @@ The certificates in all thirteen rows hold. The proofs use corner entries of per
 
 Mao proposes the certificates and proves the record-preservation proposition used in the last two rows. This draft groups the table as a single contribution.
 
-**Significance 49/100.** Establishes all thirteen pointwise identities in the source table. Several orbit averages were already known, and the record identities follow directly from a proposition in the source. Independent proof and priority review is pending.
+**Significance 49/100.** Establishes all thirteen pointwise identities in the source table. Several orbit averages were already known, and the record identities follow directly from a proposition in the source.

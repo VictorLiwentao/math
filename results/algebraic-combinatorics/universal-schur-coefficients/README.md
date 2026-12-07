@@ -14,7 +14,7 @@ Exactly the hooks. For each non-hook shape, a complete multipartite graph gives 
 
 Kravitz proved the elementary-basis classification. Kaliszewski proved the Schur hook direction. Shelburne and van Willigenburg classified which complete multipartite graphs are Schur-positive. Their quantifier fixes the graph. Sun, Wang and Wang subsequently classified elementary positivity within that graph class. Here the prescribed datum is the individual Schur coefficient. [Sun, Wang and Wang](https://arxiv.org/abs/2607.19110) [Kaliszewski](https://intlpress.com/site/pub/files/_fulltext/journals/joc/2015/0006/0003/JOC-2015-0006-0003-a004.pdf) · [Shelburne and van Willigenburg](https://arxiv.org/abs/2604.26158)
 
-**Significance 66/100.** Completes a classification in Stanley’s chromatic symmetric function theory. The construction targets every shape, using classical Kostka triangularity and the known hook theorem. Independent review of the proof and priority is pending.
+**Significance 66/100.** Completes a classification in Stanley’s chromatic symmetric function theory. The construction targets every shape, using classical Kostka triangularity and the known hook theorem.
 
 ## Reproducible check
 

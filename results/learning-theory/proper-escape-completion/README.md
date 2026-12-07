@@ -10,7 +10,7 @@ Every unbounded trajectory eventually leaves every bounded set. The result holds
 
 **Significance estimate.** 57/100. It rules out recurrent returns even near the singular boundary and strengthens a recent almost-everywhere theorem. It concerns one matrix sensing model.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](proper-escape-completion.pdf) · [LaTeX source](proper-escape-completion.tex) · [BibTeX](citation.bib)
 

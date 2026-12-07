@@ -14,4 +14,4 @@ On a 32-element fence one 237-step orbit has total ideal size 3,774. The propose
 
 The source proved the prediction for several short fences and checked small parameters. This result concerns the order-ideal assertion in part (b).
 
-**Significance 53/100.** Disproves the order-ideal half-average conjecture for uniform odd fences. A single explicit orbit suffices. Independent proof and priority review is pending.
+**Significance 53/100.** Disproves the order-ideal half-average conjecture for uniform odd fences. A single explicit orbit suffices.

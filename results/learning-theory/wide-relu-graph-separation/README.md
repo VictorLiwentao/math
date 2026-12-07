@@ -10,7 +10,7 @@ Width 2n+2 suffices at every fixed depth on graphs of at most n vertices. The ex
 
 **Significance estimate.** 68/100. It proves the conjectured width guarantee for a common graph architecture and gives a concrete width independent of depth. The lower-bound exponent can deteriorate with depth.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](wide-relu-graph-separation.pdf) · [LaTeX source](wide-relu-graph-separation.tex) · [BibTeX](citation.bib)
 

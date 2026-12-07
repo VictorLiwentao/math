@@ -8,7 +8,7 @@ Integer simplex grids on rational subspaces generate the entire single-combinati
 
 **Significance estimate.** 57/100. Constructs a finite list for every collection of shallow activation patterns. It resolves the specified family of rank constraints, while other equations may contribute to the full ideal.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 Finkel, Fu and Wu gave explicit generators under conditions on the selected patterns. Alexandr and coauthors settled the two-block ideal. The interpolation argument concerns the rank family in Problem 35 for arbitrary collections.
 

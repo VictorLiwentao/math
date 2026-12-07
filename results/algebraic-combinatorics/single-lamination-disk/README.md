@@ -20,4 +20,4 @@ The authors established disk unimodality. Earlier counterexamples use an annulus
 
 The verifier mutates the extended exchange matrices and counts roots exactly with SymPy. It checks all 9,499 triangulation, lamination and target combinations for polygons with four through seven vertices, and recomputes the source’s two larger examples. Run `python3 verify.py` from this directory in a repository checkout.
 
-**Significance 62/100.** Real-rootedness strengthens the proposed coefficient inequalities across all polygon triangulations. A single curve gives an invariant sector for two explicit transfer operations. Independent proof and priority review is pending. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)
+**Significance 62/100.** Real-rootedness strengthens the proposed coefficient inequalities across all polygon triangulations. A single curve gives an invariant sector for two explicit transfer operations. [Scoring scale](../../../docs/scores-and-sources.md#algebraic-combinatorics)

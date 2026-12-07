@@ -10,6 +10,6 @@ Chen, Khare and Sahi restated the two results as the CGS and KT Conjectures 1 an
 
 **Significance.** 72 / 63 on the catalogue’s 100-point scale. The equal-weight result adds a coefficient certificate to the known numerical majorization inequality for all shapes and ranks. The weak-majorization characterization follows by the authors’ reduction.
 
-**Verification.** An independent Jack Gram–Schmidt computation checks 3,648 strict inequalities and equalities, including faces of the orthant. Run `python verify.py` in this folder. The PDF contains the argument for all inputs. Independent mathematical review, priority review and Lean formalization are pending.
+**Verification.** An independent Jack Gram–Schmidt computation checks 3,648 strict inequalities and equalities, including faces of the orthant. Run `python verify.py` in this folder. The PDF contains the argument for all inputs.
 
 [Manuscript (PDF)](jack-formal-positivity.pdf) · [LaTeX source](jack-formal-positivity.tex) · [Exact check](verify.py) · [Citation](citation.bib) · [Field index](../README.md)

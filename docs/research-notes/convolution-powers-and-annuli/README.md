@@ -12,7 +12,7 @@ Wentao Li · December 1, 2026 · Prepared with assistance from OpenAI Codex
 | Han, Zhan, Zhou and Zhu (2026), equation (61) | The product exponential admits a positive first variation under a convex Lipschitz change of potential exactly when $(2-p)^n>2$, for $0<p<1$. In the plane, a single explicit hinge gives a counterexample at order one-half. [Proof](renyi-variation.md) | This gives a lower bound on the sharp global constant. The converse criterion controls first variations alone. |
 | Damelin and Shu (2025), §1.1 | For every $d\ge2$ and every pair-attraction exponent $2<a<4$, the global minimizer has full annular support immediately below the sphere threshold. Both boundary radii converge to the critical radius. [Proof](annuli.md) | The general onset of the hole is undetermined. An announced preprint could overlap the theorem. |
 
-The three notes give arguments for the stated theorems and are outside the solved-problem catalogue. All four manuscripts await independent proof and priority review.
+The three notes give arguments for the stated theorems and are outside the solved-problem catalogue.
 
 ## Priority checks
 

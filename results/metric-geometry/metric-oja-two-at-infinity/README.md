@@ -8,4 +8,4 @@ A limit formula using normalized distance functions gives the exact directional 
 
 Original question, Vida Zamanifarizhandi and Joni Virta (2024), Section 6(b), spurious outliers for two-observation Oja depth. [Source](https://arxiv.org/abs/2411.11580)
 
-**Significance estimate 64/100.** Explains the outlier mechanism on positive definite matrices and its precise exception. It does not quantify the empirical performance on compact spheres. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 64/100.** Explains the outlier mechanism on positive definite matrices and its precise exception. It does not quantify the empirical performance on compact spheres.

@@ -8,6 +8,6 @@ Among compact sets of the same positive Riesz capacity, the centered ball minimi
 
 Original question, Carrie Clark and Richard S. Laugesen (2024), Conjecture 1.4. [Source](https://arxiv.org/abs/2403.12867)
 
-**Significance estimate 73/100.** Completes a published conjecture in potential theory across all its exponents and dimensions. The comparison follows from classical ball potentials and gives a sharp equality criterion. Its demonstrated impact is within potential theory. Independent mathematical review, priority confirmation and Lean verification are pending.
+**Significance estimate 73/100.** Completes a published conjecture in potential theory across all its exponents and dimensions. The comparison follows from classical ball potentials and gives a sharp equality criterion. Its demonstrated impact is within potential theory.
 
 [Research notes and related results](../../../docs/research-notes/capacity-and-diversity/README.md)

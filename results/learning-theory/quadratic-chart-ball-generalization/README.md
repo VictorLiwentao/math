@@ -10,4 +10,4 @@ Original question, Gokul Bhusal, Delanna Do, Ekaterina Merkurjev, Kevin Miller a
 
 The constants depend on intrinsic dimension, volume, density, quadratic size and the permitted chart radius.
 
-**Significance estimate 61/100.** Proves the stated quadratic-chart extension with explicit constants using the authors’ covering theorem and a radial derivative estimate. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/QuadraticChartGeneralization.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 61/100.** Proves the stated quadratic-chart extension with explicit constants using the authors’ covering theorem and a radial derivative estimate. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/QuadraticChartGeneralization.lean).

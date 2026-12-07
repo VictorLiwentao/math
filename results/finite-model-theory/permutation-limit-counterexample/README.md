@@ -36,4 +36,4 @@ python3 verify.py
 
 For a finite illustration, take all permutations through size 10 as the base class and allow two decreasing blocks. The exact probabilities at sizes 11 and 12 are $907200/907709$ and $1/4084$. This example exhibits one change. The cited infinite construction supplies changes at arbitrarily large sizes. [Checker](verify.py)
 
-I found no earlier negative answer to Question 5.4 in the sources checked. The proof and priority claim await independent review. Lean formalization is pending. [Verification guide](../../../docs/verification.md)
+I found no earlier negative answer to Question 5.4 in the sources checked. Lean formalization is pending. [Verification guide](../../../docs/verification.md)

@@ -8,7 +8,7 @@ A curve of layer-generic parameters fails transversality at vertices escaping to
 
 **Significance estimate.** 48/100. Disproves a specific topology conjecture and locates the failure on the unbounded input domain. The original paper already supplied the underlying escaping-intersection idea.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 Remark 5.4 of the source exhibits combinatorial instability of a transversal parameter. An added active feature and final threshold turn that geometric change into a loss of node transversality.
 

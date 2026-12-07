@@ -14,11 +14,11 @@ Fix a finite partition supporting an infinite family of equivalence classes. Som
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent mathematical review is pending.
+The PDF gives the full argument.
 
 Banerjee’s 2021 preprint contrasts Bruce’s model with the basic Fraenkel model, where the infinite Ramsey theorem holds. The equivalence relation and the comparability coloring are both defined inside Bruce’s model. [Revised question](https://arxiv.org/abs/2109.05914v4) · [Bruce’s construction](https://scholar.rose-hulman.edu/rhumj/vol17/iss1/4/)
 
-A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here. Priority awaits independent confirmation.
+A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here.
 
 **Significance estimate: 55/100.** One explicit Boolean algebra answers both the order and Ramsey questions in this model. It gives a short explanation of why the choice of supports affects Ramsey behavior. The 100-point benchmark is a full resolution of three-dimensional Navier–Stokes existence and smoothness.
 

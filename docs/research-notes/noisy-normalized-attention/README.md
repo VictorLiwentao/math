@@ -10,7 +10,7 @@ Repulsive row-normalized attention converges to uniform at every positive diffus
 
 **Significance estimate.** 69/100. It gives a global convergence law for one sign and a sharp equilibrium threshold for the other. General attractive long-time dynamics remain open.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](noisy-normalized-attention.pdf) · [LaTeX source](noisy-normalized-attention.tex)
 

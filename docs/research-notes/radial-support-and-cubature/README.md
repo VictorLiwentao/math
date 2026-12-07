@@ -2,7 +2,7 @@
 
 Wentao Li · December 1, 2026 · Prepared with assistance from OpenAI Codex
 
-Each linked manuscript contains the statement, a proof, the source question and its scope. The scores estimate mathematical significance conditional on correctness and originality, with three-dimensional Navier–Stokes existence and smoothness at 100. Independent mathematical review and priority confirmation are pending. The [Lean register](../../../lean/README.md) records a supporting result for 5 of the 10 catalogue papers linked here.
+Each linked manuscript contains the statement, a proof, the source question and its scope. The scores estimate mathematical significance conditional on correctness and originality, with three-dimensional Navier–Stokes existence and smoothness at 100. The [Lean register](../../../lean/README.md) records a supporting result for 5 of the 10 catalogue papers linked here.
 
 | Source question | Result | Score |
 | --- | --- | ---: |

@@ -10,7 +10,7 @@ The critical couplings separate quadratically in every fixed dimension. A positi
 
 **Significance estimate.** 63/100. It proves a global scaling law from a local bifurcation calculation and identifies the positive coefficient that makes the prediction work. It concerns the same attention model as the large-inverse-temperature result.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](attention-tricritical-threshold.pdf) · [LaTeX source](attention-tricritical-threshold.tex) · [BibTeX](citation.bib)
 

@@ -10,7 +10,7 @@ A three-outcome quadratic score gives the example. Its mixed derivative detects 
 
 Original question by Rafael Frongillo and Ian A. Kash (2015), Conjecture 14. [Original source](https://proceedings.mlr.press/v40/Frongillo15.html)
 
-**Significance estimate 76/100.** Disproves a decade-old characterization of nonlinear forecast coordinates using a short explicit construction. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NonseparableForecast.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 76/100.** Disproves a decade-old characterization of nonlinear forecast coordinates using a short explicit construction. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/NonseparableForecast.lean).
 
 ## Formal statement and proof
 

@@ -14,4 +14,4 @@ Two 23-vertex trees agree on the counts of all 14,532 subtrees by all three stat
 
 The authors give earlier examples for weaker invariants. Michael Tang’s example in their revised Section 7.2 separates the full and half-generalized degree polynomials. The result here concerns their separate Question 2.
 
-**Significance 61/100.** An explicit obstruction to reconstruction persists under an arbitrary uniform attachment of leaves. It resolves a proposed refinement of two classical tree invariants. Independent proof and priority review is pending.
+**Significance 61/100.** An explicit obstruction to reconstruction persists under an arbitrary uniform attachment of leaves. It resolves a proposed refinement of two classical tree invariants.

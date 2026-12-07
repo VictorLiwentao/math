@@ -17,5 +17,3 @@ Original question by Stanislav Nagy (2019), Problem 1, finite-expectation questi
 The formal theorem compares every depth value and every coordinate moment of total degree at most the chosen order. Its baseline uses three smooth patches and a polynomial tail.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L52) · [Reference theorem](../../../lean/Statements/FiniteMomentDepthNonuniqueness.lean#L1487) · [Lean proof](../../../lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean) · [Comparator targets](../../../lean/submissions/finite-moment-tukey-nonuniqueness/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
-
-Independent mathematical review and priority confirmation are pending.

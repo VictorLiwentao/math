@@ -10,7 +10,7 @@ A single matrix rank test decides whether training from a fixed initialization a
 
 **Significance estimate.** 68/100. It gives an exact and computable answer in the overwide regime, including exceptional initializations. The model has two linear factors.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](overwide-intrinsic-dynamics.pdf) · [LaTeX source](overwide-intrinsic-dynamics.tex) · [BibTeX](citation.bib)
 

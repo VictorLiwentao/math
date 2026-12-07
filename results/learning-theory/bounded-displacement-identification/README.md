@@ -14,11 +14,11 @@ For each target and each starting time, a finite witness must separate the targe
 
 ## Proof and priority
 
-The PDF gives the full argument. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/Displacement.lean). Independent mathematical review and priority confirmation are pending.
+The PDF gives the full argument. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/Displacement.lean).
 
 The source gives an impossibility example using exact enumerations. Angluin’s classical criterion treats arbitrary positive presentation order. Kleinberg and Wei study partial enumeration with a different identification goal. The theorem here is information-theoretic and assumes every target element occurs exactly once. [COLT version, Appendix D.1](https://proceedings.mlr.press/v336/mehrotra26a.html) · [Angluin](https://doi.org/10.1016/S0019-9958(80)90285-5) · [Kleinberg and Wei](https://arxiv.org/abs/2511.05295)
 
-A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question. Priority awaits independent confirmation.
+A search of the primary literature and follow-up work through November 19, 2026 did not identify an earlier resolution of this specific question.
 
 **Significance estimate: 60/100.** Gives both a learning rule and a matching adversary for every displacement factor in the exact-enumeration model. The argument extends the classical finite tell-tale method. A full resolution of the three-dimensional Navier–Stokes existence and smoothness problem sets the benchmark at 100.
 

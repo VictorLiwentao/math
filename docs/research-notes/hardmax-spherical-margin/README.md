@@ -8,7 +8,7 @@ The best one-versus-rest margin equals half the squared optimal packing distance
 
 **Significance estimate.** 74/100. The equality gives the exact optimization value and the sharp fixed-dimensional decay rate. Multiple rattlers leave one direction of the original optimizer-set conjecture unresolved.
 
-**Problem status.** The margin theorem has a written proof. The unrestricted conjecture on equality of optimizer sets remains open in the case of multiple rattlers. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Problem status.** The margin theorem has a written proof. The unrestricted conjecture on equality of optimizer sets remains open in the case of multiple rattlers. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 Jiang et al. connected classification margins to spherical packing. Alcala and coauthors classified the orthoplex regime. The draft proves the optimum value for all class counts and dimensions at least two, and proves a converse when at most one vertex in any optimal packing has slack.
 

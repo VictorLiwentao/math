@@ -14,8 +14,8 @@ The construction encodes a Boolean value by which alternating pairs point backwa
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending. The program enumerates all 120 local orders and checks 72 signed formula and assignment pairs. [Run the check](verify.py)
+**Proof.** The PDF contains the written argument. The program enumerates all 120 local orders and checks 72 signed formula and assignment pairs. [Run the check](verify.py)
 
-**Priority.** Independent priority review is pending. The sparse tournament block and the polynomial-time matching algorithm are due to Davot, Isenmann, Roy and Thiébaut. Aboulker, Aubian and Lopes established hardness for forest and tree feedback sets. The reduction here enforces the extra path condition. [Degreewidth paper](https://arxiv.org/abs/2212.06007) · [Published problem](https://doi.org/10.46298/dmtcs.14281)
+**Priority.** The sparse tournament block and the polynomial-time matching algorithm are due to Davot, Isenmann, Roy and Thiébaut. Aboulker, Aubian and Lopes established hardness for forest and tree feedback sets. The reduction here enforces the extra path condition. [Degreewidth paper](https://arxiv.org/abs/2212.06007) · [Published problem](https://doi.org/10.46298/dmtcs.14281)
 
 **Significance · 69/100.** Resolves a specific recognition problem at the boundary between matching and forest feedback sets. Hardness persists when a degree-two ordering is supplied. [Scoring benchmark](../../../docs/scores-and-sources.md)

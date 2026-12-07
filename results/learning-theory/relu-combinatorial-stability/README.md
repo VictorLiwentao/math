@@ -8,7 +8,7 @@ At almost every choice of weights and biases, small perturbations preserve the e
 
 **Significance estimate.** 70/100. Resolves a structural conjecture at every finite depth and width. The contribution is the application of compatible semialgebraic triviality to all activation signs, including boundary cells.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 21, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 21, 2026 found the following related results.
 
 Finkel, Fu and Wu proved a shallow bias-free characterization and generic pattern stability in the deep bias-free setting. They identified the passage to combinatorial stability as the remaining step in November 2026. The topological theorem used in the draft is due to Hardt.
 

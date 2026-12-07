@@ -22,7 +22,7 @@ When the weights are $x,y,z$ with $z=x+y$, the minimum is $2z^n$ in order three 
 
 ### Sources, review and significance
 
-Gurvits’s 2008 sparsity theorem already supplies the stronger lower estimate that Shevelev requested. Schrijver’s weighted inequality and earlier graph-cover results underlie the sharp-rate calculation. Shevelev’s Lemma 11 evaluates the cyclic example used in the odd-order construction and in order four. I have not established first priority for the explicit rate or for the exact minimum over unrestricted supports when $z=x+y$. Independent proof review is pending. [Gurvits](https://doi.org/10.37236/790) · [Schrijver](https://ir.cwi.nl/pub/2154/2154D.pdf) · [Vontobel](https://arxiv.org/abs/1107.4196) · [Lelarge](https://arxiv.org/abs/1507.04739)
+Gurvits’s 2008 sparsity theorem already supplies the stronger lower estimate that Shevelev requested. Schrijver’s weighted inequality and earlier graph-cover results underlie the sharp-rate calculation. Shevelev’s Lemma 11 evaluates the cyclic example used in the odd-order construction and in order four. I have not established first priority for the explicit rate or for the exact minimum over unrestricted supports when $z=x+y$. [Gurvits](https://doi.org/10.37236/790) · [Schrijver](https://ir.cwi.nl/pub/2154/2154D.pdf) · [Vontobel](https://arxiv.org/abs/1107.4196) · [Lelarge](https://arxiv.org/abs/1507.04739)
 
 My provisional significance estimate is **27/100** for the sharp rate and the finite minimum together. The formulas cover all orders and distinguish a change in the extremal behavior as the largest weight crosses the sum of the other two. The matrix class is specialized, and the general lower-bound and graph-cover methods have a substantial history.
 

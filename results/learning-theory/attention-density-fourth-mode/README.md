@@ -10,7 +10,7 @@ For small nonzero anisotropy the proposed family cannot match the equilibrium to
 
 **Significance estimate.** 50/100. It decides the second-order accuracy of a specific proposed shape. The general existence and full-support problem already has a published preprint proof.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](attention-density-fourth-mode.pdf) · [LaTeX source](attention-density-fourth-mode.tex) · [BibTeX](citation.bib)
 

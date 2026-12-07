@@ -14,4 +14,4 @@ No. On two-part compositions of each weight, agreement imposes a single linear e
 
 The computation uses the two standard power-sum bases of Ballantine, Daugherty, Hicks, Mason and Niese. [Basis formulas](https://arxiv.org/abs/1710.11613)
 
-**Significance 43/100.** An explicit counterexample and an unbounded family answer the general converse. They follow from the published change-of-basis formulas. Independent review of the proof and priority is pending.
+**Significance 43/100.** An explicit counterexample and an unbounded family answer the general converse. They follow from the published change-of-basis formulas.

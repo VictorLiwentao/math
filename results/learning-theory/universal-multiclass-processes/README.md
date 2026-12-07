@@ -22,7 +22,7 @@ On one fixed sequence of inputs the realizable mistake count can grow arbitraril
 
 The general proof combines finite minimax duality, compactness for countably many label probabilities, and aggregation of countably many prediction rules. The checker independently evaluates primal prediction tables and dual weighted-prefix witnesses on 766 finite trees. The PDF proves the infinite-horizon characterization. The finite tests can use the probabilities of the given process and extension to a target subfamily, so the characterization is information-theoretic.
 
-The binary static-expert criterion, the full-class reduction to binary learning, and classical expert aggregation are credited in the paper. A review of the published question, its citing work and earlier process-prediction results found no matching characterization for arbitrary multiclass concept classes. Independent mathematical review is pending. [Binary process characterization](https://arxiv.org/abs/2501.08551) · [Full-class reduction](https://proceedings.mlr.press/v178/blanchard22a.html) · [Related statistical prediction criteria](https://jmlr.org/papers/v11/ryabko10a.html)
+The binary static-expert criterion, the full-class reduction to binary learning, and classical expert aggregation are credited in the paper. A review of the published question, its citing work and earlier process-prediction results found no matching characterization for arbitrary multiclass concept classes. [Binary process characterization](https://arxiv.org/abs/2501.08551) · [Full-class reduction](https://proceedings.mlr.press/v178/blanchard22a.html) · [Related statistical prediction criteria](https://jmlr.org/papers/v11/ryabko10a.html)
 
 ## Lean formalization
 

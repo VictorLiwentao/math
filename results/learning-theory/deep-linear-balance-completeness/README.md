@@ -10,7 +10,7 @@ Additional local laws exist with scalar input and output and wide hidden layers.
 
 **Significance estimate.** 67/100. It settles the universal completeness suggestion negatively and proves an arbitrary-depth positive theorem for square networks. Other rectangular architectures remain to be classified.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](deep-linear-balance-completeness.pdf) · [LaTeX source](deep-linear-balance-completeness.tex) · [BibTeX](citation.bib)
 

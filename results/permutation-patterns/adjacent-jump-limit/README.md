@@ -34,4 +34,4 @@ The checker verifies the two signed prefix bounds and the binary matching identi
 python3 verify.py
 ~~~
 
-The asymptotic claims have written proofs. I found no earlier derivation of the fixed-radius equivalent or the growing-radius jump law in the literature searched. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/BoundedJumpRadius.lean). Independent mathematical review and priority confirmation are pending. [Checker](verify.py) · [Verification guide](../../../docs/verification.md)
+The asymptotic claims have written proofs. I found no earlier derivation of the fixed-radius equivalent or the growing-radius jump law in the literature searched. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/BoundedJumpRadius.lean). [Checker](verify.py) · [Verification guide](../../../docs/verification.md)

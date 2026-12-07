@@ -10,4 +10,4 @@ Original question, Delanna Do, Gokul Bhusal, Kevin Miller, Ekaterina Merkurjev a
 
 The codimension grows with n. The metric is the ordinary ambient Euclidean distance. [Exact finite check](verify.py)
 
-**Significance estimate 76/100.** Answers the noiseless, center-constrained question. Linear growth with codimension persists even when the data are on the unit sphere and the centers are near zero. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/GraphCenteredBallShattering.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 76/100.** Answers the noiseless, center-constrained question. Linear growth with codimension persists even when the data are on the unit sphere and the centers are near zero. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/GraphCenteredBallShattering.lean).

@@ -10,7 +10,7 @@ A smooth positive-semidefinite kernel on the circle has a continuous transition 
 
 **Significance estimate.** 58/100. It disproves the general critical-point uniqueness conjecture with a three-frequency kernel. Uniqueness for the single exponential attention kernel is still open.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](continuous-transition-saddles.pdf) · [LaTeX source](continuous-transition-saddles.tex) · [BibTeX](citation.bib)
 

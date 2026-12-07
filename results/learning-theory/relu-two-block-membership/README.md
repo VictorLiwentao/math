@@ -8,7 +8,7 @@ A finite linear-algebra test decides exact membership, including at boundary poi
 
 **Significance estimate.** 65/100. Addresses exact factorization for arbitrary block sizes and overlap counts. The field-of-definition consequence distinguishes representability from merely satisfying closure equations.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 20, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 20, 2026 found the following related results.
 
 The source already proves the defining ideal and characterizes closedness. The draft uses the classical finite classification of triples of subspaces to turn exact membership for individual pairs into linear equations and determinant tests.
 

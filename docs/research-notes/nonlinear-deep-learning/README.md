@@ -4,7 +4,7 @@ Wentao Li · Prepared with assistance from OpenAI Codex · November 21, 2026
 
 A graph transformer can use the electrical resistance between every pair of nodes and still miss whether the graph is bipartite. Another draft finds the intrinsic-dimension exponent governing the best possible spherical cross-entropy loss. The remaining papers study what happens when noisy attention starts to cluster, when training a random sparse network can fail to attain its optimum, and what graph and set architectures can represent.
 
-Each manuscript has a proposed proof or disproof, the original question and its authors, and a statement of scope. The scores estimate the significance of the result if correct and new. The Riemann hypothesis and three-dimensional Navier–Stokes existence and smoothness anchor the scale at 100. Proofs await independent review. Priority was checked against the cited literature and remains provisional. The [Lean register](../../../lean/README.md) records a main theorem for 8 and a supporting result for 1 of the 10 catalogue papers linked here.
+Each manuscript has a proposed proof or disproof, the original question and its authors, and a statement of scope. The scores estimate the significance of the result if correct and new. The Riemann hypothesis and three-dimensional Navier–Stokes existence and smoothness anchor the scale at 100. Priority was checked against the cited literature and remains provisional. The [Lean register](../../../lean/README.md) records a main theorem for 8 and a supporting result for 1 of the 10 catalogue papers linked here.
 
 ## Graph transformers and message passing
 

@@ -14,11 +14,11 @@ Choose one square root of minus one in a closure. Every permutation of square on
 
 ## Proof and priority
 
-The PDF gives the full argument. Independent mathematical review is pending.
+The PDF gives the full argument.
 
 Pincus proved the involution lemma and obtained uniqueness in the basic Fraenkel model. Banerjee applies the lemma in another permutation model. The new application checks generation by involutions for Bruce’s supports and gives the existence equivalence. [Banerjee, Lemma 3.2 and Question 7.1](https://arxiv.org/abs/2109.05914v4)
 
-A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here. Priority awaits independent confirmation.
+A search through November 19, 2026 found no earlier resolution of the specific assertion claimed here.
 
 **Significance estimate: 48/100.** Answers the uniqueness question and identifies exactly when a closure exists in this model. The principal field-theoretic ingredient is classical. The 100-point benchmark is a full resolution of three-dimensional Navier–Stokes existence and smoothness.
 

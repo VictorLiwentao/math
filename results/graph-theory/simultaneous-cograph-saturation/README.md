@@ -14,8 +14,8 @@ Every newly created copy of a forbidden graph must use both endpoints of the edi
 
 ## Status and significance
 
-**Proof.** The PDF contains the written argument. Independent review is pending.
+**Proof.** The PDF contains the written argument.
 
-**Priority.** Independent priority review is pending. The individual existence theorem and the simultaneous-host question come from Bonamy and coauthors. Earlier work also studied forbidden families under a different quantifier on which target an edit creates. [Published question](https://doi.org/10.4153/S0008414X26102132) · [Axenovich and Csikós](https://doi.org/10.1016/j.disc.2019.01.006)
+**Priority.** The individual existence theorem and the simultaneous-host question come from Bonamy and coauthors. Earlier work also studied forbidden families under a different quantifier on which target an edit creates. [Published question](https://doi.org/10.4153/S0008414X26102132) · [Axenovich and Csikós](https://doi.org/10.1016/j.disc.2019.01.006)
 
 **Significance · 46/100.** Answers the common-host question with an infinite incompatibility family and an exact classification around the three-vertex path. The covering lower bound uses an elementary obstruction. [Scoring benchmark](../../../docs/scores-and-sources.md)

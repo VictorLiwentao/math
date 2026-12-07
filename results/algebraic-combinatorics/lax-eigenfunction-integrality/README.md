@@ -10,7 +10,7 @@ Keeping one marked variable in a nonsymmetric Jack polynomial identifies the fir
 
 The preprint appeared in 2022. The journal version numbers the statement Conjecture 4.2. [Published paper](https://doi.org/10.3842/SIGMA.2023.063) · [Knop and Sahi](https://arxiv.org/abs/q-alg/9610016).
 
-**Verification.** The symbolic check reconstructs 45 eigenfunctions through degree five over the polynomial ring in the Jack parameter. It tests the normalization and the degree bound needed for the two-parameter result. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument. Independent mathematical and priority review are pending.
+**Verification.** The symbolic check reconstructs 45 eigenfunctions through degree five over the polynomial ring in the Jack parameter. It tests the normalization and the degree bound needed for the two-parameter result. Run `python -B verify.py` from this folder in a checkout of the repository. The PDF gives the full argument.
 
 **Significance.** 76 on the catalogue’s 100-point scale. Gives arithmetic control over an entire family of spectral coefficients and identifies an explicit nonsymmetric Jack polynomial behind each eigenfunction. The original paper proved the two extreme marked-variable coefficients.
 

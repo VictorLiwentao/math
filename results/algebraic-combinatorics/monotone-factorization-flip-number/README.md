@@ -10,4 +10,4 @@ Original question, Xavier Coulter and Norman Do (2025), Remark 4.10. [Source](ht
 
 The upper label of each transposition has negative charge. The parity of a single orbit maximum supplies the charge at its other endpoint. [Original weight convention and question](https://arxiv.org/abs/2506.04002) · [Check against the original rule](verify.py)
 
-**Significance estimate 54/100.** Provides the direct formula requested in Remark 4.10. It reorganizes the authors’ charge rule and gives a parallel evaluation; the enumerated Hurwitz numbers themselves are known. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/MonotoneFlipWord.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 54/100.** Provides the direct formula requested in Remark 4.10. It reorganizes the authors’ charge rule and gives a parallel evaluation; the enumerated Hurwitz numbers themselves are known. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/MonotoneFlipWord.lean).

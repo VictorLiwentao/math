@@ -8,7 +8,7 @@ Shortest-path refinement counts exactly the forests, yet distinguishes connected
 
 **Significance estimate.** 68/100. Characterizes all ordinary patterns for a published distance-based architecture and gives a counterexample to the broader existence conjecture. The conclusion also holds on connected hosts.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 21, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 21, 2026 found the following related results.
 
 The forest characterization for ordinary message passing and its maximality are established results. Zhang and coauthors later characterized spectral invariant GNNs. The contribution here concerns shortest-path distance refinement and uses clique joins to transfer every nonforest obstruction.
 

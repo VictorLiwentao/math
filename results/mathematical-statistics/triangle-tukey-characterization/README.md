@@ -10,7 +10,7 @@ Smooth arcs of the known depth contours determine projection probabilities below
 
 Original question by Stanislav Nagy (2019), Problem 1, the uniform-triangle question. [Original source](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf)
 
-**Significance estimate 82/100.** Settles the named triangle reconstruction problem. It explains why corners in depth contours need not prevent characterization, without assuming smoothness of the competing law. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TriangleDepthIdentification.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 82/100.** Settles the named triangle reconstruction problem. It explains why corners in depth contours need not prevent characterization, without assuming smoothness of the competing law. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/TriangleDepthIdentification.lean).
 
 ## Formal statement and proof
 

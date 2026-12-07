@@ -8,7 +8,7 @@ Every realized function in a chain of at least three scalar hidden layers has un
 
 **Significance estimate.** 54/100. Settles both clauses about quotient fibers, including exceptional parameters. The classification of the scalar functions themselves is prior work, and the obstruction uses a narrow architecture.
 
-**Proof status.** Written argument awaiting independent review. **Priority status.** A targeted search through November 21, 2026 found the following related results. Independent priority review is pending.
+**Proof status.** Written argument. **Priority status.** A targeted search through November 21, 2026 found the following related results.
 
 Grigsby, Lindsey, Meyerhoff and Wu had already classified scalar-chain shapes and bounded their functional dimension. The output-bias construction here covers every fiber, including constant functions.
 

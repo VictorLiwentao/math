@@ -8,6 +8,6 @@ On unbounded separable spaces, a uniform covering bound for each pair of fixed r
 
 **Significance estimate.** 60/100. A geometric converse identifies exactly when some countable class can distinguish two novelty scales.
 
-**Proof status.** Written research draft awaiting independent verification. **Priority status.** Targeted source checks found the originating question and related work. Independent priority review is pending.
+**Proof status.** Written research draft. **Priority status.** Targeted source checks found the originating question and related work.
 
 [Proof (PDF)](metric-scales.pdf) · [LaTeX source](metric-scales.tex) · [BibTeX](https://raw.githubusercontent.com/VictorLiwentao/math/main/results/learning-theory/metric-scales/citation.bib)

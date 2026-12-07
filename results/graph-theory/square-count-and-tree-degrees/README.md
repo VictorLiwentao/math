@@ -14,4 +14,4 @@ Two trees have identical induced-square counts for every number of colours, but 
 
 MacLean supplied the formula expressing the square polynomial in terms of degrees and the degree sums on edges. The counterexample uses that formula as a coefficient identity.
 
-**Significance 57/100.** Separates two graph-colouring invariants on the class of all trees and answers two implications in the source diagram with one witness. Independent proof and priority review is pending.
+**Significance 57/100.** Separates two graph-colouring invariants on the class of all trees and answers two implications in the source diagram with one witness.

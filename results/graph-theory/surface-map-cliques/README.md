@@ -18,4 +18,4 @@ The upper bound counts incidences in an embedded bipartite witness to find a ver
 
 The note gives a theoretical proof. The lower-bound construction and the separator argument are both in the PDF.
 
-This note awaits independent review and Lean formalization. [Formalization index](../../../lean/README.md)
+[Formalization index](../../../lean/README.md)

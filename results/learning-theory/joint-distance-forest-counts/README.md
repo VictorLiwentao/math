@@ -10,7 +10,7 @@ The joint graph transformer counts exactly forests. For every cyclic pattern the
 
 **Significance estimate.** 74/100. This classifies every finite simple pattern for two widely used positional encodings used together. The proof supplies a different witness for each cyclic pattern.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](joint-distance-forest-counts.pdf) · [LaTeX source](joint-distance-forest-counts.tex) · [BibTeX](citation.bib)
 

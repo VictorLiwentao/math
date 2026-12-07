@@ -8,7 +8,7 @@ Finite stars inside one compact convex tractable subset of L1 converge to a sing
 
 Original question, Sara Kališnik and Davorin Lešnik (2025), Conjecture 5.1, finite-subset clause. [Source](https://arxiv.org/abs/2506.21128v2)
 
-**Significance estimate 79/100.** Disproves the finite-subset assertion at the simplest possible limiting set. Pendyala had already disproved the compact-subset clause. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteSampleMagnitude.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 79/100.** Disproves the finite-subset assertion at the simplest possible limiting set. Pendyala had already disproved the compact-subset clause. The catalogue links a [Lean proof of a main theorem](../../../lean/SolvedProblems/FiniteSampleMagnitude.lean).
 
 The [companion construction](../finite-magnitude-collapse/) addresses the same finite-subset clause at every positive scale.
 

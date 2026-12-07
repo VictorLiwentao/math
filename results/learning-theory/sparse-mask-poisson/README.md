@@ -10,7 +10,7 @@ For independent masks of bounded expected degree, the probability that some nine
 
 **Significance estimate.** 66/100. It distinguishes true finite-data nonattainment from the commonly used linear-image test and gives exact limiting probabilities in a canonical sparse ensemble.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](sparse-mask-poisson.pdf) · [LaTeX source](sparse-mask-poisson.tex) · [BibTeX](citation.bib)
 

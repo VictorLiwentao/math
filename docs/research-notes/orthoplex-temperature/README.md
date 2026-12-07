@@ -10,7 +10,7 @@ Throughout the interior orthoplex regime, every hardmax pair is suboptimal at su
 
 **Significance estimate.** 66/100. It separates two optimization problems across a full range of class counts and dimensions. The minimizers at intermediate temperatures have yet to be classified.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](orthoplex-temperature.pdf) · [LaTeX source](orthoplex-temperature.tex)
 

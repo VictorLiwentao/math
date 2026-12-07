@@ -8,4 +8,4 @@ An atomless law on a compact metric graph has a unique deepest point satisfying 
 
 Original question, Vida Zamanifarizhandi and Joni Virta (2026), published Section 6(d), geodesic monotonicity. [Source](https://doi.org/10.1016/j.csda.2026.108447)
 
-**Significance estimate 68/100.** Shows that geodesicity and the suggested angular condition together do not guarantee outward monotonicity. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/OjaSixArmDiffuse.lean). Independent mathematical review and priority confirmation are pending.
+**Significance estimate 68/100.** Shows that geodesicity and the suggested angular condition together do not guarantee outward monotonicity. The catalogue links a [Lean proof of a supporting result](../../../lean/SolvedProblems/OjaSixArmDiffuse.lean).

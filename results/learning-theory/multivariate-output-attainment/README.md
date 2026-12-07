@@ -10,7 +10,7 @@ Vector-output tanh chains of every hidden depth can fail to attain the least-squ
 
 **Significance estimate.** 57/100. It settles the two alternatives for the architecture in the original theorem. The tanh argument extends the authors’ scalar example, and the ReLU proof classifies its finite-data prediction shapes.
 
-**Review status.** Written argument. Independent proof and priority review are pending.
+**Review status.** Written argument.
 
 [Read the proof (PDF)](multivariate-output-attainment.pdf) · [LaTeX source](multivariate-output-attainment.tex) · [BibTeX](citation.bib)
 
