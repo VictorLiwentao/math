@@ -182,7 +182,7 @@ Verify the 351 PDFs in the December 6 proof-exposition revision with `sha256sum 
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
 
-The December 5 verification run reproduced its 351 PDFs byte for byte and passed all 191 companion programs. [Build log](https://github.com/VictorLiwentao/math/actions/runs/47581482374/job/145866691153)
+The clean GitHub build for the December 6 exposition revision reproduced all 351 PDFs byte for byte and passed all 191 companion programs. [December 6 build log](https://github.com/VictorLiwentao/math/actions/runs/47721941962/job/146311355511) · [December 5 build log](https://github.com/VictorLiwentao/math/actions/runs/47581482374/job/145866691153)
 
 To repeat the poset-substitution proof check, use the pinned Lean toolchain and the dependencies described in the [Lean setup](../lean/README.md). From the project’s `lean/` directory, run
 

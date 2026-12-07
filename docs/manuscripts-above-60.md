@@ -255,6 +255,8 @@ The current manuscripts carry the joint byline Wentao Li and GPT-6.2 Astra (Open
 
 ## Reproduction
 
+The December 6 release build reproduced all 209 ranked PDFs here as part of the complete 351-manuscript run. [Verified release build](https://github.com/VictorLiwentao/math/actions/runs/47721941962/job/146311355511)
+
 The December 5 [GitHub Actions build](https://github.com/VictorLiwentao/math/actions/runs/47517460811/job/145666079336) reproduced all 209 PDF fingerprints and passed all 109 companion Python checks at the [published revision](https://github.com/VictorLiwentao/math/commit/97bec8b991c540c5b353bd8af6c81add53aafa73).
 
 The release build reads the scores from the catalogue, compiles each manuscript twice in a clean directory and compares its PDF bytes with the committed file. It checks that all bibliography entries are cited and all citation keys resolve. It also checks the LaTeX logs for undefined references and overfull boxes. The companion scripts test the examples and computations documented in their individual papers.
