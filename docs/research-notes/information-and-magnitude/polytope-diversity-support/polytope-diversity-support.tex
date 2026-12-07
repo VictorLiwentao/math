@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,hmargin=24mm,top=22mm,bottom=22mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Maximum-diversity measures on small Euclidean polytopes}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/docs/research-notes/information-and-magnitude/polytope-diversity-support/polytope-diversity-support.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/docs/research-notes/information-and-magnitude/polytope-diversity-support/polytope-diversity-support.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
 
@@ -28,6 +28,9 @@
 \begin{theorem}
 For a fixed Euclidean convex polytope $P$ of affine dimension at least two with vertex set $V$, and every sufficiently small $t>0$, the probability minimizing the energy of $e^{-t|x-y|}$ on $P$ is the minimizer on $V$. If the vertices are transitively permuted by isometries, this is the uniform vertex measure. For a compact convex body at any scale, a minimizing measure has no atom at a point with two opposite feasible limiting tangent directions.
 \end{theorem}
+
+\noindent\textit{Proof idea.} First solve the variational problem on the vertices. To show that adding the rest of the polytope cannot improve it, test the candidate's potential at every other point. A uniform inequality there gives the support claim for a whole interval of positive scales.
+
 For a segment the small-scale vertex assertion is false: the exact interval weighting includes an interior density at every scale. A feasible limiting direction at $x$ means a unit limit of $(x_k-x)/|x_k-x|$ along distinct points of the body tending to $x$.
 \paragraph{The finite limiting problem.}
 Minimizing the given positive definite kernel over probabilities is equivalent to maximizing the energy of $k_t(r)=(1-e^{-tr})/t$. This converges uniformly on bounded intervals to $k_0(r)=r$. The maximizing weight $w_t$ on the finite set $V$ is unique since the exponential kernel is strictly positive definite. At zero the optimizer $w_0$ is also unique since Euclidean distance has strict negative type. Compactness gives $w_t\to w_0$. Write $f_t(x)=\sum_{v\in V}w_t(v)k_t(|x-v|)$ and $m_t$ for the vertex optimum. Feasible variations toward each vertex show $f_t(v)\le m_t$, with equality on the support. The converse criterion on $P$ is also true: if $f_t\le m_t$ throughout $P$, then the energy difference for any competing probability is a nonpositive first variation plus a nonpositive quadratic remainder on signed masses of total zero.

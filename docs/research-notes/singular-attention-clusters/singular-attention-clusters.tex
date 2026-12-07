@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Cluster residence times for sampled attention with singular score matrices}}
 \title{Cluster residence times for sampled attention with singular score matrices}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/f11c934c259930b580353a8bcb45794079bed0ec/docs/research-notes/singular-attention-clusters/singular-attention-clusters.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/f11c934c259930b580353a8bcb45794079bed0ec/docs/research-notes/singular-attention-clusters/singular-attention-clusters.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \pdftrailerid{}
 
 \definecolor{reviewlink}{HTML}{234963}
@@ -23,6 +23,9 @@
 \begin{abstract}
 Score-separated clouds cluster for exponentially many layers under sampled attention of arbitrary rank. When scores are constant within each pair of groups, the first cross-group sampling time has an exact geometric law.
 \end{abstract}
+
+\noindent\textit{Proof idea.} Couple the process up to its first choice from a different group. A score gap makes that choice rare, but a choice and a geometric exit are different stopping events. In the block-constant case the sampling probabilities give a more precise law for the former.
+
 Alcalde, Geshkovski and Ruiz-Balet study deterministic and sampled attention with convex residual updates and ask in Section 5 about singular key--query matrices. We treat the sampled update, with independent categorical choices between tokens conditional on the current state. With step $0<\gamma<1$ and inverse temperature $\beta$, a token $x_i$ chooses $j$ with probability proportional to $\exp(\beta\langle Bx_i,x_j\rangle)$ and moves to $(1-\gamma)x_i+\gamma x_j$. Our hypotheses impose score separation on groups and allow arbitrary rank and nonsymmetric $B$.
 
 \paragraph{Separated clouds.} Partition the tokens into at least two nonempty groups, with initial convex hulls $C_a$. Suppose all triples $x,y\in C_a,z\in C_b$, $a\ne b$, satisfy $\langle Bx,y-z\rangle\ge g>0$. Let $a_0$ be the maximum within-group score spread $\langle Bx,y-z\rangle$ over $x,y,z\in C_a$ and all $a$. If $na_0<g$, where $n$ is the total number of tokens, then for $na_0<b<c<g$, with probability tending to one as $\beta\to\infty$, throughout the layer interval $[\lceil e^{\beta b}\rceil,\lfloor e^{\beta c}\rfloor]$ each group stays in its initial convex hull and each group diameter tends to zero in probability, uniformly over the interval.
