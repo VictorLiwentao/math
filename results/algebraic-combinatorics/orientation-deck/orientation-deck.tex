@@ -12,7 +12,7 @@
 \DeclareMathOperator{\QSym}{QSym}
 \title{Recognizing a tree from its orientation functions}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/orientation-deck/orientation-deck.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/d899384c702246740f54948c5a6ebfa37fff6a34/results/algebraic-combinatorics/orientation-deck/orientation-deck.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \pdftrailerid{}
 
@@ -29,6 +29,9 @@
 
 For an orientation $D$ of a nonempty finite tree on $n$ vertices let $X_D(X,t)$ sum the monomials of proper colorings weighted by $t$ to the number of ascending edges. Aval, Djenabou and McNamara, Question 5.5~\cite{ref1} ask whether the multiset of these functions determines the undirected tree. The preprint first posed this in 2022 as Question 5.1.
 \begin{theorem}Even the set of distinct functions $[t^{n-1}]X_D$, with the orientations forgotten, determines the tree.\end{theorem}
+
+\noindent\textit{Proof idea.} In the highest-ascent coefficient introduce a new smallest color. Its degree counts the sources, so the unlabelled deck itself lets us select an orientation with one source. All edges then point away from that source, and the rooted-tree reconstruction theorem applies to the selected enumerator.
+
 \begin{proof}Each orientation is acyclic and has a coloring ascending on every edge, by a linear extension. Thus the indicated coefficient is the strict order enumerator of the reachability poset. For such an enumerator $F$, the degree in a new smallest variable $z$ of $F(z,X)$ is exactly the number of minimal elements. Only minima may have the smallest color, and they can all receive it simultaneously by coloring the remainder in strictly increasing linear-extension order. Select any member of the set with degree one in $z$. Such a member exists: orient all edges away from one vertex. Conversely an oriented tree with one source has every edge pointing away from it. Every vertex is reachable from some source by following incoming edges backwards; uniqueness of the undirected path then forces its direction.
 The selected function therefore determines its rooted tree by Hasebe and Tsujie, Theorem 1.3~\cite{ref2}. Forgetting its root gives the original tree. Equality of sets gives a common selected function. Total degree gives $n$, and the argument includes $n=1$.\end{proof}
 The orientation functions contain additional data beyond the ordinary chromatic symmetric function. The argument uses the freedom to select a rooted orientation.

@@ -8,7 +8,7 @@
 \newcommand{\slot}{\mathord{\Box}}
 \title{A finite automaton for bounded jumps and arbitrary forbidden permutation patterns}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/8d76aba952e2d047374c4ffbc220ed532710f3bc/results/permutation-patterns/bounded-jump-automaton/bounded-jump-automaton.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/8d76aba952e2d047374c4ffbc220ed532710f3bc/results/permutation-patterns/bounded-jump-automaton/bounded-jump-automaton.pdf}{November 18, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \pdftrailerid{}
 
 \usepackage{xcolor}
@@ -26,6 +26,8 @@ Let $B$ be a finite set of nonempty permutation patterns and let $a_n$ count the
 \begin{theorem}
 For $m\ge1$ and every such $B$ there is an effective finite automaton whose accepting histories of length $n$ are in bijection with the counted permutations of length $n\ge1$. In particular $\sum_{n\ge0}a_nz^n$ is rational. After preprocessing depending only on $m,k,B$, the first $n$ counts take $O_{m,k}(n)$ integer additions, or $O_{m,k}(n^2)$ bit operations.
 \end{theorem}
+
+\noindent\textit{Proof idea.} During insertion, keep only the information that can still affect the jump bound or complete a forbidden pattern. This gives finitely many states. Enumeration must retain the number of insertion choices between states, since several distinct permutation histories may lead to the same state.
 
 \paragraph{The growing permutation.}
 Use the insertion encoding of Albert, Linton and Ru\v skuc \cite{alr}. After values $1,\ldots,i$ have been placed, collapse every nonempty run of future values in the target permutation to a slot $\slot$. Initially there is one slot. Each step chooses a slot and makes one of the four replacements below.

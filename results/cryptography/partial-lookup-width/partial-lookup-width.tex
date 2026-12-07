@@ -7,7 +7,7 @@
 \newcommand{\F}{\mathbb F_2}
 \title{Shared binary lookups with affine output decoding}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/8791c20b57cfaaaa3e10d794812b499ad44aaf63/docs/research-notes/partial-lookup-width/partial-lookup-width.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/8791c20b57cfaaaa3e10d794812b499ad44aaf63/docs/research-notes/partial-lookup-width/partial-lookup-width.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \pdftrailerid{}
 
 \usepackage{xcolor}
@@ -19,6 +19,8 @@
 \begin{abstract}
 A lookup on a common address emits a fixed-width binary word. Each output bit is required on a public subset of addresses and is recovered from that word alone. We determine exactly which even subsets of addresses obstruct affine output decoding. Through three specified addresses per output, affine and unrestricted decoders require the same minimum width on every instance. For at most $s$ addresses per output, the worst affine width at conflict chromatic number $k$ is $\lfloor s/2\rfloor\log_2 k+O_s(1)$. This gives the sharp leading cost of requiring an XOR-and-constant output layer.
 \end{abstract}
+
+\noindent\textit{Proof idea.} An affine decoder's constants cancel in a dependency only on an even set of rows. This reduces the width test to deciding which even dependencies are consistent with every required address. The public subsets determine which potential collisions matter.
 
 \section{Shared output data}
 Heath, Kolesnikov and Ng \cite{ref1} study garbling an $N$-row, $m$-output lookup table. Here we ask a preprocessing question when each output has a public promise about the rows on which it is used. The encoder $z$ may be an arbitrary table. On a finite nonempty address set $V$ it produces a common word $z(v)\in\F^d$. Output $j$ specifies a function $b_j:D_j\to\F$ on $D_j\subseteq V$ and has a dedicated decoder $g_j$ satisfying $g_j(z(v))=b_j(v)$ there. Outside $D_j$ its value is unconstrained. Each decoder sees only the emitted word. We minimize $d$. We compare arbitrary decoders with decoders of the form $g_j(y)=a_j\cdot y+c_j$ (XORs and constants). The cost is the shared lookup width before garbling; no claim on overall protocol bandwidth is needed.
