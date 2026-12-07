@@ -4,6 +4,12 @@ The repository contains 325 catalogue papers, two expositions and 24 supplementa
 
 [209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [26 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
+## Reading the proofs
+
+The December 6 edition introduces the mechanism of each argument near its statement. In the Tukey-depth paper, two cuts through a triangle centroid have masses $1/2$ and $4/9$. The figure explains why changing a median cut can be invisible to depth. The localized perturbation lemma then constructs one density change compatible with all directions at once. [Tukey-depth paper](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf)
+
+In the compact $L_1$ paper, two limits control the answer. Shrinking a fixed finite sample gives one. Letting the sample grow at fixed scale first recovers a contribution from the private intervals that survives shrinking. The proof computes separately how those intervals affect the norm of a signed sum and its interpolated value. [Compact magnitude paper](../results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf)
+
 ## What the review established
 
 The revisions distinguish the published question, the argument given here, and the part encoded in Lean. Among the 116 papers below, 106 have a main theorem in Lean, six have a supporting result in Lean, and four have a written proof only. In Lean 4.35.0, 376 named declarations matched their statement modules after normalizing binder names and removing expression metadata. The audit records the axiom dependencies of each proof. Lean’s default kernel and the independent nanoda and con-ron kernels accepted the exported proof terms for all 376 declarations. Mathematical interpretation, priority and independent review remain separate questions. [Kernel verdicts](manuscript-review-checks.json) · [Declaration checks](remaining-manuscript-lean-checks.tsv) · [December 5 revision and checksums](remaining-manuscripts.json)
@@ -172,11 +178,11 @@ The expositions revisit known results. Each research note states its scope and c
 
 ## Reproducing the PDFs
 
-The [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256) cover the editions with updated repository links. To verify that edition, run `sha256sum -c docs/manuscript-pdfs-2026-12-06.sha256` from its repository root. Earlier reviews record their own checksums.
+Verify the 351 PDFs in the December 6 proof-exposition revision with `sha256sum -c docs/manuscript-pdfs-2026-12-06.sha256` from the repository root. [Current PDF checksums](manuscript-pdfs-2026-12-06.sha256) · [Checksums before the exposition revision](https://github.com/VictorLiwentao/math/blob/447786e50422cc91aee479ebe39ee6f2a39bf795/docs/manuscript-pdfs-2026-12-06.sha256)
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
 
-The clean GitHub build reproduced all 351 committed PDFs byte for byte and passed all 191 companion programs. [Build log](https://github.com/VictorLiwentao/math/actions/runs/47581482374/job/145866691153)
+The December 5 verification run reproduced its 351 PDFs byte for byte and passed all 191 companion programs. [Build log](https://github.com/VictorLiwentao/math/actions/runs/47581482374/job/145866691153)
 
 To repeat the poset-substitution proof check, use the pinned Lean toolchain and the dependencies described in the [Lean setup](../lean/README.md). From the project’s `lean/` directory, run
 
