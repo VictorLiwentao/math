@@ -4,14 +4,14 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 \usepackage[utf8]{inputenc}
-\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[a4paper,hmargin=22mm,top=19mm,bottom=19mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
 \hypersetup{colorlinks=true,urlcolor=blue,pdftitle={One induced colouring-graph polynomial for each graph},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdfsubject={Mathematical research draft}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \title{One induced colouring-graph polynomial for each graph}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/graph-theory/one-colouring-probe/one-colouring-probe.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/2d804f516615ef2ec515350cbc6daf24dd0bd2b3/results/graph-theory/one-colouring-probe/one-colouring-probe.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \usepackage{microtype}
 \usepackage{xcolor}
 
@@ -39,6 +39,9 @@ For each finite simple graph G, a single connected test graph of polynomial size
 
 For a finite simple graph $G$ let $C_k(G)$ be the graph on proper $k$-colourings with edges at Hamming distance one. Write $P_H(G;k)$ for its number of induced copies of $H$. Our statement concerns one test graph $H$ allowed to depend on the target $G$. The negative result of Hogan, Scott, Tamitegama and Tan~\cite{ref2} concerns a finite list fixed independently of the target.
 \begin{theorem}For every finite simple graph $G$ there is a finite connected graph $H$ such that $P_H(G;\cdot)=P_H(G';\cdot)$ implies $G\cong G'$ for every finite simple graph $G'$. For $n=|V(G)|\ge1$ the test graph can be chosen with at most $1+n(n+1)+\binom n2(n+1)^2$ vertices.\end{theorem}
+
+\noindent\textit{Proof idea.} Leading coefficients recover the number of vertices and edges of the unknown graph. What remains is to force a copy of the desired graph using one connected test. Once that copy spans, equality of the recovered edge counts eliminates the last possible extra edges.
+
 \paragraph{Order and edge count from any nonzero probe.} Label the vertices of a nonempty $H$ and count induced embeddings (a known constant $|\operatorname{Aut}H|$ times the polynomial). For an ambient graph on $s$ ordered vertices, encode an embedding by a tuple of $s$ partitions of $V(H)$. The partition for coordinate $i$ records which rows of its colour matrix agree there. Keep tuples for which adjacent rows differ in exactly one coordinate and distinct nonadjacent rows in at least two. These conditions depend only on $H,s$.
 
 For each kept tuple introduce one variable per block in each column, for a total of $b$ variables. Require different blocks of a column to have different colours. For each ambient edge $ij$, also forbid equality of every pair of blocks (one per column) whose intersection is nonempty. The number of assignments is the chromatic polynomial of this simple constraint graph. Summing over tuples counts embeddings exactly once. In particular all such tuples contribute leading term $k^b$.

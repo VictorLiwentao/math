@@ -23,7 +23,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={A logarithmic gap between empirical risk minimizers under label symmetry}}
 \title{A logarithmic gap between empirical risk minimizers under label symmetry}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/symmetric-erm/symmetric-erm.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/d05545e013fb61c31710e7ecba779c091976dcae/results/learning-theory/symmetric-erm/symmetric-erm.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -45,6 +45,8 @@ Daniely, Sabato, Ben-David and Shalev-Shwartz asked whether two empirical risk m
 \paragraph{Where two minimizers can differ.} Realizability forces every empirical risk minimizer to match the observed labels. It leaves the prediction on unobserved positions to the tie-breaking rule. Sharing one global label permutation across many blocks preserves label symmetry while allowing the two rules to use observations in different blocks very differently.
 
 \paragraph{Theorem.} There is a sequence of finite symmetric classes with two deterministic proper ERMs whose sample complexity ratio is at least a constant times the logarithm of their Natarajan dimension.
+
+\noindent\textit{Proof idea.} Empirical risk specifies which hypotheses fit, but a learner must also select among ties. The class leaves a part of the labeling unspecified on the sample. Two symmetric tie rules resolve that freedom differently, and the proof counts the possible decoded patterns to control the risk of the successful rule.
 
 \subsection*{Construction}
 Fix an integer r at least 2, let \(B=4^r\) and use the domain {[}B{]} × {[}r{]}. Labels consist of a background symbol and one code for every nonempty subset of {[}r{]}, hence \(K=2^r\) labels. Independently for each block choose a subset S. Give precisely the positions in S the code for S, and all remaining positions the background label. Apply one arbitrary global permutation of the K labels to the resulting classifier. Taking all choices gives a symmetric class. The block gadget is the Cantor-class construction of Daniely and Shalev-Shwartz~\cite{r2}. The large number of independent blocks sharing one relabeling is essential.

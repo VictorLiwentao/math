@@ -2,7 +2,7 @@
 \usepackage[a4paper,hmargin=27mm,top=24mm,bottom=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
 \title{An efficiently evaluable diversity measure for arbitrary dissimilarities}
-\author{Wentao Li and GPT-6.2 Astra (OpenAI)}\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/a5775d64016904bea460e3dadfd001c05958064d/results/learning-theory/axiomatic-diversity/axiomatic-diversity.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\author{Wentao Li and GPT-6.2 Astra (OpenAI)}\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/a5775d64016904bea460e3dadfd001c05958064d/results/learning-theory/axiomatic-diversity/axiomatic-diversity.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -27,6 +27,9 @@
 \begin{abstract}
 Mironov and Prokhorenkova asked for a computationally feasible diversity measure satisfying strict distance monotonicity, strict gain on replacing a duplicate with a new object, and continuity. We give a deterministic measure on their full domain. It can be computed to relative accuracy $\varepsilon$ in time polynomial in the rational input length and $\log(1/\varepsilon)$. The construction integrates weighted Lov\'asz theta numbers of threshold graphs on unordered pairs. At fine scales its integrand is the sum of the distances between distinct object types.
 \end{abstract}
+
+\noindent\textit{Proof idea.} Coincident objects must be collapsed before their labels are counted. The construction therefore has to respond continuously as a distance tends to zero, yet give a strict gain as soon as a genuinely new object appears. Tracking which positive-weight graph survives a collapse reconciles those two requirements.
+
 \section{Problem and construction}
 For fixed $n$, the domain of \cite[Appendix A.1]{mp} consists of symmetric nonnegative dissimilarity arrays $D=(d_{ij})$ with zero diagonal such that $d_{ij}=0$ implies $d_{ik}=d_{jk}$ for every $k$. The zero relation is an equivalence relation. No triangle inequality is assumed. The measure must be invariant under reindexing and continuous in the entries. A nontrivial entrywise increase must give a strict increase. Replacing one copy of a repeated object by an object at positive distance from every remaining object must also give a strict increase, with the subarray on the remaining objects fixed. The authors asked whether any such measure could be computationally feasible. Their two examples have NP-hard evaluation. Ban et al.\ \cite{ban} gave a Euclidean construction with exact low-dimensional algorithms and randomized relative approximation in all Euclidean dimensions. We address the original domain.
 

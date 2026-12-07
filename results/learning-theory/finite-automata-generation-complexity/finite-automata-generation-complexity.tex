@@ -1,13 +1,13 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype}
-\usepackage[a4paper,hmargin=25mm,top=20mm,bottom=20mm]{geometry}
+\usepackage[a4paper,hmargin=34mm,top=30mm,bottom=30mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
 \setlength{\emergencystretch}{2em}
 \title{Uniform generation from all state-bounded binary automata}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/00276e878029aac1af0f9ababb0c9463b94852db/results/learning-theory/finite-automata-generation-complexity/finite-automata-generation-complexity.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/00276e878029aac1af0f9ababb0c9463b94852db/results/learning-theory/finite-automata-generation-complexity/finite-automata-generation-complexity.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \usepackage{xcolor}
 
 \makeatletter
@@ -30,6 +30,8 @@
 \begin{abstract}
 For the full class of infinite binary languages recognized by at most $s$ states, the worst-case uniform sample complexity $T(s)$ satisfies $\log_2\log_2\log_2 T(s)=\Theta(s\log s)$.
 \end{abstract}
+
+\noindent\textit{Proof idea.} A state bound limits the number of available languages but need not directly limit how long a finite sample can remain ambiguous. Encode a table of addresses by small automata. Counting distinct addresses and bounding the length needed to distinguish them account for different levels of the tower.
 
 \section*{Question}
 Arenas, Barcel\'o, Cofr\'e and Kozachinskiy asked after Theorem 4.2 whether large families of binary regular languages, of size $s^{\Omega(s)}$ and recognizable by $s$-state DFAs, can still force double-exponential sample complexity \cite{abck}. For a finite family $\mathcal F$ of infinite languages, their uniform sample complexity is the least number of distinct positive observations that guarantees a fresh common valid output. In particular, a finite nonempty common intersection of $B$ words forces complexity at least $B+1$: present all $B$ words and all the languages are still possible. Proposition 2.3 of \cite{abck} gives the converse in terms of the largest finite intersection of any subfamily.

@@ -23,7 +23,7 @@
 \newcommand{\Prb}{\mathbb P}
 \title{One edge requires quadratically many\protect\\ effective-resistance queries}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/3cd967970c9f0d401b9f9f581ef57fcf81856bc7/results/graph-theory/resistance-adjacency/resistance-adjacency.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/3cd967970c9f0d401b9f9f581ef57fcf81856bc7/results/graph-theory/resistance-adjacency/resistance-adjacency.pdf}{November 28, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -50,6 +50,8 @@ A query chooses any two labels of the unknown connected graph and returns their 
 \begin{theorem}\label{main}
 The worst-case number of resistance queries for testing adjacency of a designated pair with success probability at least $2/3$ on every input is $\Theta(n^2)$. The lower bound holds for connected graphs of treewidth at most three with $O(n)$ edges, even if the algorithm knows the exact edge count.
 \end{theorem}
+
+\noindent\textit{Proof idea.} A hidden change in adjacency is useful for a query lower bound only if resistance queries far from the change also fail to detect it. The construction preserves the terminal data and localizes the affected entries of the resistance matrix. This makes it possible to count the pairs an adaptive algorithm must test.
 
 The quadratic upper bound is classical. Given the full resistance matrix $R$, the centered matrix $-JRJ/2$ equals the Laplacian pseudoinverse $L^+$, with $J=I-\mathbf{1}\mathbf{1}^{\mathsf T}/n$. Indeed $R_{ij}=L^+_{ii}+L^+_{jj}-2L^+_{ij}$ and $L^+\mathbf{1}=0$. Taking the pseudoinverse recovers $L$ and its $st$ entry. Lower bounds for reconstructing an entire unknown tree from distances \cite{rs} concern a different output. Here the output is one specified bit.
 

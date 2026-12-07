@@ -5,7 +5,7 @@
 \newcommand{\gems}{Nagy's 2019 GeMS problems~\cite{r1}}
 \newcommand{\gemsnew}{2025 GeMS update~\cite{r2}}
 \title{When can a sample detect a nonunique minimizing halfspace?}\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/testing-tukey-contour-smoothness/testing-tukey-contour-smoothness.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/testing-tukey-contour-smoothness/testing-tukey-contour-smoothness.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \pdftrailerid{}
 
 \makeatletter
@@ -32,6 +32,9 @@
 \paragraph{Question.} Problem~7 in both editions of the GeMS list~\cite{r1,r2} asks whether a sample detects a rough point on a Tukey contour, using the unique-minimizer criterion of Problem 6. We consider an off-median point and tests whose probability of giving the correct binary answer tends to one for each fixed distribution. No uniformity over distributions is required.
 
 \begin{theorem}Such a test does not exist on the class of strictly positive continuous planar densities, even with Gaussian tails.\end{theorem}
+
+\noindent\textit{Proof idea.} A minimizing halfplane direction can jump from one sample to the next. The test instead tracks all directions with mass close to the empirical minimum. A uniform bound on halfplane masses sandwiches this set between population near-minimizers and makes its geometry usable for inference.
+
 \begin{proof}
 At zero let $\theta$ index the unit normal of the halfplane with angular sector $[\theta-\pi/2,\theta+\pi/2]$. Every sufficiently small $C^1$ function $g$ on the circle with $g(\theta+\pi)=-g(\theta)$ can be realized so this halfplane has probability $1/2+g(\theta)$. Indeed take angular density $1/(2\pi)+g'(s-\pi/2)/2$. The derivative of its semicircle integral is $g'(\theta)$ and antipodal sums fix the integration constant. Realize this as a positive continuous planar density by adding to the standard normal a term $b(r)g'(s-\pi/2)/2$, with $b$ smooth supported in an annulus and $\int rb(r)\,dr=1$. Small $C^1$ norm ensures positivity. The map from $g$ to the law is continuous in total variation.
 Take an open ball in the Banach space of antipodally odd periodic $C^1$ functions centered at a small positive multiple of $\cos\theta$. Shrink it so the minimizing directions are all in an arc of length less than $\pi$ about $\pi$, and the realizations above apply. In particular zero is off the median: moving the point slightly to increase the probabilities in these directions increases the minimum (use uniform positivity of the projection densities near zero and compactness for the gap away from the arc).

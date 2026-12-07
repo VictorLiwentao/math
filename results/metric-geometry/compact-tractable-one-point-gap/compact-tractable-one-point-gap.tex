@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
+\usepackage[a4paper,hmargin=34mm,top=30mm,bottom=30mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,xcolor,fancyhdr}
@@ -24,7 +24,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Every small-scale magnitude limit occurs on a compact $L_1$ space}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
 \begin{document}
 \vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
@@ -46,6 +46,9 @@ For every real $L>1$ there is a countable compact set $K\subset L_1$, with just 
 \]
 Every nonempty finite subset has limit one. In particular a compact tractable $L_1$ space can have small-scale magnitude exactly $5/4$.
 \end{theorem}
+
+\noindent\textit{Proof idea.} There are two limits to keep separate. Shrink any fixed finite sample and its magnitude tends to one. At fixed scale, however, one can take larger and larger samples before shrinking. At each level, many sites share the same two marker intervals but carry different private intervals. In a signed average over a whole level, the private directions become negligible in squared norm, yet their contributions to the value of an interpolating functional add up. This discrepancy forces a lower bound on the norm of every interpolant. An explicit interpolant supplies the matching upper bound. The length of the private intervals sets the size of the excess above one.
+
 \section{A compact set with private intervals}
 Fix $c=2\sqrt{L-1}>0$. Use a measure space consisting of two disjoint unit intervals $A,B$, plus countably many disjoint private intervals. At level $n$ partition each of $A,B$ into $n$ equal intervals with indicator vectors $a_i,b_j$, suppressing $n$ in this notation. For each $i,j,k\in\{1,\ldots,n\}$ let $p_{ijk}$ indicate a private interval of length $c/n^2$ used nowhere else, including other levels. Take the zero function and at every level the indicators
 \[
@@ -118,7 +121,28 @@ For each level form the vector
 \[
  W_n=\sum_{i,j}\left[\frac1n\sum_k\phi(a_i+b_j+p_{ijk})-\phi(a_i)-\phi(b_j)+\phi(0)\right].
 \]
-The vector $\phi(0)$ has norm one and is orthogonal to $W_n$, since $\langle\phi(0),\phi(v)\rangle=1$ for every $v$. Feature vectors factor as tensor products over orthogonal summands, by factorization of their inner products. Replacing all private vectors by zero gives a vector of squared norm $n^2(e^{2t/n}-1)^2$: it factors into the two sums of $\phi(a_i)-\phi(0)$ and $\phi(b_j)-\phi(0)$, with distinct summands in each sum orthogonal. The discarded private differences are orthogonal to this vector and pairwise orthogonal for distinct triples, since the private intervals are mutually disjoint. Their total squared norm is $n e^{4t/n}(e^{2tc/n^2}-1)$. Thus $\|W_n\|^2\to4t^2$ for fixed $t$.
+The signs cancel the constant term, so \(W_n\perp\phi(0)\). To compute the
+norm, first ignore the private intervals. The kernel \(E\) factors across the
+orthogonal blocks \(A,B\) and the private space. The vector with the private
+intervals removed is therefore
+\[
+ W_n^{(0)}=
+ \Bigl(\sum_i[\phi_A(a_i)-\phi_A(0)]\Bigr)
+ \otimes\Bigl(\sum_j[\phi_B(b_j)-\phi_B(0)]\Bigr)\otimes\phi_P(0),
+\]
+where each subscript denotes the feature map of that block. Distinct summands
+within a parenthesis are orthogonal because their intervals are disjoint.
+Consequently \(\|W_n^{(0)}\|^2=n^2(e^{2t/n}-1)^2\).
+
+Each of the \(n^3\) private corrections has coefficient \(1/n\) and a different
+private direction \(\phi_P(p_{ijk})-\phi_P(0)\). These directions are mutually
+orthogonal and orthogonal to \(\phi_P(0)\). Their squared norms add:
+\[
+ \|W_n-W_n^{(0)}\|^2
+ =\frac{n^3}{n^2}e^{4t/n}(e^{2tc/n^2}-1)\longrightarrow0 .
+\]
+Thus \(\|W_n\|^2\to 4t^2\) at fixed \(t\). The same private corrections enter
+the interpolated value linearly, with their signs aligned.
 Every interpolating functional has $L(\phi(0))=1$ and
 \[
  L(W_n)=n^2\left[e^{t(2/n+c/n^2)}-2e^{t/n}+1\right]\longrightarrow t^2+ct .

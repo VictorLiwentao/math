@@ -10,7 +10,7 @@
 \hypersetup{pdftitle={How precisely must one measure resistance to recover every missing edge?},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
 \title{How precisely must one measure resistance\\ to recover every missing edge?}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/18759fec943887832ad2c13a2a74b86d40064f7f/results/graph-theory/resistance-completion/resistance-completion.pdf}{November 27, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/18759fec943887832ad2c13a2a74b86d40064f7f/results/graph-theory/resistance-completion/resistance-completion.pdf}{November 27, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -32,6 +32,8 @@
 \begin{abstract}
 In a connected simple graph on $n$ labeled vertices, suppose the adjacency matrix is given except on $k$ unordered pairs. Query the effective resistance once on each missing pair. Adversarial additive error strictly below $1/n^2$ per reading still permits exact recovery in polynomial bit time. At error $1/[n(n-2)]$, two graphs already give compatible readings on four specified pairs. Thus the leading constant in the worst-case noise radius for this measurement scheme is one. The algorithm works for any explicitly given finite alphabet of nonnegative rational conductances. It uses a piecewise quadratic penalty that preserves convexity and makes each admissible conductance stable under measurement error.
 \end{abstract}
+
+\noindent\textit{Proof idea.} On allowed edge weights the convex objective must distinguish candidate networks, while between allowed weights it must still admit useful separating cuts. Its corners encode the discrete choices. The rational subgradient calculation makes the recovery argument effective; a distinct small ambiguity example bounds how far recovery can extend.
 
 \section*{The question and the model}
 Bennett, Black, Nayyeri and Warton~\cite{r1} first posted their graph-inference problem in 2025. Their ALT 2026 paper asks in Section 1.1 whether graph completion can combine a subquadratic number of queries in $k$ with polynomial running time. Theorem 37 gives exact recovery by enumerating a finite alphabet after $k$ queries. Section 6.3 and Theorem 39 identify the weighted solution as the minimizer of a log-determinant objective and discuss polynomial convergence of numerical optimization. We use that objective and prove a discrete decoding guarantee with an explicit noise radius and a rational bit-complexity bound. Earlier, Hoskins, Musco, Musco and Tsourakakis~\cite{r2} studied inference from partial and noisy resistance data in a different observation model.

@@ -7,7 +7,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={EMX learnability without bounded monotone compression}}
 \title{EMX learnability without bounded monotone compression}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/emx-without-monotone-compression/emx-without-monotone-compression.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/19d8620dad803ebd28f89f43c506840e3d7e3955/results/learning-theory/emx-without-monotone-compression/emx-without-monotone-compression.pdf}{November 20, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -30,6 +30,8 @@
 Ben-David, Hrube\v{s}, Moran, Shpilka and Yehudayoff ask whether EMX learnability implies monotone compression for families that need not be union bounded \cite[\S7, Question 1]{emx}. A proper EMX learner uses independent draws from an unknown distribution $P$ to choose $H$ in a given family $\mathcal F$ with $P(H)$ within $\epsilon$ of $\sup_{F\in\mathcal F}P(F)$ with probability at least $1-\delta$. A size-$d$ monotone reconstruction rule must return a member of $\mathcal F$ containing the entire realizable sample from at most $d$ of its entries. The source allows the rule to depend on the sample-size bound and the transmitted sequence to be ordered and to contain repetitions.
 
 \paragraph{Theorem.} There is a countable family of finite sets on a countable domain that is properly EMX-learnable for all $\epsilon,\delta>0$, but has no bounded-size monotone reconstruction rule, even in the sample-size-dependent sense.
+
+\noindent\textit{Proof idea.} Allowing a learner a small error leaves room to ignore unresolved parts of a target. A monotone decoder must instead cover the entire sample from its retained points. Counting how many different targets can produce distinct decoded sets reveals a deficit that no fixed compression budget can overcome.
 
 \section{Construction and learning rule}
 For each $t\ge2$ take a disjoint block $B_t$ of size $N_t=t2^t$. Include in $\mathcal F$ precisely the sets $B_t\setminus S$ for $S\subseteq B_t$, $|S|=t$. Partition $B_t$ in advance into $2^t$ rows of size $t$. Fix a cutoff $s\ge2$. A restricted family $\mathcal F_s$ keeps every hypothesis in blocks $t\le s$. In each larger block retain just the complements of the designated rows, relative to that block.

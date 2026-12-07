@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=25mm,top=24mm,bottom=23mm]{geometry}
+\usepackage[a4paper,hmargin=22mm,top=20mm,bottom=20mm]{geometry}
 
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[T1]{fontenc}
@@ -25,7 +25,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Which limits can information content have?}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits/information-fluctuation-limits.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/information-fluctuation-limits/information-fluctuation-limits.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -50,6 +50,9 @@ The variance condition in the question is an equality in each dimension. A seque
 \begin{theorem}
 For every $0<\beta<1$ and all sufficiently large $n$ there are radial log-concave densities with $\operatorname{Var}I=\beta n$ exactly, for which the standardized information has Kolmogorov distance bounded away from zero from the standard normal. More generally the possible nondegenerate weak limits of $(I-\EE I)/\sqrt n$ are precisely the centered laws with density proportional to $\exp(-z^2/2-V(z))$, for a convex extended-real function $V$. The point mass at zero also occurs.
 \end{theorem}
+
+\noindent\textit{Proof idea.} Information is a scalar function of the density, so its law can be studied through the volumes of density superlevel sets. Concavity restricts which profiles can occur. To obtain a classification one must also run this reasoning backwards: realize a proposed limiting profile by actual log-concave densities, with control of the normalization and centering. A nonquadratic limit can then survive even when its variance is a fixed fraction of the dimension.
+
 \section{Exact variance counterexamples}
 Give $X$ density proportional to $e^{-\|x\|_2}$ on the ball of radius $r$, zero outside. Up to a constant $I=R=\|X\|_2$. Polar coordinates identify $R$ as a $\mathrm{Gamma}(n,1)$ variable $T_n$ conditioned on $T_n\le r$. Write $Y_n=(T_n-n)/\sqrt n$. This is a standardized sum of independent exponentials, so $Y_n\Rightarrow G\sim N(0,1)$ and $\EE Y_n^4=3+6/n$. At $r=n+c\sqrt n$, the first two conditional moments converge by uniform integrability and the absence of an atom at $c$. The limiting variance $v(c)=\operatorname{Var}(G\mid G\le c)$ tends to $1$ as $c\to+\infty$ and $0$ as $c\to-\infty$. For the latter, when $c=-b<0$ the conditional probability of $c-G>s$ is at most $e^{-bs}$ by translating the normal density in the tail integral.
 Pick two fixed cutoffs $c_-<c_+$ bracketing $\beta$ in variance. Continuity in $r$ gives an intermediate cutoff with variance exactly $\beta n$. At every such cutoff $\PP(Y_n\le c_-)$ is eventually bounded below by some $p>0$, so the conditional mean of $Y_n$ is bounded in absolute value by $1/p$. The standardized information is supported below $M=(c_++1/p)/\sqrt\beta$, hence its distance to normal is at least $1-\PP(G\le M)>0$. All normalizations allow an invertible linear transformation to isotropic position.

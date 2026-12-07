@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=23mm,top=21mm,bottom=21mm]{geometry}
+\usepackage[a4paper,hmargin=22mm,top=20mm,bottom=20mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -11,7 +11,7 @@
 \DeclareMathOperator{\relint}{relint}
 \title{Depth tested by the convex hull of the same sample}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/depth-tested-by-sample-hull/depth-tested-by-sample-hull.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/69e1f97b03ea189ade001e7dcfa3d044f05281e5/results/mathematical-statistics/depth-tested-by-sample-hull/depth-tested-by-sample-hull.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 \pdftrailerid{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -46,6 +46,9 @@ For compact support the empirical depth tested by the sample hull converges unif
  \sup_y |d_L(y;Q)-d_K(y;P)|\le s+b_K(2r+s+\epsilon).
 \]
 In particular, for iid observations of compact support whose closed convex hull $K$ has interior, let $P_n$ be their empirical law and $K_n$ their convex hull. If every translate of $\partial K$ has $P$-measure zero, then $d_{K_n}(\cdot;P_n)$ converges uniformly almost surely to $d_K(\cdot;P)$.\end{theorem}
+
+\noindent\textit{Proof idea.} There are two approximations: the empirical law replaces the population law, and the sample hull replaces the region used to test depth. Halfplane estimates handle the first. For the second, a compact support and a Gaussian tail require different comparisons, because the Gaussian hull continues to expand.
+
 \begin{proof}If $q=y-c\notin L$, a unit separating normal $u$ has $u\cdot q>h_L(u)$, where $h_L$ is the support function. For unit $u$ the Hausdorff hypothesis gives $h_K(u)\le h_L(u)+r$, since $K\subseteq L+rB$. Moving $q$ by $(r+\epsilon/2)u$ gives $q'\notin K$. Thus $K+c'$ with $c'=y-q'$ excludes $y$ and has Hausdorff distance at most $2r+\epsilon/2$ from $L+c$. The $s$-enlargement of $L+c$ lies in the $(2r+s+\epsilon)$-enlargement of $K+c'$. The Prokhorov bound on $Q(L+c)$ now gives the upper comparison of suprema.
 Conversely start with $K+c$ excluding $y$ and interchange the roles of the bodies to find an admissible $L+c'$ within Hausdorff distance $2r+\epsilon/2$. Every point of $K+c$ at distance at least $2r+s+\epsilon$ from its boundary has its $s$-ball inside $L+c'$. This follows from the support-function characterization of convex containment in every direction. Apply the Prokhorov bound to the mass under $P$ of this inner set; the omitted mass is at most $b_K(2r+s+\epsilon)$. This proves the reverse comparison using the same boundary band.
 Under the null-boundary assumption $b_K(t)\to0$ by tightness and a convergent subsequence of shifts, as in the source's Lemma 2.11. Almost surely iid samples are dense in their compact support (a countable basis suffices); finite nets and convexification then give $d_H(K_n,K)\to0$. Weak convergence of $P_n$ completes the proof. Atoms on a translate boundary can matter: for equal masses at $\pm1$ in one dimension, shrinking $K=[-1,1]$ by any positive amount below one changes the depth at $y=3$ from zero to $1/2$.

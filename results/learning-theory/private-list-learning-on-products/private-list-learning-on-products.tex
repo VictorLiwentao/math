@@ -12,7 +12,7 @@
 \newcommand{\MD}{\operatorname{MD}}
 \title{Private list learning can fail at both dimensions one}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/483b5417a38603f67abdd1cd0f7d948f9982ad1b/results/learning-theory/private-list-learning-on-products/private-list-learning-on-products.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 5, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/483b5417a38603f67abdd1cd0f7d948f9982ad1b/results/learning-theory/private-list-learning-on-products/private-list-learning-on-products.pdf}{November 19, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -45,6 +45,9 @@ The dimension $\LD_k$ is the largest depth of a complete $(k+1)$-ary mistake tre
 \begin{theorem}\label{main}
 For every $k\ge2$ there is a finite-support class on $\N^2$ with label set $\{0,1,\ldots,k\}$ and $\LD_k=\MD_k=1$ that is not privately PAC $k$-list learnable. This holds for approximate privacy with $\varepsilon=0.1$ and $\delta\le c_k/(m+1)$ on $m$ examples, for some constant $c_k>0$ and fixed positive accuracy and confidence parameters.
 \end{theorem}
+
+\noindent\textit{Proof idea.} A list can hedge among several labels, so distinct targets alone do not force distinct private outputs. The construction needs enough nearby, incompatible requirements that some label is excluded. Following adjacent samples across a grid gives the comparison that a single choice of input order would miss.
+
 Give every point label zero except for finite blocks $B_1,\ldots,B_k$ of points carrying their respective labels. If $i<j$, require every point of $B_i$ to be strictly less in \emph{both} coordinates than every point of $B_j$. Within $B_1$ the two coordinates increase together, while within $B_2$ the second decreases as the first increases. In each later block the coordinates increase together. Coordinates are distinct within each nonempty block. Empty blocks are allowed.
 
 No two distinct points can both have constant label 1 in one witness and both have constant label 2 in another: the required comparisons are opposite. This gives $\MD_k\le1$. For the online bound, initially omit only label 2. After the first mistake, at a point $z$ of label 2, omit label 2 at every point strictly southwest of $z$ and omit label 1 everywhere else. Both decisions are safe by the block rules.
