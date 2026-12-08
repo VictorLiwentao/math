@@ -41,4 +41,19 @@ For the six-color tile rules of Section 5, a color at the identity forces the co
 | Symmetric group on three letters used for the tiling | 6 | 6 |
 | Diagonal image retaining both marked maps | 24 | 6 |
 
-This calculation checks the example that motivates preserving quotient maps. The all-input claim follows from the mathematical argument. This review located no gap. There is no external referee report or proof-assistant verification of the manuscript in the project.
+Lean also proves these counts for the full sets of legal colorings and identifies the marked diagonal image. [Finite example](../../../lean/SolvedProblems/BallierSteinFiniteCheck.lean)
+
+## Lean verification of Theorem 1
+
+`BallierStein.Domino.theorem_one` proves the two-generator statement, the all-input decision equivalence, unbounded finite subgroup orders, and the finite-quotient property for every nonempty subshift of finite type. The decision procedure and the group in the theorem use the same computable sequence of marked HNN stages. [Theorem and procedure](../../../lean/SolvedProblems/BallierSteinDomino.lean)
+
+The formal proof uses a finite system for frequencies of blocks on the base group and pairs of adjacent blocks across the stable letter. The layer averages above give a feasible real solution whenever a limit tiling exists. Exact rational elimination and matching on the edge-subgroup cosets turn feasibility into a finite-quotient tiling at that stage. The successor retains the selected marked quotient map. This proves both decisions without a separate appeal to the invariant-measure theorem for arbitrary virtually free groups. [Stage criterion](../../../lean/SolvedProblems/BallierSteinStageDecision.lean) · [Coset matching](../../../lean/SolvedProblems/BallierSteinHNN.lean) · [Layer averages](../../../lean/SolvedProblems/BallierSteinLayers.lean) · [Quotient retention](../../../lean/SolvedProblems/BallierSteinTrace.lean)
+
+From `lean/`, run `lake build` followed by `lake env lean verification/BallierSteinExamples.lean`. The audit permits only `propext`, `Classical.choice`, and `Quot.sound`. The implementation enumerates finite group tables and permutations, so its running time can be large even on small inputs. [Executable checks and axiom audit](../../../lean/verification/BallierSteinExamples.lean)
+
+Both the main proof and the finite coloring calculation passed a kernel replay with their imports in fresh environments. To reproduce those checks, run the following from `lean/` after the build.
+
+```sh
+lake env leanchecker --fresh SolvedProblems.BallierSteinDomino
+lake env leanchecker --fresh SolvedProblems.BallierSteinFiniteCheck
+```

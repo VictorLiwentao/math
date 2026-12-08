@@ -11,6 +11,12 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 | Partial | A named theorem checks a specified lemma, special case, or certificate. The entry identifies the remaining mathematical step. |
 | Main theorem | A named theorem checks a main statement with its stated hypotheses. The entry points to the declaration, reproducible build, and axiom report. |
 
+## Research note on the Ballier–Stein domino conjecture
+
+`BallierStein.Domino.theorem_one` constructs a single two-generator group with finite subgroups of unbounded order. On that group, `decideCode` returns true exactly when a given finite list of forbidden word patterns admits a tiling. Every nonempty subshift of finite type admits a coloring pulled back from a finite quotient, including when patterns are specified by group elements. [Theorem and algorithm](SolvedProblems/BallierSteinDomino.lean) · [Manuscript](../docs/research-notes/ballier-stein-domino/domino.tex)
+
+From `lean/`, run `lake build` and `lake env lean verification/BallierSteinExamples.lean`. The second command exercises the public algorithm and the stage searches and checks the axiom dependencies. [Executable checks](verification/BallierSteinExamples.lean)
+
 ## Manuscripts scoring above 80
 
 Of the 22 manuscripts scoring strictly above 80 in the 325-draft catalogue, 21 have a checked main theorem, one has a partial proof. The table lists the main results.

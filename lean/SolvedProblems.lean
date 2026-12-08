@@ -1,5 +1,7 @@
 module
 
+public import SolvedProblems.BallierSteinDomino
+public import SolvedProblems.BallierSteinFiniteCheck
 public import SolvedProblems.ParkingExcedances
 public import SolvedProblems.RuntimeRecords
 public import SolvedProblems.SoundCoverage
