@@ -1,7 +1,7 @@
 # ProofAtlas #495 · The Ballier–Stein domino conjecture
 
 **A non-virtually-free group with decidable domino problem**  
-Wentao Li and GPT-6.2 Astra (OpenAI) · Research draft, December 7, 2026
+Wentao Li and GPT-6.2 Astra (OpenAI) · Original draft December 7, 2026 · Revised December 8, 2026
 
 [Proof PDF](domino.pdf) · [LaTeX source](domino.tex) · [Verification notes, December 8](verification.md)
 
