@@ -21,15 +21,15 @@
 \setlength{\emergencystretch}{1.3em}
 \title{A non-virtually-free group with\\decidable domino problem}
 \author{Wentao Li \quad and \quad GPT-6.2 Astra (OpenAI)}
-\date{Original draft December 7, 2026 \enspace$\cdot$\enspace Revised December 8, 2026}
+\date{Original draft \href{https://github.com/VictorLiwentao/math/blob/d6021c33da9c190211dc3afbb15075be7fbc1011/docs/research-notes/ballier-stein-domino/domino.pdf}{December 7, 2026} \enspace$\cdot$\enspace Revised December 8, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct a two-generator group $G$ for which a single algorithm decides whether any given finite local rules admit a tiling of $G$. The group contains finite subgroups of unbounded order, so it cannot be virtually free. This gives a counterexample to Conjecture~1.3 of Ballier and Stein. In fact every nonempty subshift of finite type on $G$ contains a point with finite orbit. The construction uses the finite-base HNN tower of Bartholdi and Salo. We choose its quotients by testing for invariant probability measures at virtually free stages and retaining finite quotients on which the tested rules can be tiled. Amenability of the limit makes those tests exhaustive.
+We construct a two-generator group with decidable domino problem and finite subgroups of unbounded order. Such a group cannot be virtually free, giving a counterexample to the Ballier--Stein conjecture. In fact, every nonempty subshift of finite type on the group has a point with finite orbit. We adapt the tower of virtually free groups introduced by Bartholdi and Salo. For each set of rules we test a virtually free stage for a tiling on a finite quotient. When the test succeeds, we preserve that quotient throughout the tower. Amenability of the limit ensures that every rule set admitting a tiling is detected at its stage.
 \end{abstract}
 
 \section{The problem}
-Which groups admit an algorithm for solving all their finite tiling problems? A group is \emph{virtually free} if it has a free subgroup of finite index. Ballier and Stein asked whether virtual freeness characterizes decidability of the domino problem among finitely generated groups \cite[Conjecture 1.3]{BallierStein}. They proved the characterization for groups of polynomial growth and attributed the general conjecture to Ballier. Their \href{https://arxiv.org/abs/1311.4222v1}{2013 preprint} states it as Conjecture~1.2. Barbieri and Bitar describe the general conjecture as open in their 2026 paper on space-filling groups \cite[\S5]{BarbieriBitar}.
+Given finitely many local rules for coloring the Cayley graph of a group, can an algorithm decide whether the entire graph admits a legal coloring? Ballier and Stein conjectured that among finitely generated groups this is possible precisely for the virtually free groups, those with a free subgroup of finite index. They proved the characterization for groups of polynomial growth and attributed the general conjecture to Ballier~\cite{BallierStein}. Our example contains finite subgroups of arbitrarily large order. Their orders already rule out virtual freeness.
 
 \begin{theorem}\label{thm:main}
 There is a group $G=\langle a,t\rangle$ with decidable domino problem that contains finite subgroups of unbounded order. Every nonempty subshift of finite type on $G$ has a configuration that factors through a finite quotient of $G$.
@@ -37,7 +37,7 @@ There is a group $G=\langle a,t\rangle$ with decidable domino problem that conta
 
 For a finite alphabet $A$, a local rule can forbid a tuple of letters at specified word offsets $w_1,\dots,w_k$. A configuration $x\in A^G$ obeys this rule if the tuple never occurs at $(gw_1,\dots,gw_k)$ for any $g\in G$. Write $X_G(\dd)$ for the closed set obeying a finite list $\dd$ of rules. It is invariant under the left shift $(h x)(g)=x(h^{-1}g)$. The domino problem asks whether $X_G(\dd)$ is nonempty. Word offsets allow the very same input to be interpreted on different quotients, even when some of the words acquire equal values. They also cover the usual edge-matching formulation.
 
-Bartholdi and Salo \cite[\S3.1]{BartholdiSalo} constructed limits of virtually free groups to decide a different tiling problem, the snake problem. They suggested adapting their construction to the domino problem. The obstacle is that a tiling of an approximating group may disappear in a quotient. Our choice of which tilings to preserve uses the following asymmetry. A tiling on a finite quotient can be kept by preserving the quotient map. Conversely, any tiling of an amenable limit yields an invariant probability measure, and such a measure on a virtually free stage forces a tiling on some finite quotient. This last implication only has to hold for the finite rules under consideration.
+Bartholdi and Salo~\cite{BartholdiSalo} constructed limits of virtually free groups to decide a different tiling problem, the snake problem. They suggested adapting their construction to the domino problem. The obstacle is that a tiling of an approximating group may disappear in a quotient. Our choice of which tilings to preserve uses the following asymmetry. A tiling on a finite quotient can be kept by preserving the quotient map. Conversely, any tiling of an amenable limit yields an invariant probability measure, and such a measure on a virtually free stage forces a tiling on some finite quotient. This last implication only has to hold for the finite rules under consideration.
 
 \section{Detecting a tiling that can be preserved}
 \begin{lemma}\label{lem:measure}
@@ -165,12 +165,14 @@ If $G$ were finitely presented, the kernel of the map from the free group on $a,
 \paragraph{Periodicity.}
 Carroll and Penland conjectured that every finitely generated strongly periodic group is virtually cyclic \cite[\S4.1]{CarrollPenland}. In their terminology strongly periodic means that every nonempty subshift of finite type has a finite-orbit point. The same $G$ gives a counterexample to this statement as well, since a virtually cyclic group is virtually free. The finite-orbit conclusion follows here from the explicit quotient retained for each positive rule list.
 
+For related decision problems involving directed tilings, see Barbieri and Bitar~\cite{BarbieriBitar}.
+
 \begin{thebibliography}{9}
 \bibitem{BallierStein}
 A. Ballier and M. Stein.
 \href{https://doi.org/10.4171/GGD/439}{The domino problem on groups of polynomial growth}.
-\journal{Groups Geom. Dyn.} \textbf{12} (2018), 93--105.
-\href{https://arxiv.org/abs/1311.4222}{arXiv:1311.4222} (2013).
+\journal{Groups Geom. Dyn.} \textbf{12} (2018), 93--105, Conjecture~1.3.
+\href{https://arxiv.org/abs/1311.4222v1}{First preprint} (2013), Conjecture~1.2.
 \bibitem{BarbieriBitar}
 S. Barbieri and N. Bitar.
 \href{https://arxiv.org/abs/2611.36593}{Space-filling groups}.
@@ -179,7 +181,7 @@ arXiv:2611.36593 (2026), \S5.
 L. Bartholdi and V. Salo.
 \href{https://doi.org/10.1016/j.tcs.2026.116311}{Snakes can be fooled into thinking they live in a tree}.
 \journal{Theoret. Comput. Sci.} \textbf{1091} (2026), 116311.
-\href{https://arxiv.org/abs/2409.14525}{arXiv:2409.14525} (2024).
+\href{https://arxiv.org/abs/2409.14525}{arXiv:2409.14525} (2024), \S3.1 and Remark~5.8.
 \bibitem{Bowen}
 L. Bowen.
 \href{https://doi.org/10.1023/B:GEOM.0000006580.47816.e9}{Periodicity and circle packings of the hyperbolic plane}.

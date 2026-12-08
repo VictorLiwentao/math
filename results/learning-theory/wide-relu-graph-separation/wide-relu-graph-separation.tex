@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={A depth-independent width for stable ReLU graph separation}}
 \title{A depth-independent width for stable ReLU graph separation}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/wide-relu-graph-separation/wide-relu-graph-separation.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/4cf92a7ee5ace90827316abc5f996ff135623143/results/learning-theory/wide-relu-graph-separation/wide-relu-graph-separation.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -35,8 +35,6 @@ Width 2n+2 suffices at every fixed depth on graphs of at most n vertices. The ex
 \end{abstract}
 
 \noindent\textit{Proof idea.} A linear projection or hinge chosen to distinguish two intermediate multisets must not collapse the other distances needed by the next layer. Protect the finitely many relevant distances together and use a shared family of hinges. A quantitative neighborhood of successful parameters turns one distinguishing network into an expected separation bound.
-
-\paragraph{Source of the question.} Yair Davidson and Nadav Dym (Section 4.2 (ICLR 2025))~\cite{ref1}.
 
 \section*{The width question after Section 4.2}
 Davidson and Dym~\cite{ref1} ask whether a sufficiently wide ReLU-sum message-passing network separates graphs in expectation by a power of their depth-$K$ Tree Mover's Distance, abbreviated TMD. A width-one counterexample prevents a direct composition of the single-aggregation estimates. For graphs of at most $n$ vertices with features in a fixed compact subset of $\mathbb R^d$, width $2n+2$ suffices at every depth. We give a constructive bound. Independent channel projections and linear-combine rows are uniform on their unit spheres, and biases are uniform on compact intervals covering each layer's possible projected values with a positive margin. These are the source's bounded-feature initialization conventions, with interval size chosen per layer. Use the linear combine with a sphere row on the concatenated self and aggregate features (or the source's two separate random linear maps, as explained below).
@@ -70,6 +68,8 @@ Therefore the concatenated self and bank outputs dominate the sum of root and ch
 \paragraph{Formal verification.} For arbitrary n,d $\ge$ 1, depth K $\ge$ 0, real p $\ge$ 1, nonnegative layer weights and compact feature set, width 2n+2 gives a uniform lower bound$c\,\mathrm{TMD}^{p+b}$on the expected p-th power of the graph output difference. The positive constant is uniform across all pairs of simple graphs with at most n vertices. The optional separate-self-and-aggregate projection architecture and the sharper exponent using intrinsic sphere dimensions are outside the exported results. The formal bound uses the ambient number of coordinates sampled before radial normalization.
 
 \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/GraphSeparation.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/GraphSeparation.lean#L662}{Proof of \nolinkurl{draw_probability}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/wide-relu-graph-separation/comparator.json}{Comparator targets}.
+
+\paragraph{Source of the question.} Yair Davidson and Nadav Dym (Section 4.2 (ICLR 2025))~\cite{ref1}.
 
 \begin{thebibliography}{2}
 \bibitem{ref1} Yair Davidson and Nadav Dym. On the Hölder Stability of Multiset and Graph Neural Networks. \emph{International Conference on Learning Representations} (2025), 55289--55331. \href{https://proceedings.iclr.cc/paper_files/paper/2025/hash/89d0d5c2f720921df93bbb8fef514571-Abstract-Conference.html}{Proceedings}. \href{https://arxiv.org/abs/2406.06984}{arXiv:2406.06984}.

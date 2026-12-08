@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Which conservation laws survive in deep linear networks?}}
 \title{Which conservation laws survive in deep linear networks?}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/deep-linear-balance-completeness/deep-linear-balance-completeness.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ee882d8172efe64e463c03dedf1229222c83d22c/results/learning-theory/deep-linear-balance-completeness/deep-linear-balance-completeness.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -35,8 +35,6 @@ Additional local laws exist with scalar input and output and wide hidden layers.
 \end{abstract}
 
 \noindent\textit{Proof idea.} A conservation law is constant along every gradient direction allowed by the loss. At square generic factors, rotations and their generated tangent directions constrain which derivatives of a candidate law can survive. Comparing that distribution with the level sets of the balance matrices gives completeness; unequal widths can leave extra directions.
-
-\paragraph{Source of the question.} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré (Section 4, following Proposition 4.1 (NeurIPS 2023))~\cite{ref1}.
 
 \section*{What counts as a conservation law}
 Write $F(W)=W_L\cdots W_1$. A local law is a smooth function of the weights constant along all data gradient flows in its domain. For squared loss and unrestricted examples the generating fields are the gradients of $\langle A,F\rangle$ as $A$ ranges over matrices (rank-one input/target gradients span all output-input matrices). The same applies under the loss-span condition of Marcotte, Gribonval and Peyré. The familiar balance matrices are $B_j=W_{j+1}^\top W_{j+1}-W_jW_j^\top$, $1\le j<L$. Differentiating gives zero along every generating field.
@@ -62,6 +60,8 @@ Related analyses concern intrinsic product dynamics~\cite{ref2} and conservation
 \paragraph{Formal verification.} For every hidden width h $\ge$ 2, the scalar-input/output network of widths (1,h,h,1) has h$^2$+2h-1 independent smooth local first integrals at every regular weight. This exceeds the number of independent scalar entries in its two symmetric balance matrices by h-1. On an explicit principal Zariski open dense set no differentiable local postprocessing of the balances can recover the constructed family. The manuscript's separate positive classification of all local laws for generic square matrices of arbitrary depth is unformalized.
 
 \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/DeepLinearBalances.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/DeepLinearBalances.lean#L613}{Proof of \nolinkurl{maximum_independent_laws}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/deep-linear-balance-completeness/comparator.json}{Comparator targets}.
+
+\paragraph{Source of the question.} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré (Section 4, following Proposition 4.1 (NeurIPS 2023))~\cite{ref1}.
 
 \begin{thebibliography}{3}
 \bibitem{ref1} Sibylle Marcotte, Rémi Gribonval and Gabriel Peyré. Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows. \emph{Preprint} (2023). \href{https://arxiv.org/abs/2307.00144}{arXiv:2307.00144}; \href{https://doi.org/10.52202/075280-2760}{published version}.

@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Deciding uniform closedness of sparse ReLU networks}}
 \title{Deciding uniform closedness of sparse ReLU networks}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/relu-closedness-decision/relu-closedness-decision.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
+\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/f11c934c259930b580353a8bcb45794079bed0ec/results/learning-theory/relu-closedness-decision/relu-closedness-decision.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -35,8 +35,6 @@ A finite real-algebraic procedure decides uniform closedness on a cube at arbitr
 \end{abstract}
 
 \noindent\textit{Proof idea.} Quantifying over all continuous limit functions would take the problem outside real algebra. A fixed architecture bounds the number and complexity of its affine pieces, even along a convergent sequence. Encoding a candidate limit by these pieces turns uniform approximation and exact realization into two first-order tests over the reals.
-
-\paragraph{Source of the question.} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Section 3.3 and the cube model of Section 4)~\cite{ref1}.
 
 Le, Riccietti and Gribonval~\cite{ref1} ask for an algorithm deciding closedness of the function class associated to a sparse ReLU architecture. Section 4 uses a cube with the uniform norm. Let $K=[-B,B]^d$, with $B>0$ rational, and take arbitrary prescribed finite widths, edge supports, biases and vector output. Write $R_\theta$ for the network.
 \paragraph{Theorem.} It is decidable from these data whether $\{R_\theta|_K\}$ is closed in $C(K;\mathbb R^q)$ for the uniform norm. A negative answer admits a continuous piecewise-affine counterexample with real algebraic coefficients and real algebraic break hyperplanes. The same conclusion holds for a specified finite set of real algebraic inputs, using only a table of output values.
@@ -72,6 +70,8 @@ Lindsey studies limits in ReLU function spaces~\cite{ref2}. Here the limiting de
 \paragraph{Formal verification.} For every finite architecture with masked edges and biases, arbitrary depth, widths and vector outputs, an explicit ordered-ring sentence holds exactly when the realizable output tables on a given finite rational or algebraically named sample fail to be closed. The table result gives a computable reduction. A verified real-closed-field decision procedure, extracting algebraic witnesses, and the uniform-topology result on a cube are outside this package.
 
 \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ReluAlgebraicSample.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/ReluAlgebraicSample.lean#L41}{Proof of \nolinkurl{algebraic_sample_correct}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/relu-closedness-decision-samples/comparator.json}{Comparator targets}.
+
+\paragraph{Source of the question.} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval (Section 3.3 and the cube model of Section 4)~\cite{ref1}.
 
 \begin{thebibliography}{3}
 \bibitem{ref1} Quoc-Tung Le, Elisa Riccietti and Rémi Gribonval. Does a sparse ReLU network training problem always admit an optimum? \emph{Preprint} (2023). \href{https://arxiv.org/abs/2306.02666}{arXiv:2306.02666}; \href{https://doi.org/10.52202/075280-2848}{published version}.

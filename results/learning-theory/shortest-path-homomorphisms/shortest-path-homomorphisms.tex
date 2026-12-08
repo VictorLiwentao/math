@@ -12,7 +12,7 @@
 \hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The homomorphism counts determined by shortest-path graph refinement}}
 \title{The homomorphism counts determined by shortest-path graph refinement}
 \author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/shortest-path-homomorphisms/shortest-path-homomorphisms.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 6, 2026}
+\date{Original manuscript \href{https://github.com/VictorLiwentao/math/blob/0bd9575d0a27828a47c37f9f4589160d5172dd57/results/learning-theory/shortest-path-homomorphisms/shortest-path-homomorphisms.pdf}{November 21, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
 
 \makeatletter
 \renewcommand{\@maketitle}{%
@@ -35,8 +35,6 @@ Shortest-path refinement counts exactly the forests, yet distinguishes connected
 \end{abstract}
 
 \noindent\textit{Proof idea.} Distance refinement can see shortcuts between vertices that ordinary forest counts cannot see. To rule out every proposed homomorphism family one must also exclude the possibility that a cyclic pattern is universally counted. Moving witnesses to a graph of small diameter makes that exclusion compatible with the distance test.
-
-\paragraph{Source of the question.} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendix B and Definition 3.1)~\cite{ref1}.
 
 \section*{Question and model}
 Zhang, Gai, Du, Ye, He and Wang~\cite{ref1} ask in Appendix~B for the homomorphism expressivity of distance-based graph neural networks and conjecture existence of such an expressivity class for stable color refinement. We consider the shortest-path distance Weisfeiler--Leman refinement (SPD-WL) of Zhang et al. on finite undirected simple graphs with a common initial vertex label. At each step a vertex receives an injective encoding of the multiset of pairs consisting of distance to another vertex and its previous color. Distance zero recovers the old color and unreachable vertices have distance $\infty$. Colors are compared canonically at the same rounds across graphs. A graph is read out by its multiset of stable vertex colors, equivalently by comparing all synchronized rounds until refinement stabilizes.
@@ -72,6 +70,8 @@ The shortest-path refinement comes from work on graph biconnectivity~\cite{ref2}
 \paragraph{Formal verification.} A finite simple pattern has invariant homomorphism count under all-round shortest-path refinement exactly when it is a forest. This holds for all finite hosts with distance $\infty$ between components and for connected hosts alone. No family of ordinary homomorphism counts characterizes the refinement in either scope.
 
 \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/Statements/ShortestPathClassification.lean}{Statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/ShortestPathClassification.lean#L35}{Proof of \nolinkurl{no_hom_family}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/bec82ac602bdf97af9b216d53e4ce34daeb4712d/lean/submissions/shortest-path-homomorphisms/comparator.json}{Comparator targets}.
+
+\paragraph{Source of the question.} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang (Appendix B and Definition 3.1)~\cite{ref1}.
 
 \begin{thebibliography}{4}
 \bibitem{ref1} Bohang Zhang, Jingchu Gai, Yiheng Du, Qiwei Ye, Di He and Liwei Wang. Beyond Weisfeiler-Lehman: A Quantitative Framework for GNN Expressiveness. \emph{Preprint} (2024). \href{https://arxiv.org/abs/2401.08514}{arXiv:2401.08514}.
