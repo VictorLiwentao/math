@@ -41,4 +41,4 @@ For the six-color tile rules of Section 5, a color at the identity forces the co
 | Symmetric group on three letters used for the tiling | 6 | 6 |
 | Diagonal image retaining both marked maps | 24 | 6 |
 
-This calculation checks the example that motivates preserving quotient maps. The all-input claim follows from the mathematical argument. This review located no gap. There is no external referee report or proof-assistant verification of the manuscript in the project.
+This finite calculation illustrates how the construction preserves quotient maps. The Lean proof establishes the decision theorem for every finite input, as well as the finite-quotient conclusion. [Formal proof and reproducible checks](https://github.com/VictorLiwentao/math/tree/fd932dcdc6b9d6c6bd12272af52973101b89e171) · [Lean verification notes](https://github.com/VictorLiwentao/math/blob/fd932dcdc6b9d6c6bd12272af52973101b89e171/paper/verification.md#lean-verification-of-theorem-1)
