@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.10in,top=0.96in,bottom=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{184662}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{pdftitle={A non-virtually-free group with decidable domino problem},pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HNN}{\operatorname{HNN}}
+\newcommand{\cyl}[1]{[#1]}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\journal}[1]{\textit{#1}}
+\setlength{\emergencystretch}{1.3em}
+\title{A non-virtually-free group with\newline decidable domino problem}
+\author{Wentao Li \quad and \quad GPT-6.2 Astra (OpenAI)}
+\date{Research draft \enspace$\cdot$\enspace December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a two-generator group $G$ for which a single algorithm decides whether any given finite local rules admit a tiling of $G$. The group contains finite subgroups of unbounded order, so it cannot be virtually free. This gives a counterexample to Conjecture~1.3 of Ballier and Stein. In fact every nonempty subshift of finite type on $G$ contains a point with finite orbit. The construction uses the finite-base HNN tower of Bartholdi and Salo. We choose its quotients by testing for invariant probability measures at virtually free stages and retaining finite quotients on which the tested rules can be tiled. Amenability of the limit makes those tests exhaustive.
+\end{abstract}
+
+\section{The problem}
+Which groups admit an algorithm for solving all their finite tiling problems? A group is \emph{virtually free} if it has a free subgroup of finite index. Ballier and Stein asked whether virtual freeness characterizes decidability of the domino problem among finitely generated groups \cite[Conjecture 1.3]{BallierStein}. They proved the characterization for groups of polynomial growth and attributed the general conjecture to Ballier. Their \href{https://arxiv.org/abs/1311.4222v1}{2013 preprint} states it as Conjecture~1.2. The unrestricted question is \href{https://www.proofatlas.ai/open-problems/\#problem-top500-omission-w045049-ballier-stein-domino-conjecture}{entry~495 of the ProofAtlas list} and is described as open by Barbieri and Bitar \cite[\S5]{BarbieriBitar}.
+
+\begin{theorem}\label{thm:main}
+There is a group $G=\langle a,t\rangle$ with decidable domino problem that contains finite subgroups of unbounded order. Every nonempty subshift of finite type on $G$ has a configuration that factors through a finite quotient of $G$.
+\end{theorem}
+
+For a finite alphabet $A$, a local rule can forbid a tuple of letters at specified word offsets $w_1,\dots,w_k$. A configuration $x\in A^G$ obeys this rule if the tuple never occurs at $(gw_1,\dots,gw_k)$ for any $g\in G$. Write $X_G(\dd)$ for the closed set obeying a finite list $\dd$ of rules. It is invariant under the left shift $(h x)(g)=x(h^{-1}g)$. The domino problem asks whether $X_G(\dd)$ is nonempty. Word offsets allow the very same input to be interpreted on different quotients, even when some of the words acquire equal values. They also cover the usual edge-matching formulation.
+
+Bartholdi and Salo \cite[\S3.1]{BartholdiSalo} constructed limits of virtually free groups to decide a different tiling problem, the snake problem. They suggested adapting their construction to the domino problem. The obstacle is that a tiling of an approximating group may disappear in a quotient. Our choice of which tilings to preserve uses the following asymmetry. A tiling on a finite quotient can be kept by preserving the quotient map. Conversely, any tiling of an amenable limit yields an invariant probability measure, and such a measure on a virtually free stage forces a tiling on some finite quotient. This last implication only has to hold for the finite rules under consideration.
+
+\section{Detecting a tiling that can be preserved}
+\begin{lemma}\label{lem:measure}
+Let $H$ be a finitely generated virtually free group. For a subshift of finite type $X\subseteq A^H$, the following conditions are equivalent.
+\begin{enumerate}
+\item $X$ supports an $H$-invariant Borel probability measure.
+\item Some configuration in $X$ factors through a finite quotient of $H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A configuration factoring through a finite quotient has a finite orbit. The uniform distribution on its orbit gives (1). For the converse we give the finite matching argument behind Bowen's periodic approximation theorem \cite[Theorem 3.4(ii)]{Bowen}.
+
+Choose a free subgroup $F\le H$ of finite index, with a finite free basis $S$. Choose a transversal $R$ for $F\backslash H$. The encoding
+\[
+        x\longmapsto\big((x(fr))_{r\in R}\big)_{f\in F}
+\]
+is an $F$-equivariant bijection of full shifts, with alphabet $A^R$ on the right. The image of $X$ is of finite type. Indeed, an offset $w$ at $fr$ refers to the tuple at $fu$ and its coordinate $r'$ where $rw=ur'$ with $u\in F$ and $r'\in R$. There are only finitely many $r$ and rule offsets. An invariant measure in (1) therefore gives an $F$-invariant measure on this recoded shift.
+
+Recode again using blocks on a ball in the free basis containing all rule offsets and the identity. Take as alphabet $B$ the blocks obeying the centered rules, and require adjacent blocks to agree on their overlaps. These conditions are nearest-neighbor constraints. They recover precisely the original shift: the centers of all balls containing a given site form a connected ball, so their labels at that site agree. Write $L_s\subseteq B^2$ for the allowed pairs in direction $s\in S$, including any restrictions in the reverse direction by transposition.
+
+Let $p(b)$ be the one-site probabilities for the recoded measure, and $q_s(b,c)$ its pair probabilities at $(1,s)$. Shift invariance gives a solution of the system
+\[
+\begin{split}
+ p(b),q_s(b,c)&\geq 0,\qquad \sum_b p(b)=1,\qquad q_s(b,c)=0\quad ((b,c)\notin L_s),\\
+ \sum_c q_s(b,c)&=p(b),\qquad \sum_b q_s(b,c)=p(c)\qquad(s\in S).
+\end{split}
+\]
+A nonempty rational polytope has a rational point. Clear the denominators with $N$ and take $Np(b)$ vertices of color $b$. For each $s$, partition the sources of color $b$ into sets of sizes $Nq_s(b,c)$ indexed by $c$. Partition the targets of color $c$ in the corresponding sizes indexed by $b$. Match the two sets for each $(b,c)$. This gives a permutation of the vertices for each $s$, all of whose directed edges have permitted colors. Freeness makes these permutations a right action of $F$. Reading the colors of $v f$ as $f$ ranges over $F$, for any fixed vertex $v$, gives a valid configuration with finite $F$-orbit.
+
+Decode this point back into $X$. Its stabilizer in $H$ contains a subgroup of finite index in $F$, hence has finite index in $H$. The normal core of that stabilizer also has finite index in $H$. The configuration is constant on its cosets and factors through the corresponding finite quotient.
+\end{proof}
+
+\begin{lemma}\label{lem:decide}
+Given a finite presentation of a virtually free $H$, a word-problem algorithm for that presentation, and a rule list $\dd$, there is a uniform terminating procedure with the following outputs. It gives a finite quotient of $H$ and a legal coloring on it, or certifies that $X_H(\dd)$ carries no invariant probability.
+\end{lemma}
+\begin{proof}
+Run two searches in parallel. The first enumerates finite group multiplication tables, images of the presentation generators satisfying the relators, and colorings of the generated image. At each vertex of this finite group check every rule. This finds every possible positive witness up to isomorphism.
+
+For the second search, introduce one variable $m(p)\in[0,1]$ for each cylinder specified by a pattern $p$ on a finite set $E\subset H$. Impose $m(\varnothing)=1$ for the empty pattern, and for $h\notin E$ impose
+\[
+              m(p)=\sum_{b\in A}m\big(p\cup\{(h,b)\}\big).
+\]
+Impose equality for each cylinder and each left translate. Set to zero the variables for the forbidden cylinders, ignoring any rule tuple that assigns incompatible letters to the same element. The word-problem algorithm enumerates these variables and equations effectively, with words for identical elements identified. A joint solution gives consistent finite-dimensional distributions, hence a probability measure on $A^H$. The translation equations give invariance. The union of all translates of forbidden cylinders is countable and has measure zero, so the measure is supported on $X_H(\dd)$. The cylinder probabilities of every invariant measure on $X_H(\dd)$ satisfy the equations.
+
+The cube of all the variables is compact and every equation is closed. If there is no solution, some finite subsystem is infeasible. Finite rational linear feasibility is decidable, so checking successively larger finite subsystems detects this event. Lemma~\ref{lem:measure} shows that exactly one search will succeed.
+\end{proof}
+
+\section{Extending the tower without losing a finite quotient}
+Write $H=\HNN(K,C,\theta)$ for the group
+\[
+     \langle K,t\mid tct^{-1}=\theta(c)\ (c\in C)\rangle
+\]
+where $K$ is finite, $C<K$ is proper, and $\theta:C\longrightarrow K$ is injective. Our inputs are finite tables for $K,C,\theta$. The HNN normal form gives both an embedding of $K$ in $H$ and a uniform word-problem algorithm \cite[\S3]{BartholdiSalo}. These groups are virtually free: the regular action of $K$ on itself restricts to free actions of $C$ and $\theta(C)$ with the same number of orbits. A permutation identifying these actions realizes $\theta$ and extends the regular representation to a homomorphism from $H$ to a finite symmetric group. Its kernel meets each conjugate of $K$ trivially, so acts freely on the Bass--Serre tree and is free \cite[I.4--5]{Serre}. In particular $H$ is residually finite: its finite-index free normal subgroup is residually finite, and the normal core in $H$ of any of its finite-index subgroups still has finite index.
+
+\begin{lemma}\label{lem:extend}
+Given $H=\HNN(K,C,\theta)$ as above and a finite list of quotient maps $H\twoheadrightarrow P_j$ onto finite groups, one can effectively form
+\[
+               H\twoheadrightarrow H'\twoheadrightarrow Q,
+\]
+with $Q$ finite and $H'=\HNN(K',C',\theta')$ again of the indicated type. The first map embeds $K$ as $C'<K'$, sends $t$ to the new stable letter, and satisfies $|K'|>|K|$. Every specified quotient map factors through $Q$.
+\end{lemma}
+\begin{proof}
+Put $J=\langle K,tKt^{-1}\rangle\le H$. The adjacent vertex groups generate their amalgamated free product over $\theta(C)=K\cap tKt^{-1}$, by HNN normal form. The common subgroup is proper in both copies, so reduced words of arbitrary alternating length give infinitely many elements of $J$. Choose $|K|+1$ distinct elements in $J$. Residual finiteness separates those elements and all elements of $K$ simultaneously in one finite quotient, by taking products of quotients separating pairs. Thus a finite quotient $U$ exists, injective on $K$, in which the image of $J$ has more than $|K|$ elements. Search all finite quotient maps until these two conditions hold. Both tests take place in a finite table.
+
+Take $Q$ to be the image of the diagonal map into $U\times\prod_j P_j$ and denote the resulting epimorphism by $\rho:H\to Q$. Inside $Q$ define
+\[
+   K'=\rho(J),\qquad C'=\rho(K),\qquad
+   \theta'(x)=\rho(t)x\rho(t)^{-1}\quad(x\in C').
+\]
+$K'$ is generated by its two subgroups $C'$ and $\theta'(C')$. Projection to $U$ gives $|K'|>|K|=|C'|$. Form $H'$ with abstract stable letter $u$. The assignment $k\mapsto\rho(k)$ for $k\in K$ and $t\mapsto u$ respects the old relators, since for $c\in C$,
+\[
+ u\rho(c)u^{-1}=\theta'(\rho(c))=\rho(tct^{-1})=\rho(\theta(c)).
+\]
+Its image contains $u$, $C'$ and $uC'u^{-1}=\theta'(C')$, so it is onto $H'$. The embedding $K'\subseteq Q$ and $u\mapsto\rho(t)$ define the second map. The composite agrees with $\rho$ on $K$ and $t$, and projection from $Q$ recovers every original quotient map.
+\end{proof}
+
+\section{The limit and the decision algorithm}
+Fix a computable enumeration $\dd_0,\dd_1,\ldots$ of all finite alphabets and finite lists of forbidden tuples on words in $a,t$ and their inverses. Use natural numbers to encode letters and a fixed ordering for all searches. Start at
+\[
+       K_0=\langle a\mid a^2=1\rangle,\qquad C_0=1,\qquad
+       H_0=K_0*\langle t\rangle .
+\]
+Inductively $H_i=\HNN(K_i,C_i,\theta_i)$ is marked by $a,t$. At stage $i$ run Lemma~\ref{lem:decide} on $H_i,\dd_i$, using its normal-form algorithm. If it returns a finite tiling, set $b_i=1$ and include its quotient $P_i$ in the list for Lemma~\ref{lem:extend}. Otherwise set $b_i=0$. In either case include $H_i\twoheadrightarrow Q_{i-1}$ if $i>0$. Apply Lemma~\ref{lem:extend} to get $H_i\twoheadrightarrow H_{i+1}\twoheadrightarrow Q_i$. All the required maps are recorded by their values on generators. No step uses information about the limit group. Define
+\[
+                G=\varinjlim_i H_i .
+\]
+All transition maps are surjective and preserve $a,t$, which therefore generate $G$. For every $i$, the maps to $Q_i$ at every later stage are compatible: the next application of Lemma~\ref{lem:extend} includes the preceding quotient map. Induction and the universal property give $G\twoheadrightarrow Q_i$. In particular, if $b_i=1$ the original map $H_i\twoheadrightarrow P_i$ descends to $G\twoheadrightarrow P_i$.
+
+\begin{proposition}\label{prop:structure}
+The group $G$ is an amenable extension of a locally finite group by $\Z$ and is not virtually free.
+\end{proposition}
+\begin{proof}
+Each $K_i$ embeds in $K_{i+1}$, and the latter is the base subgroup of $H_{i+1}$, so the images of all $K_i$ embed in the limit. Their orders increase strictly. If a group has a free subgroup $F$ of index $d$, any finite subgroup acts freely on the $d$ cosets of $F$: its point stabilizers lie in conjugates of the torsion-free group $F$. Hence every finite subgroup has order at most $d$. This rules out virtual freeness of $G$.
+
+The compatible exponent maps $t\mapsto 1$, $K_i\mapsto 0$ induce $\eta:G\twoheadrightarrow\Z$. Put $a_j=t^jat^{-j}$ for $j\in\Z$. Inside $G$ one has $K_i=\langle a_0,\ldots,a_i\rangle$, since $K_0=\langle a\rangle$ and $K_{i+1}$ is generated by $K_i$ and $tK_it^{-1}$. Rewriting a word of exponent sum zero by moving its $t$'s to the right shows that it is a product of the $a_j$ and their inverses. For any finite collection of such words, all their subscripts lie in one interval $[l,r]$. They thus belong to the finite group $t^l K_{r-l}t^{-l}$. This proves local finiteness of $\ker\eta$. Locally finite groups and $\Z$ are amenable, and amenability is closed under extensions. Thus $G$ is amenable.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We show that $X_G(\dd_i)\ne\varnothing$ if and only if $b_i=1$. When $b_i=1$, the coloring on $P_i$ pulls back along $G\twoheadrightarrow P_i$ to a legal configuration on $G$. In particular it has finite orbit.
+
+Conversely, suppose $X_G(\dd_i)$ is nonempty. It is a compact metrizable $G$-space. By amenability it carries an invariant probability measure: average the translates of the point mass at any one tiling over a Følner sequence and take a weak limit along a subsequence. Composition with the marked epimorphism $\pi_i:H_i\twoheadrightarrow G$ gives a continuous injection
+\[
+     X_G(\dd_i)\longrightarrow X_{H_i}(\dd_i),\qquad x\longmapsto x\circ\pi_i .
+\]
+It preserves the rules because $\pi_i(hw)=\pi_i(h)\pi_i(w)$ for every word offset $w$. It intertwines the $H_i$-action with the action through $G$. Pushing the measure forward gives an invariant probability on $X_{H_i}(\dd_i)$. The negative outcome of Lemma~\ref{lem:decide} was therefore impossible at stage $i$. This proves the equivalence.
+
+Given any encoded domino input, find an index $i$ with that code and reconstruct the finite sequence of stages through the computation of $b_i$. Each search used in these stages terminates. Returning $b_i$ is one algorithm for the domino problem on this fixed group. Proposition~\ref{prop:structure} supplies the remaining assertion.
+\end{proof}
+
+\section{Checks on the construction and its scope}
+\paragraph{A tiling lost by the unmodified quotient.}
+Already at $H_0=C_2*\Z$, a quotient that enlarges the base can destroy a tiling. Take the alphabet $S_3$ and require
+\[
+     x(ha)=x(h)\sigma,\qquad x(ht)=x(h)\tau,
+     \qquad \sigma=(12),\quad \tau=(123).
+\]
+The homomorphism $H_0\twoheadrightarrow S_3$ defined by $a\mapsto\sigma$, $t\mapsto\tau$ is a tiling. For a possible growth quotient take the group of symmetries of a square, $U=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$, with $a\mapsto s$, $t\mapsto r$. The group generated by $s$ and $rsr^{-1}=r^2s$ has order four, so $U$ passes the growth test. Using $U$ alone to form $H_1$ would force $a$ and $tat^{-1}$ to commute. The tile rules would then force $\sigma$ and $\tau\sigma\tau^{-1}=(23)$ to commute as well, since every step multiplies the current color on the right. These transpositions do not commute. In contrast, taking the image in $U\times S_3$ makes the map to $S_3$ descend to $H_1$ and all subsequent stages.
+
+\paragraph{Why decidability on each stage alone is insufficient.}
+The Cayley graph of $C_2*\Z$ with directions $a,t,t^{-1}$ is a 3-regular tree. A finite rule can require each vertex to send an arrow to one neighbor and receive arrows from exactly two neighbors. Directing arrows toward any chosen end gives a tiling. Yet an invariant law on such tilings is impossible: by translation invariance the expected number of incoming arrows at the identity equals the expected number of outgoing arrows there, whereas the rules prescribe two and one. This illustrates why the stage procedure tests for an invariant law even when ordinary nonemptiness on the stage is decidable.
+
+\paragraph{Finite presentability.}
+If $G$ were finitely presented, the kernel of the map from the free group on $a,t$ to $G$ would be normally generated by finitely many relators. Each would already hold at some stage, and hence all would hold at one common stage $H_i$. As $H_i\twoheadrightarrow G$ is marked, their defining normal subgroups in the free group would then coincide. This would make $G\cong H_i$ virtually free. Thus the example is infinitely presented. The restriction of the original conjecture to finitely presented groups falls outside this counterexample.
+
+\paragraph{Periodicity.}
+Carroll and Penland conjectured that every finitely generated strongly periodic group is virtually cyclic \cite[\S4.1]{CarrollPenland}. In their terminology strongly periodic means that every nonempty subshift of finite type has a finite-orbit point. The same $G$ gives a counterexample to this statement as well, since a virtually cyclic group is virtually free. The finite-orbit conclusion follows here from the explicit quotient retained for each positive rule list.
+
+\begin{thebibliography}{9}
+\bibitem{BallierStein}
+A. Ballier and M. Stein.
+\href{https://doi.org/10.4171/GGD/439}{The domino problem on groups of polynomial growth}.
+\journal{Groups Geom. Dyn.} \textbf{12} (2018), 93--105.
+\href{https://arxiv.org/abs/1311.4222}{arXiv:1311.4222} (2013).
+\bibitem{BarbieriBitar}
+S. Barbieri and N. Bitar.
+\href{https://arxiv.org/abs/2611.36593}{Space-filling groups}.
+arXiv:2611.36593 (2026), \S5.
+\bibitem{BartholdiSalo}
+L. Bartholdi and V. Salo.
+\href{https://doi.org/10.1016/j.tcs.2026.116311}{Snakes can be fooled into thinking they live in a tree}.
+\journal{Theoret. Comput. Sci.} \textbf{1091} (2026), 116311.
+\href{https://arxiv.org/abs/2409.14525}{arXiv:2409.14525} (2024).
+\bibitem{Bowen}
+L. Bowen.
+\href{https://doi.org/10.1023/B:GEOM.0000006580.47816.e9}{Periodicity and circle packings of the hyperbolic plane}.
+\journal{Geom. Dedicata} \textbf{102} (2003), 213--236.
+\href{https://arxiv.org/abs/math/0304344}{arXiv:math/0304344}.
+\bibitem{CarrollPenland}
+D. Carroll and A. Penland.
+\href{https://arxiv.org/abs/1502.03195}{Periodic points on shifts of finite type and commensurability invariants of groups}.
+\journal{New York J. Math.} \textbf{21} (2015), 811--822.
+\bibitem{Serre}
+J.-P. Serre. \journal{Trees}. Springer-Verlag, Berlin, 1980, Chapter I.
+\end{thebibliography}
+\end{document}
