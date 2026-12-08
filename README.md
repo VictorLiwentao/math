@@ -4,7 +4,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 **[All 352 manuscripts](docs/manuscripts.md)** · [Papers scoring above 60](docs/manuscripts-above-60.md) · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
 
-**Ballier–Stein domino conjecture.** A two-generator group has a decidable domino problem and no free subgroup of finite index. [Paper and verified Lean proof](https://github.com/VictorLiwentao/math/tree/fd932dcdc6b9d6c6bd12272af52973101b89e171)
+**Ballier–Stein domino conjecture.** A two-generator group has a decidable domino problem and no free subgroup of finite index. [Paper and verified Lean proof](https://github.com/VictorLiwentao/ballier-stein-domino)
 
 <a name="browse-the-collection"></a>
 <a name="problems-and-results-by-field"></a>
