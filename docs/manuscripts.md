@@ -1,8 +1,8 @@
 # Manuscripts
 
-The repository contains 325 catalogue papers, two expositions and 25 supplementary research notes. Select a title to read the current PDF. The original date on its first page links to the archived PDF. Where an original manuscript date is unavailable, the paper labels the earliest archived copy.
+The repository contains 325 catalogue papers, two expositions and 27 supplementary research notes. Select a title to read the current PDF. The original date on its first page links to the archived PDF. Where an original manuscript date is unavailable, the paper labels the earliest archived copy.
 
-[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [27 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
+[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [29 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
 ## Reading the proofs
 
@@ -149,6 +149,8 @@ The expositions revisit known results. Each research note states its scope and c
 
 | Type | Manuscript |
 | --- | --- |
+| Research note · Extremal set theory | [Increasing weights and certificate support in union-closed families](research-notes/frankl-weighted-equivalence/frankl-weighted-equivalence.pdf) · [Weighted equivalence](research-notes/frankl-weighted-equivalence/README.md#weighted-equivalence) · [Support lower bound](research-notes/frankl-weighted-equivalence/README.md#certificate-support) · [TeX](research-notes/frankl-weighted-equivalence/frankl-weighted-equivalence.tex) |
+| Research note · Model theory | [A perfect family outside the Ackerman–Freer–Knight infinitary sentence](research-notes/vaught-elementary-envelope/vaught-elementary-envelope.pdf) · [Proof](research-notes/vaught-elementary-envelope/proof.md) · [TeX](research-notes/vaught-elementary-envelope/vaught-elementary-envelope.tex) |
 | Exposition | [Local regularizers can fail at PAC learning](../docs/expositions/affine-local-regularization/affine-local-regularization.pdf) · [TeX](../docs/expositions/affine-local-regularization/affine-local-regularization.tex) · [Check](../docs/expositions/affine-local-regularization/verify.py) |
 | Exposition | [Two countability principles for partial orders without choice](../docs/expositions/poset-countability/poset-countability.pdf) · [TeX](../docs/expositions/poset-countability/poset-countability.tex) |
 | Research note | [A non-virtually-free group with decidable domino problem](../docs/research-notes/ballier-stein-domino/domino.pdf) · [TeX](../docs/research-notes/ballier-stein-domino/domino.tex) · [Verification notes](../docs/research-notes/ballier-stein-domino/verification.md) · [Lean release](https://github.com/VictorLiwentao/ballier-stein-domino/tree/v1.0.0) |
