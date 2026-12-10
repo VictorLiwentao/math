@@ -33,7 +33,7 @@ The positive search enumerates finite quotient tilings using the finite presenta
 
 ## Finite computation and its scope
 
-For the six-color tile rules of Section 5, a color at the identity forces the colors along every generator edge. I tried all six root colors and propagated each assignment until every vertex was labeled or two forced colors disagreed.
+For the six-color tile rules of Section 3, a color at the identity forces the colors along every generator edge. I tried all six root colors and propagated each assignment until every vertex was labeled or two forced colors disagreed.
 
 | Quotient tested | Vertices | Legal colorings |
 | --- | ---: | ---: |

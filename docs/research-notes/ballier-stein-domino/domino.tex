@@ -25,21 +25,26 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct a two-generator group with decidable domino problem and finite subgroups of unbounded order. Such a group cannot be virtually free, giving a counterexample to the Ballier--Stein conjecture. In fact, every nonempty subshift of finite type on the group has a point with finite orbit. We adapt the tower of virtually free groups introduced by Bartholdi and Salo. For each set of rules we test a virtually free stage for a tiling on a finite quotient. When the test succeeds, we preserve that quotient throughout the tower. Amenability of the limit ensures that every rule set admitting a tiling is detected at its stage. The retained finite quotients also form an inverse system whose limit is the profinite completion of the group.
+We construct a two-generator group with decidable domino problem and finite subgroups of unbounded order. Such a group cannot be virtually free, giving a counterexample to the Ballier--Stein conjecture. Every nonempty subshift of finite type on the group has a point with finite orbit. The construction adapts a tower of virtually free groups due to Bartholdi and Salo. Each stage retains a finite quotient carrying a legal tiling whenever one exists. Amenability of the limit makes the stage test conclusive. The retained quotients are cofinal among all finite quotients of the group.
 \end{abstract}
 
-\section{The problem}
-Given finitely many local rules for coloring the Cayley graph of a group, can an algorithm decide whether the entire graph admits a legal coloring? Ballier and Stein conjectured that among finitely generated groups this is possible precisely for the virtually free groups, those with a free subgroup of finite index. They proved the characterization for groups of polynomial growth and attributed the general conjecture to Ballier~\cite{BallierStein}. Our example contains finite subgroups of arbitrarily large order. Their orders already rule out virtual freeness.
+\section{Introduction}
+The domino problem asks whether finite local rules admit a coloring of the entire Cayley graph. Ballier and Stein proved that among groups of polynomial growth the problem is decidable exactly for the virtually free groups. They attributed the corresponding conjecture for all finitely generated groups to Ballier~\cite{BallierStein}. Our example has finite subgroups of unbounded order, which rules out a free subgroup of finite index.
 
 \begin{theorem}\label{thm:main}
 There is a group $G=\langle a,t\rangle$ with decidable domino problem that contains finite subgroups of unbounded order. Every nonempty subshift of finite type on $G$ has a configuration that factors through a finite quotient of $G$.
 \end{theorem}
 
+Bartholdi and Salo~\cite{BartholdiSalo} constructed limits of virtually free groups to decide the snake problem and suggested adapting their method to the domino problem. For related decision problems involving directed tilings, see Barbieri and Bitar~\cite{BarbieriBitar}.
+
+\paragraph{Proof strategy.}
+A quotient that enlarges a finite subgroup can destroy a legal tiling. For example, on $C_2*\Z$ a six-color rule distinguishes two conjugate transpositions in $S_3$ that fail to commute. A quotient used for growth can force those elements to commute. Taking the diagonal image in the product of the growth quotient and the tiling quotient keeps both maps. The projections preserve the growth and the coloring simultaneously.
+
+To decide which quotient to retain, Section~\ref{sec:detection} uses a criterion for virtually free groups: a finite quotient carries a legal coloring exactly when the shift supports an invariant probability measure. Section~\ref{sec:tower} builds the successor with the required quotient maps. Any tiling of the amenable limit supplies such a measure at its stage, which proves correctness of the algorithm in Section~\ref{sec:limit}. Sections~\ref{sec:consequences} and~\ref{sec:lean} describe the profinite completion and the Lean formalization, respectively.
+
+\section{Finite-quotient tilings on virtually free groups}\label{sec:detection}
 For a finite alphabet $A$, a local rule can forbid a tuple of letters at specified word offsets $w_1,\dots,w_k$. A configuration $x\in A^G$ obeys this rule if the tuple never occurs at $(gw_1,\dots,gw_k)$ for any $g\in G$. Write $X_G(\dd)$ for the closed set obeying a finite list $\dd$ of rules. It is invariant under the left shift $(h x)(g)=x(h^{-1}g)$. The domino problem asks whether $X_G(\dd)$ is nonempty. Word offsets allow the very same input to be interpreted on different quotients, even when some of the words acquire equal values. They also cover the usual edge-matching formulation.
 
-Bartholdi and Salo~\cite{BartholdiSalo} constructed limits of virtually free groups to decide a different tiling problem, the snake problem. They suggested adapting their construction to the domino problem. The obstacle is that a tiling of an approximating group may disappear in a quotient. Our choice of which tilings to preserve uses the following asymmetry. A tiling on a finite quotient can be kept by preserving the quotient map. Conversely, any tiling of an amenable limit yields an invariant probability measure, and such a measure on a virtually free stage forces a tiling on some finite quotient. This last implication only has to hold for the finite rules under consideration.
-
-\section{Detecting a tiling that can be preserved}
 \begin{lemma}\label{lem:measure}
 Let $H$ be a finitely generated virtually free group. For a subshift of finite type $X\subseteq A^H$, the following conditions are equivalent.
 \begin{enumerate}
@@ -85,7 +90,10 @@ Impose equality for each cylinder and each left translate. Set to zero the varia
 The cube of all the variables is compact and every equation is closed. If there is no solution, some finite subsystem is infeasible. Finite rational linear feasibility is decidable, so checking successively larger finite subsystems detects this event. Lemma~\ref{lem:measure} shows that exactly one search will succeed.
 \end{proof}
 
-\section{Extending the tower without losing a finite quotient}
+\paragraph{A stage with a tiling and no invariant measure.}
+The Cayley graph of $C_2*\Z$ with directions $a,t,t^{-1}$ is a 3-regular tree. A finite rule can require each vertex to send an arrow to one neighbor and receive arrows from exactly two neighbors. Directing arrows toward any chosen end gives a tiling. Yet an invariant law on such tilings is impossible: by translation invariance the expected number of incoming arrows at the identity equals the expected number of outgoing arrows there, whereas the rules prescribe two and one. This illustrates why the stage procedure tests for an invariant law even when ordinary nonemptiness on the stage is decidable.
+
+\section{Growth and quotient retention in the tower}\label{sec:tower}
 Write $H=\HNN(K,C,\theta)$ for the group
 \[
      \langle K,t\mid tct^{-1}=\theta(c)\ (c\in C)\rangle
@@ -114,7 +122,15 @@ $K'$ is generated by its two subgroups $C'$ and $\theta'(C')$. Projection to $U$
 Its image contains $u$, $C'$ and $uC'u^{-1}=\theta'(C')$, so it is onto $H'$. The embedding $K'\subseteq Q$ and $u\mapsto\rho(t)$ define the second map. The composite agrees with $\rho$ on $K$ and $t$, and projection from $Q$ recovers every original quotient map.
 \end{proof}
 
-\section{The limit and the decision algorithm}
+\paragraph{A six-color example.}
+Consider the initial stage $C_2*\Z$ and write $a$ for the involution. Take the alphabet $S_3$ and require
+\[
+     x(ha)=x(h)\sigma,\qquad x(ht)=x(h)\tau,
+     \qquad \sigma=(12),\quad \tau=(123).
+\]
+The homomorphism $C_2*\Z\twoheadrightarrow S_3$ defined by $a\mapsto\sigma$, $t\mapsto\tau$ is a tiling. For a possible growth quotient take the group of symmetries of a square, $U=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$, with $a\mapsto s$, $t\mapsto r$. The group generated by $s$ and $rsr^{-1}=r^2s$ has order four, so $U$ passes the growth test. Using $U$ alone to form the next HNN extension would force $a$ and $tat^{-1}$ to commute. The tile rules would then force $\sigma$ and $\tau\sigma\tau^{-1}=(23)$ to commute as well, since every step multiplies the current color on the right. These transpositions do not commute. In contrast, taking the image in $U\times S_3$ makes the map to $S_3$ descend to every subsequent stage.
+
+\section{The limit group and proof of Theorem~\ref{thm:main}}\label{sec:limit}
 Fix a computable enumeration $\dd_0,\dd_1,\ldots$ of all finite alphabets and finite lists of forbidden tuples on words in $a,t$ and their inverses. Use natural numbers to encode letters and a fixed ordering for all searches. Start at
 \[
        K_0=\langle a\mid a^2=1\rangle,\qquad C_0=1,\qquad
@@ -147,7 +163,10 @@ It preserves the rules because $\pi_i(hw)=\pi_i(h)\pi_i(w)$ for every word offse
 Given any encoded domino input, find an index $i$ with that code and reconstruct the finite sequence of stages through the computation of $b_i$. Each search used in these stages terminates. Returning $b_i$ is one algorithm for the domino problem on this fixed group. Proposition~\ref{prop:structure} supplies the remaining assertion.
 \end{proof}
 
-\subsection*{The finite quotients and the profinite completion}
+\paragraph{Finite presentability.}
+If $G$ were finitely presented, the kernel of the map from the free group on $a,t$ to $G$ would be normally generated by finitely many relators. Each would already hold at some stage, and hence all would hold at one common stage $H_i$. As $H_i\twoheadrightarrow G$ is marked, their defining normal subgroups in the free group would then coincide. This would make $G\cong H_i$ virtually free. Thus the example is infinitely presented. The restriction of the original conjecture to finitely presented groups falls outside this counterexample.
+
+\section{Finite quotients and periodic configurations}\label{sec:consequences}
 Write $q_i:G\twoheadrightarrow Q_i$ for the marked epimorphisms constructed above. At stage $i+1$ the construction retains $Q_i$, giving a bonding map $Q_{i+1}\twoheadrightarrow Q_i$ compatible with the maps from $G$.
 
 \begin{corollary}\label{cor:profinite}
@@ -165,28 +184,20 @@ Let $F$ be the free group on the two marks. For a word $w\in F$, write $w_i,w_G$
 In particular every finite-index normal subgroup $N$ of $G$ contains $\ker q_i$ for some $i$, by taking $P=G/N$. The kernels $\ker q_i$ are nested. They therefore form a cofinal system in the inverse limit defining $\widehat G$, giving the stated topological isomorphism.
 \end{proof}
 
-\paragraph{Formal verification.}
-The Lean declaration \href{https://github.com/VictorLiwentao/ballier-stein-domino/blob/5f3ce24677e0e795e9d90960bc385214322f0c6f/Solution.lean}{\texttt{BallierStein.counterexample}} proves Theorem~\ref{thm:main} for one marked group, including correctness of its executable domino decider, unbounded finite subgroup orders, absence of a finite-index free subgroup, and a finite-quotient coloring for every nonempty subshift of finite type. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046}{Palomar entry PALOMAR-2026-12-09-000046}, version~1, registers this formalization. Corollary~\ref{cor:profinite} is proved here in the manuscript. Cofinality and the profinite isomorphism are outside the registered Lean statement.
 
-\section{Checks on the construction and its scope}
-\paragraph{A tiling lost by the unmodified quotient.}
-Already at $H_0=C_2*\Z$, a quotient that enlarges the base can destroy a tiling. Take the alphabet $S_3$ and require
-\[
-     x(ha)=x(h)\sigma,\qquad x(ht)=x(h)\tau,
-     \qquad \sigma=(12),\quad \tau=(123).
-\]
-The homomorphism $H_0\twoheadrightarrow S_3$ defined by $a\mapsto\sigma$, $t\mapsto\tau$ is a tiling. For a possible growth quotient take the group of symmetries of a square, $U=\langle r,s\mid r^4=s^2=1,\ srs=r^{-1}\rangle$, with $a\mapsto s$, $t\mapsto r$. The group generated by $s$ and $rsr^{-1}=r^2s$ has order four, so $U$ passes the growth test. Using $U$ alone to form $H_1$ would force $a$ and $tat^{-1}$ to commute. The tile rules would then force $\sigma$ and $\tau\sigma\tau^{-1}=(23)$ to commute as well, since every step multiplies the current color on the right. These transpositions do not commute. In contrast, taking the image in $U\times S_3$ makes the map to $S_3$ descend to $H_1$ and all subsequent stages.
-
-\paragraph{Why decidability on each stage alone is insufficient.}
-The Cayley graph of $C_2*\Z$ with directions $a,t,t^{-1}$ is a 3-regular tree. A finite rule can require each vertex to send an arrow to one neighbor and receive arrows from exactly two neighbors. Directing arrows toward any chosen end gives a tiling. Yet an invariant law on such tilings is impossible: by translation invariance the expected number of incoming arrows at the identity equals the expected number of outgoing arrows there, whereas the rules prescribe two and one. This illustrates why the stage procedure tests for an invariant law even when ordinary nonemptiness on the stage is decidable.
-
-\paragraph{Finite presentability.}
-If $G$ were finitely presented, the kernel of the map from the free group on $a,t$ to $G$ would be normally generated by finitely many relators. Each would already hold at some stage, and hence all would hold at one common stage $H_i$. As $H_i\twoheadrightarrow G$ is marked, their defining normal subgroups in the free group would then coincide. This would make $G\cong H_i$ virtually free. Thus the example is infinitely presented. The restriction of the original conjecture to finitely presented groups falls outside this counterexample.
 
 \paragraph{Periodicity.}
 Carroll and Penland conjectured that every finitely generated strongly periodic group is virtually cyclic \cite[\S4.1]{CarrollPenland}. In their terminology strongly periodic means that every nonempty subshift of finite type has a finite-orbit point. The same $G$ gives a counterexample to this statement as well, since a virtually cyclic group is virtually free. The finite-orbit conclusion follows here from the explicit quotient retained for each positive rule list.
 
-For related decision problems involving directed tilings, see Barbieri and Bitar~\cite{BarbieriBitar}.
+\clearpage
+\section{Formalization in Lean}\label{sec:lean}
+The Lean declaration \href{https://github.com/VictorLiwentao/ballier-stein-domino/blob/5f3ce24677e0e795e9d90960bc385214322f0c6f/Solution.lean}{\texttt{BallierStein.counterexample}} proves Theorem~\ref{thm:main} for one marked group, including correctness of its executable domino decider, unbounded finite subgroup orders, absence of a finite-index free subgroup, and a finite-quotient coloring for every nonempty subshift of finite type. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046}{Palomar entry PALOMAR-2026-12-09-000046}, version~1, registers this formalization.
+
+The stage test in Section~\ref{sec:detection} is stated for arbitrary virtually free groups. In Lean the stages have explicit HNN data, so the decider works directly with a finite system of block frequencies. Its variables count blocks on the finite base group and pairs of blocks related by the stable letter. A feasible system has a rational solution. Clearing denominators and matching copies along edge-subgroup cosets produces a legal coloring on a finite quotient. The successor retains its marked quotient. Conversely, given a tiling of the limit, averages over finite unions of cosets of the growing base subgroups give invariant frequencies, certifying feasibility at the stage. These two implications give the correctness theorem for the executable decision function. The
+\href{https://github.com/VictorLiwentao/ballier-stein-domino/blob/5f3ce24677e0e795e9d90960bc385214322f0c6f/paper/verification.md}{verification notes}
+link the stage test, coset matching, layer averages, and quotient retention to their Lean modules.
+
+Corollary~\ref{cor:profinite} is proved here in the manuscript. Cofinality and the profinite isomorphism are outside the registered Lean statement.
 
 \begin{thebibliography}{9}
 \bibitem{BallierStein}
