@@ -21,11 +21,11 @@
 \setlength{\emergencystretch}{1.3em}
 \title{A non-virtually-free group with\\decidable domino problem}
 \author{Wentao Li \quad and \quad GPT-6.2 Astra (OpenAI)}
-\date{Original draft \href{https://github.com/VictorLiwentao/math/blob/d6021c33da9c190211dc3afbb15075be7fbc1011/docs/research-notes/ballier-stein-domino/domino.pdf}{December 7, 2026} \enspace$\cdot$\enspace Revised December 8, 2026}
+\date{Original draft \href{https://github.com/VictorLiwentao/math/blob/d6021c33da9c190211dc3afbb15075be7fbc1011/docs/research-notes/ballier-stein-domino/domino.pdf}{December 7, 2026} \enspace$\cdot$\enspace Revised December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct a two-generator group with decidable domino problem and finite subgroups of unbounded order. Such a group cannot be virtually free, giving a counterexample to the Ballier--Stein conjecture. In fact, every nonempty subshift of finite type on the group has a point with finite orbit. We adapt the tower of virtually free groups introduced by Bartholdi and Salo. For each set of rules we test a virtually free stage for a tiling on a finite quotient. When the test succeeds, we preserve that quotient throughout the tower. Amenability of the limit ensures that every rule set admitting a tiling is detected at its stage.
+We construct a two-generator group with decidable domino problem and finite subgroups of unbounded order. Such a group cannot be virtually free, giving a counterexample to the Ballier--Stein conjecture. In fact, every nonempty subshift of finite type on the group has a point with finite orbit. We adapt the tower of virtually free groups introduced by Bartholdi and Salo. For each set of rules we test a virtually free stage for a tiling on a finite quotient. When the test succeeds, we preserve that quotient throughout the tower. Amenability of the limit ensures that every rule set admitting a tiling is detected at its stage. The retained finite quotients also form an inverse system whose limit is the profinite completion of the group.
 \end{abstract}
 
 \section{The problem}
@@ -146,6 +146,27 @@ It preserves the rules because $\pi_i(hw)=\pi_i(h)\pi_i(w)$ for every word offse
 
 Given any encoded domino input, find an index $i$ with that code and reconstruct the finite sequence of stages through the computation of $b_i$. Each search used in these stages terminates. Returning $b_i$ is one algorithm for the domino problem on this fixed group. Proposition~\ref{prop:structure} supplies the remaining assertion.
 \end{proof}
+
+\subsection*{The finite quotients and the profinite completion}
+Write $q_i:G\twoheadrightarrow Q_i$ for the marked epimorphisms constructed above. At stage $i+1$ the construction retains $Q_i$, giving a bonding map $Q_{i+1}\twoheadrightarrow Q_i$ compatible with the maps from $G$.
+
+\begin{corollary}\label{cor:profinite}
+For every epimorphism $\pi:G\twoheadrightarrow P$ onto a finite group, there are an index $i$ and an epimorphism $\varphi:Q_i\twoheadrightarrow P$ with $\pi=\varphi\circ q_i$. Consequently the canonical map
+\[
+                 \widehat G \longrightarrow \varprojlim_i Q_i
+\]
+is an isomorphism of profinite groups.
+\end{corollary}
+\begin{proof}
+Use the elements of $P$ as colors. For each $s\in\{a,t\}$ impose the rule $x(hs)=x(h)\pi(s)$ by forbidding all pairs of colors that violate it. These are finite rules, so their code appears at some stage $i$. The composite $H_i\twoheadrightarrow G\twoheadrightarrow P$ supplies a positive witness: the identity coloring of $P$ is legal, and its pullback has finite orbit. Lemma~\ref{lem:decide} therefore returns a finite marked quotient $P_i$ with a legal coloring $x:P_i\to P$.
+
+Let $F$ be the free group on the two marks. For a word $w\in F$, write $w_i,w_G$ for its values in $P_i,G$. Reading the rules along $w$ gives $x(w_i)=x(1)\pi(w_G)$; an inverse letter traverses the same edge backwards. If $w_i=1$, cancellation gives $\pi(w_G)=1$. Hence $w_i\mapsto\pi(w_G)$ is a well-defined homomorphism $P_i\twoheadrightarrow P$, surjective because the two marked images generate $P$. Lemma~\ref{lem:extend} supplies the marked epimorphism $Q_i\twoheadrightarrow P_i$. The composite $G\twoheadrightarrow Q_i\twoheadrightarrow P_i\twoheadrightarrow P$ agrees with $\pi$ on $a,t$ and thus on $G$.
+
+In particular every finite-index normal subgroup $N$ of $G$ contains $\ker q_i$ for some $i$, by taking $P=G/N$. The kernels $\ker q_i$ are nested. They therefore form a cofinal system in the inverse limit defining $\widehat G$, giving the stated topological isomorphism.
+\end{proof}
+
+\paragraph{Formal verification.}
+The Lean declaration \href{https://github.com/VictorLiwentao/ballier-stein-domino/blob/5f3ce24677e0e795e9d90960bc385214322f0c6f/Solution.lean}{\texttt{BallierStein.counterexample}} proves Theorem~\ref{thm:main} for one marked group, including correctness of its executable domino decider, unbounded finite subgroup orders, absence of a finite-index free subgroup, and a finite-quotient coloring for every nonempty subshift of finite type. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046}{Palomar entry PALOMAR-2026-12-09-000046}, version~1, registers this formalization. Corollary~\ref{cor:profinite} is proved here in the manuscript. Cofinality and the profinite isomorphism are outside the registered Lean statement.
 
 \section{Checks on the construction and its scope}
 \paragraph{A tiling lost by the unmodified quotient.}

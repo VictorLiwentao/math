@@ -42,3 +42,9 @@ For the six-color tile rules of Section 5, a color at the identity forces the co
 | Diagonal image retaining both marked maps | 24 | 6 |
 
 This finite calculation illustrates how the construction preserves quotient maps. The Lean proof establishes the decision theorem for every finite input, as well as the finite-quotient conclusion. [Formal proof and reproducible checks](https://github.com/VictorLiwentao/ballier-stein-domino/tree/v1.0.0) · [Lean verification notes](https://github.com/VictorLiwentao/ballier-stein-domino/blob/v1.0.0/paper/verification.md#lean-verification-of-theorem-1)
+
+## Profinite completion and Lean scope
+
+The December 10, 2026 revision proves that every finite marked quotient of the constructed group factors through a retained quotient $Q_i$. The inverse limit of these quotients is therefore canonically isomorphic to the profinite completion. This corollary has a written proof.
+
+The registered Lean declaration verifies the two-generator counterexample, the executable decider and its correctness for all encoded inputs, unbounded finite subgroup orders, absence of a finite-index free subgroup, and existence of finite-quotient colorings for all nonempty subshifts of finite type. The cofinality and inverse-limit assertions are outside its statement. [Registered Lean theorem](https://github.com/VictorLiwentao/ballier-stein-domino/blob/5f3ce24677e0e795e9d90960bc385214322f0c6f/Solution.lean) · [Palomar, version 1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000046)
