@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\LARGE Two exact book Ramsey numbers}\\[4pt]
+{\large Explicit constructions for $R(B_{102},B_{103})$ and $R(B_{182},B_{183})$}\\
+10 December 2026
+
+\textbf{Theorem.} $R(B_{102},B_{103})=411$ and $R(B_{182},B_{183})=731$.
+Here $B_j$ consists of $j$ triangles sharing an edge. The upper bound $R(B_{n-1},B_n)\le 4n-1$ is due to Rousseau and Sheehan. Chung and Wesley list $n=103,183$ as unknown in Appendix A of their October 2026 paper [1]. We give the two lower-bound colorings explicitly.
+
+\textbf{Vertices and edges.}
+For $(n,p,g)=(103,41,6)$ or $(183,73,5)$ put $q=5p=2n-1$. Use two copies $L_0,L_1$ of $\Z/q\Z$. Write each difference $t$ as $(a,b)=(t\bmod 5,t\bmod p)$. When $b\ne0$ let $j=\log_g b\bmod 4$, where $g$ is a primitive root modulo $p$.
+
+Define $S$ as follows. For $b\ne0$, include $t$ if $a=0$ and $j$ is even, or if $a\ne0$ and $j$ is odd. For $b=0$, include $t$ if $a\in S_0$ in the table. Define $C$ for $b\ne0$ by $j\in C_a$, and for $b=0$ by $a\in C_{\rm axis}$. A pair of digits in the table denotes the set consisting of those two digits.
+\[
+\begin{array}{c|cc|ccccc}
+ n&S_0&C_{\rm axis}& C_0&C_1&C_2&C_3&C_4\\\hline
+ 103&23&14&13&12&01&23&03\\
+ 183&14&23&02&12&23&01&03
+\end{array}
+\]
+Color an edge within $L_0$ red if its difference belongs to $S$. Within $L_1$, color it red if its difference belongs to $T=(\Z/q\Z)\setminus(S\cup\{0\})$. Across layers, color the edge from $(0,x)$ to $(1,y)$ red exactly when $y-x\in C$. Color all remaining edges blue.
+The rules are unambiguous since $S=-S$. Each of $S,T,C$ has size $n-1$, so the red degree at every vertex is $q-1$.
+
+\textbf{Verification.} For $D\subseteq\Z/q\Z$ put
+$A_D(u)=\sum_{z=0}^{q-1}1_D(z)1_D(z+u)$ and $H(u)=A_S(u)+A_C(u)$.
+It suffices to check
+\[
+ H(u)\le n-2\quad(u\in S),\qquad H(u)\le n-1\quad(0\ne u\notin S).
+\tag{1}
+\]
+Indeed, for a same-layer pair of difference $u\ne0$, the common red neighbor counts are $H(u)$ in $L_0$ and $H(u)-1+2\cdot1_S(u)$ in $L_1$. The latter identity follows by expanding $1_T=1-1_{\{0\}}-1_S$. For a cross-layer pair of difference $u$, the common red count is $|C|-1_C(u)$, since each $v\in C$ contributes $1_S(v-u)+1_T(v-u)=1-1_{\{u\}}(v)$. For every blue pair the common blue count equals its common red count by inclusion--exclusion, since $2q-2-2(q-1)=0$. Thus (1) bounds common neighbors of every red edge by $n-2$ and every blue edge by $n-1$. This excludes the respective books.
+
+\newpage
+{\Large Arithmetic certificate}\\[3pt]
+The entries below are the values of $H(u)$ obtained by the displayed finite sum. A superscript $*$ marks $u\in S$. The five columns correspond to $b=0,1,g,g^2,g^3$ modulo $p$.
+\[
+\begin{array}{cc|ccccc}
+ n&a&0&1&g&g^2&g^3\\\hline
+ 103&0&-&99^*&99&99^*&99\\
+ &1&101&102&101^*&102&101^*\\
+ &2&101^*&102&101^*&102&101^*\\[3pt]
+ 183&0&-&178^*&180&178^*&180\\
+ &1&181^*&182&181^*&182&181^*\\
+ &2&181&182&181^*&182&181^*
+\end{array}
+\]
+These representatives cover every nonzero $u$. Multiplying $b$ by a fourth power preserves the two difference sets and both sums. Negating $u$ preserves autocorrelation and membership in $S$, and $-1$ is a fourth power for both primes. Thus $a=0,1,2$ suffice. Each table entry satisfies (1). This gives the correct lower bound on $4n-2$ vertices in both cases.
+
+\textbf{The upper bound.}
+For completeness, consider any putative avoiding coloring on $v=4n-1$ vertices, put $h=2n-1$, and write $d_x=h+t_x$ for the red degree at vertex $x$. With $E=vh$ edges and $M$ monochromatic triangles, counting mixed-color wedges gives
+\[
+ 3M=3\binom v3-\frac32\sum_x d_x(2h-d_x)
+ =E(n-\tfrac32)+\frac32\sum_x t_x^2.
+\]
+If $e_R$ edges are red, counting triangles by their edges also gives
+\[
+ 3M\le (n-2)e_R+(n-1)(E-e_R)
+ =E(n-\tfrac32)-\frac12\sum_x t_x.
+\]
+Therefore $\sum_x(3t_x^2+t_x)\le0$. Every summand is nonnegative for integer $t_x$ and vanishes only at zero. The graph would then be $h$-regular on $v$ vertices, impossible because $vh$ is odd. This proves the upper bound and the theorem.
+
+\textbf{Reproduction and scope.}
+The accompanying Python file \texttt{book-ramsey-certificates.py} constructs the column-major adjacency strings requested by Epoch [2]. Running it checks all pairs at $n=103$ and $183$. Independently decoding the strings into adjacency matrices and squaring the two color matrices gives the following maxima.
+\[
+\begin{array}{r|rrr}
+ n&\text{pairs checked}&\text{maximum red pages}&\text{maximum blue pages}\\\hline
+ 103&83{,}845&101&102\\
+ 183&266{,}085&181&182
+\end{array}
+\]
+Epoch asks for constructions for every $n$.
+
+[1] S. Chung and W. J. Wesley, \emph{Constructions for Nearly Diagonal Book Ramsey Numbers}, Appendix A, October 2026. \url{https://arxiv.org/abs/2610.36522}
+
+[2] Epoch AI, \emph{Book Ramsey Numbers}.\\
+\url{https://epoch.ai/frontiermath/open-problems/ramsey-book-graphs}
+\end{document}
