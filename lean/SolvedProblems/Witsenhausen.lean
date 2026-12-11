@@ -1,13 +1,13 @@
 module
 public import SolvedProblems.WitsenhausenStopping
-public import SolvedProblems.WitsenhausenPartition
-public import SolvedProblems.WitsenhausenQuotient
+public import SolvedProblems.WitsenhausenTransfer
+public import SolvedProblems.WitsenhausenIntegrated
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
 The existence and representation theorems are unconditional for positive
 parameters. Theorem counting_skipped_intervals proves Lemma 2.2 for every
-optimal inverse threshold in the stated parameter box. The search results require proofs of the finite-list estimates.
+optimal inverse threshold in the stated parameter box. Theorem threshold_transfer\nproves the encoder and cost estimates given the uniform approximation.\nThe search results require proofs of the finite-list estimates.
 In particular, neither coverage nor scoring accuracy is inferred from
 existence of an optimizer. Index n here denotes level n + 1 in the paper.
 -/
@@ -22,6 +22,28 @@ def CoversOptima (lam σ : ℝ) (B : ℕ) (L : Lists) (A : ℕ → ℕ → ℝ �
   ∀ f g, Measurable f → Measurable g → cost lam σ f g = value lam σ →
     ∀ b, Monotone b → (∀ t, normal {s | f s ≤ t} = normal (Iic (b t))) →
     Covered lam σ B L A b
+
+/-- Uniform threshold approximation implies both cost-coverage obligations
+used by the search. The hypothesis mentions no scores or candidate costs. -/
+theorem coverage_from_thresholds {lam σ : ℝ} {B : ℕ} {L : Lists} {A : ℕ → ℕ → ℝ → ℝ}
+    (h : ParameterBox lam σ B)
+    (hm : ∀ n i, i ∈ L.words n → MonotoneOn (A n i) (Icc (-radius B n) (radius B n)))
+    (hu : ∀ f g, Measurable f → Measurable g → cost lam σ f g = value lam σ →
+      ∀ b : ℝ → ℝ, Monotone b → (∀ t, normal {s | f s ≤ t} = normal (Iic (b t))) →
+      ∀ n, ∃ i ∈ L.words n, ∀ t ∈ Icc (-radius B n) (radius B n),
+        dist (A n i t) (b t) ≤ tau B n^60) :
+    CoversOptima lam σ B L A ∧
+    ∀ n, ∃ i ∈ L.words n, risk lam σ B n (A n i) ≤ (value lam σ).toReal + tau B n^26 := by
+  have hc : CoversOptima lam σ B L A := by
+    intro f g hf hg opt b hb he n
+    obtain ⟨i,hi,ha⟩ := hu f g hf hg opt b hb he n
+    have hu' := (threshold_transfer h hf hg opt he n (hm n i hi) ha).2.2
+    exact ⟨i,hi,sub_le_iff_le_add'.mp hu',ha⟩
+  refine ⟨hc,fun n => ?_⟩
+  obtain ⟨f,hf,hg,ho⟩ := exists_optimal h.lam_pos h.sigma
+  obtain ⟨b,hb,_,_,he⟩ := optimal_representation h.lam_pos h.sigma hf.measurable hg ho
+  obtain ⟨i,hi,hr,_⟩ := hc _ _ hf.measurable hg ho b hb he n
+  exact ⟨i,hi,hr⟩
 
 variable {lam σ : ℝ} {B : ℕ} {C : ℝ} {L : Lists} {A : ℕ → ℕ → ℝ → ℝ}
     (hl : 0 < lam) (hs : 0 < σ) (h : Accurate lam σ B C L A)

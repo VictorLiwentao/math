@@ -18,6 +18,14 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.curvature_zeros
 #print axioms Witsenhausen.partition_from_zeros
 #print axioms Witsenhausen.counting_skipped_intervals
+#print axioms Witsenhausen.optimal_clip
+#print axioms Witsenhausen.integral_tailMajor
+#print axioms Witsenhausen.clipping_error
+#print axioms Witsenhausen.encoder_approximation
+#print axioms Witsenhausen.normalized_slope_bound
+#print axioms Witsenhausen.cost_approximation
+#print axioms Witsenhausen.threshold_transfer
+#print axioms Witsenhausen.coverage_from_thresholds
 #print axioms Witsenhausen.strict_optimal
 #print axioms Witsenhausen.Accurate.continuous_limit
 #print axioms Witsenhausen.Accurate.test_sound
@@ -36,6 +44,12 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.word_formula
 #print axioms Witsenhausen.quotient_error
 #print axioms Witsenhausen.geometric_error
+#print axioms Witsenhausen.mass_floor
+#print axioms Witsenhausen.mass_close
+#print axioms Witsenhausen.scoring_cell_bound
+#print axioms Witsenhausen.observation_law
+#print axioms Witsenhausen.integrate_mass_bound
+#print axioms Witsenhausen.integrated_quotient
 
 -- Include generated declarations and private proofs in all the proof modules.
 open Lean in
