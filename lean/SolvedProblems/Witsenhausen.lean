@@ -1,7 +1,7 @@
 module
 public import SolvedProblems.WitsenhausenStopping
 public import SolvedProblems.WitsenhausenCatalogue
-public import SolvedProblems.WitsenhausenIntegrated
+public import SolvedProblems.WitsenhausenInputs
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
@@ -9,8 +9,11 @@ The existence and representation theorems are unconditional for positive
 parameters. Theorem counting_skipped_intervals proves Lemma 2.2 for every
 optimal inverse threshold in the stated parameter box. Grid.uniform_approximation
 proves Proposition 3.1. Grid.Catalogue covers every optimum and meets
-the precision bound independently of scoring. The finite search conclusions
-for these lists still require the uniform score bound in Lemma 4.1. Index n here denotes level n + 1 in the paper.
+the precision bound independently of scoring. Score.scores_accurate proves
+the rational score inequality. Theorem value_selection proves the
+mathematical value, selection, path and stopping results with those scores.
+The bit complexity and executable decision procedures are still open.
+Index n here denotes level n + 1 in the paper.
 -/
 @[expose] public section
 noncomputable section
@@ -114,8 +117,7 @@ theorem covers_optima : CoversOptima lam₀ σ₀ N (c.lists box q) c.decode := 
   exact c.covers box hf hg ho hu
 
 /-- Reduction of the mathematical value and path claims to the score
-inequality. The construction of those rational scores and their bit
-complexity are separate obligations. -/
+inequality. The concrete instantiation is in value_selection below. -/
 theorem search_of_score_bound (hq : ScoreBound lam₀ σ₀ c q) :
     let L := c.lists box q
     (∀ n, |(value lam₀ σ₀).toReal - (L.v n : ℝ)| ≤ 2*((1/2 : ℝ)^((n+1+N+10)^2))^16) ∧
@@ -131,4 +133,56 @@ theorem search_of_score_bound (hq : ScoreBound lam₀ σ₀ c q) :
     fun _ _ => all_optima box.lam_pos box.sigma ha ho⟩
 
 end Grid
+
+omit hl hs h hc
+open Grid Score
+
+/-- Mathematical assertions about the finite lists and rational scores
+in Theorem 1.1. This separates the estimates and convergence from the
+complexity claims. The order may be any fixed order of a complete listing. -/
+structure ValueSelection {lam σ : ℝ} {B : ℕ} (box : ParameterBox lam σ B)
+    (r : Inputs lam σ B) (d : Catalogue B) : Prop where
+  value_estimate : ∀ n,
+    |(value lam σ).toReal - ((d.lists box (scores box r d)).v n : ℝ)| ≤
+      2*((1/2:ℝ)^((n+1+B+10)^2))^16
+  precision : ∀ p n : ℕ, p ≤ (n+1)^2 → ∃ i ∈ d.ids n,
+    risk lam σ B n (d.decode n i) ≤ (value lam σ).toReal + (1/2:ℝ)^p
+  selected :
+    let T := (d.lists box (scores box r d)).tree B
+    ∃ (alive : ∀ n, (T.paths n).Nonempty) (bstar : ℝ → ℝ),
+      Converges lam σ B (fun n => d.decode n (Tree.entry (T.first alive n) n)) bstar
+  paths : ∀ x, ((d.lists box (scores box r d)).tree B).Infinite x →
+    ∃ b, Converges lam σ B (fun n => d.decode n (x n)) b
+  complete : ∀ f g, Measurable f → Measurable g → cost lam σ f g = value lam σ →
+    ∃ x b, ((d.lists box (scores box r d)).tree B).Infinite x ∧
+      Converges lam σ B (fun n => d.decode n (x n)) b ∧
+      f =ᵐ[normal] inverse b ∧ g =ᵐ[volume] bayes (inverse b)
+  termination : UniqueEncoder lam σ → ∀ K ε : ℝ, 0 < ε →
+    let L := d.lists box (scores box r d)
+    ∃ j, K ≤ radius B j ∧ 4*tau B j^48 + 2*tau B j^48 < ε ∧
+      ∀ᶠ m in atTop, j ≤ m ∧ Diameter L d.decode B j m (4*tau B j^48) ∧
+        ((L.tree B).survivors j m).Nonempty ∧
+        ∀ i ∈ (L.tree B).survivors j m, ∀ f g, Measurable f → Measurable g →
+          cost lam σ f g = value lam σ → ∀ b, Monotone b →
+            (∀ t, normal {s | f s ≤ t} = normal (Iic (b t))) →
+            ∀ t ∈ Icc (-K) K, dist (d.decode j i t) (b t) < ε
+
+theorem value_selection (box : ParameterBox lam σ B) (r : Inputs lam σ B) (d : Catalogue B) :
+    ValueSelection box r d := by
+  have hs' := scores_accurate box r d
+  obtain ⟨he,hsel,hpath,hall⟩ := search_of_score_bound box d _ hs'
+  exact ⟨he,d.precision box,hsel,hpath,hall,stopping box.lam_pos box.sigma
+    (d.accurate box hs') (covers_optima box d _)⟩
+
+/-- No box, list, rate, optimal pair or scoring assumption is required
+from the caller. Rational parameters can be used exactly at every level. -/
+theorem positive_parameters (hlam : 0 < lam) (hσ : 0 < σ) :
+    ∃ (N : ℕ) (box : ParameterBox lam σ N) (r : Inputs lam σ N) (d : Catalogue N),
+      (RatVal lam → ∀ n, (r.l n:ℝ) = lam) ∧ (RatVal σ → ∀ n, (r.s n:ℝ) = σ) ∧
+      ValueSelection box r d := by
+  obtain ⟨N,box⟩ := parameter_box_exists hlam hσ
+  obtain ⟨d⟩ := catalogue_exists N
+  obtain ⟨r,hr,hr'⟩ := inputs_exist lam σ N
+  exact ⟨N,box,r,d,hr,hr',value_selection box r d⟩
+
 end Witsenhausen
