@@ -1,22 +1,23 @@
 module
 public import SolvedProblems.WitsenhausenStopping
-public import SolvedProblems.WitsenhausenTransfer
+public import SolvedProblems.WitsenhausenCatalogue
 public import SolvedProblems.WitsenhausenIntegrated
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
 The existence and representation theorems are unconditional for positive
 parameters. Theorem counting_skipped_intervals proves Lemma 2.2 for every
-optimal inverse threshold in the stated parameter box. Theorem threshold_transfer\nproves the encoder and cost estimates given the uniform approximation.\nThe search results require proofs of the finite-list estimates.
-In particular, neither coverage nor scoring accuracy is inferred from
-existence of an optimizer. Index n here denotes level n + 1 in the paper.
+optimal inverse threshold in the stated parameter box. Grid.uniform_approximation
+proves Proposition 3.1. Grid.Catalogue covers every optimum and meets
+the precision bound independently of scoring. The finite search conclusions
+for these lists still require the uniform score bound in Lemma 4.1. Index n here denotes level n + 1 in the paper.
 -/
 @[expose] public section
 noncomputable section
 namespace Witsenhausen
 open MeasureTheory Filter Topology Set
 
-/-- The outstanding uniform approximation obligation for a given list.
+/-- Uniform approximation for a given list.
 The threshold is identified by the optimizer's law, including at jumps. -/
 def CoversOptima (lam σ : ℝ) (B : ℕ) (L : Lists) (A : ℕ → ℕ → ℝ → ℝ) : Prop :=
   ∀ f g, Measurable f → Measurable g → cost lam σ f g = value lam σ →
@@ -104,4 +105,30 @@ theorem stopping (unique : UniqueEncoder lam σ) (K ε : ℝ) (hε : 0 < ε) :
   exact (h.test_sound hm.1 hm.2 hi (hc f g hf hg ho b hb hu)
     ⟨(neg_le_neg hj).trans ht.1,ht.2.trans hj⟩).trans_lt he
 
+namespace Grid
+omit hl hs h hc
+variable {lam₀ σ₀ : ℝ} {N : ℕ} (box : ParameterBox lam₀ σ₀ N) (c : Catalogue N) (q : ℕ → ℕ → ℚ)
+
+theorem covers_optima : CoversOptima lam₀ σ₀ N (c.lists box q) c.decode := by
+  intro f g hf hg ho b _ hu
+  exact c.covers box hf hg ho hu
+
+/-- Reduction of the mathematical value and path claims to the score
+inequality. The construction of those rational scores and their bit
+complexity are separate obligations. -/
+theorem search_of_score_bound (hq : ScoreBound lam₀ σ₀ c q) :
+    let L := c.lists box q
+    (∀ n, |(value lam₀ σ₀).toReal - (L.v n : ℝ)| ≤ 2*((1/2 : ℝ)^((n+1+N+10)^2))^16) ∧
+    (∃ (alive : ∀ n, ((L.tree N).paths n).Nonempty) (bstar : ℝ → ℝ),
+      Converges lam₀ σ₀ N (fun n => c.decode n (Tree.entry ((L.tree N).first alive n) n)) bstar) ∧
+    (∀ x, (L.tree N).Infinite x → ∃ b, Converges lam₀ σ₀ N (fun n => c.decode n (x n)) b) ∧
+    (∀ f g, Measurable f → Measurable g → cost lam₀ σ₀ f g = value lam₀ σ₀ →
+      ∃ x b, (L.tree N).Infinite x ∧ Converges lam₀ σ₀ N (fun n => c.decode n (x n)) b ∧
+        f =ᵐ[normal] inverse b ∧ g =ᵐ[volume] bayes (inverse b)) := by
+  have ha := c.accurate box hq
+  have ho := covers_optima box c q
+  exact ⟨ha.value_error,search box.lam_pos box.sigma ha ho,fun _ => ha.infinite,
+    fun _ _ => all_optima box.lam_pos box.sigma ha ho⟩
+
+end Grid
 end Witsenhausen
