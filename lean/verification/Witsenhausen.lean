@@ -9,6 +9,15 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.exists_optimal
 #print axioms Witsenhausen.optimal_representation
 #print axioms Witsenhausen.inverse_threshold
+#print axioms Witsenhausen.entireLoss_real
+#print axioms Witsenhausen.entireLoss_differentiable
+#print axioms Witsenhausen.entireLoss_growth
+#print axioms Witsenhausen.threshold_growth
+#print axioms Witsenhausen.curvature_center
+#print axioms Witsenhausen.curvature_upper
+#print axioms Witsenhausen.curvature_zeros
+#print axioms Witsenhausen.partition_from_zeros
+#print axioms Witsenhausen.counting_skipped_intervals
 #print axioms Witsenhausen.strict_optimal
 #print axioms Witsenhausen.Accurate.continuous_limit
 #print axioms Witsenhausen.Accurate.test_sound

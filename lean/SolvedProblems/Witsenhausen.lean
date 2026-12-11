@@ -1,12 +1,13 @@
 module
 public import SolvedProblems.WitsenhausenStopping
-public import SolvedProblems.WitsenhausenStructure
+public import SolvedProblems.WitsenhausenPartition
 public import SolvedProblems.WitsenhausenQuotient
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
 The existence and representation theorems are unconditional for positive
-parameters. The search results require proofs of the finite-list estimates.
+parameters. Theorem counting_skipped_intervals proves Lemma 2.2 for every
+optimal inverse threshold in the stated parameter box. The search results require proofs of the finite-list estimates.
 In particular, neither coverage nor scoring accuracy is inferred from
 existence of an optimizer. Index n here denotes level n + 1 in the paper.
 -/
