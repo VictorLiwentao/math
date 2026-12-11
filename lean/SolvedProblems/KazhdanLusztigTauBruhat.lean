@@ -1,0 +1,470 @@
+/-
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: The Tau Ceti contributors
+Adapted for Lean 4.35 from TauCetiProject/TauCeti at
+fe5e81a62d72e47efd485db35d0a5585ad7b7407 (TauCeti/GroupTheory/Coxeter).
+Only the results needed for the mask comparison are included.
+See lean/LICENSE-TauCeti for the license.
+-/
+module
+
+public import SolvedProblems.KazhdanLusztigTauExchange
+import Mathlib.Data.List.Sublists
+import Mathlib.Tactic.Group
+
+public section
+
+namespace CoxeterSystem
+
+variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) {u v w : W}
+
+local prefix:100 "ℓ " => cs.length
+local prefix:100 "π " => cs.wordProd
+local prefix:100 "lis " => cs.leftInvSeq
+
+/-! ### The Bruhat graph -/
+
+/-- One step up in the Bruhat order: `w` is obtained from `u` by multiplying by a reflection, and
+is the longer of the two. This is the edge relation of the Bruhat graph of `cs`. -/
+def BruhatStep (u w : W) : Prop := ∃ t : W, cs.IsReflection t ∧ w = t * u ∧ ℓ u < ℓ w
+
+theorem bruhatStep_iff :
+    cs.BruhatStep u w ↔ ∃ t : W, cs.IsReflection t ∧ w = t * u ∧ ℓ u < ℓ w :=
+  Iff.rfl
+
+theorem bruhatStep_mul_left {t : W} (ht : cs.IsReflection t) (h : ℓ u < ℓ (t * u)) :
+    cs.BruhatStep u (t * u) :=
+  ⟨t, ht, rfl, h⟩
+
+section
+
+variable {cs}
+
+theorem BruhatStep.length_lt (h : cs.BruhatStep u w) : ℓ u < ℓ w := by
+  obtain ⟨-, -, -, h⟩ := h
+  exact h
+
+/-- The Bruhat graph is invariant under inversion: conjugating the reflection of an edge by `u`
+turns an edge `u → w` into an edge `u⁻¹ → w⁻¹`. -/
+theorem BruhatStep.inv (h : cs.BruhatStep u w) : cs.BruhatStep u⁻¹ w⁻¹ := by
+  obtain ⟨t, ht, rfl, hlt⟩ := h
+  refine ⟨u⁻¹ * t * u, by simpa using ht.conj u⁻¹, ?_, ?_⟩
+  · rw [mul_inv_rev, ht.inv]
+    group
+  · rwa [cs.length_inv, cs.length_inv]
+
+end
+
+/-- A reflection lies above the identity in the Bruhat graph: its length is odd, hence positive. -/
+theorem one_bruhatStep {t : W} (ht : cs.IsReflection t) : cs.BruhatStep 1 t := by
+  refine ⟨t, ht, by rw [mul_one], ?_⟩
+  rw [cs.length_one]
+  exact ht.odd_length.pos
+
+/-- Multiplying by a reflection always produces an edge of the Bruhat graph, in one direction or
+the other: a reflection never preserves the length. -/
+theorem bruhatStep_or_bruhatStep_mul_left {t : W} (ht : cs.IsReflection t) (u : W) :
+    cs.BruhatStep u (t * u) ∨ cs.BruhatStep (t * u) u := by
+  rcases lt_or_gt_of_ne (Ne.symm (ht.length_mul_right_ne u)) with h | h
+  · exact Or.inl (cs.bruhatStep_mul_left ht h)
+  · exact Or.inr ⟨t, ht, by rw [← mul_assoc, ht.mul_self, one_mul], h⟩
+
+/-- Appending a simple reflection on the right is an edge of the Bruhat graph whenever it
+lengthens: the conjugate `w * s i * w⁻¹` is the reflection realizing it. -/
+theorem bruhatStep_mul_simple (i : B) (h : ℓ w < ℓ (w * cs.simple i)) :
+    cs.BruhatStep w (w * cs.simple i) := by
+  refine ⟨w * cs.simple i * w⁻¹, (cs.isReflection_simple i).conj w, ?_, h⟩
+  group
+
+/-- Prepending a simple reflection is an edge of the Bruhat graph whenever it lengthens. -/
+theorem bruhatStep_simple_mul (i : B) (h : ℓ w < ℓ (cs.simple i * w)) :
+    cs.BruhatStep w (cs.simple i * w) :=
+  cs.bruhatStep_mul_left (cs.isReflection_simple i) h
+
+/-- Deleting a letter of a word is an edge of the Bruhat graph as soon as it shortens: the entry
+of the left inversion sequence at that position is the reflection realizing it. -/
+theorem bruhatStep_wordProd_eraseIdx {ω : List B} {j : ℕ}
+    (h : ℓ (π (ω.eraseIdx j)) < ℓ (π ω)) : cs.BruhatStep (π (ω.eraseIdx j)) (π ω) := by
+  have hj : j < ω.length := by
+    by_contra! hj
+    rw [List.eraseIdx_of_length_le hj] at h
+    exact h.false
+  have hj' : j < (lis ω).length := by rwa [cs.length_leftInvSeq]
+  have hmem : (lis ω).getD j 1 ∈ lis ω := by
+    simp only [List.getD,List.getElem?_eq_getElem hj',Option.getD_some]
+    exact List.getElem_mem hj'
+  have ht := cs.isReflection_of_mem_leftInvSeq ω hmem
+  refine ⟨(lis ω).getD j 1, ht, ?_, h⟩
+  rw [← cs.getD_leftInvSeq_mul_wordProd ω j, ← mul_assoc, ht.mul_self, one_mul]
+
+/-! ### The Bruhat order -/
+
+/-- **The Bruhat order** on a Coxeter group: `u ≤ w` when `w` is reachable from `u` in the Bruhat
+graph, that is, when a chain of reflections leads from `u` up to `w` with the length increasing at
+each step. -/
+def BruhatLE (u w : W) : Prop := Relation.ReflTransGen cs.BruhatStep u w
+
+theorem bruhatLE_iff_reflTransGen :
+    cs.BruhatLE u w ↔ Relation.ReflTransGen cs.BruhatStep u w :=
+  Iff.rfl
+
+@[refl]
+theorem bruhatLE_refl (w : W) : cs.BruhatLE w w := Relation.ReflTransGen.refl
+
+section
+
+variable {cs}
+
+theorem BruhatStep.bruhatLE (h : cs.BruhatStep u w) : cs.BruhatLE u w :=
+  Relation.ReflTransGen.single h
+
+@[trans]
+theorem BruhatLE.trans (h₁ : cs.BruhatLE u v) (h₂ : cs.BruhatLE v w) : cs.BruhatLE u w :=
+  Relation.ReflTransGen.trans h₁ h₂
+
+theorem BruhatLE.tail (h : cs.BruhatLE u v) (hs : cs.BruhatStep v w) : cs.BruhatLE u w :=
+  Relation.ReflTransGen.tail h hs
+
+/-- **The length is monotone along the Bruhat order**, each edge increasing it. -/
+theorem BruhatLE.length_le (h : cs.BruhatLE u w) : ℓ u ≤ ℓ w := by
+  induction h with
+  | refl => exact le_rfl
+  | tail _ hs ih => exact ih.trans hs.length_lt.le
+
+/-- Below the top, the length increases **strictly**: a nontrivial chain has at least one edge. -/
+theorem BruhatLE.length_lt_of_ne (h : cs.BruhatLE u w) (hne : u ≠ w) : ℓ u < ℓ w := by
+  obtain rfl | ⟨v, hs, hv⟩ := Relation.ReflTransGen.cases_head h
+  · exact absurd rfl hne
+  · exact hs.length_lt.trans_le (BruhatLE.length_le hv)
+
+/-- **The Bruhat order is antisymmetric**: a two-way chain cannot increase the length. -/
+theorem BruhatLE.antisymm (h₁ : cs.BruhatLE u w) (h₂ : cs.BruhatLE w u) : u = w := by
+  by_contra hne
+  exact absurd ((h₁.length_lt_of_ne hne).trans (h₂.length_lt_of_ne (Ne.symm hne))) (lt_irrefl _)
+
+/-- The Bruhat order is invariant under inversion. -/
+theorem BruhatLE.inv (h : cs.BruhatLE u w) : cs.BruhatLE u⁻¹ w⁻¹ :=
+  Relation.ReflTransGen.lift (fun x : W => x⁻¹) (fun _ _ hs => BruhatStep.inv hs) u w h
+
+end
+
+/-- **The Bruhat order is invariant under inversion**: `u⁻¹ ≤ w⁻¹` exactly when `u ≤ w`, since
+inverting a chain of edges term by term is an involution on chains. -/
+@[simp]
+theorem bruhatLE_inv_iff : cs.BruhatLE u⁻¹ w⁻¹ ↔ cs.BruhatLE u w :=
+  ⟨fun h => by simpa using h.inv, BruhatLE.inv⟩
+
+/-- **The identity is the least element** of the Bruhat order: every element of a Coxeter group
+lies above `1`. -/
+@[simp]
+theorem one_bruhatLE (w : W) : cs.BruhatLE 1 w := by
+  suffices H : ∀ n : ℕ, ∀ w : W, ℓ w ≤ n → cs.BruhatLE 1 w from H (ℓ w) w le_rfl
+  intro n
+  induction n with
+  | zero =>
+    intro w hw
+    rw [Nat.le_zero, cs.length_eq_zero_iff] at hw
+    exact hw ▸ Relation.ReflTransGen.refl
+  | succ n ih =>
+    intro w hw
+    rcases eq_or_ne w 1 with rfl | hne
+    · exact Relation.ReflTransGen.refl
+    obtain ⟨i, hi⟩ := cs.exists_leftDescent_of_ne_one hne
+    have hi' : ℓ (cs.simple i * w) + 1 = ℓ w := cs.isLeftDescent_iff.mp hi
+    have hstep : cs.BruhatStep (cs.simple i * w) w := by
+      refine ⟨cs.simple i, cs.isReflection_simple i, ?_, by omega⟩
+      rw [← mul_assoc, cs.simple_mul_simple_self, one_mul]
+    exact (ih (cs.simple i * w) (by omega)).tail hstep
+
+/-- **The only element below the identity is the identity itself**, since `1` is the least element
+of the Bruhat order and the order is antisymmetric. -/
+@[simp]
+theorem bruhatLE_one_iff : cs.BruhatLE w 1 ↔ w = 1 :=
+  ⟨fun h => h.antisymm (cs.one_bruhatLE w), fun h => h ▸ Relation.ReflTransGen.refl⟩
+
+/-- **The Bruhat order as a partial order** on the Coxeter group. It is stated as data rather than
+as an instance: a Coxeter group carries no order of its own, and a second Coxeter system on the
+same group need not give the same one. -/
+@[instance_reducible]
+def bruhatPartialOrder : PartialOrder W where
+  le := cs.BruhatLE
+  le_refl := cs.bruhatLE_refl
+  le_trans _ _ _ := BruhatLE.trans
+  le_antisymm _ _ := BruhatLE.antisymm
+
+/-- The `≤` of `CoxeterSystem.bruhatPartialOrder` is `CoxeterSystem.BruhatLE`. -/
+@[simp]
+theorem bruhatPartialOrder_le : cs.bruhatPartialOrder.le = cs.BruhatLE := (rfl)
+
+/-- The `<` of `CoxeterSystem.bruhatPartialOrder` is `CoxeterSystem.BruhatLE` away from the
+diagonal. -/
+@[simp]
+theorem bruhatPartialOrder_lt : cs.bruhatPartialOrder.lt u w ↔ cs.BruhatLE u w ∧ u ≠ w :=
+  @lt_iff_le_and_ne W cs.bruhatPartialOrder u w
+
+/-! ### The subword description -/
+
+section
+
+variable {cs}
+
+/-- **An element below `w` is spelled by a sublist of every word spelling `w`.** The word need not
+be reduced, so in particular *every* reduced word for `w`, not merely some one of them, has a
+subword spelling `u`. This is the necessary direction of the subword property; the converse is not
+proved here. -/
+theorem BruhatLE.exists_sublist_wordProd_eq {u w : W} (h : cs.BruhatLE u w) :
+    ∀ ω : List B, π ω = w → ∃ σ : List B, σ.Sublist ω ∧ π σ = u := by
+  induction h with
+  | refl => exact fun ω hω => ⟨ω, List.Sublist.refl ω, hω⟩
+  | @tail v w _ hs ih =>
+    intro ω hω
+    obtain ⟨t, ht, rfl, hlt⟩ := hs
+    have hinv : cs.IsLeftInversion (π ω) t := by
+      refine ⟨ht, ?_⟩
+      rw [hω, ← mul_assoc, ht.mul_self, one_mul]
+      exact hlt
+    obtain ⟨j, _, hje⟩ := strongExchange cs hinv
+    have hv : π (ω.eraseIdx j) = v := by
+      rw [← hje, hω, ← mul_assoc, ht.mul_self, one_mul]
+    obtain ⟨σ, hσ, hσprod⟩ := ih (ω.eraseIdx j) hv
+    exact ⟨σ, hσ.trans (List.eraseIdx_sublist ω j), hσprod⟩
+
+/-- **An element below `w` is spelled by a reduced sublist of every word spelling `w`**, whose
+length is therefore its own Coxeter length. This refines
+`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq` by shrinking the sublist to a reduced one. -/
+theorem BruhatLE.exists_sublist_wordProd_eq_length_eq {u w : W} (h : cs.BruhatLE u w)
+    (ω : List B) (hω : π ω = w) :
+    ∃ σ : List B, σ.Sublist ω ∧ π σ = u ∧ σ.length = ℓ u := by
+  obtain ⟨σ, hσ, hσprod⟩ := h.exists_sublist_wordProd_eq ω hω
+  obtain ⟨σ', hσ', hσ'red, hσ'prod⟩ := cs.exists_isReduced_sublist σ
+  exact ⟨σ', hσ'.trans hσ, hσ'prod.trans hσprod, by rw [← hσ'red.eq, hσ'prod, hσprod]⟩
+
+end
+
+/-- **Deleting one letter of a reduced word moves down the Bruhat order.** This is the one-letter
+case of the converse of `CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`; the general case,
+which would identify `cs.BruhatLE` with the classical reduced-word definition, is not proved
+here. -/
+theorem bruhatLE_wordProd_eraseIdx {ω : List B} (hω : cs.IsReduced ω) {j : ℕ}
+    (hj : j < ω.length) : cs.BruhatLE (π (ω.eraseIdx j)) (π ω) := by
+  refine (cs.bruhatStep_wordProd_eraseIdx ?_).bruhatLE
+  have h₁ := cs.length_wordProd_le (ω.eraseIdx j)
+  have h₂ := List.length_eraseIdx_add_one hj
+  rw [hω.eq]
+  omega
+
+/-! ### The lifting property and the subword characterization -/
+
+section
+
+variable {cs}
+
+/-- Right multiplication by a simple reflection preserves a Bruhat edge when it lengthens the
+upper endpoint. -/
+theorem BruhatStep.mul_simple_of_not_isRightDescent (h : cs.BruhatStep u w) (i : B)
+    (hw : ¬cs.IsRightDescent w i) :
+    cs.BruhatStep (u * cs.simple i) (w * cs.simple i) := by
+  obtain ⟨t, ht, rfl, hlt⟩ := h
+  refine ⟨t, ht, by rw [mul_assoc], ?_⟩
+  rw [cs.not_isRightDescent_iff] at hw
+  have := cs.length_mul_simple u i
+  omega
+
+/-- A right descent gives the downward Bruhat edge obtained by multiplying by that simple
+reflection. -/
+theorem bruhatStep_mul_simple_of_isRightDescent (i : B) (hw : cs.IsRightDescent w i) :
+    cs.BruhatStep (w * cs.simple i) w := by
+  have hlt : ℓ (w * cs.simple i) < ℓ w := by
+    rw [cs.isRightDescent_iff] at hw
+    omega
+  simpa only [mul_assoc, cs.simple_mul_simple_self, mul_one] using
+    cs.bruhatStep_mul_simple (w := w * cs.simple i) i (by
+      simpa only [mul_assoc, cs.simple_mul_simple_self, mul_one] using hlt)
+
+/-- The local exceptional case in the lifting property. If a Bruhat edge is lengthened at its
+lower endpoint and shortened at its upper endpoint by the same simple reflection, then either the
+lower endpoint is the right-multiplied upper endpoint or the right-multiplied endpoints still form
+an edge. -/
+private theorem BruhatStep.eq_mul_simple_or_mul_simple (h : cs.BruhatStep u w) (i : B)
+    (hu : ¬cs.IsRightDescent u i) (hw : cs.IsRightDescent w i) :
+    u = w * cs.simple i ∨ cs.BruhatStep (u * cs.simple i) (w * cs.simple i) := by
+  have huw := h.bruhatLE
+  obtain ⟨t, ht, hwu, hlt⟩ := h
+  have huLen : ℓ (u * cs.simple i) = ℓ u + 1 := cs.not_isRightDescent_iff.mp hu
+  have hwLen : ℓ (w * cs.simple i) + 1 = ℓ w := cs.isRightDescent_iff.mp hw
+  by_cases hmul : ℓ (u * cs.simple i) < ℓ (w * cs.simple i)
+  · exact Or.inr ⟨t, ht, by rw [hwu, mul_assoc], hmul⟩
+  left
+  have hne : ℓ (w * cs.simple i) ≠ ℓ (u * cs.simple i) := by
+    rw [hwu, mul_assoc]
+    exact ht.length_mul_right_ne (u * cs.simple i)
+  have hshort : ℓ (w * cs.simple i) = ℓ u := by omega
+  obtain ⟨α, hαred, hαprod⟩ := cs.exists_isReduced (w * cs.simple i)
+  have hwordProd : π (α ++ [i]) = w := by
+    rw [cs.wordProd_append, cs.wordProd_singleton, ← hαprod]
+    rw [mul_assoc, cs.simple_mul_simple_self, mul_one]
+  obtain ⟨σ, hσsub, hσprod, hσlen⟩ :=
+    huw.exists_sublist_wordProd_eq_length_eq (α ++ [i]) hwordProd
+  obtain ⟨σ₁, σ₂, rfl, hσ₁, hσ₂⟩ := List.sublist_append_iff.mp hσsub
+  rcases List.sublist_singleton.mp hσ₂ with rfl | rfl
+  · have hlen : σ₁.length = α.length := by
+      have hσ₁len : σ₁.length = ℓ u := by simpa using hσlen
+      have hαlen : α.length = ℓ u := by rw [← hαred.eq, ← hαprod, hshort]
+      exact hσ₁len.trans hαlen.symm
+    have : σ₁ = α := hσ₁.eq_of_length hlen
+    subst σ₁
+    have hprod : π α = u := by simpa using hσprod
+    exact hprod.symm.trans hαprod.symm
+  · have hle := cs.length_wordProd_le σ₁
+    have hprod : π σ₁ = u * cs.simple i := by
+      rw [← hσprod, cs.wordProd_append, cs.wordProd_singleton]
+      rw [mul_assoc, cs.simple_mul_simple_self, mul_one]
+    rw [hprod, huLen] at hle
+    have hlen : σ₁.length + 1 = ℓ u := by simpa using hσlen
+    omega
+
+/-- The two right-multiplication forms of the lifting property. At a right descent of the upper
+endpoint, multiplying the lower endpoint remains below it; at a right ascent, multiplying both
+endpoints preserves the order. -/
+private theorem BruhatLE.mul_simple_lifting (h : cs.BruhatLE u w) (i : B) :
+    (cs.IsRightDescent w i → cs.BruhatLE (u * cs.simple i) w) ∧
+      (¬cs.IsRightDescent w i → cs.BruhatLE (u * cs.simple i) (w * cs.simple i)) := by
+  induction h with
+  | refl =>
+      constructor
+      · intro hw
+        exact (cs.bruhatStep_mul_simple_of_isRightDescent i hw).bruhatLE
+      · exact fun _ => cs.bruhatLE_refl _
+  | @tail v w _ hs ih =>
+      constructor
+      · intro hw
+        by_cases hv : cs.IsRightDescent v i
+        · exact (ih.1 hv).tail hs
+        · rcases hs.eq_mul_simple_or_mul_simple i hv hw with hvw | hmul
+          · have huv := ih.2 hv
+            rw [hvw, mul_assoc, cs.simple_mul_simple_self, mul_one] at huv
+            exact huv
+          · exact ((ih.2 hv).tail hmul).tail
+              (cs.bruhatStep_mul_simple_of_isRightDescent i hw)
+      · intro hw
+        by_cases hv : cs.IsRightDescent v i
+        · exact ((ih.1 hv).tail hs).tail
+              (cs.bruhatStep_mul_simple i (cs.not_isRightDescent_iff.mp hw ▸ Nat.lt_succ_self _))
+        · exact (ih.2 hv).tail (hs.mul_simple_of_not_isRightDescent i hw)
+
+/-- At a right descent of the upper endpoint, right multiplication of the lower endpoint by the
+same simple reflection remains below the original upper endpoint. -/
+theorem BruhatLE.mul_simple_of_isRightDescent (h : cs.BruhatLE u w) (i : B)
+    (hw : cs.IsRightDescent w i) : cs.BruhatLE (u * cs.simple i) w :=
+  (h.mul_simple_lifting i).1 hw
+
+/-- At a right ascent of the upper endpoint, right multiplication of both endpoints by the same
+simple reflection preserves Bruhat order. -/
+theorem BruhatLE.mul_simple_of_not_isRightDescent (h : cs.BruhatLE u w) (i : B)
+    (hw : ¬cs.IsRightDescent w i) : cs.BruhatLE (u * cs.simple i) (w * cs.simple i) :=
+  (h.mul_simple_lifting i).2 hw
+
+end
+
+/-- **Every subword of a reduced word spells an element below the product of that word.** The
+subword itself need not be reduced. This is the converse of
+`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`. -/
+theorem bruhatLE_wordProd_of_sublist {σ ω : List B} (hω : cs.IsReduced ω)
+    (hσω : σ.Sublist ω) : cs.BruhatLE (π σ) (π ω) := by
+  induction ω using List.reverseRecOn generalizing σ with
+  | nil =>
+      have : σ = [] := List.eq_nil_of_sublist_nil hσω
+      subst σ
+      exact cs.bruhatLE_refl _
+  | append_singleton ω i ih =>
+      obtain ⟨σ₁, σ₂, rfl, hσ₁, hσ₂⟩ := List.sublist_append_iff.mp hσω
+      have hωred : cs.IsReduced ω := by
+        simpa using hω.take ω.length
+      have htop : ¬cs.IsRightDescent (π ω) i := by
+        rw [cs.not_isRightDescent_iff, hωred.eq]
+        rw [CoxeterSystem.IsReduced, cs.wordProd_append, cs.wordProd_singleton,
+          List.length_append, List.length_singleton] at hω
+        exact hω
+      rcases List.sublist_singleton.mp hσ₂ with rfl | rfl
+      · simpa only [List.append_nil, cs.wordProd_append, cs.wordProd_singleton] using
+          (ih hωred hσ₁).tail (cs.bruhatStep_mul_simple i
+            (cs.not_isRightDescent_iff.mp htop ▸ Nat.lt_succ_self _))
+      · simpa only [cs.wordProd_append, cs.wordProd_singleton] using
+          (ih hωred hσ₁).mul_simple_of_not_isRightDescent i htop
+
+/-- **The subword characterization of Bruhat order for a fixed reduced word.** An element is below
+the product of `ω` exactly when some subword of `ω` spells it. -/
+theorem bruhatLE_iff_exists_sublist_wordProd_eq {u : W} {ω : List B} (hω : cs.IsReduced ω) :
+    cs.BruhatLE u (π ω) ↔ ∃ σ : List B, σ.Sublist ω ∧ π σ = u := by
+  constructor
+  · exact fun h => h.exists_sublist_wordProd_eq ω rfl
+  · rintro ⟨σ, hσ, rfl⟩
+    exact cs.bruhatLE_wordProd_of_sublist hω hσ
+
+section
+
+variable {cs}
+
+/-- **Lifting property, lower form.** If `u ≤ w` and the simple reflection `s i` lengthens `u`,
+then `u ≤ w * s i`. This is the substantial case of the lifting property when `s i` shortens `w`;
+when it lengthens `w`, already `w ≤ w * s i`. -/
+theorem BruhatLE.bruhatLE_mul_simple (h : cs.BruhatLE u w) {i : B}
+    (hu : ¬cs.IsRightDescent u i) : cs.BruhatLE u (w * cs.simple i) := by
+  obtain ⟨α, hαred, hαprod⟩ := cs.exists_isReduced (w * cs.simple i)
+  have hwordProd : π (α ++ [i]) = w := by
+    rw [cs.wordProd_append, cs.wordProd_singleton, ← hαprod, mul_assoc,
+      cs.simple_mul_simple_self, mul_one]
+  -- `u` is spelled by a reduced subword of `α ++ [i]`; it cannot use the last letter.
+  obtain ⟨σ, hσsub, hσprod, hσlen⟩ :=
+    h.exists_sublist_wordProd_eq_length_eq (α ++ [i]) hwordProd
+  obtain ⟨σ₁, σ₂, rfl, hσ₁, hσ₂⟩ := List.sublist_append_iff.mp hσsub
+  rcases List.sublist_singleton.mp hσ₂ with rfl | rfl
+  · rw [List.append_nil] at hσprod
+    rw [hαprod, ← hσprod]
+    exact cs.bruhatLE_wordProd_of_sublist hαred hσ₁
+  · have hprod : π σ₁ = u * cs.simple i := by
+      rw [← hσprod, cs.wordProd_append, cs.wordProd_singleton, mul_assoc,
+        cs.simple_mul_simple_self, mul_one]
+    have hle := cs.length_wordProd_le σ₁
+    rw [hprod, cs.not_isRightDescent_iff.mp hu] at hle
+    rw [List.length_append, List.length_singleton] at hσlen
+    omega
+
+/-! The left-multiplication forms of the lifting property follow by inversion. -/
+
+/-- At a left descent of the upper endpoint, left multiplication of the lower endpoint by the
+same simple reflection remains below the original upper endpoint. -/
+theorem BruhatLE.simple_mul_of_isLeftDescent (h : cs.BruhatLE u w) (i : B)
+    (hw : cs.IsLeftDescent w i) : cs.BruhatLE (cs.simple i * u) w := by
+  simpa only [mul_inv_rev, cs.inv_simple, inv_inv] using
+    (h.inv.mul_simple_of_isRightDescent i (cs.isRightDescent_inv_iff.mpr hw)).inv
+
+/-- At a left ascent of the upper endpoint, left multiplication of both endpoints by the same
+simple reflection preserves Bruhat order. -/
+theorem BruhatLE.simple_mul_of_not_isLeftDescent (h : cs.BruhatLE u w) (i : B)
+    (hw : ¬cs.IsLeftDescent w i) : cs.BruhatLE (cs.simple i * u) (cs.simple i * w) := by
+  simpa only [mul_inv_rev, cs.inv_simple, inv_inv] using
+    (h.inv.mul_simple_of_not_isRightDescent i
+      (cs.isRightDescent_inv_iff.not.mpr hw)).inv
+
+/-- **Lifting property, lower left form.** If `u ≤ w` and the simple reflection `s i` lengthens
+`u` on the left, then `u ≤ s i * w`. -/
+theorem BruhatLE.bruhatLE_simple_mul (h : cs.BruhatLE u w) {i : B}
+    (hu : ¬cs.IsLeftDescent u i) : cs.BruhatLE u (cs.simple i * w) := by
+  simpa only [mul_inv_rev, cs.inv_simple, inv_inv] using
+    (h.inv.bruhatLE_mul_simple (cs.isRightDescent_inv_iff.not.mpr hu)).inv
+
+/-- At a left descent of the lower endpoint, left multiplication of both endpoints by that simple
+reflection preserves Bruhat order. -/
+theorem BruhatLE.simple_mul_simple_mul_of_isLeftDescent (h : cs.BruhatLE u w) {i : B}
+    (hu : cs.IsLeftDescent u i) : cs.BruhatLE (cs.simple i * u) (cs.simple i * w) := by
+  by_cases hw : cs.IsLeftDescent w i
+  · exact (h.simple_mul_of_isLeftDescent i hw).bruhatLE_simple_mul
+      (cs.isLeftDescent_iff_not_isLeftDescent_mul.mp hu)
+  · exact h.simple_mul_of_not_isLeftDescent i hw
+
+end
+
+
+end CoxeterSystem

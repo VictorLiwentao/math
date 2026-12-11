@@ -2,6 +2,15 @@ import SolvedProblems.KazhdanLusztig
 import Lean.Util.CollectAxioms
 
 #print axioms KLMasks.Character.hecke
+#print axioms KLMasks.Character.mem_iff_bruhat
+#print axioms KLMasks.Character.support
+#print axioms KLMasks.Character.leading
+#print axioms KLMasks.Character.triangular
+#print axioms KLMasks.Character.degree_bound
+#print axioms KLMasks.Character.constant_identity
+#print axioms KLMasks.Character.short_interval_identity
+#print axioms KLMasks.Character.outside_support
+#print axioms KLMasks.Character.high_vanish
 #print axioms KLMasks.phase_filter
 #print axioms KLMasks.Square.unbalanced_iff_det_ne_zero
 #print axioms KLMasks.Graph.selected_iff

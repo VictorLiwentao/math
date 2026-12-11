@@ -1,7 +1,7 @@
 module
 
 public import SolvedProblems.KazhdanLusztigBases
-public import SolvedProblems.KazhdanLusztigCharacter
+public import SolvedProblems.KazhdanLusztigComparison
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
 
@@ -12,6 +12,8 @@ KLMasks.Rule.mask_coefficient computes their polynomial coefficients as
 dimensions over a rational function field. Rule.chosen_independent proves
 independence of the first order and minor. Rule.common_bases gives a
 common specialization in the first kernel for all endpoints and grades.
-The identification with
+Character.constant_identity compares degree zero for all reduced words.
+Character.short_interval_identity proves every coefficient for length
+difference at most one. The general identification with
 Kazhdan–Lusztig coefficients for arbitrary Coxeter systems remains open
 in this development. See the research note for the proposed argument. -/
