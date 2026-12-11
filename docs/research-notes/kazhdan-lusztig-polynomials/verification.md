@@ -8,7 +8,16 @@ In [Problem 1.10](https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.p
 
 Theorem 1 proposes a finite set of masks for every reduced word. Section 2 uses two matching tests to select them. Section 7 gives an equivalent definition using bounded multisets and partitions. Neither definition uses a smaller instance of the selection rule, a Kazhdan–Lusztig coefficient or a chosen projector as input.
 
-**What needs scrutiny.** The identity and the interpretation are distinct claims. The identity follows in the draft from a basis construction and the Elias–Williamson character theorem. The final sum counts each selected mask once, but membership encodes a determinantal test. A reader who requires a local or cancellation-free test may find this insufficient. We make no claim of a polynomial-time test, an independent proof of positivity, or a solution to Libedinsky and Williamson’s question about their specific canonical light leaves. The proof has no Lean formalization.
+**What needs scrutiny.** The identity and the interpretation are distinct claims. The identity follows in the draft from a basis construction and the Elias–Williamson character theorem. The final sum counts each selected mask once, but membership encodes a determinantal test. A reader who requires a local or cancellation-free test may find this insufficient. We make no claim of a polynomial-time test, an independent proof of positivity, or a solution to Libedinsky and Williamson’s question about their specific canonical light leaves. The [Lean development](../../../lean/SolvedProblems/KazhdanLusztig.lean) checks parts of this argument. Theorem 1 remains open in Lean.
+
+## Lean coverage
+
+* [Matching criterion](../../../lean/SolvedProblems/KazhdanLusztigMatchings.lean) proves the equivalence with a nonzero determinant, including composite labels. [Column selection](../../../lean/SolvedProblems/KazhdanLusztigSelection.lean) proves the basis and quotient counts.
+* [Mask coefficients](../../../lean/SolvedProblems/KazhdanLusztigRank.lean) identifies the selected-mask count in each degree with the dimension of the span of the bare columns modulo the earlier columns. The proof applies to the two graphs defined in Lean.
+* The development checks the cofactor basis, adjusted-column independence, a conditional block projection lemma and simultaneous specialization of finitely many nonzero minors.
+* [Character comparison](../../../lean/SolvedProblems/KazhdanLusztigCharacter.lean) defines a separate right-descent recursion. `MaskIdentity` states the outstanding coefficient equality. Its proof would need to identify the graph map with the specialized commutator construction, justify the stalk basis and projection simultaneously, and relate the resulting graded ranks to the character. The Soergel and Elias–Williamson theorems used in the paper have not been proved here. Independence from the first graph choices remains open.
+
+Rebuild from `lean/` with `lake build` and run `lake env lean verification/KazhdanLusztig.lean` for the declaration audit.
 
 ## Proof audit
 

@@ -11,6 +11,10 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 | Partial | A named theorem checks a specified lemma, special case, or certificate. The entry identifies the remaining mathematical step. |
 | Main theorem | A named theorem checks a main statement with its stated hypotheses. The entry points to the declaration, reproducible build, and axiom report. |
 
+## Research notes outside the draft counts
+
+* **#421 Kazhdan–Lusztig polynomials (partial).** [Lean](SolvedProblems/KazhdanLusztig.lean) · [Coverage](../docs/research-notes/kazhdan-lusztig-polynomials/verification.md#lean-coverage). `KLMasks.Rule.mask_coefficient` computes the matching count as a column quotient dimension. Equality with the independently defined Hecke recurrence and the full simultaneous stalk basis claim remain open.
+
 ## Manuscripts scoring above 80
 
 Of the 22 manuscripts scoring strictly above 80 in the 325-draft catalogue, 21 have a checked main theorem, one has a partial proof. The table lists the main results.
