@@ -5,7 +5,7 @@ public import SolvedProblems.KazhdanLusztigComparison
 public import SolvedProblems.KazhdanLusztigPolynomial
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
-public import SolvedProblems.KazhdanLusztigReduction
+public import SolvedProblems.KazhdanLusztigGraphMap
 
 /-! # ProofAtlas 421 — the matching rule and the remaining character problem
 
@@ -14,6 +14,10 @@ KLMasks.Rule.mask_coefficient computes their polynomial coefficients as
 dimensions over a rational function field. Rule.chosen_independent proves
 independence of the first order and minor. Rule.common_bases gives a
 common specialization in the first kernel for all endpoints and grades.
+Moves.colored_range identifies the first kernel with the homogeneous
+commuting operators on decorated monomials over the complex numbers.
+Moves.graph_map and Moves.realize identify the second graph with their
+evaluated columns in every degree simultaneously.
 Stalk.basis gives the homogeneous down-step basis of the polynomial
 restriction image. Stalk.reduction_iff and Stalk.lift_filtered compare
 reduction at the origin with evaluation modulo lower columns.

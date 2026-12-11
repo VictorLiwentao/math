@@ -15,6 +15,17 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.Square.unbalanced_iff_det_ne_zero
 #print axioms KLMasks.Graph.selected_iff
 #print axioms KLMasks.Rule.slot_range
+#print axioms KLMasks.Moves.matrix_action
+#print axioms KLMasks.Moves.operator_injective
+#print axioms KLMasks.Moves.kernel_iff
+#print axioms KLMasks.Moves.operator_iff
+#print axioms KLMasks.Moves.colored_range
+#print axioms KLMasks.Moves.multiply
+#print axioms KLMasks.Moves.sample_relations
+#print axioms KLMasks.Moves.read_letter
+#print axioms KLMasks.Moves.down_specialization
+#print axioms KLMasks.Moves.graph_map
+#print axioms KLMasks.Moves.realize
 #print axioms KLMasks.Rule.chosen_independent
 #print axioms KLMasks.Rule.polynomial_independent
 #print axioms KLMasks.Rule.common_bases
