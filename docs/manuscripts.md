@@ -1,8 +1,8 @@
 # Manuscripts
 
-The repository contains 325 catalogue papers, two expositions and 27 supplementary research notes. Select a title to read the current PDF. The original date on its first page links to the archived PDF. Where an original manuscript date is unavailable, the paper labels the earliest archived copy.
+This index lists 325 catalogue papers, two expositions and 28 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
 
-[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [29 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
+[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [30 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
 ## Reading the proofs
 
@@ -154,6 +154,7 @@ The expositions revisit known results. Each research note states its scope and c
 | Exposition | [Local regularizers can fail at PAC learning](../docs/expositions/affine-local-regularization/affine-local-regularization.pdf) · [TeX](../docs/expositions/affine-local-regularization/affine-local-regularization.tex) · [Check](../docs/expositions/affine-local-regularization/verify.py) |
 | Exposition | [Two countability principles for partial orders without choice](../docs/expositions/poset-countability/poset-countability.pdf) · [TeX](../docs/expositions/poset-countability/poset-countability.tex) |
 | Research note | [A non-virtually-free group with decidable domino problem](../docs/research-notes/ballier-stein-domino/domino.pdf) · [TeX](../docs/research-notes/ballier-stein-domino/domino.tex) · [Verification notes](../docs/research-notes/ballier-stein-domino/verification.md) · [Lean release](https://github.com/VictorLiwentao/ballier-stein-domino/tree/v1.0.0) |
+| Research note · Algebraic combinatorics | [Selecting subexpressions for Kazhdan–Lusztig polynomials by colored matchings](research-notes/kazhdan-lusztig-polynomials/masks.pdf) · [Brenti’s question](research-notes/kazhdan-lusztig-polynomials/) · [TeX](research-notes/kazhdan-lusztig-polynomials/masks.tex) · [Verification notes](research-notes/kazhdan-lusztig-polynomials/verification.md) |
 | Research note | [Failure of log-concavity in positive degrees of Bergman-fan cohomology](../docs/research-notes/bergman-and-hurwitz-refinements/bergman.pdf) · [TeX](../docs/research-notes/bergman-and-hurwitz-refinements/bergman.tex) · [Check](../docs/research-notes/bergman-and-hurwitz-refinements/check_bergman.py) |
 | Research note | [Why connecting the cycles produces factors of 1+b](../docs/research-notes/bergman-and-hurwitz-refinements/hurwitz-factor.pdf) · [TeX](../docs/research-notes/bergman-and-hurwitz-refinements/hurwitz-factor.tex) |
 | Research note | [A finite test for the closed-walk sums of a Hermitian matrix](../docs/research-notes/dec3-classical-applications/closed-walk-cycle-test.pdf) · [TeX](../docs/research-notes/dec3-classical-applications/closed-walk-cycle-test.tex) · [Check](../docs/research-notes/dec3-classical-applications/check_cycles.py) |

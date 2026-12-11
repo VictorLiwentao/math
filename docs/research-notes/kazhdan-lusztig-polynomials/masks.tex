@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1.08in,top=0.99in,bottom=1.01in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{184662}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Selecting subexpressions for Kazhdan--Lusztig polynomials by colored matchings},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\bs}{\mathbf s}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\HH}{\underline H}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\red}{\overline}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks
+\raggedbottom
+\title{Selecting subexpressions for Kazhdan--Lusztig\\polynomials by colored matchings}
+\author{Wentao Li \qquad ChatGPT (OpenAI)}
+\date{Research draft \enspace$\cdot$\enspace December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed reduced word, we give a finite, nonrecursive selection rule on its binary subexpressions. The selected masks, weighted by the number of down steps, have generating function $P_{u,v}(q)$. The rule uses two bipartite graphs. In the first, matchings encode a family of degree-zero endomorphisms of a Bott--Samelson bimodule that kill its lowest degree. In the second, the last columns of a lexicographically first basis select the masks. The key observation is that the image of a generic such endomorphism is a complement to the top indecomposable summand. The selected monomials give bases of the reduced stalks after projection to that summand. The selection test uses cancellations among matchings, though the final generating function counts each selected mask once.
+\end{abstract}
+
+\section{Which masks should count?}
+
+For the reduced word $12321$ of $4231$ in $S_4$, two masks, $01010$ and $10001$, reach the identity with one down step. Only one should contribute to $P_{e,4231}=1+q$. Our rule chooses $10001$. It does this without first computing the coefficient. It tests whether the monomial attached to a mask contributes a new direction after accounting for the lower summands of a resolution.
+
+Let $(W,S)$ be a Coxeter system. Fix a reduced word $\bs=(s_1,\ldots,s_n)$ for $v$ and $u\le v$ in Bruhat order. Write
+\[
+ w_i(a)=s_1^{a_1}\cdots s_i^{a_i},\quad
+ D(a)=\{i:\ell(w_{i-1}(a)s_i)<\ell(w_{i-1}(a))\},\quad d(a)=|D(a)|
+\]
+for a mask $a\in\{0,1\}^n$, with $w_0(a)=e$. A down step is counted even if $a_i=0$. Put $\FF_u=\{a:w_n(a)=u\}$ and $\FF_{u,d}=\{a\in\FF_u:d(a)=d\}$.
+
+\begin{theorem}\label{thm:main}
+For every Coxeter system, the set $\MM_{\bs}(u)\subseteq\FF_u$ of Section~\ref{sec:rule} satisfies
+\[
+ \boxed{\displaystyle P_{u,v}(q)=\sum_{a\in\MM_{\bs}(u)}q^{d(a)}.}
+\]
+For a fixed word, the set is independent of the auxiliary orders in the first graph. One projection to the top indecomposable works for all $u$. For each $u$, the projected monomials $z_{D(a)}$ with $a\in\MM_{\bs}(u)$ give a basis of its reduced $u$-stalk, in the notation of Section~\ref{sec:stalk}.
+\end{theorem}
+
+\paragraph{Scope.}
+Brenti~\cite[Problem 1.10]{B} asks for an explicitly constructed set and statistic, and points out the recursive nature of Deodhar's earlier construction~\cite{D}. The rule below uses the word, its Coxeter labels, paths on subsets and two tests on finite sets of matchings. It never calls a selection rule on shorter words, or uses a Kazhdan--Lusztig coefficient as input. With a fixed ordering of the finite support, one can take the first reduced word for $v$ if a function of the pair alone is desired. The empty word gives just the empty mask.
+
+There is a substantive qualification to this proposed interpretation. The matching tests compare cardinalities of two families and implement linear independence. Membership is a global test that encodes cancellation. We do not claim a local, cancellation-free rule or a polynomial-time test. Section~\ref{sec:packet} gives an equivalent rule by partitions of finite multisets. The proof relies on Elias and Williamson's character theorem~\cite{EW}.
+
+\paragraph{Relation to other approaches.}
+The statistic is Deodhar's. Nonrecursive computation of individual basis elements was already possible~\cite{SS}. For an account of how computation differs from selecting masks, see Agrawal and Sotirov~\cite[Introduction]{AS}. Franco~\cite{F} gives a recursive extraction in the geometric setting. H\"arterich~\cite{H} studies bases on Bott--Samelson fibres in Weyl types. Libedinsky and Williamson~\cite[Problem 1.2]{LW} ask for a basis drawn from particular canonical light leaves under their preferred projection. We use squarefree monomials and a generic projection. No identification with their preferred basis is asserted. The recent combinatorial invariance result~\cite{O} addresses dependence of $P_{u,v}$ on the abstract Bruhat interval. Here the input includes a word and the Coxeter labels.
+
+\paragraph{Proof strategy.}
+The first graph describes maps killing the bottom line of the resolution. A generic such map has image complementary to the desired summand (Proposition~\ref{prop:split}). To read off a basis of the quotient at $u$, one needs a basis before projection. Lemma~\ref{lem:basis} obtains one by ordering masks from the right. The three blocks of the second graph then remove contributions from lower grades, account for the complementary image, and select the desired monomials, in that order.
+
+\section{The two graphs}\label{sec:rule}
+
+Use only the letters occurring in $\bs$. Denote this alphabet by $S_0$, and write $m_{st}$ for the order of $st$, including $m_{ss}=1$. Fix arbitrary orders whenever a matching sign needs them, using the specified column order in the second graph. Parallel edges are distinct choices.
+
+\subsection{How to compare matchings}
+
+Let $L$ be the least common multiple of $2$ and all finite $2m_{st}$ for $s,t\in S_0$. Phases are residues modulo $L$. The two labels for a jump from $i$ to $j<i$ are
+\[
+ +L/(2m_{s_js_i}),\qquad -L/(2m_{s_js_i}).
+\]
+For infinite order take two copies of zero. Coincident labels always retain their multiplicities. Add phases along a path, or over the edges of a matching. An odd permutation in a perfect matching contributes an additional $L/2$ to its phase. An edge may also carry a color. Record the \emph{multiset} of colors, ignoring uncolored edges.
+
+For a square subgraph obtained by choosing equally many rows and columns, take all its perfect matchings. Within each color multiset, write $c_j$ for the counts by phase. Call the square \emph{unbalanced} if for at least one such multiset and one $j$ the following two numbers differ:
+\[
+ \sum_{\substack{E\subseteq\mathcal P\\ |E|\text{ even}}}
+ c_{j-\sum_{p\in E}L/p}
+ \qquad\text{and}\qquad
+ \sum_{\substack{E\subseteq\mathcal P\\ |E|\text{ odd}}}
+ c_{j-\sum_{p\in E}L/p},
+ \qquad \mathcal P=\{p\text{ prime}:p\mid L\}.
+\]
+The empty matching has phase zero. Thus the empty square is unbalanced. A largest square means one with as many columns as possible among unbalanced squares.
+
+\subsection{A graph of moves}
+
+A state $(A,\nu)$ consists of a subset of occupied positions $A\subseteq[n]$ and a multiset $\nu$ of letters of $S_0$. Its size is $|A|+|\nu|$. Write $A$ alone when the multiset is empty.
+
+An $s$-move starts at any position labeled $s$. A path visits strictly decreasing positions. At an occupied site $i$ it may stop and add one copy of $s_i$ to $\nu$, or jump to any earlier site with one of the two jump labels. At an unoccupied site it must stop and occupy it. All previously occupied positions remain occupied. Each path increases size by one.
+
+A \emph{slot} $p=(A,B,\nu)$ has $A\ne\varnothing$ and $|B|+|\nu|=|A|$. Its operation sends $(A,\mu)$ to $(B,\mu+\nu)$ and is unavailable on every other occupied set. The first graph has slots as columns and quadruples $(s,C,H,\kappa)$ with $|H|+|\kappa|=|C|+1$ as rows. Include an edge for each of the following paths from $C$ to $(H,\kappa)$:
+\begin{enumerate}
+\item an $s$-move followed by slot $p$, with the phase of the move,
+\item slot $p$ followed by an $s$-move, with the phase of the move plus $L/2$.
+\end{enumerate}
+This graph is uncolored. Fix any largest square with ordered rows $I$ and columns $J$. For each slot $p\notin J$ form the ordered list $(J,p)$. For each slot $h$ in that list in position $j$ (numbered from one), take all perfect matchings of $I$ with the list after deleting $h$, in its inherited order. Each such matching gives a \emph{copy of slot $h$ of color $p$}. Its phase is the matching phase plus $L/2$ if $j$ is odd. For the empty square this prescription still applies.
+
+\subsection{A graph on masks}
+
+For a subset $B$ and a row mask $f$, a \emph{path family} from $B$ to $f$ consists of one strictly decreasing path starting at each $i\in B$. Every site visited, including each start, must have $f_j=1$. A path may stop immediately or after any number of jumps, each with one of its two labels. Paths are independent and may overlap. The empty family is allowed for $B=\varnothing$.
+
+For each $u,d$ make a graph with rows $f\in\FF_u$ and the following three blocks of columns, in the displayed order. Within each block order masks lexicographically, $0<1$.
+\begin{enumerate}
+\item \textbf{Lower.} For every $a\in\FF_u$ with $d(a)<d$, include an uncolored edge for each path family from $D(a)$ to $f$.
+\item \textbf{Routed.} For every $a\in\FF_{u,d}$, use every colored copy of a slot $(D(a),B,\nu)$ from the first graph. For each path family from $B$ to $f$, include an edge of that copy's color. Add the copy's phase to the phase of the path family.
+\item \textbf{Bare.} For every $a\in\FF_{u,d}$, include an uncolored edge for each path family from $D(a)$ to $f$.
+\end{enumerate}
+Uncolored edges have the phase of the indicated family. In particular the routed column for $D(a)=\varnothing$ is empty.
+
+\medskip
+\noindent\fbox{\begin{minipage}{0.946\linewidth}
+Among the largest unbalanced squares, take the lexicographically first increasing list of column indices. Include $a\in\FF_{u,d}$ in $\MM_{\bs}(u)$ exactly when its \textbf{bare} column is on this list.
+\end{minipage}}
+
+\medskip
+The definition is now complete. Both graphs have finite vertex sets, all path lengths are bounded by $n$, and the two maximizations have fixed depth. There is no use of smaller instances even when forming the lower block. It contains \emph{every} mask of smaller degree at this endpoint.
+
+\section{What the matchings compute}\label{sec:algebra}
+
+Let $\zeta=\exp(2\pi\mathrm i/L)$. Give an edge of phase $j$ weight $\zeta^j$, multiplied by an indeterminate $t_p$ if its color is $p$. Sum the weights of parallel edges in each entry of the graph matrix.
+
+\begin{lemma}\label{lem:det}
+A square is unbalanced precisely when its determinant is nonzero as a polynomial in the colors. Consequently the chosen list in the second graph is the lexicographically first column basis over the field of rational functions.
+\end{lemma}
+\begin{proof}
+The determinant expansion groups the signed matchings by color multiset. The coefficient for one multiset is $\sum c_j\zeta^j$, since the sign has been absorbed into the phase. On circular lists let $\tau_b$ translate by $b$. The difference of the two counts in Section~\ref{sec:rule} is the $j$th entry of $\prod_{p\mid L}(1-\tau_{L/p})c$, with $p$ prime. At Fourier frequency $k$ the multiplier is $\prod_{p\mid L}(1-\zeta^{kL/p})$, up to conjugation. It vanishes precisely for $\gcd(k,L)>1$. The primitive-frequency evaluations of the integer polynomial $\sum_j c_j X^j$ are Galois conjugate, hence are either all zero or all nonzero. This proves the first claim. A set of $r$ columns is independent if and only if some $r$ rows give a nonzero minor on those columns.
+\end{proof}
+
+Put $h_{st}=2\cos(\pi/m_{st})$, so $h_{ss}=-2$ and $h_{st}=2$ for $m_{st}=\infty$. These are the sums of the two jump weights. All resulting matrices have real coefficients. Write $R_0=\RR[X_s:s\in S_0]$ and introduce the commutative algebra
+\begin{equation}\label{eq:ring}
+ A_0=R_0[z_1,\ldots,z_n]\Big/
+ \left(z_i^2-z_i\left(X_{s_i}+\sum_{j<i}h_{s_js_i}z_j\right):1\le i\le n\right).
+\end{equation}
+For now each variable has degree one. Successive monic quadratics give a free $R_0$-basis $z_C=\prod_{i\in C}z_i$, $C\subseteq[n]$. Let $Z_s=\sum_{i:s_i=s}z_i$.
+
+\begin{lemma}\label{lem:graph}
+The colored slot copies in the first graph are the coefficients of a generic member $T$ of the real vector space
+\[
+ \JJ_0=\{T\in\End^0_{R_0}(A_0): T(1)=0,\ [T,Z_s]=0\text{ for every }s\in S_0\},
+\]
+where $Z_s$ acts by multiplication. Here generic means a linear combination of a basis with independent indeterminates as coefficients.
+\end{lemma}
+\begin{proof}
+Interpret $(C,\mu)$ as $X^\mu z_C$. Multiplying by $z_i$ at a collision in~\eqref{eq:ring} keeps the existing $z_i$ and either emits $X_{s_i}$ or moves to $j<i$ with total weight $h_{s_js_i}$. Thus an $s$-move represents multiplication by $Z_s$. Slots are the elementary coefficients of a homogeneous left-linear map zero on $1$. The first graph matrix $G$ records the coefficients of all $TZ_s-Z_sT$.
+
+For the chosen square, $G_{I,J}$ is an invertible minor of maximal order $r$. The column vector on $(J,p)$ with entry $(-1)^j$ times the minor omitting position $j$ is killed by the rows $I$, by determinant expansion with a repeated row. These rows span the row space. Extending by zero gives a vector killed by $G$, with coordinate $(-1)^{r+1}\det G_{I,J}\ne0$ at $p$. Such vectors, one for each $p\notin J$, form a basis of $\ker G$. This is exactly the colored-copy construction. If there are no colors, $T=0$.
+\end{proof}
+
+\section{Bott--Samelson stalks and a basis from down steps}\label{sec:stalk}
+
+By the subword criterion $u$ belongs to the standard parabolic on $S_0$. The Hecke subalgebra on this finite set of generators preserves the bar involution and the triangular characterization of the Kazhdan--Lusztig basis. We may therefore assume $S=S_0$, even when the original system has infinite rank.
+
+Use the reflection-faithful real realization of~\cite[Section 3.1]{EW}. Simple roots $\alpha_s$ and simple coroots $\alpha_s^\vee$ are each independent, with $\alpha_t(\alpha_s^\vee)=-h_{st}$. Identify $X_s=\alpha_s$ and complete the roots to a basis of $\mathfrak h^*$, so $R=\operatorname{Sym}(\mathfrak h^*)=R_0[Y]$ for a possibly empty list of extra coordinates. Use the usual grading $\deg\mathfrak h^*=2$ and $M(k)^j=M^{j+k}$. Put
+\[
+ A=R\otimes_{R^{s_1}}R\otimes_{R^{s_2}}\cdots
+       \otimes_{R^{s_n}}R,\qquad B=A(n).
+\]
+Write $\lambda_i$ for a linear form $\lambda$ in factor $i$, starting at zero. Define $z_i=((\alpha_{s_i})_{i-1}-(\alpha_{s_i})_i)/2$. Invariant linear forms agree across step $i$, so
+\begin{equation}\label{eq:right}
+ \lambda_i=\lambda_{i-1}-\lambda(\alpha_{s_i}^\vee)z_i,\qquad
+ \lambda_n=\lambda_0-\sum_s\lambda(\alpha_s^\vee)Z_s .
+\end{equation}
+Equality of the two copies of $\alpha_{s_i}^2$ gives $z_i^2=z_i(\alpha_{s_i})_{i-1}$, exactly~\eqref{eq:ring}. These identities give a surjection $R\otimes_{R_0}A_0\to A$. It is an isomorphism since each new factor is free of rank two over the invariants, and both sides are free of left rank $2^n$. By coroot independence, commuting with all $Z_s$ is equivalent to right linearity for a left-linear map. In particular every element of $\JJ_0$ extends to a bimodule endomorphism of $B$.
+
+\subsection{The stalk convention}
+
+For a summand $M$ of $B$, let $F_u(M)$ be its image on the $u$-component after passing to the left fraction field, retaining the image as an $R$-module. Indeed, over that field the quadratics split into two distinct roots at each step. Their evaluations, indexed by masks $f$, are
+\begin{equation}\label{eq:ev}
+ z_i(f)=f_i w_{i-1}(f)\alpha_{s_i}
+       = f_i\left(X_{s_i}+\sum_{j<i}h_{s_js_i}z_j(f)\right).
+\end{equation}
+The first equality follows from~\eqref{eq:right} by following the chosen reflections. The nonzero root at each stage is a real root. Right multiplication by $\lambda$ evaluates to $w_n(f)\lambda$, so distinct endpoints are separated by faithfulness. Thus $F_u(B)$ is precisely the restriction image in $\bigoplus_{f\in\FF_u}R(n)$, with the common shift understood. All bimodule maps preserve the endpoint components after localization. The image construction is functorial and respects direct sums.
+
+We record the precise stalk fact we use. For $h_u(M)$ the coefficient of $H_u$ in the Hecke character $\ch M$ with variable $t$ in place of $v$ in~\cite{EW}, one has
+\begin{equation}\label{eq:rank}
+ \sum_j\dim_{\RR}\big(F_u(M)/R_+F_u(M)\big)^j\, t^{-j}
+       = t^{\ell(u)}h_u(M).
+\end{equation}
+Here $R_+$ is the ideal of positive degrees. To see the shift, the kernel of the restriction is the submodule supported off the generic $u$-component, i.e. on the union of the other graphs. Thus this is Soergel's $\Gamma^u M=M/\Gamma_{\ne u}M$~\cite[Notation 6.1]{S}, a free module by Proposition 6.4 there. By Satz 6.6 there the standard subquotient $\Gamma_{\ge u}M/\Gamma_{>u}M$ maps isomorphically onto $F_u(M)p_u$ for a product $p_u$ of $\ell(u)$ root forms of degree two. These statements pass to direct summands. A term $t^k$ in $h_u(M)$ corresponds to $R_u(-\ell(u))(k)$ in that subquotient by~\cite[Section 3.5]{EW}. Removing $p_u$ changes its generator degree from $\ell(u)-k$ to $-\ell(u)-k$, proving~\eqref{eq:rank}. Taking the restriction image here is important. Simply imposing equations for a twisted right action without removing torsion need not compute that image.
+
+\subsection{The down-step monomials}
+
+Write $V_{u,d}(M)$ for the degree $2d-n$ part of $F_u(M)/R_+ F_u(M)$. Let $B_v$ be the top indecomposable summand of $B$. Soergel's categorification theorem and the character theorem of Elias and Williamson~\cite[Theorems 3.5 and 1.1, Remark 3.2]{EW} give
+\begin{align}
+ \ch B &= \prod_i (H_{s_i}+t), &
+ \ch B_v &= \HH_v, &
+ h_u(B_v)&=t^{n-\ell(u)}P_{u,v}(t^{-2}).\label{eq:char}
+\end{align}
+In particular $\dim V_{u,d}(B_v)=[q^d]P_{u,v}(q)$. In the first product, choosing a letter moves to the next endpoint with weight one. Skipping it has weight $t$ at an up step and $t^{-1}$ at a down step. If $b$ chosen steps are down, there are $\ell(u)+2b$ chosen steps and $d-b$ skipped down steps. The exponent contributed by the mask is $n-\ell(u)-2d$. Hence $F_u(B)$ is graded free with one generator in degree $2d(a)-n$ for each $a\in\FF_u$.
+
+\begin{lemma}\label{lem:basis}
+The restrictions of $z_{D(a)}$, $a\in\FF_u$, form a homogeneous $R$-basis of $F_u(B)$. Their evaluation columns at $X_s=1$ for all $s$ are independent over $\RR$.
+\end{lemma}
+\begin{proof}
+For a down step $i$ of $a$, put $x_i=w_{i-1}(a)s_i$, the shorter of the possible prefixes. Consider the adjusted monomials
+\[
+ b_a=\prod_{i\in D(a)}\big(z_i-(1-a_i)x_i\alpha_{s_i}\big).
+\]
+Their evaluation matrix is triangular when masks are ordered by their down indicators read from right to left, with zero first. Indeed, at the last place $i$ where two masks differ, their endpoints just after step $i$ agree. The two preceding prefixes are related by $s_i$, so exactly one has a down step. This also proves the order has no ties. If the column mask $a$ has the down step and the row mask $f$ does not, then $w_{i-1}(f)=x_i$ and $f_i=1-a_i$. Formula~\eqref{eq:ev} gives $b_a(f)=0$.
+
+Each diagonal factor is $-x_i\alpha_{s_i}$, whether $a_i=0$ or $1$. This is nonzero, and remains so at $X_s=1$ since real roots have coefficients of one sign in the simple roots. The adjusted columns are independent over the fraction field. Their degrees realize exactly the free generating degrees computed above, so their span has the same Hilbert series as the stalk and equals it. Modulo $R_+$ the class of $b_a$ equals the class of $z_{D(a)}$. Graded Nakayama and equality of ranks give the claimed basis. The change of basis is invertible over $R$, so it stays invertible at the stated point.
+\end{proof}
+
+\section{Removing the other summands}\label{sec:proj}
+
+The image of the map from the first graph must account for all the unwanted summands. A possible obstruction is that both off-diagonal blocks of the map can be nonzero. The endomorphism ring of the top summand forces their contribution to the Schur complement to vanish.
+
+\begin{proposition}\label{prop:split}
+Over the field of rational functions in the colors, let $T$ be as in Lemma~\ref{lem:graph}, extended to $B$. Fix a graded bimodule splitting $B=U\oplus C$ with $U\cong B_v$. Then
+\[
+                 B=U\oplus\im T .
+\]
+The same holds for a nonempty Zariski open set of real choices of the colors.
+\end{proposition}
+\begin{proof}
+The degree $-n$ part of $B$ is the line $\RR\cdot 1$. It lies in $U$: indeed $h_v(U)=1$ in~\eqref{eq:rank}, so $F_v(U)$ has a generator of degree $-n$ and is a graded quotient of $U$. Hence $C^{-n}=0$. Moreover $\End^0_{R\text{-}R}(U)=\RR\,\id_U$ by the character and Hom theorems~\cite[Section 3.5]{EW}. Any degree-zero endomorphism of $U$ vanishing on the bottom line is therefore zero. These observations also hold over the rational function field by scalar extension of the finite-dimensional linear equations for degree-zero morphisms.
+
+Write a map killing $1$ in block form relative to the fixed splitting:
+\[
+            T=\begin{pmatrix} 0 & b\\ c & D\end{pmatrix}.
+\]
+The upper left block is zero by the scalar endomorphism property. We claim that $D:C\to C$ is generically invertible, even though our graph uses only the variables $X_s$.
+
+To prove the claim, start with the projection $P$ onto $C$ along $U$. In the left basis $z_A$ its entries lie in $R_0[Y]$. Set the extra variables $Y$ in those entries equal to zero. The matrices for multiplication by $Z_s$ have entries in $R_0$, so all commutators are still zero. The new table belongs to $\JJ_0$ and after extension to $R$ agrees with $P$ modulo $R_+$. In particular its $C$-block reduces to the identity on $C/R_+ C$. The determinant of this reduced block is thus a nonzero polynomial in the colors. If that determinant is nonzero, graded Nakayama gives surjectivity of $D$. Each graded piece is finite dimensional over the ground field, so $D$ is invertible and its inverse is a bimodule map of degree zero. This argument includes the case $C=0$, with determinant one.
+
+Now $bD^{-1}c$ is a degree-zero endomorphism of $U$ killing the bottom line, so it is zero. It follows that
+\[
+ T(x,y)=(by,cx+Dy)
+       =\big(bD^{-1}(cx+Dy),\,cx+Dy\big).
+\]
+The second coordinate takes all values in $C$ already for $x=0$. Thus $\im T$ is the graph of $bD^{-1}$ over $C$, a complement to $U$. The projection with this kernel is $(x,y)\mapsto x-bD^{-1}y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $u,d$. Work over the rational function field of the colors. For a subset $H$, let $E_H$ denote the column $(z_H(f)|_{X=1})_{f\in\FF_u}$. The edge weights of the independent paths from $H$ to $f$ sum to the corresponding entry of $E_H$ by~\eqref{eq:ev}: a path can stop with factor one or jump to any earlier occupied position of $f$. Products account for the independent paths. Let
+\[
+ L_j=\operatorname{span}\{E_{D(a)}:a\in\FF_u,\ d(a)\le j\},\qquad L_{-1}=0.
+\]
+The second graph has the columns
+\begin{equation}\label{eq:matrix}
+ \underbrace{E_{D(a)}}_{d(a)<d}
+ \quad\bigg|\quad
+ \underbrace{\ev_{X=1}\big(Tz_{D(a)}\big)}_{d(a)=d}
+ \quad\bigg|\quad
+ \underbrace{E_{D(a)}}_{d(a)=d},
+\end{equation}
+where evaluation includes restriction to $\FF_u$. Each slot decoration contributes a factor $X^\nu=1$ here. In particular the first and third blocks together form a basis of $L_d$ by Lemma~\ref{lem:basis}.
+
+We explain why this evaluation at ones computes a quotient defined at zero. A homogeneous stalk element of degree $2d-n$ expands in the basis of Lemma~\ref{lem:basis} using only masks of degrees $j\le d$, with coefficients of polynomial degree $d-j$ when linear forms are assigned degree one. Its coefficients at $j=d$ are constants. Thus evaluation at $X=1$ (and $Y=0$) followed by reduction modulo $L_{d-1}$ gives exactly those constants, as does reduction modulo $R_+$. This identifies
+\[
+             L_d/L_{d-1}\ \cong\ V_{u,d}(B).
+\]
+In particular the routed columns modulo the lower columns span precisely the image of $V_{u,d}(T)$. Evaluating first and ignoring the lower columns would not justify this identification.
+
+By Proposition~\ref{prop:split}, $\im T$ is split in $B$, and $T$ onto that image admits a right inverse by the explicit graph description. Applying restriction and then reduction preserves these splittings. Consequently
+\[
+            V_{u,d}(B)/\im V_{u,d}(T)\ \cong\ V_{u,d}(U).
+\]
+In an ordered list of vectors, the lexicographically first basis uses a basis of the span of every initial block. Indeed an earlier missing independent vector could otherwise replace a later basis vector by exchange. Applying Lemma~\ref{lem:det} to~\eqref{eq:matrix}, the bare columns selected after the first two blocks therefore give a basis of this quotient. Its dimension is $[q^d]P_{u,v}$ by~\eqref{eq:char}. This proves the formula in every degree.
+
+Changing the square of the first graph only changes the basis of $\JJ_0$, hence it substitutes an invertible linear change of color variables. All vanishing tests on the second graph are preserved. Finally, for each $u,d$ fix a nonzero maximal minor certifying the selected list. Their product with the determinant used in Proposition~\ref{prop:split} is a nonzero polynomial, since only finitely many blocks occur. Specialize the colors at any real point where this product does not vanish. All earlier identically zero minors remain zero, so the same real projection works simultaneously in every block.
+\end{proof}
+
+\section{An example and computational checks}
+
+In type $A_3$ use $s_i=(i,i+1)$, $\bs=12321$ and $u=e$. The rows in lexicographic order and their down sets are
+\[
+\begin{array}{c|cccc}
+ f&00000&01010&10001&11011\\ \hline
+ D(f)&\varnothing&\{4\}&\{5\}&\{4,5\}.
+\end{array}
+\]
+For $d=1$ the matrix~\eqref{eq:matrix}, using a convenient basis for the first kernel and writing $t$ for the color coordinate visible in this block, is
+\[
+\begin{array}{c|r|rr|rr}
+ &\text{lower}&\multicolumn{2}{c|}{\text{routed}}&\multicolumn{2}{c}{\text{bare}}\\
+ &00000&01010&10001&01010&10001\\ \hline
+00000&1&-t&0&0&0\\
+01010&1&-2t&0&-1&0\\
+10001&1&-t&0&0&-1\\
+11011&1&-3t&0&-2&-1
+\end{array}
+\]
+The fourth column equals the second divided by $t$ plus the first. The fifth adds a direction, as witnessed by the first three rows on columns $1,2,5$ with determinant $t$. Thus the degree-one choice is $10001$. The only other selected mask at $e$ is $00000$.
+
+For a second example, in the universal rank-three group take $121321$ at $e$. Before selection the masks give $1+3q+2q^2$. The selected masks are $000000$, $001001$, $010010$ and $100001$, giving $1+2q+q^2$.
+
+The exact elimination in \texttt{check.py} agrees with a separate Hecke recurrence on all 66 reduced words in $S_4$ (959 word--endpoint pairs, 1,871 input masks). Further examples cover infinite dihedral, universal rank three, affine $\widetilde A_2$ and $I_2(5)$ over $\mathbb Q(\sqrt5)$.
+
+For a direct check of the displayed example, \texttt{certificate.py} constructs 188,258 edges on 13,016 nonempty rows. Reduction at $\zeta_{12}\mapsto2$ modulo 13 gives rank 2,220 since $\Phi_{12}(2)=13$ makes this reduction well defined and elimination gives that many pivots. Two independent integer tables in \texttt{certificate.tsv} satisfy every phase balance, giving the matching upper bound in characteristic zero. The checker enumerates the relevant signed matchings of the second graph, obtaining the column lists $(2)$, $(1,2,5)$ and $(1,2,3,4)$ in degrees $0,1,2$.
+
+\section{An equivalent test by partitions of labels}\label{sec:packet}
+
+A second definition uses paths, copies of slots, partitions of multisets and one maximum over column lists. The partitions certify linear relations without counting even and odd perfect matchings. The bounds below make all choices finite.
+
+\paragraph{Packets and routing.}
+
+A \emph{packet} consists of the $p$ phases $b+jL/p$ for $0\le j<p$, where $p$ is any prime divisor of $L$. Write $H\sim K$ for two multisets of phases when $L$ copies of $H$ and $L$ copies of $K$ can be made identical by adding packets on either side. On each side add at most $2^{|\mathcal P|}L(|H|+|K|)$ individual labels. When combining one choice from each of two multisets, add the two phases, keeping repetitions.
+
+Let $N=2^n$, let $m$ be the number of slots, and let $E$ be the number of edges of the first graph, counted with multiplicity. Define
+\[
+ R_* = 1+Nm(m+1)(1+E)^m,\qquad
+ H_* = R_*3^{n^2},\qquad K_* = N! H_*^N .
+\]
+A table consists of at most $R_*$ copies of slots, each with a phase. For each start $C$, letter $s$ and output $(H,\kappa)$ compare the phases obtained by an $s$-move and a table copy in the two possible orders. Use the actual move and copy phases, with \emph{no} extra half-turn for reversing the order. Require these two multisets to be equivalent under $\sim$.
+
+Use this table in place of the colored copies for the routed block of Section~\ref{sec:rule}. Keep the lower and bare blocks unchanged. This gives phase multisets at each row and column, with no colors. Call a list of distinct columns \emph{separable} if one table as above works for the following tests, one test for each listed column $i$:
+\begin{itemize}
+\item Place at most $K_*^L$ labels on each row. The placements may depend on $i$.
+\item For each listed column $j$, pair each edge in that column with every label on its row, recording the phase sum. The multiset of sums must be equivalent to the empty multiset if $j\ne i$, and to $k$ copies of phase zero for some $1\le k\le K_*^L$ if $j=i$.
+\end{itemize}
+Take the lexicographically first increasing list of maximum size among separable lists and use its bare columns.
+
+\begin{proposition}\label{prop:packet}
+This rule gives the same set $\MM_{\bs}(u)$ as the rule in Section~\ref{sec:rule}.
+\end{proposition}
+\begin{proof}
+First $H\sim K$ holds precisely for equal sums of the weights $\zeta^j$. Necessity follows since each packet has sum zero. For sufficiency, let $U_p$ average the translates by $jL/p$, $0\le j<p$. The operator $\prod_{p\in\mathcal P}(1-U_p)$ keeps exactly the primitive frequencies. Hence it kills the difference of the two count lists by the conjugacy argument of Lemma~\ref{lem:det}. Expand, multiply by $L$, and move negative terms to the other side. Every nonempty product $L\prod_{p\in F} U_p$ applied to one label gives $L/\prod_{p\in F}p$ copies of an evenly spaced set of $\prod_{p\in F}p$ labels. This partitions into packets for any $p\in F$. Each term uses $L$ labels per input label, giving the stated bound.
+
+Consequently a table gives a point of the first kernel, now allowing complex coefficients. The tests give linear functionals that separate the listed columns at this point. Thus some minor is nonzero there, and hence is nonzero for a generic table.
+
+Conversely suppose $s$ columns are independent for the generic table. The empty list needs no argument. Choose a nonzero minor of size $s\le N$ on those columns. For the cofactor basis in Lemma~\ref{lem:graph} this is a polynomial in the colors of degree at most $N$. Some evaluation on the grid $\{0,1,\ldots,N\}$ in each variable is nonzero, by the univariate root bound applied in each variable. Each cofactor is a sum of at most $(1+E)^m$ phases, with a half-turn absorbing a sign. There are at most $m$ colors and $m+1$ slots per color. The grid point therefore has a table of at most $R_*$ copies, satisfying the required move comparisons.
+
+A path from a given position has at most $3^n$ choices, since each earlier site is either omitted or visited with one of two jump labels. Hence each matrix entry uses at most $H_*$ phases. The chosen minor $\delta$ and all its cofactors have representations by at most $K_*$ phases. Put the appropriate row of the adjugate of the chosen square on the chosen rows, using no labels on the others. Its pairings with the selected columns are zero except for $\delta$ on the desired column.
+
+Finally multiply this entire row by the product of all conjugates of $\delta$ other than the identity embedding, taken over $\mathbb Q(\zeta)/\mathbb Q$. Each conjugate still uses at most $K_*$ labels, since conjugation permutes phase labels. The exceptional pairing becomes a nonzero integer, the field norm of an algebraic integer. A common half-turn makes it positive if needed. Both its magnitude and the label count at each row are at most $K_*^{[\mathbb Q(\zeta):\mathbb Q]}\le K_*^L$. This supplies the required partitions and proves equality of the two families of column lists.
+\end{proof}
+
+\paragraph{Limitations.}
+Even the $12321$ example in type $A_3$ has 2,222 slots. This formula does not aim at fast computation. The remaining conceptual question is whether one can select comparably natural bases using local conditions on a mask alone. We do not infer an independent proof of positivity from the final sum, since the argument uses the character theorem.
+
+\begin{thebibliography}{12}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{AS} R. Agrawal and V. Sotirov, \emph{A generalization of Deodhar's setting for questions in Kazhdan--Lusztig theory}, \href{https://arxiv.org/abs/2107.08522}{arXiv:2107.08522}, 2021.
+\bibitem{B} F. Brenti, \emph{Some open problems on Coxeter groups and unimodality}, \href{https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf}{Open Problems in Algebraic Combinatorics}, Proc. Sympos. Pure Math. \textbf{110} (2024), 23--37. \href{https://doi.org/10.1090/pspum/110/02019}{Problem 1.10}, pp.~5--6 of the linked manuscript.
+\bibitem{D} V. V. Deodhar, \emph{A combinatorial setting for questions in Kazhdan--Lusztig theory}, Geom. Dedicata \textbf{36} (1990), 95--119.
+\bibitem{EW} B. Elias and G. Williamson, \emph{The Hodge theory of Soergel bimodules}, Ann. of Math. (2) \textbf{180} (2014), 1089--1136. \href{https://arxiv.org/abs/1212.0791}{arXiv:1212.0791}.
+\bibitem{F} D. Franco, \emph{A footnote to a paper of Deodhar}, \href{https://arxiv.org/abs/2308.01585}{arXiv:2308.01585}, 2023.
+\bibitem{H} M. H\"arterich, \emph{The $T$-equivariant cohomology of Bott--Samelson varieties}, \href{https://arxiv.org/abs/math/0412337}{arXiv:math/0412337}, 2004.
+\bibitem{LW} N. Libedinsky and G. Williamson, \emph{Kazhdan--Lusztig polynomials and subexpressions}, J. Algebra \textbf{568} (2021), 181--192. \href{https://arxiv.org/abs/2004.00045}{arXiv:2004.00045}.
+\bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/paper.pdf}{\emph{Combinatorial invariance of Kazhdan--Lusztig polynomials}}, preprint, September 24, 2026.
+\bibitem{SS} L. L. Scott and T. Sprowl, \emph{Computing individual Kazhdan--Lusztig basis elements}, J. Symbolic Comput. \textbf{73} (2016), 244--249. \href{https://arxiv.org/abs/1309.7265}{arXiv:1309.7265}.
+\bibitem{S} W. Soergel, \emph{Kazhdan--Lusztig-Polynome und unzerlegbare Bimoduln \"uber Polynomringen}, J. Inst. Math. Jussieu \textbf{6} (2007), 501--525. \href{https://arxiv.org/abs/math/0403496}{arXiv:math/0403496}, especially 6.1, 6.4 and 6.6.
+\end{thebibliography}
+\end{document}
