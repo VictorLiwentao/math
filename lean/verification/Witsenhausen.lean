@@ -33,6 +33,9 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Grid.optimal_word
 #print axioms Witsenhausen.Grid.uniform_approximation
 #print axioms Witsenhausen.Grid.finite_admissible
+#print axioms Witsenhausen.Grid.encode_admissible
+#print axioms Witsenhausen.Grid.storage_precision
+#print axioms Witsenhausen.Grid.description_bits
 #print axioms Witsenhausen.Grid.catalogue_exists
 #print axioms Witsenhausen.Grid.Catalogue.precision
 #print axioms Witsenhausen.Grid.Catalogue.accurate
