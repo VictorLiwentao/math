@@ -1,7 +1,7 @@
 module
 public import SolvedProblems.WitsenhausenStopping
 public import SolvedProblems.WitsenhausenCatalogue
-public import SolvedProblems.WitsenhausenInputs
+public import SolvedProblems.WitsenhausenOutput
 public import SolvedProblems.WitsenhausenBits
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
@@ -13,7 +13,8 @@ proves Proposition 3.1. Grid.Catalogue covers every optimum and meets
 the precision bound independently of scoring. Score.scores_accurate proves
 the rational score inequality. Theorem value_selection proves the
 mathematical value, selection, path and stopping results with those scores.
-Grid.description_bits bounds storage. Running time and executable decision
+Grid.description_bits bounds storage. Score.certified_output supplies a
+rational interval and finite controllers. Running time and executable decision
 procedures are still open.
 Index n here denotes level n + 1 in the paper.
 -/
@@ -151,6 +152,9 @@ structure ValueSelection {lam σ : ℝ} {B : ℕ} (box : ParameterBox lam σ B)
     risk lam σ B n (d.decode n i) ≤ (value lam σ).toReal + (1/2:ℝ)^p
   description_size : ∃ C : ℕ, ∀ p n : ℕ, n^2 < p → p ≤ (n+1)^2 →
     ∃ read : (Fin (C*p^2) → Bool) → ℝ → ℝ, ∀ A, Admissible B n A → ∃ v, read v = A
+  finite_output : ∀ p n : ℕ, p ≤ (n+1)^2 →
+    ∃ i ∈ d.ids n, scores box r d n i = (d.lists box (scores box r d)).v n ∧
+      Certified lam σ B n p (scores box r d n i) (r.c n) (d.decode n i)
   selected :
     let T := (d.lists box (scores box r d)).tree B
     ∃ (alive : ∀ n, (T.paths n).Nonempty) (bstar : ℝ → ℝ),
@@ -175,7 +179,8 @@ theorem value_selection (box : ParameterBox lam σ B) (r : Inputs lam σ B) (d :
     ValueSelection box r d := by
   have hs' := scores_accurate box r d
   obtain ⟨he,hsel,hpath,hall⟩ := search_of_score_bound box d _ hs'
-  exact ⟨he,d.precision box,description_bits B,hsel,hpath,hall,stopping box.lam_pos box.sigma
+  exact ⟨he,d.precision box,description_bits B,fun _ _ => certified_output box r d,
+    hsel,hpath,hall,stopping box.lam_pos box.sigma
     (d.accurate box hs') (covers_optima box d _)⟩
 
 /-- No box, list, rate, optimal pair or scoring assumption is required

@@ -51,6 +51,10 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Score.quotient_estimate
 #print axioms Witsenhausen.Score.score_error
 #print axioms Witsenhausen.Score.rational_score
+#print axioms Witsenhausen.Score.decoder_error
+#print axioms Witsenhausen.Score.decoder_cost
+#print axioms Witsenhausen.Score.certified_minimum
+#print axioms Witsenhausen.Score.certified_output
 #print axioms Witsenhausen.Score.scores_eq
 #print axioms Witsenhausen.Score.scores_accurate
 #print axioms Witsenhausen.value_selection
