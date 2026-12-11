@@ -2,13 +2,15 @@
 
 Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) and GPT-6.2 Astra (OpenAI). Each draft credits the original question.
 
-**[356 indexed manuscripts](docs/manuscripts.md)** · [Papers scoring above 60](docs/manuscripts-above-60.md) · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
+**[357 indexed manuscripts](docs/manuscripts.md)** · [Papers scoring above 60](docs/manuscripts-above-60.md) · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
 
 **Ballier–Stein domino conjecture.** A two-generator group has a decidable domino problem and no free subgroup of finite index. [Paper and verified Lean proof](https://github.com/VictorLiwentao/ballier-stein-domino)
 
 **Kazhdan–Lusztig polynomials.** Which subexpressions should count toward each coefficient? A proposed answer to Brenti’s question uses colored matchings to select masks without recursion. [Research note](docs/research-notes/kazhdan-lusztig-polynomials/) · [Paper](docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · [Checks](docs/research-notes/kazhdan-lusztig-polynomials/verification.md)
 
 **Witsenhausen’s counterexample.** How much should one controller pay to help another infer a noisy signal? This draft uses inverse thresholds to bound the minimum cost and select an optimal pair of policies in the limit. [Research note](docs/research-notes/witsenhausen-counterexample/) · [Paper](docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) · [Checks](docs/research-notes/witsenhausen-counterexample/verification.md)
+
+**Planar first-passage percolation.** Which shapes can arise from independent, identically distributed edge times on the square lattice? This draft proposes a test using the radii of the shape and shows how many radii can vary independently. [Standalone repository](https://github.com/VictorLiwentao/first-passage-shapes) · [Research note](docs/research-notes/first-passage-shapes/) · [Paper](docs/research-notes/first-passage-shapes/fpp-shapes.pdf) · [Checks](docs/research-notes/first-passage-shapes/verification.md)
 
 ### Union-closed families and first-order models
 

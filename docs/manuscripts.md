@@ -1,8 +1,8 @@
 # Manuscripts
 
-This index lists 325 catalogue papers, two expositions and 29 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
+This index lists 325 catalogue papers, two expositions and 30 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
 
-[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [31 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
+[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [32 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
 ## Reading the proofs
 
@@ -156,6 +156,7 @@ The expositions revisit known results. Each research note states its scope and c
 | Research note | [A non-virtually-free group with decidable domino problem](../docs/research-notes/ballier-stein-domino/domino.pdf) · [TeX](../docs/research-notes/ballier-stein-domino/domino.tex) · [Verification notes](../docs/research-notes/ballier-stein-domino/verification.md) · [Lean release](https://github.com/VictorLiwentao/ballier-stein-domino/tree/v1.0.0) |
 | Research note · Algebraic combinatorics | [Selecting subexpressions for Kazhdan–Lusztig polynomials by colored matchings](research-notes/kazhdan-lusztig-polynomials/masks.pdf) · [Brenti’s question](research-notes/kazhdan-lusztig-polynomials/) · [TeX](research-notes/kazhdan-lusztig-polynomials/masks.tex) · [Verification notes](research-notes/kazhdan-lusztig-polynomials/verification.md) |
 | Research note · Stochastic control | [Inverse thresholds for Witsenhausen’s counterexample](research-notes/witsenhausen-counterexample/witsenhausen.pdf) · [The problem](research-notes/witsenhausen-counterexample/) · [TeX](research-notes/witsenhausen-counterexample/witsenhausen.tex) · [Verification notes](research-notes/witsenhausen-counterexample/verification.md) |
+| Research note · Probability theory | [Radial tests and interpolation for planar first-passage shapes](research-notes/first-passage-shapes/fpp-shapes.pdf) · [The problem](research-notes/first-passage-shapes/) · [TeX](research-notes/first-passage-shapes/fpp-shapes.tex) · [Verification notes](research-notes/first-passage-shapes/verification.md) |
 | Research note | [Failure of log-concavity in positive degrees of Bergman-fan cohomology](../docs/research-notes/bergman-and-hurwitz-refinements/bergman.pdf) · [TeX](../docs/research-notes/bergman-and-hurwitz-refinements/bergman.tex) · [Check](../docs/research-notes/bergman-and-hurwitz-refinements/check_bergman.py) |
 | Research note | [Why connecting the cycles produces factors of 1+b](../docs/research-notes/bergman-and-hurwitz-refinements/hurwitz-factor.pdf) · [TeX](../docs/research-notes/bergman-and-hurwitz-refinements/hurwitz-factor.tex) |
 | Research note | [A finite test for the closed-walk sums of a Hermitian matrix](../docs/research-notes/dec3-classical-applications/closed-walk-cycle-test.pdf) · [TeX](../docs/research-notes/dec3-classical-applications/closed-walk-cycle-test.tex) · [Check](../docs/research-notes/dec3-classical-applications/check_cycles.py) |
@@ -183,7 +184,7 @@ The expositions revisit known results. Each research note states its scope and c
 
 ## Reproducing the PDFs
 
-Verify the 352 current PDFs with `sha256sum -c docs/manuscript-pdfs-2026-12-08.sha256` from the repository root. [December 8 PDF checksums](manuscript-pdfs-2026-12-08.sha256) · [December 7 PDF checksums](manuscript-pdfs-2026-12-07.sha256) · [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256)
+Verify the 352 PDFs in the December 8 snapshot with `sha256sum -c docs/manuscript-pdfs-2026-12-08.sha256` from the repository root. [December 8 PDF checksums](manuscript-pdfs-2026-12-08.sha256) · [December 7 PDF checksums](manuscript-pdfs-2026-12-07.sha256) · [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256)
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
 
