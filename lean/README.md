@@ -13,7 +13,7 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 
 ## Research notes outside the draft counts
 
-* **#421 Kazhdan–Lusztig polynomials (partial).** [Lean](SolvedProblems/KazhdanLusztig.lean) · [Coverage](../docs/research-notes/kazhdan-lusztig-polynomials/verification.md#lean-coverage). `KLMasks.Rule.mask_coefficient` computes the matching count as a column quotient dimension. Equality with the independently defined Hecke recurrence and the full simultaneous stalk basis claim remain open.
+* **#421 Kazhdan–Lusztig polynomials (partial).** [Lean](SolvedProblems/KazhdanLusztig.lean) · [Coverage](../docs/research-notes/kazhdan-lusztig-polynomials/verification.md#lean-coverage). `KLMasks.Rule.chosen_independent` proves independence of the first graph choices. `mask_coefficient` computes the matching count as a column quotient dimension and `common_bases` gives simultaneous bases of those images. Equality with the independently defined Hecke recurrence and the full simultaneous stalk basis claim remain open.
 * **#380 Witsenhausen’s counterexample (partial).** [Lean](SolvedProblems/Witsenhausen.lean) · [Coverage](../docs/research-notes/witsenhausen-counterexample/verification.md#lean-coverage). `Witsenhausen.exists_optimal` and `optimal_representation` prove existence and the inverse representation for positive parameters. The value and selection implications still require coverage and certified scoring for the specific finite lists. The quantitative search theorem remains open.
 
 ## Manuscripts scoring above 80

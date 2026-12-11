@@ -5,6 +5,10 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.phase_filter
 #print axioms KLMasks.Square.unbalanced_iff_det_ne_zero
 #print axioms KLMasks.Graph.selected_iff
+#print axioms KLMasks.Rule.slot_range
+#print axioms KLMasks.Rule.chosen_independent
+#print axioms KLMasks.Rule.polynomial_independent
+#print axioms KLMasks.Rule.common_bases
 #print axioms KLMasks.Rule.mask_coefficient
 #print axioms KLMasks.adjusted_independent
 #print axioms KLMasks.relation_span
