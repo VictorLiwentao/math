@@ -2,6 +2,7 @@ module
 
 public import SolvedProblems.KazhdanLusztigBases
 public import SolvedProblems.KazhdanLusztigComparison
+public import SolvedProblems.KazhdanLusztigPolynomial
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
 
@@ -12,6 +13,8 @@ KLMasks.Rule.mask_coefficient computes their polynomial coefficients as
 dimensions over a rational function field. Rule.chosen_independent proves
 independence of the first order and minor. Rule.common_bases gives a
 common specialization in the first kernel for all endpoints and grades.
+The unadjusted columns are independent over the polynomial ring and
+form a basis over the reals at all simple roots equal to one.
 Character.constant_identity compares degree zero for all reduced words.
 Character.short_interval_identity proves every coefficient for length
 difference at most one. The general identification with
