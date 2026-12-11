@@ -14,7 +14,18 @@ At revision `c2e757595`, both aggregate modules built and a fresh axiom audit co
 ## Research notes outside the draft counts
 
 * **#421 Kazhdan–Lusztig polynomials (partial).** [Lean](SolvedProblems/KazhdanLusztig.lean) · [Coverage](../docs/research-notes/kazhdan-lusztig-polynomials/verification.md#lean-coverage). `KLMasks.Rule.chosen_independent` proves independence of the first graph choices. `mask_coefficient` computes the matching count as a column quotient dimension and `common_bases` gives simultaneous bases of those images. Equality with the independently defined Hecke recurrence and the full simultaneous stalk basis claim remain open.
-* **#380 Witsenhausen’s counterexample (partial).** [Lean](SolvedProblems/Witsenhausen.lean) · [Coverage](../docs/research-notes/witsenhausen-counterexample/verification.md#lean-coverage). `Witsenhausen.exists_optimal` and `optimal_representation` prove existence and the inverse representation for positive parameters. The value and selection implications still require coverage and certified scoring for the specific finite lists. The quantitative search theorem remains open.
+* **#380 Witsenhausen’s counterexample (partial).** [Lean](SolvedProblems/Witsenhausen.lean) · [Coverage](../docs/research-notes/witsenhausen-counterexample/verification.md#lean-coverage). `Witsenhausen.exists_optimal` proves existence over all Borel pairs and `inverse_threshold` proves Lemma 2.1 for positive parameters. The value, selection and stopping implications still require coverage and certified scoring for the specific finite lists. The quantitative search theorem remains open.
+
+To reproduce these checks, run the following in Bash from `lean/`. The audits inspect dependencies of all declarations in the imported proof modules, including private proofs and generated declarations. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+```bash
+lake build
+lake env lean verification/KazhdanLusztig.lean
+lake env lean verification/Witsenhausen.lean
+modules=(SolvedProblems/{KazhdanLusztig,Witsenhausen}*.lean)
+modules=("${modules[@]%.lean}")
+lake env leanchecker --verbose "${modules[@]//\//.}"
+```
 
 ## Manuscripts scoring above 80
 

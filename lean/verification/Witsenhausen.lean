@@ -8,6 +8,11 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.reduced_lsc
 #print axioms Witsenhausen.exists_optimal
 #print axioms Witsenhausen.optimal_representation
+#print axioms Witsenhausen.inverse_threshold
+#print axioms Witsenhausen.strict_optimal
+#print axioms Witsenhausen.Accurate.continuous_limit
+#print axioms Witsenhausen.Accurate.test_sound
+#print axioms Witsenhausen.Accurate.termination
 #print axioms Witsenhausen.encode_ae
 #print axioms Witsenhausen.encode_l2
 #print axioms Witsenhausen.Tree.stabilizes
@@ -15,6 +20,13 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Accurate.infinite
 #print axioms Witsenhausen.search
 #print axioms Witsenhausen.all_optima
+#print axioms Witsenhausen.stopping
+#print axioms Witsenhausen.precision
+#print axioms Witsenhausen.area
+#print axioms Witsenhausen.squared_area_bound
+#print axioms Witsenhausen.word_formula
+#print axioms Witsenhausen.quotient_error
+#print axioms Witsenhausen.geometric_error
 
 -- Include generated declarations and private proofs in all the proof modules.
 open Lean in

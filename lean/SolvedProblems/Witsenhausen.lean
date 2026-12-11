@@ -1,6 +1,7 @@
 module
-public import SolvedProblems.WitsenhausenPaths
-public import SolvedProblems.WitsenhausenRepresentation
+public import SolvedProblems.WitsenhausenStopping
+public import SolvedProblems.WitsenhausenStructure
+public import SolvedProblems.WitsenhausenQuotient
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
@@ -44,5 +45,40 @@ theorem search :
   obtain ⟨b,hm,_,_,hu⟩ := optimal_representation hl hs hf.measurable hg ho
   have hb := hc _ _ hf.measurable hg ho b hm hu
   exact ⟨h.alive hb,h.selected hb⟩
+
+omit hl hs hc in
+theorem precision (p n : ℕ) (hp : p ≤ (n+1)^2) :
+    ∃ i ∈ L.words n,
+      risk lam σ B n (A n i) ≤ (value lam σ).toReal + (1/2:ℝ)^p := by
+  obtain ⟨i,hi,hu⟩ := h.cover n
+  refine ⟨i,hi,hu.trans (add_le_add le_rfl ?_)⟩
+  have ht : p ≤ height B n ^ 2 := hp.trans (by
+    apply Nat.pow_le_pow_left
+    unfold height
+    omega)
+  have hn := tau_pow B n (show 1 ≤ 26 by decide)
+  rw [pow_one] at hn
+  apply hn.trans
+  rw [tau_eq]
+  exact pow_le_pow_of_le_one (by norm_num) (by norm_num) ht
+
+/-- Under uniqueness the finite diameter test eventually succeeds on a
+nonempty set. Every surviving word then meets the requested accuracy. -/
+theorem stopping (unique : UniqueEncoder lam σ) (K ε : ℝ) (hε : 0 < ε) :
+    ∃ j, K ≤ radius B j ∧ 4*tau B j^48 + 2*tau B j^48 < ε ∧
+      ∀ᶠ m in atTop, j ≤ m ∧ Diameter L A B j m (4*tau B j^48) ∧
+        ((L.tree B).survivors j m).Nonempty ∧
+        ∀ i ∈ (L.tree B).survivors j m, ∀ f g, Measurable f → Measurable g →
+          cost lam σ f g = value lam σ → ∀ b, Monotone b →
+          (∀ t, normal {s | f s ≤ t} = normal (Iic (b t))) →
+          ∀ t ∈ Icc (-K) K, dist (A j i t) (b t) < ε := by
+  obtain ⟨j,hj,he,hd⟩ := h.termination hl hs unique K ε hε
+  obtain ⟨alive,_⟩ := search hl hs h hc
+  refine ⟨j,hj,he,?_⟩
+  filter_upwards [hd] with m hm
+  refine ⟨hm.1,hm.2,(alive m).image _,?_⟩
+  intro i hi f g hf hg ho b hb hu t ht
+  exact (h.test_sound hm.1 hm.2 hi (hc f g hf hg ho b hb hu)
+    ⟨(neg_le_neg hj).trans ht.1,ht.2.trans hj⟩).trans_lt he
 
 end Witsenhausen
