@@ -31,6 +31,15 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.eval_column
 #print axioms KLMasks.specialized_independent
 #print axioms KLMasks.specialized_span
+#print axioms KLMasks.Stalk.pivot_extra
+#print axioms KLMasks.Stalk.span_eq_stalk
+#print axioms KLMasks.Stalk.basis
+#print axioms KLMasks.Stalk.basis_homogeneous
+#print axioms KLMasks.Stalk.basis_specialization
+#print axioms KLMasks.Stalk.coord_part
+#print axioms KLMasks.Stalk.filtered
+#print axioms KLMasks.Stalk.reduction_iff
+#print axioms KLMasks.Stalk.lift_filtered
 #print axioms KLMasks.adjusted_independent
 #print axioms KLMasks.relation_span
 #print axioms KLMasks.Projection.complement
