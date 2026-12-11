@@ -1,6 +1,7 @@
 module
 
 public import SolvedProblems.KazhdanLusztig
+public import SolvedProblems.Witsenhausen
 public import SolvedProblems.ParkingExcedances
 public import SolvedProblems.RuntimeRecords
 public import SolvedProblems.SoundCoverage

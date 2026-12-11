@@ -17,6 +17,18 @@ The first controller observes the Gaussian state. The second observes the altere
 
 The optimal policy is represented by a limit. Near-optimal cost alone does not bound the distance to a particular optimal policy at ties. A proof of existence alone would leave the selection claim unresolved.
 
+## Lean coverage
+
+The [Lean entry point](../../../lean/SolvedProblems/Witsenhausen.lean) imports the proofs below. Theorems 1.1 and 6.1 remain open in Lean.
+
+* [Cost](../../../lean/SolvedProblems/WitsenhausenCost.lean) takes the infimum over all Borel policies using the product of two standard Gaussian laws. Extended nonnegative integrals allow infinite costs. `estimation_split` gives the exact cost of using a different decoder.
+* [Existence](../../../lean/SolvedProblems/WitsenhausenExistence.lean) proves `exists_optimal` for every positive pair of parameters. For a minimizing sequence, choose pointwise optimal first actions against each decoder. The action loss is lower semicontinuous by Fatou after translation to the observation variable. Comparing two inputs makes every such response monotone. Averaging the minimizing inequality over a fresh input bounds the responses pointwise. Diagonal extraction at rational inputs and lower semicontinuity give attainment.
+* [Representation](../../../lean/SolvedProblems/WitsenhausenRepresentation.lean) proves `optimal_representation` for every optimal Borel pair. A monotone threshold recovers the encoder almost surely, its Gaussian distribution function gives the output law at every cut, and the posterior recovers the decoder Lebesgue almost everywhere. This proof uses cutoffs of a monotone response. The convex minorant regularity, analytic piece count and quantitative rounding estimates remain open.
+* [Finite search](../../../lean/SolvedProblems/WitsenhausenTree.lean) enumerates paths of supplied lists with a Boolean edge test and takes the lexicographic minimum. [Convergence](../../../lean/SolvedProblems/WitsenhausenSelection.lean) proves prefix stabilization and local uniform convergence of the last words under the edge bounds. [Inversion](../../../lean/SolvedProblems/WitsenhausenInverse.lean) proves almost sure and mean-square convergence under the window, monotonicity and growth hypotheses. [Posterior limits](../../../lean/SolvedProblems/WitsenhausenLimit.lean) proves local uniform decoder convergence and lower semicontinuity of the reduced cost.
+* [Scores](../../../lean/SolvedProblems/WitsenhausenScores.lean) proves the stated value error for level `n + 1` under the explicit `Accurate` hypotheses. [Path limits](../../../lean/SolvedProblems/WitsenhausenPaths.lean), `search` and `all_optima` prove the selection implications under the indicated list hypotheses. The concrete polynomial lists, their coverage of optima, the rational scorer and its error, the decision of polynomial inequalities, the uniqueness stopping test and the bit bounds still need verification. These hypotheses have no axiom or assumed instance in the development.
+
+From `lean/`, run `lake build` and `lake env lean verification/Witsenhausen.lean`. The latter audits all declarations in the Witsenhausen modules.
+
 ## Numerical examples
 
 [check.py](checks/check.py) compares inverse threshold integrals with direct calculations for clipped linear, two-point and mixed policies. It also integrates a reduced rational approximation exactly on a short interval and compares it with direct quadrature. The final example illustrates a branch that survives 24 levels and then disappears. See [check.txt](checks/check.txt).
