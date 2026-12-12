@@ -2,6 +2,7 @@ module
 
 public import SolvedProblems.KazhdanLusztigBases
 public import SolvedProblems.KazhdanLusztigCriterion
+public import SolvedProblems.KazhdanLusztigCyclic
 public import SolvedProblems.KazhdanLusztigPolynomial
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
@@ -32,6 +33,11 @@ Moves.minimum_residue computes each matching count as the minimum
 quotient dimension over all eligible operators. Moves.bottom_bound
 bounds every coefficient by the specialized rank of one indecomposable.
 Moves.projected_count gives equality under the scalar condition.
+Moves.simultaneous_projected_bases proves independence and spanning of
+the projected monomials in the specialized quotients under this condition.
+Moves.determined and Moves.scalar_columns restrict the endomorphism test
+to masks omitting one occurrence of every generator. Moves.distinct_bases
+discharges it for words with pairwise distinct generators.
 Character.constant_identity compares degree zero for all reduced words.
 Character.short_interval_identity proves every coefficient for length
 difference at most one. Character.distinct_identity proves all degrees

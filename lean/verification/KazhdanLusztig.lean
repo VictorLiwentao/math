@@ -77,6 +77,15 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.Moves.project_stalk_rank
 #print axioms KLMasks.Moves.before_eq
 #print axioms KLMasks.Moves.projected_count
+#print axioms KLMasks.Moves.projected_span
+#print axioms KLMasks.Moves.projected_basis
+#print axioms KLMasks.Moves.simultaneous_projected_bases
+#print axioms KLMasks.Moves.pivot_step
+#print axioms KLMasks.Moves.determined
+#print axioms KLMasks.Moves.scalar_columns
+#print axioms KLMasks.Moves.scalar_distinct
+#print axioms KLMasks.Moves.bottom_distinct
+#print axioms KLMasks.Moves.distinct_bases
 #print axioms KLMasks.Moves.bottom_comparison
 #print axioms KLMasks.Moves.minimum_residue
 #print axioms KLMasks.Moves.count_le_stalk
