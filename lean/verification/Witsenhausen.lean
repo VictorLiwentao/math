@@ -57,6 +57,16 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Score.certified_output
 #print axioms Witsenhausen.Score.scores_eq
 #print axioms Witsenhausen.Score.scores_accurate
+#print axioms Witsenhausen.Score.Exact.val_integrate
+#print axioms Witsenhausen.Score.Exact.Pieces.of_admissible
+#print axioms Witsenhausen.Score.Exact.scan_eq
+#print axioms Witsenhausen.Score.Exact.scoreQ_eq
+#print axioms Witsenhausen.Score.Exact.normalizer_error
+#print axioms Witsenhausen.Score.Exact.runScore_error
+#print axioms Witsenhausen.Score.Exact.searchQ_correct
+#print axioms Witsenhausen.Score.Exact.encoderQ_error
+#print axioms Witsenhausen.Score.Exact.decoderQ_eq
+#print axioms Witsenhausen.Score.Exact.rational_output
 #print axioms Witsenhausen.value_selection
 #print axioms Witsenhausen.positive_parameters
 #print axioms Witsenhausen.strict_optimal
@@ -83,6 +93,21 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.observation_law
 #print axioms Witsenhausen.integrate_mass_bound
 #print axioms Witsenhausen.integrated_quotient
+
+-- Small executable checks. The last check integrates the constant
+-- quotient 1 on a single cell at the specified geometric degree.
+open Witsenhausen.Score.Exact in
+#guard (integrate (power (variableX : Uni) 3) 0 1 : ℚ) == 1/4
+open Witsenhausen.Score.Exact in
+#guard (Pieces.branch 0 (.leaf [1]) (.leaf [2,1])).run 0 == 2
+open Witsenhausen.Score.Exact in
+#guard bisect 1 0 (.leaf [0,1]) 10 == -1/512
+open Witsenhausen.Score.Exact in
+#guard scan (A := ℚ) id (.branch 0 (.leaf [-1,2]) (.leaf [2,1])) (-1) 2 == 4
+open Witsenhausen.Score.Exact in
+#guard normalizer 24 == 13386281/33554432
+open Witsenhausen.Score.Exact in
+#guard cellQ 2 0 [1] [1] 0 == boundary 2 0 1 - boundary 2 0 0
 
 -- Include generated declarations and private proofs in all the proof modules.
 open Lean in

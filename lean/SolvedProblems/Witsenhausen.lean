@@ -1,7 +1,7 @@
 module
 public import SolvedProblems.WitsenhausenStopping
 public import SolvedProblems.WitsenhausenCatalogue
-public import SolvedProblems.WitsenhausenOutput
+public import SolvedProblems.WitsenhausenExact
 public import SolvedProblems.WitsenhausenBits
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
@@ -14,8 +14,9 @@ the precision bound independently of scoring. Score.scores_accurate proves
 the rational score inequality. Theorem value_selection proves the
 mathematical value, selection, path and stopping results with those scores.
 Grid.description_bits bounds storage. Score.certified_output supplies a
-rational interval and finite controllers. Running time and executable decision
-procedures are still open.
+rational interval and finite controllers. Score.Exact.rational_output proves
+correctness of executable scoring and minimization on a complete retained
+list. Generation of such lists, sign tests and time bounds are still open.
 Index n here denotes level n + 1 in the paper.
 -/
 @[expose] public section
@@ -152,6 +153,11 @@ structure ValueSelection {lam σ : ℝ} {B : ℕ} (box : ParameterBox lam σ B)
     risk lam σ B n (d.decode n i) ≤ (value lam σ).toReal + (1/2:ℝ)^p
   description_size : ∃ C : ℕ, ∀ p n : ℕ, n^2 < p → p ≤ (n+1)^2 →
     ∃ read : (Fin (C*p^2) → Bool) → ℝ → ℝ, ∀ A, Admissible B n A → ∃ v, read v = A
+  executable : ∀ n i, i ∈ d.ids n →
+    (∃ u : Exact.Pieces, u.Ordered (-radius B n) (radius B n) ∧ u.read = d.decode n i) ∧
+    ∀ u : Exact.Pieces, u.Ordered (-radius B n) (radius B n) → u.read = d.decode n i →
+      Exact.scoreQ B n (r.l n) (r.s n) (r.c n) u = scores box r d n i ∧
+      ∀ z : ℚ, (Exact.decoderQ B n (r.c n) u z:ℝ) = finiteDecoder B n (r.c n) (d.decode n i) z
   finite_output : ∀ p n : ℕ, p ≤ (n+1)^2 →
     ∃ i ∈ d.ids n, scores box r d n i = (d.lists box (scores box r d)).v n ∧
       Certified lam σ B n p (scores box r d n i) (r.c n) (d.decode n i)
@@ -179,7 +185,8 @@ theorem value_selection (box : ParameterBox lam σ B) (r : Inputs lam σ B) (d :
     ValueSelection box r d := by
   have hs' := scores_accurate box r d
   obtain ⟨he,hsel,hpath,hall⟩ := search_of_score_bound box d _ hs'
-  exact ⟨he,d.precision box,description_bits B,fun _ _ => certified_output box r d,
+  exact ⟨he,d.precision box,description_bits B,fun _ _ => Exact.listed box r d,
+    fun _ _ => certified_output box r d,
     hsel,hpath,hall,stopping box.lam_pos box.sigma
     (d.accurate box hs') (covers_optima box d _)⟩
 
