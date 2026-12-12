@@ -5,7 +5,7 @@ public import SolvedProblems.KazhdanLusztigComparison
 public import SolvedProblems.KazhdanLusztigPolynomial
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
-public import SolvedProblems.KazhdanLusztigSplitting
+public import SolvedProblems.KazhdanLusztigObstruction
 
 /-! # ProofAtlas 421 — the matching rule and the remaining character problem
 
@@ -20,6 +20,9 @@ Moves.graph_map and Moves.realize identify the second graph with their
 evaluated columns in every degree simultaneously. Moves.splitting proves
 the generic complement and the bases for one rational choice given a
 projection killing the unit and scalar endomorphisms of its kernel.
+Moves.exists_bottom constructs a projection onto the complement of an
+indecomposable containing the bottom line in this model. Moves.scalar_iff
+characterizes the remaining scalar condition by a square-zero test.
 Stalk.basis gives the homogeneous down-step basis of the polynomial
 restriction image. Stalk.reduction_iff and Stalk.lift_filtered compare
 reduction at the origin with evaluation modulo lower columns.

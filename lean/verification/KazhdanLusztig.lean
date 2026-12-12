@@ -60,6 +60,11 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.Moves.top_vanishes
 #print axioms KLMasks.Moves.generic_complement
 #print axioms KLMasks.Moves.splitting
+#print axioms KLMasks.Projection.maximal
+#print axioms KLMasks.Moves.idempotent_bottom
+#print axioms KLMasks.Moves.exists_bottom
+#print axioms KLMasks.Projection.reduced_zero
+#print axioms KLMasks.Moves.scalar_iff
 #print axioms KLMasks.simultaneous_minors
 
 -- Include generated declarations and private proofs in all the proof modules.
