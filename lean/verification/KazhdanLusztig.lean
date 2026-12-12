@@ -54,6 +54,12 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.adjusted_independent
 #print axioms KLMasks.relation_span
 #print axioms KLMasks.Projection.complement
+#print axioms KLMasks.Projection.det_polynomial
+#print axioms KLMasks.Projection.Summand.generic_inverse
+#print axioms KLMasks.Projection.Summand.generic
+#print axioms KLMasks.Moves.top_vanishes
+#print axioms KLMasks.Moves.generic_complement
+#print axioms KLMasks.Moves.splitting
 #print axioms KLMasks.simultaneous_minors
 
 -- Include generated declarations and private proofs in all the proof modules.
