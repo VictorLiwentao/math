@@ -66,6 +66,24 @@ import Lean.Util.CollectAxioms
 #print axioms KLMasks.Projection.reduced_zero
 #print axioms KLMasks.Moves.scalar_iff
 #print axioms KLMasks.simultaneous_minors
+#print axioms KLMasks.Moves.endpoint_separation
+#print axioms KLMasks.Moves.readRow_independent
+#print axioms KLMasks.Moves.endpoint_expansion
+#print axioms KLMasks.Moves.restrict_surjective
+#print axioms KLMasks.Moves.grade_filtered
+#print axioms KLMasks.Moves.induced_apply
+#print axioms KLMasks.Moves.induced_filtered
+#print axioms KLMasks.Moves.grade_preimage
+#print axioms KLMasks.Moves.project_stalk_rank
+#print axioms KLMasks.Moves.before_eq
+#print axioms KLMasks.Moves.projected_count
+#print axioms KLMasks.Moves.bottom_comparison
+#print axioms KLMasks.Moves.minimum_residue
+#print axioms KLMasks.Moves.count_le_stalk
+#print axioms KLMasks.Moves.bottom_bound
+#print axioms KLMasks.Character.distinct_identity
+#print axioms KLMasks.Character.of_bottom_character
+#print axioms KLMasks.Character.mask_iff_minimum
 
 -- Include generated declarations and private proofs in all the proof modules.
 open Lean in

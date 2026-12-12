@@ -75,6 +75,7 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Score.Exact.retained_nonempty
 #print axioms Witsenhausen.Score.Exact.solve_correct
 #print axioms Witsenhausen.Score.Exact.optimize_correct
+#print axioms Witsenhausen.Score.Exact.enumeration_precision
 #print axioms Witsenhausen.Score.Exact.listsQ_eq
 #print axioms Witsenhausen.Score.Exact.selectedQ_converges
 #print axioms Witsenhausen.Score.Exact.passes_sound

@@ -1,7 +1,7 @@
 module
 
 public import SolvedProblems.KazhdanLusztigBases
-public import SolvedProblems.KazhdanLusztigComparison
+public import SolvedProblems.KazhdanLusztigCriterion
 public import SolvedProblems.KazhdanLusztigPolynomial
 public import SolvedProblems.KazhdanLusztigProjection
 public import SolvedProblems.KazhdanLusztigSpecialization
@@ -26,8 +26,17 @@ characterizes the remaining scalar condition by a square-zero test.
 Stalk.basis gives the homogeneous down-step basis of the polynomial
 restriction image. Stalk.reduction_iff and Stalk.lift_filtered compare
 reduction at the origin with evaluation modulo lower columns.
+Moves.endpoint_expansion proves support preservation at the graph
+specialization and Moves.induced_filtered gives the filtered action.
+Moves.minimum_residue computes each matching count as the minimum
+quotient dimension over all eligible operators. Moves.bottom_bound
+bounds every coefficient by the specialized rank of one indecomposable.
+Moves.projected_count gives equality under the scalar condition.
 Character.constant_identity compares degree zero for all reduced words.
 Character.short_interval_identity proves every coefficient for length
-difference at most one. The general identification with
+difference at most one. Character.distinct_identity proves all degrees
+for words with distinct generators, with no bound on length.
+Character.of_bottom_character and Character.mask_iff_minimum isolate
+the outstanding general comparison. The general identification with
 Kazhdan–Lusztig coefficients for arbitrary Coxeter systems remains open
 in this development. See the research note for the proposed argument. -/
