@@ -2,7 +2,7 @@ module
 public import SolvedProblems.WitsenhausenStopping
 public import SolvedProblems.WitsenhausenCatalogue
 public import SolvedProblems.WitsenhausenSelect
-public import SolvedProblems.WitsenhausenEnumerationBound
+public import SolvedProblems.WitsenhausenSearchBound
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
 
@@ -17,8 +17,12 @@ Grid.description_bits bounds storage. Score.certified_output supplies a
 rational interval and finite controllers. Score.Exact.optimize_correct
 proves the complete exhaustive rational algorithm. Score.Exact.enumeration_precision
 bounds the candidate count before filtering. executable_value_selection
-instantiates selection with executable lists and comparisons. The running-time
-claims and the faster quantifier-elimination algorithm remain open.
+instantiates selection with executable lists and comparisons. Score.Search.family_correct
+proves coverage for real parameters. Score.Search.rational_search verifies
+the second algorithm given a correct decision test for boxed real score
+sublevels. Score.Search.precision_bounds counts its templates and bounds
+the dimension and bisection depths. The real decision procedure and the
+running-time proofs remain open.
 Index n here denotes level n + 1 in the paper.
 -/
 @[expose] public section

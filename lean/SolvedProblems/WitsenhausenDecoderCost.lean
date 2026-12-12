@@ -11,8 +11,8 @@ open scoped ENNReal
 
 variable {B n : ℕ} {lam σ c : ℝ} {a : ℝ → ℝ}
 
-theorem decoder_cost (box : ParameterBox lam σ B) (ha : Admissible B n a)
-    (hc : |c-constant| ≤ rho (width B n)) (hq : RatVal c) :
+theorem decoder_cost_relaxed (box : ParameterBox lam σ B) (ha : Relaxed B n a)
+    (hc : |c-constant| ≤ rho (width B n)) :
     cost lam σ (encode (radius B n) a) (finiteDecoder B n c a) ≤
       reduced lam σ (encode (radius B n) a) + ENNReal.ofReal (tau B n^58) := by
   let f := encode (radius B n) a
@@ -24,7 +24,7 @@ theorem decoder_cost (box : ParameterBox lam σ B) (ha : Admissible B n a)
     have : 64 ≤ R := (radius_large box (radius_bounds box n).1).1
     linarith
   have hf : Measurable f := (encode_mono _ _).measurable
-  have hg : Measurable g := decoder_measurable hr ha hq
+  have hg : Measurable g := decoder_measurable_relaxed ha
   have hF : ∀ s, |f s| ≤ R := fun s => abs_le.mpr (encode_mem hr.le _ s)
   have hM : StronglyMeasurable (mass f) :=
     StronglyMeasurable.integral_prod_right (f := fun z s => kernel z (f s))
@@ -36,7 +36,7 @@ theorem decoder_cost (box : ParameterBox lam σ B) (ha : Admissible B n a)
     apply mul_le_mul_of_nonneg_right _ (mass_pos hf z).le
     simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hd 2
   have hin (z : ℝ) (hz : |z| ≤ scoreRadius B n) : |e z| ≤ δ^2*mass f z :=
-    bound z δ (decoder_error ha hc hz).2
+    bound z δ (decoder_error_relaxed ha hc hz).2
   have hout (z : ℝ) (hz : scoreRadius B n < |z|) : |e z| ≤ R^2*mass f z := by
     apply bound
     have hz' : g z = 0 := by simp [g,finiteDecoder,hz.not_ge]
@@ -53,5 +53,11 @@ theorem decoder_cost (box : ParameterBox lam σ B) (ha : Admissible B n a)
   rw [←ofReal_integral_eq_lintegral_ofReal (hint.const_mul constant)
     (ae_of_all _ fun z => mul_nonneg constant_pos.le (he₀ z)),integral_const_mul]
   exact ENNReal.ofReal_le_ofReal hlim
+
+theorem decoder_cost (box : ParameterBox lam σ B) (ha : Admissible B n a)
+    (hc : |c-constant| ≤ rho (width B n)) (_hq : RatVal c) :
+    cost lam σ (encode (radius B n) a) (finiteDecoder B n c a) ≤
+      reduced lam σ (encode (radius B n) a) + ENNReal.ofReal (tau B n^58) :=
+  decoder_cost_relaxed box (relax ha) hc
 
 end Witsenhausen.Score

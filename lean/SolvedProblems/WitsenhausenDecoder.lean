@@ -1,8 +1,7 @@
 module
 public import SolvedProblems.WitsenhausenInputs
 
-/-! Finite decoder from Section 6. We work directly on the unrelaxed grid,
-so the bounds on retained words apply without a rounding loss. -/
+/-! Finite decoder from Section 6 for both retained words and relaxed thresholds. -/
 @[expose] public section
 noncomputable section
 namespace Witsenhausen.Score
@@ -14,12 +13,12 @@ variable {B n : ℕ} {lam σ c : ℝ} {a : ℝ → ℝ}
 def finiteDecoder (B n : ℕ) (c : ℝ) (a : ℝ → ℝ) (z : ℝ) :=
   if |z| ≤ scoreRadius B n then firstPoly B n c a z / massPoly B n c a z else 0
 
-theorem decoder_error (ha : Admissible B n a) (hc : |c-constant| ≤ rho (width B n))
+theorem decoder_error_relaxed (ha : Relaxed B n a) (hc : |c-constant| ≤ rho (width B n))
     {z : ℝ} (hz : |z| ≤ scoreRadius B n) :
     0 < massPoly B n c a z ∧
       |finiteDecoder B n c a z - bayes (encode (radius B n) a) z| ≤
         2*(radius B n + 1)*tau B n^60 := by
-  have hw := full_window ha hc
+  have hw := full_window_relaxed ha hc
   have hr : 0 ≤ radius B n := by unfold radius; positivity
   have hn := pow_nonneg (tau_pos B n).le 60
   have hf : (1/2:ℝ)^(kernelRadius B n^2) ≤ Real.exp (-((scoreRadius B n + radius B n)^2/2)) := by
@@ -34,6 +33,18 @@ theorem decoder_error (ha : Admissible B n a) (hc : |c-constant| ≤ rho (width 
     ((hw.pOne_error (in_window hz)).trans h₁)
   rw [finiteDecoder,ite_eq_left hz]
   exact ⟨hp,he⟩
+
+theorem decoder_error (ha : Admissible B n a) (hc : |c-constant| ≤ rho (width B n))
+    {z : ℝ} (hz : |z| ≤ scoreRadius B n) :
+    0 < massPoly B n c a z ∧
+      |finiteDecoder B n c a z - bayes (encode (radius B n) a) z| ≤
+        2*(radius B n + 1)*tau B n^60 :=
+  decoder_error_relaxed (relax ha) hc hz
+
+theorem decoder_measurable_relaxed (ha : Relaxed B n a) :
+    Measurable (finiteDecoder B n c a) :=
+  Measurable.ite (measurableSet_le continuous_abs.measurable measurable_const)
+    ((measurable_series ha.measurable).2.div (measurable_series ha.measurable).1) measurable_const
 
 theorem decoder_measurable (hr : 0 < radius B n) (ha : Admissible B n a) (hc : RatVal c) :
     Measurable (finiteDecoder B n c a) :=

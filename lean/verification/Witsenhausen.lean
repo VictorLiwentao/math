@@ -75,6 +75,23 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Score.Exact.retained_nonempty
 #print axioms Witsenhausen.Score.Exact.solve_correct
 #print axioms Witsenhausen.Score.Exact.optimize_correct
+#print axioms Witsenhausen.Grid.optimal_word_sharp
+#print axioms Witsenhausen.Score.score_error_relaxed
+#print axioms Witsenhausen.Score.decoder_cost_relaxed
+#print axioms Witsenhausen.Score.Search.enclosure
+#print axioms Witsenhausen.Score.Search.Box.extract_half
+#print axioms Witsenhausen.Score.Search.Box.extract_spec
+#print axioms Witsenhausen.Score.Search.risk_transfer
+#print axioms Witsenhausen.Score.Search.strip_squared
+#print axioms Witsenhausen.Score.Search.rounded_pair
+#print axioms Witsenhausen.Score.Search.tilt_move
+#print axioms Witsenhausen.Score.Search.Template.stable
+#print axioms Witsenhausen.Score.Search.Template.transfer
+#print axioms Witsenhausen.Score.Search.family_correct
+#print axioms Witsenhausen.Score.Search.decisions
+#print axioms Witsenhausen.Score.Search.run_correct
+#print axioms Witsenhausen.Score.Search.precision_bounds
+#print axioms Witsenhausen.Score.Search.rational_search
 #print axioms Witsenhausen.Score.Exact.enumeration_precision
 #print axioms Witsenhausen.Score.Exact.listsQ_eq
 #print axioms Witsenhausen.Score.Exact.selectedQ_converges
@@ -145,6 +162,18 @@ open Witsenhausen.Score.Exact
 #guard Pieces.closeQ (.branch 0 (.leaf []) (.leaf [1])) (.leaf []) (-1) 1 1
 #guard boxQ (1/5) 2 == 5
 #guard levelQ 16 == 3 && levelQ 17 == 4
+end
+
+section
+open Witsenhausen.Score.Search
+#guard bracket 2 (fun q => decide ((3:ℚ) ≤ q)) 4 == (11/4,27/8)
+#guard (types 2 0 2 0 2).length == 4
+#guard Template.vector (fun j => j+1) 3 == [1,2,3]
+private def pointTest (b : Box 2) : Bool :=
+  decide (|3/4 - b.mid 0| ≤ b.rad 0 ∧ |-1/4 - b.mid 1| ≤ b.rad 1)
+private def smallBox := Box.shrink pointTest 2 (⟨fun _ => 0,fun _ => 1⟩ : Box 2) [0,1]
+#guard smallBox.mid 0 == 3/4 && smallBox.mid 1 == -1/4
+#guard smallBox.rad 0 == 1/4 && smallBox.rad 1 == 1/4
 end
 
 -- Include generated declarations and private proofs in all the proof modules.

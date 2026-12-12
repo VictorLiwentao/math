@@ -41,10 +41,11 @@ theorem tilt_mono {Q : ℝ → ℝ} (hd : Differentiable ℝ Q) (i : ℕ)
   rw [(d t).deriv]
   linarith [hb t (interior_subset ht)]
 
-theorem Control.single (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y ≤ 1)
+theorem Control.single_sharp (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y ≤ 1)
     (hlt : x < y) (he : EqOn b U (Icc x y) ∨ ∃ c, EqOn b (fun _ => c) (Icc x y)) (i : ℕ) :
     ∃ Q, Allowed P δ K Q ∧ MonotoneOn (tilt Q η i) (Icc (cut δ x) (cut δ y)) ∧
-      ∀ t ∈ Icc (cut δ x) (cut δ y), |Q t - b t| ≤ η := by
+      (∀ t ∈ Icc (cut δ x) (cut δ y), |Q t - b t| ≤ η) ∧
+      (∀ t ∈ Icc (cut δ x) (cut δ y), -ε - L*δ ≤ deriv Q t) := by
   have near (t) (ht : t ∈ Icc (cut δ x) (cut δ y)) :
       t ∈ Icc (-1:ℝ) 1 ∧ ∃ u ∈ Icc x y, u ∈ Icc (-1:ℝ) 1 ∧ |t-u| ≤ δ := by
     have ht' : t ≤ y := ht.2.trans (cut_bound h.pos y).1
@@ -65,14 +66,17 @@ theorem Control.single (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y 
   have hη := h.budget
   rcases he with e|⟨c,e⟩
   · have hm := (h.mono.monotoneOn (Icc x y)).congr e
-    refine ⟨P,.inl rfl,tilt_mono h.diffP i ?_,?_⟩
-    · intro t ht
+    have hder : ∀ t ∈ Icc (cut δ x) (cut δ y), -ε - L*δ ≤ deriv P t := by
+      intro t ht
       obtain ⟨ht',u,hu,hu',hnear⟩ := near t ht
       have hu0 : 0 ≤ deriv U u := by
         rw [←(h.diff u).derivWithin (uniqueDiffOn_Icc hlt u hu)]
         exact hm.derivWithin_nonneg
       have h₁ := (h.lipU' t ht' u hu').trans (mul_le_mul_of_nonneg_left hnear hL)
       linarith [(abs_le.mp h₁).1,(abs_le.mp (h.approx t ht').2).2]
+    refine ⟨P,.inl rfl,tilt_mono h.diffP i ?_,?_,hder⟩
+    · intro t ht
+      linarith [hder t ht]
     intro t ht
     obtain ⟨ht',u,hu,hu',hnear⟩ := near t ht
     have h₁ := (h.lipU t ht' u hu').trans (mul_le_mul_of_nonneg_left hnear hL)
@@ -86,7 +90,7 @@ theorem Control.single (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y 
   have hc' : |cut δ c| ≤ K := by
     rw [abs_le]
     constructor <;> linarith [le_abs_self c,neg_le_abs c,hc.1,hc.2]
-  refine ⟨fun _ => cut δ c,.inr ⟨_,cut_grid δ c,hc',rfl⟩,?_,?_⟩
+  refine ⟨fun _ => cut δ c,.inr ⟨_,cut_grid δ c,hc',rfl⟩,?_,?_,by intro t _; simp; linarith⟩
   · exact tilt_mono (by fun_prop) i (by intros; simp; linarith)
   intro t ht
   obtain ⟨ht',u,hu,hu',hnear⟩ := near t ht
@@ -94,5 +98,12 @@ theorem Control.single (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y 
   rw [e hu] at h₂
   rw [abs_le]
   constructor <;> linarith [abs_le.mp h₂,hc.1,hc.2]
+
+theorem Control.single (h : Control b U P δ η K L ε) (hx : -1 ≤ x) (hy : y ≤ 1)
+    (hlt : x < y) (he : EqOn b U (Icc x y) ∨ ∃ c, EqOn b (fun _ => c) (Icc x y)) (i : ℕ) :
+    ∃ Q, Allowed P δ K Q ∧ MonotoneOn (tilt Q η i) (Icc (cut δ x) (cut δ y)) ∧
+      ∀ t ∈ Icc (cut δ x) (cut δ y), |Q t - b t| ≤ η := by
+  obtain ⟨Q,hq,hm,he,_⟩ := h.single_sharp hx hy hlt he i
+  exact ⟨Q,hq,hm,he⟩
 
 end Witsenhausen.Grid

@@ -22,8 +22,8 @@ def Admissible (B n : ℕ) (A : ℝ → ℝ) : Prop :=
     ∀ t ∈ window B n, |A t| ≤ K B n ∧
       t*A t ≥ t^2/(2*B)-32*(B:ℝ)^4-|t|
 
-theorem tilt_budget (B n : ℕ) :
-    tau B n^120 + mesh B n + 2*radius B n^12*mesh B n ≤ eta B n := by
+theorem tilt_slack (B n : ℕ) :
+    tau B n^120 + radius B n^12*mesh B n ≤ eta B n / 2 := by
   let t := tau B n
   let R := radius B n
   have ht : 0 < t := tau_pos _ _
@@ -37,12 +37,16 @@ theorem tilt_budget (B n : ℕ) :
       _ ≤ _ := tau_pow _ _ (by decide)
   have h₁ : t^56 ≤ 1/4 := (tau_pow B n (show 1 ≤ 56 by decide)).trans (by
     rw [pow_one]; exact tau_small _ _)
-  have h₂ : mesh B n ≤ t^120 := tau_pow _ _ (by decide)
-  change t^120 + _ + 2*R^12*_ ≤ t^64
+  change t^120 + R^12*_ ≤ t^64 / 2
+  apply le_div_iff₀ (by norm_num : (0:ℝ) < 2) |>.mpr
   calc
     _ ≤ 4*t^120 := by linarith
     _ = 4*t^56*t^64 := by ring
     _ ≤ t^64 := mul_le_of_le_one_left (by positivity) (by linarith)
+
+theorem tilt_budget (B n : ℕ) :
+    tau B n^120 + mesh B n + 2*radius B n^12*mesh B n ≤ eta B n := by
+  linarith only [tilt_slack B n, show mesh B n ≤ tau B n^120 from tau_pow _ _ (by decide)]
 
 theorem word_budget {B n k : ℕ} (hk : k ≤ M B n) :
     (4*(k:ℝ)+2)*eta B n ≤ tau B n ^ 60 := by

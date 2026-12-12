@@ -48,9 +48,8 @@ theorem bisect_bounds {R : ℚ} (hr : 0 ≤ (R:ℝ))
 def encoderQ (B n : ℕ) (p : Pieces) (s : ℚ) (k : ℕ) : ℚ :=
   bisect (rNat B n) s p k + (rNat B n:ℚ)*(1/2:ℚ)^k
 
-theorem encoderQ_error (ha : Admissible B n p.read) (s : ℚ) (k : ℕ) :
+theorem encoderQ_error_of_mono (hp : MonotoneOn p.read (window B n)) (s : ℚ) (k : ℕ) :
     |(encoderQ B n p s k:ℝ) - encode (radius B n) p.read s| ≤ radius B n*(1/2:ℝ)^k := by
-  obtain ⟨_,_,_,_,_,_,_,hp,_⟩ := ha
   have h := bisect_bounds (R := rNat B n) (p := p) (by positivity)
     (by simpa [rNat_eq,window] using hp) s k
   simp only [Rat.cast_natCast,rNat_eq] at h
@@ -58,5 +57,9 @@ theorem encoderQ_error (ha : Admissible B n p.read) (s : ℚ) (k : ℕ) :
   push_cast
   rw [rNat_eq]
   exact abs_le.mpr ⟨by linarith [h.2.2.1],by linarith [h.2.1]⟩
+
+theorem encoderQ_error (ha : Admissible B n p.read) (s : ℚ) (k : ℕ) :
+    |(encoderQ B n p s k:ℝ) - encode (radius B n) p.read s| ≤ radius B n*(1/2:ℝ)^k :=
+  encoderQ_error_of_mono (relax ha).mono s k
 
 end Witsenhausen.Score.Exact

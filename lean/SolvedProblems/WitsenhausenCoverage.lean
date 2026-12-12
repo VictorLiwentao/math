@@ -17,10 +17,13 @@ theorem scaled_mem {R t : ℝ} (hr : 0 < R) (ht : t ∈ Icc (-R) R) :
   rw [mem_Icc,le_div_iff₀ hr,div_le_iff₀ hr,neg_one_mul,one_mul]
   exact ht
 
-theorem optimal_word (h : ParameterBox lam σ B) (hf : Measurable f) (hg : Measurable g)
+theorem optimal_word_sharp (h : ParameterBox lam σ B) (hf : Measurable f) (hg : Measurable g)
     (opt : cost lam σ f g = value lam σ) (hu : ∀ t, normal {s | f s ≤ t} = normal (Iic (b t)))
     (n : ℕ) :
-    ∃ A, Admissible B n A ∧ ∀ t ∈ window B n, dist (A t) (b t) ≤ tau B n^60 := by
+    ∃ A, Admissible B n A ∧ (∀ t ∈ window B n, dist (A t) (b t) ≤ tau B n^60) ∧
+      ∃ a, Coefficients B n a ∧ ∃ k ≤ M B n, ∃ C,
+        Robust (realPoly (D B n+1) a) (mesh B n) (eta B n) (K B n) 0 k (-1) 1 C ∧
+          A = fun t => C (t/radius B n) := by
   let R := radius B n
   let U := contact lam σ f R
   let β := fun t => b (R*t)
@@ -61,8 +64,9 @@ theorem optimal_word (h : ParameterBox lam σ B) (hf : Measurable f) (hg : Measu
     exact ⟨h₁.trans (by linarith),h₂.trans (by linarith)⟩
   have hs : cut (mesh B n) (-1) < cut (mesh B n) 1 := by
     rw [(endpoints B n).1,(endpoints B n).2]; norm_num
-  obtain ⟨k,hk,C,hC⟩ := ctrl.build p le_rfl le_rfl hs 0
-  rw [(endpoints B n).1,(endpoints B n).2] at hC
+  obtain ⟨k,hk,C,hC,hsharp⟩ := ctrl.build_sharp p le_rfl le_rfl hs 0
+  have hgood := hsharp (tilt_slack B n)
+  rw [(endpoints B n).1,(endpoints B n).2] at hC hgood
   let A := fun t => C (t/R)
   have hmA : MonotoneOn A (window B n) :=
     fun _ hx _ hy hxy => hC.mono (scaled_mem hr hx) (scaled_mem hr hy)
@@ -86,9 +90,17 @@ theorem optimal_word (h : ParameterBox lam σ B) (hf : Measurable f) (hg : Measu
     apply Finset.sum_congr rfl
     intro j hj
     rw [show a' j = a j from ite_eq_right (Finset.mem_range.mp hj).ne]
-  refine ⟨A,⟨a',ha',k,hk.trans hm',C,?_,rfl,hmA,retained h hf hg opt hu n heA⟩,heA⟩
-  rw [hpad]
-  exact hC.word
+  refine ⟨A,⟨a',ha',k,hk.trans hm',C,?_,rfl,hmA,retained h hf hg opt hu n heA⟩,heA,
+    a',ha',k,hk.trans hm',C,?_,rfl⟩
+  · rw [hpad]; exact hC.word
+  rw [hpad]; exact hgood
+
+theorem optimal_word (h : ParameterBox lam σ B) (hf : Measurable f) (hg : Measurable g)
+    (opt : cost lam σ f g = value lam σ) (hu : ∀ t, normal {s | f s ≤ t} = normal (Iic (b t)))
+    (n : ℕ) :
+    ∃ A, Admissible B n A ∧ ∀ t ∈ window B n, dist (A t) (b t) ≤ tau B n^60 := by
+  obtain ⟨A,ha,he,_⟩ := optimal_word_sharp h hf hg opt hu n
+  exact ⟨A,ha,he⟩
 
 /-- Proposition 3.1. The same admissible word gives the uniform estimate,
 the mean-square estimate and the excess reduced cost estimate. -/

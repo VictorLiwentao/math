@@ -53,16 +53,49 @@ theorem rho_small (B n : ℕ) : rho (width B n) ≤ tau B n^60 := by
   exact le_mul_of_one_le_left (rho_pos _).le
     (show (1:ℝ) ≤ 100*(width B n:ℝ)^5 by linarith [one_le_pow₀ (n := 5) hw])
 
-variable {B n : ℕ} {c : ℝ} {a : ℝ → ℝ}
+theorem measurable_word {P A : ℝ → ℝ} {δ η K x y : ℝ} {i k : ℕ}
+    (hp : Measurable P) (w : Word P δ η K i k x y A) : Measurable A := by
+  induction w with
+  | @single x y Q i _ _ _ h =>
+    have hq : Measurable Q := by
+      rcases h with rfl|⟨_,_,_,rfl⟩
+      · exact hp
+      exact measurable_const
+    unfold tilt
+    fun_prop
+  | join _ _ ih jh =>
+    exact Measurable.ite (measurableSet_lt measurable_id measurable_const) ih jh
 
-theorem full_window (ha : Admissible B n a) (hc : |c-constant| ≤ rho (width B n)) :
-    Window (width B n) (radius B n) c a := by
+variable {B n : ℕ} {a : ℝ → ℝ} {c lam σ : ℝ}
+
+theorem measurable_admissible (ha : Admissible B n a) : Measurable a := by
+  obtain ⟨_,_,_,_,_,hw,rfl,_,_⟩ := ha
+  exact (measurable_word (by unfold realPoly; fun_prop) hw).comp (by fun_prop : Measurable
+    (fun t : ℝ => t/radius B n))
+
+/-- The analytic hypotheses also cover the rounded thresholds of §6.
+The extra unit of slack is already included in width. -/
+structure Relaxed (B n : ℕ) (a : ℝ → ℝ) : Prop where
+  measurable : Measurable a
+  mono : MonotoneOn a (window B n)
+  bound : ∀ t ∈ window B n, |a t| ≤ K B n + 1
+
+theorem relax (ha : Admissible B n a) : Relaxed B n a := by
+  have h := measurable_admissible ha
   obtain ⟨_,_,_,_,_,_,_,hm,ht⟩ := ha
+  exact ⟨h,hm,fun t hh => (ht t hh).1.trans (le_add_of_nonneg_right zero_le_one)⟩
+
+theorem full_window_relaxed (ha : Relaxed B n a) (hc : |c-constant| ≤ rho (width B n)) :
+    Window (width B n) (radius B n) c a := by
   have hr : 0 ≤ radius B n := by unfold radius; positivity
   have hk : 0 ≤ K B n := by unfold K; positivity
   have hz : 0 ≤ scoreRadius B n := by unfold scoreRadius; positivity
-  refine ⟨width_pos _ _,hr,?_,hm,fun t hh => (ht t hh).1.trans ?_,hc⟩
+  refine ⟨width_pos _ _,hr,?_,ha.mono,fun t hh => (ha.bound t hh).trans ?_,hc⟩
   all_goals rw [width_eq,←kernelRadius_eq]; linarith
+
+theorem full_window (ha : Admissible B n a) (hc : |c-constant| ≤ rho (width B n)) :
+    Window (width B n) (radius B n) c a :=
+  full_window_relaxed (relax ha) hc
 
 theorem in_window {z : ℝ} (hz : |z| ≤ scoreRadius B n) :
     |z| + radius B n ≤ (width B n:ℝ) := by
@@ -73,7 +106,7 @@ theorem in_window {z : ℝ} (hz : |z| ≤ scoreRadius B n) :
 def massPoly (B n : ℕ) (c : ℝ) (a : ℝ → ℝ) := pZero (width B n) (radius B n) c a
 def firstPoly (B n : ℕ) (c : ℝ) (a : ℝ → ℝ) := pOne (width B n) (radius B n) c a
 
-theorem computed_quotient {lam σ : ℝ} (h : ParameterBox lam σ B) (ha : Admissible B n a)
+theorem computed_quotient_relaxed {lam σ : ℝ} (h : ParameterBox lam σ B) (ha : Relaxed B n a)
     (hc : |c-constant| ≤ rho (width B n)) (Q : ℝ → ℝ) (hq : Measurable Q)
     (hout : ∀ z, scoreRadius B n < |z| → Q z = 0)
     (hcell : ∀ z, |z| ≤ scoreRadius B n → ∃ x : ℝ, |x| ≤ scoreRadius B n ∧
@@ -84,11 +117,23 @@ theorem computed_quotient {lam σ : ℝ} (h : ParameterBox lam σ B) (ha : Admis
     |constant * (∫ z, Q z) - constant * (∫ z, posteriorTerm (encode (radius B n) a) z)|
       ≤ tau B n^55 := by
   apply integrated_quotient h n a Q hq hout
-  have hw := full_window ha hc
+  have hw := full_window_relaxed ha hc
   intro z hz
   obtain ⟨x,hx,he,hg⟩ := hcell z hz
   exact ⟨x,_,_,_,hx,he,(hw.pZero_error (in_window hz)).trans (eps_scale B n),
     (hw.pOne_error (in_window hz)).trans (eps_scale B n),
     (hw.pZero_error (in_window hx)).trans (eps_scale B n),hg⟩
+
+theorem computed_quotient {lam σ : ℝ} (h : ParameterBox lam σ B) (ha : Admissible B n a)
+    (hc : |c-constant| ≤ rho (width B n)) (Q : ℝ → ℝ) (hq : Measurable Q)
+    (hout : ∀ z, scoreRadius B n < |z| → Q z = 0)
+    (hcell : ∀ z, |z| ≤ scoreRadius B n → ∃ x : ℝ, |x| ≤ scoreRadius B n ∧
+      |z-x| ≤ 1/(10*(scoreRadius B n + radius B n)) ∧
+      Q z = geometric (massPoly B n c a z) (firstPoly B n c a z)
+        (massPoly B n c a x) (32*height B n^2)) :
+    Integrable Q ∧
+    |constant * (∫ z, Q z) - constant * (∫ z, posteriorTerm (encode (radius B n) a) z)|
+      ≤ tau B n^55 :=
+  computed_quotient_relaxed h (relax ha) hc Q hq hout hcell
 
 end Witsenhausen.Score

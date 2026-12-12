@@ -55,7 +55,7 @@ theorem constant_lower : 1/4 ≤ constant := by
   exact one_div_le_one_div_of_le (by positivity)
     ((Real.sqrt_le_iff).mpr ⟨by norm_num,by linarith [Real.pi_lt_four]⟩)
 
-theorem rounded_quotient (h : ParameterBox lam σ B) (ha : Admissible B n a)
+theorem rounded_quotient_relaxed (h : ParameterBox lam σ B) (ha : Relaxed B n a)
     (hc : |c-constant| ≤ rho (width B n)) :
     |c * (∫ z, integrand B n c a z) -
       constant * (∫ z, posteriorTerm (encode (radius B n) a) z)| ≤
@@ -67,7 +67,7 @@ theorem rounded_quotient (h : ParameterBox lam σ B) (ha : Admissible B n a)
   have hr : 64 ≤ R := (radius_large h (radius_bounds h n).1).1
   have hp : |p| ≤ R^2 := bounded_posterior (by linarith : 0 ≤ R) a
   have hq : |constant*q - p| ≤ e :=
-    (quotient_estimate h ha hc).2.trans (tau_pow _ _ (by decide))
+    (quotient_estimate_relaxed h ha hc).2.trans (tau_pow _ _ (by decide))
   have h0 : 0 ≤ e := pow_nonneg (tau_pos _ _).le _
   have h1 : e ≤ 1 := pow_le_one₀ (tau_pos _ _).le (by linarith [tau_le B n])
   have h2 : |q| ≤ 4*(R^2+1) := by
@@ -81,7 +81,14 @@ theorem rounded_quotient (h : ParameterBox lam σ B) (ha : Admissible B n a)
   apply (add_le_add (mul_le_mul h3 h2 (abs_nonneg _) h0) hq).trans
   linarith [mul_le_mul_of_nonneg_right (show 5 ≤ R^2 by nlinarith) h0]
 
-theorem score_error (h : ParameterBox lam σ B) (ha : Admissible B n a)
+theorem rounded_quotient (h : ParameterBox lam σ B) (ha : Admissible B n a)
+    (hc : |c-constant| ≤ rho (width B n)) :
+    |c * (∫ z, integrand B n c a z) -
+      constant * (∫ z, posteriorTerm (encode (radius B n) a) z)| ≤
+        5 * radius B n^2 * tau B n^32 :=
+  rounded_quotient_relaxed h (relax ha) hc
+
+theorem score_error_relaxed (h : ParameterBox lam σ B) (ha : Relaxed B n a)
     (hc : |c-constant| ≤ rho (width B n))
     (hl : |l-lam| ≤ tau B n^32) (hs : |s-σ| ≤ tau B n^32) :
     |score B n l s c a - risk lam σ B n a| ≤ tau B n^16 := by
@@ -90,7 +97,7 @@ theorem score_error (h : ParameterBox lam σ B) (ha : Admissible B n a)
   have ht : tau B n^32 ≤ 1 := pow_le_one₀ (tau_pos _ _).le (by linarith [tau_le B n])
   have he : tau B n^32 ≤ radius B n := by linarith
   have he' : tau B n^32 ≤ radius B n^2 := by nlinarith
-  have hw := full_window ha hc
+  have hw := full_window_relaxed ha hc
   have he₁ := (budget_small B n).trans (tau_pow B n (show 32 ≤ 60 by decide))
   have h₁ := Pair.of_error (show |lam| ≤ radius B n by
     rw [abs_of_pos h.lam_pos]; exact h.lam_hi.trans hb) hl he
@@ -100,6 +107,12 @@ theorem score_error (h : ParameterBox lam σ B) (ha : Admissible B n a)
   have hv := Pair.of_error (bounded_cross hr hw.mono) (hw.cross_error.trans he₁) he'
   rw [risk,word_formula h.lam_pos.le σ hr' a]
   exact (combine_bound hr (pow_nonneg (tau_pos B n).le _) h₁ h₂ hu hv
-    (rounded_quotient h ha hc)).trans (final_scale hr)
+    (rounded_quotient_relaxed h ha hc)).trans (final_scale hr)
+
+theorem score_error (h : ParameterBox lam σ B) (ha : Admissible B n a)
+    (hc : |c-constant| ≤ rho (width B n))
+    (hl : |l-lam| ≤ tau B n^32) (hs : |s-σ| ≤ tau B n^32) :
+    |score B n l s c a - risk lam σ B n a| ≤ tau B n^16 :=
+  score_error_relaxed h (relax ha) hc hl hs
 
 end Witsenhausen.Score

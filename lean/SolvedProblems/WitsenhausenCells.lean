@@ -41,25 +41,7 @@ theorem cell_location {Z T z : ℝ} (hz : 0 < Z) (ht : 0 < T) (hs : |z| ≤ Z) :
   rw [min_eq_right h]
   constructor <;> constructor <;> linarith [hcut.1,hcut.2,abs_le.mp hs]
 
-theorem measurable_word {P A : ℝ → ℝ} {δ η K x y : ℝ} {i k : ℕ}
-    (hp : Measurable P) (w : Word P δ η K i k x y A) : Measurable A := by
-  induction w with
-  | @single x y Q i _ _ _ h =>
-    have hq : Measurable Q := by
-      rcases h with rfl|⟨_,_,_,rfl⟩
-      · exact hp
-      exact measurable_const
-    unfold tilt
-    fun_prop
-  | join _ _ ih jh =>
-    exact Measurable.ite (measurableSet_lt measurable_id measurable_const) ih jh
-
 variable {B n : ℕ} {a : ℝ → ℝ} {c lam σ : ℝ}
-
-theorem measurable_admissible (ha : Admissible B n a) : Measurable a := by
-  obtain ⟨_,_,_,_,_,hw,rfl,_,_⟩ := ha
-  exact (measurable_word (by unfold realPoly; fun_prop) hw).comp (by fun_prop : Measurable
-    (fun t : ℝ => t/radius B n))
 
 def integrand (B n : ℕ) (c : ℝ) (a : ℝ → ℝ) (z : ℝ) :=
   let Z := scoreRadius B n
@@ -84,9 +66,9 @@ theorem measurable_series {W : ℕ} {R : ℝ} (ha : Measurable a) :
   unfold Function.uncurry
   fun_prop
 
-theorem measurable_integrand (ha : Admissible B n a) : Measurable (integrand B n c a) := by
-  have h₁ : Measurable (massPoly B n c a) := (measurable_series (measurable_admissible ha)).1
-  have h₂ : Measurable (firstPoly B n c a) := (measurable_series (measurable_admissible ha)).2
+theorem measurable_integrand_relaxed (ha : Relaxed B n a) : Measurable (integrand B n c a) := by
+  have h₁ : Measurable (massPoly B n c a) := (measurable_series ha.measurable).1
+  have h₂ : Measurable (firstPoly B n c a) := (measurable_series ha.measurable).2
   have h₃ (Z T : ℝ) : Measurable (leftEnd Z T) := by
     have hf : Measurable (fun x : ℝ => (⌊x⌋:ℝ)) :=
       Monotone.measurable (fun _ _ h => Int.cast_le.mpr (Int.floor_mono h))
@@ -98,12 +80,15 @@ theorem measurable_integrand (ha : Admissible B n a) : Measurable (integrand B n
   refine Measurable.ite (measurableSet_le continuous_abs.measurable measurable_const) ?_ measurable_const
   fun_prop
 
-theorem quotient_estimate (h : ParameterBox lam σ B) (ha : Admissible B n a)
+theorem measurable_integrand (ha : Admissible B n a) : Measurable (integrand B n c a) :=
+  measurable_integrand_relaxed (relax ha)
+
+theorem quotient_estimate_relaxed (h : ParameterBox lam σ B) (ha : Relaxed B n a)
     (hc : |c-constant| ≤ rho (width B n)) :
     Integrable (integrand B n c a) ∧
     |constant * (∫ z, integrand B n c a z) -
       constant * (∫ z, posteriorTerm (encode (radius B n) a) z)| ≤ tau B n^55 := by
-  apply computed_quotient h ha hc _ (measurable_integrand ha)
+  apply computed_quotient_relaxed h ha hc _ (measurable_integrand_relaxed ha)
   · intro z hz
     exact ite_eq_right (not_le.mpr hz)
   intro z hz
@@ -113,5 +98,12 @@ theorem quotient_estimate (h : ParameterBox lam σ B) (ha : Admissible B n a)
     linarith [Nat.cast_nonneg (α := ℝ) (height B n)]
   obtain ⟨h₁,h₂⟩ := cell_location hp (show 0 < scoreRadius B n + radius B n by linarith) hz
   exact ⟨_,h₁,h₂,ite_eq_left hz⟩
+
+theorem quotient_estimate (h : ParameterBox lam σ B) (ha : Admissible B n a)
+    (hc : |c-constant| ≤ rho (width B n)) :
+    Integrable (integrand B n c a) ∧
+    |constant * (∫ z, integrand B n c a z) -
+      constant * (∫ z, posteriorTerm (encode (radius B n) a) z)| ≤ tau B n^55 :=
+  quotient_estimate_relaxed h (relax ha) hc
 
 end Witsenhausen.Score
