@@ -2,8 +2,8 @@ module
 public import SolvedProblems.WitsenhausenExactEncoder
 
 /-! Certified rational controllers. Existence of a complete nonempty list
-is proved by finiteness. Supplying the list to searchQ is the remaining
-enumeration problem. -/
+is proved by finiteness. The executable list supplied to searchQ is constructed
+in WitsenhausenSolve. -/
 @[expose] public section
 namespace Witsenhausen.Score.Exact
 open MeasureTheory Set

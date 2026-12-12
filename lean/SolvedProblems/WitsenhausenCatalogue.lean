@@ -5,7 +5,7 @@ public import SolvedProblems.WitsenhausenPaths
 /-! The list of all admissible thresholds. The convergence argument works
 with any ordering (and with repetitions), so it applies in particular to
 a complete list in description order. The construction by finiteness below
-is noncomputable. It makes no claim about the cost of the sign tests. -/
+is noncomputable. WitsenhausenDecisions provides an executable listing. -/
 @[expose] public section
 noncomputable section
 namespace Witsenhausen.Grid

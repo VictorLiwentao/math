@@ -67,6 +67,19 @@ import Lean.Util.CollectAxioms
 #print axioms Witsenhausen.Score.Exact.encoderQ_error
 #print axioms Witsenhausen.Score.Exact.decoderQ_eq
 #print axioms Witsenhausen.Score.Exact.rational_output
+#print axioms Witsenhausen.Score.Exact.nonnegQ_iff
+#print axioms Witsenhausen.Score.Exact.Pieces.monoQ_iff
+#print axioms Witsenhausen.Score.Exact.Pieces.validQ_iff
+#print axioms Witsenhausen.Score.Exact.Pieces.closeQ_iff
+#print axioms Witsenhausen.Score.Exact.retained_complete
+#print axioms Witsenhausen.Score.Exact.retained_nonempty
+#print axioms Witsenhausen.Score.Exact.solve_correct
+#print axioms Witsenhausen.Score.Exact.optimize_correct
+#print axioms Witsenhausen.Score.Exact.listsQ_eq
+#print axioms Witsenhausen.Score.Exact.selectedQ_converges
+#print axioms Witsenhausen.Score.Exact.passes_sound
+#print axioms Witsenhausen.Score.Exact.stopQ_correct
+#print axioms Witsenhausen.executable_value_selection
 #print axioms Witsenhausen.value_selection
 #print axioms Witsenhausen.positive_parameters
 #print axioms Witsenhausen.strict_optimal
@@ -108,6 +121,30 @@ open Witsenhausen.Score.Exact in
 #guard normalizer 24 == 13386281/33554432
 open Witsenhausen.Score.Exact in
 #guard cellQ 2 0 [1] [1] 0 == boundary 2 0 1 - boundary 2 0 0
+
+-- Repeated irrational roots, an interior negative well, zero endpoint
+-- derivatives, trailing zeros, a singleton and the empty interval.
+section
+open Witsenhausen.Score.Exact
+#guard nonnegQ [4,0,-4,0,1] (-2) 2
+#guard !nonnegQ [3,0,-4,0,1] (-2) 2
+#guard !nonnegQ [0,0,-1,2,-1] 0 1
+#guard nonnegQ [0,0,0,0,1,0,0] (-1) 1
+#guard nonnegQ [0,1] 0 0
+#guard nonnegQ [-1] 1 0
+#guard !nonnegQ [-1] 0 1
+#guard nonnegQ [] (-1) 1
+#guard Pieces.monoQ (.branch 0 (.leaf [0,1]) (.leaf [1,1])) (-1) 1
+#guard !Pieces.monoQ (.branch 0 (.leaf [1,1]) (.leaf [0,1])) (-1) 1
+#guard !Pieces.monoQ (.leaf [0,-1,0,1]) (-1) 1
+#guard Pieces.safeLeaf 2 0 [0,1] (-10000) 10000
+#guard !Pieces.safeLeaf 2 0 [] (-10000) 10000
+#guard !Pieces.closeQ (.branch 0 (.leaf []) (.leaf [1])) (.leaf []) (-1) 0 (1/2)
+#guard Pieces.closeQ (.branch 0 (.leaf [1]) (.leaf [])) (.leaf []) 0 1 0
+#guard Pieces.closeQ (.branch 0 (.leaf []) (.leaf [1])) (.leaf []) (-1) 1 1
+#guard boxQ (1/5) 2 == 5
+#guard levelQ 16 == 3 && levelQ 17 == 4
+end
 
 -- Include generated declarations and private proofs in all the proof modules.
 open Lean in

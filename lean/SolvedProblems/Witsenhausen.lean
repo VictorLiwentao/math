@@ -1,7 +1,7 @@
 module
 public import SolvedProblems.WitsenhausenStopping
 public import SolvedProblems.WitsenhausenCatalogue
-public import SolvedProblems.WitsenhausenExact
+public import SolvedProblems.WitsenhausenSelect
 public import SolvedProblems.WitsenhausenBits
 
 /-! # ProofAtlas 380 — the scalar Gaussian control problem
@@ -14,9 +14,10 @@ the precision bound independently of scoring. Score.scores_accurate proves
 the rational score inequality. Theorem value_selection proves the
 mathematical value, selection, path and stopping results with those scores.
 Grid.description_bits bounds storage. Score.certified_output supplies a
-rational interval and finite controllers. Score.Exact.rational_output proves
-correctness of executable scoring and minimization on a complete retained
-list. Generation of such lists, sign tests and time bounds are still open.
+rational interval and finite controllers. Score.Exact.optimize_correct
+proves the complete exhaustive rational algorithm. executable_value_selection
+instantiates selection with executable lists and comparisons. The running-time
+claims and the faster quantifier-elimination algorithm remain open.
 Index n here denotes level n + 1 in the paper.
 -/
 @[expose] public section
@@ -200,5 +201,19 @@ theorem positive_parameters (hlam : 0 < lam) (hσ : 0 < σ) :
   obtain ⟨d⟩ := catalogue_exists N
   obtain ⟨r,hr,hr'⟩ := inputs_exist lam σ N
   exact ⟨N,box,r,d,hr,hr',value_selection box r d⟩
+
+/-- The enumeration, rational scoring, edge decisions, selected finite
+thresholds and stopping rule together. The supplied rational approximations
+need only satisfy the input accuracy bounds. -/
+theorem executable_value_selection {B : ℕ} (box : ParameterBox lam σ B) (r : Inputs lam σ B) :
+    ValueSelection box r (Exact.catalogueQ box) ∧
+    Exact.listsQ box r = (Exact.catalogueQ box).lists box (scores box r (Exact.catalogueQ box)) ∧
+    (∃ b, Converges lam σ B (fun n => (Exact.selectedQ B (Exact.listsQ box r) n).read) b) ∧
+    (∀ (u : UniqueEncoder lam σ) (K ε : ℚ) (he : 0 < ε), ∀ f g, Measurable f → Measurable g →
+      cost lam σ f g = value lam σ → ∀ b : ℝ → ℝ,
+      (∀ t, normal {s | f s ≤ t} = normal (Iic (b t))) →
+      ∀ t ∈ Icc (-(K:ℝ)) K, dist ((Exact.stopQ box r u K ε he).read t) (b t) < ε) :=
+  ⟨value_selection box r _,Exact.listsQ_eq box r,Exact.selectedQ_converges box r,
+    fun u K ε he _ _ hf hg ho _ hb => Exact.stopQ_correct box r K ε he u hf hg ho hb⟩
 
 end Witsenhausen
