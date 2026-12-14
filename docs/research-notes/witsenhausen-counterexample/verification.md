@@ -1,24 +1,19 @@
-# Reading and checking the inverse threshold construction
+# Verification of the two-controller problem
 
-[Paper](witsenhausen.pdf) · [Source](witsenhausen.tex) · [Witsenhausen (1968)](https://doi.org/10.1137/0306011) · [Scalar problem statement](https://people.seas.harvard.edu/~ho/DEDS/OO/Lecture4/Slide01.html)
+[Revised paper](witsenhausen.pdf) · [Lean project](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Paper-to-Lean guide](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/paper/verification.md)
 
-The first controller observes the Gaussian state. The second observes the altered state plus independent standard Gaussian noise. The loss coefficient λ is the actual multiplier of the squared first action, so a source using k² requires λ = k². The second control has a minus sign when the dynamics add the second action.
+The paper here mirrors the December 13 version in the standalone project. The [original manuscript](https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) and [original notes](https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/verification.md) preserve the earlier running-time proposal.
 
-## What a formal proof would need to establish
+## What is verified
 
-| Reference | Mathematical obligation |
-|---|---|
-| Theorem 1.1 | Define the value by optimization over admissible Borel policies. Establish the value error estimate and global optimality of the specified limit for all positive parameters. |
-| Lemmas 2.1–2.2 | Identify the generalized inverse using the convex minorant. Count skipped intervals through negative curvature and a zero bound for the second derivative. |
-| Proposition 3.1 | Cover every optimum by admissible finite words. This is needed for a lower bound on the value. |
-| Lemma 4.1 | Bound the cost approximation uniformly, including small denominators and the discarded observation tail. |
-| Section 5 and Proposition 5.1 | Construct the selected finite paths without using an optimal policy as input. Prove convergence without uniqueness. The stopping test in Section 5.3 has an additional uniqueness hypothesis. |
-| Theorem 6.1 | Treat the bit-complexity statement separately. It requires certified polynomial scoring, the quantified decision procedure, and the rounding argument. |
+The Lean theorem [positive_parameters](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/SolvedProblems/Witsenhausen.lean#L195-L202) provides the parameter box, approximations and catalogue. The [convergence predicate](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/SolvedProblems/WitsenhausenPaths.lean#L18-L26) includes equality to the infimum over all Borel policies. The [two-action proof](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) verifies the Gaussian change of variables and attainment of the original objective. The policy stopping guarantee assumes uniqueness. The value bounds and selection do not.
 
-The optimal policy is represented by a limit. Near-optimal cost alone does not bound the distance to a particular optimal policy at ties. A proof of existence alone would leave the selection claim unresolved.
+The executable search scores a supplied complete list. List generation and sign tests for the edges are outside the executable development. The formal size estimate concerns threshold descriptions.
 
-## Numerical examples
+## Local checks
 
-[check.py](checks/check.py) compares inverse threshold integrals with direct calculations for clipped linear, two-point and mixed policies. It also integrates a reduced rational approximation exactly on a short interval and compares it with direct quadrature. The final example illustrates a branch that survives 24 levels and then disappears. See [check.txt](checks/check.txt).
+Run **python3 verify.py** with mpmath 1.3.0. Compare with [the saved output](checks/check.txt). These finite examples illustrate the identities. To reproduce the proof and rebuild the PDF, follow the [pinned instructions](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/paper/verification.md#reproduction).
 
-These examples do not compute the global minimum, run real quantifier elimination, or establish Theorem 1.1. For earlier approximation results see [Saldi, Yüksel and Linder, Theorem 12](https://arxiv.org/abs/1511.04657) and [Zhu, Proposition 4.1](https://arxiv.org/abs/2609.18992v2).
+## Benchmark
+
+Zixuan He’s [December 4](https://doi.org/10.5281/zenodo.24803503) and [December 10](https://doi.org/10.5281/zenodo.25040082) preprints give certified value bounds and a specified attaining pair for the benchmark $\sigma=5$, $\lambda=1/25$. Here the finite path rule selects a convergent sequence for every positive parameter pair. All optimal pairs occur as path limits, up to null sets.

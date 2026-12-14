@@ -21,6 +21,14 @@ Theorem 1 proposes a finite set of masks for every reduced word. Section 2 uses 
 7. Evaluation at simple roots equal to one alone does not implement reduction at the origin. Quotienting by the span of the lower columns is essential. The homogeneous coefficients in the current degree are constants, which is why the quotient works. An open set of choices of the colors preserves all the selected minors at once.
 8. The packet criterion uses a single common table per candidate column list and a different separating assignment for each column. The field norm supplies a positive integer on the diagonal. The bound is intentionally very large. This is a finite definition, not a practical way to run the checks.
 
+## Why the exponent can be removed
+
+Adam Henriksson’s [trace-pairing draft](https://doi.org/10.5281/zenodo.24963200) and [colouring rule](https://doi.org/10.5281/zenodo.24988323) appeared on December 8, before our December 11 manuscript. Both give earlier proposals for the general mask question. The second draft, Proposition 3 and equations (12)–(13), uses a power of the matrix to suppress nilpotent actions. Corollary 6 compares the characteristic-zero tests. The endomorphism is invertible on its own image for a generic choice of parameters. Indeed its restriction in graph coordinates factors as $D(I+N)$ with $D$ invertible and $N^2=0$. Passing to the reduced stalk preserves this splitting. The same argument gives equality of every augmented prefix rank, which is stronger than equality of the final polynomial.
+
+In the characteristic-zero comparison, a single application of the generic endomorphism gives the same ranks as the powered test. The two rules select the same masks **when the ordering is the same**. Grouping positions by generator can change which masks are selected.
+
+[The power comparison](checks/powers.py) uses the commutator solver of the existing checker. It bounds each generic powered rank above by the generic unpowered rank, and below by a powered rank after an exact integer substitution. Matching bounds are certificates for the examples. The numerical value of a failed substitution would be inconclusive. There is no probabilistic inference. The code compares both orders separately, then compares the selected sets across orders.
+
 ## Reproduce the checks
 
 Run these commands from the folder containing the paper. The first check needs only Python 3. The remaining tests use SymPy. The recorded runs used Python 3.12.14 and SymPy 1.14.0 with assertions enabled.
@@ -30,6 +38,7 @@ python checks/certificate.py
 python checks/check.py --long --golden
 python checks/check.py --s4
 python checks/check.py --multiple
+python checks/powers.py
 ```
 
 | File | Coverage | Result |
@@ -37,6 +46,7 @@ python checks/check.py --multiple
 | [certificate.txt](checks/certificate.txt) | Type A3, word 12321, endpoint identity | First graph of rank 2,220 on 2,222 columns. Selected masks 00000 and 10001 |
 | [check.txt](checks/check.txt) | 16 words including the empty word, three infinite systems and two words in I₂(5) | 201 word–endpoint pairs, 359 masks, 217 selected |
 | [s4.txt](checks/s4.txt) | Every reduced word in S₄ | 66 words, 959 word–endpoint pairs, 1,871 masks, 987 selected |
+| [powers.txt](checks/powers.txt) | All 66 reduced words in S₄ plus four words in infinite systems | 7,520 prefix comparisons in 1,697 blocks, including 244 nonzero blocks with several masks. Eight blocks changed their selected sets across orders. |
 | [multiple.txt](checks/multiple.txt) | Six examples with coefficients greater than one | 210 word–endpoint pairs, 320 masks, 288 selected |
 
 The runs overlap. Counts in separate rows should not be added as counts of distinct problems.
@@ -51,7 +61,7 @@ To rebuild the paper, run `pdflatex -halt-on-error masks.tex` twice. For a byte-
 
 - [Scott and Sprowl](https://arxiv.org/abs/1309.7265) compute an individual basis element by eliminating terms. Their algorithm already avoids precomputing other Kazhdan–Lusztig basis elements. Nonrecursive computation by itself would not be new.
 - [Libedinsky and Williamson](https://arxiv.org/abs/2004.00045) construct canonical light leaves and ask for a specific projected subset in Problem 1.2. The basis and projection used here differ. [Agrawal and Sotirov](https://arxiv.org/abs/2107.08522) discuss Deodhar's approach, algorithms and special factorizations. [Franco](https://arxiv.org/abs/2308.01585) gives a recursive extraction.
-- Earlier fibre bases and the broader geometric setting are covered by [Härterich](https://arxiv.org/abs/math/0412337) and [Braden and Proudfoot](https://arxiv.org/abs/2510.09488). The proof uses established Soergel theory. The proposed contribution is the combination of a down-set monomial basis, a generic complement, and a choice of masks by finite matching or partition conditions.
+- Earlier fibre bases and the broader geometric setting are covered by [Härterich](https://arxiv.org/abs/math/0412337) and [Braden and Proudfoot](https://arxiv.org/abs/2510.09488). The proof uses established Soergel theory. The comparison above identifies the shared monomials and the effect of using the generic complement directly.
 - The [OpenAI combinatorial invariance paper](https://github.com/openai/math/blob/main/preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/paper.pdf) addresses equality under interval isomorphisms. [Sandvik](https://arxiv.org/abs/2610.05299) computes double-leaf coefficients. [Burrull, Li and Zeng](https://arxiv.org/abs/2610.32832) treat a family of permutations. These have different targets.
 
-The literature search covered arXiv titles and abstracts and Crossref titles on masks, subexpressions, counting formulas, Soergel projectors and moment graphs. We found no identical general selection rule in the sources checked. The search does not establish priority.
+The December 8 preprints supersede the original priority assessment. This paper makes no claim to the first nonrecursive mask rule or to a different selection when the mask orders agree.

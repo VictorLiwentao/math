@@ -1,3 +1,5 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
@@ -31,11 +33,11 @@
 \raggedbottom
 \title{Selecting subexpressions for Kazhdan--Lusztig\\polynomials by colored matchings}
 \author{Wentao Li \qquad ChatGPT (OpenAI)}
-\date{Research draft \enspace$\cdot$\enspace December 11, 2026}
+\date{Original draft December 11, 2026 \enspace$\cdot$\enspace Revised December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a fixed reduced word, we give a finite, nonrecursive selection rule on its binary subexpressions. The selected masks, weighted by the number of down steps, have generating function $P_{u,v}(q)$. The rule uses two bipartite graphs. In the first, matchings encode a family of degree-zero endomorphisms of a Bott--Samelson bimodule that kill its lowest degree. In the second, the last columns of a lexicographically first basis select the masks. The key observation is that the image of a generic such endomorphism is a complement to the top indecomposable summand. The selected monomials give bases of the reduced stalks after projection to that summand. The selection test uses cancellations among matchings, though the final generating function counts each selected mask once.
+For a fixed reduced word, we give a finite, nonrecursive selection rule on its binary subexpressions. The selected masks, weighted by the number of down steps, have generating function $P_{u,v}(q)$. The rule uses two bipartite graphs. In the first, matchings encode a family of degree-zero endomorphisms of a Bott--Samelson bimodule that kill its lowest degree. In the second, the last columns of a lexicographically first basis select the masks. The key observation is that the image of a generic such endomorphism is a complement to the top indecomposable summand. The selected monomials give bases of the reduced stalks after projection to that summand. For the same mask order, we prove that a single application of this endomorphism gives the prefix ranks in Henriksson's powered construction. The selection test uses cancellations among matchings, though the final generating function counts each selected mask once.
 \end{abstract}
 
 \section{Which masks should count?}
@@ -63,6 +65,8 @@ Brenti~\cite[Problem 1.10]{B} asks for an explicitly constructed set and statist
 There is a substantive qualification to this proposed interpretation. The matching tests compare cardinalities of two families and implement linear independence. Membership is a global test that encodes cancellation. We do not claim a local, cancellation-free rule or a polynomial-time test. Section~\ref{sec:packet} gives an equivalent rule by partitions of finite multisets. The proof relies on Elias and Williamson's character theorem~\cite{EW}.
 
 \paragraph{Relation to other approaches.}
+Henriksson's December 8 drafts~\cite{Hen1,Hen2} precede our December 11 manuscript and already propose nonrecursive mask rules for arbitrary Coxeter systems. The first uses a trace pairing. The second uses down-step monomials and powers of an endomorphism. Section~\ref{sec:powers} shows why the power can be omitted in the characteristic-zero rank comparison. Our matching graphs give a different implementation of the rank tests. We claim no priority for the general mask formula.
+
 The statistic is Deodhar's. Nonrecursive computation of individual basis elements was already possible~\cite{SS}. For an account of how computation differs from selecting masks, see Agrawal and Sotirov~\cite[Introduction]{AS}. Franco~\cite{F} gives a recursive extraction in the geometric setting. H\"arterich~\cite{H} studies bases on Bott--Samelson fibres in Weyl types. Libedinsky and Williamson~\cite[Problem 1.2]{LW} ask for a basis drawn from particular canonical light leaves under their preferred projection. We use squarefree monomials and a generic projection. No identification with their preferred basis is asserted. The recent combinatorial invariance result~\cite{O} addresses dependence of $P_{u,v}$ on the abstract Bruhat interval. Here the input includes a word and the Coxeter labels.
 
 \paragraph{Proof strategy.}
@@ -270,6 +274,71 @@ In an ordered list of vectors, the lexicographically first basis uses a basis of
 Changing the square of the first graph only changes the basis of $\JJ_0$, hence it substitutes an invertible linear change of color variables. All vanishing tests on the second graph are preserved. Finally, for each $u,d$ fix a nonzero maximal minor certifying the selected list. Their product with the determinant used in Proposition~\ref{prop:split} is a nonzero polynomial, since only finitely many blocks occur. Specialize the colors at any real point where this product does not vanish. All earlier identically zero minors remain zero, so the same real projection works simultaneously in every block.
 \end{proof}
 
+\subsection{Comparison with the powered rule}\label{sec:powers}
+
+Henriksson's colouring construction~\cite[Proposition 3 and (12)--(13)]{Hen2}
+takes a power to remove possible nilpotent contributions. Here we compare
+the characteristic-zero ranks directly. We use the same generator set and
+the same order of masks on both sides of the comparison.
+
+\begin{corollary}[One application suffices]\label{cor:powers}
+Fix a nonempty block $V=V_{u,d}(B)$ with $b=\dim V$ and an ordered basis of
+down-step monomials. Write $E_i$ for the span of its first $i$ vectors,
+including $E_0=0$, and $A(T)$ for the action on $V$ of $T\in\JJ_0$.
+For every $0\le i\le b$ and every integer $j\ge1$,
+\[
+ \max_{T\in\JJ_0}\dim\big(\im A(T)^j+E_i\big)
+ =
+ \max_{T\in\JJ_0}\dim\big(\im A(T)+E_i\big).
+\]
+One choice of $T$ works simultaneously for all powers, blocks and prefixes
+of the given word. In particular the two tests with $j=b$ and $j=1$
+select exactly the same masks in a common order.
+\end{corollary}
+
+\begin{proof}
+Use a generic $T$ as in Proposition~\ref{prop:split}. In its block notation
+the isomorphism $C\to\im T$ is $z\mapsto(b_0D^{-1}z,z)$, where $b_0$
+denotes the upper right block called $b$ there. In these coordinates the
+restriction of $T$ to its image is
+\[
+ D+cb_0D^{-1}=D(1+N),\qquad
+ N=D^{-1}cb_0D^{-1}.
+\]
+The middle factor $b_0D^{-2}c$ in $N^2$ is a degree-zero endomorphism
+of $U$ killing its bottom line, hence zero. Thus $1-N$ inverts $1+N$.
+This proves that $T$ acts invertibly on its image, a stronger statement
+than the dimension of that image alone. The image is split, so passing to
+the reduced stalk and then the chosen degree preserves this description.
+Consequently $\im A(T)^j=\im A(T)$ for every $j\ge1$.
+
+For each prefix, the maximum rank of the augmented matrix is attained
+generically, since it is detected by a nonzero minor. Choose a real
+specialization satisfying Proposition~\ref{prop:split} and preserving one
+such minor for each \emph{unpowered} maximum. There are only finitely many.
+The image identity gives these same ranks at every power. No other choice
+can do better, since $\im A(T)^j\subseteq\im A(T)$ for every $T$.
+
+To identify the matrices, $X_I$ in~\cite[(2)]{Hen2} is our evaluation
+column of $z_I$. The equations in~\cite[(4)]{Hen2} are the slot
+commutators with the unit killed. They give the same space $\JJ_0$.
+The matrix in~\cite[(5)]{Hen2} is $\det(G)A(T)$, where $G$ is the
+invertible evaluation matrix of Lemma~\ref{lem:basis} in the chosen order.
+Indeed, after reducing coefficients at zero in the squarefree basis,
+one changes to stalk coordinates by $G^{-1}$ and takes the rows of degree
+$d$. Terms of smaller degree vanish in this quotient, by the filtration
+argument above. The adjugate contributes the scalar $\det(G)$, irrelevant
+to image spaces. Both tests keep exactly the indices where the augmented
+rank increases.
+\end{proof}
+
+We checked the comparison in characteristic zero for all 66 reduced words in $S_4$ and four additional words. For each prefix, the rank of the powered matrix at an integer substitution bounds its generic rank from below, while the generic unpowered rank bounds it from above. The two bounds agreed in all 7,520 tests across the two orders. The orders themselves gave different sets in eight of 1,697 blocks.
+
+Our default order reads the word from left to right. The order
+in~\cite[Section 2]{Hen2} groups positions by generator and then by
+occurrence. The comparison is for aligned orders. It does not identify the
+two default lists in general, or assert invertibility for every specialization.
+
 \section{An example and computational checks}
 
 In type $A_3$ use $s_i=(i,i+1)$, $\bs=12321$ and $u=e$. The rows in lexicographic order and their down sets are
@@ -338,6 +407,7 @@ Finally multiply this entire row by the product of all conjugates of $\delta$ ot
 \paragraph{Limitations.}
 Even the $12321$ example in type $A_3$ has 2,222 slots. This formula does not aim at fast computation. The remaining conceptual question is whether one can select comparably natural bases using local conditions on a mask alone. We do not infer an independent proof of positivity from the final sum, since the argument uses the character theorem.
 
+\clearpage
 \begin{thebibliography}{12}\small\raggedright\setlength{\itemsep}{2pt}
 \bibitem{AS} R. Agrawal and V. Sotirov, \emph{A generalization of Deodhar's setting for questions in Kazhdan--Lusztig theory}, \href{https://arxiv.org/abs/2107.08522}{arXiv:2107.08522}, 2021.
 \bibitem{B} F. Brenti, \emph{Some open problems on Coxeter groups and unimodality}, \href{https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf}{Open Problems in Algebraic Combinatorics}, Proc. Sympos. Pure Math. \textbf{110} (2024), 23--37. \href{https://doi.org/10.1090/pspum/110/02019}{Problem 1.10}, pp.~5--6 of the linked manuscript.
@@ -345,6 +415,8 @@ Even the $12321$ example in type $A_3$ has 2,222 slots. This formula does not ai
 \bibitem{EW} B. Elias and G. Williamson, \emph{The Hodge theory of Soergel bimodules}, Ann. of Math. (2) \textbf{180} (2014), 1089--1136. \href{https://arxiv.org/abs/1212.0791}{arXiv:1212.0791}.
 \bibitem{F} D. Franco, \emph{A footnote to a paper of Deodhar}, \href{https://arxiv.org/abs/2308.01585}{arXiv:2308.01585}, 2023.
 \bibitem{H} M. H\"arterich, \emph{The $T$-equivariant cohomology of Bott--Samelson varieties}, \href{https://arxiv.org/abs/math/0412337}{arXiv:math/0412337}, 2004.
+\bibitem{Hen1} A. Henriksson, \emph{A nonrecursive mask rule for Kazhdan--Lusztig polynomials}, preprint, December 8, 2026. \href{https://doi.org/10.5281/zenodo.24963200}{doi:10.5281/zenodo.24963200}.
+\bibitem{Hen2} A. Henriksson, \emph{A finite colouring rule for Kazhdan--Lusztig polynomials}, preprint, December 8, 2026. \href{https://doi.org/10.5281/zenodo.24988323}{doi:10.5281/zenodo.24988323}.
 \bibitem{LW} N. Libedinsky and G. Williamson, \emph{Kazhdan--Lusztig polynomials and subexpressions}, J. Algebra \textbf{568} (2021), 181--192. \href{https://arxiv.org/abs/2004.00045}{arXiv:2004.00045}.
 \bibitem{O} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/paper.pdf}{\emph{Combinatorial invariance of Kazhdan--Lusztig polynomials}}, preprint, September 24, 2026.
 \bibitem{SS} L. L. Scott and T. Sprowl, \emph{Computing individual Kazhdan--Lusztig basis elements}, J. Symbolic Comput. \textbf{73} (2016), 244--249. \href{https://arxiv.org/abs/1309.7265}{arXiv:1309.7265}.

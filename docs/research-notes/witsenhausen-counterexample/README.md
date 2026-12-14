@@ -1,8 +1,8 @@
 # Inverse thresholds for Witsenhausen’s counterexample
 
-**Wentao Li and ChatGPT (OpenAI)** · Research draft · December 11, 2026
+**Wentao Li and ChatGPT (OpenAI)** · December 11, 2026 · Revised December 13, 2026
 
-[Paper (PDF)](witsenhausen.pdf) · [LaTeX source](witsenhausen.tex) · [Verification notes](verification.md) · [Original paper](https://doi.org/10.1137/0306011)
+[Paper (PDF)](witsenhausen.pdf) · [LaTeX source](witsenhausen.tex) · [Verification notes](verification.md) · [Lean proof](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Original problem](https://doi.org/10.1137/0306011)
 
 The first controller sees a Gaussian state and pays to move it. The second sees the new state through Gaussian noise and tries to cancel it. How should the first controller balance the cost of moving the state against the benefit of making it easier to infer?
 
@@ -16,11 +16,13 @@ The draft uses this observation to approximate controllers without having to loc
 
 | Question | Argument |
 | --- | --- |
-| How accurately can we bound the minimum cost? | [Theorem 1.1](witsenhausen.pdf#page=2) gives a sequence of rational approximations with an explicit error bound. |
-| Which policies attain the minimum? | [Section 5](witsenhausen.pdf#page=8) selects a convergent sequence of policies and describes the optimal pairs as limits of infinite paths. |
-| How much computation does a prescribed cost tolerance require? | [Theorem 6.1](witsenhausen.pdf#page=10) gives a bit-complexity bound and finite descriptions of both controllers for rational parameters in a fixed positive box. |
+| What determines the minimum? | Theorem 1.1 gives two-sided rational error bounds for every positive parameter pair. |
+| Which controllers attain it? | Section 5 selects a limit even at ties and describes all optima via infinite paths. |
+| How is the original model checked? | [Controls.lean](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) proves equality of the two infima and optimality in the original state and action variables. |
 
-**Scope.** A certified cost error does not bound the distance to a particular controller when several optima tie. The draft gives a limiting selection rule. The stopping test for policy accuracy in Section 5.3 assumes uniqueness. The general argument is written in the paper and has not been verified in Lean.
+**Scope.** The stopping test for a particular policy assumes uniqueness. The Lean result includes a threshold storage bound. The separate running-time proposal in the [December 11 draft](https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) is outside the revised theorem.
+
+Zixuan He’s [December 4](https://doi.org/10.5281/zenodo.24803503) and [December 10](https://doi.org/10.5281/zenodo.25040082) preprints give certified value bounds and a specified attaining pair for the benchmark $\sigma=5$, $\lambda=1/25$. Here the finite path rule selects a convergent sequence for every positive parameter pair. All optimal pairs occur as path limits, up to null sets.
 
 ## Reproduce the examples
 
@@ -34,6 +36,6 @@ The [checker](checks/check.py) compares moment, posterior and cost calculations,
 
 ## Citation
 
-Wentao Li and ChatGPT (OpenAI), [*Inverse thresholds for Witsenhausen’s counterexample*](witsenhausen.pdf), research draft, December 11, 2026. [BibTeX](citation.bib)
+Wentao Li and ChatGPT (OpenAI), [*Inverse thresholds for Witsenhausen’s counterexample*](witsenhausen.pdf), December 11, 2026, revised December 13, 2026. [BibTeX](citation.bib)
 
 [More manuscripts](../../manuscripts.md#expositions-and-research-notes)

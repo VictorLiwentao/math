@@ -1,6 +1,6 @@
 # A combinatorial interpretation of Kazhdan–Lusztig polynomials
 
-**Wentao Li and ChatGPT (OpenAI)** · Research draft · December 11, 2026
+**Wentao Li and ChatGPT (OpenAI)** · December 11, 2026 · Revised December 13, 2026
 
 [Paper (PDF)](masks.pdf) · [LaTeX source](masks.tex) · [Verification notes](verification.md) · [Original question](https://www.samuelfhopkins.com/OPAC/files/proceedings/brenti.pdf#page=5)
 
@@ -27,9 +27,15 @@ $$
 P_{u,v}(q)=\sum_{a\in\mathcal M_{\mathbf{s}}(u)}q^{d(a)}.
 $$
 
-[Section 2](masks.pdf#page=2) defines the rule using two graphs. The first encodes maps that kill the lowest degree of a Bott–Samelson bimodule. The second selects masks whose monomials give a basis after projection. [Proposition 5](masks.pdf#page=6) explains why one projection works for every endpoint and degree. [Section 7](masks.pdf#page=9) gives an equivalent formulation using partitions of multisets.
+[Section 2](masks.pdf#page=2) defines the rule using two graphs. The first encodes maps that kill the lowest degree of a Bott–Samelson bimodule. The second selects masks whose monomials give a basis after projection. [Proposition 5](masks.pdf#page=7) explains why one projection works for every endpoint and degree. [Section 7](masks.pdf#page=10) gives an equivalent formulation using partitions of multisets.
 
 **Scope.** This is a candidate solution to [Brenti’s Problem 1.10](https://doi.org/10.1090/pspum/110/02019). Each selected mask contributes positively, but deciding membership involves cancellation among matchings. The interpretation of this global test as a combinatorial rule is a question for review. The general argument is written in the paper. The Python checks cover finite examples.
+
+## Comparison with Henriksson’s rules
+
+Adam Henriksson’s [trace-pairing draft](https://doi.org/10.5281/zenodo.24963200) and [colouring rule](https://doi.org/10.5281/zenodo.24988323) appeared on December 8, before our December 11 manuscript. Both give earlier proposals for the general mask question.
+
+[Corollary 6](masks.pdf#page=8) compares the constructions. In the characteristic-zero comparison, a single application of the generic endomorphism gives the same ranks as the powered test. The two rules select the same masks **when the ordering is the same**. Grouping positions by generator can change which masks are selected. [Exact checks](checks/powers.py) · [Results](checks/powers.txt)
 
 ## Reproduce the example
 
@@ -43,6 +49,6 @@ It reconstructs the two graphs and checks the [certificate](checks/certificate.t
 
 ## Citation
 
-Wentao Li and ChatGPT (OpenAI), [*Selecting subexpressions for Kazhdan–Lusztig polynomials by colored matchings*](masks.pdf), research draft, December 11, 2026. [BibTeX](citation.bib)
+Wentao Li and ChatGPT (OpenAI), [*Selecting subexpressions for Kazhdan–Lusztig polynomials by colored matchings*](masks.pdf), December 11, 2026, revised December 13, 2026. [BibTeX](citation.bib)
 
 [More manuscripts](../../manuscripts.md#expositions-and-research-notes)
