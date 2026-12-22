@@ -17,7 +17,7 @@ The draft proposes a necessary and sufficient condition for the planar problem. 
 | Can one prescribe measurements along infinitely many directions? | [Section 7](fpp-shapes.pdf#page=12) constructs intervals along a sequence of directions and solves for all the measurements simultaneously. |
 | Can finite observations tell whether the shape requires infinitely many edge times? | [Corollary 8.1](fpp-shapes.pdf#page=14) gives two shapes that agree on any preassigned finite list of directions but differ in whether a finite law can realize them. |
 
-The characterization uses infinitely many tests. It leaves open the separate question of whether a square occurs. The general proofs are written arguments. The Python checks cover finite calculations, and this version has no Lean formalization.
+The characterization uses infinitely many tests. It leaves open the separate question of whether a square occurs. The Python checks cover finite calculations. See the [main theorem in Lean](https://github.com/VictorLiwentao/first-passage-shapes/blob/main/ProofAtlas/FPP/Occurrence.lean#L37) and the [paper-to-Lean guide](https://github.com/VictorLiwentao/first-passage-shapes/blob/main/docs/326.md) for the full radial criterion.
 
 ## Reproduce the checks
 

@@ -10,7 +10,9 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 **Witsenhausen’s counterexample.** How much should one controller pay to help another infer a noisy signal? Inverse thresholds determine the minimum and select optimal policies for all positive parameters. [Lean proof](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Original control formulation](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean) · [Research note](docs/research-notes/witsenhausen-counterexample/) · [Paper](docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) · [Checks](docs/research-notes/witsenhausen-counterexample/verification.md)
 
-**Planar first-passage percolation.** Which shapes can arise from independent, identically distributed edge times on the square lattice? This draft proposes a test using the radii of the shape and shows how many radii can vary independently. [Standalone repository](https://github.com/VictorLiwentao/first-passage-shapes) · [Research note](docs/research-notes/first-passage-shapes/) · [Paper](docs/research-notes/first-passage-shapes/fpp-shapes.pdf) · [Checks](docs/research-notes/first-passage-shapes/verification.md)
+**Planar first-passage percolation.** Which shapes can arise from independent, identically distributed edge times on the square lattice? This draft proposes a test using the radii of the shape and shows how many radii can vary independently. [Paper and Lean proof](https://github.com/VictorLiwentao/first-passage-shapes) · [Research note](docs/research-notes/first-passage-shapes/) · [Paper](docs/research-notes/first-passage-shapes/fpp-shapes.pdf) · [Checks](docs/research-notes/first-passage-shapes/verification.md)
+
+**More standalone Lean projects.** [Nirenberg problem](https://github.com/VictorLiwentao/nirenberg-sphere) · [Sharp Lieb–Oxford constant](https://github.com/VictorLiwentao/lieb-oxford-constant)
 
 ### Union-closed families and first-order models
 
