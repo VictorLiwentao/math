@@ -2,7 +2,7 @@
 
 **Wentao Li and ChatGPT (OpenAI)** · Research draft · Version 2 · December 11, 2026
 
-[Read the paper (18 pages)](fpp-shapes.pdf) · [LaTeX](fpp-shapes.tex) · [Proof and verification notes](verification.md) · [BibTeX](citation.bib) · [Standalone repository](https://github.com/VictorLiwentao/first-passage-shapes)
+[Read the paper (18 pages)](fpp-shapes.pdf) · [LaTeX](fpp-shapes.tex) · [Proof and verification notes](verification.md) · [BibTeX](citation.bib) · [Standalone repository](https://github.com/VictorLiwentao/fpp-limit-shapes)
 
 Give every edge of the square lattice an independent travel time drawn from the same distribution. As the reachable region grows, its rescaled boundary approaches a deterministic shape. [Auffinger, Damron and Hanson, question (2.12)](https://arxiv.org/pdf/1511.03262v2#page=21) ask which shapes can occur.
 
@@ -17,7 +17,7 @@ The draft proposes a necessary and sufficient condition for the planar problem. 
 | Can one prescribe measurements along infinitely many directions? | [Section 7](fpp-shapes.pdf#page=12) constructs intervals along a sequence of directions and solves for all the measurements simultaneously. |
 | Can finite observations tell whether the shape requires infinitely many edge times? | [Corollary 8.1](fpp-shapes.pdf#page=14) gives two shapes that agree on any preassigned finite list of directions but differ in whether a finite law can realize them. |
 
-The characterization uses infinitely many tests. It leaves open the separate question of whether a square occurs. The Python checks cover finite calculations. See the [main theorem in Lean](https://github.com/VictorLiwentao/first-passage-shapes/blob/main/ProofAtlas/FPP/Occurrence.lean#L37) and the [paper-to-Lean guide](https://github.com/VictorLiwentao/first-passage-shapes/blob/main/docs/326.md) for the full radial criterion.
+The characterization uses infinitely many tests. It leaves open the separate question of whether a square occurs. The Python checks cover finite calculations. See the [main theorem in Lean](https://github.com/VictorLiwentao/fpp-limit-shapes/blob/main/ProofAtlas/FPP/Occurrence.lean#L37) and the [paper-to-Lean guide](https://github.com/VictorLiwentao/fpp-limit-shapes/blob/main/docs/326.md) for the full radial criterion.
 
 ## Reproduce the checks
 
