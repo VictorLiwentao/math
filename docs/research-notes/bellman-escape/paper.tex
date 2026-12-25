@@ -1,0 +1,641 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.0in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124A63}
+\definecolor{accent}{HTML}{A54117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharp certificates and selection of optimal escape paths in convex forests},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.7em}\raggedbottom
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, December 25, 2026}
+\usetikzlibrary{arrows.meta}
+\definecolor{teal}{HTML}{00695C}
+\newcommand{\B}{\mathbb B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\so}{\mathrm{SO}(2)}
+\newcommand{\length}{\operatorname{len}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf{1}}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\title[Sharp certificates and selection of escape paths]{Sharp certificates and selection of optimal escape paths in convex forests}
+\begin{document}
+\begin{abstract}
+For a prescribed planar convex body we construct a shortest path that escapes from every starting point and heading. We represent a pair of inequalities at each sampled heading by step functions. Projecting zero onto their convex hull gives both a lower certificate and a polygonal velocity. A radial choice of witnesses makes the relative gap quadratic in the angular mesh. A finite rule for resolving ties gives a single sequence converging strongly in velocity. A representation on support contacts shows that each constant-speed optimizer is simple, has a tangent of bounded variation and traverses only finitely many chords through the interior of its hull. We also answer a uniform selection question of Canel. Even on an explicit analytic family of positively curved forests, no algorithm can always approximate an exact optimal trace within a fixed small Hausdorff error from arbitrarily precise input data.
+\end{abstract}
+\maketitle
+
+\section{Two meanings of finding a shortest path}
+A traveler knows the forest $K$ but cannot observe the initial position or heading. Until the boundary is reached the traveler follows a prescribed path. Take $K\subset\R^2$ compact and convex with nonempty interior. A continuous rectifiable curve $\gamma$ with trace $\Gamma$ escapes if
+\[
+ x+U\Gamma\not\subset\intr K\qquad(x\in\R^2,\ U\in\so).
+\]
+Boundary contact suffices. All rotations preserve orientation. The cost counts the entire traversal, including repeated portions. Write $\beta(K)$ for the infimum cost of an escape. We study the general convex problem in \cite{atlas,FW}. Bellman's original question treated specific regions \cite{Bell,Canel}.
+
+We distinguish specifying a path by a convergent formula from computing a trace within a requested distance of an optimizer in finite time. The difference persists for analytic boundaries.
+
+Translate and rescale so that $\B\subset K\subset R\B$, where $\B$ is the closed unit disk and $R\ge1$ is an integer. Undo the scale on output. Input to a finite calculation consists of rational enclosures of $h(b)=\max_{x\in K}b\cdot x$ at rational vectors $b$, to any requested precision. With exact data one may use upper dyadic rounding. With an oracle, fix its answers once. The selected path can depend on the chosen presentation.
+
+\begin{theorem}[Construction and certificate]\label{main}
+Let $e_n=4^{-n}$ and $k_n=1-e_n/2$, $n\ge1$. The tables of Sections~\ref{radial}--\ref{choose} supply two nonnegative numbers $M_n,d_n$ with rational squares and a rational step function $g_n$ of norm $d_n$. Put $c=1/\beta(K)$. Then
+\begin{equation}\label{sandwich}
+ k_n(d_n-e_n)\ \le\ c\ \le\ M_n+e_n,\qquad
+ (M_n+e_n)-k_n(d_n-e_n)\le 6e_n .
+\end{equation}
+For $d_n>e_n$ the polygon with initial point zero and velocity
+\begin{equation}\label{output}
+ v_n=\frac{g_n}{d_n k_n(d_n-e_n)}
+\end{equation}
+escapes. This condition holds eventually. The whole sequence converges in $L^2$ and
+\begin{equation}\label{path}
+ \boxed{\displaystyle
+ \gamma_K(t)=\lim_{n\to\infty}\int_0^t v_n(s)\,ds,\qquad
+ \length(\gamma_K)=\lim_{n\to\infty}\frac{1}{M_n+e_n}=\beta(K).}
+\end{equation}
+The first limit is uniform. Each lower bound on length holds against every rectifiable competitor. Equation~\eqref{series} gives an equivalent series with explicit tails given the branch coefficients.
+\end{theorem}
+
+The tables can be extremely large. They use only finitely many support evaluations, rational linear systems and comparisons of real algebraic numbers per level. No path, optimal length, separation gap between optima, or assumed list of contact patterns is input. The error in \eqref{sandwich} controls the cost. It cannot in general certify proximity of the polygon to the limiting trace.
+
+\begin{theorem}[Obstruction to uniform selection]\label{negative}
+There is a computably presented one-parameter family of centrally symmetric planar bodies with real analytic boundary and strictly positive curvature for which no uniform algorithm, given arbitrarily accurate approximations to the parameter, can always output a trace within Hausdorff distance $1/8$ of \emph{some} optimal trace. This holds even up to rigid motions and with access to support functions or signed distance through approximations. The family is in the units of Section~\ref{switch}.
+\end{theorem}
+
+\subsection*{Method and prior work}
+Deng \cite{D0,D1,D2} develops a general discretization framework. In particular \cite[Theorem~7]{D1} gives recovery by subsequences, and \cite[Theorem~3.16 and Proposition~3.17]{D2} gives a first-order angular repair and a finite branch optimization for polytopes. Canel \cite[Lemma~4.2 and discussion after Theorem~4.3]{Canel} already obtains limit computation for convex forests, then asks in Section~4.2 about direct computation. Our theorem concerns this uniform question. See also \cite{KL} for approximation and \cite{TD,DI} for specific triangle constructions. We make no priority claim for value approximation or limit selection alone.
+
+The key step here is to keep \emph{two components} of the score at a heading. A convex combination of just two support tests can be made radial. One pair of linear inequalities then covers a whole arc with only a cosine loss. This gives a simultaneous lower certificate and velocity by the same Gram matrix. Keeping old tests when headings are added gives an estimate in velocity norm even when optima tie. Sections~\ref{structure} and \ref{sec:bridges} reconstruct every optimizer from tight contacts and bound its interior chords. Section~\ref{switch} proves an isolated change of optimal shape by a two-coordinate stability estimate and an interpolation of placements.
+
+\section{From translations to a pair of tests}\label{radial}
+
+Translate a path to start at zero. Its constant-speed parametrization on $[0,1]$ has velocity $v$ in the real Hilbert space $H=L^2([0,1],\R^2)$ and $\norm v=\length(\gamma)$. This follows by the usual arclength factorization, collapsing pauses only. Conversely $\gamma_v(t)=\int_0^t v$ has length at most $\norm v$. Throughout, $|\cdot|$ denotes Euclidean norm and $\norm{\cdot}$ the Hilbert norm.
+
+Let $b_1,b_2\in\R^2$ have maximum absolute coordinate one between them, and set $b_3=-b_1-b_2$. For $t_i\in[0,1]$ put
+\begin{equation}\label{atom}
+ D_b=\sum_{i=1}^3 h(b_i),\qquad
+ p(s)=\frac{1}{D_b}\sum_{i=1}^3 b_i\ind_{[0,t_i]}(s).
+\end{equation}
+Let $P$ be the compact set of these functions. Indeed $D_b\ge S_b=\sum_i|b_i|\ge2$ and the map is continuous into $H$. Any subset sum has norm at most $S_b/2$ by balance, so $|p(s)|\le1/2$ almost everywhere. We allow repeated times, every temporal order, endpoints, zero coefficients and collinear directions.
+
+\begin{lemma}[Balanced supports]\label{bal}
+At rotation $U$, no translate of $U\Gamma_v$ lies in $\intr K$ if and only if
+$\max_{p\in P}\ip{Uv}{p}\ge1$.
+\end{lemma}
+\begin{proof}
+This is the balanced containment test of \cite[Theorem~3.1 and Corollary~3.2]{D2}. To see it directly, minimize over $x$ the continuous coercive function
+\[
+ \max_{|u|=1}\left(u\cdot x+\max_{t}u\cdot U\gamma_v(t)-h(u)\right).
+\]
+Strict containment is equivalent to a negative minimum by compactness and separation. At a minimizer the active directions have zero in their convex hull. Otherwise a displacement decreases them strictly and uniformly, hence decreases the objective by compactness of the complementary directions outside a small neighborhood. By planar Carath\'eodory, at most three active unit vectors have a balanced convex combination. Multiply each by its weight, pad by zeros and rescale together to the normalization in \eqref{atom}. Choose maximizing times. If the minimum is nonnegative, summation cancels $x$ and gives $\sum b_i\cdot U\gamma_v(t_i)\ge D_b$. Conversely a strictly fitting translation makes this sum strictly less than $D_b$ for every tuple. Integrating gives the asserted test.
+\end{proof}
+
+Let $J$ denote counterclockwise rotation by $\pi/2$ and $R_\theta=I\cos\theta+J\sin\theta$. For fixed $v$ form a planar convex body or degenerate set
+\[
+ z_v(p)=(\ip{v}{p},\ip{Jv}{p}),\qquad
+ A_v=\conv\{z_v(p):p\in P\}.
+\]
+The rotated score is the dot product of $z_v(p)$ with $(\cos\theta,\sin\theta)$. Thus the path escapes exactly when $\B\subset A_v$, by support comparison. This is where the planar rotation group enters.
+
+\begin{lemma}[Radial witnesses]\label{pair}
+A letter is $q=\lambda p+(1-\lambda)p'$ with $p,p'\in P$ and $0\le\lambda\le1$. For a heading $U$ use the two vectors
+\[
+ a^\pm(U,q)=(U\pm JU)^{\mathsf T}q\in H.
+\]
+If $\gamma_v$ escapes, at every $U$ one can choose a letter so that
+$\ip{v}{a^\pm(U,q)}\ge1$ for both signs. Conversely these two inequalities at $U$ imply
+\begin{equation}\label{cos}
+ \max_{p\in P}\ip{R_\phi Uv}{p}\ge\cos\phi\qquad(|\phi|\le\pi/4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $U=R_\theta$. The outermost point of $A_v$ on the ray of angle $\theta$ has radius at least one. A supporting line there cuts out a point or a segment. Its endpoints are extreme points of the convex hull of a compact set, hence are actual scores. Their convex combination gives a letter $q$ with
+\[
+ A=\ip{Uv}{q}\ge1,\qquad B=\ip{JUv}{q}=0 .
+\]
+For the converse, the tests give $A\ge1+|B|$. Thus $A\cos\phi+B\sin\phi\ge\cos\phi$ on the stated arc. At least one constituent of the mixture does as well.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.09,>=Latex,font=\small]
+ \begin{scope}[shift={(-2.65,0)}]
+ \draw[ink,fill=ink!5,thick] (-1.4,-.65)--(-.45,-1.32)--(1.62,-.91)--(1.16,1.26)--(-.92,1.25)--(-1.4,-.65);
+ \draw[teal,thick,fill=teal!5] (0,0) circle (1);
+ \draw[->,thin] (-.24,0)--(2.14,0) node[right] {$u$};
+ \node[teal] at (-.35,.46) {$\B$};
+ \draw[accent,very thick] (1.62,-.91)--(1.16,1.26);
+ \fill[accent] (1.62,-.91) circle(1.6pt) node[right] {$z'$};
+ \fill[accent] (1.16,1.26) circle(1.6pt) node[right] {$z$};
+ \fill[ink] (1.427,0) circle(2pt) node[below left] {$r u$};
+ \node[ink] at (-1.44,1.1) {$A_v$};
+ \end{scope}
+ \begin{scope}[shift={(2.75,0)}]
+ \fill[teal!8] (0,0)--(45:1.6) arc(45:-45:1.6)--cycle;
+ \draw[ink,thin] (45:1.6)--(0,0)--(-45:1.6);
+ \draw[teal,thick] (45:1.6) arc(45:-45:1.6);
+ \draw[->] (-.28,0)--(2.1,0) node[right] {$u$};
+ \draw[->,accent,thick] (0,0)--(28:1.6) node[above right] {$R_\phi u$};
+ \draw[accent,dashed] (28:1.6)--(1.413,0);
+ \draw[thin] (.52,0) arc(0:28:.52);
+ \node at (.75,.19) {$\phi$};
+ \node[below] at (.86,-.07) {$\cos\phi$};
+ \end{scope}
+\end{tikzpicture}
+\caption{In score space, two supports can cancel the transverse component (left). At a nearby heading the projected score is at least $\cos\phi$ by \eqref{cos} (right).}
+\end{figure}
+
+\begin{cor}[Quadratic compression]\label{quadratic}
+For $m\ge4$ every escaping curve of length $L$ gives an escaping polygon with at most $4m$ vertices and length at most $L\sec(\pi/m)$. For every optimal constant-speed velocity $v$, there is a step function $w$ on at most $4m+1$ successive intervals with
+$\norm{v-w}\le \norm v\sin(\pi/m)$.
+\end{cor}
+\begin{proof}
+Use $m$ equally spaced headings and take radial letters. We can reduce six visits per heading to at most four. List the nonzero terms of the two triples as $(b_i,t_i)$, retaining their separate labels. Their contributions to the mixture have coefficients $\lambda/D_b$ or $(1-\lambda)/D_{b'}$. Vary these coefficients $w_i\ge0$ subject to
+\[
+ \sum_i w_i b_i=0,\qquad \sum_i w_i h(b_i)=1,\qquad
+ \sum_i w_i b_i\cdot JU\gamma(t_i)=0 .
+\]
+Maximize $\sum_i w_i b_i\cdot U\gamma(t_i)$ over this nonempty compact polytope. The optimum is at least one. An extreme optimum has at most four nonzero coefficients, since otherwise the corresponding columns of these four scalar equalities would admit a two-sided perturbation.
+Keep those visits in traversal order across all headings and join consecutive visits. Every chosen weighted sum survives, since the retained points are unchanged up to a common translation and the vectors balance. The new sums still give valid tests because a strict fitting translation at any rotation would make the sums evaluated there strictly less than one, by balance and normalization. Each sum at offset $\phi$ from its heading is its central value times $\cos\phi$ by the last equality. Thus dilation by $\sec(\pi/m)$ restores escape. For the second assertion retain both endpoints too and interpolate at the actual times. The velocity $w$ is the orthogonal projection onto functions constant on the resulting intervals. Repair gives $\norm w\ge\beta(K)\cos(\pi/m)$ and Pythagoras gives the conclusion.
+\end{proof}
+
+The quadratic order is sharp for certification by an inscribed polygon of $m$ scores. For $K=\B$ every individual score has Euclidean norm at most $L/2$, by taking its best rotation. Among $m$ nonzero scores a gap of at least $2\pi/m$ occurs. To cover $\B$ their convex hull must have support at least one on the gap bisector, requiring $L\ge2\sec(\pi/m)$. A segment of that length and $m$ evenly spaced antipodal-pair tests attain the bound. Indeed, for a horizontal segment take the two visit times $1,0$ and opposite unit normals whose first members are the vertices of a regular $m$-gon on the unit circle. Rescale each pair as in \eqref{atom}. The example separates the number of scores needed for this certificate from the number of vertices of the path itself.
+
+\section{Finite lower certificates and feasible polygons}\label{finite}
+
+A \emph{word} assigns one letter to each of finitely many headings. Its test vectors are the two vectors of Lemma~\ref{pair} at every heading. We first give the algebraic calculation, then the grids. All projections are in $H$.
+
+\subsection{The finite calculation}
+For test vectors $a_i$ write $g$ for the nearest point to zero of their convex hull and $d=\norm g$. The defining certificate is
+\begin{equation}\label{projection}
+ g=\sum_i\lambda_i a_i,\quad \lambda_i\ge0,\quad \sum_i\lambda_i=1,
+ \qquad \ip g{a_i}\ge d^2\quad\text{for every }i .
+\end{equation}
+The inequalities follow by differentiating squared norm along the segment from $g$ to $a_i$. They suffice by convexity. If all tests score at least one on $v$, then $1\le\ip v g\le\norm v d$. Conversely for $d>0$ the velocity $g/d^2$ passes all the tests, and $d=0$ certifies incompatibility.
+
+All data enter through a Gram matrix. The identity
+\[
+ \ip{u\ind_{[0,s]}}{w\ind_{[0,t]}}=(u\cdot w)\min(s,t)
+\]
+handles ties without sorting assumptions. For rational data enumerate affinely independent subsets, project zero onto each affine span by solving the normal equations in difference vectors, and check \eqref{projection}. Some such subset supports $g$ by deleting affine dependencies in a convex representation of $g$. All its positive-weight vertices achieve equality in \eqref{projection}. This gives a terminating rational calculation even for singular full Gram matrices.
+
+\subsection{Explicit finite data}
+The heading set $\U_n$ consists of the rotations whose first columns are
+\[
+ \pm\left(\frac{1-x^2}{1+x^2},\frac{2x}{1+x^2}\right),
+ \qquad x\in 2^{-n}\mathbb Z\cap[-1,1].
+\]
+Remove duplicates. These sets are nested. Since the angle $2\arctan x$ has derivative at most two, the angular covering radius is at most $2^{-n}<\pi/4$. The cosine of the error is at least $k_n$.
+
+For each of the two atoms of a letter, represent the four coordinates of $(b_1,b_2)$ by one of the eight tagged faces of $[-1,1]^4$. Boundary duplications do no harm. Choose the least integer $j\ge0$ with $2^j\ge32(1+R)$, and put $\rho_n=2^{-j}e_n$. Subdivide all free vector coordinates and the mixing coefficient into closed dyadic intervals of length $\rho_n$, and all times into intervals of length $\rho_n^2$. Use the centers, replacing each $D_b$ by a rational upper bound in $[D_b,D_b+\rho_n]$. Denote the resulting approximate tests by $\widehat a^\pm$. A child box keeps its face tags and subdivides a parent. Grids of centers need not be nested.
+
+\begin{lemma}[Rounding]\label{round}
+Each test associated with any point of a box differs from the corresponding approximate test by at most $e_n$ in $H$. All exact and approximate tests have norm at most one.
+\end{lemma}
+\begin{proof}
+Changing times first costs at most $\rho_n S_b/D_b\le\rho_n$ in \eqref{atom}. The change in vectors has $\Delta=\sum_i|b_i-b'_i|\le4\sqrt2\,\rho_n$, and $|D_b-D_{b'}|\le R\Delta$. Changing numerator and denominator therefore costs at most $(\Delta+R\Delta/2)/2$ since the final atom has norm at most $1/2$ and $D_b\ge2$. Upward rounding adds at most $\rho_n/4$. For a mixture add at most $\rho_n$ for the change of weight, then multiply the entire bound by $\sqrt2$ for the two possible matrices. The total is below $32(1+R)\rho_n$. Upward rounding preserves the atom norm bound, giving the last assertion.
+\end{proof}
+
+\subsection{The lower bound over all words}
+At level $n$, enumerate every assignment of one box to each $U\in\U_n$. For the approximate tests of a word $W$, compute $g(W)$ and $d(W)$ by \eqref{projection}. Define
+\[
+ M_n=\max_W d(W).
+\]
+This maximum runs over the full table, independent of the selection rule below. For an arbitrary escape of length $L$, parametrize at constant speed. At every heading use a radial letter as in Lemma~\ref{pair} and take a box containing it. For this word the approximate tests score at least $1-Le_n$. Averaging using \eqref{projection} gives
+\begin{equation}\label{all}
+ 1-Le_n\le\ip{v}{g(W)}\le Ld(W)\le LM_n .
+\end{equation}
+Consequently $L\ge1/(M_n+e_n)$. To certify this lower bound one needs just one convex combination of norm at most $M_n$ for \emph{each} word. This is the part of the certificate that compares different patterns of normals and visit times.
+
+In the other direction, for any word with $d=d(W)>e_n$ lift the approximations to the exact box centers. Every exact test has score at least $d^2-de_n$ on $g(W)$ by \eqref{projection}. Apply \eqref{cos} to $g(W)/(d^2-de_n)$ and use the covering radius. It follows that the velocity in \eqref{output} for this word escapes. Thus
+\begin{equation}\label{range}
+ k_n(d(W)-e_n)\le c\le M_n+e_n,\qquad
+ c-e_n\le M_n\le c/k_n+e_n\le c+2e_n .
+\end{equation}
+Here $1/(2R)\le c\le1/2$. A segment of length $2R$ escapes, while any path shorter than two fits strictly in $\B$ by centering its arclength midpoint. The upper bound on $M_n$ follows by using a maximizing word, including trivially when $M_n\le e_n$.
+
+\section{Selecting one path when witnesses tie}\label{choose}
+
+Maximizing independently at every level can allow large jumps between equally good shapes. For example even a disk allows a choice of every direction. We impose a consistency condition on the \emph{data of the tests}.
+
+\subsection{The rule}
+A word at level $n$ passes if
+\begin{equation}\label{pass}
+ d(W)\ge M_n-3e_n .
+\end{equation}
+A history of depth $N$ is a list of passing words $W_1,\ldots,W_N$. For each old heading, its next box must be a child of its previous box. A new heading can use any box. Order these histories lexicographically, comparing levels first, then headings by first column, then face tags and lower endpoints of the coordinate intervals in their displayed order. Fix the natural order of coordinates and order faces by fixed coordinate then sign. At step $N$ take the first such history of depth $N$. Output $g_N=g(W_N)$ and $d_N=d(W_N)$ from its last word. For early levels with $d_N\le e_N$ one may use the segment of length $2R$ instead of \eqref{output}.
+
+\begin{lemma}\label{history}
+There is a passing history at every depth. Each fixed prefix of the chosen histories eventually stabilizes.
+\end{lemma}
+\begin{proof}
+Fix a depth $N$. Take an escape with $1/L>c-\epsilon$ and choose the radial letters once for all headings through depth $N$. Round them in nested boxes. At each level $i\le N$, \eqref{all} gives $d(W_i)>c-\epsilon-e_i$. For the finitely many possible histories, at least one occurs for arbitrarily small positive $\epsilon$, so its values satisfy $d(W_i)\ge c-e_i\ge M_i-3e_i$. This argument does not assume attainment.
+
+At any fixed depth $i$, the finite sets of prefixes extendible to depth $N\ge i$ decrease as $N$ grows and are nonempty. They eventually stabilize. The first prefix of length $i$ in the chosen history is exactly the least element of this finite set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any passing word,
+\[
+ c-4e_n\le d(W)\le c+2e_n .
+\]
+Together with \eqref{range} and $d(W)\le1$, this proves \eqref{sandwich} since
+$M_n-d(W)+2e_n+(1-k_n)(d(W)-e_n)\le6e_n$.
+In particular the effective length gap is at most $48R^2 e_n$ once $6e_n\le1/(4R)$, by taking reciprocals.
+
+Here is the step that controls the actual velocity. Write $p_i=g(W_i)$ and $p_N=g(W_N)$ in any single passing history with $i<N$. Every old test has a descendant within $e_i+e_N$ by Lemma~\ref{round}, using an exact point of the descendant box for both comparisons. Transport the convex coefficients of $p_i$ to those descendants. This gives a point in the last hull within $e_i+e_N$ of $p_i$. The projection inequalities for $p_N$ yield
+\begin{align}
+ \norm{p_i-p_N}^2
+ &\le \norm{p_i}^2-\norm{p_N}^2+2\norm{p_N}(e_i+e_N)
+ \le 16e_i .\label{close}
+\end{align}
+Only the old tests have to be transported. New tests can occur anywhere. The last bound uses the passing norm bounds and $\norm{p_i}+\norm{p_N}\le2$.
+
+For fixed $i$, all sufficiently late chosen histories share their first $i$ levels. Thus their last projections are within $4\sqrt{e_i}$ of one fixed point. This proves that $g_N$ is Cauchy. Its limit $g$ has norm $c$, so $v_N\to g/c^2$ in $H$ and the integrated paths converge uniformly. If the limit admitted a strict placement, compactness would allow that same placement for all sufficiently late polygons, a contradiction. Its length is at most $\norm{g/c^2}=1/c$, hence exactly $1/c$. Equality in Cauchy--Schwarz makes its speed constant almost everywhere. This proves \eqref{path}.
+\end{proof}
+
+\subsection{An exact series and all minimizers}
+Let $p_i^*$ be the projection of the stabilized level-$i$ word. Equivalently, choose the first prefix that has extensions to every finite depth. This condition is the product over $N\ge i$ of the zero-one indicators of extendibility to $N$, each a finite test. From \eqref{close},
+\begin{equation}\label{series}
+ \gamma_K' = c^{-2}\left(p_1^*+\sum_{i\ge1}(p_{i+1}^*-p_i^*)\right),
+ \qquad \norm{g-p_i^*}\le 4\cdot2^{-i}.
+\end{equation}
+The series is absolutely convergent in $H$. The coefficient tests involve infinite products. The ordinary finite-stage rule in \eqref{path} avoids evaluating any such product and comes with no promised stopping time for stabilization.
+
+Every infinite passing history gives an optimizer by the same estimate. Conversely, for an optimal constant-speed velocity $v$, choose radial letters once on the countable union of the heading sets and nested boxes containing them. These words pass by \eqref{all}. Their projections tend to a vector $p$ of norm $c$ with $\ip v p\ge1$. Equality in Cauchy--Schwarz forces $p=c^2 v$. Thus the infinite histories describe exactly all rooted constant-speed optimizers. Arbitrary pauses and order-preserving reparametrizations are restored by arclength factorization.
+
+\section{The geometry of every optimizer}\label{structure}
+
+Return to the original units, with $r\B\subset K$ after translation, $r>0$. This section uses the single tests in \eqref{atom}. In particular it does not require a normal fan or a prescribed combinatorial form of the optimizer.
+
+\begin{theorem}[Contact representation]\label{rep}
+For an optimal constant-speed path of length $L$ and velocity $v$, there is a Borel probability $\mu$ on tuples $(U,b,t)$ such that
+\begin{equation}\label{measure}
+ \frac{v(s)}{L^2}=\int U^{\mathsf T}\frac{\sum_i b_i\ind_{[0,t_i]}(s)}{D_b}\,d\mu(U,b,t)
+ \qquad\text{for almost every }s .
+\end{equation}
+For every tuple in its support the rotated trace has a translate in $K$ and every nonzero $b_i$ is a supporting normal at the corresponding translated visit. In particular the unit tangent $T=v/L$, extended by zero, has distributional total variation at most $L/r$ in the Euclidean norm. The variation strictly inside the time interval is at most $L/r-2$.
+\end{theorem}
+\begin{proof}
+For every $U$ retain all tuples maximizing the score in Lemma~\ref{bal}. This is a compact graph by continuity of the maximum. Let $C$ be the closed convex hull in $H$ of the images $a=U^{\mathsf T}p$ of its points, and $g$ the nearest point to zero. Since $\ip v g\ge1$, $\norm g\ge1/L$. The projection inequality $\ip g a\ge\norm g^2$ implies that $g/\norm g^2$ escapes, because at least one test is present at every heading. Hence $\norm g\le1/L$, and equality gives $g=v/L^2$.
+
+Take finite convex combinations tending to $g$ and pass to a weakly convergent subsequence of the corresponding probabilities on the compact parameter graph. Testing against each element of $H$ proves \eqref{measure}. Every score is at least one and the average is one. Continuity thus makes the score exactly one on the support. Each retained tuple is maximizing at its heading. A positive minimum in the translation argument of Lemma~\ref{bal} would give a strictly larger score. Consequently that minimum is zero, so a closed fitting translation exists. The weighted slacks at its three visits sum to zero and each is nonnegative, proving contact.
+
+On extending by zero, the negative distributional derivative of an atom is
+$\sum_i b_i\delta_{t_i}/D_b$. The endpoint at zero is accounted for by $\sum_i b_i=0$, even if some $t_i=0$. Its variation is at most $1/r$. Integrating and multiplying by $L$ gives the bound on $T$. Both one-sided endpoint traces have norm one because $T$ has bounded variation and unit norm almost everywhere. Thus the two endpoint jumps consume exactly two units of variation.
+\end{proof}
+
+In particular a turn can occur only at support visits. At an interior time $0<t<1$ visiting a smooth point of the trace hull, the jump $T(t-)-T(t+)$, when nonzero, is an outward normal there. This follows by taking the atom at $t$ in the derivative of \eqref{measure}. The equal lengths of the two tangent vectors then give the reflection law.
+
+\begin{example}[The unit disk]
+For the segment $v=2e_1$, take at each heading the antipodal directions $\pm Ue_1$ with times $1,0$, rescaled together as necessary. Then $q=Ue_1/2$ and the two test vectors have midpoint $e_1/2$ and the same first coordinate $1/2$. The projection is $e_1/2$ even for a single heading. Every pair for an arbitrary letter has midpoint of norm at most $1/2$. This recovers the sharp value two. The accompanying exact-arithmetic example checks the projection and also tests incompatible words.
+\end{example}
+\section{Finitely many interior chords}
+\label{sec:bridges}
+
+\begin{theorem}\label{thm:bridges}
+Let $\gamma\colon[0,1]\to\mathbb R^2$ be an optimal path at constant
+speed $L$, and $C$ its convex hull. Let $r>0$ be a lower bound on the
+inradius of $K$. If $C$ is a segment, the path traverses it once. Otherwise
+let $w>0$ be the minimum width of $C$. Then $\gamma$ is simple and is a finite
+concatenation of subarcs of $\partial C$ and straight chords through
+$\operatorname{int}C$. The number of these chords is at most
+\[
+ 7\left(1+\frac{6L^2}{rw}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $T=\gamma'/L$ for the unit tangent. We have seen that it
+has a representative of variation at most $L/r$. Its one-sided
+limits are unit vectors.
+
+\emph{Repeated points.}
+If a modified path loses at most $\eta<r$ in hull support uniformly
+on the unit circle, every rotation still has balanced support
+score at least $1-\eta/r$. Dilation by $(1-\eta/r)^{-1}$ restores
+escape. In particular, saving a positive multiple of $h$ in length
+while losing $o(h)$ in support is impossible.
+
+Suppose a point $P=\gamma(t)$ is visited at a different time as well.
+Neither visit can be initial or terminal. Indeed, deleting an end
+interval of duration $h$ leaves $P$ in the trace and saves $Lh$.
+The deleted trace lies within $o(h)$ of the segment from $P$ to
+the new endpoint by the one-sided tangent limit, so support loss
+is $o(h)$. For an interior visit, replace the portion on $[t-h,t+h]$
+by its chord, choosing $h$ small enough to retain the other visit.
+The same reasoning on each side of $P$ gives $o(h)$ support loss.
+The length saving is
+\[
+ Lh\big(2-|T(t-)+T(t+)|\big)+o(h).
+\]
+Consequently the two one-sided tangents agree at every repeated visit.
+
+\emph{Separation.}
+If $C$ is a segment, minimality forces a single traversal. Suppose
+$C$ has interior. Its extreme points belong to the trace. Hence the
+initial and terminal points are on $\partial C$, as otherwise a short
+end interval could be deleted without losing an extreme point. Each
+component of $\gamma^{-1}(\operatorname{int}C)$ traverses a segment
+at constant speed. Otherwise shortcutting it would reduce length
+without losing any extreme point. Call each such segment a bridge.
+Its line meets $C$ in exactly that segment. A bridge endpoint
+cannot be visited twice. Its incident bridge direction is transverse
+to every supporting line there, whereas at an interior time with
+equal one-sided tangents the tangent must be parallel to every
+supporting line at that point.
+
+Distinct bridges have disjoint relative interiors. Collinear overlap
+would force repeated endpoints. For a transverse crossing, let the
+two bridges in time order be $AB$ and $DE$. Reversing the portion
+from $B$ to $D$ and replacing the two bridges by $AD$ and $BE$
+retains all extreme points and strictly reduces length by the two
+triangle inequalities at the crossing. Thus the parts of the path
+strictly before and strictly after each bridge avoid its line.
+They must occupy opposite open halfplanes, since the relative
+interior of the bridge is interior to $C$ and both sides must be
+visited. This is a continuous counterpart of the usual noncrossing
+argument for paths through vertices in convex position, as in~\cite[Appendix~A]{TD}. In particular a bridge cannot be the initial or terminal portion.
+
+\emph{Seven bridges consume variation.}
+Take any seven bridges in time order. On the open time interval
+from the start of the first to the end of the last, suppose the
+variation of $T$ is less than $w/(6L)$. Use a typical value of $T$
+as positive horizontal direction. Almost everywhere in the interval
+the horizontal component is greater than $1/2$ and the absolute
+vertical component less than $w/(6L)$, since $w\le L$. Thus $x$
+is strictly increasing and all secant slopes have absolute value
+less than $w/(3L)$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=1.04]
+\coordinate (p0) at (-3.2,0);
+\coordinate (p1) at (-2.7,.70);
+\coordinate (p2) at (-2,-.95);
+\coordinate (p3) at (-1.4,1.4);
+\coordinate (p4) at (-.5,-1.60);
+\coordinate (p5) at (.5,1.62);
+\coordinate (p6) at (1.45,-1.39);
+\coordinate (p7) at (2,1.10);
+\coordinate (p8) at (2.6,-.74);
+\coordinate (p9) at (3.2,0);
+\draw[ink,fill=ink!3] (p0)--(p1)--(p3)--(p5)--(p7)--(p9)--(p8)--(p6)--(p4)--(p2)--cycle;
+\draw[teal,very thick] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9);
+\foreach \i/\j/\k in {2/3/1,4/5/2,6/7/3}{
+ \draw[accent,very thick] (p\i)--(p\j) node[pos=.50,fill=white,inner sep=1pt] {\scriptsize\i};
+ \fill[accent] (p\i) circle (1.8pt) node[below=2pt] {$b_{\k}$};
+ \fill[accent] (p\j) circle (1.8pt) node[above=2pt] {$a_{\k}$};
+}
+\foreach \i in {0,1,8,9} \fill[teal] (p\i) circle(1.4pt);
+\draw[ink,-{Stealth}] (-3.2,-2.24)--(3.2,-2.24) node[right] {$x$};
+\end{tikzpicture}
+\caption{The order used in the seven-bridge argument. Bridges two,
+four and six select three points on each boundary graph. The drawing
+illustrates the separation and horizontal order only.}
+\end{figure}
+
+Consider the second, fourth and sixth bridges. Each has endpoints
+strictly between the horizontal extremes of $C$, and one endpoint
+on each of its upper and lower boundary graphs. Indeed, if both
+were on the same graph, the boundary arc on that graph between
+them would use only the horizontal interval between their endpoints.
+The start of the first and the end of the last bridge would both
+be on the complementary boundary arc, contradicting separation.
+The three chosen bridges have pairwise disjoint time closures.
+This gives three distinct visited points on the upper graph, and
+three on the lower. By concavity, the upper graph is everywhere
+at most its middle sampled height plus $w/3$. To the left of the
+middle use the extension of the secant through the middle and
+right samples, and to the right use the left and middle samples.
+Here the entire horizontal span is at most $L$. Convexity bounds
+the lower graph from below in the same way. The two middle sampled
+heights differ by less than $w/3$, forcing vertical width strictly
+less than $w$, a contradiction.
+
+Group any finite selection of bridges in successive blocks of seven.
+The open time intervals used above are disjoint, so each full block
+consumes at least $w/(6L)$ from the variation budget $L/r$. This
+proves the bound. Between bridges a nonconstant portion on
+$\partial C$ has endpoints visited only once, by the preceding
+arguments. It must stay on one of the two open boundary arcs
+between them except at its endpoints. Any repeated visit would
+allow deletion of the intervening loop, since the remaining
+continuous portion would still cover the entire closed arc.
+Distinct such arcs cannot intersect because any intervening bridge
+separates the two open portions of the path and its endpoints are
+visited only once. This proves simplicity and the decomposition.
+\end{proof}
+
+\begin{cor}[Corners and unvisited segments]
+If the hull $C$ has interior and there are $m$ bridges, the part
+of $\partial C$ omitted by the trace consists of exactly $m+1$
+open segments. Every bridge endpoint is a corner of $C$. At the
+two path endpoints the interior angles are at most $\pi/2$.
+\end{cor}
+
+\begin{proof}
+The trace on $\partial C$ consists of $m+1$ disjoint closed arcs,
+allowing singleton arcs between adjacent bridges. Its complement
+on the boundary circle therefore has $m+1$ components. Each
+contains no extreme point, so is locally straight everywhere and
+hence is a single open segment.
+
+At a bridge endpoint incident to a nontrivial boundary arc, one
+of the two unit tangents is along a supporting line. If the hull
+were smooth there, the reflection law after Theorem~\ref{rep}
+would force the other tangent to coincide with it. This contradicts
+transversality. At a common endpoint of two bridges, the two
+immediately adjacent boundary portions are unvisited segments.
+If these were collinear, the endpoint would not be extreme.
+Replacing the two bridges by the chord joining their other ends
+would then preserve every extreme point. It would strictly shorten
+the path, since two bridges cannot be collinear at a common endpoint.
+
+At the starting point the atom of the negative derivative of the
+zero-extended tangent is $-T(0+)$. By~\eqref{measure} this is in the
+outward normal cone there, and $T(1-)$ is likewise in the normal
+cone at the terminal point. Neither endpoint is incident to a bridge
+by the separation argument. Thus $T(0+)$ is the ray along the
+outgoing boundary arc, and the hull lies on its forward side, in
+the halfplane cut out by the perpendicular through the initial point.
+Together with the supporting line along the ray this confines the hull
+to a quadrant. The terminal assertion follows by reversal.
+\end{proof}
+
+This finiteness concerns passages through the \emph{interior} of the hull. A boundary subarc can itself have infinitely many changes of curvature. In particular the theorem gives no bound on the number of circular pieces in a description by elementary arcs.
+
+\section{An isolated switch for analytic forests}\label{switch}
+
+We prove Theorem~\ref{negative}. The familiar rectangle transition between a diagonal and a path of prescribed minimum width motivates the proof \cite{FW,DQ,Canel}. We need a quantitative form that survives smoothing. All lengths in this section are in the displayed coordinates, without the normalization $\B\subset K$.
+
+\subsection{A stability estimate}
+Write $m$ for the minimum directional width of a trace. At any orientation write $x,y$ for its two coordinate widths.
+
+\begin{lemma}\label{stability}
+Every rectifiable curve of length $L$ satisfies
+\begin{equation}\label{deficit}
+ L^2\ge x^2+y^2+\tfrac12 m^2 .
+\end{equation}
+If $L^2=x^2+y^2>0$, the path is a single traversal of a segment up to reparametrization.
+\end{lemma}
+\begin{proof}
+Take the velocity $v$ at constant speed on $[0,1]$. Let $I_x,I_y$ be the time intervals between a minimum and maximum in each coordinate. Choose signs so that the coordinate integrals over the respective intervals equal $\sigma x,\tau' y$, and set
+\[
+ u=(\sigma x,\tau' y),\qquad f=(\sigma x\ind_{I_x},\tau' y\ind_{I_y}).
+\]
+Both $\ip v f$ and $\norm u^2$ equal $x^2+y^2$, and $\ip u f=\norm f^2$. Thus
+\[
+ \norm{v-f}^2+\norm{f-u}^2=L^2-x^2-y^2.
+\]
+The width perpendicular to $u$ is at most $\int |v-u|\le\norm{v-u}$. If $u=0$ the trace is a point. The triangle inequality and the sum of squares give \eqref{deficit} and the equality statement.
+\end{proof}
+
+If a curve escapes an axis-aligned rectangle of sides $X,Y$ and $m<\min(X,Y)$, then $L^2\ge X^2+Y^2+m^2/2$. Indeed, strict fitting is exactly $x<X$ and $y<Y$ simultaneously. Start with $y=m$ and rotate continuously to $x=m$, where $y\ge Y$. At the first crossing of $y=Y$ we still have $x\ge X$. Apply Lemma~\ref{stability}. In particular this bound applies to any rectangle contained in the forest.
+
+\subsection{An explicit smooth family}
+For $\tau=10^{-6}$ let $E$ and $F$ be the filled centered ellipses with axis-parallel semiaxes $(1,\tau)$ and $(\tau,1)$. For $1\le a\le4$ put
+\[
+ K_a=\operatorname{diag}(a,1)\frac{E+F}{2(1+\tau)},\qquad
+ Q_a=[-a/2,a/2]\times[-1/2,1/2].
+\]
+The sum is Minkowski addition. These bodies are invariant under either coordinate sign change, and thus under coordinatewise contraction by convexity. The two long axis segments and the coordinate bounds give
+\begin{equation}\label{inout}
+ (1-\tau)Q_a\subset K_a\subset Q_a .
+\end{equation}
+Indeed the inner factor $1/(1+\tau)$ is available. The support function is
+\[
+ h_a(u)=\frac{\sqrt{a^2u_1^2+\tau^2u_2^2}+\sqrt{\tau^2a^2u_1^2+u_2^2}}{2(1+\tau)}.
+\]
+On the circle this is real analytic with $h_a+h_a''>0$, since an ellipse with semiaxes $A,B$ has curvature radius $A^2B^2/h_{\rm ellipse}^3$ and radii add. The normal parametrization $h_a u+h_a'Ju$ therefore gives an analytic regular boundary of positive curvature.
+
+Let $D_a=\diam K_a$. A farthest point from the origin in the first quadrant, written $(X/2,Y/2)$, gives an inscribed rectangle with diagonal $D_a$ by symmetry. From \eqref{inout},
+\[
+ X^2+Y^2=D_a^2\ge(1-\tau)^2(a^2+1),\quad
+ X\le a,\quad Y\le1,\quad X\ge .98a,\quad Y\ge .98 .
+\]
+In fact the combined squared deficit is at most $34\tau$. A segment of length $D_a$ always escapes, since two interior points cannot realize the diameter.
+
+\begin{lemma}[Two separated alternatives]\label{phases}
+Every optimum for $K_a$ is either a segment of length $D_a$, or has minimum width $m\ge .98$ and trace diameter $d\le .987a$.
+\end{lemma}
+\begin{proof}
+If $m<.98$, apply the inscribed rectangle estimate. As $L\le D_a$, equality and the segment follow. Otherwise take coordinates along a diameter of the trace and perpendicular to it. Equation~\eqref{deficit} gives
+\[
+ d^2\le L^2-\tfrac32m^2\le a^2+1-\tfrac32(.98)^2
+ \le a^2-.44\le (.987a)^2.
+\]
+At $a=1$ the second alternative is impossible by $L^2\ge (5/2)(.98)^2>2$, since both widths are at least $m$. At $a=4$ the first is impossible. A circle of diameter one traced once escapes the unit-height strip and costs $\pi<D_4$.
+\end{proof}
+
+\subsection{Why the alternatives cannot coexist on an interval}
+\begin{lemma}\label{strict}
+If there is an optimal trace $\Gamma$ of minimum width at least $.98$ at $a$, then $\beta(K_b)<D_b$ for every $a<b\le4$.
+\end{lemma}
+\begin{proof}
+Put $\Delta=b-a$ and $s=1+.001\Delta$. Stretching the inscribed rectangle horizontally gives
+\[
+ D_b^2-D_a^2\ge X^2((b/a)^2-1)\ge .98^2(a+b)\Delta
+ > (s^2-1)D_a^2,
+\]
+using $\Delta\le3$ and $D_a^2\le17$. We prove $s\Gamma$ escapes $K_b$.
+
+Suppose instead that a placement of $s\Gamma$ fits strictly in $K_b$. Call the placed trace $Z$. Its horizontal span is at most $s\, .987a$ and its vertical span is less than one. Two diagonal images of $Z$ can be put strictly inside $K_a$:
+\begin{enumerate}
+ \item $\operatorname{diag}(a/b,1)Z$ by the definition of the family,
+ \item a translate of $\operatorname{diag}(1.005,1-\tau)Z$ by \eqref{inout}, since
+ $1.005\cdot1.003\cdot .987<1-\tau$.
+\end{enumerate}
+Interpolate the two affine maps pointwise, giving the second weight
+\[
+ \lambda=\frac{1-a/b}{1.005-a/b}\le200\Delta.
+\]
+Convexity of the interior places a translate of $\operatorname{diag}(1,1-\lambda\tau)Z$ strictly inside $K_a$. Now
+$s(1-\lambda\tau)\ge1+(.001-1.003\cdot200\tau)\Delta>1$.
+Contract the two coordinates about zero by factors $1/s$ and $1/[s(1-\lambda\tau)]$. Positive diagonal contractions preserve the interior by the sign symmetries. This places a translate of $Z/s$ in the interior of $K_a$, contradicting escape. We have proved $\beta(K_b)\le s\beta(K_a)\le sD_a<D_b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+The two parameter sets on which the respective alternatives are attained are closed. Indeed $\beta(K_a)$ is continuous by containment and homogeneity, since $K_a\subset K_b\subset (b/a)K_a$ for $a<b$. Rooted constant-speed optimizers along a convergent sequence have a uniformly convergent subsequence by the common diameter bound. Strict fitting of the limit would persist by uniform convergence and support continuity. Lower semicontinuity of length thus makes the limit optimal, and widths pass to the limit. The alternatives are distinguished by $m=0$ versus $m\ge .98$.
+
+Both closed sets are nonempty and cover $[1,4]$, so they meet. By Lemma~\ref{strict} they meet at just one $a_*\in(1,4)$. Below $a_*$ all optima are segments. Above it every optimum has width at least $.98$.
+
+Give an alleged algorithm a name for $a_*$ consisting of rationals within $2^{-j}$ at each requested precision $j$, with strict slack at every query. Read a finite output or, for a name of a trace, ask for its Hausdorff approximation to precision $1/32$. Only finitely many answers have been read. All these answers extend to valid names on both sides of $a_*$. The support oracle can be computed from such a name by the displayed formula. Signed distance, positive outside, is $\max_{|u|=1}(u\cdot x-h_a(u))$, by nearest-point projection outside and the largest centered inscribed disk inside. The maximum is computable by a mesh with Lipschitz bound $|x|+3$ in the direction variable. Thus neither oracle changes the argument.
+
+The same output must work on both sides. Width is invariant under rigid motions and changes by at most twice the Hausdorff distance. Even with the extra output error, its width would be at most $5/16$ and at least $.98-5/16$ simultaneously. This is impossible. The argument allows the output to depend on the input name and does not presume a unique optimizer.
+\end{proof}
+
+\begin{cor}\label{sign}
+The switch parameter $a_*$ is a computable real. Selecting an optimal trace even on this family can decide a weak sign choice for arbitrary real input $x\in[-1,1]$, with either sign allowed at zero.
+\end{cor}
+\begin{proof}
+For a rational parameter build the finite history tree for $3K_a$ using $R=7$. By \eqref{series}, at level $14$ the projection along every infinite branch, integrated and divided by $3c^2$, approximates the corresponding original trace within $1/32$, since $(4\cdot 14^2/3)2^{-14}<1/32$. Here $c=1/\beta(3K_a)\ge1/14$ is computable by \eqref{sandwich}. A further error of $1/32$ is ample to compute the width to total error less than $1/4$, using the factor two for Hausdorff error and a directional mesh for each polygon. For instance a polygon in $B(0,M)$ has widths $2M$-Lipschitz in the unit direction. Classify each prefix of that level by whether the estimated width exceeds $1/2$, using rational estimates. All infinite branches are classified correctly.
+
+Absence of a branch of either type is detectable by searching for a finite depth with no extension of that type, by finite branching. Every optimizer is represented. Hence the rational parameters strictly below and strictly above $a_*$ can both be enumerated. Searching for opposite-side rationals arbitrarily close together computes $a_*$. Finally take $a=a_*+\epsilon x$ with a fixed positive rational $\epsilon<\min(a_*-1,4-a_*)$. Estimating the minimum width of an optimal output distinguishes the two signs when $x\ne0$.
+\end{proof}
+
+This is a uniform obstruction. It makes no assertion that a particular computable forest lacks a computable optimal trace. The cost bounds and finite escaping polygons of Theorem~\ref{main} remain effective on both sides and at the switch.
+
+\clearpage
+\section*{Implementation details}
+\subsection*{Obtaining the initial scale}
+If only enclosures of the original support function are given, evaluations on the four signed coordinate directions give an integer outer radius $M$. For a rational point $z$ and positive rational $r$, the function $u\mapsto h_K(u)-u\cdot z-r$ on the unit circle has Lipschitz bound $M+|z|$. Strict positivity can be certified by finite lower enclosures on successively finer rational direction nets, subtracting the Lipschitz bound times the mesh. Interleave these tests for all rational pairs $(z,r)$ until one succeeds. Nonempty interior guarantees a successful pair. Then $(K-z)/r$ contains the unit disk and one can take any integer $R>(M+|z|)/r$. Its support enclosures follow by translating and scaling the original ones.
+
+\subsection*{Finite-stage recipe}
+For a requested depth $N$, work forward through the levels. Retain all passing histories at intermediate levels. A history that looks preferable now may have no sufficiently long extension.
+\begin{enumerate}
+\item At each level $n=1,\ldots,N$ construct the headings and parameter boxes of Section~3.2. Compute projections for the entire table, including words that cannot extend any previously retained history. Their maximum norm is $M_n$.
+\item For each history retained from the preceding level, append every passing word satisfying box containment at the old headings. At level one start with the empty history. Retain the resulting histories in lexicographic order.
+\item At depth $N$ take the last projection of the first history. Return its scaled integral by \eqref{output}, or the fallback segment for a nonpositive denominator. The lower certificate uses the entire table at depth $N$. A requested precision in length can be attained by increasing $N$ according to Theorem~\ref{main}.
+\end{enumerate}
+No step of this finite procedure tests for an infinite extension. The proof of convergence uses stabilization only after specifying every finite output.
+
+\begin{thebibliography}{99}
+\bibitem{Bell}
+R.~Bellman, \emph{A minimization problem}, \href{https://doi.org/10.1090/S0002-9904-1956-10021-9}{Research Problems}, Bull. Amer. Math. Soc. \textbf{62} (1956), 270.
+\bibitem{Canel}
+J.~Canel, \emph{Bellman's forest problem and computability}, \arx{2609.31352v1} (2026), especially Lemma 4.2 and Section 4.2.
+\bibitem{D0}
+Z.~Deng, \emph{A general solution to Bellman's lost-in-a-forest problem}, \arx{2412.10686v3} (2025), Section 6.1.
+\bibitem{D1}
+Z.~Deng, \emph{Proof and more variations of Bellman's lost-in-a-forest problem}, \arx{2606.13987v4} (2026), Theorems 7 and 9.
+\bibitem{D2}
+Z.~Deng, \emph{Promotion and extension of general escape-covering duality relationship}, \arx{2611.00569v1} (2026), Sections 3.1 and 3.4.
+\bibitem{DQ}
+Z.~Deng, \emph{Numerical investigation of shortest escape path of quadrilaterals in Bellman's lost-in-a-forest problem}, \arx{2611.36757v1} (2026), Section 3.1.
+\bibitem{DI}
+Z.~Deng, \emph{Closed-form exact solution to Bellman's lost-in-a-forest problem in all isosceles triangles}, \arx{2612.38085v1} (2026), Section 2.3, especially (R11)--(R13).
+\bibitem{FW}
+S.~R. Finch and J.~E. Wetzel, \emph{Lost in a forest}, American Mathematical Monthly \textbf{111}, no.~8 (2004), 645--654. \href{https://doi.org/10.1080/00029890.2004.11920126}{doi:10.1080/00029890.2004.11920126}.
+\bibitem{KL}
+D.~K\"ubel and E.~Langetepe, \emph{On the approximation of shortest escape paths}, Computational Geometry \textbf{93} (2021), article 101709. \href{https://doi.org/10.1016/j.comgeo.2020.101709}{doi:10.1016/j.comgeo.2020.101709}.
+\bibitem{atlas}
+ProofAtlas, \href{https://www.proofatlas.ai/collaboration/bellmans-lost-in-a-forest-problem/}{\emph{Bellman's lost-in-a-forest problem}}, Collaboration collection, mathematical statement consulted December 25, 2026.
+\bibitem{TD}
+A.~Temerev and A.~Doria, \emph{The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon}, \arx{2607.24483v1} (2026), especially Appendix A.
+\end{thebibliography}
+\end{document}

@@ -20,6 +20,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 | December 25, 2026 | Main result | Proof |
 | --- | --- | --- |
+| [Bellman’s lost-in-a-forest problem](docs/research-notes/bellman-escape/) | **Proposed proof.** A limit construction for a shortest escape path in every planar convex forest, with matching lower bounds and a limit on computing the optimal trace. | [Paper](docs/research-notes/bellman-escape/paper.pdf) · [Verification notes](docs/research-notes/bellman-escape/verification.md) |
 | [Planar Wasserstein space](docs/research-notes/planar-transport/) | **Partial.** At fixed distortion, approximating each image of a high-dimensional grid requires doubly exponentially many sites. | [Paper](docs/research-notes/planar-transport/paper.pdf) · [Checks](docs/research-notes/planar-transport/check.py) |
 | [Hierarchical causal models](docs/research-notes/hierarchical-causal-models/) | **Partial.** A decision procedure under observation restrictions and an undecidability theorem for a fixed event with countably many groups. | [Finite witnesses](docs/research-notes/hierarchical-causal-models/finite-witnesses/paper.pdf) · [Single parameter](docs/research-notes/hierarchical-causal-models/single-parameter/paper.pdf) |
 | [Hyperfinite unions](docs/research-notes/hyperfinite-unions/) | **Partial.** For each finite subset of a class, the gaps between failures of the approximating partitions tend to infinity. | [Proof and sources](docs/research-notes/hyperfinite-unions/) |
