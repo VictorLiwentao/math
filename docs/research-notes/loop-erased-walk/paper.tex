@@ -1,0 +1,159 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.0in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124A63}
+\definecolor{accent}{HTML}{A54117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A certified expansion for the three-dimensional loop-erased walk exponent},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.7em}\raggedbottom
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, December 25, 2026}
+\usetikzlibrary{arrows.meta}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\LE}{\operatorname{LE}}
+\newcommand{\Es}{\operatorname{Es}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\capn}{\operatorname{Cap}}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\up}{\mathcal U}
+\title[The three-dimensional loop-erased walk exponent]{A certified expansion for the growth exponent\\ of three-dimensional loop-erased random walk}
+\begin{document}
+\begin{abstract}
+We give two variational formulas for the growth exponent of
+three-dimensional loop-erased random walk, one from each side.
+They yield an exact series with digits in $\{0,1,2\}$ and error
+at most $2^{-j}$ after $j$ digits. Each digit is specified by a
+terminating search using no unknown comparison constants. We first
+compute the law of the limiting trace by inverting Brownian loop
+decoration. We then compare survival through many annuli with two
+experiments in a single bounded ball. The expansion is intended for
+exact specification. Its bounds make numerical evaluation impractical.
+\end{abstract}
+\maketitle
+\section{Two formulas for one exponent}
+
+Let $S$ be simple random walk from 0 on $\Z^3$, $\tau_n$ its first
+exit from the open ball $B_n$ of radius $n$, and $M_n$ the number of
+steps left after chronological loop erasure of $S[0,\tau_n]$. Write
+\[
+ \beta=\lim_{n\to\infty}\frac{\log\E M_n}{\log n},\qquad
+ \alpha=2-\beta .
+\]
+The limit exists, $1<\beta\le 5/3$, and $\beta$ is almost surely the
+Hausdorff dimension of the scaling limit
+\cite{g,sh,li}. Cai \cite[Theorem 1.3]{anc} improves the lower
+bound to $3/2$. In two dimensions the growth exponent is $5/4$
+\cite{mas}. In three dimensions Shiraishi asks how to compute the
+exact escape exponent $\alpha$ \cite[Remark 5.2.2]{sh}.
+
+Our formula uses two probabilities $L_R,U_R$ specified in
+Section~\ref{sec:probes}. Each involves a Brownian motion and an
+independent compact set whose law is specified by Brownian loops.
+Neither experiment uses a growth exponent or a natural time
+parametrization. Let $R$ run through powers of two at least $2^{12}$.
+Set
+\[
+ C_*=10^{10^{20}},\qquad
+ \lo_R=C_*^{-1}L_R-C_*/R,\qquad
+ \up_R=C_*(U_R+1/R).
+\]
+\begin{theorem}\label{main}
+With the conventions above,
+\begin{equation}\label{variational}
+ \boxed{\displaystyle
+ \beta=2+\sup_{R:\,\lo_R>0}\frac{\log \lo_R}{\log R}
+      =2+\inf_R\frac{\log \up_R}{\log R}.}
+\end{equation}
+The left-hand tests are lower semicomputable and the right-hand
+tests upper semicomputable, uniformly in $R$. In particular the finite
+search in Section~\ref{alg} produces digits $d_j\in\{0,1,2\}$ with
+\begin{equation}\label{digits}
+ \beta=1+\sum_{j\ge1}\frac{d_j}{2^{j+1}},
+ \qquad 0<\beta-1-\sum_{j=1}^k\frac{d_j}{2^{j+1}}<2^{-k}.
+\end{equation}
+A fixed series of nonnegative terms, independent of digit choices,
+is given in Corollary~\ref{cor:fixed}.
+\end{theorem}
+
+
+Li and Shiraishi \cite[Theorem 1.2]{li} proved that the dyadic
+escape probabilities are $c2^{-n\alpha}(1+O(2^{-n\delta}))$ for
+some $c,\delta>0$. This implies abstract computability by hard-coding bounds on the
+implicit constants and taking consecutive ratios. Our tests specify
+all necessary constants. They give no new decimal estimate or
+simplification to familiar constants.
+
+\subsection*{Idea of the proof}
+The difficulty is to certify a statement about arbitrarily many scales
+from an experiment at one scale. For the upper bound, ignore all
+intersections near the centre. For the lower bound, insist that the
+paths arrive and depart in opposite cones. These changes make the
+experiments insensitive to the incoming paths up to explicit factors.
+The central comparison is \eqref{suffix}. Factoring loop weights at
+the \emph{last} inner visit makes the cost of the incoming history
+cancel against the normalization of a conditioned walk. Iteration
+then places $R^{-\alpha}$ between $\lo_R$ and $\up_R$.
+
+Two separate arguments turn this comparison into an expansion.
+The first is analytic. Both experiments have probability of order
+$R^{-\alpha}$, so even large fixed multiplicative losses disappear on
+the logarithmic scale. The second is algorithmic. Weak convergence
+alone gives no certificate that two limiting traces intersect.
+In Section~\ref{sec:effective} we control a close approach without an
+intersection and then recover the trace law from a countable family
+of finite-precision tests. This is where we use the recent Brownian
+characterization of Cai, Li and Shiraishi \cite{cai}.
+\input{effective}
+\input{extraction}
+\input{series}
+\input{appendix}
+\begin{thebibliography}{99}
+\bibitem{anc} G. Cai, \emph{A quadratic ancestor inequality for spanning trees}, preprint (2026), \arx{2610.22180}.
+\bibitem{caiu} G. Cai, D. A. Croydon, X. Li and D. Shiraishi,
+\emph{Universality of loop-erased random walks, uniform spanning trees
+and random walk loop-catchers in three dimensions}, preprint (2026),
+\arx{2612.24071}.
+\bibitem{cai} G. Cai, X. Li and D. Shiraishi, \emph{Characterization
+and scaling limit of three-dimensional loop-erased random walk and
+random-walk loop-catchers}, preprint (2026), \arx{2610.12047}.
+\bibitem{ll} G. F. Lawler and V. Limic, \emph{Random Walk: A Modern
+Introduction}, Cambridge Studies in Advanced Mathematics 123,
+Cambridge University Press, 2010, Chapters 4, 6 and 9.
+\bibitem{li} X. Li and D. Shiraishi, \emph{One-point function estimates
+for loop-erased random walk in three dimensions}, \arx{1807.00541}
+(2018), Theorem 1.2 and Corollary 1.3.
+\bibitem{lps} R. Lyons, Y. Peres and O. Schramm, \emph{Markov chain
+intersections and the loop-erased walk}, Ann. Inst. H. Poincar\'e
+Probab. Statist. \textbf{39} (2003), 779--791.
+\bibitem{mas} R. Masson, \emph{The growth exponent for planar
+loop-erased random walk}, Electron. J. Probab. \textbf{14} (2009),
+\arx{0806.0357}.
+\bibitem{ss} A. Sapozhnikov and D. Shiraishi, \emph{On Brownian
+motion, simple paths, and loops}, \arx{1512.04864} (2015).
+\bibitem{g} D. Shiraishi, \emph{Growth exponent for loop-erased random
+walk in three dimensions}, \arx{1310.1682}, version 7 (2016).
+\bibitem{sh} D. Shiraishi, \emph{Hausdorff dimension of the scaling
+limit of loop-erased random walk in three dimensions}, \arx{1604.08091}
+(2016), Theorem 1.1.1 and Remark 5.2.2.
+\end{thebibliography}
+\end{document}

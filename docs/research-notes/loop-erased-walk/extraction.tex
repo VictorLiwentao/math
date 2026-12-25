@@ -1,0 +1,198 @@
+
+\section{Two finite-scale probes}\label{sec:probes}
+We give details of the comparisons because ineffective separation constants must not enter the formula. Let $R\ge 2^{12}$ be dyadic and put $M=R^6$. Let $K_M$ be the radial scaling trace in $B_M$ from 0 and $W$ an independent Brownian motion from 0. For $a>0$, write $W^a$ for the path stopped on first exit of $B_a$. Denote by $C_+(c)$ and $C_-(c)$ the open cones $\pm x_1>c|x|$.
+Define
+\begin{align*}
+ U_R&=\PP\{W^{R/16}\cap K_M\cap\{|x|>32\}=\varnothing\},\\
+ L_R&=\PP\{\text{the following conditions hold for }W^R,K_M\}.
+\end{align*}
+The conditions for $L_R$ are
+\begin{enumerate}
+\item the two traces are disjoint in $4\le |x|\le 1.01R$,
+\item in $4\le|x|\le 12$ the loop erasure lies in $C_+(9/10)$ and the Brownian trace in $C_-(9/10)$,
+\item in $7R/10\le |x|\le 1.01R$ they lie respectively in $C_+(4/5)$ and $C_-(4/5)$.
+\end{enumerate}
+These are open conditions on compact traces. Consequently $L_R$ is lower semicomputable.
+$U_R$ is upper semicomputable by Lemma~\ref{effective}. The probability of a hit exactly at the terminal endpoint is zero by independence and Brownian polarity of any fixed nonzero point for $K_M\subset H_M$, where $H_M$ is a Brownian range.
+
+Here and below SRW means simple random walk and LERW its chronological loop erasure. Write $U_{R,n}$ and $L_{R,n}$ for the analogous lattice probabilities, with distances divided by $n$, in the finite ball $B_{Mn}$, with independent SRW and LERW. We use vertices in all tests. For the upper lattice probe use the stricter requirement of avoiding intersections at $|x|>24$ through exit at $R/8$. Then
+\begin{equation}\label{conv}
+ \limsup_n U_{R,n}\le U_R,\qquad \liminf_n L_{R,n}\ge L_R .
+\end{equation}
+The second assertion is openness. For the first, couple the converging compact traces and walks. Any limiting hit in the indicated open region gives a lattice approach with the fixed radial margins. By local hittability \cite[Theorem 3.1]{ss} (also \cite[Theorem 5.11]{caiu}), with probability tending to one as the approach distance shrinks after the lattice limit, every point close to the LERW in the compact region has arbitrarily small probability to escape a slightly larger ball without a hit. Stop the independent walk at the first such approach and use the strong Markov property. This proves \eqref{conv}. The same argument with strict margins implies that if the lattice lower conditions have a fixed extra margin in all cone angles and annuli, their limsup is at most $L_R$. For a hit at the stopping endpoint the preceding independence argument applies. For a hit on an inner radial boundary use the extra margin there.
+
+\section{Uniform comparisons for a single annulus}
+We work first in lattice units divided by $n$ and let $n$ grow, with $R$ fixed. We use a deliberately loose absolute constant
+\[
+ C_* = 10^{10^{20}} .
+\]
+All fixed numerical estimates below are for sufficiently large $n$. The threshold need not be computed, as only the resulting limiting inequalities are used. We include details about constants.
+
+Expose two independent paths from 0, one an infinite LERW and one an ordinary SRW, through first exit from radius 1. Call their histories $P,Q$ and endpoints $y,z$, respectively. By the domain Markov property the continuation from $y$ is the erasure of a walk from $y$ conditioned to avoid $A=P\setminus\{y\}$. One way to see this is to sum over the last departure times from each vertex before $y$, in order. For each choice the remainder must avoid exactly those earlier vertices. Summing out the choices leaves the same conditional law. One may also condition on a last departure from $y$, since excursions returning to $y$ before that departure disappear on erasure. We call the state separated if in the shell $|x|\ge .7$ the histories lie in $C_+(.8),C_-(.8)$ respectively.
+
+\begin{lemma}\label{step}
+Starting from any histories, the probability that their continuations avoid one another through first exits at $R$ is at most
+\[
+ C_*(U_{R,n}+1/R).
+\]
+Starting from a separated state with histories disjoint except at their original start, the probability that disjointness persists and the new state at $R$ is separated is at least
+\[
+ C_*^{-1}L_{R,n}-C_*/R.
+\]
+Here and below separated at a radius means the same test in coordinates divided by that radius.
+\end{lemma}
+
+\subsection{Elementary lattice estimates}
+We record the quantitative ingredients. The free lattice Green function is asymptotic to $3/(2\pi |x|)$ \cite{ll}, so the bounds $.4/|x|$ and $.6/|x|$ hold at all distances growing to infinity. Consequently the probability of returning to a ball of radius $b$ from distance $a\ge2b$ is at most $2b/a$ for large $n$ by stopping the free Green function. The probability to hit a ball of radius $b$ about a specified point at initial distance at least $a$ satisfies the same bound. In particular after an exit to radius $4$ the chance to avoid $A$ is at least $.4$.
+
+We spell out a useful escape estimate. From an endpoint on the sphere of radius 1 with past inside, stop on hitting the forbidden past or leaving a ball of radius $b=.01$ centered at the endpoint. At least a fraction $10^{-3}$ of the successful exits have displacement in the outward direction at least $.04b$. The same holds in the inward direction from a site $w$ inside radius 8 whose forbidden set is outside radius 8. In coordinates $s$ centered at the endpoint, divided by $b$, and unit preferred direction $v$, the polynomial
+\[
+ H(s)=v\cdot s+\tfrac12\big((v\cdot s)^2-|s|^2/3\big)
+\]
+is exactly lattice harmonic. In the outward case forbidden points have $v\cdot s\le0$, and in the inward case $v\cdot s\le b|s|^2/(2|w|)$ for $|w|=8+o(1)$. Thus $H\le0$ at a forbidden hit. On exit, $H\le2$ and $H\le-.1$ if $v\cdot s\le.04$. Optional stopping gives the assertion.
+
+We use a quantitative tube convention. Given two points connected by a polygonal path of length at most 100, with its $10^{-5}$-neighbourhood available, the Green function in that neighbourhood between the endpoints is at least $10^{-10^{12}}/n$. To check, put $h=10^{-7}$, take successive centers along the path spaced by at most $h$, and require visits to balls of radius $h/4$ about them before leaving balls of radius $10h$ about the previous centers. From within the previous ball of radius $h/4$, if not already successful, the chance is at least $.01$ by stopping the free Green function about the target center at the two boundaries. The chain alone gives probability at least $10^{-10^{12}}$ of reaching the final ball inside the tube. For the final Green factor subtract the free Green bound after exit from the initial value near the last center. There are at most $10^9+2$ stages. We will also use this estimate with any fixed tube widths and lengths when no numerical constant is required.
+
+
+\subsection{Last visits and the connecting Green function}
+Write $G_D(u,v)$ for the unscaled expected visit count before killing on leaving $D$. Green entries and loop weights below use lattice coordinates, with geometric radii still quoted in units of $n$. Let $D_n=B_{Mn}$. First use a walk from $y$ stopped on exit from $D_n$ conditioned to avoid $A$, with normalizer $h_y$. Let $\lambda$ be a prescribed loop-erased suffix from its last site $w$ inside radius 8, with all later vertices outside. Write $\lambda^+$ for its vertices after $w$ inside the domain. The split is shown in Figure~\ref{fig:split}. The probability of this suffix is
+\begin{equation}\label{suffix}
+ q(\lambda)\mathcal F_{D_n\setminus A}(\lambda)
+ \frac{G_{D_n\setminus(A\cup\lambda^+)}(y,w)}
+ {h_y G_{D_n\setminus(A\cup\lambda^+)}(w,w)} ,
+\end{equation}
+where $q=6^{-|\lambda|}$ counts edges and $\mathcal F_V$ is the exponential of unrooted random-walk loop mass in $V$ hitting the vertices of the suffix in the domain, including $w$. Indeed the standard LERW path weight is $q$ times the exponential of loop mass hitting its vertices \cite{ll}. Assign first all loops hitting the suffix to that suffix. The remaining sum over simple connectors to $w$ is the first-hit probability in the slit domain, giving the Green ratio. Restricting the connector to a tube is bounded below by using the corresponding tube Green ratio, since this only discards loops. For ordinary walks stopped at any radius greater than 8 the corresponding suffix formula is $q(\lambda)G_{B_{an}}(z,w)$ if stopped at $a$, since repeats on the connector are allowed. We use last sites strictly inside a sphere, so all relevant $w$ lie in the one-step inner layer.
+
+\input{figure}
+For \eqref{suffix}, $\mathcal F_{D_n\setminus A}/\mathcal F_{D_n}$ lies between $e^{-100}$ and 1. In fact the removed loops must meet the ball of radius 2 and exit radius 7. Mark the last site in the former before such an excursion. Counting all possible marks bounds their unrooted mass by
+\[
+ \sum_{x\in B_{2n}} \PP_x(\tau_{7n}<T^+_{B_{2n}})\,
+    \sup_{|v|\ge 7n} G(v,x) \le 100.
+\]
+Here $T^+$ is first positive hitting time. The sum of probabilities alone is the capacity of the inner ball in the outer ball, at most $20n$ by the last-exit decomposition from 0 using $G_{B_{7n}}(0,x)=G_{B_{7n}}(x,0)\ge .09/n$. The marking bound follows by summing over all cyclic roots, which cancels the inverse-length factor in loop mass.
+
+Let $p_y$ denote the probability of leaving the $.01$ ball about $y$ before hitting $A$, and $p_w$ the probability of leaving the $.01$ ball about $w$ before hitting $\lambda^+$. Then
+\begin{equation}\label{connect}
+ c_0p_y\le h_y\le p_y,\quad
+ G_{D_n\setminus(A\cup\lambda^+)}(y,w)\le 10 p_y p_w/n,\quad
+ c_0=10^{-10^{14}} .
+\end{equation}
+The upper bound follows by stopping at both ends and reversing at the second end, then using the free Green bound. For the first lower bound use the outward part of the successful exits at $y$ and a fixed tube to radius 4, then avoid the past. For a fresh walk from 0 one similarly has a lower bound $c_0 p_w/n$ for the connecting Green function even if required to stay in $B_{16n}$, using the inward exits at $w$ and a tube to 0 inside radius 8. Diagonal Green factors lie between 1 and 10 (the latter follows for example by Fourier integration using $1-\cos t\ge 2t^2/\pi^2$ on $[-\pi,\pi]$).
+
+If $P,Q$ are separated and $w\in C_+(.9)$, the connecting Green function from $y$ is at least $c_0 p_y p_w/n$ even in a tube contained in $C_+(.6)$ between radii $.8$ and $8.1$, avoiding both $A$ and $Q$ and avoiding $\lambda^+$. More precisely include both endpoint balls intersected with the allowed region, and use the escape estimate at both ends. The favorable exit points have radial clearance at least $.0003$ from their respective spheres for large $n$. Join them by radial segments to radius 3 and a shorter spherical arc there. The $10^{-5}$-neighbourhood stays inside the two spheres' intervening annulus and in the prescribed cone. The same argument for the ordinary connector from $z$ to a negative-cone $w$ costs at most a factor $c_0^{-1}$ against the fresh Green upper bound $1/n$, with a tube in $C_-(.6)$ between radii $.8$ and $8.1$. These assertions use the stated tube bound and the strong Markov property at both ends. In the Green lower bound, splitting paths at their first departure from the first ball and their last entrance into the second ball counts no path twice.
+
+In particular, for any pair of prescribed suffixes, the product probability starting from the two histories is at most $c_0^{-6}$ times the fresh probability with both connectors confined to radius 16. For the ordinary connector the unrestricted upper bound is $1/n$ and the restricted lower bound is $c_0/n$. In the separated case, if the two suffix starting locations are in the appropriate $.9$ cones, the product probability with the indicated two cone connectors is at least $c_0^6$ times the unrestricted fresh probability. These claims follow by substitution in \eqref{suffix} and \eqref{connect}, with $p_y$ cancelling the normalization. For the lower comparison we require $\lambda^+$ not to meet $A$, automatic by the radii.
+
+
+\subsection{Completion of Lemma~\ref{step}}
+We can replace the infinite continuation by its version in $D_n$, to compare initial loop-erased portions through exit of radius $R$, at probability cost at most $100/R^2$. Indeed under the finite conditioning on avoiding $A$, further conditioning on avoiding it forever changes the law by at most $4/M$ in total variation by the return bound. Except with probability at most $40/R^2$, the raw walk, after first reaching $R^3$, never returns to $B_{2R}$ and, after first reaching $M$, never returns to $B_{2R^3}$. The same return bound applies under conditioning with an extra factor at most two, by the strong Markov property at those spheres. On this event the two erasures agree through first exit of $R$. To see this, every retained site inside radius $R$ has raw time before the first exit of $R^3$. The last-visit rule at such sites is unchanged by extending past exit of $M$.
+
+For the upper bound, given the finite loop-erased continuation through first exit of $R$, its further erasure can be required never to re-enter $B_{R/4}$ for a factor at least $c_0$. Indeed the same outward escape argument as in \eqref{connect}, now at scale $R$, applies to the entire past. From favorable exits use an outward tube to radius $4R$ and avoid the whole past thereafter. The initial escape probability divides out in the conditional law. Thus we can require the two suffixes, taken from the last visit to radius 8 for the loop erasure in $D_n$ and for the SRW stopped at $R/8$, to be disjoint. These suffixes are disjoint whenever the original successful crossing is followed by this extra requirement. Apply the upper suffix comparison. With fresh connectors confined to radius 16, disjoint suffixes imply the upper lattice probe. This gives the asserted upper bound.
+
+For the lower bound, retain from the fresh lower probe just the two suffixes, for the ordinary walk up to $R$ and for the erasure up to $M$. The projected event on suffixes has probability at least $L_{R,n}$. Both starting sites satisfy the required cone conditions. Apply the lower comparison. The imposed connectors stay in opposite cones and avoid all opposing histories, and the suffixes stay outside radius 8 after their starting sites. In their possible overlap with the opposing connectors, the suffixes obey the stronger inner cone conditions. The connectors stay below radius $8.1$, so the first exit of $R$ occurs on each suffix. The outer cone restrictions give the desired separated state, and disjointness of the suffixes in the tested shell suffices. The preceding coupling then gives the lower bound. This proves the lemma.
+
+\section{Why the tests close}\label{sec:rates}
+We prove
+\begin{equation}\label{rates}
+ U_R\lesssim R^{-\alpha},\qquad L_R\gtrsim R^{-\alpha}
+\end{equation}
+for all large dyadic $R$. Implicit constants in this section are used only to prove termination.
+Use the escape probabilities of \cite[(2.7)--(2.8), Corollary 1.3]{li}.
+For integer lattice radii $1\le m<b$, stop two independent walks from 0
+at exit from $B_b$ and erase the first. The probability that the second
+walk after time zero misses the entire erasure is $\Es(b)\asymp b^{-\alpha}$.
+For avoidance of just the suffix from the last visit to the outer vertex
+boundary of $B_m$, the probability is
+$\Es(m,b)\asymp(m/b)^\alpha$. We only need separated scales.
+We use open lattice balls as in \cite{li}, and leave a radial margin
+whenever passing between a last interior visit and a last boundary visit.
+For infinite LERW against SRW, both through first exit of $B_b$, write
+$\Es_\infty(b)$ for the full avoidance probability with the same time-zero
+convention. We give a short derivation of its order below to avoid any
+change of boundary convention in \cite[Proposition 6.2.1]{g}.
+
+We will repeatedly replace a radial LERW by one in a larger ball for events of its initial segment through radius $s$, provided both domain radii are at least $2s$. The density ratios are bounded above and below absolutely, uniformly even when the larger radius is infinite. Indeed for a prescribed initial segment the product of transition probabilities and exponential of loop mass hitting the past before the tip is multiplied by the corresponding escape probability from the tip. The additional loop mass is bounded by the same marking argument as above, now between radius $s$ and $2s$. Indeed $G_{B_{2s}}(0,x)=G_{B_{2s}}(x,0)\gtrsim 1/s$ for $|x|\le s$ by subtraction at the outer sphere in lattice units. Thus the capacity factor is $O(s)$ and the Green return factor $O(1/s)$. For the analogous comparison with buffer four see \cite[Corollary 4.5]{mas}. The escape probabilities compare by transience from $2s$ (the return probability tends to $1/2$).
+
+
+\subsection{Outer separation and the upper estimate}
+We will need a uniform estimate near the outer endpoints. Expose both paths from 0 through first exit of radius $s/4$, and take the LERW domain radius at least $2s$. Conditional on any histories, at first exit of radius $s$ the probability that either endpoint is within $\epsilon s$ of the opposing path through its first exit is $O(\epsilon)$, uniformly for each fixed small $\epsilon$ and sufficiently large lattice scale. Indeed the two futures are independent. Fix the opposing endpoint by conditioning on its entire path. The SRW from $s/4$ hits an $\epsilon s$-ball about that endpoint with probability $O(\epsilon)$. For the other path, the underlying walk conditioned to avoid its past, once it reaches $s/2$, has law dominated thereafter by the ordinary walk times an absolute constant, by transience. Its loop erasure is a subset. Neither old history can get close to the other endpoint. This proves the assertion.
+
+If the two endpoint clearances are at least $\epsilon s$, both paths can be continued at fixed positive conditional probability, depending only on $\epsilon$, in disjoint outward tubes, avoiding the opposite past. More precisely they can be directed to opposite arbitrarily narrow fixed cones by radius $2s$, and kept there up to $4s$. Use endpoint balls of radius $\epsilon s/100$, the harmonic estimate above at the LERW end, then disjoint arcs in the free annulus. For the ordinary walk no conditioning is needed. For the LERW force the underlying walk and divide by its avoidance probability, which is at most the probability of the initial successful small-ball exit. Uniform tube widths follow by compactness of the pairs of directions at least $\epsilon$ apart. For each pair there exist disjoint arcs, for instance by moving along spheres of increasing radii through a path in the configuration space of two distinct points of the sphere. Their disjoint tubular neighbourhoods work also for nearby endpoints. If the domain extends much farther, continue out to $16s$ in the same cones and then require no return inside $5s$ by transience. The resulting erasure retains the required cone constraints. The same reasoning works with any fixed adjustment of these radii leaving positive gaps.
+
+For the upper estimate define $E(s)$ to be the lattice probability of disjointness outside radius 64 through both first exits of $s$, with LERW domain $M$, where $1\le s\le R/4$ and $n$ is implicit. We may restrict to $s\ge 512$ in the following recursion. Bad endpoint clearances contribute at most $C\epsilon E(s/4)$ by the preceding observation. For the good event use instead the domain ending at $4s$, by the buffered initial-segment comparison. Extend the paths disjointly through their exits there. The resulting event entails avoidance of the terminal LERW portion after its last visit to radius 65. Consequently
+\[
+ E(s)\le C(\epsilon)\Es(65n,4sn)+C\epsilon E(s/4).
+\]
+Iterate with $4C\epsilon<1/2$, using $\alpha<1$ and bounding the initial terms by one. This gives $E(s)\lesssim s^{-\alpha}$ throughout the range, in particular $E(R/32)\lesssim R^{-\alpha}$ uniformly for large $n$. On the continuum upper event there is no intersection of the full loop erasure with the ordinary trace through radius $R/32$ in the closed region $|x|\ge64$. This latter avoidance is open on stopped traces, so $U_R\le\liminf_n E(R/32)$, proving the upper estimate.
+
+
+This argument proves $\Es_\infty(b)\asymp b^{-\alpha}$ as well.
+For the upper bound run the same recursion with infinite domain and
+a fixed large reference unit $n_0$, through radius $s=b/n_0$.
+All that is needed at each step is that the physical radius $sn_0$
+exceed a fixed threshold depending on the chosen $\epsilon$, which we
+ensure by the choice of $n_0$. Use the trivial bound below $s=512$.
+Round the outer continuation radius up to an integer if necessary.
+Full avoidance implies avoidance outside $64n_0$. For the lower bound,
+the event counted by $\Es(4b)$ implies avoidance of both prefixes
+through radius $b$. Transfer that prefix event to the infinite domain
+by the preceding comparison.
+
+\subsection{Making room at the inner endpoints}
+For the lower estimate first use a radial domain ending at $b=R/2$, with both walks stopped there. Write $F(t)$ for disjointness of \emph{the two suffixes} from their respective last visits to radius $t$, for $t=24,48$. Then
+\[
+ \PP(F(24))\ge\Es(23n,bn)\gtrsim R^{-\alpha},
+ \qquad \PP(F(48))\lesssim R^{-\alpha}.
+\]
+Indeed, the suffix at 24 lies within the suffix from the last radius-23 boundary visit. Given the two suffixes at 48, the ordinary connector from 0 has probability bounded below of staying in radius 96 by the ratio of its restricted and unrestricted Green functions. Thus a fixed fraction of $F(48)$ implies that the entire SRW avoids the LERW suffix after its last visit to radius 129, giving the second inequality by $\Es(129n,bn)$. The radii 23 and 129 leave more than a lattice step of slack for the inner boundary convention.
+
+We give the inward separation argument so that the precise conventions on reversing an exit distribution do not matter. Conditional on suffixes at 48, their independent connectors, viewed backwards, each visit any given ball of radius $\eta$ centered on the radius-24 sphere with probability $O(\eta)$, for fixed $\eta>0$ and large $n$. For the ordinary connector this follows by summing reversed walk weights from its endpoint $w$ to 0 via the test ball and dividing by $G_{B_{bn}}(w,0)\gtrsim 1/n$. For the loop-erased connector use \eqref{suffix} without past. Before erasing, the connector has the law of a walk from 0 to its first hit of $w$, avoiding $\lambda^+$. The denominator is $\gtrsim p_w/n$ by the inward estimate at scale 48. Reversing ordinary path weights, a hit of the test ball costs at most $C p_w\eta/n$: first leave the small endpoint ball avoiding $\lambda^+$, then hit the test ball with probability $O(\eta)$, and use a free Green function to 0 from there. Erasure only deletes sites. Conditioning on the opposite connector gives the same bound for a hit near its last radius-24 site. The suffixes at 48 themselves are too far away. Using $F(24)\subset F(48)$, we can therefore choose $\eta>0$ fixed so that probability $\gtrsim R^{-\alpha}$ remains on $F(24)$ with both inner endpoints at distance at least $\eta$ from the opposite suffix.
+
+Given such suffixes at 24 we can require the two fresh connectors to 0 to be disjoint outside radius 3 and in the respective cones $C_\pm(.96)$ between radii 3 and 13, with probability bounded below. Inward endpoint balls of radius $\min(.001,\eta/100)$ avoid the opposing suffix. For the LERW connector the inward escape argument and path reversal give a tube Green lower bound $c(\eta)p_w'/n$ where $p_w'$ uses this smaller endpoint ball. The unrestricted Green upper bound is $C p_w'/n$ by the same first departure. The ordinary connector uses the corresponding tube Green bound without a forbidden set. As in the outward construction join the inward exit patches along disjoint tubes, now through the annulus between radii 14 and 24, to narrow opposite radial tubes. They may merge inside radius 2. The tubes can be made uniformly positive in width by compactness and chosen to stay inside radius 24 except at the endpoint balls.
+
+For each fixed pair of favorable exit points the Green lower bound can use a different tube, since the first departures from the endpoint balls are disjointly counted. Here one sums reversed Green path weights before passing to a first hit. In forward order, truncate the erasing connector at its first visit to $w$. The sum of weights of discarded continuations per prefix is bounded by $G_{D\setminus\lambda^+}(w,w)\le10$, where $D$ is the current lattice domain. Thus the lower bound survives division by 10, even if the different tubes overlap. Truncating and erasing preserve the geometric constraints. Thus the two full traces are disjoint outside radius 3 with the stated inner restrictions, at probability $\gtrsim R^{-\alpha}$.
+
+Retain just the initial portions through first exits of $s=R/4$ and transfer to LERW domain $M$ by buffered comparison. The resulting event on prefixes still has probability $\gtrsim R^{-\alpha}$. Its portion with poor endpoint clearances is at most $C\epsilon R^{-\alpha}$ by the outer endpoint observation and the upper recursion applied at $s/4$ (the identical recursion applies up to $R/4$). Choose $\epsilon$ small and continue as above, keeping disjointness outside radius 3 and directing the paths into $C_\pm(.9)$ by radius $.6R$, with both avoiding radius 13 on these extensions. Stop the ordinary path at $R$ and force the subsequent LERW, after the imposed tube, to avoid radius $1.1R$ by transience. These are the lower conditions with strictly enlarged annuli and tighter cones. The margin version of \eqref{conv} proves the lower estimate in \eqref{rates}.
+
+\section{Algorithm and tail bound}\label{alg}
+Fix $R$ first. By \eqref{conv} and Lemma~\ref{step}, for every $\delta>0$ and every sufficiently large lattice scale $n$ the one-step survival probability is at most $C_*(U_R+R^{-1})+\delta$. From a separated state the probability to survive and remain separated is at least $C_*^{-1}L_R-C_*/R-\delta$. Iterate at $n,nR,\ldots,nR^{k-1}$ with this \emph{same} $n$ fixed. The separated starting event has strictly positive probability, for example by following opposite straight lattice paths out to $n$ and requiring the raw LERW walk never to return to that segment. Disjointness throughout means the ordinary walk after time zero misses the entire erased prefix, including the origin. For clarity, let $p_n>0$ be the starting probability just described. Write $a=(C_*^{-1}L_R-C_*/R-\delta)_+$ and $b=C_*(U_R+R^{-1})+\delta$. Independence of the conditional futures gives
+\[
+ p_n a^k\le\Es_\infty(nR^k)\le b^k .
+\] By the infinite LERW disjointness estimate, taking $k$-th roots then letting $\delta\downarrow0$ gives
+\[
+ C_*^{-1} L_R-C_*/R\ \le\ R^{-\alpha}\ \le\ C_*(U_R+1/R).
+\]
+This is why none of the thresholds in the lattice estimates is an input to the computation.
+
+In particular $\lo_R\le R^{\beta-2}\le\up_R$ for every allowed
+$R$. Since $\alpha<1$, \eqref{rates} gives $\lo_R\gtrsim R^{-\alpha}$
+for all sufficiently large $R$ and $\up_R\lesssim R^{-\alpha}$ there.
+Taking logarithms to base $R$ proves \eqref{variational}. The
+semicomputability directions were proved in Section~\ref{sec:probes}.
+
+\subsection*{A digit rule with overlapping intervals}
+Start with $J_0=[1,2]$. If $J_{j-1}=[x,x+h]$, form three intervals
+\[
+ J(d)=[x+dh/4,\ x+dh/4+h/2],\qquad d=0,1,2 .
+\]
+Search in parallel for an $R$, and certified rational bounds $l<L_R$
+and $u>U_R$, with $C_*^{-1}l-C_*/R>0$ and
+\[
+ \left[
+  2+\frac{\log(C_*^{-1}l-C_*/R)}{\log R},\
+  2+\frac{\log(C_*(u+1/R))}{\log R}
+ \right]\subset \operatorname{int}J(d).
+\]
+Use outward rational rounding and require strict inclusion. At each
+stage one may add the next finite test in order of binary description
+length, advance every active test one step, and break simultaneous ties
+by least $d$. Take the first success, set $d_j=d$ and $J_j=J(d)$.
+
+The invariant is $\beta\in\operatorname{int}J_{j-1}$. The three
+interiors cover this open interval, including the bisection point.
+The two ideal bounds converge to $\beta$ along the same powers of two,
+so there is a witness with strict slack. Both probability searches
+therefore succeed in finite time. This avoids any test of equality
+of a real number with a dyadic threshold. The left endpoint advances
+by $d_j2^{-j-1}$ and the length halves. This gives \eqref{digits}
+and concludes the proof of Theorem~\ref{main}.

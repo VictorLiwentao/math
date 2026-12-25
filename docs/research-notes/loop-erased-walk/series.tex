@@ -1,0 +1,58 @@
+\section{A fixed series of Brownian probabilities}\label{sec:fixed}
+
+There is also an expansion whose terms are independent of how a search
+is scheduled. Only a slight smoothing of the two experiments is needed.
+
+Let $t$ be uniform on $[0,1]$, independently of both traces.
+In $U_R$ replace the inner threshold $32$ by $32+t$. In $L_R$
+replace the three closed radial ranges in order by
+\[
+ [4-t/4,(1.01+.01t)R],\quad
+ [4-t/4,12+t/4],\quad
+ [(.70-.01t)R,(1.01+.01t)R],
+\]
+and increase both cone parameters by $.01t$. Let $\bar U_R,\bar L_R$
+be the resulting probabilities, averaged over $t$.
+
+\begin{cor}\label{cor:fixed}
+For $R_j=2^{2^{j+4}}$, $j\ge0$, define
+\begin{align*}
+ A_j &= 2+\log_{R_j}\max\{R_j^{-1},C_*^{-1}\bar L_{R_j}-C_*/R_j\},\\
+ B_j &= 2+\log_{R_j}\min\{1,C_*(\bar U_{R_j}+1/R_j)\}.
+\end{align*}
+These are uniformly computable reals. With $H_{-1}=1$ and
+$H_j=\max_{0\le i\le j}A_i$, we have
+\begin{equation}\label{fixed}
+ \boxed{\displaystyle \beta=1+\sum_{j=0}^\infty (H_j-H_{j-1})},
+ \qquad 0\le \beta-H_j\le B_j-H_j=O(2^{-j}).
+\end{equation}
+In particular the error after any truncation is bounded by a specified
+computable quantity, without estimating the implicit constant.
+\end{cor}
+
+\begin{proof}
+We have $\bar U_R\ge U_R$ and $\bar L_R\le L_R$. The upper estimate
+in \eqref{rates} applies unchanged to $\bar U_R$ since $33<64$.
+For $\bar L_R$ the construction at the end of Section~\ref{sec:rates}
+has strict slack even for $t=1$: the inner restrictions apply from
+3 to 13 with cone parameter $.96$, and the outer ones from $.6R$
+to $1.1R$ with parameter $.9$. It gives $\bar L_R\gtrsim R^{-\alpha}$.
+Consequently $A_j\le\beta\le B_j$ and $B_j-A_j=O(1/\log R_j)$.
+Taking running maxima from below proves the formula.
+
+For computability, the open disjointness and cone tests and the
+strict-region hit test of Lemma~\ref{effective} work with the extra
+uniform parameter. The latter can for example be certified on rational
+rectangles of parameter and position lying strictly in the test
+region. For $\bar U_R$, absence of a hit on the closed region
+$|x|\ge32+t$ gives the other semidecision. For $\bar L_R$, a failure
+is certified from below by an intersection strictly inside the first
+radial range, or a strict cone violation strictly inside its range.
+Here a hit at the terminal Brownian endpoint has probability zero as
+before. For each fixed pair of traces the two strict tests for each
+experiment leave at most one parameter undecided: increasing $t$
+strictly relaxes the upper experiment, and strictly tightens every
+constraint of the lower experiment. Thus after averaging, each of the
+two opposing tests accounts for the entire complement of the other
+up to a null event. This proves the assertion.
+\end{proof}

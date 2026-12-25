@@ -1,0 +1,340 @@
+\section{Computing the continuum trace}\label{sec:effective}
+We first give an explicit estimate for a near miss, then use it to invert a
+Brownian loop decoration. The estimate specializes the argument of Cai,
+Croydon, Li and Shiraishi \cite[\S5]{caiu}. Only the constants in the
+\emph{limit} are needed. No rate of the invariance principle, or threshold
+in a lattice Green asymptotic, will enter a finite test.
+
+Let $D=B_1$, let $\mu$ denote the law of the limiting trace $K$ in
+$\overline D$, and put $b=256$. All distances between sets in near-miss
+events are infimal distances. We use $d_H$ for the Hausdorff metric.
+Use the following fixed rational constants and integers:
+\[
+ L=10^5,\quad M=16L,\quad p=2^{-8(L+100)},\quad q=10^{-32},\quad
+ m=\left\lceil q^{-1}p^{-1}\right\rceil,\quad
+ \theta=\frac{10^{-44}}{(M+2)(m+2)}.
+\]
+For $0<r<1/4$, $I\ge 8$, set
+\[
+ R_i=b^{i-I}r/32\quad (1\le i\le I),\qquad
+ s=R_1/64,\qquad
+ E(r,I)=2(100/s)^3 b^{-12I}+(1-\theta)^{\lfloor I/2\rfloor}.
+\]
+For every fixed rational $r$, this tends effectively to zero.
+
+\begin{lemma}[Near misses]\label{near}
+Let $W$ be an independent standard Brownian motion from any fixed point.
+For $t,u>0$, the event
+\[
+ \dist(K,W[0,t])<s/4,\qquad K\cap W[0,t+u]=\varnothing
+\]
+has probability at most $E(r,I)+3r^2/u$. The bound is $E(r,I)$
+if one additionally requires $\operatorname{diam}W[t,t+u]>2r$.
+\end{lemma}
+
+\subsection{A local estimate on the lattice}
+Throughout this proof lengths on the lattice are measured in lattice units.
+Every ratio is fixed as the mesh goes to zero. All large-scale assertions
+concern finitely many fixed ratios at a time.
+
+For simple random walk on $\Z^3$ write $G$ for the full occupation Green
+function, $G_U$ for the Green function killed on exit from $U$, and
+$\capn A=\sum_{v\in A}\PP_v(T_A^+=\infty)$ for a finite set $A$. We use
+the standard asymptotic $G(x,y)\sim3/(2\pi|x-y|)$ and the last-exit
+formula \cite{ll}. At large distances $d$ we have
+$0.4/d\le G\le0.6/d$. Thus if $A\subset B(z,5R)$, $y\in B(z,R/6)$,
+\begin{equation}\label{hitcap}
+ \PP_y(T_A<\tau_{B(z,32R)})\ \ge\ 0.04\,\capn A/R .
+\end{equation}
+Indeed the killed kernel is at least $0.4/(6R)-0.6/(27R)$, using positivity
+at bounded distances, and relative capacity dominates full capacity.
+
+A finite walk can start with a prescribed simple sequence whose entries
+need not be adjacent. Loop erasure processes successive vertices by
+appending, or truncating at a repeated vertex. We need the following
+instance of the common-intersection argument of Lyons, Peres and Schramm
+\cite{lps}, as in \cite[Lemma 5.4]{caiu}. Let $X$ start at $a$,
+with prescribed initial sequence in $B(a,h/64)$ ending at $a$. Stop it on
+exit from a finite $\Omega\supset B(a,8h)$. With probability at least
+$10^{-24}$, the part of the loop erasure formed by the first exit from
+$B(a,h/2)$ and permanently retained through exit from $\Omega$ has
+capacity at least $10^{-25}h$.
+
+To check this, write $\sigma=\tau_{B(a,h/2)}$, and truncate the erasure at
+$\sigma$ at the earliest index visited by the tail from $\sigma$ to
+exit. The resulting prefix $J$ persists. Start $Y$ independently at a
+lattice point at distance in $[0.8h,0.9h]$ from $a$. Let $Z$ count
+coincident pairs of times of $X$ before $\sigma$ and $Y$ before leaving
+$B(a,4h)$. Summing the product of the two killed kernels over $B(a,h/32)$
+gives $\E Z\ge10^{-6}h$: on that ball the kernels are at least $2/h$
+and $0.2/h$, respectively, by subtraction of the exit term. Also
+\[
+ \E Z^2\le4\left(\sup_{w\in B(a,h)}
+                    \sum_{v\in B(a,h/2)}G(w,v)^2\right)^2\le10^8 h^2 .
+\]
+Indeed the two-point occupation moment for a walk from $w$ is at most
+$G(u,v)(G(w,u)+G(w,v))$ by time ordering. Multiply the two bounds and
+apply $2xy\le x^2+y^2$. The sum of squares is at most $10^3 h$ by
+summing over unit shells (at most $100(j+1)^2$ sites at radii $[j,j+1)$
+by unit cubes, and the bounded-distance contribution is $o(h)$).
+
+At a fixed counted pair, condition on the two pasts. Both futures until
+exit from $\Omega$ have the same law. With probability at least $1/2$,
+$Y$ visits an index of the current erasure no later in its order than
+the earliest index visited by the future of $X$. This ensures a visit
+to $J$. Hence $\E[Z\mathbf1_{\{Y\text{ hits }J\}}]\ge\E Z/2$.
+Cauchy--Schwarz gives hit probability at least $10^{-21}$. Conditional
+on $X$ the probability is at most $4\capn J/h$ by last exit, which
+proves the asserted bounds.
+
+\subsection{Testing many levels in one visit}
+Consider a visit to $R\le |x-z|<2R$, from first entry until exit from
+$\Omega=\{R/2\le |x-z|<4R\}$. During the visit retain only the entries
+of the prior erasure in $A=\{R/3\le |x-z|\le5R\}$. The update commutes
+with this restriction since every new vertex lies in $A$.
+Let $f(x)=\pm |x-z|$ with sign fixed for this visit. Let $a_0,a_1$ be
+levels in the signed radial interval of this shell with
+$a_1-a_0=\Delta=R/(M+2)$. We bound the probability that
+\begin{enumerate}
+\item at some time before exit the entire restricted sequence has
+$f\le a_0+1$,
+\item the restricted sequence at exit reaches $f>a_1$, and
+\item its prefix through the first such crossing has capacity
+$<c h$, where $c=10^{-40}$ and $h=\Delta/(100(m+2))$.
+\end{enumerate}
+The bound is $p$, uniformly in the past. This is the single-visit step
+of \cite[Proposition 5.6]{caiu}. Here are the details for this lattice.
+
+Use levels $a_0+j\Delta/(m+2)$ for $1\le j\le m+1$. For each level
+consider the event that condition (1) holds, the final sequence exceeds
+this level, and its prefix to first exceedance has capacity $<c h$.
+These events are nested. Given such a prefix $(F,v)$, all of $F$ lies
+on the old side. Conditional on the past at the creation of this
+surviving crossing the continuation from $v$ is walk conditioned to
+avoid $F$ through exit. To see this without a stopping-time assumption,
+split according to the last time after the first occurrence in (1)
+when the prefix was absent. At that time the sequence is $F$, the
+next step appends $v$, and there is no later hit of $F$. These are
+disjoint alternatives, each with just the stated restriction on the
+future. This also works for a discontinuous initial sequence.
+
+Put $\ell=h/256$ and $e=\nabla f(v)$. For the displacement $w$ from $v$
+the polynomial
+\[
+ H(w)=e\cdot w+\frac{3(e\cdot w)^2-|w|^2}{8\ell}
+\]
+is discrete harmonic. On $F$ within distance $\ell+1$ it is nonpositive:
+$e\cdot w\le |w|^2/(2|v-z|)$ by the radial comparison, and $H$ increases
+in $e\cdot w$ on this range at fixed $|w|$. On exit from $B(v,\ell)$
+it is at most $2\ell$, and at most $-\ell/32$ if $e\cdot w<\ell/16$.
+Optional stopping at exit or hitting $F$ gives, conditional on avoiding
+$F$ to exit, probability at least $1/100$ to land on the forward cap.
+Such a point $x$ has distance at least $\ell/32$ from $F$, by the
+same radial comparison (or Taylor's formula for $f$).
+
+From $x$ the unconditional probability to hit $F$ is at most
+$32 c h/\ell$ by last exit. The path so far from $v$ lies in
+$B(x,h/64)$, and $B(x,8h)\subset\Omega$. Apply the preceding
+common-intersection bound and subtract the hit probability. Even after
+conditioning on avoidance through exit from $\Omega$, the chance to
+obtain a permanent prefix of capacity at least $10^{-25}h$ before the
+next level is at least $q$. Indeed the denominator for full avoidance
+is at most the probability of avoiding $F$ to the small-ball exit.
+The retained vertices precede the next crossing since all steps up
+to their formation lie below that level. Thus each conditional survival
+probability of the nested events is at most $1-q$. This gives
+$(1-q)^m\le p$.
+
+\subsection{Which crossings survive?}
+Fix a lattice centre $z$ and use the radii $R_i$ above multiplied by
+the inverse mesh. Extend the underlying walk to infinite time and count
+all visits as just defined. Their enlarged shells are disjoint. The
+probability of more than $LI$ visits in total is at most $b^{-12I}$
+for sufficiently fine mesh. Indeed $V(x)=G(x,z)^{1/2}$ is
+superharmonic. Over a visit the ratio $T$ of exit to entry values of
+$G(\cdot,z)$ has conditional mean one by harmonicity. By its asymptotic,
+$T\le0.6$ or $T\ge1.8$, uniformly. Thus
+$\E[\sqrt T]=1-\E[(\sqrt T-1)^2]/2\le0.99$ conditionally.
+Between visits use optional stopping for $V$, counting zero for a
+missing next visit. The ratio of largest to smallest possible $V$
+at a visit start is bounded by $4 b^{I/2}$. Iteration gives the claim
+since $4b^{I/2}0.99^{LI}\le b^{-12I}$.
+
+Take the positive sign when the original time-zero vertex is inside radius $R$,
+the negative one otherwise. In the signed interval $[d,d+R]$ of the
+shell take levels $d+(j+1)\Delta$ for $0\le j\le M$. Test the $j$th
+visit to that shell, $1\le j\le M$, with the preceding and current
+levels. By the strong Markov property and the single-visit bound, the
+probability of at least $I/8$ failures among the first $LI$ visits is
+at most $2^{LI}p^{I/8}\le b^{-12I}$. Indeed any prescribed list of
+$k$ failures costs at most $p^k$ since each test is decided at visit end.
+Ignore visits beyond the first $M$ to a given shell.
+
+Discard shells containing the initial or terminal vertex in the enlarged
+shell, those with more than $M$ visits, and those with any failure.
+Except on the two exceptional events, at least
+$I-2-I/16-I/8\ge I/2$ shells remain. Suppose the final loop erasure
+crosses each shell, as it does when it meets $B(z,s)$ and extends
+outside $B(z,r)$ in rescaled units. In any remaining shell, for each
+of the $M+1$ levels mark the first vertex of the final erasure strictly
+above that level, and take its last raw time. These times increase,
+and truncation at each time gives exactly the corresponding prefix,
+which persists thereafter. Each time belongs to a completed visit.
+If $b_0,\ldots,b_M$ are their nondecreasing visit numbers in this shell,
+let $j$ be the least index with $b_j\le j$. Then
+$b_{j-1}=b_j=j$. At the earlier mark the entire restricted sequence
+satisfies condition (1), since the overshoot is at most one. The
+later mark gives (2) and a prefix persisting in the final path.
+As the test did not fail, the final path in $A$ has capacity at least
+$ch$. This is the surviving-crossing argument of \cite[Lemma 5.9]{caiu}.
+
+By \eqref{hitcap}, any independent walk from within $R/6$ of the
+centre now has hit probability at least $\theta$ before exiting radius
+$32R$. With $b=256$, each such exit lies inside the next starting ball.
+Restarting gives conditional miss probability at most
+$(1-\theta)^{\lfloor I/2\rfloor}$ from within $s$ up to exit from
+radius $r$, in rescaled units.
+
+\begin{proof}[Proof of Lemma~\ref{near}]
+Take an $s/4$-net of rescaled lattice centres in the ball of radius
+2 with at most $(100/s)^3$ points. Stop the independent walk when
+it first comes within $s/3$ of the erasure. Some centre lies within
+$s$ of both. The erasure has diameter at least one, so the preceding
+crossing estimate applies. Union-bound the exceptional events over the
+net and use the strong Markov property at the approach. If the walk
+has subsequent diameter greater than $2r$, it exits the chosen ball.
+Pass to the limit by joint weak convergence, with $3$ lattice steps
+per squared inverse mesh per time unit. The event of strict approach,
+positive distance over the longer time, and strict diameter excess is
+open, so its probability is bounded above by $E(r,I)$. Interpolation
+and time rounding cost a vanishing mesh error by the strict margins.
+Alternatively, on approach, the mean additional rescaled time to exit
+is at most $(r+o(1))^2/3$ by the squared-distance martingale. Markov's
+inequality and the same open-event argument give the first bound.
+\end{proof}
+
+\subsection{Effective inversion of the recovery identity}
+\begin{lemma}\label{effective}
+The probability measure $\mu$ on the Hausdorff hyperspace is computable.
+For independent Brownian motion from a computable point stopped at the first exit from a rational
+ball about its start, the probability of a hit on $K$ in an effectively
+open region strictly before exit is lower semicomputable. The conclusions
+hold uniformly under positive rational dilations of $K$.
+\end{lemma}
+\begin{proof}
+A law is computable if rational finite approximations can be produced to
+any prescribed weak-metric accuracy (we use Wasserstein distance with
+bounded ground metric). The nonempty compact subsets of $\overline D$
+are computably compact: finite subsets of a finite net provide nets.
+The same holds for their probability measures by rounding weights on
+nets. Distances between finite atomic approximants are computable by
+finite transportation. An open condition here is effective if its
+satisfaction can be semidecided, equivalently if it is an enumerable
+union of basic balls. One can semidecide that an enumerated collection
+of open balls covers a computably compact space by looking for finite
+coverage with slack on a sufficiently fine net. Thus a singleton
+specified by effectively closed conditions in such a space is computable.
+Search for a small ball which, together with the enumerated exclusions,
+covers the space.
+
+Brownian paths on a fixed finite interval have computable
+laws in uniform distance. On a time mesh use independent Gaussian
+increments and linear interpolation. The reflection bound for the
+three coordinates, summed over the mesh, gives a computable error
+in probability at any positive tolerance. Gaussian truncation and
+rational integration then give finite approximations. Bridges are
+obtained by subtracting the linear endpoint drift. Probabilities of
+effective open events are lower semicomputable by integration of
+finite maxima of Lipschitz tents under their indicators. For bounded
+almost surely computable functions, apply this to strict upper and
+lower level tests wherever the algorithm halts. First exits of balls
+are computable in this sense: certify a strictly interior initial interval
+and a strictly exterior point shortly after it. Brownian motion exits
+in finite time and immediately crosses the sphere almost surely by the
+strong Markov property and the outward normal projection. These
+arguments apply to products with a supplied computable law, with the
+same operations relative to an oracle for that law.
+
+Use as candidate laws $\lambda$ those supported on connected compact
+sets containing 0 and meeting the unit sphere. This is an effectively
+closed restriction. For example a disconnection is witnessed by two
+positively separated finite unions of open rational balls covering the
+set, both met. Positive mass of an open violation can be semidecided.
+
+For a compact $K$, attach all loops of an independent Brownian loop
+soup of intensity one in $D$ meeting $K$, and take the closure of the
+union with $K$. Write $\mathcal D(K)$ for this decoration. Its law for
+$K\sim\mu$ is the Brownian range law $\mathcal B$ from 0 to first exit
+of $D$, by \cite[Theorems 1.1--1.2]{cai}. Conversely, any candidate
+giving this law meets the sphere at exactly one point almost surely,
+since $K\subset\mathcal D(K)$ and the stopped range does. Thus the
+uniqueness on connected compacts in \cite[Theorem 1.2]{cai} applies.
+
+We now specify this law equality by effectively closed tests.
+Generate free bridges from $x$ to $x$ of duration $t$ with Poisson
+intensity
+\[
+ (2\pi)^{-3/2}t^{-5/2}\,dt\,dx,\qquad x\in[-1,1]^3,
+\]
+retaining only loops contained in $D$. For each rational $0<\epsilon<1$,
+restrict durations to a computable rational interval $[a,A]$ so that
+the mass of omitted loops of diameter $>\epsilon$ is below $\epsilon$.
+For $t>A$ integrate the intensity directly. For $t<a$ multiply it by
+$6\exp(-\epsilon^2/(6t))$, using the one-dimensional bridge maximum in
+both directions on three coordinates. Even replacing the exponential
+by $2(6t/\epsilon^2)^2$ suffices. Omitting these durations changes
+expectations of $[0,1]$-valued $1$-Lipschitz tests by at most
+$2\epsilon$, since smaller attached loops are within $\epsilon$ of $K$.
+
+Let $B$ be an integer upper bound on the total truncated free intensity.
+For each integer $j\ge1$ choose $r$ small then $I$ large enough that
+\[
+ 16B\big(E(r,I)+12r^2/a\big)<2^{-j},\qquad s<2^{-j}.
+\]
+In the truncated soup attach a retained loop at distance $d$ from $K$
+with independent probability $(1-4d/s)_+$, obtaining
+$\mathcal D_{\epsilon,j}(K)$. For the true law the chance of any false
+attachment is at most $2^{-j}$. Indeed split a free bridge into halves
+and reverse the second one. Each direction followed up to time $3t/4$ in its chosen
+direction has density at most $8$ relative to motion from $x$, by the
+Gaussian transition kernel. Use Lemma~\ref{near} with times $t/2,t/4$
+for each direction and integrate the resulting first-moment bound.
+
+For each candidate the smoothed expectation of a computable bounded
+Lipschitz test is computable relative to that law. Truncate the Poisson
+count by a tail bound, then use the preceding integration procedure,
+with uniforms for acceptance. The event that the maximum radius of
+a free bridge is exactly one is null: given its translated shape, the
+possible roots on this boundary lie on the boundary of the convex
+intersection of the corresponding translated closed balls, of zero
+volume. The acceptance uniforms have null equality events as well.
+Alternatively the dependence on the input compact has Lipschitz
+constant at most $1+4B/s$ for a unit test, by coupling the uniforms.
+
+Impose for every $\epsilon,j$ and a countable computable uniformly
+dense family of $[0,1]$-valued unit Lipschitz tests $f$ the constraints
+\[
+ \left|\E_{\lambda}f(\mathcal D_{\epsilon,j}(K))
+              -\int f\,d\mathcal B\right|\le 2\epsilon+2^{-j}.
+\]
+One can take clipped minima of finitely many distance cones with
+rational heights based at finite nets. These are effectively closed
+conditions satisfied by $\mu$. For any candidate satisfying them, fix
+$\epsilon$ and send $j$ to infinity. Almost surely the finite list
+of loops is eventually treated exactly, by compactness of disjoint
+traces. Now send $\epsilon$ to zero using the uniform truncation bound.
+Thus $\mathcal D(K)$ has law $\mathcal B$, proving computability by
+singleton search.
+
+Finally let $O$ be the open test region. Take rational intervals
+$[v,w]$ with rational buffers $u>0$. Require the motion to stay in $O$
+on $[v,w+u]$ and strictly inside the stopping ball through $w+u$.
+These are open tests. On $[v,w]$ test approach within $s/4$ in place
+of a hit. The probability of a false positive is at most
+$E(r,I)+3r^2/u$ by conditioning at $v$ without conditioning on later
+tests. For any finite union subtract the sum of these errors from
+lower estimates of the open-event probability. Let the errors shrink
+and enumerate all finite unions. Every actual hit strictly before
+exit in $O$ admits such a time buffer (allow $v=0$). This proves the
+last assertion, using Brownian scaling for dilations.
+\end{proof}
