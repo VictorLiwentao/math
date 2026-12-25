@@ -1,8 +1,8 @@
 # Mathematical research notes
 
-Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) and GPT-6.2 Astra (OpenAI). Each draft credits the original question.
+Proposed proofs and counterexamples to open questions in mathematics and theoretical computer science, by [Wentao Li](https://github.com/VictorLiwentao) and OpenAI models. Each draft credits the original question and identifies the contributors.
 
-**[357 indexed manuscripts](docs/manuscripts.md)** · [Papers scoring above 60](docs/manuscripts-above-60.md) · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
+**[359 indexed manuscripts](docs/manuscripts.md)** · [Papers scoring above 60](docs/manuscripts-above-60.md) · **Earlier editions** · [Scores above 70](docs/manuscripts-above-70.md) · [Papers 1–5](docs/research-release.md) · [Papers 6–15](docs/research-release-2.md) · [Papers 16–25](docs/research-release-3.md) · [Papers 26–35](docs/research-release-4.md) · [Papers 36–45](docs/research-release-5.md) · [**Search the catalogue**](results/search.csv) · [All titles A–Z](results/README.md) · [Lean proofs](lean/README.md) · [Selected questions](#selected-questions) · [How to cite](#verification-and-citation)
 
 ## Palomar registrations
 
@@ -17,6 +17,11 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 | [Sharp Lieb–Oxford constant](https://github.com/VictorLiwentao/lieb-oxford) | A rational series gives the sharp constant with an explicit error bound and symmetric witnesses. | [6](https://github.com/VictorLiwentao/lieb-oxford/blob/d2512c481841e8ebe75f406085d3b023eaf06854/comparator.json) | [v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000047&version=1) · [`d2512c4`](https://github.com/VictorLiwentao/lieb-oxford/tree/d2512c481841e8ebe75f406085d3b023eaf06854) |
 
 ## Other research notes
+
+| December 25, 2026 | Main result | Proof |
+| --- | --- | --- |
+| [Kalton’s embedding problem](docs/research-notes/kalton-stability/) | Every separable reflexive Banach space embeds into a stable metric space with distortion at most three. The bound is sharp. | [Paper](docs/research-notes/kalton-stability/paper.pdf) · [Lean 4, Theorem A](docs/research-notes/kalton-stability/lean/) |
+| [Borel equidecomposition](docs/research-notes/borel-equidecomposition/) | In dimension three and higher, bounded Borel sets with nonempty interior and equal volume admit a finite equidecomposition by rigid motions with Borel pieces. | [Paper](docs/research-notes/borel-equidecomposition/paper.pdf) · [Proof notes](docs/research-notes/borel-equidecomposition/#dependencies-and-proof-checks) |
 
 **Kazhdan–Lusztig polynomials.** Which subexpressions should count toward each coefficient? Colored matchings select masks without recursion. The paper compares this construction with [Henriksson’s earlier rule](https://doi.org/10.5281/zenodo.24988323) and proves when the same masks are selected. [Research note](docs/research-notes/kazhdan-lusztig-polynomials/) · [Paper](docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · [Checks](docs/research-notes/kazhdan-lusztig-polynomials/verification.md)
 

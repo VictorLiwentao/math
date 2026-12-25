@@ -1,0 +1,575 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Stable metrics on separable reflexive Banach spaces with sharp distortion three}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\overline{\mathbb N}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ulim}{\lim_{i,\U}}
+\newcommand{\vlim}{\lim_{j,\V}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Stable metrics on reflexive Banach spaces]{Stable metrics on separable reflexive Banach spaces\\ with sharp distortion three}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 46B85. Secondary 46B10, 51F30}
+\keywords{Stable metric, reflexivity, bi-Lipschitz embedding, iterated limits}
+\begin{document}
+\begin{abstract}
+Every separable reflexive Banach space admits a stable metric between one third of its norm distance and the norm distance itself. The constant three is optimal even for equivalent norms on Hilbert space. This gives simultaneous coarse and uniform embeddings in answer to two questions of Kalton. We discretize the second argument in the dual formula for distance. The resulting distances commute with iterated limits and obey the triangle inequality, but can lose too much of the norm. A sequence of elementary metric modifications at a dense family of points restores the lower bound. Weak limits of the two input sequences determine when these modifications have fixed the answer. Both the embedding and the optimality assertion are formalized in Lean~4.
+\end{abstract}
+\maketitle
+\section{The embedding problem}
+
+A metric space $(M,\delta)$ is \emph{stable} if, for any two bounded sequences
+$(x_i)$, $(y_j)$ in $M$ and any two free ultrafilters $\U,\V$ on $\N$,
+\begin{equation}\label{stable}
+  \ulim\vlim \delta(x_i,y_j)=\vlim\ulim\delta(x_i,y_j).
+\end{equation}
+We use the same word for real kernels that are bounded on bounded sets and satisfy \eqref{stable}. In particular, ordinary iterated limits agree
+whenever both exist. Indeed, existence of both finite iterated limits
+of distances forces both sequences to be bounded, and free ultrafilters
+preserve ordinary limits.
+
+\begin{main}\label{main}
+Let $X$ be a separable reflexive Banach space. There is a stable metric
+$D$ on the underlying set of $X$ such that
+\begin{equation}\label{sandwich}
+   \tfrac13\norm{x-y}\ \le D(x,y)\ \le \norm{x-y}
+   \qquad (x,y\in X).
+\end{equation}
+No smaller universal bi-Lipschitz distortion is possible, even if one
+restricts the domains to unit balls of spaces isomorphic to $\ell_2$.
+\end{main}
+
+Thus the identity on $X$ gives a coarse embedding with lower and upper
+controls $t/3$ and $t$. The same map is a uniform embedding, as is its
+restriction to the closed unit ball. This answers the separable case
+of Problem~6.1 and Problem~6.2 of Kalton~\cite{K}. The target can be
+taken complete and separable. We work over the reals, passing to the
+underlying real space in the complex case.
+
+\subsection*{Context}
+Kalton proved that every stable metric space admits a simultaneous coarse
+and uniform embedding into a reflexive Banach space \cite[Theorem~2.1]{K}.
+Baudier and Lancien strengthened this to near-isometric embeddability
+\cite{BL}. In the reverse direction, a proposed obstruction was a
+failure of upper stability \cite[\S5]{B}. Baudier, Schlumprecht and
+Zs\'ak \cite{BSZ} proved that reflexive spaces always have this weaker
+comparison property. The embedding questions appear as Problems~31
+and~32 in \cite[pp.~267--268]{survey}.
+
+Two distinctions matter here. Stability of the metric is weaker than the
+requirement that it be induced by a stable Banach norm \cite{KM}.
+The construction depends on a sequence of points in $X$, and carries no
+translation-invariance assertion. For instance, the argument in
+\cite[Theorem~4.2]{BBF} rules out a translation-invariant stable metric
+uniformly equivalent to the norm distance on Tsirelson's space.
+There are also obstructions when the target must be a superstable
+Banach space \cite{BS}.
+
+\subsection*{Idea of the proof}
+Write $d(x,y)=\norm{x-y}$. Suppose for a moment that $X$ has a monotone
+shrinking basis, with contractive partial sum projections $P_n$. Compare $u$
+with every initial segment of $v$ by putting
+\[
+   F(u,v)=\inf_n\norm{u-P_nv}.
+\]
+The identity $P_nP_m=P_{\min(n,m)}$ gives a directed triangle inequality.
+For fixed $n$, the projection $P_n$ takes weakly convergent sequences to
+norm convergent sequences. The delicate case is where the minimizing
+index escapes to infinity. Shrinking of the basis controls the moving
+projections against each fixed functional. We realize both features
+directly on the dual ball, including for spaces without a basis.
+
+For a point $z$, symmetrize the directed comparison after translating
+$z$ to the origin. Denote the resulting kernel by $f_z$. It is bounded
+above by $d$ and satisfies \eqref{stable}. For actual points,
+$f_y(x,y)=d(x,y)$. Simply taking the supremum over all $z$ would
+therefore recover the original distance, which may fail \eqref{stable}.
+We instead allow the comparison at $z$ to settle the value once it
+reaches the cost
+\[
+             g_z(x,y)=\tfrac13\big(d(x,z)+d(y,z)\big).
+\]
+The factor three arises when $z$ is chosen to be a weak limit of one
+of the two sequences. We first isolate this part of the proof.
+
+
+\section{Assembling a stable metric}\label{assembly}
+
+Suppose $F:X\times X\to[0,\infty)$ is stable and satisfies
+\begin{align}
+ &F(u,v)\le \norm{u-v},\qquad F(u,0)=\norm{u},\label{directed}\\
+ &F(u,w)\le F(u,v)+F(v,w), \label{tri}\\
+ &\vlim F(u,v_j)=F(u,b)\quad\text{if $v_j\to b$ weakly along $\V$
+ and $(v_j)$ is bounded}.\label{wcont}
+\end{align}
+Weak convergence along $\V$ means convergence of each scalar evaluation
+along $\V$. We construct such an $F$ in Sections~\ref{construction}
+and~\ref{limit}. For now put
+\[
+  f_z(x,y)=\max\{F(x-z,y-z),F(y-z,x-z)\}.
+\]
+Then $f_z$ is a stable pseudometric dominated by $d$. The directed
+triangle inequality and domination imply
+\begin{equation}\label{translation}
+ |F(u,v)-F(u',v')|\le\norm{u-u'}+\norm{v-v'}.
+\end{equation}
+In particular $z\mapsto f_z(x,y)$ is $2$-Lipschitz uniformly in $x,y$.
+The function $g_z$ is stable by additivity in the two variables.
+
+\begin{lemma}\label{meet}
+Let $(z_k)_{k\ge1}$ be dense in $X$. For bounded sequences $(x_i)$,
+$(y_j)$ define
+\[
+    p_k=\ulim\vlim f_{z_k}(x_i,y_j),\qquad
+    q_k=\ulim\vlim g_{z_k}(x_i,y_j).
+\]
+These numbers are unchanged if the orders of the limits are reversed, and
+\begin{equation}\label{cross}
+                  \inf_k q_k\le\sup_k p_k.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The order assertion follows from stability. By reflexivity let $a,b$ be
+the weak limits of $(x_i),(y_j)$ along $\U,\V$, respectively. Put
+\[
+       A=\ulim\norm{x_i-b},\qquad B=\vlim\norm{y_j-a}.
+\]
+The two iterated limits in the lemma, as functions of the anchor $z$,
+are continuous by the uniform bounds in $z$. We may therefore use $a$
+and $b$ when estimating the extrema. At $z=b$, take the $j$ limit first.
+By \eqref{wcont} and \eqref{directed},
+\[
+ \vlim f_b(x_i,y_j)\ge \vlim F(x_i-b,y_j-b)=\norm{x_i-b}.
+\]
+At $z=a$ take the $i$ limit first and use the other orientation. It
+follows that $\sup_k p_k\ge\max\{A,B\}$. On the other hand,
+$\norm{a-b}\le\min\{A,B\}$ by weak lower semicontinuity, so
+\[
+ \inf_k q_k\le \ulim\vlim g_b(x_i,y_j)
+ \le \frac{A+B+\norm{a-b}}{3}\le\max\{A,B\}.
+\]
+This proves \eqref{cross}, including the case $A=B=0$.
+\end{proof}
+
+\begin{prop}\label{clip}
+The existence of $F$ with the stated properties gives the metric in
+Theorem~\ref{main}.
+\end{prop}
+\begin{proof}
+For fixed $x,y$ write
+\[
+ C_k(t)=\min\big\{g_{z_k}(x,y),\ \max\{f_{z_k}(x,y),t\}\big\}.
+\]
+Apply these maps from right to left, starting at the norm distance. Put
+\begin{equation}\label{recursion}
+ D_N(x,y)=C_1\circ C_2\circ\cdots\circ C_N\big(d(x,y)\big).
+\end{equation}
+We show that each $D_N$ is a metric between $d/3$ and $d$.
+
+Suppose $h$ is already such a metric. The maximum
+$k=\max\{h,f_z\}$ has the same properties. Write $r(x)=d(x,z)/3$.
+Since $|r(x)-r(y)|\le k(x,y)$, the function
+\begin{equation}\label{hub}
+              h'(x,y)=\min\{k(x,y),r(x)+r(y)\}
+\end{equation}
+is again a metric. Indeed, in a two-edge path from $x$ through $w$
+to $y$, two $k$-edges cost at least $k(x,y)$, and two edges using the
+second expression cost at least $r(x)+r(y)$. In the mixed case
+$k(x,w)+r(w)+r(y)\ge r(x)+r(y)$, and likewise in the other order.
+Both entries of the minimum are at least $d(x,y)/3$. This proves the
+claim by induction.
+
+For convergence, enclose $D_N$ between two finite expressions
+\[
+ \begin{split}
+ L_N(x,y)&=\max_{1\le k\le N}\min\Big\{f_{z_k}(x,y),
+                                   \min_{\ell\le k}g_{z_\ell}(x,y)\Big\},\\
+ U_N(x,y)&=\max\Big\{L_N(x,y),\min_{\ell\le N}g_{z_\ell}(x,y)\Big\}.
+ \end{split}
+\]
+In fact the composition in \eqref{recursion} applied to any $t\ge0$
+equals $\max\{L_N,\min\{t,\min_{\ell\le N}g_{z_\ell}\}\}$ by
+distributivity of minimum and maximum. These intervals are nested
+as $N$ increases. Their width satisfies
+\begin{equation}\label{gap}
+ 0\le U_N-L_N\le
+ \Big(\min_{\ell\le N}g_{z_\ell}-\max_{k\le N}f_{z_k}\Big)_+ ,
+\end{equation}
+since $L_N$ dominates the minimum of the two quantities in parentheses.
+By Lemma~\ref{meet} on constant sequences, the width tends to zero.
+Thus $D_N$ tends pointwise to a metric $D$ satisfying \eqref{sandwich}.
+
+\emph{Stability is a separate step.}
+For all $N$ we have $L_N\le D\le U_N$. Each endpoint is stable as a
+finite combination of stable kernels by continuous operations. Both
+iterated limits of $D(x_i,y_j)$ therefore lie between the same two
+numbers, obtained by substituting $p_k,q_k$ in those endpoint formulas.
+By \eqref{gap} their difference is at most
+$(\min_{\ell\le N} q_\ell-\max_{k\le N}p_k)_+$, which tends to zero by
+Lemma~\ref{meet}. This proves stability since $D\ge d/3$.
+\end{proof}
+
+
+\section{Finite covers of the dual ball}\label{construction}
+
+Let $K=B_{X^*}$ with its weak-star topology. This is a compact metrizable
+space by Banach--Alaoglu and separability of $X$. Fix a compatible
+metric $\rho$ on $K$. Reflexivity makes the weak and weak-star
+topologies on $K$ identical. In particular $K$ is norm separable. Indeed, take a countable weakly dense set and its rational convex hull.
+The norm closure of this hull is convex and weakly closed by separation,
+so is all of $K$.
+
+\begin{lemma}\label{cells}
+There are finite covers $\B_n$ of $K$ by nonempty weak-star compact
+sets, with a representative $h_C\in C$ for each cell, such that
+\begin{enumerate}
+\item Each cell is covered by its children in the next level, which
+are contained in it. At least one child keeps its parent's representative.
+\item $\max_{C\in\B_n}\diam_\rho C\to0$.
+\item For every $h\in K$, if $C_n\in\B_n$ and $h\in C_n$ for all $n$,
+then $\norm{h_{C_n}-h}\to0$ in dual norm. The cells in this assertion
+need not be nested.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a norm-dense sequence $(e_r^*)_{r\ge1}$ in $K$ and let
+\[
+        \Phi(h)=\sum_{r=1}^\infty 2^{-r}\norm{h-e_r^*}.
+\]
+This is finite and weak-star lower semicontinuous, as are all the sums
+obtained by omitting one term. Start with $K$ and a minimizer of $\Phi$
+on $K$. Cover each cell by finitely many nonempty compact subsets of
+$\rho$-diameter at most $2^{-n}$ at level $n$. Choose a minimizer on
+each child, keeping the parent's representative on a child containing
+it. This is possible because a minimizer on a set also minimizes on any
+subset containing it. Cells may be indexed by their position in this
+tree, so overlaps pose no compatibility condition.
+
+If $h\in C_n$ then $h_{C_n}\to h$ weak-star by the diameter bound and
+$\Phi(h_{C_n})\le\Phi(h)$. For fixed $r$, lower semicontinuity of the
+sum without term $r$ gives
+\[
+        \limsup_n\norm{h_{C_n}-e_r^*}\le\norm{h-e_r^*}.
+\]
+Hence $\limsup_n\norm{h_{C_n}-h}\le2\norm{h-e_r^*}$ for every $r$.
+Density proves the assertion.
+\end{proof}
+
+For $u,v\in X$ and $\I=\N\cup\{\infty\}$ define
+\begin{align}
+ E_n(u,v)&=\max_{C\in\B_n}\ \max_{h\in C}
+                        |h(u)-h_C(v)|\qquad(n\in\N),\label{test}\\
+ E_\infty(u,v)&=\norm{u-v},\qquad
+ F(u,v)=\min_{n\in\I} E_n(u,v).\label{F}
+\end{align}
+The maxima exist by compactness. Each $E_n$ is $1$-Lipschitz in each
+argument. Only finitely many evaluations of the second argument enter
+\eqref{test}. On the first argument we keep the entire cell.
+
+For every fixed $v$ we have
+\begin{equation}\label{uniform}
+ \sup_{u\in X}|E_n(u,v)-E_\infty(u,v)|
+ \le \max_{C\in\B_n}\max_{h\in C}|(h-h_C)(v)|\longrightarrow0 .
+\end{equation}
+This follows from the dual formula for the norm, the covering property
+and uniform continuity of evaluation at $v$ on $(K,\rho)$. Thus the
+minimum in \eqref{F} is attained, possibly at $\infty$. We have
+$F\le d$ and $F(u,0)=\norm u$.
+
+\begin{lemma}\label{Ftriangle}
+For $n,m\in\I$ and $u,v,w\in X$,
+\[
+      E_{\min(n,m)}(u,w)\le E_n(u,v)+E_m(v,w).
+\]
+Consequently $F$ satisfies \eqref{tri}.
+\end{lemma}
+\begin{proof}
+Suppose $n\le m$ are finite and take $h\in C\in\B_n$. There is a
+descendant at level $m$ with representative $h_C$. Testing at $h_C$
+in that descendant gives
+\[
+ |h(u)-h_C(w)|
+ \le |h(u)-h_C(v)|+|h_C(v)-h_C(w)|
+ \le E_n(u,v)+E_m(v,w).
+\]
+If $m<n$ are finite, take $h\in C\in\B_m$ and a descendant $A$ at
+level $n$ containing $h$. Since $h_A\in C$,
+\[
+ |h(u)-h_C(w)|
+ \le |h(u)-h_A(v)|+|h_A(v)-h_C(w)|
+ \le E_n(u,v)+E_m(v,w).
+\]
+Take the maxima. The cases involving $\infty$ follow by
+\eqref{uniform}. Now use minimizing indices for the two terms on the
+right.
+\end{proof}
+
+
+\section{When the minimizing level moves}\label{limit}
+
+The main issue in \eqref{F} is that $n$ may depend on both arguments.
+For a fixed bounded sequence $(u_i)$ and ultrafilter $\U$ write
+\[
+ T_n(v)=\ulim E_n(u_i,v)\quad(n\in\I),\qquad
+ T(v)=\ulim F(u_i,v).
+\]
+For fixed $v$, \eqref{uniform} implies
+\begin{equation}\label{min}
+                  T(v)=\min_{n\in\I} T_n(v).
+\end{equation}
+Discarding levels $n$ with $N<n<\infty$ costs at most $\sup_{n>N,u}|E_n(u,v)-E_\infty(u,v)|$. This bound is
+independent of $i$ and tends to zero, and finite minima commute with
+ultralimits. Also $T_n(v)\to T_\infty(v)$, giving attainment.
+
+\begin{lemma}\label{move}
+Let $(v_j)$ be bounded in $X$, with weak limit $b$ along $\V$.
+Then $\vlim T(v_j)=T(b)$.
+\end{lemma}
+\begin{proof}
+For any fixed finite $n$,
+\[
+ |T_n(v_j)-T_n(b)|\le\max_{C\in\B_n}|h_C(v_j-b)|\longrightarrow_{\V}0.
+\]
+Consequently $\vlim T(v_j)\le\inf_{n<\infty}T_n(b)=T(b)$. For the
+opposite inequality, choose $n_j\in\I$ with $T(v_j)=T_{n_j}(v_j)$.
+If $n_j$ is a fixed finite $n$ on a set in $\V$, the claim follows
+from the same estimate. Otherwise $n_j\to\infty$ along $\V$.
+
+Choose $h_i\in K$ with $h_i(u_i-b)=\norm{u_i-b}$ and let $h$ be their
+weak-star limit along $\U$. At each finite level $n$, choose a single
+cell $C_n$ with $h_i\in C_n$ on a set in $\U$. This is possible by
+finiteness, and $h\in C_n$ by closedness. Put $k_n=h_{C_n}$ and
+$k_\infty=h$. Lemma~\ref{cells} gives $\norm{k_n-h}\to0$.
+
+For every $v\in X$ we can test \eqref{test} at $h_i$ on the indicated
+set and then take the limit. This yields the supporting inequality
+\begin{equation}\label{support}
+ T_n(v)\ \ge\ T_\infty(b)+h(b)-k_n(v)
+                  \qquad(n\in\I).
+\end{equation}
+For $n=\infty$ use $\norm{u_i-v}\ge h_i(u_i-v)$. Importantly, the
+same $h$ works at every level. No intersection of countably many
+sets in $\U$ is needed.
+
+Now
+\[
+ |k_{n_j}(v_j)-h(b)|
+ \le \norm{k_{n_j}-h}\sup_\ell\norm{v_\ell}+|h(v_j-b)|
+ \longrightarrow_{\V}0 .
+\]
+Applying \eqref{support} at $n_j,v_j$ gives
+$\vlim T(v_j)\ge T_\infty(b)\ge T(b)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of the embedding in Theorem~\ref{main}]
+Apply Lemma~\ref{move} first to a constant sequence $u_i=u$.
+This gives \eqref{wcont}. For general bounded $(u_i),(v_j)$, reflexivity
+supplies $b$ and we obtain
+\[
+ \ulim\vlim F(u_i,v_j)
+   =\ulim F(u_i,b)
+   =T(b)
+   =\vlim T(v_j)
+   =\vlim\ulim F(u_i,v_j).
+\]
+Lemmas~\ref{Ftriangle} and~\ref{move} give all the hypotheses of
+Proposition~\ref{clip}, as required.
+\end{proof}
+
+\section{Optimality and consequences}\label{sharp}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+On $\R\oplus\ell_2\oplus\ell_2$ use the norm
+\[
+ \norm{(a,u,v)}_*=
+  \max\Big\{|a|,\norm{u}_2,\norm{v}_2,
+                   \sup_{k<\ell}|a+2u_k-2v_\ell|\Big\}.
+\]
+The last entry is a supremum of absolute values of linear functionals
+and is bounded by five times the maximum of the first three. Hence the
+space is isomorphic to a Hilbert space and is separable and reflexive.
+For the unit vectors $e_i$ of $\ell_2$ take
+\[
+               x_i=(-1,e_i,0),\qquad y_j=(0,0,e_j).
+\]
+The difference has last test
+$|-1+2\mathbf 1_{k=i}+2\mathbf 1_{\ell=j}|$. It equals three precisely
+when both indices match and otherwise equals one. Thus
+\begin{equation}\label{halfgraph}
+     \norm{x_i-y_j}_*=
+     \begin{cases}3 & i<j,\\ 1 & i\ge j.\end{cases}
+\end{equation}
+Both sequences fit in the ball of radius two. Divide both by two.
+If the unit ball admits an embedding into a stable metric space with
+lower and upper Lipschitz constants $c,C>0$, the common iterated
+limit of the image distances is at least $3c/2$ by taking $j$ first
+and at most $C/2$ by taking $i$ first. Hence $C/c\ge3$.
+\end{proof}
+
+\begin{cor}\label{equiv}
+For a separable metric space, coarse embeddability into a stable
+metric space is equivalent to coarse embeddability into a reflexive
+Banach space. The same holds for uniform embeddings and for embeddings
+that are simultaneously coarse and uniform.
+\end{cor}
+\begin{proof}
+One direction follows by composition with Kalton's embedding
+\cite[Theorem~2.1]{K}. For the other, a separable subset of a reflexive
+Banach space lies in a separable closed reflexive subspace. For a coarse
+embedding whose range need not be separable, first take a countable
+$1$-net in the domain and send each point to a net point within distance
+one. This changes the two-point input distances by at most two.
+The resulting composition is still coarse and has countable image.
+For the uniform statements the original image is already separable.
+Apply Theorem~\ref{main} in each case.
+\end{proof}
+
+\begin{cor}\label{cut}
+Every reflexive Banach space is $3$-cut-stable in the sense of
+\cite[Definition~11.2.13]{survey}. The universal constant is sharp.
+\end{cor}
+\begin{proof}
+Take any two bounded maps on the increasing $\ell$-tuples and $m$-tuples
+of natural numbers, respectively. Their ranges span a separable
+reflexive space after closure. A stable metric gives equal iterated
+limits for all interlacings of the two lists of variables that preserve
+the internal orders, using a common free ultrafilter
+\cite[Theorem~1]{BSZ}. Apply this to $D$ and use \eqref{sandwich} on
+the two sides. The case $\ell=m=1$ in \eqref{halfgraph} forces the
+constant three.
+\end{proof}
+
+
+\subsection*{Scope and provenance}
+Separability enters in the choice of countably many anchors and the
+construction on the dual ball. The argument for Corollary~\ref{cut} uses only countable ranges.
+It leaves open whether the embedding theorem holds for arbitrary
+nonseparable reflexive spaces. Wentao Li initiated this
+investigation. ChatGPT (OpenAI) developed the mathematical argument
+and prepared this research draft and the Lean formalization.
+
+\clearpage
+\section{Formal verification}\label{formal}
+
+The accompanying Lean~4 project proves both assertions of
+Theorem~\ref{main}. The declaration \texttt{Kalton.embedding} takes a
+separable real or complex normed space for which the canonical map
+to the bidual is onto. It produces a metric space, a bijection
+satisfying~\eqref{sandwich}, stability for \emph{all} ultrafilters on
+$\N$, and the stated coarse and uniform embeddings.
+The declaration \texttt{Kalton.optimal} quantifies over arbitrary
+stable target spaces and arbitrary maps of a closed unit ball. Both
+declarations use only propositional extensionality, classical choice and
+quotient soundness. We record three differences between the proofs.
+
+\emph{Choosing representatives.} In place of $\Phi$, fix a sequence of
+closed norm balls $(B_j)$ in the dual such that each $h$ belongs to
+some $B_j$ of arbitrarily small diameter. At level $n$, choose the
+largest $m\le n$ for which some point of $C$ lies in every $B_j$ with
+$j<m$ meeting $C$. Take such a point as $h_C$. Add singleton children
+to retain the old representatives. For fixed $h\in K$ and $j$ with
+$h\notin B_j$, a single evaluation separates $h$ from $B_j$ with
+positive margin. Thus all sufficiently fine cells containing $h$
+miss $B_j$. For any fixed finite initial segment of the balls, $h$
+itself therefore witnesses consistency on every such cell eventually.
+The representatives must ultimately belong to any fixed $B_j$
+containing $h$, as required in Lemma~\ref{cells}.
+
+\emph{Fixed points.} Start~\eqref{recursion} at $d/3$. The finite
+metrics then increase, and their supremum is fixed by each finite
+prefix of the clamps. This follows also from the nested intervals in
+Proposition~\ref{clip}. Both orders of limits are therefore fixed by
+every prefix after substituting $p_k,q_k$ for its thresholds.
+Two such fixed points $a<b$ would imply $p_k\le a<b\le q_k$
+for every $k$, contradicting~\eqref{cross}.
+
+\emph{Sharpness.} Identify the scalar and two sequence blocks with
+the zeroth, odd and positive even coordinates of a single $\ell_2$.
+Use the maximum of its Hilbert norm and three times the last test
+in Section~\ref{sharp}. The vectors there, divided by six, have norm
+at most one and the two distance bounds are again $3/2$ and $1/2$.
+
+The project was built with Lean~4.35.0 and Mathlib at
+\texttt{56a005855ea1}. A kernel replay and an additional check of
+the exported proof dependencies with Nanoda~0.4.19 succeeded.
+Corollaries~\ref{equiv} and~\ref{cut}, which use outside theorems,
+are given only as written arguments.
+
+\begin{thebibliography}{BL25}
+\bibitem[B]{B}
+F.~P. Baudier,
+Barycentric gluing and geometry of stable metrics,
+\emph{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM}
+\textbf{116} (2022), Paper No.~37.
+\doi{10.1007/s13398-021-01179-0}.
+
+\bibitem[BL]{BL}
+F.~Baudier and G.~Lancien,
+Tight embeddability of proper and stable metric spaces,
+\emph{Anal. Geom. Metr. Spaces} \textbf{3} (2015), 140--156.
+\doi{10.1515/agms-2015-0010}.
+
+\bibitem[BL25]{survey}
+F.~P. Baudier and G.~Lancien,
+\emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions},
+preprint (2025), Chapter~11. \arx{2512.00817v1}.
+
+\bibitem[BSZ]{BSZ}
+F.~Baudier, Th.~Schlumprecht and A.~Zs\'ak,
+On stability of metric spaces and Kalton's property $Q$,
+\emph{Q. J. Math.} \textbf{75} (2024), 1375--1391.
+\doi{10.1093/qmath/haae050}.
+Numbering follows \arx{2309.11391v1}.
+
+\bibitem[BBF]{BBF}
+I.~Ben Yaacov, A.~Berenstein and S.~Ferri,
+Reflexive representability and stable metrics,
+\emph{Math. Z.} \textbf{267} (2011), 129--138.
+\doi{10.1007/s00209-009-0612-x}.
+
+\bibitem[BS]{BS}
+B.~M. Braga and A.~Swift,
+Coarse embeddings into superstable spaces,
+\emph{Israel J. Math.} \textbf{232} (2019), 1--39.
+\doi{10.1007/s11856-019-1862-x}.
+
+\bibitem[K]{K}
+N.~J. Kalton,
+Coarse and uniform embeddings into reflexive spaces,
+\emph{Q. J. Math.} \textbf{58} (2007), 393--414.
+\doi{10.1093/qmath/ham018}.
+
+\bibitem[KM]{KM}
+J.-L. Krivine and B.~Maurey,
+Espaces de Banach stables,
+\emph{Israel J. Math.} \textbf{39} (1981), 273--295.
+\doi{10.1007/BF02761674}.
+\end{thebibliography}
+\end{document}
+

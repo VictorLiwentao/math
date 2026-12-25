@@ -1,0 +1,507 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Borel equidecomposition in Euclidean dimension three and higher}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Rd}{\mathbb R^d}
+\newcommand{\Meas}{\lambda}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\title[Borel equidecomposition in Euclidean space]{Borel equidecomposition in Euclidean\\ dimension three and higher}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 03E15, 28A05. Secondary 37A15, 43A07}
+\keywords{Equidecomposition, Borel matching, Ruziewicz problem, rigid motion}
+\begin{document}
+\begin{abstract}
+Two bounded Borel sets in $\mathbb R^d$, $d\ge3$, with nonempty interior
+and equal Lebesgue measure are equidecomposable by finitely many
+orientation-preserving rigid motions with Borel pieces. For fixed
+bounds on the outer radius and a positive lower bound on the inradius,
+one finite list of motions works for every such pair. We use
+Grabowski, M\'ath\'e and Pikhurko's matching theorem off a null set.
+On the exceptional set, a divergence estimate of Slutsky permits a
+compression of finitely many labelled copies. Under iteration, the ratio of copy counts grows exponentially, while
+the number of unit cubes visited grows only polynomially.
+At a small enough scale the remaining labels fit in the interiors,
+giving an exact Borel bijection.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+A \emph{motion} of $\Rd$ is a map $x\mapsto Ux+b$ with $U\in SO(d)$.
+A Borel equidecomposition of $A$ and $B$ is a finite partition of $A$
+into Borel sets $A_i$ and motions $g_i$ such that the $g_i A_i$ partition
+$B$. Write $\Meas$ for Lebesgue measure.
+
+\begin{main}\label{result}
+Suppose $d\ge3$, and let $A,B\subset\Rd$ be bounded Borel sets with
+nonempty interior. They are Borel equidecomposable if and only if
+$\Meas(A)=\Meas(B)$.
+
+More precisely, for $0<\rho<R$ there is a finite list of motions
+depending only on $d,\rho,R$ that suffices whenever both sets lie in
+$\overline B(0,R)$, each contains an open ball of radius $\rho$, and
+they have equal measure.
+\end{main}
+
+Grabowski, M\'ath\'e and Pikhurko \cite[Theorem~1.2]{GMP} proved the
+corresponding theorem for Lebesgue measurable pieces. They asked for
+Borel pieces in \cite[\S9]{GMP}, and Marks repeated the question in
+\cite[\S4]{Marks}. A measurable decomposition gives a Borel one
+after deleting null sets. The exceptional points are precisely where
+the difference between the two requirements matters.
+
+\subsection*{The problem with multiplicities}
+An injection of $p$ labelled copies of a set into $q<p$ copies need
+not come with a procedure for removing the labels in the Borel category.
+This issue occurs more generally in the question about plain paradoxes
+in \cite[Question~7.7]{BBW}. We will keep the labels until they can be
+realized by disjoint translates of a small cube. Two ingredients make
+this possible. The rotations used to treat null sets move a bounded
+region into only polynomially many unit cubes after $n$ steps, whereas
+compression improves exponentially with $n$. Also the bound on the
+number of labels is uniform in the null set, so the size of the cube
+can be chosen before the exceptional set is enlarged.
+
+In particular a bounded Borel null set can be added to a ball without
+changing its Borel equidecomposition class. The size and category of
+the null set are unrestricted. The proof also applies when the original
+sets have empty interior but each covers an open set by finitely many
+motions (Corollary~\ref{larger}).
+
+\section{Compressing a null set}\label{null}
+
+For a Borel set $E$ write $kE=\{1,\ldots,k\}\times E$ for $k$ disjoint
+labelled copies. In this notation $kE\preceq lF$ means that there is
+a Borel injection from $kE$ to $lF$ which on the spatial coordinate
+uses only finitely many motions. The labels can be reassigned by any
+Borel rule. Such maps are finite piecewise motions with labels, by
+partitioning according to the source and target labels and the first
+motion in a fixed list giving the prescribed image. In particular
+images of Borel sets are Borel. The relation is transitive and
+preserved by taking any fixed finite number of copies.
+
+We use the following consequence of Slutsky's work on the Borel
+Ruziewicz problem. We include a proof of the precise input in
+Appendix~\ref{flowproof}.
+
+\begin{prop}[Slutsky {\cite[Theorems~4.1, 5.8 and Proposition~6.9]{S}}]
+\label{flow}
+There are a finite symmetric set $S$ of rotations about $0$ and
+$e_1=(1,0,\ldots,0)$ and a constant $H<\infty$ depending only on
+$d\ge3$ with the following property. For any $S$-invariant Borel
+null set $Y\subset\Rd$ there are Borel functions $a_s:Y\to[0,H]$
+such that
+\begin{equation}\label{div}
+    \sum_{s\in S}\big(a_s(x)-a_s(s^{-1}x)\big)\ge1
+                  \qquad(x\in Y).
+\end{equation}
+\end{prop}
+
+The estimate holds at every point of $Y$, which can be unbounded.
+For any rotation $s$ in this particular set,
+\begin{equation}\label{speed}
+                         |sx|\le |x|+2.
+\end{equation}
+Indeed a rotation about $e_1$ has translation part $e_1-Ue_1$.
+
+\begin{lemma}\label{integer}
+There is a positive integer $M$ depending only on $d$ such that
+$(M+1)Y\preceq MY$ for every $Y$ as in Proposition~\ref{flow}.
+The motions belong to $S\cup\{1\}$.
+\end{lemma}
+\begin{proof}
+Set $L=|S|+1$ and $b_s(x)=\lfloor L a_s(x)\rfloor$. The outgoing
+and incoming multiplicities
+\[
+        O(x)=\sum_s b_s(x),\qquad I(x)=\sum_s b_s(s^{-1}x)
+\]
+satisfy $O(x)-I(x)\ge L-|S|=1$. The loss comes only from rounding
+the outgoing terms down. Fix $M=1+|S|\lceil LH\rceil$, so $O\le M$.
+
+At $x$, assign $b_s(x)$ labels to move to $sx$ for each $s$, and
+leave the remaining $M+1-O(x)$ at $x$. At a destination $y$ the
+number of arrivals, including the stationary labels, is
+\[
+                  I(y)+M+1-O(y)\le M .
+\]
+Give them distinct labels from $1$ to $M$ in order of generator and
+then in order of their source label, putting stationary labels last.
+For a given generator the only possible source is $s^{-1}y$.
+Thus the assignments are determined by finitely many Borel comparisons,
+even at points with stabilizers.
+\end{proof}
+
+\begin{lemma}\label{fold}
+Let $Q=[0,1)^d$. There is a positive integer $q=q(d)$ with the following
+property. Suppose $Y$ as in Proposition~\ref{flow} is also invariant
+under $\Z^d$-translations, and put $X=Y\cap Q$. Then
+\begin{equation}\label{compression}
+                        tX\preceq qX \qquad(t=1,2,\ldots).
+\end{equation}
+For each $t$ the finite list of possible motions can be chosen
+independently of $Y$.
+\end{lemma}
+\begin{proof}
+Iterating Lemma~\ref{integer} gives
+$(M+1)^nY\preceq M^nY$, with each spatial motion a product of at most
+$n$ generators. To see the iteration, apply the injection on one
+coordinate of a label in $\{1,\ldots,M+1\}^n$ at each step.
+
+\newpage
+Restrict the inputs to $(M+1)^nX$. By \eqref{speed} every image lies
+in $\overline B(0,\sqrt d+2n)$. This ball meets at most
+$c_n=(2\lceil\sqrt d+2n\rceil+3)^d$ integer translates of $Q$. Translate each such cube back to $Q$ and
+record its index as an additional label. Periodicity ensures that the
+translated point is in $X$, and the extra label retains injectivity.
+Hence $(M+1)^nX\preceq c_n M^n X$.
+
+Choose $n$ so large that $(1+1/M)^n>c_n$ and fix $q=c_n M^n$.
+Restricting the inputs gives $(q+1)X\preceq qX$. To reduce $t>q$
+copies by one, use this injection on the first $q+1$ and keep the
+rest in separate labels. Repeating finitely many times proves
+\eqref{compression}. All possible motions lie in finite lists fixed by
+$d$ and $t$.
+\end{proof}
+
+
+\section{From almost everywhere to everywhere}\label{repair}
+
+A \emph{partial matching} below is a Borel bijection between Borel
+subsets of the two sets under consideration, using a finite list of
+motions. It is conull if both unmatched sets are null.
+
+\begin{prop}\label{repairprop}
+Fix $d\ge3$, $0<\rho<R$ and a finite set of motions $W$.
+Suppose $A,B\subset\overline B(0,R)$ are Borel and each contains
+a ball of radius $\rho$. Any conull partial matching between
+$A$ and $B$ using $W$ can be changed on null sets to a Borel
+equidecomposition. The enlarged list of possible motions depends
+only on $d,\rho,R,W$.
+\end{prop}
+\begin{proof}
+Choose $q$ as in Lemma~\ref{fold}. Take $h>0$ with
+$h\sqrt d\,(q+1)<\rho$. Every open ball of radius $\rho$ contains
+at least $q$ distinct grid cubes $h(k+Q)$, $k\in\Z^d$. For example,
+start with the grid cube containing its centre and take also the next
+$q-1$ cubes in the first coordinate direction. Let $t$ be the number
+of grid cubes meeting $\overline B(0,R)$.
+
+Write $D_h x=h x$, and put $S_h=D_h S D_h^{-1}$. These are still
+motions, since
+\begin{equation}\label{dilation}
+              D_h (U\,\cdot+b) D_h^{-1}(x)=Ux+hb .
+\end{equation}
+Let $N$ be the union of the two unmatched Borel null sets. Saturate
+it under the countable group
+\[
+ \Gamma=\big\langle W,\ S_h,\ x\mapsto x+h k\ (k\in\Z^d)\big\rangle,
+ \qquad Y=\bigcup_{\gamma\in\Gamma}\gamma N .
+\]
+Then $Y$ is invariant, Borel and null. The given matching restricts
+to a bijection of $A\setminus Y$ with $B\setminus Y$ since its
+motions and their inverses preserve $Y$.
+
+Let $X_h=Y\cap hQ$. Apply Lemma~\ref{fold} to the inverse image
+$D_h^{-1}Y$, which is null, $S$-invariant and $\Z^d$-periodic. In the
+original coordinates this gives $tX_h\preceq qX_h$. By
+\eqref{dilation}, only motions occur in this injection. Disjoint grid
+cubes then realize the labels in the comparison
+\begin{equation}\label{chain}
+          A\cap Y\ \preceq\ t X_h\ \preceq\ q X_h\
+                            \preceq\ B\cap Y .
+\end{equation}
+The first map translates back to $hQ$ and records the grid index.
+The last map translates the $q$ copies into disjoint grid cubes in $B$.
+Both use $h\Z^d$-invariance of $Y$. The reverse injection follows in
+the same way. All grid indices used in the outer two maps come from
+the same fixed finite range.
+
+For completeness let $E=A\cap Y$, $F=B\cap Y$ and denote these
+injections by $i:E\to F$, $j:F\to E$. The set
+\[
+             E_0=\bigcup_{n\ge0}(j i)^n\big(E\setminus j(F)\big)
+\]
+is Borel. Use $i$ on $E_0$ and $j^{-1}$ on $E\setminus E_0$.
+This is a bijection since $j$ maps $F\setminus i(E_0)$ onto
+$E\setminus E_0$. Its motions come from the list for $i$ and the
+inverse list for $j$. The countable union only chooses which of the
+two maps to use. Joining this bijection to the one off $Y$ finishes
+the proof.
+\end{proof}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{result}]
+Necessity follows from invariance and finite additivity. For the ordinary
+existence statement, \cite[Theorem~1.2]{GMP} gives a finite measurable
+equidecomposition. Replace each of its pieces by a Borel subset of
+full measure in that piece. The original motions give a conull partial
+matching, to which Proposition~\ref{repairprop} applies.
+
+We verify the uniform assertion by specifying the finite list for the
+conull step. Put $K=\overline B(0,R)$ and $v=\Meas(B(0,\rho))$.
+Choose a finite collection $T$ of translations, including the identity,
+whose translation vectors form a $\rho/2$-net of $\overline B(0,2R)$.
+For any admissible $A,B$ we have $K\subset TA$ and $K\subset TB$,
+where $TE=\bigcup_{t\in T}tE$.
+
+Choose $\eta>0$ with $2|T|\eta<1$ and $2\eta\Meas(K)<v$.
+By the Euclidean expansion theorem \cite[Theorem~1.11]{GMP}, $K$
+is a domain of expansion. Thus there is a fixed finite set $P$ of
+motions such that for every Borel $U\subset K$,
+\[
+     \Meas(PU\cap K)\ge
+     \min\{(1-\eta)\Meas(K),\Meas(U)/\eta\}.
+\]
+Use the bipartite graph on separate copies of $A,B$ with edges given
+by motions in $W=T^{-1}P\cup P^{-1}T$. For $U\subset A$ Borel, if
+$\Meas(PU\cap K)\ge\Meas(U)/\eta$, some $tB$, $t\in T$, meets
+$PU\cap K$ in measure at least $\Meas(U)/(\eta|T|)$. Applying $t^{-1}$
+shows that the neighbours of $U$ have measure at least $2\Meas(U)$.
+In the remaining case $\Meas(K\setminus PU)\le\eta\Meas(K)<v/2$.
+As $P\subset W$, the neighbours have measure greater than
+$\Meas(B)/2$. The same estimates hold from the other side by symmetry.
+
+This is precisely the bipartite expansion condition of
+\cite[(2.5)]{GMP}. The graph is Borel and locally finite, the motions
+preserve Lebesgue measure, and the two sides have equal finite positive
+measure. The a.e.\ matching theorem \cite[Theorem~3.3]{GMP} gives a
+conull Borel matching. Its edges use $W$, independently of $A,B$.
+Proposition~\ref{repairprop} now proves the uniform assertion.
+\end{proof}
+
+\begin{cor}\label{larger}
+In the existence assertion it suffices that finitely many motion images
+of each bounded Borel set cover a nonempty open set.
+\end{cor}
+\begin{proof}
+Suppose $U\subset\bigcup_{i=1}^m g_i A$ is nonempty and open, with
+distinct $g_i$. Choose $x\in U$ with the $g_i^{-1}x$ all distinct,
+avoiding finitely many proper affine subspaces. There is a ball $V$
+about $x$ inside $U$ whose inverse images are disjoint. Send each point
+of $V$ into $A$ by the first applicable $g_i^{-1}$. This gives a Borel
+injection by finitely many motions. Obtain a similar ball for $B$.
+
+Theorem~1.2 of \cite{GMP} applies under this covering condition.
+In Proposition~\ref{repairprop} take the grid size small enough for
+the two auxiliary balls and include the motions of the injections in
+the saturating group. The last arrow of \eqref{chain} now goes through
+the auxiliary ball for $B$ and its injection. The reverse map uses the
+one for $A$. Invariance of $Y$ under all these motions gives the result.
+\end{proof}
+
+
+\appendix
+\section{The pointwise divergence estimate}\label{flowproof}
+
+This appendix derives Proposition~\ref{flow} from the classical
+spectral gap on the sphere. The passage from singular measures to
+compact sets and the shared threshold argument are due to
+Slutsky~\cite[\S\S3--4, 6]{S}. We give the details for Euclidean
+space because an almost-everywhere estimate here would be insufficient.
+
+\subsection*{Displacement of singular probabilities}
+Let $\sigma$ be normalized surface measure on $\mathbb S^{d-1}$.
+The spherical spectral gap theorem \cite{D,Ma,Su} gives a finite
+symmetric $J\subset SO(d)$ and $\kappa>0$ such that
+\[
+ \kappa^2\|f-\sigma(f)\|_2^2\le
+                 \sum_{R\in J}\|f-f\circ R^{-1}\|_2^2 .
+\]
+Take $p=0$, $q=e_1$, and let $S$ be the union of the corresponding
+rotations about $p$ and about $q$. Write $P_a$ for averaging a measure
+over all rotations about $a$ with Haar probability. Use the total
+variation norm in which mutually singular probabilities are distance two.
+
+For a Borel probability $\nu$ and $a\in\{p,q\}$,
+\begin{equation}\label{average}
+ \|\nu-P_a\nu\|_{\TV}
+ \le 2\kappa^{-2}|J|\,\max_{s\in S}\|\nu-s_*\nu\|_{\TV}.
+\end{equation}
+First suppose $\nu$ has density $f$. On each sphere centred at $a$,
+for a superlevel set $E$ of $f$ of relative measure $u$,
+the mean absolute deviation of $\ind_E$ is $2u(1-u)$. The spectral
+gap bounds this by $2\kappa^{-2}\sum_{R\in J}\sigma(E\triangle RE)$
+in angular coordinates. Integrate over the levels of $f$, use the
+triangle inequality for subtracting the spherical mean, and then
+integrate radially. This proves \eqref{average} for densities.
+For general $\nu$, convolve with a smooth radial approximate identity.
+Convolution commutes with every motion on measures and contracts
+total variation. Pass to the limit against continuous functions of
+compact support and take the supremum over tests bounded by one.
+
+The probability $P_pP_qP_p\nu$ is absolutely continuous. After the
+first averaging, there is no atom at $q\ne p$. For each input to the
+second averaging other than $q$, its output is uniform on a sphere
+of positive radius $r$ about $q$. The squared distance of this output
+from $p$ is $1+r^2+2r\theta_1$, with $\theta$ uniform on
+$\mathbb S^{d-1}$. The coordinate $\theta_1$ has a density, so the
+radius about $p$ has a density. Mixtures retain this property.
+The last averaging and polar coordinates give the claim.
+
+Each $P_a$ is a contraction on signed measures in total variation.
+For singular $\nu$, telescope the difference from $P_pP_qP_p\nu$
+and use \eqref{average} three times. We obtain
+\begin{equation}\label{gap}
+   \max_{s\in S}\|\nu-s_*\nu\|_{\TV}\ge
+           \delta,\qquad \delta=\frac{\kappa^2}{3|J|}>0.
+\end{equation}
+
+\subsection*{Compact null sets}
+For a tuple $c=(c_s)_{s\in S}$ of bounded continuous real functions
+on $\Rd$, let
+\[
+ \Div c(x)=\sum_s \big(c_s(x)-c_s(s^{-1}x)\big),
+ \qquad \|c\|_*=\sum_s\|c_s\|_\infty .
+\]
+On every compact null set $K$ there exists such a tuple with
+$c_s\ge0$, $\|c\|_*<M_0=4/\delta$ and $\Div c>1$ on $K$.
+
+Indeed, first allow signs and require $\|c\|_*<2/\delta$.
+If the divergences restricted to a nonempty $K$ miss the open convex set
+$\{f\in C(K): f>1\}$, separation gives a nonzero continuous functional
+bounding them above by its infimum on this open set.
+The functional is positive since the open set is closed under addition
+of positive functions. Normalize at the constant one. By the Riesz
+representation theorem we get a probability $\nu$ on $K$ with
+$\int\Div c\,d\nu\le1$ for all these tuples. Using just one component,
+both signs and then taking the supremum gives
+$\|\nu-(s^{-1})_*\nu\|_{\TV}\le\delta/2$ for all $s$. This contradicts
+\eqref{gap}. Adding $\|c_s\|_\infty$ to each component preserves its
+divergence contribution and gives the asserted nonnegative tuple.
+The empty set requires no argument.
+
+\subsection*{Passing to an arbitrary invariant Borel null set}
+Fix such a set $Y$. Write $W_k$ for words of length at most $k$ in $S$,
+including the identity. Choose positive integers $L_r$ increasing fast
+enough that
+\[
+                     M_0|S|\sum_{r\ge1}L_r^{-1}\le\tfrac12.
+\]
+There are compact sets $K_r$ with
+\[
+       Y\subset\limsup_r K_r,\qquad
+       \Meas(K_r)\le 2^{-r}/|W_{L_r}|.
+\]
+Here is the construction to account for null sets that are not
+$\sigma$-compact. Denote the prescribed upper bounds by $\epsilon_r$
+and index the positive integers bijectively by $(j,i)$ with $j\ge1$,
+$i\ge0$. In the compact ball $\overline B(0,j)$ cover its part of $Y$
+by a relatively open $U_j$ of measure less than $\epsilon_{j,0}$.
+Take a continuous function $f_j$ on the ball positive exactly on
+$U_j$ and zero elsewhere. Choose $a_i\downarrow0$ strictly positive
+and decreasing with
+$\Meas(\{0<f_j\le a_i\})\le\epsilon_{j,i}$ for $i\ge1$.
+The compact sets $\{f_j\ge a_1\}$ and
+$\{a_{i+1}\le f_j\le a_i\}$ for $i\ge1$ meet the bounds and cover
+$U_j$. Every point of $Y$ is covered for every sufficiently large $j$.
+
+Set
+\[
+ E_r=W_{L_r} K_r,\qquad
+ \phi_r(x)=\frac1{L_r}\sum_{k=0}^{L_r-1}\ind_{W_k K_r}(x).
+\]
+Then $E_r$ is compact with measure at most $2^{-r}$. The Borel function
+$\phi_r$ is one on $K_r$, zero off $E_r$, and changes by at most
+$1/L_r$ under each generator, since $s W_k\subset W_{k+1}$ and
+$s^{-1}W_k\subset W_{k+1}$.
+
+For each nonempty finite index set $I$ for which a continuous nonnegative
+tuple of norm $<M_0$ has divergence $>1$ throughout
+$\bigcap_{r\in I}E_r$, fix one such tuple $c^I$. These choices are
+countable. Given $x\in Y$ and $t\in[0,1)$, mark the indices for which
+$\phi_r(x)>t$. Infinitely many are marked. Select the first finite
+prefix of the marks for which the fixed tuple exists. Indeed, the
+compact intersections over successive marks decrease to a compact null
+set containing $x$. By continuity the tuple for this intersection works on
+an open neighbourhood. Compactness puts some finite intersection in that
+neighbourhood.
+Call the chosen tuple $c(x,t)$. The choice is Borel in $(x,t)$, since
+each success is decided by finitely many Borel comparisons.
+
+Define $b_s(x)=\int_0^1 c_s(x,t)(x)\,dt$, where the last argument is
+evaluation of the selected function. These are Borel functions.
+For the two points $x,s^{-1}x$ the sets of marks agree except on
+thresholds of measure at most $\sum_r L_r^{-1}$, by a union bound.
+Whenever the marks agree the tuples agree. Replacing the tuple used
+for each incoming term by the tuple at $x$ thus costs in total at most
+$M_0|S|\sum_r L_r^{-1}$. As every tuple chosen at $x$ has divergence
+greater than one there,
+\[
+                  \Div b(x)\ge1-M_0|S|\sum_r L_r^{-1}\ge\tfrac12 .
+\]
+The functions $a_s=2b_s$ prove Proposition~\ref{flow} with $H=8/\delta$.
+
+\subsection*{Provenance}
+Wentao Li initiated this investigation. ChatGPT (OpenAI) developed
+the reduction from pointwise divergence to exact Borel
+equidecomposition and prepared the draft. The analytic input and the
+conull matching theorem are credited separately above.
+
+
+\begin{thebibliography}{GMP}
+\raggedright
+\bibitem[BBW]{BBW}
+A.~Bernshteyn, M.~Bowen and F.~Weilacher,
+\emph{Measurable matchings in unbalanced graphs},
+preprint (2026). \arx{2606.11558v2}.
+
+\bibitem[D]{D}
+V.~G. Drinfeld, Finitely-additive measures on $S^2$ and $S^3$,
+invariant with respect to rotations,
+\emph{Funct. Anal. Appl.} \textbf{18} (1984), 245--246.
+\doi{10.1007/BF01086166}.
+
+\bibitem[GMP]{GMP}
+\L.~Grabowski, A.~M\'ath\'e and O.~Pikhurko,
+Measurable equidecompositions for group actions with an expansion property,
+\emph{J. Eur. Math. Soc.} \textbf{24} (2022), 4277--4326.
+\doi{10.4171/JEMS/1189}. Numbering follows \arx{1601.02958v6}.
+
+\bibitem[Ma]{Ma}
+G.~A. Margulis, Some remarks on invariant means,
+\emph{Monatsh. Math.} \textbf{90} (1980), 233--235.
+\doi{10.1007/BF01295368}.
+
+\bibitem[M]{Marks}
+A.~S. Marks, Measurable graph combinatorics,
+\emph{Proc. Int. Cong. Math. 2022}, EMS Press, 2023, 1488--1502.
+\doi{10.4171/ICM2022/157}.
+\href{https://math.berkeley.edu/~marks/papers/measurable_graph_comb.pdf}{Author's version}.
+
+\bibitem[S]{S}
+K.~Slutsky, \emph{The Borel Ruziewicz problem},
+preprint (2026). \arx{2611.24066v1}.
+See also \href{https://hexagonmath.org/2611.00309v1}{Hexagon 2611.00309v1}.
+Numbering follows the arXiv version.
+
+\bibitem[Su]{Su}
+D.~Sullivan, For $n>3$ there is only one finitely additive rotationally
+invariant measure on the $n$-sphere defined on all Lebesgue measurable
+subsets, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{4} (1981), 121--123.
+\doi{10.1090/S0273-0979-1981-14880-1}.
+\end{thebibliography}
+\end{document}
+

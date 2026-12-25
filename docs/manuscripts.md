@@ -1,8 +1,8 @@
 # Manuscripts
 
-This index lists 325 catalogue papers, two expositions and 30 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
+This index lists 325 catalogue papers, two expositions and 32 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
 
-[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [32 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
+[209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [34 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
 ## Reading the proofs
 
@@ -149,6 +149,8 @@ The expositions revisit known results. Each research note states its scope and c
 
 | Type | Manuscript |
 | --- | --- |
+| Research note · Nonlinear functional analysis | [Stable metrics on separable reflexive Banach spaces with sharp distortion three](research-notes/kalton-stability/paper.pdf) · [Kalton’s questions](research-notes/kalton-stability/) · [TeX](research-notes/kalton-stability/paper.tex) · [Lean proof](research-notes/kalton-stability/lean/) |
+| Research note · Descriptive set theory | [Borel equidecomposition in Euclidean dimension three and higher](research-notes/borel-equidecomposition/paper.pdf) · [The problem](research-notes/borel-equidecomposition/) · [TeX](research-notes/borel-equidecomposition/paper.tex) · [Proof notes](research-notes/borel-equidecomposition/#dependencies-and-proof-checks) |
 | Research note · Extremal set theory | [Increasing weights and certificate support in union-closed families](research-notes/frankl-weighted-equivalence/frankl-weighted-equivalence.pdf) · [Weighted equivalence](research-notes/frankl-weighted-equivalence/README.md#weighted-equivalence) · [Support lower bound](research-notes/frankl-weighted-equivalence/README.md#certificate-support) · [TeX](research-notes/frankl-weighted-equivalence/frankl-weighted-equivalence.tex) |
 | Research note · Model theory | [A perfect family outside the Ackerman–Freer–Knight infinitary sentence](research-notes/vaught-elementary-envelope/vaught-elementary-envelope.pdf) · [Proof](research-notes/vaught-elementary-envelope/proof.md) · [TeX](research-notes/vaught-elementary-envelope/vaught-elementary-envelope.tex) |
 | Exposition | [Local regularizers can fail at PAC learning](../docs/expositions/affine-local-regularization/affine-local-regularization.pdf) · [TeX](../docs/expositions/affine-local-regularization/affine-local-regularization.tex) · [Check](../docs/expositions/affine-local-regularization/verify.py) |

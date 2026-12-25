@@ -1,0 +1,51 @@
+def Kalton.Stable.{u_1} : (Y : Type u_1) → [MetricSpace Y] → Prop :=
+fun Y [MetricSpace Y] =>
+  ∀ (x y : ℕ → Y),
+    Bornology.IsBounded (Set.range x) →
+      Bornology.IsBounded (Set.range y) →
+        ∀ (U V : Ultrafilter ℕ),
+          ((↑U).limUnder fun i => (↑V).limUnder fun j => dist (x i) (y j)) =
+            (↑V).limUnder fun j => (↑U).limUnder fun i => dist (x i) (y j)
+def Kalton.Coarse.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → [MetricSpace X] → [MetricSpace Y] → (X → Y) → Prop :=
+fun {X} {Y} [MetricSpace X] [MetricSpace Y] f =>
+  ∃ ρ ω,
+    Monotone ρ ∧
+      Monotone ω ∧
+        Filter.Tendsto ρ Filter.atTop Filter.atTop ∧
+          ∀ (x y : X), ρ (dist x y) ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ ω (dist x y)
+@Kalton.separable_reflexive : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [TopologicalSpace.SeparableSpace E],
+  Function.Surjective ⇑(NormedSpace.inclusionInDoubleDual ℝ E) →
+    ∃ Y _inst e,
+      Kalton.Stable Y ∧
+        (∀ (x y : E), dist x y / 3 ≤ dist (e x) (e y) ∧ dist (e x) (e y) ≤ dist x y) ∧
+          LipschitzWith 1 ⇑e ∧
+            AntilipschitzWith 3 ⇑e ∧ Kalton.Coarse ⇑e ∧ IsUniformEmbedding ⇑e ∧ IsUniformEmbedding fun x => e ↑x
+'Kalton.moving_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalton.dist_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalton.separable_reflexive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Kalton.Sharp.H : Type :=
+↥(lp (fun x => ℝ) 2)
+@Kalton.embedding : ∀ {𝕜 : Type u_2} [inst : RCLike 𝕜] {E : Type u_1} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] [TopologicalSpace.SeparableSpace E],
+  Function.Surjective ⇑(NormedSpace.inclusionInDoubleDual 𝕜 E) →
+    ∃ Y _inst e,
+      Kalton.Stable Y ∧
+        (∀ (x y : E), dist x y / 3 ≤ dist (e x) (e y) ∧ dist (e x) (e y) ≤ dist x y) ∧
+          LipschitzWith 1 ⇑e ∧
+            AntilipschitzWith 3 ⇑e ∧ Kalton.Coarse ⇑e ∧ IsUniformEmbedding ⇑e ∧ IsUniformEmbedding fun x => e ↑x
+Kalton.optimal : ∃ X _n _v,
+  CompleteSpace X ∧
+    TopologicalSpace.SeparableSpace X ∧
+      Function.Surjective ⇑(NormedSpace.inclusionInDoubleDual ℝ X) ∧
+        Nonempty (Kalton.Sharp.H ≃L[ℝ] X) ∧
+          ∀ (Y : Type u_1) (_m : MetricSpace Y),
+            Kalton.Stable Y →
+              ∀ (f : ↑(Metric.closedBall 0 1) → Y) (c C : ℝ),
+                0 < c →
+                  0 < C →
+                    (∀ (x y : ↑(Metric.closedBall 0 1)),
+                        c * dist x y ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ C * dist x y) →
+                      3 * c ≤ C
+'Kalton.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kalton.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
