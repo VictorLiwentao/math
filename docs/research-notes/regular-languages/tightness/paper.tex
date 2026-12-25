@@ -1,0 +1,188 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.96in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A counterexample to tightness for relational expansions}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Bool}{\operatorname{Bool}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\reg}[1]{\mathsf{#1}}
+\newcommand{\sups}{\mathord{\uparrow}}
+\newcommand{\profile}{\pi}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Tightness for relational expansions]{A counterexample to tightness\\ for relational expansions}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 68Q45. Secondary 20M35}
+\keywords{Polynomial closure, semilattices, relational expansions, separation}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\SLat}{\mathsf{SL}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\proj}{\operatorname{pr}}
+\begin{document}
+\begin{abstract}
+For the variety of ordered semilattices, we exhibit a finite monoid for which no graph in the sequence of relational expansions of Barloy, Cadilhac, Paperman and Straubing is tight. The obstruction is the projection of a word onto two distinguished letters, observed up to length six. Every stage preserves the existence of representatives with a common projection at this resolution. Tightness forces a pair for which the two sets of projections are disjoint. A second proof, formalized in Lean, uses a parity invariant.
+\end{abstract}
+\maketitle
+\section{The question}
+Barloy, Cadilhac, Paperman and Straubing \cite[\S IX-B, Conjecture 26]{BCPS} ask whether, for any variety $\V$ of ordered monoids and finite monoid $M$, some expansion $M_i$ in the sequence of their Section VI-B has a $\Pol(\V)$-tight graph. We use the definitions in the first version of the preprint and prove the following.
+
+\begin{main}\label{main}
+For $\V=\SLat$, the variety of finite commutative idempotent monoids with arbitrary compatible order, there is a finite monoid $M$ such that the graph of $M_i$ fails $\Pol(\V)$-tightness for every $i\ge0$.
+\end{main}
+
+This refutes the universal tightness assertion. It leaves open what complexity bounds can be obtained by other algorithms. The proof is by a direct invariant of the stage update. It uses no convergence statement or correctness claim from the source, including its Lemma~19.
+
+\subsection*{Definitions}
+For a finite monoid $N$ an $\SLat$-pair $(x,y)$ consists of two products of words over the alphabet $N$ having the same set of letters. Indeed every map into a semilattice factors through the set of letters with union as product. Conversely the content morphism into the power set with equality order is itself such a map. This also gives the profinite definition in \cite[\S II-D]{BCPS}. A profinite word has a finite representative preserving both its content and its product in $N$, by taking the joint finite quotient. Empty words are allowed.
+
+Multiply elements of $M\times 2^M$ coordinatewise, using setwise product in the second coordinate, and write $\proj$ for the first projection. For a subsemigroup $P$ define its graph by
+\[
+                 G(P)=\{(s,b):(s,E)\in P,\ b\in E\}.
+\]
+This graph is closed under multiplication. In the definition of tightness \cite[Lemma 24]{BCPS}, the required implication is
+\begin{equation}\label{tight}
+ \left.
+ \begin{array}{c}
+    s^2=s,\quad(s,t)\text{ an }\SLat\text{-pair in }M,\\
+    (s,b),(s,b')\in G(P)
+ \end{array}\right\}
+ \quad\Longrightarrow\quad (s,btb')\in G(P).
+\end{equation}
+Start with $M_0=\{(s,\{s\}):s\in M\}$. Given $P=M_i$, retain its maximal elements under inclusion in the second coordinate at fixed first coordinate. For each retained $x=(s,E)$ keep $x$ unchanged if it is not idempotent. Otherwise replace it by $(s,E')$ where
+\begin{equation}\label{stage}
+ E'=E\cup\{b\proj(y)b':b,b'\in E,\ (x,y)\text{ an }\SLat\text{-pair in }P^1\}.
+\end{equation}
+Here $P^1$ adds an identity if needed and $\proj$ sends the added identity to $1_M$. The updated elements generate $M_{i+1}$ as a semigroup. Every graph contains the diagonal by induction, since replacing an element by a maximal one above it keeps the first coordinate and all previously available choices. In particular $\proj$ is surjective at every stage, so any existing identity also projects to $1_M$.
+
+The distinction between \eqref{tight} and \eqref{stage} is essential. The update uses a single idempotent $(s,E)$ and tests a pair in the expanded monoid. Tightness can combine any two graph entries above $s$ with a pair in $M$.
+
+\section{A finite observation preserved at every stage}
+Let $\mu:A^*\to M$ be onto, with the content $\ct(w)$ of $w$ determined by $\mu(w)$. Choose two distinct markers $c,d\in A$. Write $\tau(w)$ for the word obtained by deleting all other letters, with any result of length greater than six replaced by a single overflow symbol $\bot$. This is a morphism for concatenation truncated at six, with $\bot$ absorbing. Put
+\[
+                    D(s)=\{\tau(w):\mu(w)=s\}.
+\]
+
+\begin{lem}\label{inv}
+For every $i\ge0$ and every $(s,b)\in G(M_i)$ one has $D(s)\cap D(b)\ne\varnothing$.
+\end{lem}
+\begin{proof}
+The condition holds on the diagonal. It is closed under multiplication by concatenating witnessing representatives. It suffices to check each nontrivial update at an idempotent $x=(s,E)$.
+
+If $s$ contains neither marker, every $b\in E$ is marker-free by the inductive hypothesis. For $(x,y)$ an $\SLat$-pair in $P^1$, the map taking the content of the first projection is a semilattice morphism, so $\proj(y)$ is also marker-free. Hence the new elements and $s$ have the common observation $\varepsilon$.
+
+If $s$ contains a marker, every $b\in E$ contains a marker as well. The identities $s^2=s$ and $E^2=E$ imply that $s$ has a representative with at least seven markers and that \emph{each} $b\in E$ does too. Indeed, factor $b$ into seven elements of $E$ and concatenate representatives. Thus $s$ and every $b\proj(y)b'$ in \eqref{stage} share the observation $\bot$. This completes the induction.
+\end{proof}
+
+\section{Two languages on four letters}
+Take $A=\{a,b,c,d\}$ and let $\lambda$ delete $a,b$ without truncating. Use the languages
+\[
+ \begin{aligned}
+ K&=\big(c(ab)^+d\big)^+,\\
+ L&=\{w:\lambda(w)=\mathtt{cddccd}
+        \text{ and }w\text{ has no factor in }c(ab)^+d\}.
+ \end{aligned}
+\]
+Let $M$ record the content of a word and its transformations on the state sets of the following two complete deterministic automata. Take the image of $A^*$ in this product, with transformations composed in reading order.
+\begin{itemize}
+\item For $K$ take initial state $0$, final state $4$ and the transitions
+\[
+      0,4\xrightarrow{c}1,\quad 1\xrightarrow{a}2,\quad
+      2\xrightarrow{b}3,\quad 3\xrightarrow{a}2,\quad
+      3\xrightarrow{d}4 .
+\]
+All unspecified transitions lead to a rejecting sink.
+\item For $L$ read the required marker string, going to a sink on a mismatch or an extra marker. In parallel, track the suffix states $\varnothing$, $c$, $c(ab)^*a$, and $c(ab)^+$. A new $c$ starts the match, an $a$ after $c$ or $c(ab)^+$ goes to $c(ab)^*a$, and $b$ after $c(ab)^*a$ goes to $c(ab)^+$. A $d$ after $c(ab)^+$ leads to the sink. Every other step clears the suffix. Begin with no markers and suffix $\varnothing$. Accept when all six markers have been read without reaching the sink.
+\end{itemize}
+Write $[w]=\mu(w)$ for the resulting monoid element. Set
+\[
+           e=[ab],\quad u=[aab],\quad m=[cabd],\quad n=[dcba].
+\]
+We have $e^2=e$. In the first automaton $ab$ sends $1,3$ to $3$ and all other states to the sink. In the second it preserves the marker position and sends the suffix states $c,c(ab)^+$ to $c(ab)^+$, the other two to $\varnothing$. Both transformations are idempotent. Also $m^2=m$. The complete block $cabd$ sends $0,4$ to $4$ and every other state to the sink in the first automaton, and sends every state of the second to its sink. Content is always idempotent.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $G=G(M_i)$ were tight. The words over the generators defining $e,u$ use the same letters, and the same is true for $m,n$. Thus $(e,u)$ and $(m,n)$ are $\SLat$-pairs in $M$. Applying \eqref{tight} to $(e,e)$ twice forces $(e,eue)\in G$. Multiplication by diagonal pairs for $c$ and $d$ yields
+\[
+       (m,\alpha)\in G,\qquad
+       \alpha=[c]\,eue\,[d]=[\,c\cdot ab\cdot aab\cdot ab\cdot d\,].
+\]
+Applying \eqref{tight} now to $(m,\alpha)$ twice forces $(m,\alpha n\alpha)\in G$.
+
+But $cabd\in K$, so $D(m)\subseteq\{cd,cdcd,cdcdcd,\bot\}$. Write $w=c\cdot ab\cdot aab\cdot ab\cdot d$. The word $w\cdot dcba\cdot w$ has marker string $\mathtt{cddccd}$. Neither copy of $w$ gives a forbidden factor because of its doubled $a$, and the middle $c$ is followed by $b$. Thus the word belongs to $L$. Since $\mu$ recognizes $L$, every representative of $\alpha n\alpha$ has marker string $\mathtt{cddccd}$. The two sets of observations are disjoint, contradicting Lemma~\ref{inv}.
+\end{proof}
+
+\subsection*{Finite check}
+The accompanying program computes all reachable pairs $(\mu(w),\tau(w))$ by a breadth-first search. With the automata above it finds $266$ elements of $M$ and $747$ reachable pairs. It also verifies the two idempotents and the disjoint observation sets. The all-stage conclusion follows from Lemma~\ref{inv} and requires no explicit construction of the $M_i$.
+
+\section{A second counterexample verified in Lean}\label{formal}
+There is also a proof using only two distinguished elements. We give it separately because its invariant is particularly short and the Lean file implements this version. The full monoid below is finite. It need not be generated by the two elements.
+
+\subsection*{A monoid with a decreasing weight}
+Let
+\[
+ Q=\{\bot\}\cup\big(\{0,\ldots,5\}\times\{0,1\}\big),\qquad
+ |{\bot}|=0,\quad |(j,b)|=j+1.
+\]
+Use the monoid of all triples $x=(h_x,p_x,T_x)$ where $h_x,p_x$ are bits and $T_x:Q\to Q$ satisfies
+\begin{align*}
+     h_x=0&\ \Longrightarrow\ p_x=0,\\
+     |T_x(q)|&\le |q|,\\
+     h_x=1,\quad |T_x(q)|>0&\ \Longrightarrow\ |T_x(q)|<|q|.
+\end{align*}
+Multiply first bits by disjunction and second bits by exclusive or. Apply the maps in reading order, so $T_{xy}=T_y\circ T_x$. If the final weight is positive then each intermediate weight was positive, proving closure. The identity is $(0,0,\mathrm{id})$.
+
+Call an element \emph{live} if some output has positive weight. In the graph at every stage we claim
+\begin{equation}\label{parity}
+            (s,b)\in G(M_i)\quad\Longrightarrow\quad
+            h_s=h_b,\qquad b\text{ live }\Longrightarrow p_s=p_b .
+\end{equation}
+This holds on the diagonal and is multiplicative, since a live product has live factors. At an update \eqref{stage} the semilattice of first bits gives $h_s=h_{\proj(y)}$. Thus the first bits still agree. If $h_s=0$ the parity bits are both zero. If $h_s=1$, every member of $E$ is a product of seven members of $E$, each of first bit one, and cannot be live. Hence none of the new products is live. This proves \eqref{parity} by induction.
+
+\subsection*{The contradiction}
+Take $a$ with bits $(0,0)$ flipping the second coordinate of each pair in $Q$, and $c$ with bits $(1,1)$ sending $(j,1)$ to $(j-1,0)$ when $j>0$ and all other inputs to $\bot$. Both fix $\bot$. Put
+\[
+       e=aa=1,\qquad m=ce c,\qquad
+       f=c(eae)c,\qquad n=aca .
+\]
+The map of $m$ is constantly $\bot$ and its bits are $(1,0)$, so $m^2=m$. The pairs $(e,a)$ and $(m,n)$ are $\SLat$-pairs by the words $aa,a$ and $caac,aca$, respectively. As in Section~3, tightness forces $(e,eae)$, then $(m,f)$, then $(m,fnf)$. The last product has parity one and is live. Its action is that of $cacacacac$, taking $(5,1)$ to $(0,0)$. This contradicts \eqref{parity}.
+
+\subsection*{The two formal statements}
+The file \texttt{Tightness.lean} proves the contradiction using equal-content words. In \texttt{Profinite.lean}, a profinite word specifies one value for every evaluation of the alphabet into a finite monoid. Every finite list of coordinates must be realized by a single ordinary word. This is the closure of the ordinary words in the product of the finite discrete targets. The relation \texttt{Below} tests all finite commutative idempotent targets with all compatible partial orders. The lemma \texttt{finite\_witness} proves the equal-content characterization by testing the content and product coordinates together.
+
+The declaration \texttt{stage\_pair} handles both conventions for $P^1$. If the unit is new, a flag distinguishes it from all nonempty products. Deleting that letter on both sides cannot leave just one word empty, since the supports agree. If $P$ has a unit, two empty words can be replaced by the singleton internal unit on each side. Only nonempty products need agree with ambient multiplication. The theorem \texttt{chain\_eq} identifies the resulting stages with those in the finite proof. Finally \texttt{Tightness.Profinite.no\_tight\_stage} proves
+\[
+           \forall i:\mathbb N,\qquad
+                 \neg\,\texttt{IsTight}\,(\texttt{chain}\ i).
+\]
+The automata of Section~3 give a separate proof, with finite checks in Python.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed both counterexamples, wrote the Lean proof and drafted the manuscript. This is a research draft.
+
+\begin{thebibliography}{1}
+\raggedright
+\bibitem{BCPS} C.~Barloy, M.~Cadilhac, C.~Paperman and H.~Straubing,
+\emph{The alternation hierarchy of first-order logic on words is decidable},
+\arx{2501.14899v1} (2025). See the \href{https://arxiv.org/pdf/2501.14899v1#page=5}{definition of pairs},
+\href{https://arxiv.org/pdf/2501.14899v1#page=8}{expansion rule},
+\href{https://arxiv.org/pdf/2501.14899v1#page=12}{Lemma~24 and Conjecture~26}, and the \href{https://arxiv.org/abs/2501.14899v2}{authors' notice}.
+\end{thebibliography}
+\end{document}

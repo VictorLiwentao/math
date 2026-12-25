@@ -1,0 +1,568 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.96in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Separation at every half level of concatenation hierarchies with finite or group bases}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newcommand{\Pol}{\operatorname{Pol}}
+\newcommand{\Bool}{\operatorname{Bool}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\up}{\mathcal P}
+\newcommand{\good}{\mathcal S}
+\newcommand{\down}{\mathord{\downarrow}}
+\newcommand{\pt}{\preceq}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\gen}[1]{\overline{\langle #1\rangle}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Separation at every half level]{Separation at every half level of concatenation\\hierarchies with finite or group bases}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 68Q45. Secondary 20M35, 03B70}
+\keywords{Dot-depth, quantifier alternation, separation, profinite words, factorization forests}
+\begin{document}
+\begin{abstract}
+We give a decision procedure for separation at every positive half level of a concatenation hierarchy with finite basis or with a group basis admitting decidable separation. In particular this decides separation for every $\Sigma_i$ on ordered words with arbitrary modular predicates, as well as for the half levels of dot-depth and Straubing--Th\'erien. More generally we decide the simultaneous realizability of a finite rooted tree of positive comparisons between profinite words with prescribed images in a finite monoid. To insert a factor we retain the entire configuration needed on both sides of it and ask for one comparison at the preceding level. The completeness argument must account for new comparisons at limits of products. We prove that boundedly many rounds of enlargement at idempotents suffice. A round that cannot be avoided moves a finite label strictly down in Green's ideal order. We also decide systems of guarded inclusions among unknown languages at different ranks. We give no complexity estimate.
+\end{abstract}
+\maketitle
+\section{The decision problem}
+For a finite alphabet $A$, let $\CC$ be a finite Boolean algebra of regular languages over $A$ closed under left and right quotients. Write $\Pol$ for finite unions of marked products $L_0a_1L_1\cdots a_rL_r$, where the $a_i$ are letters and all the $L_i$ belong to the argument class. The case $r=0$ gives $L_0$. Write $\Bool$ for Boolean closure. Put
+\[
+ \PP_0=\BB_0=\CC,\qquad
+ \PP_i=\Pol(\BB_{i-1}),\qquad
+ \BB_i=\Bool(\PP_i)\quad(i\ge 1).
+\]
+Thus $\PP_i$ is level $i-\tfrac12$. Separation asks, given regular $K,L$, whether there is $H$ in the specified class with $K\subseteq H$ and $H\cap L=\varnothing$.
+
+\begin{main}\label{main}
+There is an algorithm for separation by $\PP_i$, uniformly in $i\ge 1$, the alphabet, the finite basis given by automata, and the input automata. In particular it decides membership at every half level, and separation by the complementary classes.
+\end{main}
+
+For dot-depth take $\CC=\{\varnothing,\{\varepsilon\},A^+,A^*\}$. Starting instead with the finite and cofinite languages gives the same hierarchy from $\PP_1$ on. Indeed, singletons and length lower bounds are marked products or finite unions thereof over this finite basis, so every cofinite language belongs to $\PP_1$ too. Polynomial closure is idempotent by distribution and flattening. For Straubing--Th\'erien take $\CC=\{\varnothing,A^*\}$. The logical interpretations give separation for $\Sigma_i$ on words with order, as well as with order, successor and endpoints \cite{Pin,PZgeneric,PZnew}. Theorem~\ref{main} also gives membership in $\PP_i\cap\mathrm{co}\PP_i$ by two tests. It leaves the general Boolean levels $\BB_i$ outside its scope.
+
+Section~\ref{group} extends the result to group bases. For example, in the modular hierarchy the algorithm is given neither an upper bound on the moduli nor a prescribed finite list of position tests. This is the distinction between the modular separation conjecture and simply applying Theorem~\ref{main} to each fixed modulus.
+
+\subsection*{How the algorithm works}
+A failed separation has two profinite witnesses. Every positive test true at the first holds at the second. The witnesses need not be computable, but we show that their specified finite images have a finite derivation. A derivation can contain auxiliary comparisons of smaller rank and many words with the same predecessor. The only inference that creates a new comparison from a weaker one is the insertion rule of Section~\ref{sec:rules}. We search for such a derivation in parallel with a search for a separating language.
+
+The obstruction is compatibility. Two comparisons witnessed separately with the same monoid value on the left can use different profinite words on the left. Multiplying witnesses cannot in general identify those words. We use a single predecessor for every finite list of required successors. When an insertion changes the predecessor, the premise of the rule carries the old tree, including every required choice for the sides of the insertion.
+
+A second difficulty is topological. A limit of products may allow more successors than the factors predicted, even when the prediction is exactly multiplicative on products. Section~\ref{sec:finite} addresses this issue for arbitrary closed, finite-valued multiplicative relations on profinite words. We distinguish how accurately a witness must match the input from how small a neighborhood we must cover. The order of these two choices is essential.
+
+\subsection*{Context}
+Pin \cite[Problem 2 and \S6]{Pin} surveys the separation problem. Earlier algorithms include separation for two quantifier alternations \cite{Place}, separation for dot-depth two \cite{PZtwo}, and membership for dot-depth three \cite{PZnew}. The approach in \cite{BCPS} also uses profinite comparisons. The authors report a gap in their Lemma~19. We use neither that lemma nor the claimed reduction for arbitrary positive varieties. Here both the simultaneous witnesses and the induction on rank use the specific construction of successive levels.
+
+\section{Comparisons and factorization}\label{sec:prelim}
+Write $W$ for the free profinite monoid on $A$. Concretely take the closure of the diagonal image of $A^*$ in the product of all its finite quotient monoids. This is a compact metrizable monoid. Its clopens are precisely the closures of regular languages, as follows from the cylinder basis and compactness. We identify a regular language with its clopen extension where the domain is clear. Choose nested finite-index clopen congruences $\equiv_d$ on $W$ by taking the first $d$ quotients in an enumeration. They form a neighborhood basis. Every finite morphism extends continuously to $W$.
+
+For any two regular languages $K,L$, one has $\cl{KL}=\cl K\,\cl L$ by compactness and density. In particular products of clopens are clopen. Two consequences will be useful.
+\begin{enumerate}
+\item If $u_m\to xy$, there are factorizations $u_m=x_my_m$ with $x_m\to x,y_m\to y$. Indeed, for each $d$, all sufficiently late terms lie in the product of the two $\equiv_d$-classes. Let $d$ increase slowly with $m$.
+\item If $xy=uv$, either $x=uz$ and $v=zy$, or $u=xz$ and $y=zv$ for some $z\in W$. To see this, approximate the common product by finite words and lift both cuts simultaneously. The factors are finite words since a finite word is isolated and its finitely many ordinary cuts exhaust its cuts by density. Compare the two cuts on a subsequence and take a limit of the intervening factors.
+\end{enumerate}
+
+For $u,v\in W$ define
+\[
+ u\pt_i v \quad\Longleftrightarrow\quad
+ (\forall L\in\PP_i)\ (u\in\cl L\Longrightarrow v\in\cl L).
+\]
+The rank-zero relation is equality in the finite quotient $\eta$ of membership in $\CC$. The quotient is a congruence by the quotient hypothesis. We use the polynomial closure theorem \cite[Theorem 29]{PZgeneric} in the form that $\Pol$ of a quotient-closed lattice of regular languages containing $\varnothing,A^*$ is another such lattice, closed under ordinary concatenation. See also \cite[Theorem 3.1]{PZnew}. All levels here are therefore quotient-closed lattices.
+
+\begin{lem}\label{comparison}
+The preorders $\pt_i$ are closed and compatible with multiplication. For $i\ge1$ they satisfy the following properties.
+\begin{enumerate}
+\item If $xy\pt_i v$, then $v=x'y'$ with $x\pt_i x'$ and $y\pt_i y'$.
+\item If $u\pt_i v$, then $v\pt_{i-1}u$.
+\item If $v\pt_{i-1}u$, then
+\[
+                 u^{\omega+1}\pt_i u^\omega v u^\omega .
+\]
+Here $w^\omega=\lim_{m\to\infty}w^{m!}$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Closedness follows from clopenness of the tests. Quotients by finite words give compatibility with left and right translations by such words, and density gives the rest. For the first assertion take finite intersections of tests true at $x$ and at $y$. Their concatenation belongs to $\PP_i$, so the compact space of cuts of $v$ has a cut passing both lists. Use compactness for all tests. The second assertion follows from $\mathrm{co}\PP_{i-1}\subseteq\PP_i$.
+
+For the third assertion observe that $\PP_i=\Pol(\mathrm{co}\PP_{i-1})$. For $i=1$ this is immediate. Otherwise $\mathrm{co}\PP_{i-1}$ contains $\BB_{i-2}$, so its polynomial closure contains $\PP_{i-1}$, hence also $\BB_{i-1}$ by the lattice theorem. Now use idempotence of $\Pol$.
+
+It suffices to consider a single marked product from this representation that contains $u^{\omega+1}$.
+Let $r$ be its number of marks. Fix a finite quotient recognizing the \emph{whole} product and a common idempotent exponent $q\ge1$ for that quotient. Take $k=r+2$ and write $u^{kq+1}$ as a product of copies of $u$. This word passes the test. Among the $k-1$ copies in positions $aq+1$ with $1\le a<k$, at least one lies entirely inside a single unmarked factor. Indeed, approximate $u$ by finite words, choose the marks on the corresponding finite powers, and pass to a subsequence keeping the position and the containing factor fixed. Take limits of the intervening factors. Empty copies may be placed at any cut consistent with the factorization. Replacing the chosen copy by $v$ preserves that factor's test, by compatibility of $\pt_{i-1}$ and downward closure. Thus $u^{aq}v u^{(k-a)q}$ passes. Its image is precisely that of $u^\omega v u^\omega$ in the recognizing quotient.
+\end{proof}
+
+\section{A calculus of simultaneous comparisons}\label{sec:rules}
+Fix $n\ge1$ and a finite morphism $\mu:A^*\to M$ refining $\eta$ and the tests for $\{\varepsilon\}$ and each singleton letter. Refinement costs only a direct product. In particular a profinite word with the image of one of these singletons must be that word.
+
+A shape $T$ is a finite rooted tree, with edges directed away from the root and carrying ranks in $\{1,\ldots,n\}$. A labeling is an element $a\in M^{T}$, with coordinatewise multiplication. The diagram $(T,a)$ is \emph{true at $u$} if words $w_x\in W$ at its vertices have labels $a_x$, root word $u$, and $w_x\pt_j w_y$ on every edge $x\xrightarrow{j}y$. It is true if such a root exists.
+
+\begin{theorem}\label{tree}
+Truth of a finite diagram is decidable, uniformly in the data.
+\end{theorem}
+
+We give the positive proof rules here. Their completeness will occupy Sections~\ref{sec:finite} and~\ref{sec:safe}. Write $R$ for the least collection generated by the following rules. All premises refer to membership in $R$, and every application has finitely many premises.
+\begin{enumerate}
+\item A constant labeling by the image of a finite word is allowed on any shape. Multiply two diagrams on the same shape coordinatewise.
+\item One may delete or duplicate whole branches and permute siblings. Diagrams with the same root label isolating $\varepsilon$ or a letter may be joined at their roots. One may attach a diagram whose root label isolates the same word by a new edge from such a root.
+\item Apply the insertion rule below.
+\end{enumerate}
+A branch is specified by an edge rank and a child diagram. For a finite set $E$ of labelings of one child shape, displaying $E$ means attaching one branch for each member of $E$. Different branches use independent witnesses, even if their child shapes agree.
+
+\subsection*{The insertion rule}
+Start with a core $(T,a)$, $a^2=a$, and display sets $E_b\subseteq M^{C_b}$ at rank $j$ on child shapes $C_b$ for finitely many indices $b$. Also display sets $L_c\subseteq M^{D_c}$ at ranks $\ell_c<j$. All sets satisfy $E_b^2=E_b$, $L_c^2=L_c$ under setwise product. Denote this entire diagram by $O$. Require $O\in R$.
+
+For each $b$ select finitely many labelings $z\in Z_b\subseteq M^{C_b}$. For each selection require the following premise.
+\begin{itemize}
+\item If $j>1$, the diagram $(C_b,z)$ with one extra edge of rank $j-1$ from its root to a copy of $O$ belongs to $R$.
+\item If $j=1$, require $(C_b,z)\in R$ and equality of its root image under $\eta$ with that of $O$.
+\end{itemize}
+The conclusion retains $O$ and also displays, at rank $j$ for each $b$, all labelings in
+\[
+                              E_b Z_b E_b.
+\]
+The idempotence conditions on sets do not require their individual elements to be idempotent.
+
+\begin{lem}\label{sound}
+Every diagram in $R$ is true.
+\end{lem}
+\begin{proof}
+Only insertion needs proof. For each premise indexed by $(b,z)$, let $v$ be the root word of the middle diagram and $w$ the root word of the attached $O$. At rank one use any realization of $O$. Then $v\pt_{j-1}w$. By Lemma~\ref{comparison},
+\[
+                         w^{\omega+1}\pt_j w^\omega v w^\omega .
+\]
+The new root $w^{\omega+1}$ still supports the core, by powering its realization. It supports every old choice in each displayed set, and $w^\omega$ does too as a predecessor. Indeed, for every sufficiently large factorial power, or that power plus one, choose factors of the desired labeling from the set, which is equal to each of its positive powers. Multiply the witnesses and pass to a convergent subsequence. Consequently on either flank of $v$ we may use any of the old rank-$j$ child diagrams for $b$. Compatibility and transitivity yield all choices in $E_b\{z\}E_b$ at this new root. All branches share this one root.
+
+Multiply one such block per premise. For any desired new branch, take its insertion in the designated block and use old choices in every other block. Since $E_b^m=E_b$ for all $m\ge1$, the flanks can have any required values in $E_b$. The same reasoning retains all old choices, and the core stays $a$. If there are no insertions simply use $O$.
+\end{proof}
+
+\section{Recovering all successors at limits}\label{sec:finite}
+This section is independent of the hierarchy. Let $B$ be a finite monoid, $Y_b$ finitely many finite monoids, and put
+\[
+       D=\prod_b 2^{Y_b},\qquad C=B\times D
+\]
+with setwise multiplication on subsets. Order $D$ by coordinatewise inclusion and $C$ by equality on $B$ and this order on $D$. Let $P:W\to D$ satisfy
+\begin{equation}\label{usc}
+ P(xy)=P(x)P(y),\qquad \{u:z\in P_b(u)\}\ \text{closed for each }b,z.
+\end{equation}
+There is no continuity assumption in the other direction. Let $F\subseteq W\times B$ be compact. For a subset of a topological semigroup let $\gen{\cdot}$ denote closure of its nonempty finite products. Define
+\[
+ R_0=\gen{\{(u,a,E):(u,a)\in F,\ E\subseteq P(u)\}}.
+\]
+The $R_h$ of this section are auxiliary compact semigroups, distinct from the calculus $R$. From $R_h$ form $R_{h+1}$ by adjoining
+\begin{equation}\label{boost}
+ (p,a,E P(p) E)\quad\text{for each }(p,a,E)\in R_h
+             \text{ with }(p,a,E)^2=(p,a,E),
+\end{equation}
+and all triples obtained from these new triples by decreasing their last coordinate, then taking closed semigroup generation. Every entry satisfies $E\subseteq P(u)$, by \eqref{usc}. The operation in \eqref{boost} retains $E$, since $E^3=E$.
+
+\begin{prop}\label{bounded}
+For $H=|C|$ and every $(u,a)\in\gen{F}$, one has $(u,a,P(u))\in R_H$.
+\end{prop}
+
+We use only semigroup closure, compactness, and the presence of the stated enlargements in this proposition.
+
+\subsection*{Two accuracies}
+Write $P_d(u)$ for the coordinatewise union of $P(v)$ over $v\equiv_d u$. These values decrease to $P(u)$. A block $u$ has a certificate of color $(a,E)$ at stage $h$, precision $N$ and threshold $L$ if
+\begin{equation}\label{certificate}
+   \exists v\equiv_N u:\ (v,a,E)\in R_h,
+                      \qquad P_L(u)\subseteq E.
+\end{equation}
+Larger $N$ makes the first condition stronger. Larger $L$ makes the second weaker. The distinction allows the finite semigroup controlling a factorization forest to be fixed before choosing the final threshold.
+
+\begin{lem}\label{estimates}
+The following choices are uniform in the words.
+\begin{enumerate}
+\item For $L$ and $k\ge1$ there exists $L'\ge L$ such that for $1\le m\le k$,
+\[
+              P_{L'}(u_1\cdots u_m)\subseteq P_L(u_1)\cdots P_L(u_m).
+\]
+\item For any precision $N$ there exists $L\ge N$ such that each $(u,a)\in F$ has a certificate at stage zero with precision $N$, threshold $L$, and first color coordinate $a$.
+\item Given $h,N$, there exists $d\ge N$ with the following property. Suppose $u^2\equiv_d u$, $e=(a,E)$ is idempotent, and $(v,a,E)\in R_h$ for some $v\equiv_d u$. There is then an idempotent $p\equiv_N u$ with
+\[
+                    (p,a,E)\in R_h,\qquad P_d(u)\subseteq P(p).
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first assertion take $L'$ recognizing every product of at most $k$ congruence classes of $\equiv_L$. These products are clopen. Any word contributing to the left side can be split into the given classes. Apply multiplicativity.
+
+For the second assertion, if no threshold worked, choose counterexamples $(u_m,a)$ at thresholds tending to infinity and pass to a subsequence converging to $(u,a)\in F$. Then $u_m\equiv_N u$ eventually and $P_m(u_m)\subseteq P(u)$ eventually, by \eqref{usc} and finiteness. Use $(u,a,P(u))$ as witness at stage zero. For the third assertion argue in the same way with $d\to\infty$ and fixed $e$. The two words $u_d,v_d$ converge on a subsequence to the same $p$ with $p^2=p$ and $(p,a,E)\in R_h$. Again $P_d(u_d)\subseteq P(p)$ eventually.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{bounded}]
+For colors $c,d$ put $c\le_\J d$ if $c\in CdC$. A two-sided ideal is a downward closed subset for this preorder. We prove the following assertion by induction on the size of an ideal $I\subseteq C$, allowing the empty ideal.
+
+\smallskip
+\noindent\emph{Product assertion.}
+Given $h,N$, choose an input precision $d\ge N$. For every input threshold $L\ge d$ one can then choose an output threshold $L^*\ge L$ such that for every nonempty sequence of blocks with certificates in $I$ at $(h,d,L)$, the whole product has a certificate at $(h+|I|,N,L^*)$. Its first color coordinate is the product of the input first coordinates.
+\smallskip
+
+The assertion for the empty ideal is vacuous. Otherwise remove one maximal $\J$-class of $I$ to obtain a smaller ideal $I'$. At stage $h+1$ use the assertion for $I'$ with desired precision $N$ to obtain an input precision $N_1$. Take $d\ge N_1$ by Lemma~\ref{estimates}(3) for $h,N_1$. Fix any $L\ge d$.
+
+Apply Simon's factorization forest theorem \cite{Simon} to the sequence of pairs
+\[
+                 (\text{input color},[u]_{\equiv_d})
+                      \ \in C\times (W/{\equiv_d}).
+\]
+There is a height bound $b$ depending only on this finite monoid. A node either is binary or has at least three children whose products in the displayed monoid are all the same idempotent. Leaves have height zero. The proof will sometimes process a consecutive run of children as one block.
+
+Call a certificate \emph{unchanged} if it has the original product color, stage $h$ and precision $d$. A \emph{replacement} has stage $h+1$, precision $N_1$, and color in $I'$. Both kinds retain the original first coordinate of the block. We allow thresholds to increase uniformly at each height.
+
+First consider any run of at least three unchanged children of an idempotent node. Let their common color be $e=(a,E)$ and their common quotient value be idempotent. Write $w=xmy$ for the run, with $x,y$ its first and last children and $m$ the nonempty intervening product. At a new threshold $L'$ provided by Lemma~\ref{estimates}(1) for three factors and the current threshold $L_0\ge d$,
+\[
+ P_{L'}(w)\subseteq P_{L_0}(x)P_{L_0}(m)P_{L_0}(y)
+               \subseteq E P_d(w) E.
+\]
+Here $m\equiv_d w$. The product of the old witnesses gives a witness of color $e$ at precision $d$. If $P_{L'}(w)\subseteq E$, keep it. Otherwise Lemma~\ref{estimates}(3) supplies $p$ and \eqref{boost} gives a certificate of color
+\[
+                    f=(a,E P(p) E)
+\]
+at stage $h+1$, precision $N_1$ and threshold $L'$. Since $E\subseteq P(p)$, we have $e<f$ in the inclusion order. Also $f=efe$. We claim $f<_\J e$. Indeed, if $e\in CfC$, then $e\in(eCe)f(eCe)$ and $f$ is a unit of the finite monoid $eCe$. A unit above its identity in a multiplication-compatible order equals the identity, by taking successive powers until returning to the identity. This contradiction proves the claim, and hence $f\in I'$.
+
+Two adjacent unchanged blocks can always be combined as unchanged at a uniformly increased threshold by the two-factor estimate. A run of length one needs no change. We now make precise how the run argument is used when some children already contain replacements. At every subtree of height at most $t$ we obtain either one unchanged certificate, or a partition into unchanged blocks and replacements with the following bounds:
+\begin{itemize}
+\item the initial and final strings of unchanged blocks each have length at most $t$,
+\item between consecutive replacements there are at most $2t$ unchanged blocks.
+\end{itemize}
+Indeed, if every child is unchanged, combine them as above. Otherwise keep the partitions in the children containing replacements. Combine each maximal run of the other children into one block by the preceding arguments. At either end at most one unchanged block is added to a child's end string. Between replacements in different children there are at most two child end strings and one new unchanged block. This gives the bounds by induction. A single threshold per height suffices, taking successive applications of Lemma~\ref{estimates}(1) for up to three factors from $L$.
+
+If the root is unchanged we are done. Otherwise absorb the unchanged strings into adjacent replacements, assigning each interior string to its left neighbor. Each resulting group involves at most $4b+1$ blocks, has a color in $I'$ by the ideal property, and has a witness at stage $h+1$ and precision $N_1$ by multiplication. Apply Lemma~\ref{estimates}(1) once for this bounded arity. The threshold now suffices as input to the induction hypothesis for $I'$. That hypothesis gives the requested certificate since $1+|I'|\le |I|$. All thresholds are independent of the sequence. This proves the product assertion.
+
+Finally take $I=C$, $h=0$ and any $N$. After choosing $d$, take $L$ by Lemma~\ref{estimates}(2), and obtain $L^*$ as above. Given $(u,a)\in\gen F$, take a finite product from $F$ with first component $w\equiv_{L^*}u$ and second component $a$. The product assertion gives $(v,a,E)\in R_H$ with $v\equiv_N u$ and $P(u)\subseteq P_{L^*}(w)\subseteq E$. Let $N$ tend to infinity and use compactness. The limiting third coordinate contains $P(u)$ and is contained in it by \eqref{usc}.
+\end{proof}
+
+\section{Completeness with arbitrary lower comparisons}\label{sec:safe}
+A \emph{family} on a shape $T$ is a compact set $F\subseteq W\times M^T$ of pairs $(u,a)$ true at $u$, subject to the following splitting condition:
+\[
+ (xy,a)\in F\ \Longrightarrow\
+  \exists (x,b),(y,c)\in F\quad a=bc .
+\]
+All true pairs on $T$ form a family. Compactness follows by projection, and splitting follows by propagating a cut from the root down the tree using Lemma~\ref{comparison}. The closed semigroup $\gen F$ is again a family. For finite products, compare a proposed cut with successive factor boundaries as in Section~\ref{sec:prelim}; one factor can be cut and the others left whole. For limits lift the cut and take a convergent subsequence of the two decorated factors.
+
+We define collections $\good_i(T)$ of families for $1\le i\le n+1$, in order of increasing $i$.
+\begin{defn}\label{safe}
+A family $F$ belongs to $\good_i(T)$ if for every $(u,a)\in F$ the following requirement holds. Take any finite list of branches, each with a rank $\ell<i$, a family $H\in\good_\ell(D)$ on some child shape $D$, and an entry $(v,c)\in H$ with $u\pt_\ell v$. Attach all these branches with labels $c$ at the root of $(T,a)$. The resulting diagram must belong to $R$.
+\end{defn}
+The empty list is allowed. Thus $\good_1$ requires just derivability of every diagram in the family. The collections decrease with $i$. We use three immediate observations.
+\begin{enumerate}
+\item Products of entries satisfying the requirement at $i$ satisfy it. Split the added branches over the factors, using Lemma~\ref{comparison} and splitting in each target family, and multiply the derivations.
+\item Adjoining a fixed list of allowed branches to a family in $\good_i$ gives a family still in $\good_i$. Here one fixes the ranks, shapes and target families and ranges over all witnessing entries and comparisons. Compactness follows by projection, splitting by the same argument, and any further list can be attached at the same time.
+\item For a target family $H$ closed under multiplication and rank $\ell$, the map
+\[
+               P_H(u)=\{c:(v,c)\in H\text{ for some }u\pt_\ell v\}
+\]
+satisfies \eqref{usc}. For equality under multiplication one inclusion uses splitting and the other uses multiplication of witnesses.
+\end{enumerate}
+Passing to a limit in observation 1 is delicate. The new root may admit extra branches for which no compatible approximating witnesses were given. The next lemma is the reason for retaining compact families rather than just sets of derivable finite labels.
+
+\begin{lem}\label{closure}
+If $F\in\good_i(T)$, then $\gen F\in\good_i(T)$.
+\end{lem}
+\begin{proof}
+For $i=1$ use multiplication followed by finiteness of the label set. Suppose the lemma holds for all indices at most $j$, and take $F\in\good_{j+1}(T)$. Fix any list of rank-$j$ target families $H_b\in\good_j(C_b)$. Enlarge them to their closed generated semigroups by induction. Set $P_b=P_{H_b}$ at rank $j$, $B=M^T$, $Y_b=M^{C_b}$, and form the semigroups $R_h$ of Section~\ref{sec:finite}.
+
+For any vector of nonnegative integers $m=(m_b)$, the \emph{projection} of a triple $(u,a,E)$ means the set of entries obtained by keeping $(u,a)$ and adjoining $m_b$ branches of rank $j$ with labels chosen independently from $E_b$ for each $b$. Extend this to sets of triples by union. Projection commutes with multiplication of sets, since each chosen product label can be factored independently. It commutes with closure by finiteness of the colors, and takes compact sets to compact sets. A coordinate with $m_b=0$ places no restriction.
+
+We claim that for every $h$ and $m$ the projection of $R_h$ belongs to $\good_j$. At stage zero the projection of the generating set is exactly the family obtained from $F$ by adjoining the indicated branches. It belongs to $\good_j$ by observation 2. The claim follows at stage zero by the induction hypothesis at $j$.
+
+Suppose the claim holds at $h$. Write $K$ for the set of new triples in \eqref{boost}, including their decreases in the last coordinate. This is compact by \eqref{usc} and closedness of the idempotency condition. Instead of adjoining just $K$, use the compact generating set
+\begin{equation}\label{flanks}
+      G=R_h\cup K\cup R_h K\cup K R_h\cup R_h K R_h .
+\end{equation}
+Its closed generated semigroup is $R_{h+1}$. We check that every projection of $G$ belongs to $\good_j$ before invoking the induction hypothesis.
+
+\smallskip
+\noindent\emph{Splitting.}
+Projected entries from $K$ are true at their indicated root $p$ since $p^2=p$ and $E P(p) E\subseteq P(p)$. For $p=xy$, compare with $p=p p$. Either $px=x$ or $yp=y$ by Section~\ref{sec:prelim}. Suppose $px=x$. For each desired branch label factor it as an element of $E_bP_b(p)E_b$ times an element of $E_b$, possible because $E_b^2=E_b$. This factors the projected entry into one from $K$ at $p$ and one from $R_h$ at $p$ (the core has $a^2=a$). Split the latter at $x,y$ by the claim at $h$. Attach the first entry to the left part, using $px=x$. This gives the required two entries over $x,y$ in the projection of $G$. For $yp=y$ put the enlargement on the right. With flanks present, compare the cut with the flank boundaries. A cut in a flank uses just the splitting of the old projection. A cut in the middle uses the construction just given. In both cases consecutive old factors can be merged since $R_h$ is a semigroup. This explains the optional flanks in \eqref{flanks}.
+
+\smallskip
+\noindent\emph{The requirement at $j$.}
+By observation 1 it suffices to consider a new triple at $p$. Its underlying old triple is $(p,a,E)\in R_h$ with $a^2=a$ and $E^2=E$. Take any finite list of extra targets of ranks $\ell_c<j$ allowed in Definition~\ref{safe}. Again close them under generation by the outer induction hypothesis. Their full sets of choices $L_c=P_{H_c}(p)$ at these ranks are idempotent by observation 3.
+
+Form the old diagram $O$ of Section~\ref{sec:rules}, displaying all of $E$ and all of $L$. It belongs to $R$ by the stage-$h$ claim with multiplicities $|E_b|$, and the requirement at $j$. More precisely, $(p,O)$, with $O$ here denoting its labels, belongs to a family in $\good_j$ by observation 2 applied to this projection and $|L_c|$ copies of each lower target.
+
+For every $z\in P_b(p)$ choose $(v,z)\in H_b$ with $p\pt_j v$. When $j>1$, $v\pt_{j-1}p$ by Lemma~\ref{comparison}. The family just obtained for $O$ is in $\good_{j-1}$. Thus the requirement at $j$ for $H_b$ derives precisely the diagram with $(C_b,z)$ at the root and $O$ attached by a rank-$(j-1)$ edge. When $j=1$, $(C_b,z)$ is already derivable and $\eta(v)=\eta(p)$. Every premise of insertion now holds. It gives all the requested choices from $E_bP_b(p)E_b$ together with the lower branches, using deletion and duplication as necessary. This proves the requirement at $j$.
+
+We have verified the claim for $G$. Apply closed generation at index $j$ to its projections to get the claim at $h+1$. Finally Proposition~\ref{bounded} gives $(u,a,P(u))\in R_H$ for every $(u,a)\in\gen F$. Its projections allow the initially specified rank-$j$ branches and, by their membership in $\good_j$, all further lower branches. This is exactly the requirement at $j+1$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{tree}]
+For the one-vertex shape take the family consisting of $\varepsilon$ and all the letters with their labels. This family belongs to $\good_{n+1}$. Here are the details, including the case where the basis does not isolate the empty word.
+
+If the root is $\varepsilon$, each extra rank-one branch is derivable on its own and has the same basis image as $\varepsilon$. Use rank-one insertion on the constant identity diagram with the all-identity singleton sets as flanks. For a root letter $a$, let $D$ be the $\eta$-class of $\varepsilon$. The marked product $DaD$ forces every rank-one successor to factor as $xay$ with $\eta(x)=\eta(y)=\eta(\varepsilon)$. Split all the target entries accordingly. The outside factors are handled by the preceding empty-word argument, and the middle diagrams can be attached at the letter by rule 2. Multiply. In either case successors of rank at least two must equal the root, because $\BB_1$ contains the singleton tests for words of length at most one (use subsequence tests of lengths one and two). Their branches can be attached separately by rule 2. This proves the assertion about the family.
+
+By Lemma~\ref{closure} and density, the one-vertex family of \emph{all} words belongs to $\good_{n+1}$. Induct on the height of a finite shape. If all true pairs on each child shape form a family in $\good_{n+1}$, we can adjoin them to this one-vertex family by observation 2. This produces exactly the family of all true pairs on the given shape, still in $\good_{n+1}$. In particular every true diagram is derivable.
+
+Enumerate all finite derivations. In parallel enumerate finite lists of tests for the edges. Existence of a realization passing a fixed finite list reduces to a finite check in a common quotient recognizing the tests and $\mu$. If no realization exists, compactness of the product of one copy of $W$ per vertex gives a finite list witnessing failure. The levels are effectively enumerable by their defining operations. By Lemma~\ref{sound} and completeness exactly one search succeeds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $\mu$ also recognizing $K,L$. Failure of separation is equivalent to the existence of $u\in\cl K$ and $v\in\cl L$ with $u\pt_i v$. Indeed, if no such pair exists, compactness gives a finite list of tests ruling out all pairs. For each test pattern attained in $K$, intersect the tests true in that pattern and take the union over the attained patterns. This is a separator by the lattice property. The converse follows by testing a separator. Use Theorem~\ref{tree} on the two-vertex shape for all possible label pairs. For membership take $L=A^*\setminus K$, and for complementary separation exchange $K,L$.
+\end{proof}
+
+\subsection*{Effective witnesses over finite bases}
+There is a stronger conclusion for finite $\CC$. An $\omega$-term uses letters, the empty word, multiplication and the operation $x\mapsto x^\omega$. The following gives the lifting requested in \cite[p.~2, problem (2)]{AKK} for the positive half levels of Straubing--Th\'erien, and simultaneously handles arbitrary finite trees.
+
+\begin{cor}\label{omega}
+For finite $\CC$, every true diagram admits a realization by $\omega$-terms. Such a realization can be computed from a derivation.
+\end{cor}
+\begin{proof}
+Induct on the proof rules. Insertion is the only issue. We first check that for a nonempty finite set $E$ with $E^2=E$, each $s\in E$ has a factorization
+\[
+                    s=l d r,\qquad l,d,r\in E,\quad d^2=d.
+\]
+Write $s$ as a product of $|E|+2$ elements of $E$. Two nonempty proper prefixes have the same product $l$. The intervening product fixes $l$ on the right, so take its idempotent power for $d$, with the remaining suffix as $r$. In particular, if a word $w$ supports every member of $E$ as an outgoing branch by term witnesses, $w^{\omega+2}$ supports all of $E$ by multiplying witnesses for $l$, the $\omega$-power of those for $d$, and those for $r$. This uses compatibility and closedness of the edge relations. The same holds at $w^{\omega+5}$ by three more copies and setwise idempotence.
+
+In the proof of Lemma~\ref{sound}, multiply the pumping inequality on both sides by two copies of $w$ to get
+\[
+                     w^{\omega+5}\pt_j w^{\omega+2}v w^{\omega+2}.
+\]
+Use the term witnesses just constructed for the flanks, and power the idempotently labeled core by $\omega+5$. Multiplying the resulting blocks as before proves the assertion. The shifts avoid any assumption that $x^{\omega+1}=x^\omega$ in $W$.
+\end{proof}
+\subsection*{Running the two searches}
+For clarity, one can implement the search for a given diagram by the following schedule. At step $s$ use the first $s$ effectively generated tests at each rank. In a joint recognizing morphism, compute the image of $A^*$ by finite multiplication. Enumerate a tuple of these reachable elements, one per vertex, checking the prescribed $\mu$-labels and the implications between truth values along the edges. Reject the diagram if no tuple is possible. In the other direction, at step $s$ check every purported derivation of encoding length at most $s$, accepting as soon as one ends with the given diagram. Use any fixed finite encoding of the shapes, labels and rule instances, including all premises. There is no advance cutoff on the sizes of auxiliary shapes. In particular the thresholds in Proposition~\ref{bounded} are used in the termination proof only.
+
+\section{What the tree test detects}
+The same argument gives the finite covering problem at each positive half level. Given $K$ and a list $L_1,\ldots,L_m$, we ask for a finite cover of $K$ by languages in $\PP_i$, each disjoint from at least one $L_b$. Failure is witnessed by a star with center in $\cl K$ and one rank-$i$ successor in each $\cl L_b$. Compactness and the construction with test patterns in the preceding proof apply verbatim.
+
+\subsection*{A family of witnesses}
+Here is an example at every rank in dot-depth. Fix the largest rank of interest and use one alphabet $A$ containing $a,b$ and distinct fresh letters $c_i$ for the construction. Start with
+\[
+ K_1=a^+,\qquad L_1=\{a,b\}^* b\{a,b\}^*,\qquad
+ x_1=a^\omega,\qquad y_1=a^\omega b a^\omega .
+\]
+Since $a^\omega$ and $b$ have the same basis image, Lemma~\ref{comparison}(3) with $u=a^\omega$ gives $x_1\pt_1 y_1$. Recursively put
+\begin{align*}
+ K_{i+1}&=(c_i L_i)^+,& L_{i+1}&=(c_i L_i)^* c_i K_i(c_i L_i)^*,\\
+ x_{i+1}&=(c_i y_i)^{\omega+1},&
+ y_{i+1}&=(c_i y_i)^\omega c_i x_i(c_i y_i)^\omega .
+\end{align*}
+These are disjoint pairs of regular languages since the new letter uniquely delimits the blocks. The displayed words belong to the respective closures by finite-power approximation. From $c_i x_i\pt_i c_i y_i$, the pumping inequality gives $x_{i+1}\pt_{i+1} y_{i+1}$. Thus $K_i$ cannot be separated from $L_i$ at rank $i$.
+
+In the reverse direction let $H_1=A^*bA^*$ and put
+\[
+ D_i=(A^*\setminus H_i)\cap(A^*\setminus A^*c_i A^*),\qquad
+ H_{i+1}=A^*c_iD_i c_i A^*\ \cup\ A^*c_iD_i .
+\]
+Inductively $D_i\in\BB_i$ and $H_{i+1}\in\PP_{i+1}$. A block of $K_i$ between two successive delimiters or after the last one witnesses membership in $H_{i+1}$, whereas no $L_i$ block can do so. Consequently $H_i$ separates $L_i$ from $K_i$. Complementing $H_i$ separates the original pair at the Boolean level.
+
+\subsection*{The remaining quantifier}
+For a Boolean level the analogous obstruction to separation is a pair of words with \emph{identical} $\PP_i$-tests. Requiring two independently witnessed comparisons in opposite directions need not give such a pair. More precisely a common type exists in $\cl K,\cl L$ if and only if there are $\pt_i$-chains of every finite length alternating between them. In one direction repeat the witnesses. In the other, for any finite list of tests a chain longer than the number of tests plus one has an adjacent pair on which none of these tests changes. Use compactness. Theorem~\ref{tree} decides each fixed length. The universal quantifier over lengths is a separate issue.
+
+\subsection*{A finite multiplicative profile with no uniform depth bound}
+The quantifier over chains can be isolated in a finite-valued function of a profinite word. Here we prove both a useful product law and a limitation of computing this function by iteration.
+
+Fix $i$ and $\mu$. For $u\in W$ let $Q_0(u)=2^M$ and define
+\[
+ S\in Q_{d+1}(u)\quad\Longleftrightarrow\quad
+ \forall s\in S\ \exists v\in W:\quad u\pt_i v,\quad
+ \mu(v)=s,\quad S\in Q_d(v).
+\]
+Write $Q(u)=\bigcap_{d\ge0}Q_d(u)$. Each $Q_d$ is a decreasing approximation, since the operation is monotone and starts at the full set. For fixed $d$, asking whether $S\in Q_d(u)$ for some $u$ with a specified label is a finite tree test. For each set $S$ the condition on $u$ is closed by induction and compactness.
+
+\begin{prop}\label{cloud}
+A set $S$ belongs to $Q(u)$ exactly when there are words $v_s$ above $u$ for $\pt_i$, with $\mu(v_s)=s$, all having the same $\PP_i$-tests. Moreover
+\[
+ Q(xy)=\{S:\exists B\in Q(x),\ C\in Q(y),\ S\subseteq BC\}.
+\]
+\end{prop}
+\begin{proof}
+The empty set presents no restriction. For nonempty $S$, words of the indicated type can follow each other in any order, proving membership at every depth. Conversely request the elements of $S$ cyclically. All finite prefixes of these requests admit increasing chains starting above $u$. Compactness in the countable product gives an infinite such chain. Each $\PP_i$-test eventually stabilizes on the chain. For each label take a limit point along its occurrences. All resulting words pass exactly the same tests, and closedness preserves the comparisons to $u$.
+
+For the product law, multiplication of the witnesses for $B$ and $C$ gives the inclusion from right to left. In the other direction construct the cyclic chain above $xy$. Starting with the cut $x,y$, lift the cut along each successive comparison by Lemma~\ref{comparison}(1). This yields two increasing chains. For each requested $s$ take a joint limit of the two factors along occurrences of $s$. Their labels $b_s,c_s$ satisfy $b_s c_s=s$. Stabilization on each factor chain separately gives $\{b_s:s\in S\}\in Q(x)$ and $\{c_s:s\in S\}\in Q(y)$.
+\end{proof}
+
+\begin{prop}\label{nocut}
+At every dot-depth rank $i\ge2$ there are a fixed finite morphism $\mu$ and a fixed two-element set $S$ such that, for every $d$, some $u$ satisfies $S\in Q_d(u)\setminus Q(u)$.
+\end{prop}
+\begin{proof}
+Reserve a fresh delimiter $\#$ in the preceding construction. Let $R$ be the regular language that counts, modulo two, the blocks in $H_i$ following delimiters and accepts odd parity. A block starts just after a delimiter and ends just before the next delimiter or at the end of the word. The initial segment before the first delimiter is ignored. Choose $\mu$ recognizing $R$ and refining the required finite tests. Write
+\[
+ u_k=(\#x_i)^k,\qquad w_{k,j}=(\#y_i)^j(\#x_i)^{k-j}
+                \quad (0\le j\le k).
+\]
+These form an increasing chain in $j$ from $u_k$. Membership of $w_{k,j}$ in $\cl R$ is exactly oddness of $j$, by the separating property of $H_i$ and approximation by finite words.
+
+Choose an even common eventual period $q$ for the powers of $\mu(\#y_i)$ and $\mu(\#x_i)$. Take $k$ a large multiple of $q$, and restrict to indices with both exponents beyond the periodicity thresholds. For $j$ congruent to $0$ or $1$ modulo $q$, the label depends only on which residue occurs, independently of $k$. The two labels are distinct by parity. Take them as $S$. As $k$ increases we get arbitrarily long alternating chains with those labels. With at least $2d$ terms, either requested label can be chosen among the next two terms at each of $d$ steps. Hence $S\in Q_d(u_k)$.
+
+Yet every successor of $u_k$ has exactly $k$ delimiters. The tests for at least $k$ and at least $k+1$ delimiters lie in $\PP_1$, so their Boolean combinations are preserved in both directions when $i\ge2$. On this fixed slice, $R$ agrees with a $\BB_i$-language. Indeed, for each $1\le r\le k$ the test
+\[
+ A^*\# U_1\# U_2\cdots\# U_k,\qquad
+ U_r=H_i,\quad U_j=A^*\ (j\ne r),
+\]
+is in $\PP_i$ by closure under marked products. On the slice all delimiters are forced, so the test reads exactly the $r$th block. Take the Boolean function of these tests giving odd parity. The agreement on the slice extends to its closure because the languages are regular. Thus no two successors with the two different labels can have identical $\PP_i$-tests. Proposition~\ref{cloud} gives $S\notin Q(u_k)$ for every such $k$.
+\end{proof}
+
+For a fixed root, finiteness gives eventual stabilization. Proposition~\ref{nocut} shows why a depth chosen once for all roots cannot compute the limiting profile, even for a single two-label request. This leaves open a bound for the different question in which the root can be chosen afresh at each depth, as in Boolean membership.
+
+\section{Group bases and the modular separation conjecture}\label{group}
+The identity element of a group gives a way to retain the information that an infinite basis contributes at every insertion. This permits arbitrary moduli in the input logic without first bounding them.
+
+Let $\mathcal G$ be a quotient-closed Boolean algebra of group languages with decidable separation. Equivalently for the discussion below, take the inverse images of subsets under a family of morphisms into finite groups closed under finite direct products. The first description admits the second by using the syntactic morphisms of the languages in the algebra. Indeed, their fibers are Boolean combinations of quotients, and each syntactic monoid is a quotient of a finite group. We assume effective enumeration of the basis, which also follows from separation by testing a regular language against its complement. Let $\CC$ now be the Boolean algebra generated by $\mathcal G$ and a finite quotient-closed Boolean algebra recognized by the finite quotient $\eta$ of its membership tests. In particular one may use $\mathcal G$ alone or include the test for the empty word.
+
+\begin{theorem}\label{group-thm}
+For this basis, Theorems~\ref{main} and~\ref{tree} and the finite covering conclusion hold at every positive half level, uniformly given separation for $\mathcal G$.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma:W\to G$ be the joint map to the product of the finite groups just described, with $G$ its compact image. It is a group, since positive powers approximate inverses. The base comparison is equality of both $\eta$ and $\gamma$. All the preliminary results in Section~\ref{sec:prelim} continue to hold with this change. In particular any two words compared at any rank have identical group values. For a regular language $V$ the test
+\begin{equation}\label{kernel}
+          1\in \gamma(\cl V)
+          \quad\Longleftrightarrow\quad
+          \{\varepsilon\}\text{ cannot be separated from }V
+                         \text{ by }\mathcal G
+\end{equation}
+is decidable. If the left side fails, finitely many group coordinates suffice by compactness. Membership in their joint identity fiber separates. The converse follows from the definition of $\gamma$.
+
+\smallskip
+\noindent\emph{Finite proof objects.}
+For each diagram $(T,a)$ record atomic facts with a trace $c\in A\cup\{\varepsilon\}$. The meaning of a fact is that the diagram has some realization with common group value $\gamma(c)$. In particular an empty trace specifies only a group value. It does not constrain the root to be empty.
+
+At any finite stage let $V(T,a)$ be the language of concatenated traces of sequences of available facts of shape $T$ whose label product is $a$. This is regular. Use the Cayley graph on $M^T$ starting at its identity, with one transition per fact at each state and $a$ as final state. The empty sequence is allowed and corresponds to the all-empty realization. A diagram is \emph{available at $g$} when $g\in\gamma(\cl{V(T,a)})$. Every such assertion is sound if all the facts used are sound. For finite products multiply their realizations. For a limiting group value pass to a convergent subsequence of realizations in $W^T$ and use closedness of the comparisons. The algorithm only asks whether the language is nonempty or whether the diagram is available at $1$, using \eqref{kernel}.
+
+The finite rules are as follows.
+\begin{enumerate}
+\item The all-$c$ diagram has trace $c$ for $c\in A\cup\{\varepsilon\}$. Deleting, permuting and duplicating branches of a fact preserve its trace.
+\item For the isolated-root operations of rule 2 in Section~\ref{sec:rules}, require nonempty trace languages for the inputs and record the trace of the isolated root in the conclusion. This is sound because $\mu$ isolates every such root.
+\item Use insertion with $O$ and all its premise diagrams available at $1$. Require the same finite $\eta$-test as before at rank one. Record the conclusion with trace $\varepsilon$. The proof of Lemma~\ref{sound} applies since the old and middle roots now have group value $1$ and every new root constructed there has this value too.
+\end{enumerate}
+For the final calculus take the union over finite derivations. Equivalently use all available atomic facts to form $V(T,a)$ for each shape. This convention creates no infinite proof obligations, because at any fixed shape there are only finitely many possible atomic facts. In particular all of these facts that ever occur have occurred by some finite stage. Availability at $g$ is closed in $g$ and compatible with multiplication of diagrams and group values. Branch operations preserve it, by applying them to every atom of a trace product.
+
+\smallskip
+\noindent\emph{Completeness.}
+In Definition~\ref{safe} require the augmented diagram to be available at $\gamma(u)$. Observation 1 uses multiplication of group values. At index one, Lemma~\ref{closure} uses closedness of availability for each fixed diagram, in addition to finiteness of the label set. In its induction step the only new inferences are insertions over an idempotent $p$ of $W$. Here $\gamma(p)=1$. Every middle witness $v$ has $\gamma(v)=1$ as well, by $p\pt_j v$. Consequently every premise obtained there by the requirements on the families is available at $1$. The rule gives exactly the required group value. All product and projection arguments are unchanged.
+
+Finally, to start at a letter $a$ in the proof of Theorem~\ref{tree}, for each finite list of group coordinates take $D$ to be the simultaneous identity fiber together with the condition $\eta(x)=\eta(\varepsilon)$. Apply $DaD$ as before. Compactness of the cuts gives a single factorization $xay$ with $\gamma(x)=\gamma(y)=1$ and both finite conditions. The empty-word argument uses insertion at $1$, and the isolated-root operations give the correct letter trace. Thus the proof derives availability at $\gamma(u)$ for every true diagram at $u$. Enumerating the facts and looking for a nonempty trace language gives the desired positive search. The negative search is unchanged.
+\end{proof}
+
+\begin{cor}\label{mod}
+Separation and finite covering are decidable uniformly in $i$ for $\Sigma_i(<,\mathrm{Mod})$ and $\Sigma_i(<,+1,\mathrm{Mod})$. In particular this answers the modular separation question in \cite[Conjecture 32, p.~12]{BCPS} under the ordered-word convention of the cited hierarchy.
+\end{cor}
+
+\begin{proof}
+Use the group basis $\mathrm{MOD}$ of length tests modulo arbitrary positive integers, and its extension by the empty-word test. The identifications of the two hierarchies are given in \cite[\S3.2]{PZnew}. For the logical convention, positions start at zero and length-congruence predicates on the whole word are allowed as in \cite[\S3]{PZgroup}. We use the hierarchy closed under conjunction and disjunction within a level, with the usual endpoint and empty-word tests in the successor signature. Each individual sentence uses only finitely many moduli.
+
+For completeness, compute the length sets of the two regular inputs by projection onto a one-letter alphabet. They are effectively ultimately periodic. Choose a common period $p$. Two nonempty infinite progressions of step $p$ with the same residue cannot be separated by a length test, nor can a singleton and such a progression of the same residue, since any modulus can be replaced by a multiple of $p$. Two equal singletons cannot be separated either. In all other cases a multiple of $p$ larger than every isolated length separates the two length sets by taking all residues of the first. This decides base separation. Apply Theorem~\ref{group-thm} for $i\ge1$. For level-zero covering use one period for all sets and take a multiple larger than all isolated lengths. A common residue for the first language and every obstacle then forces a common residue at every modulus. Indeed all isolated representatives must be identical, and each infinite progression can match that length modulo any prescribed modulus. If there is no isolated representative, use a common length far enough along the progressions. If the chosen multiple has no common residue, its individual classes meeting the first language give a cover. For the basis extended by the empty-word test, handle the empty word separately and apply the argument to positive lengths.
+\end{proof}
+
+The separation assertion without successor also holds if only position residues are supplied, with no length predicates. At $i\ge2$ length residues on nonempty words can be read from a last position, guessed existentially and checked universally. The empty word can be handled separately by the empty-word test in this fragment. At $i=1$ a formula without length predicates defines a right ideal. For a separator with length predicates between $K$ and the prefix closure of $L$, take its right ideal closure. This is still disjoint from $L$ and is expressible without length predicates. Indeed, in a marked product over $\mathrm{MOD}$ the last factor followed by $A^*$ is either empty or a length lower bound. Such a bound requires just a fixed number of extra marked positions, and the initial and intermediate residues can be read from the marked positions. Conversely a right ideal separator must already avoid the prefix closure of $L$. This gives the reduction. Level zero without any sentence predicates is trivial.
+
+The same group argument applies to all finite group languages and to languages recognized by finite commutative groups, by their known separation algorithms \cite{GroupSep}. Thus no bound on the order of the groups in the underlying basis is required.
+
+\section{Synthesis with several unknown languages}\label{sec:synth}
+
+The tree theorem gives more than a separate test for each fixed chain length. It decides a simultaneous system of language inclusions, with a choice of different positive ranks for different unknowns. This also gives a way of specifying a Boolean budget as part of the input.
+
+\begin{theorem}\label{horn}
+In the settings of Theorems~\ref{main} and~\ref{group-thm}, introduce finitely many variables $U_1,\ldots,U_m$, with $U_p$ required to belong to $\PP_{r_p}$ for a specified $r_p\ge 1$. Set $U_0=A^*$. For arbitrary regular guards $D$ and sets $J\subseteq\{1,\ldots,m\}$, allow constraints
+\begin{equation}\label{guard}
+                D\cap U_p\ \subseteq\ \bigcup_{q\in J}U_q
+                       \qquad(0\le p\le m).
+\end{equation}
+A finite system of these constraints has decidable feasibility. One can compute a solution whenever one exists.
+\end{theorem}
+
+\begin{proof}
+We regard the empty union as empty. A refutation at $(p,x)$, $x\in W$, certifies that $x$ cannot belong to the extension of $U_p$. For $p>0$ choose $y$ with $x\pt_{r_p}y$ and a constraint with left index $p$ for which $y\in\cl D$. For each $q\in J$ give a refutation at $(q,y)$. This is a finite tree, ending in rules with $J=\varnothing$. At $p=0$ take $y=x$. A refutation at $(0,x)$ for any $x$ rules out a solution by induction on the tree, since all inclusions persist for the clopen extensions.
+
+There is a uniform height bound. In a smallest refutation, along any branch the same positive index $p$ cannot occur twice with all intervening ranks at least $r_p$. Indeed every comparison on the segment starting at the first occurrence and ending with the second implies a comparison at $r_p$, by nesting of the classes. Start at the first input word and go directly to the second chosen word $y$, retaining the second rule and its whole subtree. This gives a smaller refutation. Consequently an index of minimum rank among the $m$ indices occurs at most once along a branch. Removing it splits the branch into two parts using at most $m-1$ indices each. Induction bounds the number of positive indices on a branch by $2^m-1$, with repetitions counted. If the chosen minimum never occurs, apply the induction directly.
+
+It remains to show that every infeasible system has a refutation. Replace the positive theories by finite lists of tests, nested by rank, obtaining finite preorders on the finite set of joint patterns of tests and guards attained by words. A solution by upsets of the specified preorders would give a solution by languages: each principal upset is the intersection of the tests true at its generator, and we may take finite unions. Thus every such finite system is infeasible.
+
+On this finite set start with no refutations and add all pairs $(p,x)$ justified by the rule above until stable, using the finite preorders. For $p>0$ the surviving points form an upset since the eliminated points form a downset. If every point survived at index zero, these sets would solve the constraints. Indeed a violated rule at $x$ would eliminate its left index there using $y=x$. Hence a finite refutation exists at index zero. The height proof applies to these preorders as well.
+
+Increase the finite test lists to exhaust all the levels used. The height and branching bounds leave finitely many rule trees. Pass to a subsequence with one tree and take a convergent subsequence of its tuples of representative words in $W$. Each vertex carries the chosen word $y$, with its parent's word as input. Every guard holds at its limit and every test relevant to an edge is eventually included. This yields a refutation in $W$.
+
+Finally enumerate the finitely many bounded trees of rules, with the root indexed by zero. The required guard memberships can be specified by a joint finite morphism. Edges into vertices with index $q$ have rank $r_q$. Theorem~\ref{tree} or~\ref{group-thm} decides if any labeling gives a true diagram. In the feasible case, enumeration of the language expressions for the variables finds an actual solution because regular inclusions are decidable.
+\end{proof}
+
+For example, the same system can require a cover of an input by several languages of different ranks, allow each of them to use only designated parts of the input, and require one language to be covered on a specified region by a second collection. All occurrences of a variable refer to a single choice of language.
+
+\begin{cor}\label{mixed}
+Given $r_1,\ldots,r_m\ge1$, separation by an alternating difference
+\[
+              U_1\setminus(U_2\setminus(\cdots\setminus U_m))
+           \qquad\text{with}\qquad
+              U_1\supseteq\cdots\supseteq U_m,\quad U_i\in\PP_{r_i}
+\]
+is decidable. There is no ordering restriction on the ranks.
+\end{cor}
+\begin{proof}
+Use \eqref{guard} for nesting. Put $U_{m+1}=\varnothing$ and $U_0=A^*$. For $0\le p\le m$ impose $K\cap U_p\subseteq U_{p+1}$ for even $p$ and $L\cap U_p\subseteq U_{p+1}$ for odd $p$. This forbids precisely the wrong parity of the last set containing a word of $K$ or $L$.
+\end{proof}
+
+For a common rank, arbitrary Boolean operations have a simple description. This is the alternating-chain principle of the difference hierarchy \cite{BGKS,GSS}, applied here to two specified languages and an input truth table.
+
+\begin{cor}\label{budget}
+Given a Boolean function $f$ of $m$ bits, a positive rank $i$ and regular $K,L$, one can decide whether $f(U_1,\ldots,U_m)$ separates $K$ from $L$ for some $U_p\in\PP_i$. The $U_p$ need not be nested. One can synthesize them in the affirmative case.
+\end{cor}
+\begin{proof}
+Let $b=f(0,\ldots,0)$ and let $d$ be the maximum number of changes of $f$ along a coordinatewise increasing chain from the zero vector. Compute this number in the finite cube. The obstruction is a chain of $d+1$ words under $\pt_i$ lying alternately in $\cl K,\cl L$, starting in the language demanding $1-b$, where $K$ demands one and $L$ zero. The chain need not be strict. A separator would induce a nondecreasing chain of truth vectors. Prepending zero forces at least $d+1$ changes, a contradiction.
+
+Conversely, in the absence of such a chain, a finite list of tests already excludes it by compactness. For each attained pattern $x$ of the tests and guards, let $s(x)$ be the maximum length of an alternating chain starting with demand $1-b$ and ending weakly below $x$ in the test preorder. Allow the empty chain. This function is nondecreasing and ranges from zero to $d$. At a pattern with a demand the bit obtained from $b$ by $s(x)$ changes is precisely the demand, since otherwise the chain could be extended by $x$. Choose increasing cube vectors $v_0,\ldots,v_d$ starting at zero that realize $d$ successive changes. Each coordinate of $v_{s(x)}$ is an upset, hence expressible using the tests by unions of intersections. The resulting languages give the separator. Obstruction testing uses a path in Theorem~\ref{tree}.
+\end{proof}
+
+With a budget of $m$ positive tests and arbitrary subsequent Boolean operations one can simply try the two parity functions on $m$ bits, one for each initial bit. Indeed these attain the largest possible number $m$ of changes. This decides every supplied budget. To handle unrestricted Boolean closure one would need to decide whether \emph{any} budget suffices, including a terminating negative test in the unbounded case.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and drafted the manuscript. The results are presented as a research draft.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AKK} J.~Almeida, O.~Kl\'ima and M.~Kunc,
+\emph{The omega-inequality problem for concatenation hierarchies of star-free languages},
+Forum Mathematicum \textbf{30} (2018), 663--679. \arx{1601.08237v2}.
+\bibitem{BCPS} C.~Barloy, M.~Cadilhac, C.~Paperman and H.~Straubing,
+\emph{The alternation hierarchy of first-order logic on words is decidable},
+\arx{2501.14899v1} (2025). See the \href{https://arxiv.org/abs/2501.14899v2}{authors' correction notice} concerning Lemma~19.
+\bibitem{BGKS} C.~Borlido, M.~Gehrke, A.~Krebs and H.~Straubing,
+\emph{Difference hierarchies and duality with an application to formal languages},
+\arx{1812.01921v1} (2018).
+\bibitem{GSS} C.~Gla{\ss}er, H.~Schmitz and V.~Selivanov,
+\emph{Efficient algorithms for membership in Boolean hierarchies of regular languages},
+in \emph{STACS 2008}, 337--348. \arx{0802.2868}.
+\bibitem{Pin} J.-\'E.~Pin,
+\emph{The dot-depth hierarchy, 45 years later},
+in \emph{The Role of Theory in Computer Science}, World Scientific, 2017, 177--201. \doi{10.1142/9789813148208\_0008}.
+\href{https://www.irif.fr/~jep/PDF/DotDepth.pdf}{Author's manuscript}.
+\bibitem{Place} T.~Place,
+\emph{Separating regular languages with two quantifier alternations},
+Logical Methods in Computer Science \textbf{14} (2018), no.~4, article~16.
+\arx{1707.03295}.
+\bibitem{PZgeneric} T.~Place and M.~Zeitoun,
+\emph{Generic results for concatenation hierarchies},
+Theory of Computing Systems \textbf{63} (2019), 849--901.
+\doi{10.1007/s00224-018-9867-0}.
+\bibitem{PZtwo} T.~Place and M.~Zeitoun,
+\emph{Separation for dot-depth two},
+Logical Methods in Computer Science \textbf{17} (2021), no.~3, article~24.
+\arx{1901.03361}.
+\bibitem{PZgroup} T.~Place and M.~Zeitoun,
+\emph{Separation and covering for group based concatenation hierarchies},
+\arx{1902.04957v1} (2019).
+\bibitem{GroupSep} T.~Place and M.~Zeitoun,
+\emph{Group separation strikes back},
+\arx{2205.01632v2} (2023).
+\bibitem{PZnew} T.~Place and M.~Zeitoun,
+\emph{A generic characterization of Boolean polynomial closure and application to the dot-depth hierarchy},
+\arx{2612.08408v1} (2026).
+\bibitem{Simon} I.~Simon,
+\emph{Factorization forests of finite height},
+Theoretical Computer Science \textbf{72} (1990), 65--94.
+\end{thebibliography}
+\end{document}

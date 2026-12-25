@@ -1,0 +1,81 @@
+✔ [786/787] Built Profinite (2.0s)
+Build completed successfully (787 jobs).
+Tightness.instFiniteM
+Tightness.instMonoidM
+def Tightness.Pair : {T : Type} → [Monoid T] → T → T → Prop :=
+fun {T} [Monoid T] x y => ∃ u v, Tightness.Same u v ∧ u.prod = x ∧ v.prod = y
+def Tightness.Related : Tightness.Pool → Tightness.Entry → Tightness.Entry → Prop :=
+fun P x y => ∃ u v, u ≠ [] ∧ v ≠ [] ∧ (∀ z ∈ u, z ∈ P) ∧ Tightness.Same u v ∧ u.prod = x ∧ v.prod = y
+def Tightness.update : Tightness.Pool → Tightness.Entry → Tightness.Entry :=
+fun P x => (x.1, {z | z ∈ x.2 ∨ x * x = x ∧ ∃ y b d, Tightness.Related P x y ∧ b ∈ x.2 ∧ d ∈ x.2 ∧ z = b * y.1 * d})
+def Tightness.stages : ℕ → Tightness.Pool :=
+fun x => Nat.brecOn x Tightness.stages._f
+def Tightness.Tight : Tightness.Pool → Prop :=
+fun P =>
+  ∀ (s t b d : Tightness.M),
+    s * s = s → Tightness.Pair s t → Tightness.graph P s b → Tightness.graph P s d → Tightness.graph P s (b * t * d)
+Tightness.never_tight (i : ℕ) : ¬Tightness.Tight (Tightness.stages i)
+'Tightness.never_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Tightness.Profinite.Word (A : Type) : Type 1
+number of parameters: 1
+fields:
+  Tightness.Profinite.Word.atTest : (t : Tightness.Profinite.Test A) → t.X
+  Tightness.Profinite.Word.approx : ∀ (tests : List (Tightness.Profinite.Test A)),
+      ∃ w, ∀ t ∈ tests, Tightness.Profinite.eval t w = self.atTest t
+constructor:
+  Tightness.Profinite.Word.mk {A : Type} (atTest : (t : Tightness.Profinite.Test A) → t.X)
+    (approx :
+      ∀ (tests : List (Tightness.Profinite.Test A)), ∃ w, ∀ t ∈ tests, Tightness.Profinite.eval t w = atTest t) :
+    Tightness.Profinite.Word A
+def Tightness.Profinite.Below : {A : Type} → Tightness.Profinite.Word A → Tightness.Profinite.Word A → Prop :=
+fun {A} u v =>
+  ∀ (t : Tightness.Profinite.Test A),
+    Tightness.Profinite.SL t → ∀ (r : t.X → t.X → Prop), Tightness.Profinite.OrderTest t r → r (u.atTest t) (v.atTest t)
+def Tightness.Profinite.SLPair : {A : Type} → (t : Tightness.Profinite.Test A) → t.X → t.X → Prop :=
+fun {A} t x y => ∃ u v, Tightness.Profinite.Below u v ∧ u.atTest t = x ∧ v.atTest t = y
+def Tightness.Profinite.StagePair : Tightness.Pool → Tightness.Entry → Tightness.Entry → Prop :=
+fun P x y =>
+  (∃ inst, Tightness.Profinite.Compatible P ∧ Tightness.Profinite.OldPair P x y) ∨
+    (¬∃ inst, Tightness.Profinite.Compatible P) ∧
+      ∃ t, Tightness.Profinite.SLPair (Tightness.Profinite.added P) { used := true, value := x } t ∧ t.value = y
+Tightness.Profinite.stage_pair (P : Tightness.Pool) (x y : Tightness.Entry) :
+  Tightness.Profinite.StagePair P x y ↔ Tightness.Related P x y
+Tightness.Profinite.no_escape (P : Tightness.Pool) (x : Tightness.Entry) (y : Tightness.Profinite.Tagged)
+  (h : Tightness.Profinite.SLPair (Tightness.Profinite.added P) { used := true, value := x } y) : y.used = true
+Tightness.Profinite.old_pair (P : Tightness.Pool) [Monoid ↑P] (h : Tightness.Profinite.Compatible P)
+  (x y : Tightness.Entry) : Tightness.Profinite.OldPair P x y ↔ Tightness.Related P x y
+def Tightness.Profinite.profUpdate : Tightness.Pool → Tightness.Entry → Tightness.Entry :=
+fun P x =>
+  (x.1, {z | z ∈ x.2 ∨ x * x = x ∧ ∃ y b d, Tightness.Profinite.StagePair P x y ∧ b ∈ x.2 ∧ d ∈ x.2 ∧ z = b * y.1 * d})
+def Tightness.Profinite.chain : ℕ → Tightness.Pool :=
+fun x => Nat.brecOn x Tightness.Profinite.chain._f
+def Tightness.Profinite.IsTight : Tightness.Pool → Prop :=
+fun P =>
+  ∀ (s t b d : Tightness.M),
+    s * s = s →
+      Tightness.Profinite.SLPair Tightness.Profinite.base s t →
+        Tightness.graph P s b → Tightness.graph P s d → Tightness.graph P s (b * t * d)
+Tightness.Profinite.finite_witness {A : Type} [Finite A] (t : Tightness.Profinite.Test A) (x y : t.X) :
+  Tightness.Profinite.SLPair t x y ↔
+    ∃ u v, Tightness.Same u v ∧ Tightness.Profinite.eval t u = x ∧ Tightness.Profinite.eval t v = y
+Tightness.Profinite.added_pair (P : Tightness.Pool) (x y : Tightness.Entry) :
+  Tightness.Profinite.SLPair (Tightness.Profinite.added P) { used := true, value := x } { used := true, value := y } ↔
+    Tightness.Related P x y
+Tightness.Profinite.chain_eq (i : ℕ) : Tightness.Profinite.chain i = Tightness.stages i
+Tightness.Profinite.no_tight_stage (i : ℕ) : ¬Tightness.Profinite.IsTight (Tightness.Profinite.chain i)
+'Tightness.Profinite.no_tight_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Tightness
+replaying Profinite
+theorem Tightness.Profinite.no_tight_stage (i : Nat) :
+  Not (Tightness.Profinite.IsTight (Tightness.Profinite.chain i)) :=
+  _
+
+theorem Tightness.never_tight (i : Nat) : Not (Tightness.Tight (Tightness.stages i)) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 4607 declarations with no errors

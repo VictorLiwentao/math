@@ -1,0 +1,248 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.96in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Decidable separation with undecidable Boolean closure}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Bool}{\operatorname{Bool}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\reg}[1]{\mathsf{#1}}
+\newcommand{\sups}{\mathord{\uparrow}}
+\newcommand{\profile}{\pi}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Decidable separation with undecidable Boolean closure]{Decidable separation with undecidable\\ Boolean closure}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 68Q45. Secondary 03D35, 20M35}
+\keywords{Positive varieties, separation, difference hierarchies, regular languages, decidability}
+\begin{document}
+\begin{abstract}
+We construct a positive variety of regular languages with decidable separation for which membership in the Boolean closure is complete among computably enumerable problems. The same holds for membership in the class of differences of two languages of the variety, already on a binary alphabet. The construction places two possible directions of comparison at parameters which agree precisely in the nonhalting case. A single direction is tested by linear equations over the $p$-adic integers in one transcendental parameter. Mutual comparison can test equality of the two parameters. A decomposition into disjoint repeated blocks prevents a single separation instance from coupling the two parameters in one linear system.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\V$ assign a class of regular languages to each finite alphabet $A$. It is a \emph{positive variety} if the classes contain $\varnothing,A^*$ and are closed under finite unions, finite intersections, left and right word quotients, and inverse images under all monoid morphisms between free monoids. Erasing morphisms are included. Write $\Bool(\V)$ for Boolean closure and
+\[
+          \mathsf D_2(\V)=\{U\setminus V: U,V\in\V,\ V\subseteq U\}
+\]
+for the second difference level. Separation asks, given regular $K,L$ over the same alphabet by finite automata, whether some $U\in\V$ contains $K$ and is disjoint from $L$. Membership in $\V$ reduces to separation by taking $L=A^*\setminus K$.
+
+\begin{main}\label{main}
+There exists a positive variety $\V$ with decidable separation such that membership in each of $\mathsf D_2(\V)$ and $\Bool(\V)$ is computably enumerable complete under many-one reductions, even for automata over $\{a,b\}$.
+\end{main}
+
+This gives a negative answer to Conjecture~31 of Barloy, Cadilhac, Paperman and Straubing \cite[\S XI, p.~12]{BCPS}. The question concerns \emph{every} positive variety. The example is purpose-built and gives no undecidability assertion for the classical dot-depth hierarchy. We use only the question and the convention for positive varieties from \cite{BCPS}. The authors' notice on Lemma~19 of that preprint has no bearing on the argument here.
+
+\subsection*{The distinction exploited in the proof}
+At a single finite resolution, our languages are the inverse images of upsets of a preorder. A pair is an obstruction to separation if its first point lies below its second. Boolean combinations, by contrast, distinguish two points as soon as the two directions do not both hold. This distinction is familiar from the order-theoretic description of difference hierarchies \cite{BGKS}. To make it algorithmic, associate a machine to each prime $p$ and use two individually computable parameters $\alpha_p,\beta_p$. They agree exactly when the machine never halts. A large delay in halting makes the parameters agree to high finite precision.
+
+The difficulty is to prove that even with arbitrary regular inputs a separation test cannot indirectly compare these parameters. We record the exact order of letters of small total multiplicity. The intervening stretches carry modular counts of the other letters. A change is possible only in a repeated block of the recorded letters, and distinct blocks have disjoint interiors. After fixing finitely many automaton states, the choices of counts in different interiors are independent. At a given prime, testing a particular direction in one block sees only one parameter. Section~\ref{linear} gives the decision procedure for these tests, including the quantifier over all primes.
+
+\section{The parameters}\label{numbers}
+Index an effective list of machines with fixed inputs by the primes in increasing order so that the set of indices that halt is computably enumerable complete. Equivalently, enumerate pairs of programs and inputs and take the prime with the corresponding index. If the machine indexed by $p$ halts, let $t_p\ge 1$ be one plus the number of steps until it halts. For each prime put
+\begin{equation}\label{params}
+ \alpha_p=\lfloor\log_2 p\rfloor+\sum_{k=2}^{\infty}p^{k!},
+ \qquad
+ \beta_p=\begin{cases}
+       \alpha_p+p^{t_p}&\text{if it halts},\\
+       \alpha_p&\text{otherwise}.
+ \end{cases}
+\end{equation}
+We use the ring $\Z_p$ of $p$-adic integers, equivalently the inverse limit of $\Z/p^d\Z$ over $d\ge1$. Both numbers in \eqref{params} are uniformly computable modulo any $p^d$. The series truncates there and simulation for $d$ steps suffices.
+
+\begin{lem}\label{trans}
+Both parameters are transcendental over $\Q$. For each nonzero $P\in\Z[X]$, one can compute a bound beyond which $P(\alpha_p)$ and $P(\beta_p)$ are both units in $\Z_p$.
+\end{lem}
+\begin{proof}
+Fix $p$ and let $a_k$ be the truncation of $\alpha_p$ through $p^{k!}$. If $P(\alpha_p)=0$, then $p^{(k+1)!}$ divides the ordinary integer $P(a_k)$. For large $k$ this integer is nonzero since the $a_k$ are strictly increasing. Its ordinary absolute value is at most $C p^{k!\deg P}$ for a constant independent of $k$, a contradiction. Adding an ordinary integer preserves transcendence.
+
+For the uniform assertion put $m=\lfloor\log_2 p\rfloor$. Both parameters reduce to $m$ modulo $p$. For all sufficiently large $m$,
+\[
+                         0<|P(m)|<2^m\le p .
+\]
+The estimate is effective. Use any coefficient bound for the roots and bound $|P(m)|$ by the sum of the absolute coefficients times $m^{\deg P}$. The ratio of this last bound to $2^m$ is decreasing once $(1+1/m)^{\deg P}<2$.
+\end{proof}
+
+\section{Finite observations and the preorder}\label{construction}
+Fix a finite alphabet $A$ and an integer $N\ge 2$. For $w\in A^*$ let $F$ be the set of letters occurring at least seven times in $w$. Record $F$ and retain, in order, every occurrence of the remaining letters. Call the resulting word $s=s_1\cdots s_k$ the skeleton. Thus $k\le 6|A|$, and there is a unique decomposition
+\begin{equation}\label{skeleton}
+                  w=w_0 s_1 w_1\cdots s_k w_k,\qquad w_j\in F^* .
+\end{equation}
+For each $j$ also record the vector $g_j$ counting the occurrences of each letter of $F$ in $w_j$, reduced modulo $N$. Write $\profile_N(w)$ for this entire observation. The range is finite and the observation can be computed by a finite automaton. Indeed one may guess $F$, verify the occurrence bounds by capped counts, and then count in the finitely many gaps. The fibers are regular and the guess is forced on every word.
+
+\subsection*{Eligible blocks}
+An occurrence in $s$ of $B^6$ is eligible if $B$ is nonempty and has pairwise distinct letters. Eligibility concerns consecutive positions of the skeleton. A letter of $B$ has precisely six occurrences in $s$, all inside the block.
+\begin{lem}\label{disjoint}
+Two eligible blocks coincide or have disjoint sets of positions.
+\end{lem}
+\begin{proof}
+If they overlap, a shared letter occurs in both. The distance between two successive occurrences of that letter is the length of either period. With this common length, two overlapping occurrences must have the same start. Otherwise the initial letter of the earlier block, which also occurs in the overlapping block, has an occurrence outside the latter. To see the overlap contains the entire period, note that it contains all six occurrences of the shared letter.
+\end{proof}
+
+\subsection*{The two moves}
+Compare only observations with the same $F$ and $s$. Work separately at each exact prime power $p^d\Vert N$, reducing vectors to $R^F$ for $R=\Z/p^d\Z$. Inside each eligible block one may do nothing or make one of the following moves. In either move the gaps strictly internal to each copy of $B$ must agree at corresponding positions in all six copies. These gaps are left unchanged. Write $h_1,\ldots,h_5$ for the five gaps \emph{between} successive copies. For vectors $x,v\in R^F$ set
+\[
+\begin{aligned}
+ C_0(X)&=(x,\ x+v,\ x+Xv,\ x,\ x+v),\\
+ C_1(X)&=(x,\ x+v,\ x+Xv,\ x+v,\ x).
+\end{aligned}
+\]
+The permitted directed changes of $(h_1,\ldots,h_5)$ are
+\begin{equation}\label{moves}
+ C_0(\alpha_p)\ \longrightarrow\ C_1(\alpha_p),
+ \qquad
+ C_1(\beta_p)\ \longrightarrow\ C_0(\beta_p).
+\end{equation}
+Only $h_4$ and $h_5$ change. Gaps outside the interiors of eligible blocks must be unchanged. Different blocks and different primes may choose their moves independently. Denote the resulting relation by $\preceq_N$.
+
+\begin{lem}\label{pre}
+This is a computable preorder. Reduction from observations at a multiple of $N$ to observations at $N$ preserves comparisons.
+\end{lem}
+\begin{proof}
+Reflexivity uses the unchanged choice. In one block at one prime the unchanged $h_1,h_2$ force $x=h_1$ and $v=h_2-h_1$. If $v=0$ there is no change. Otherwise any two consecutive nontrivial moves must undo each other. This proves transitivity since the blocks are disjoint. Computability follows from Section~\ref{numbers}, and reducing the congruences preserves each move, possibly collapsing it to equality.
+\end{proof}
+
+\begin{lem}\label{morph}
+For a morphism $\varphi:A^*\to D^*$ and fixed $u,v\in D^*$ the transformation
+\[
+             \profile_N(w)\longmapsto\profile_N(u\varphi(w)v)
+\]
+is well defined and monotone for the respective preorders.
+\end{lem}
+\begin{proof}
+The new frequent set $F'$ is determined by the old one, the skeleton and the fixed transformation. Every letter in the image of a frequent letter is frequent. Counts of all other letters can be read from $u,\varphi(s),v$. Hence the new skeleton is fixed. Each old gap contributes, by the same linear count map $T:R^F\to R^{F'}$, to the new gap into which it falls. Additional contributions from the skeleton and the contexts are fixed. This proves well-definedness.
+
+Fix one prime power and a move in an old block $B^6$. Delete the letters of $F'$ from $\varphi(B)$ to obtain a word $B'$. If $B'$ is empty, all changed gaps contribute to the same new gap and their changes cancel since $h_4+h_5$ is preserved. Otherwise $B'$ has distinct letters because it is repeated six times in the new skeleton, where each letter occurs at most six times. Thus $(B')^6$ is eligible. The internal data of the six copies agree, including contributions of any old internal gaps, by the requirement on a move. The five new boundary vectors are
+\[
+                          h'_i=T h_i+c\quad (1\le i\le5)
+\]
+for a single vector $c$ arising from the common suffix and prefix around consecutive copies. Thus the old move induces the same move with $x'=Tx+c$ and $v'=Tv$. Distinct surviving blocks have disjoint interiors. This proves monotonicity simultaneously for all the moves.
+\end{proof}
+
+\begin{defn}\label{var}
+Take $\V(A)$ to consist of all $\profile_N^{-1}(U)$ for $N\ge2$ and upsets $U$ of the finite preorder at $N$.
+\end{defn}
+An upset contains every point above any of its members. Lemma~\ref{pre} puts any finite list of these languages at a common modulus by taking a common multiple. Finite unions and intersections and the two constant languages follow immediately. Lemma~\ref{morph} gives both quotient operations and all inverse morphisms. Thus $\V$ is a positive variety. All its languages can be effectively enumerated.
+
+\section{What a difference of two languages detects}\label{hardness}
+For a prime $p$ consider the following language $L_p$ over $\{a,b\}$. Require exactly six occurrences of $b$ and at least seven of $a$. Among the $a$'s, the number strictly between the fourth and fifth $b$ must be divisible by $p$. A finite automaton for this language can be constructed uniformly in $p$.
+
+\begin{prop}\label{hard}
+The following are equivalent:
+\begin{enumerate}
+\item the machine indexed by $p$ halts,
+\item $L_p\in\mathsf D_2(\V)$,
+\item $L_p\in\Bool(\V)$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+If the machine halts take $N=p^{t_p+1}$. On the relevant skeleton $b^6$ there is only one eligible block. Along any chain only two different observations can occur, since the two choices at $h_4,h_5$ are interchanged and the other data stay fixed. If a move is reversible then
+\[
+            (\beta_p-\alpha_p)v=p^{t_p}v=0\bmod p^{t_p+1},
+\]
+so $v$ vanishes modulo $p$. In particular no reversible move changes the condition on $h_4$ modulo $p$. Therefore there is no chain with membership pattern $1,0,1$ for the accepting observations $S$. On all other skeletons the language is empty. With $\sups$ denoting upward closure we have
+\[
+                    S=\sups S\setminus\sups((\sups S)\setminus S).
+\]
+Indeed a point of $S$ in the second upset would complete a forbidden chain, and every point of $\sups S$ outside $S$ is removed. The second upset lies in the first. Pulling back proves (2), which implies (3).
+
+Suppose now the machine never halts. Every finite Boolean combination of languages in $\V$ is constant on mutually comparable observations at a common modulus $N$, which we can choose divisible by $p$. At the $p$-component take $x=0$, $v=1$, and use the two patterns in \eqref{moves}. They are mutually comparable since $\alpha_p=\beta_p$. At all other primes choose the same observations on both sides. By the Chinese remainder theorem choose nonnegative gap lengths realizing the residues, using $b^6$ as skeleton. Add multiples of $N$ to an exterior gap if necessary to make $a$ frequent. These words differ on $L_p$ and are mutually comparable at $N$. This excludes (3).
+\end{proof}
+
+\section{Deciding one-way separation}\label{linear}
+The remaining task is to prove decidability of separation for arbitrary regular inputs and alphabets. The decisive property of \eqref{moves} is that any one direction involves just one of the two parameters.
+
+\subsection*{Reduction to finitely many schemes}
+At a given $N$, an upset separates the observations of $K$ from those of $L$ precisely when there is no pair
+\begin{equation}\label{pair}
+       w\in K,\quad z\in L,\qquad \profile_N(w)\preceq_N\profile_N(z).
+\end{equation}
+Indeed one can take the upward closure of the observations of $K$. Therefore failure of separation means that \eqref{pair} is possible for every $N$.
+
+Fix automata for $K,L$. Enumerate the following finite data, called a scheme.
+\begin{enumerate}
+\item Choose a common frequent set and skeleton, and states of the two automata at the endpoints of each gap in \eqref{skeleton}. Check the initial and final conditions and all skeleton transitions.
+\item For each gap on each side, guess the count of every frequent letter capped at seven. Check that each such letter is frequent overall on each side. With these restrictions, the possible words of a gap form a regular language over $F$ independent of all other gaps.
+\item Choose one linear component of the set of count vectors of each gap language. Write it as
+\[
+               b+\sum_{\nu=1}^l \N d_\nu,\qquad b,d_\nu\in\N^F ,
+\]
+where $\N$ includes zero. Empty gap languages give no schemes.
+\end{enumerate}
+The third step is effective directly by regular expressions. Under counting, union stays union and concatenation becomes addition of sets. The additive closure of a linear set with base $b$ and periods $d_\nu$ is the union of $\{0\}$ with the linear set of base $b$ and periods $b,d_1,\ldots,d_l$. The additive closure of a finite union is the sum of the individual closures. This proves the assertion without any oracle for language equations.
+
+If pairs exist for every $N$, one scheme occurs along an unbounded subsequence of the moduli $m!$. By reduction it works for every modulus. Conversely one such scheme suffices. Fix it for the remainder of the decision test.
+
+\subsection*{Independent local systems}
+For each prime $p$ replace a chosen linear component by the affine set
+\begin{equation}\label{module}
+                     b+\sum_{\nu=1}^l \Z_p d_\nu .
+\end{equation}
+For every gap outside a block interior impose equality of its two vectors. In each block impose either complete equality or the conditions for one of the two moves, including agreement at corresponding internal positions in the six copies of $B$. Use separate systems for the distinct block interiors and the remaining gaps.
+
+\begin{lem}\label{local}
+A fixed scheme works for all moduli if and only if for every prime all these local systems are solvable over $\Z_p$, with at least one option for each block.
+\end{lem}
+\begin{proof}
+If the scheme works for all $p^d$, pass to an unbounded subsequence with the same finite choices of moves. The coefficient tuples of the gap vectors have a convergent subsequence in the compact space of tuples over $\Z_p$. The limit satisfies all the equalities because each fixed precision holds eventually.
+
+Conversely, for $N$ take local solutions for its prime divisors. The variables from \eqref{module} are independent across gaps, and Lemma~\ref{disjoint} ensures that no two blocks use the same gap. For every coefficient in a selected linear component choose a nonnegative integer congruent to its local values at all prime powers dividing $N$. This is possible by the Chinese remainder theorem. The resulting count vector is realized by a gap word in the chosen component. Joining the gap words with the skeleton letters yields the two required words. All state, frequency and order conditions hold. The auxiliary vectors $x,v$ in a move need only be chosen locally.
+\end{proof}
+
+\subsection*{The prime quantifier}
+After substituting \eqref{module}, every individual option is a linear system
+\begin{equation}\label{mat}
+                        A(X)y=b(X)
+\end{equation}
+with entries in $\Z[X]$, where $X$ is specialized to $\alpha_p$ or to $\beta_p$, or does not occur. For instance the term $Xv$ is linear in the unknown vector $v$ with coefficient $X$. We do not combine different blocks into a single polynomial matrix. The ability to test them separately prevents a determinant from involving both parameters.
+
+\begin{lem}\label{alg}
+For any such system solvability over $\Z_p$ is decidable uniformly in $p$. Moreover one can compute a cutoff beyond which the answer is constant.
+\end{lem}
+\begin{proof}
+Compute the ranks of $A$ and $[A\mid b]$ over $\Q(X)$. They are the ranks over $\Q_p$ after specialization, since nonzero minor polynomials stay nonzero by Lemma~\ref{trans}. Different ranks give impossibility and common rank zero gives solvability.
+
+For common rank $r>0$, compute the minimum $p$-adic valuation over the nonzero $r$-rowed minors of each matrix. These valuations can be found by evaluating each nonzero polynomial at increasing precision until its residue is nonzero. The system is solvable precisely when the two minima agree. To see this, diagonalize $A$ over $\Z_p$ by invertible row and column operations, choosing a nonzero entry of least valuation at each step as pivot. Use the same row operations on $b$. Ideals generated by the minors are invariant under these operations by multilinearity and invertibility. In the resulting matrix let the nonzero diagonal entries be $d_1,\ldots,d_r$. All remaining rows of the transformed column $b'$ vanish by equality of ranks. The maximal minors of the augmented matrix include $\prod_i d_i$ and, up to signs, $b'_j\prod_{i\ne j} d_i$ for each $j$. All other nonzero minors are of the same forms. Equality of the minima is therefore exactly $d_j\mid b'_j$ for all $j$.
+
+By Lemma~\ref{trans} every nonzero minor polynomial in the finite computation is a unit after specialization for all sufficiently large primes, with effective cutoff. Thus for such primes equality of the two ranks suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each scheme take a cutoff common to the finitely many local options. Check every prime up to it and the constant answers beyond it. Take the disjunction of options separately in each block at each prime, then require success for every block and remaining gap. Lemmas~\ref{local} and~\ref{alg} decide whether the scheme works at every modulus. The finite search over schemes decides failure of separation, and therefore separation. In the separable case a separator can also be found by enumerating the upsets.
+
+Proposition~\ref{hard} gives the two hardness assertions. The two membership problems are computably enumerable because expressions in the enumerated languages can be enumerated and equivalence of regular languages tested. This completes the proof.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the counterexample and drafted the manuscript. This is a research draft.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BCPS} C.~Barloy, M.~Cadilhac, C.~Paperman and H.~Straubing,
+\emph{The alternation hierarchy of first-order logic on words is decidable},
+\arx{2501.14899v1} (2025), \href{https://arxiv.org/pdf/2501.14899v1#page=12}{Conjecture 31}.
+See the \href{https://arxiv.org/abs/2501.14899v2}{notice on Lemma~19}.
+\bibitem{BGKS} C.~Borlido, M.~Gehrke, A.~Krebs and H.~Straubing,
+\emph{Difference hierarchies and duality with an application to formal languages},
+\arx{1812.01921v1} (2018).
+\end{thebibliography}
+\end{document}

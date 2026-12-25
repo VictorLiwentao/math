@@ -20,8 +20,13 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 | December 25, 2026 | Main result | Proof |
 | --- | --- | --- |
+| [Separation at every half level](docs/research-notes/regular-languages/dot-depth/) | A proposed separation algorithm for all positive levels over ordered words with all unary position residues. | [Paper](docs/research-notes/regular-languages/dot-depth/paper.pdf) · [Proof guide](docs/research-notes/regular-languages/dot-depth/#how-to-audit-the-proof) |
+| [Boolean closure](docs/research-notes/regular-languages/boolean-closure/) | A positive variety with decidable separation and undecidable membership in its Boolean closure. | [Paper](docs/research-notes/regular-languages/boolean-closure/paper.pdf) · [Checks](docs/research-notes/regular-languages/boolean-closure/checks.py) |
+| [Tightness for relational expansions](docs/research-notes/regular-languages/tightness/) | Two counterexamples to eventual tightness for ordered semilattices. | [Paper](docs/research-notes/regular-languages/tightness/paper.pdf) · [Lean 4, §4](docs/research-notes/regular-languages/tightness/lean/Profinite.lean#L393) |
 | [Kalton’s embedding problem](docs/research-notes/kalton-stability/) | Every separable reflexive Banach space embeds into a stable metric space with distortion at most three. The bound is sharp. | [Paper](docs/research-notes/kalton-stability/paper.pdf) · [Lean 4, Theorem A](docs/research-notes/kalton-stability/lean/) |
 | [Borel equidecomposition](docs/research-notes/borel-equidecomposition/) | In dimension three and higher, bounded Borel sets with nonempty interior and equal volume admit a finite equidecomposition by rigid motions with Borel pieces. | [Paper](docs/research-notes/borel-equidecomposition/paper.pdf) · [Proof notes](docs/research-notes/borel-equidecomposition/#dependencies-and-proof-checks) |
+
+[Three questions on regular languages](docs/research-notes/regular-languages/) explains how these results relate to the open integer levels of dot-depth.
 
 **Kazhdan–Lusztig polynomials.** Which subexpressions should count toward each coefficient? Colored matchings select masks without recursion. The paper compares this construction with [Henriksson’s earlier rule](https://doi.org/10.5281/zenodo.24988323) and proves when the same masks are selected. [Research note](docs/research-notes/kazhdan-lusztig-polynomials/) · [Paper](docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf) · [Checks](docs/research-notes/kazhdan-lusztig-polynomials/verification.md)
 
