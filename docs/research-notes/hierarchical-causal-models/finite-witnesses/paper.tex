@@ -1,0 +1,342 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9.04in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Finite witnesses for global identification in hierarchical causal models}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[Finite witnesses for global identification]{Finite witnesses for global identification\\ in hierarchical causal models}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\subjclass[2020]{Primary 62D20. Secondary 03C10, 60A10}
+\keywords{Causal identification, hierarchical causal models, positive assignments, quadrature, quantifier elimination}
+\begin{document}
+\begin{abstract}
+An observed subunit distribution can have continuously many possible values even when every variable is binary. We show that, for testing global identification, a finite bound on its support follows from the graph when each observed subunit has observed subunit parents. The variables have fixed finite alphabets, and the distributions of the random conditional tables are unrestricted. The proof compresses two models together. It preserves their agreement by changing the reference measure of an observed table on both sides, retaining the conditional normalizations in both models. For continuous leaf variables and piecewise polynomial intervention densities we reduce equality of marginal measures to an effective description of their linear relations. The result gives a terminating decision procedure for the stated algebraic interventions, including in the presence of deterministic marginal constraints and latent unit variables. For finite alphabets the set of global disagreements on a scalar event is semialgebraic. With countable subunits and ordinary outcome laws, global identification is co-computably-enumerable complete for computable policies on feasible inputs. For a single varying intervention coin either all biases are identified or at most a bounded finite number are.
+\end{abstract}
+\maketitle
+\section{The decision problem}
+Weinstein and Blei \cite[Discussion, p.~36]{WB} ask for a complete identification method in hierarchical causal models. A student treatment, for instance, can affect a school outcome through the fraction of students receiving treatment. Different allocation policies that give the same fraction must induce the same response at fixed other parents. A procedure that allows the school to distinguish these policies can miss identifications. For background on finite discrete causal models and functional restrictions see \cite{Duarte,Chen}.
+
+We consider the limiting experiment of \cite[Definitions 2 and 4, Assumptions 1--3]{WB}. A pair of models is a \emph{rival pair} if they give the same observational distribution and different answers to the specified intervention. Global identification means absence of such a pair, with the common distribution free to vary. Sun \cite[Theorem 4.1 and end of Section 6]{Sun} gives a finite decision procedure subject to an input bound on the support of the observational law and asks about global identification with finite alphabets and no such bound. Our result removes the support parameter under an observation condition on the graph. Section~\ref{countable} also gives a matching upper bound for the computable-policy hardness of \cite[Proposition~6.1]{Sun} under that condition. The law itself may change during the reduction. Thus the argument does not give a test at an arbitrary \emph{prescribed} population.
+
+Let $U,S$ be the unit and subunit vertices of a finite directed acyclic graph, with observed subsets $D\subseteq U$, $A\subseteq S$. Every vertex has a given nonempty finite alphabet, including the hidden vertices. Write $E_J$ for the product alphabet over $J$, taking the empty product to be a singleton. Our graph condition is
+\begin{equation}\label{ancestry}
+             \pa_S(v)\subseteq A\qquad(v\in A),
+\end{equation}
+where $\pa_S$ and $\pa_U$ denote the subunit and unit parents. In particular all subunits may be observable and any selection of units may be hidden. Condition \eqref{ancestry} also permits hidden subunits to affect visible units. These units may in turn affect visible subunits.
+
+\subsection*{Model and observations}
+A subunit vertex $v$ draws a conditional probability table $q_v$ on $E_v$ given $E_{\pa_S(v)}$, once per unit, according to a Borel probability measure $\mu_{v,a}$ indexed by the current unit parent values $a\in E_{\pa_U(v)}$. Here $E_v$ abbreviates $E_{\{v\}}$. Tables take values in compact products of simplices $T_v$. With the tables fixed the within-unit distribution is
+\[
+                  Q_q(s)=\prod_{v\in S}q_v(s_v\mid s_{\pa_S(v)}).
+\]
+A unit vertex $w$ draws its value from a kernel $K_w$ at the input $(x_{\pa_U(w)},M_w(q))$, where $M_w(q)$ is the marginal of $Q_q$ on $\pa_S(w)$. In the topological order it depends only on previously drawn tables. The kernel is an arbitrary Borel function of these inputs. The draws at successive vertices use fresh randomness. The observation is the law of $(X_D,Q_q|_A)$, where the vertical bar denotes marginalization. We impose the almost sure subunit positivity of \cite[Assumption 2]{WB} for every $v\in A$, namely that every configuration of $\pa_S(v)$ has positive mass under $Q_q$. We may require it at other vertices as well.
+
+An intervention sets specified unit values and replaces specified subunit tables by fixed tables. One may require original mechanism positivity at a finite list of assigned values or tables for each node. This means that the natural mechanism assigns each listed value or table strictly positive probability at almost every naturally visited input. We write $\ell_v$ for the number of distinct such tables at $v\in S$. We use the original mechanisms for this condition and impose no additional positivity requirement at auxiliary nodes created in a graphical calculation.
+
+\subsection*{Bound}
+Fix one intervention. The answer is a postintervention law of unit values and subunit marginals, or the probability of a specified measurable event in these quantities. Put
+\[
+ r_v=|E_{\pa_U(v)}|,\qquad b_v=2r_v+\ell_v+3,\qquad
+ N=|E_D|\prod_{v\in A} b_v .
+\]
+\begin{theorem}\label{main}
+Under \eqref{ancestry}, if there is a rival pair then there is one with observational support of size at most $N$. For a specified scalar event one can preserve both original interventional probabilities exactly. The two new models may be chosen with at most $b_v$ distinct natural tables across all unit parent assignments and both models at each observed subunit $v$. At a hidden subunit $v$ at most $r_v+\ell_v+N+2$ natural tables per model suffice.
+\end{theorem}
+
+No discreteness assumption is made on the original measures $\mu_{v,a}$. In particular the conclusion concerns the class with unlimited unit-level heterogeneity in subunit mechanisms. A finite witness can be realized with convergent finite-sample unit mechanisms, as shown in Section~\ref{decision}.
+
+\section{Simultaneous finite reduction}
+For any probability space and bounded measurable vector of $d$ real functions, one can integrate that vector exactly by a probability measure on at most $d+1$ points chosen in any prescribed set of measure one. Indeed the mean lies in the closed convex hull of the range on that set. If it is on the relative boundary, intersect with a supporting hyperplane through the mean. The vector lies there almost surely since its signed distance has one sign and zero expectation. Iterate in smaller affine dimension. A point of the relative interior of the closed convex hull lies in the convex hull, so Carath\'eodory's theorem applies. This is the finite quadrature principle used in \cite[Lemma 4.2]{Sun}.
+
+\subsection*{Observed coordinates}
+By \eqref{ancestry}, $Q_q|_A$ is the product of the tables $q_v$ with $v\in A$, since summing out the other subunits in reverse order removes their factors. Conversely all these tables are recovered from this marginal by ordinary conditioning, using subunit positivity. Therefore the observational equality for the two rivals is equivalent to equality of the laws of $(X_D,(q_v)_{v\in A})$. This use of observability is essential to the proof.
+
+Label the models $m=0,1$. Choose one event with different interventional probabilities, using the specified event for a scalar query. For each $v\in A$, use the common reference probability and bounded densities
+\[
+ \lambda_v=\frac1{2r_v}\sum_{m=0}^1\sum_{a\in E_{\pa_U(v)}}\mu^m_{v,a},
+ \qquad f^m_{v,a}=\frac{d\mu^m_{v,a}}{d\lambda_v}.
+\]
+Fix Borel versions valued in $[0,2r_v]$. For every visible unit configuration $d\in E_D$, the density of the joint observation in table coordinates with respect to counting measure times $\bigotimes_{v\in A}\lambda_v$ is
+\begin{align}
+ L_m(d,q_A)
+ =\sum_{x:x_D=d}
+    &\left(\prod_{v\in A} f^m_{v,x_{\pa_U(v)}}(q_v)\right) \notag\\[-2pt]
+    &\cdot\int\prod_{w\in U}
+    K_w^m(x_w\mid x_{\pa_U(w)},M_w(q))
+         \prod_{v\in S\setminus A}\mu^m_{v,x_{\pa_U(v)}}(dq_v).
+ \label{density}
+\end{align}
+This follows by multiplying kernels in topological order and summing over the finitely many unit paths. In each summand the unit variables are frozen, so all subunit measures are fixed factors. In particular the product reference does not assert marginal independence of the observed tables. We have $L_0=L_1$ almost everywhere for each $d$.
+
+\begin{lemma}\label{one}
+One coordinate $v\in A$ can be reduced to at most $b_v$ possible tables while keeping observational equality, both interventional event probabilities, and all the imposed positivity conditions. All other reference measures and all the displayed densities $f^m_{u,a}$ can be left fixed.
+\end{lemma}
+\begin{proof}
+Replace $\lambda_v$ by a common finite quadrature $\rho$ and $\mu^m_{v,a}$ by $f^m_{v,a}\rho$. Impose exactness on the $2r_v$ densities for this coordinate, so the new measures are probabilities. Impose exactness on the indicators of the $\ell_v$ singleton assignments. The masses at these atoms for every unit parent configuration in each model are then also unchanged.
+
+For each model the chosen interventional probability is an integral of a bounded Borel function of $q_v$ against $\lambda_v$. In fact, if $v$ is not replaced, the path calculation of \eqref{density} in the intervened graph leaves only this one reference unintegrated and contributes one density per path at $v$. If $v$ is replaced, use a constant function. Keeping all densities fixed ensures that integrating these same two functions against $\rho$ computes the new answers. Impose exactness on them as well.
+
+It remains to specify the full-measure set from which quadrature points are chosen. Require the sections of $L_0=L_1$ at $q_v$ to hold almost everywhere in the remaining references for every $d$. By Fubini this holds on a common set of full $\lambda_v$-measure. To enforce positivity, consider the observational event that any required positivity condition fails at the sampled inputs. It is measurable and has probability zero. View its probability, in each model, as an integral over $\lambda_v$ in the same way. The two integrands are nonnegative. Require both to vanish on the selected points. After the change this event is still specified by exactly the same tests on a path, since the masses of the listed atoms were preserved for every input. Thus the two event probabilities remain zero.
+
+These restrictions have full measure, and there are $2r_v+\ell_v+2$ moments. Quadrature gives the asserted bound. Formula \eqref{density} is unchanged as a function, now relative to the new product reference, and the chosen sections guarantee equality. The two new laws therefore agree on the full observation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Iterate Lemma~\ref{one} over $A$, using the current product reference at every step. The proof only needs the displayed density representation and boundedness of the densities, both of which persist. The new common observation has at most $N$ possible atoms.
+
+Next fix either model. To compress a hidden subunit $v$, use a reference that averages its $r_v$ natural measures and write their densities as before. Preserve these $r_v$ normalizations, the $\ell_v$ singleton masses, the probabilities of all $N$ or fewer possible visible atoms, and the one interventional probability. The same null-section argument preserves positivity. This requires at most $r_v+\ell_v+N+2$ points. The current observed tables already have finite support, and their product determines the observed marginal, so no additional observable values can appear. Repeat over the hidden subunits and then for the other model. If the initial query was law-valued, the event distinguishing the two laws still distinguishes them.
+\end{proof}
+
+\subsection*{An example with continuous heterogeneity}
+Let $H$ be a hidden fair unit bit and $B$ a visible unit bit with $\Pr(B=H\mid H)=3/4$. Write $q=Q(V=1)$ for a visible binary subunit $V$ with unit parents $H,B$. A second visible binary subunit $W$ has only $V$ as parent, with $Q(W=1\mid V=v)=(t+v)/3$. The table parameter $t$ is uniform on $(0,1)$. The visible unit outcome $Y$ has only $W$ as parent and succeeds with probability $Q(W=1)=(t+q)/3$. Consider setting $B=1$.
+
+In one model $q$ is uniform on $(0,1)$ at every input. In the other its density at $B=b,H=h$ is
+\[
+     1+c_{bh}(q-1/2)/3,\qquad
+     c_{bh}=\begin{cases}-1& b=h,\\3& b\ne h.\end{cases}
+\]
+These are positive probability densities. Observationally $\Pr(H=B\mid B)=3/4$, so the perturbation cancels and the entire observation agrees. In the intervention the weights of $H$ are equal, so the density of $q$ in the second model is $1+(q-1/2)/3$. The difference in success probabilities is
+\[
+                      \frac{1}{9}\int_0^1 q(q-1/2)\dd q=\frac1{108}.
+\]
+Replace the reference of $q$ in both models by equal masses at $1/2\pm 1/\sqrt{12}$ and that of $t$ by a point mass at $1/2$. Use the same densities relative to these new references. This preserves all normalizations and both answers by the first two moments of $q$ and the first moment of $t$. The common observation becomes discrete. The perturbation still cancels at each remaining value of $q$, illustrating why the reference must be chosen jointly.
+
+\section{Decision and reconstruction}\label{decision}
+\begin{cor}\label{decide}
+For finite alphabets satisfying \eqref{ancestry} there is a terminating global identification test given algebraic policy tables and assignments, and either a law query or an event with an algebraic semialgebraic description. The nonidentified instances have finite rival witnesses. For the event query the set of all differences of answers between observationally equivalent models is semialgebraic, effectively in the inputs.
+\end{cor}
+\begin{proof}
+Introduce real variables for the finitely many table entries, weights at each unit parent assignment, and probabilities of unit outputs along all paths in the observational and interventional regimes. Use the bounds in Theorem~\ref{main}, padding with zero weights if necessary. Enforce nonnegativity and normalization. The marginal $M_w(q)$ is polynomial in table entries. Whenever two natural occurrences of a unit node within a model have the same unit parent values and the same marginal, equate their entire output probability vectors. Use these comparisons both within and across regimes. This is where deterministic marginal constraints enter. Parameters of subunit mechanisms are shared at each common unit parent assignment.
+
+Compute path weights as products of the conditional probabilities. Enforce the support conditions on each observational path of positive weight, summing weights of identical tables at a node when testing positivity of a table. For each observable value appearing on either side, sum all path weights with that value and require equality across the models. This is a finite case distinction using polynomial equalities of the observable values. For two different target laws require an unequal sum at some target value. For the event require the prescribed difference of the event probabilities. All comparisons are semialgebraic. Every satisfying assignment extends to Borel mechanisms by setting defaults at unreached inputs. Conversely Theorem~\ref{main} preserves any discrepancy, so quantifier elimination over the reals \cite{BPR} decides the problem. The same compression applies to equal answers as well, giving the claim about the full set of differences.
+\end{proof}
+
+\subsection*{Finite samples}
+Every finite witness above admits a lift satisfying the two convergence requirements in \cite[Definition 5 and Theorem 6]{WB} for the regimes used here. For a fixed unit vertex and fixed unit parent values, only finitely many distinct input marginals occur. Use the response of the nearest such marginal to the empirical distribution of the parent rows, mixing in mass $1/(n+1)$ of the uniform distribution on the output alphabet for $n$ rows. At a true marginal the probability of choosing a different one decays exponentially by the positive minimum distance and finite-alphabet concentration. When the choice is correct the divergence from the required law to the predictor is at most $\log(1+1/n)$. Otherwise it is at most $\log((n+1)|E_w|)$. Hence the expected divergence vanishes at each input and averaged over the finitely many inputs. This proves the claim even when finite-sample convergence is required of the model class.
+
+\subsection*{An identifying functional}
+For the positive decision one can return a description of a Borel identifying functional by the separation construction of \cite[Theorem 1.1]{Sun}. Here is the specialization. A probability on the table simplex for each finite parent assignment is ordinary standard Borel data. For a unit kernel, record its joint law with its input under an equal mixture of its natural uses in the regimes. Recover a kernel by conditioning on successively finer finite Borel partitions generating the input space, taking coordinatewise limits with a default on failure. The limits are jointly Borel in the code and input, and reproduce every original kernel almost surely under each of its natural input laws. Induction over the graph recovers the original regime laws. Conversely every such code specifies Borel kernels. The law calculations and positivity tests are Borel in the codes by measurable integration. Using the limiting experiment in this construction suffices, since the finite-witness result gives the same global decision for the class requiring finite-sample convergence.
+
+For each bit in a countable encoding of the answer, the two sets of observation codes compatible with answers of opposite bit are analytic. A positive decision makes them disjoint. Represent the two sets as projections of trees of pairs of finite strings. On their synchronized tree, recurse from the leaves. At a common observation prefix, take the union over the next bit and the extensions of the first witness of the intersection over competing extensions of the second witness, restricting to the chosen observation cylinder. This set contains the first projection and misses the second. The tree is well founded by disjointness. The resulting bit tests and a Borel decoder give the functional. For effective codes the recursion can be specified by a finite program for the tree and its labels. The decision test terminates. Evaluating a Borel functional at an arbitrary exact population may still require countable operations.
+
+\section{Infinite alphabets at subunit leaves}\label{leaves}
+A subunit leaf here means a vertex in $S$ with no child in $S$. It can have arbitrarily many children in $U$. An individual income, for example, may take real values and affect several unit responses through distinct marginals.
+
+\begin{cor}\label{infinite}
+Retain \eqref{ancestry} and allow any subunit leaves to have infinite standard Borel alphabets. The global test still terminates for a postintervention law query involving any specified unit values and subunit marginals. Require every prescribed leaf table, including any listed only for positivity, to have finitely supported rows with algebraic probabilities and decidable equality among named output points. All other numerical inputs are as in Corollary~\ref{decide}.
+\end{cor}
+
+\begin{proof}
+Each table is a finite list of probability measures because its subunit parents still have finite alphabets. These lists form standard Borel spaces. Recovery of the observed tables uses conditioning on finite events of positive mass as before. The density and quadrature arguments prove Theorem~\ref{main} without change. In the finite-sample argument a finite collection of distinct input distributions can be distinguished using one measurable set for each unequal pair. Apply the nearest-neighbor construction to the resulting finite vector of empirical frequencies. The output of every unit mechanism is still finite.
+
+It remains to eliminate the measures inside the finitely many tables. Let $c_v=b_v$ for an observed subunit and $c_v=r_v+\ell_v+N+2$ for a hidden one. For each infinite leaf $v$, let $F_v$ be all the named output points. The real span $V_v$ of all natural row measures of the selected tables in both finite models together with the Dirac masses at $F_v$ has dimension at most
+\[
+                 m_v=2 c_v |E_{\pa_S(v)}|+|F_v|.
+\]
+In particular all assigned rows lie in this span. The linear functionals $\nu\mapsto\nu(B)$ for measurable $B$ separate vectors in $V_v$ and hence span the dual. Choose at most $m_v$ such sets spanning it. Partition by these sets and further isolate the points of $F_v$. This gives at most $2^{m_v}+|F_v|$ cells and the map from $V_v$ to cell masses is injective.
+
+Every within-unit marginal at every table combination is a finite linear combination of products of the leaf measures and point masses in the other coordinates. Equality of two such measures is preserved and reflected by the simultaneous cell maps. Indeed the measures are given by tensors of finite-dimensional spaces, whose product evaluation on all rectangles determines the measure. Tensor products of the injective cell maps are injective, as one sees by tensoring left inverses. Thus the unit kernels can be copied at the compressed inputs without any new coincidences. Positivity of the listed tables persists. The observable laws still agree, and distinct target laws remain distinct, since every target atom is sent through the same injective map on its finite list of possible values.
+
+Use abstract finite alphabets of the displayed sizes, with designated distinct symbols for the named points. The actual test sets need never be found by the decision algorithm. Conversely a finite rival pair on these alphabets embeds into the original spaces by distinct points extending the prescribed names. Unit kernels can again be copied at the resulting finitely many inputs. Extra unused letters pose no subunit positivity requirement because a leaf is not a subunit parent. This proves equivalence with the finite decision problem.
+\end{proof}
+
+The law-valued restriction is relevant. An event defined by an arbitrary test of a measure need not be preserved by recording masses on finitely many chosen sets. No such restriction is needed for events concerning just finite unit outputs.
+
+\section{Continuous policies at subunit leaves}\label{continuous}
+An arbitrary partition of the output alphabet need not allow an assigned continuous distribution to be reconstructed from its cell masses. Instead, the relevant invariant is the entire space of linear relations among the row measures. It is possible to test that space exactly.
+
+\begin{theorem}\label{policies}
+The global decision procedure of Corollary~\ref{infinite} also allows leaves on $[0,1]$ where each prescribed row is the sum of a polynomial density on each of finitely many intervals and a finite atomic measure. The endpoints, atom locations, masses and coefficients are real algebraic. The prescribed rows may vary with the parent configuration. The natural rows are arbitrary Borel probability measures. In a negative case one can produce rival models whose natural rows at these interval leaves use boundedly many polynomial density pieces and atoms with real algebraic data.
+\end{theorem}
+
+Here and below, effective semialgebraicity means that a real-field formula with algebraic constants can be constructed from the input. We first prove a measure lemma. In the lemma $[0,1]$ carries Lebesgue measure unless another measure is indicated.
+
+\begin{lemma}\label{relations}
+For $p$ prescribed probabilities $\lambda_j$ of the displayed form and $t$ unknown Borel probabilities $\nu_j$ on $[0,1]$, write $m=p+t$ and let $\alpha=(\lambda_1,\ldots,\lambda_p,\nu_1,\ldots,\nu_t)$ be the vector measure. The possible orthogonal projection matrices onto
+\[
+            V=\operatorname{span}\{\alpha(B):B\text{ Borel}\}\subseteq\R^m
+\]
+form an effectively semialgebraic set.
+\end{lemma}
+\begin{proof}
+Take a candidate symmetric matrix $P$ with $P^2=P$ and set $V=\operatorname{im} P$. We must constrain all values to lie in $V$ while ensuring that their span is not smaller. For any actual realization we can choose a Borel partition into $k=2^m$ cells such that the cell masses span $V$. Indeed refine at most $m$ sets witnessing the span and allow empty cells. Conversely existence of such a partition together with containment in $V$ suffices.
+
+At each named atom require a vector in $V\cap\R_+^m$ with the prescribed first $p$ entries, and assign that vector to one cell. These are finite choices and real variables. Write $f(x)$ for the $p$ prescribed densities. Away from the atoms the absolutely continuous part must have density in
+\[
+             D(x)=\{z\in V\cap\R_+^m:z_{1:p}=f(x)\}.
+\]
+The singular part away from the named atoms has, in each cell, a total mass in the cone
+\[
+             C=\{z\in V\cap\R_+^m:z_{1:p}=0\}.
+\]
+These conditions follow by applying $I-P$ to the vector measure and taking Lebesgue decompositions. Conversely arbitrary totals in $C$ can be supplied by new point masses, one distinct fresh point per cell, with no effect on the prescribed measures. Modifying cell memberships at these points does not affect the absolutely continuous part.
+
+\smallskip
+\noindent\emph{Reducing the density choices.}
+For each $x$, $D(x)$ is a polyhedron in standard form $Az=b(x)$, $z\ge0$, with $A$ independent of $x$. If nonempty it is the convex hull of its vertices plus $C$. This elementary fact follows also by induction on the number of positive coordinates. On a dependent support, a kernel direction of mixed signs lets us interpolate between two smaller supports. A one-signed direction lets us subtract a vector in $C$ to reach a smaller support. Independent supports give the vertices. Selecting the first eligible direction from a fixed list for the finitely many supports gives a Borel decomposition of any measurable choice. The decomposition is integrable for an integrable choice, since the summands are nonnegative.
+
+The vertices are a finite list of partially defined vectors $z_j(x)$ obtained by selecting independent columns and solving the restricted linear systems. For fixed $P$ each is polynomial on each input interval where defined. Feasibility is checked by polynomial tests in $x$, with coefficients rational in the matrix entries on each pivot case. In particular the list is bounded for fixed $P$. Test that a vertex is available almost everywhere. Failure is detected by a nonempty open interval of failure, since the sets are semialgebraic on the line. Values on finitely many exceptional points can be ignored.
+
+The integral of the recession contribution in each cell can be added to its free mass in $C$. It remains to describe the possible $k$-tuples of cell integrals of the vertex contributions. An action chooses a feasible vertex and a cell, giving the vector $g_a(x)\in\R^{km}$ equal to the vertex in that cell and zero elsewhere. Allow measurable mixing probabilities among available actions at each $x$.
+
+\smallskip
+\noindent\emph{Obtaining boundedly many polynomial pieces.}
+The attainable integrals of mixtures form a compact convex set $Z\subseteq\R^{km}$. Indeed the mixing functions lie in a finite product of unit balls of $L^\infty$, compact in the weak-star topology by Banach--Alaoglu. Nonnegativity, zero mass on unavailable actions and summing to one are weak-star closed requirements, as can be seen by integrating against indicators. The integral map is weak-star continuous. Values off the availability domains can be made zero, and the finite exceptional set on which no action is available can be discarded.
+
+Fix $z\in Z$. We show that $z$ is attained by a single action at each point, constant in choice on a bounded number of intervals. When $z$ is on the relative boundary, take a linear functional $c$ maximized at $z$ but not constant on $Z$. Restrict to the actions maximizing $c\cdot g_a(x)$ pointwise. These restricted mixtures give precisely the exposed face containing $z$. Indeed the first pointwise maximizer is measurable and realizes the integral of the maximum. Any other maximizing mixture has zero mean loss and thus gives positive weight only to pointwise maximizers almost everywhere. Each such restriction decreases the dimension. After at most $km$ restrictions, $z$ is in the relative interior of the current integral set $Z'$.
+
+Let $d$ bound the degrees of all prescribed density pieces, using $d=0$ if there are none. On the remaining actions adjoin one extra coordinate to the integrand, $b_a x^{d+1}$ with distinct integers $b_a$. In the new compact convex set of integrals take the highest point $(z,y)$ over $z$. It has a supporting functional $(c,t)$ with $t>0$. To see this, add the whole downward vertical ray to the compact set by Minkowski sum and support the resulting closed convex set at $(z,y)$ within $\operatorname{aff}(Z')\times\R$. Then $t\ge0$ by the ray, and $t=0$ is impossible by relative interior and nontriviality of the functional within this affine space. The same zero-loss argument now restricts choices to maximizers of
+\[
+                       c\cdot g_a(x)+t b_a x^{d+1}.
+\]
+On any original interval, the difference between two such scores is a nonzero polynomial wherever the two vertex formulas apply. Their lower-degree parts cannot cancel the leading term. Almost everywhere there is a unique remaining maximizer. The corresponding unmixed action therefore realizes $z$, and its cell labels supply a genuine partition.
+
+The number of intervals needed has an effective bound. Begin with the original breakpoints and the zeros of nonidentically zero coordinate and feasibility polynomials from the finite list of vertex formulas on each original interval. Add the zeros of the nonidentically zero pairwise score differences for the at most $km+1$ restrictions, including the final tie breaker. There are at most $d+1$ zeros per such difference per original interval. Between consecutive cuts feasibility, all relevant orderings and the final choice are constant. These bounds depend on the input sizes and degrees only. Null points may be assigned to any cell, subject to the named and new atom requirements.
+
+Consequently the test for $z\in Z$ uses only the real field. Existentially specify the cut points and action on each open piece, respecting the original breaks. Universal quantification within each piece checks feasibility of the vertex. Integrate its polynomial coordinates by evaluating ordinary antiderivatives at the endpoints and impose the requested vector of cell integrals. All formulas use algebraic constants after the finite pivot case distinctions. No supporting functional needs to be supplied to this test. The construction proves existence of a piecewise selector of the bounded form, and conversely any feasible selector supplies the integral.
+
+Finally add the named atom masses, one free vector of $C$ per cell and a vector in $Z$. Require the sum across cells to be the vector of ones and the rank of the cell masses to equal $\operatorname{rank} P$. The construction realizes exactly these conditions in both directions. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{policies}]
+The table-count bounds of Theorem~\ref{main} still apply, as in Section~\ref{leaves}. For one leaf, list all prescribed row measures first and then all natural row measures needed in both finite table lists. By Lemma~\ref{relations} introduce a feasible matrix $P$ for this list. Encode the $j$th measure by $P e_j$, with $e_j$ the $j$th coordinate vector. These vectors have exactly the linear relations of the measures, because $\sum c_j\alpha_j=0$ as a measure if and only if $c\perp V$. Distinct leaves can be handled independently.
+
+The marginal identities needed by the finite system now become vector equalities with polynomial entries. For each marginal, sum over the finite non-leaf states and use tensor products of the vectors for the leaves retained in the marginal. A leaf summed out contributes the scalar one. As in Section~\ref{leaves}, linear independence in the span is preserved under tensor products by evaluation on rectangles. Equality or inequality of input marginals, prescribed table atoms, visible values and target atoms is therefore exact. The unit outputs remain finite, so the remaining path calculation is unchanged. Conversely choose measures realizing each feasible $P$ and define the kernels on the finitely many visited inputs. No choice of these realizations alters any of the tested equalities. For the witness assertion take a real algebraic sample in the finite system, including the vertices, interval endpoints and atom masses from Lemma~\ref{relations}. Fresh points used for recession contributions may be distinct rational points outside the named list. This gives the decision and the claimed witnesses.
+\end{proof}
+
+\section{A reduction for an unobserved subunit parent}
+For completeness, there are cases in which \eqref{ancestry} need only hold after a graphical simplification. Take finite alphabets. Let an unobserved subunit $h$ have just one child $v\in A$ in the entire graph. Suppose
+\[
+             \pa_U(h)\subseteq\pa_U(v),\qquad
+             \pa_S(h)\subseteq\pa_S(v)\setminus\{h\}.
+\]
+Assume there is no listed assignment or intervention at $h$, all prescribed tables at $v$ ignore $h$, and the target omits $h$. Delete $h$ and its incident arrows. Impose subunit support positivity at every vertex on each graph, and retain the other positivity requirements.
+
+The attainable observation and target pairs are identical in the two limiting experiments. To pass to the smaller graph, at each unit parent assignment of $v$ independently draw the two original tables using their specified parent assignments and take as the new table
+\[
+       \widetilde q_v(y\mid s)=
+       \sum_{t\in E_h}q_h(t\mid s_{\pa_S(h)})\,q_v(y\mid s,t).
+\]
+The independence used here follows from the fresh draws and the absence of any other child of $h$. Summing out $h$ in the row distribution preserves every marginal seen by the remaining unit responses. A replacement table at $v$ ignoring $h$ is unchanged by averaging, and any required atom in its law retains at least its old probability. The remaining parent configurations have positive mass by marginalization. Conversely, draw $h$ from a constant uniform table, extend the mechanism of $v$ to ignore it, and keep every other mechanism. Full support of the parents of $h$ follows from that of the reduced parent set of $v$. The extended parent set of $v$ has full support by the uniform draw. This proves the claim. In particular the global test applies whenever repeated deletions of this kind yield \eqref{ancestry}.
+
+\section{Countable subunits and ordinary outcomes}\label{countable}
+
+Allow every subunit, including parents of other subunits, a nonempty finite or countably infinite alphabet. Retain finite unit alphabets and \eqref{ancestry}. Policies can have infinitely many rows, each with infinitely many entries. We ask for the postintervention \emph{law} of a specified tuple of unit values and within-unit marginal measures. This includes the success probability of a binary unit. A different query asks for the mass of one preassigned atom of such a law.
+
+Theorem~\ref{main} still holds. A countable table is a standard Borel object. The observed tables are recovered by ordinary conditioning on a common event of probability one, as there are only countably many parent tuples. The proof by densities and quadrature needs only these facts and finite unit alphabets. The finite-sample argument applies by selecting a distinguishing coordinate for each of finitely many unequal input measures.
+
+\begin{theorem}[Transport of witnesses]\label{transport}
+Fix the graph, alphabets, assignment locations, unit assignments and outcome. Suppose each entry of each prescribed table, including those prescribed only for positivity, varies polynomially with $a\in D\subseteq\R^k$ with a uniform degree bound. Assume each table has fixed support on $D$. The locus of global identification is relatively Zariski closed in $D$. If only one Bernoulli root assignment varies with its bias $a\in(0,1)$, either every bias is identified or at most a bounded finite number are. The bound depends only on the graph, unit alphabet sizes and number of prescriptions.
+\end{theorem}
+
+\begin{proof}
+Fix a failure at $a_0$ and compress the two witnesses. At each vertex use common labels for equal natural table values across the two models. Label a table agreeing with a required positive assignment at $a_0$ by that prescription. Where several required prescriptions coincide, split the mass at each input equally among their labels. Intervention occurrences always take the prescribed table. In the natural lists of both models together one can use the bounds
+\[
+ L_v=\begin{cases}
+ b_v+\ell_v&v\in A,\\
+ 2(r_v+\ell_v+N+2)+\ell_v&v\notin A,
+ \end{cases}
+\]
+where $\ell_v$ here counts required prescriptions separately even when identical. There is no need to label a natural table by a prescription with no required positive mass.
+
+Vary $a$ by substituting the new tables for prescribed labels and holding the other tables fixed. Keep all path weights by keeping conditional label probabilities and each path's unit response vectors unchanged. At $a_0$ the visible label tuple and observed unit values have the same joint law in both models. Indeed splitting a visible label amounts to applying the same randomized relabeling to the recovered value in both models, with no effect on subsequent response probabilities. Consequently the observations still agree after substitution, provided the response vectors remain consistent. The prescribed atom masses stay positive at all required inputs. Positivity of parent tuples persists because every table preserves its support.
+
+Every within-unit marginal coordinate on a fixed path is polynomial in $a$ on $D$. Complete joint coordinates are products of bounded degree. Partial sums for a marginal belong to a finite-dimensional space of polynomial restrictions to $D$, closed under pointwise limits since evaluations at finitely many points determine the coefficients in a basis.
+
+For each pair of natural uses of the same unit node in one model with distinct input marginals at $a_0$, choose a distinguishing coordinate. Do this over all paths in both regimes. Also choose such a coordinate for each pair of distinct target atoms across both models when the unit components agree. Exclude the zero sets of the resulting polynomial differences, none containing $a_0$. Elsewhere all these distinctions survive. At an input that splits, give every new input the old response vector. There is no inconsistency as no formerly different inputs coalesce. Extend by default off the finite lists. Each old target atom splits into a group of new atoms disjoint from all other groups. Summing over a group recovers the old mass in each model, so a discrepancy persists.
+
+Each failure thus lies in a relatively Zariski open set of failures. Their union is open. In the one-coin case every difference is affine since a path uses the changing table only once. With
+\[
+                    P=4|E_U|\prod_{v\in S}(L_v+1)
+\]
+there are at most $P$ complete paths over the two models and two regimes, including paths of zero weight. At most $(|U|+1)\binom P2$ comparisons are made, each excluding at most one bias. A single failure suffices for the bound.
+\end{proof}
+
+With arbitrary continuous dependence of the policy entries and fixed support, the same proof gives relative closedness in a metric parameter space of the identification locus. For each path the joint probabilities converge coordinatewise as parameters converge. Since the limiting probabilities sum to one on a countable space, the convergence is in total variation. All finitely many selected distinctions therefore persist locally.
+
+The same transport works for the law of a single sampled subunit tuple jointly with specified unit values. Preserve one nonzero difference of probabilities at a sampled output in place of the target-atom comparisons. It is a polynomial sum over the finitely many weighted paths. One additional exceptional bias suffices for this test.
+
+\subsection*{Computable policies}
+Suppose the alphabets have their usual effective enumerations and the entries of the policies are uniformly computable reals. We are promised genuine probability kernels and a nonempty model class. The latter holds automatically for strictly positive tables. A real-equality oracle tests equality given algorithms approximating two computable reals.
+
+\begin{theorem}[Decision with an equality oracle]\label{oracle}
+For the law of a tuple of unit values and within-unit marginal measures, a finite list of real-equality tests followed by real quantifier elimination decides global identification. Nonidentification is computably enumerable without an oracle. The complementary identification problem is co-computably-enumerable complete on one fixed graph with strictly positive rational policies and a binary unit outcome.
+\end{theorem}
+
+\begin{proof}
+\emph{Labels and support.}
+Use the bounds $L_v$ above. In the combined natural lists keep one label per required prescription. All remaining labels are free and may be shared between models. Unused labels can have mass zero. Require the observed unit and visible label tuples to agree in distribution, and require each prescribed positive label separately to have positive mass at all naturally visited inputs. This suffices for observational equality and assignment positivity. Conversely every failure has such a representation by compression and the simultaneous splitting above.
+
+We will choose full support for every free table. To verify parent positivity, select one required label at each subunit vertex having any. The event that all selected assignments occur jointly has positive observational probability in any admissible model. Induct in topological order, using strict conditional positivity almost surely on each previously reached event of positive probability. On this event some realization of all remaining tables satisfies every required parent-support condition. Replacing those remaining tables by full-support ones can only enlarge the support of the within-unit joint by its product formula. Thus every such selection with full support elsewhere meets the requirement. Any path using a subset of the selected prescriptions with full support elsewhere does too. This uses only the promise of a nonempty class.
+
+\emph{Testing necessary coincidences.}
+Write input marginals and target atoms along the finite paths as functions of all free tables. Test which pairs are necessarily equal for every choice of these tables. Unit components are compared directly. For measures it suffices to compare every output coordinate on all tuples of deterministic free tables constant at a designated default outside finitely many parent rows.
+
+Indeed any deterministic tuple is a pointwise limit of such tuples. Their within-unit joints converge in total variation since point probabilities converge on a countable set and the limit has mass one. To see this, restrict first to a finite set of arbitrarily large limiting mass. For stochastic tables, draw each free label's deterministic outputs independently at all rows with the given probabilities, independently over labels. Each path uses a label at most once. Taking expectations gives the original joint and each marginal by nonnegative summation. Equality on deterministic choices thus implies equality on arbitrary choices. The converse is immediate.
+
+The tests are countable comparisons of uniformly computable reals. To compute a marginal entry, enumerate the full joint entries, summing lower approximations on the event and its complement until the residual is small. Normalization guarantees termination. For a sequence of comparisons of probabilities $p_i,q_i$, the single real
+\[
+                   \sum_{i\ge0}2^{-i-1}|p_i-q_i|
+\]
+is computable and vanishes precisely when all comparisons hold.
+
+\emph{Simultaneous distinctions.}
+For each measure pair that is not necessarily equal, take a deterministic tuple and coordinate separating it. Choose also one full-support tuple, for instance with geometric row masses on infinite alphabets. Mix these finitely many tuples by taking the same convex coefficients at every free label entry by entry. This defines fixed tables, with no shared seed between vertices. Each selected difference is polynomial in the coefficients by the finite-degree argument in Theorem~\ref{transport}, and is nonzero at the corresponding vertex of the simplex. The finitely many zero sets cannot cover the relative interior, since the product is a nonzero polynomial on its affine hull. Choosing interior coefficients outside them realizes every distinction simultaneously with full support.
+
+\emph{Solving for the weights.}
+Use real variables only for conditional label probabilities and unit response vectors. Require normalization and nonnegativity, the stated assignment positivity, equality of observed unit and visible label distributions, and equal response vectors at necessarily equal inputs of the same natural mechanism. Group target path weights according to necessary equality of their target atoms and require some unequal group mass. These are rational polynomial tests on finitely many variables. The simultaneous full-support choice realizes a satisfying system as actual rivals. Conversely any original failure satisfies this system with its original weights. Imposing only necessary equalities can split some original atoms, but a mass discrepancy cannot disappear under refinement. Hence quantifier elimination decides the question after the finite oracle calls.
+
+Without an oracle, enumerate certified distinctions from the countable tests. At each stage allow a response difference only on a certified unequal pair. For the target use any partition with all cross-block pairs certified unequal. A block may still split in a realization, which does not destroy unequal block masses. Enumerate all such partitions and test the finite weight systems. Success is sound by simultaneous realization of all certified distinctions. Every failure is eventually found, since there are finitely many pairs and each possible distinction has a finite certificate.
+
+\emph{Sharpness.}
+Sun \cite[Proposition~6.1]{Sun} already proves nonhalting hardness in this class. We give a variant that separates the countable input from the confounded binary subunit. Take a hidden binary unit $H$, binary observed units $A,B$, and observed subunits $X\in\mathbb N$, $R,Y\in\{0,1\}$. The only arrows are
+\[
+ H\to A,\quad (H,A)\to R,\quad (X,R)\to Y,\quad Y\to B.
+\]
+For a machine $e$ let $h_e(x)$ be one if it halts on blank input within $x$ steps and zero otherwise. Set $A=1$ and assign
+\[
+             K_e(1\mid x,r)=\tfrac12+\tfrac14(2r-1)h_e(x)
+\]
+at $Y$. Require positivity of both assignments. If the machine never halts, the input to $B$ is the fair Bernoulli law. The observable conditional chance of $B=1$ given $Q_Y(1)=1/2$ identifies its interventional chance. The conditioning event has positive mass because the prescribed table occurs naturally with positive probability.
+
+Otherwise take $\Pr(H=1)=2/3$, with treatment probabilities $3/8$ at $H=1$ and $3/4$ at $H=0$. Among treated units $H$ is fair. In both rivals let $X$ have a fixed geometric law, use $K_e$ naturally, and give $B$ success probability $Q_Y(1)$. At $A=0$ take $Q_R(1)=1/2$ in both. At $A=1$ take $Q_R(1)=3/4$ for $H=1$ and $1/4$ for $H=0$ in one model, interchanging them in the other. The observations agree by the fair mixture. Under intervention the two average $R$ biases differ by $1/6$, giving a difference $\E[h_e(X)]/12>0$ in the success probabilities of $B$. All assignments have the required positive masses and all subunit tables have full support. This reduces nonhalting to global identification.
+\end{proof}
+
+The nonempty-class promise is separate from table equality. It can be tested by checking all selections of required assignments as above with full support elsewhere. Necessity was proved in the support argument. For sufficiency mix the required assignments with positive probabilities independently at each vertex, use full support at all other tables, and use constant fully supported unit responses. With countable alphabets the support checks ask whether every parent configuration has a positive joint extension. The equality oracle was used only after feasibility was promised.
+
+The transport and oracle proofs do not apply to the probability that a random marginal equals a preassigned measure. Splitting an atom can move every part of it away from that measure, even though the postintervention laws of the two models remain distinct.
+
+
+\subsection*{Scope}
+The graph condition is used to recover the table coordinates and express agreement almost everywhere on their product space. With a hidden subunit parent of an observed subunit, the observer can instead see a mixture of rows. Agreement of the mixtures need not imply agreement in table coordinates. No decision result is claimed here for that generality, for unrestricted latent alphabet sizes, or for uniqueness at a particular supplied observation. The last distinction is necessary even in binary models \cite[Corollary 5.3]{Sun}.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and wrote this draft.
+
+\begin{thebibliography}{9}
+\bibitem{BPR} S.~Basu, R.~Pollack and M.-F.~Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer (2006).
+\bibitem{Chen} Y.~Chen and A.~Darwiche, \emph{Identifying causal effects under functional dependencies}, Advances in Neural Information Processing Systems \textbf{37} (2024), 87013--87041.
+\bibitem{Duarte} G.~Duarte, N.~Finkelstein, D.~Knox, J.~Mummolo and I.~Shpitser, \emph{An automated approach to causal inference in discrete settings}, Journal of the American Statistical Association \textbf{119} (2024), 1778--1793.
+\bibitem{Sun} Z.~Sun, \emph{Identification in hierarchical causal models with deterministic marginal constraints}, \href{https://hexagonmath.org/2612.07836v1}{Hexagon 2612.07836v1} (2026).
+\bibitem{WB} E.~N.~Weinstein and D.~M.~Blei, \emph{Hierarchical causal models}, Journal of Machine Learning Research \textbf{27} (2026), 1--73. \href{https://www.jmlr.org/papers/volume27/25-0899/25-0899.pdf}{Full text}.
+\end{thebibliography}
+\end{document}

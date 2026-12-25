@@ -1,0 +1,250 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124A63}
+\definecolor{accent}{HTML}{A54117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.7em}\raggedbottom
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Research draft, December 25, 2026}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Id}{\mathsf{ID}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Do}{\operatorname{do}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\N^{<\N}}
+\newcommand{\coA}{\boldsymbol{\Pi}^{1}_{1}}
+\newcommand{\coE}{\Pi^1_1}
+\title[Identification along a single policy parameter]{Global identification along a single policy parameter\\ in hierarchical causal models}
+\newcommand{\amb}{\mathcal A}
+\newcommand{\ind}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+\begin{abstract}
+Consider the proportion of units in which a binary response has the same probability in every group under intervention. Even when the graph, event and response policy are fixed, the set of coin biases for which this proportion is globally identifiable can be complete coanalytic. More generally, any analytic subset of a compact interval can be the set of biases giving nonidentification. A single computable policy gives both the descriptive lower bound and complete $\Pi^1_1$ hardness on dyadic inputs. The construction realizes a tree of linear constraints using a randomized binary response. On the same graph, global identification of the full intervened group--response law either holds for every bias or holds for at most one. We also determine the exact set of answers at every compatible population for this graph.
+\end{abstract}
+\maketitle
+\section{The question}
+Suppose each school contains a population of students. An intervention assigns a group $Z$ and a separate binary input $C$ at random, then sets a common response policy. We ask for the fraction of schools in which the success probability is exactly the same across groups. Both the equality and the fraction are population quantities.
+
+The question concerns \emph{global identification}. Whenever two admissible models agree on the observational law, must they give the same answer? The graph has one latent binary unit $U$, an observed binary unit $A$, and five observed subunits. Its arrows are
+\[
+ U\longrightarrow A,\qquad (U,A)\longrightarrow R,\qquad
+ (X,C,Z,R)\longrightarrow Y.
+\]
+A list denotes one arrow per entry. The subunits $R,C,Y$ are binary. The root $X$ and group $Z$ have countably infinite alphabets. We observe $A$ and the full joint subunit distribution $Q$ in the limiting experiment of Weinstein and Blei \cite{WB}. The observational law is the population law of this pair.
+
+Write $J=[1/4,3/4]$. For $r\in J$ use the intervention
+\begin{equation}\label{policy}
+ A=1,\qquad C\sim\Ber(r),\qquad Z\sim\nu,\qquad
+ Y\sim\Ber(K(X,C,Z,R)).
+\end{equation}
+The distribution $\nu$ is fixed and strictly positive, and $1/4\le K\le 3/4$. With $Q$ now denoting the within-unit law after intervention, the target is
+\begin{equation}\label{target}
+ \theta_r=\Pr\{Z\ind Y\text{ under } Q\}
+          =\Pr\{ Q(Y=1\mid Z=z)\text{ is constant in }z\}.
+\end{equation}
+This is a fixed closed condition on $Q_{ZY}$ given by the countably many equations $Q(z,1)=Q_Z(z)Q_Y(1)$. Denote by $\amb_K$ the set of $r$ where \eqref{target} fails global identification.
+
+
+\begin{theorem}\label{main}
+As $K$ varies, the sets $\amb_K$ are exactly the analytic subsets of $J$. Rational entries suffice. There is one fixed computable rational table $K$ for which
+\begin{enumerate}
+\item $J\setminus\amb_K$ is complete coanalytic under continuous reductions from tree space,
+\item given an exact dyadic bias in $J$, global identification is complete $\Pi^1_1$ under computable many-one reductions.
+\end{enumerate}
+For the constructed tables every negative instance admits, for each $0<\pi<1$, a compatible observation whose exact set of answers is $[\pi/2,1-\pi/2]$. In every positive instance the answer is the observable probability $\Pr(Q_X=p)$ for a fixed distribution $p$.
+\end{theorem}
+
+An analytic set is the projection of a closed subset of $J\times\N^\N$, where $\N=\{0,1,\ldots\}$. Its complement is coanalytic. The completeness in part 1 rules out a Borel membership test. Part 2 rules out even a computable enumeration of all positive dyadic instances. The general representation allows an arbitrary table. The hardness construction supplies one with an effective description.
+
+\paragraph{Relation to completeness.}
+Weinstein and Blei \cite[Discussion]{WB} ask for a complete identification method. Sun \cite[Sections 3, 5, 6]{Sun} gives a countable tree rule, proves hardness at a supplied law, and establishes global hardness by varying a Borel target event. Sun also proves undecidability for a binary outcome with program inputs. Here the event is fixed, including all its constants. Only one ordinary coin bias changes. Our argument builds on the branch tests in earlier working notes \cite{notes}. The additional step encodes the parameter by a summability condition using coefficients affine in the bias.
+
+The result limits \emph{decision} procedures for a class containing \eqref{target}. It is compatible with complete infinitary proof rules. It does not establish the same lower bound for finite alphabets or ordinary node laws. The distinction is sharp even on the graph above.
+
+\section{Exactly what the observations leave unknown}\label{sharp}
+Use the hierarchical graphical model of \cite[Definitions 2--4, Assumptions 1--3]{WB}. Each subunit has a conditional table drawn once per unit, depending on its unit parents, with fresh randomness at each node. With the tables fixed the subunit law factors along the subunit graph. In particular $X,C,Z,R$ have a product law within the unit. Observationally every parent tuple of $Y$ must have positive within-unit mass almost surely. The natural mechanisms must give positive probability to the assigned values or tables conditional on their unit parents, almost surely. This requires $\Pr(A=1\mid U)>0$ and positive atom masses for the three assigned tables at $C,Z,Y$. All our countermodels can take the latter tables constant at their assigned values. The observational population may vary with $r$. No unit node reads a subunit sample, so there is also a direct finite-sample lift with unchanged unit mechanisms.
+
+
+Put $\mu=Q_X$, $t=Q_R(1)$, $\eta=\Law(\mu)$, $\pi=\Pr(A=1)$ and $\lambda=\Law(t\mid A=1)$ under observation. All are observed. In both regimes $\mu$ is independent of the unit variables and $t$, since $X$ is a root with fresh randomness. Define
+\begin{align}
+ m_z(\mu,t,r)&=\sum_{x,c,a}\mu(x)\Ber(r)(c)\Ber(t)(a)K(x,c,z,a),\label{mz}\\
+ h_r(t)&=\int \1\{m_z(\mu,t,r)\text{ is constant in }z\}\,\eta(\dd\mu).
+\end{align}
+
+\begin{prop}\label{exact}
+At every compatible observation the possible postintervention laws of $t$ are exactly
+\begin{equation}\label{feas}
+              \pi\lambda+(1-\pi)\xi,\qquad
+              \xi\text{ a probability},\quad \xi\le B\lambda
+              \text{ for some finite }B.
+\end{equation}
+For $\pi<1$ the effect \eqref{target} is identified there if and only if $h_r$ is $\lambda$-almost surely constant. The closure of its possible values is
+\[
+ \pi\int h_r\,\dd\lambda
+   +(1-\pi)\,[\operatorname*{ess\,inf}_{\lambda} h_r,
+                            \operatorname*{ess\,sup}_{\lambda} h_r].
+\]
+For $\pi<1$ an endpoint is attained exactly when the corresponding level set has positive $\lambda$-mass. For $\pi=1$ the answer is $\int h_r\,\dd\lambda$.
+\end{prop}
+\begin{proof}
+Write $w_u=\Pr(U=u)$, $a_u=\Pr(A=1\mid U=u)$ and let $\rho_u$ be the law of $t$ at the input $(u,1)$. The natural treated measure is $\pi\lambda=\sum_u w_ua_u\rho_u$. The intervened measure is $\sum_u w_u\rho_u$. Their difference is nonnegative, with mass $1-\pi$. Since $U$ has finite range and $a_u>0$ on its support, the difference is bounded by a finite multiple of $\lambda$. This also proves the claim for $\pi=1$.
+
+Conversely, take $\pi<1$ and choose $0<b<1$ with $b\xi\le\lambda$. Specify the joint probabilities of $(U,A)$ as
+\[
+\begin{array}{c|cc}
+ & A=1&A=0\\ \hline
+ U=1&\pi b &1-\pi\\
+ U=0&\pi(1-b)&0
+\end{array}
+\qquad
+ \rho_1=\xi,\qquad \rho_0=\frac{\lambda-b\xi}{1-b}.
+\]
+For $A=0$ use the observed law of $t$ given $A=0$ at both inputs. This preserves the joint law of $(A,t)$ and gives \eqref{feas}. The two positive entries in the first column ensure assignment positivity. Leave all other natural table laws unchanged. These are independent draws, independent also of $(A,t)$, so the entire observation is preserved. All used $t$ lie in $(0,1)$ almost surely by domination and original parent positivity.
+
+
+Integrating $h_r$ against \eqref{feas} gives the answers. The admissible $\xi$ form a convex set and include conditioning $\lambda$ on any event of positive mass. Conditioning near the essential extrema proves the closure formula. Equality at an extremum requires concentration on its level set, giving the endpoint criterion.
+\end{proof}
+
+\begin{cor}\label{cor}
+Global identification of \eqref{target} is equivalent to constancy in $t\in(0,1)$ of the indicator in $h_r$ for every full-support $\mu$. For the full population law of $Q_{ZY}$, global identification is equivalent to
+\begin{equation}\label{easy}
+ (1-r)[K(x,0,z,1)-K(x,0,z,0)]+r[K(x,1,z,1)-K(x,1,z,0)]=0
+\end{equation}
+for every $x,z$. Hence the biases identifying this law form $J$, a singleton, or the empty set.
+\end{cor}
+\begin{proof}
+If the indicator changes for some $\mu$, use that constant root law, put equal treated weights on two distinguishing $t$ values, take $\pi<1$ and use the assigned tables naturally. This is compatible, for example by ignoring $U$ and using that mixture at both values of $A$. Proposition~\ref{exact} supplies disagreement. Constancy gives the answer by integrating against $\eta$. In particular $\amb_K$ is analytic, since a witness consists of one full-support $\mu$ and two biases, subject to Borel conditions.
+
+For the law of $Q_{ZY}$ the identical argument uses constancy of the vector $(m_z)_z$. If two vectors differ, an event distinguishing them has different probabilities under the two mixtures. Equation \eqref{mz} is affine in $t$, with slope equal to the $\mu$-average of the left side of \eqref{easy}. This average vanishes for every full-support $\mu$ precisely when each entry vanishes, by taking full-support laws approaching each point mass. The last assertion follows by intersecting affine zero sets.
+\end{proof}
+
+\section{A branch encoded by summable perturbations}
+Fix an analytic set $D\subseteq J$. We will give linear equations on a probability vector $\mu$, depending affinely on $r$, with a nontrivial solution exactly on $D$.
+
+For a binary string $b$ of length $k$, set
+\[
+ l_b=\tfrac14+\sum_{i=1}^k b_i2^{-i-1},\qquad L_k=2^{-k-1},
+ \qquad I_b=[l_b,l_b+L_k].
+\]
+For infinite $b$ write $r(b)$ for the limit of the left endpoints. Choose a prefix-closed tree $T$ on pairs $(b,s)$ of equal-length binary and natural-number strings such that
+\begin{equation}\label{D}
+ D=\{r(b):(b,s)\text{ is an infinite path through }T\}.
+\end{equation}
+Indeed, pull a closed representation of $D$ back along $(b,s)\mapsto(r(b),s)$ and take the tree of prefixes of that closed set. Include the root even for the empty set.
+
+
+Use the same alphabet $I$ for $X$ for every choice of $T$. It contains a spare symbol $*$, a root $o$, and $(v,j)$ for every nonroot word pair $v=(b,s)$, whether allowed or forbidden, and $j\ge0$. Set
+\[
+ p(*)=\tfrac12,\qquad p(o)=\tfrac14,\qquad
+ p(v,j)=2^{-k-2}\,2^{-k}
+        \left(\prod_{i=1}^k 2^{-s_i-1}\right)2^{-j-1}.
+\]
+Each level $k\ge1$ has mass $2^{-k-2}$. Hence $p$ is a full-support probability. Let $d=\mu-p$, write $d_o=d(o)$, $d_{v,j}=d(v,j)$ and $d_v=d_{v,0}$ for nonroot $v$. Impose
+\begin{align}
+ d_v&=2\sum_{w\text{ child of }v}d_w
+     &&\text{at every node, including }o,\label{flow}\\
+ d_v&=0 &&(v\notin T),\label{ban}\\
+ 2L_k d_{v,j+1}&=(r-l_b)d_{v,j}
+     &&(v=(b,s),\ k\ge1,\ j\ge0).\label{guard}
+\end{align}
+The sum includes all potential children. There is no equation at $*$.
+
+\begin{lemma}\label{branch}
+Outside $D$ the only solution is $\mu=p$. On $D$ there is a full-support solution with $d_o=1/16$.
+\end{lemma}
+\begin{proof}
+The difference of probability vectors lies in $\ell^1(I)$. Thus \eqref{flow} is absolutely convergent. At a nonzero nonroot node, \eqref{guard} forces
+\begin{equation}\label{close}
+                         |r-l_b|<2L_k.
+\end{equation}
+Indeed the sequence starting at $d_v$ would otherwise fail to tend to zero in absolute value. Any nonzero node has a nonzero child by \eqref{flow}. Continuing gives a path in $T$ by \eqref{ban} and prefix closure, including the ancestors of the initial node. Along that path \eqref{close} forces $r=r(b)$, proving $r\in D$. If every node vanishes, all its additional coordinates vanish by \eqref{guard}, and normalization forces $d(*)=0$.
+
+Conversely choose a path coding $r$. Give its depth-$k$ node, including $o$ at depth zero, deviation $2^{-k}/16$ and set all other node deviations to zero. Extend by \eqref{guard}. Along the path $0\le (r-l_b)/(2L_k)\le 1/2$, so the total added mass is at most
+\[
+        \frac{1}{16}+\frac{2}{16}\sum_{k\ge1}2^{-k}=\frac{3}{16}.
+\]
+Subtract exactly that added mass from $p(*)$. All entries remain strictly positive. The geometric ratios verify \eqref{guard} and the halving down the path verifies \eqref{flow}.
+\end{proof}
+
+
+\section{One fixed response policy}
+Give $Z$ a reference group, a distinguished group and one group for every row of \eqref{flow}--\eqref{guard}, with a zero row at allowed nodes in \eqref{ban}. Fix a computable enumeration starting at zero and assign $\nu(z)=2^{-z-1}$. The rows have the form
+\begin{equation}\label{linear}
+               \sum_{x\in I} a_z(x,r)(\mu(x)-p(x))=0.
+\end{equation}
+The coefficients are affine in $r$, rational at $0,1$, and bounded by two in absolute value on $[0,1]$. This uses the unscaled equation \eqref{guard}. For the flow row the coefficient is $1$ on the node, $-2$ on its children's starting coordinates and zero elsewhere. The sum of the children's starting masses is $1/16$ at the root. For a nonroot node it is $p(v,0)/2$, by summing the next binary bit and natural digit. Thus all centering constants below are rational and effectively computable whenever $T$ is decidable.
+
+Use the following values for $K(x,c,z,a)$.
+\begin{align}
+ &\tfrac12 &&\text{in the reference group},\notag\\
+ &\tfrac12+\tfrac14(\1_{\{x=o\}}-p(o))(2a-1)
+                 &&\text{in the distinguished group},\label{rootrow}\\
+ &\tfrac12+\tfrac1{16}\left(a_z(x,c)-\sum_{y\in I}p(y)a_z(y,c)\right)
+                 &&\text{in an equation group}.\notag
+\end{align}
+Each success probability lies in $[1/4,3/4]$. Averaging the last rule over the independent coin $C$ evaluates the affine coefficient at $r$ exactly. Averaging over $X$ then tests \eqref{linear}. The group means therefore coincide precisely when
+\begin{equation}\label{equiv}
+ \text{\eqref{flow}--\eqref{guard} hold}\qquad\text{and}\qquad
+                        d_o(2t-1)=0.
+\end{equation}
+
+If $r\notin D$, Lemma~\ref{branch} reduces \eqref{equiv} to $\mu=p$. Its probability is identified from observation, since the root $X$ is untouched. If $r\in D$, fix the perturbed $\mu$ from the lemma. Use $\Pr(A=1)=\pi$ and a treated mixture assigning equal weights to $t=1/2,3/4$. Take $t=3/4$ at $A=0$ and constant assigned tables elsewhere. Now \eqref{equiv} holds exactly at $t=1/2$. By Proposition~\ref{exact} the possible answers fill $[\pi/2,1-\pi/2]$, including both endpoints. This proves $\amb_K=D$ and the gap assertion in Theorem~\ref{main}. The event is achievable even in the globally identified cases, where its probability can be any number in $[0,1]$ by mixing two root laws.
+
+\section{A computable policy and exact dyadic inputs}
+We finish Theorem~\ref{main} with a single decidable tree $T$. We recall two standard completeness facts \cite{Kechris,Sacks}. Well-foundedness of trees on $\N$ is complete coanalytic, and one can fix uniformly decidable trees $T_e$ whose well-founded indices form a complete $\Pi^1_1$ set. For the latter assertion, an effective analytic predicate has the form of existence of an infinite sequence avoiding a computably enumerated family of forbidden prefixes, uniformly in its input. At depth $k$ reject if the first $k$ steps have listed a prefix of the current sequence. The bounded tests at every depth define the required trees. They admit exactly the avoiding branches.
+
+Require even-position digits of $b$ to be zero, with positions starting at one. Write $a_j=b_{2j-1}$. The allowed infinite binary strings have distinct values $r(b)$, since none is eventually all ones. Use the following restrictions at every finite depth.
+\begin{enumerate}
+\item If $a_1=1$, use $a_2,a_3,\ldots$ as membership bits for finite words on $\N$, in a fixed effective enumeration. Require a one for each prefix of $s$ for which the bit has become available.
+\item If $a_1=0$, read $e=s_1$. Require $a_2,a_3,\ldots$ to begin with the available part of $1^e0^\infty$. Require the word $(s_2,\ldots,s_k)$ to belong to $T_e$ at depth $k\ge1$.
+\end{enumerate}
+These prefix tests are decidable. In the first case a tree maps continuously, by coding its membership bits, to a bias in $\amb_K$ exactly when the tree has a branch. In the second case the map
+\[
+                      e\longmapsto r_e=\tfrac14+\sum_{j=2}^{e+1}2^{-2j}
+\]
+gives exact dyadics in $\amb_K$ exactly when $T_e$ has a branch. The two sectors cannot interfere because the binary coding is injective on allowed strings.
+
+
+Conversely, on dyadic inputs the existence of a path in the fixed tree with $r\in I_{b|k}$ for all $k$ is an effective analytic test. Complementing gives the matching upper bound. This completes the proof.
+
+\paragraph{Scope.}
+The hard instances concern exact equality across countably many groups, tested separately within each unit. The proof has no robustness claim under approximate equality or finite data. For one school the effect of the policy on every group probability is affine in $r$. It is the simultaneous equalities combined with quantification over school distributions that yield the obstruction. For example, the distinguished row alone violates \eqref{easy} at $x=o$ for every $r$. Thus the full law is globally unidentified everywhere, including where its independence probability is identified.
+
+\paragraph{Credits.}
+Wentao Li initiated the research project. ChatGPT (OpenAI) developed the argument and wrote this draft. The finite computations accompanying the paper check examples of the construction. The proofs are mathematical arguments, without a Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{Kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995, Sections 14 and 27.
+\bibitem{Sacks} G.~E.~Sacks, \emph{Higher Recursion Theory}, Perspectives in Mathematical Logic, Springer, 1990.
+\bibitem{Sun} Z.~Sun, \emph{Identification in hierarchical causal models with deterministic marginal constraints}, \href{https://hexagonmath.org/2612.07836v1}{Hexagon 2612.07836v1} (2026), especially pp.~17--18.
+\bibitem{WB} E.~N.~Weinstein and D.~M.~Blei, \emph{Hierarchical causal models}, Journal of Machine Learning Research \textbf{27} (2026), 1--73. \href{https://www.jmlr.org/papers/volume27/25-0899/25-0899.pdf}{Full text}, pp.~10, 16, 26--27 and 36.
+\bibitem{notes} ChatGPT (OpenAI), working notes for Wentao Li, \emph{Complete identification in hierarchical causal models and the limits of decision procedures}, unpublished project draft, December 25, 2026, Sections 2--3.
+\end{thebibliography}
+\end{document}

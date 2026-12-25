@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[letterpaper,margin=1.10in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title[Cotype of transportation cost spaces]{Cotype and support size in planar\\ transportation cost spaces}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\begin{document}
+\begin{abstract}
+Let $X$ be a planar set of $N$ points. We bound the Rademacher cotype two constant of its transportation cost space by $C\sqrt{\log(2+\log N)}$. We first prove a bound in terms of the aspect ratio by decomposing four simultaneous transport plans into cycles, then localize the estimate to subsets of controlled aspect ratio. This imposes a restriction on arbitrary nonlinear embeddings of the $n$-dimensional maximum-metric grid of side $64n^3$ into planar $W_1$. At fixed distortion, every image has Wasserstein distance at least $aM$ from every probability on at most $M=\exp(\exp(cn))$ sites, where $a$ is the lower distance scale, $c>0$ depends on the distortion and $n$ is sufficiently large. The proof uses a decomposition relative to an arbitrary set of sites. We also obtain an aspect-ratio independent cotype two bound of order $\sqrt{\log(2/(1-\alpha))}$ on planar snowflakes of exponent $1/2\le\alpha<1$.\end{abstract}
+\maketitle
+\section{Statement and implications}
+Let $X$ be a finite set with at least two points in a geodesic metric space $Y$ in which every ball of radius $r$ can be covered by at most $2^d$ balls of radius $r/2$. Write $a$ for the minimum positive distance in $X$, $D$ for its diameter and $\Delta=D/a$. On vectors $f$ of total sum zero on $X$ set
+\[
+ \|f\|_{\TC}=\min\Big\{\sum_{x\ne y}w_{xy}d_Y(x,y):
+ f=\sum_{x\ne y}w_{xy}(\delta_y-\delta_x),\quad w_{xy}\ge0\Big\}.
+\]
+The minimum is attained by compactness of bounded cost sublevels. This is the transportation cost norm. On differences of probability vectors it agrees with $W_1$ by removing cyclic flows and shortening transport paths.
+\begin{thm}\label{main}
+There exists a universal constant $C$ such that for every finite family $f_1,\ldots,f_n\in\TC(X)$,
+\[
+ \left(\sum_{j=1}^n\|f_j\|_{\TC}^2\right)^{1/2}
+ \le C\sqrt{d+\log(2+\log\Delta)}\,
+       \E_s\Big\|\sum_j s_j f_j\Big\|_{\TC},
+\]
+where $s$ is uniform on $\{-1,1\}^n$.
+\end{thm}
+We write $C_2$ for the least constant multiplying the expectation in this inequality. We allow $C$ to change from one line to the next. The usual cotype two estimate with the root mean square of the signed norms on the right follows immediately.
+\begin{cor}
+If $T:\ell_\infty^n\to\TC(X)$ is linear and $\|z\|_\infty\le\|Tz\|_{\TC}\le L\|z\|_\infty$, then
+\[
+           n\le C L^2 \big(d+\log(2+\log\Delta)\big).
+\]
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{main} to the images of the canonical basis.
+\end{proof}
+
+For planar sets at fixed distortion this forces at least doubly exponential aspect ratio in $n$. Bourgain's universality question asks whether all finite metric spaces embed with uniformly bounded distortion into $W_1(\R^2)$, as discussed in \cite[Question 7]{Naor} and \cite[\S1.5]{ANN}. Section~\ref{card} also forces doubly exponentially many sites. Neither constraint independently rules out arbitrarily large finite cubes. Theorems~\ref{grid} and~\ref{single} address arbitrary nonlinear embeddings of one explicit family of finite grids. The work of Dilworth and collaborators \cite{Haar,Laakso} gives uniform cotype two for certain quotients of $L_1$ and for transportation cost spaces of graphs built by series and parallel composition. Our estimate applies to planar grids where the series-parallel hypothesis fails.
+
+\section{Four plans and their common circulation}
+We may assume $\sum_j\|f_j\|_{\TC}^2=1$. Put $\lambda_j=\|f_j\|_{\TC}$ and $M=\E_s\|\sum_j s_j f_j\|_{\TC}$. By Hahn--Banach there is a functional $u_j$ of norm at most one on $\TC(X)$ satisfying $u_j(f_j)=\lambda_j$. Its values on $\delta_x-\delta_{x_0}$ give a $1$-Lipschitz function on $X$ denoted by the same letter. Extend each to $Y$ with the same bound by the infimum formula. Write
+\[
+ U=(\lambda_j u_j)_{j=1}^n:Y\to\ell_2^n,
+ \qquad \Phi_s=\ip{s}{U}.
+\]
+Then $U$ is $1$-Lipschitz although the Lipschitz constant of $\Phi_s$ may depend on $n$. For each $s$ choose once and for all an optimal flow for $F_s=\sum_j s_j f_j$, together with a unit-speed geodesic for each directed edge. The total weighted arclength has expectation $M$. The expected weighted sum of the displacements of $\Phi_s$ equals
+\begin{equation}\label{flux}
+   \E_s\sum_{j,k}s_j s_k\lambda_j u_j(f_k)
+   =\sum_j\lambda_j^2=1 .
+\end{equation}
+
+Independently for each coordinate choose a column uniformly from the six sign patterns with two plus signs and two minus signs. This gives four rows $s_1,\ldots,s_4$. Every row is uniform and the four sum to zero. Given row $s_i$, the entries of any fixed different row $s_k$ are conditionally independent with conditional means $-s_i/3$ coordinatewise.
+
+Color the chosen flow of each row by its index $i$. Their sum is a circulation, since $\sum_iF_{s_i}=0$. Decompose this directed multigraph into cycles with positive real weights by repeatedly following positive edges until reaching a repeated vertex, then subtracting the minimum weight on this cycle. This terminates since each step removes an edge. Every colored edge is preserved with its full weighted arclength, split among the cycles. A cycle is a closed path in $Y$ with piecewise constant color, parametrized by arclength.
+
+\section{Tracking changes of color}
+The following estimate is deterministic on one such cycle $\gamma:[0,T]\to Y$ with color $c(t)$. Write $V_i=(\Phi_{s_i}\circ\gamma)'$, defined almost everywhere. For an interval $I$ let $b_i(I)=|I|^{-1}\int_I V_i$ and let $p_i(I)$ be the fraction of its length of color $i$. The functions $V_i$ are bounded for fixed $n$, and $\sum_i b_i(I)=0$.
+
+Use the dyadic subdivisions of $[0,T]$. Call a dyadic interval $P$ mixed if $\max_i p_i(P)\le0.9$. At a point $t$ of color $i$ define
+\[
+ H(t)=\sup\big\{|b_k(I)+b_i(I)/3|:
+       k\ne i,\ P\ni t\text{ mixed},\ I\text{ a child of }P\big\}
+\]
+with empty supremum zero. Crucially, $t$ may belong to the other child of $P$.
+\begin{lem}\label{cycle}
+For every such cycle,
+\[
+          \int_0^T V_{c(t)}(t)\,dt
+             \le C\sqrt{T}\left(\int_0^T H(t)^2\,dt\right)^{1/2}.
+\]
+\end{lem}
+\begin{proof}
+First, if $P$ is mixed, $I$ is a child and $B=\max_i|b_i(I)|$, then
+\begin{equation}\label{transfer}
+              |I| B^2\le 45 \int_P H^2.
+\end{equation}
+For $B>0$, at most one index $i$ can have $|b_k+b_i/3|<B/3$ for every $k\ne i$, where $b_k=b_k(I)$. Indeed if $i$ and $j$ both did, then $|b_i|,|b_j|<B/2$ by their two mutual inequalities, and the remaining $|b_k|$ would be less than $B/2$ too. Hence at least one tenth of $P$ has $H\ge B/3$, proving \eqref{transfer}.
+
+Follow the nested intervals of a uniformly chosen point $t$. Start with no recorded color. Record $j$ at the first interval where $p_j>0.9$. Keep it until the first strict descendant where $p_j<0.6$. At this exit resume the search for a new record, allowing a record immediately on the exit interval. Almost every point is eventually in a monochromatic interval, so the final recorded color exists and equals $c(t)$.
+
+Within any record interval, the disjoint first exits cover at most $1/4$ of its length. Indeed the other colors occupy less than one tenth of the record interval but more than two fifths of each exit. Thus the total length of all $m$th record intervals is at most $4^{1-m}T$, and the total length of their exits is at most $4^{-m}T$.
+
+The parent of each nonroot record or exit is mixed. For an exit, its parent has $p_j\ge0.6$, and $p_j<(1+0.6)/2=0.8$ by averaging the children. The other fractions there are at most $0.4$. This also covers an immediate new record. All other nonroot records have mixed parent by the search rule.
+
+To sum \eqref{transfer} we record an overlap detail. For any disjoint family $\mathcal I$ of such child intervals, its parents need not be disjoint. Nevertheless
+\[
+   \sum_{I\in\mathcal I}|I|\max_i |b_i(I)|^2\le C\int_0^T H^2 .
+\]
+Indeed the same proof as \eqref{transfer} gives $B\le30|P|^{-1}\int_P H$. On $I$ this is bounded by $30$ times the dyadic maximal function of $H$, whose $L_2$ norm is at most $2\|H\|_2$ by Doob's inequality. A root record contributes zero since the path is closed.
+
+Now integrate $V_j$ on each record interval and subtract its integral on each associated exit. The sum of these differences is exactly the integral of $V_{c(t)}$: along almost every path the successive changes telescope to the final color, and the sum is integrable since the $V_j$ are bounded and the record lengths are summable. Cauchy--Schwarz and the last estimate bound the $m$th record contribution in absolute value by $C2^{1-m}\sqrt T\|H\|_2$, with the same bound for its exits. Summing proves the lemma.
+\end{proof}
+
+\section{A bound at each anchor}
+Fix a row $s_i$ and an arclength point on one edge of its chosen flow. Let $x\in Y$ be its position and $h$ its arclength distance to the nearer endpoint. Ignore the null set of endpoints. Fix cycle decompositions for all finitely many possible draws in advance. Let $E$ consist of all dyadic endpoints on all these cycles, a fixed countable subset of $Y$. For any occurrence of this point on any cycle, a mixed interval $P$ containing it has $|P|\ge h$, since it meets another color. The points of $\gamma(P)$ are at distance at most $|P|$ from $x$, and at most $3D$ from $x$ since all points lie on geodesic edges of length $\le D$ between points of $X$.
+
+Use the radii $r=2^m h$, $0\le m\le\lceil\log_2(3D/h)\rceil$. For each such $P$, choose the least $r\ge\min(|P|,3D)$, so $r\le2|P|$. If $I$ is a child, its endpoints are in the closed radius-$r$ ball about $x$ and $|I|\ge r/4$. By absolute continuity,
+\[
+ H(t)\le 8\max_{r,k\ne i}\sup_{y\in E\cap\overline B(x,r)}
+       \left|\left\langle s_k+s_i/3,\frac{U(y)-U(x)}r\right\rangle\right|
+       =:G_i(x,h).
+\]
+Here an empty supremum is zero. The set $E$ does not depend on which draw is realized.
+
+\begin{lem}
+Conditional on $s_i$ one has
+\[
+            \E[ G_i(x,h)^2\mid s_i]
+            \le C\big(d+\log(2+\log(3D/h))\big).
+\]
+\end{lem}
+\begin{proof}
+For a deterministic vector $v$, Hoeffding's inequality gives
+\[
+ \Pr\big(|\ip{s_k+s_i/3}{v}|>t\|v\|_2\mid s_i\big)
+       \le 2\exp(-t^2/2)\qquad(k\ne i).
+\]
+At each radius take a net of $E\cap\overline B(x,r)$ of mesh $r2^{-j}$ with at most $2^{d(j+1)}$ points at level $j\ge1$, and take just $x$ at level zero. Iterated doubling gives the nets, allowing the extra refinement to choose centers inside the ball. For each $y$ choose approximants at successive levels. Their successive normalized $U$-differences have norm at most $3\cdot2^{-j}$. The supremum is bounded by the sum over $j$ of maxima over the possible pairs of successive approximants, restricting to pairs at distance at most $3r2^{-j}$. If $N$ is the number of radii, each maximum across all radii and partners has at most $3N2^{2d(j+1)}$ candidates. Integrating the union bound on the subgaussian tails gives an $L_2$ norm at most
+\[
+            C 2^{-j}\sqrt{1+\log N+d(j+1)} .
+\]
+Sum by the triangle inequality. The dyadic nets approximate $U(y)$ by continuity. As $N\le2+\log_2(3D/h)$, this proves the claim.
+\end{proof}
+
+\section{Summing the flows}
+On an original edge of length $\ell\ge a$ one has
+\[
+ \int_0^\ell \log\big(2+\log(3D/\min(t,\ell-t))\big)\,dt
+      \le C\ell\log(2+\log\Delta).
+\]
+Indeed substitute $u=2t/\ell$ on the first half and use Jensen's inequality with $\int_0^1\log(1/u)\,du=1$. All suprema defining $G_i$ are measurable since $E$ is countable.
+
+Condition on each row separately and integrate the last lemma along its original flow. Since the expected length of each flow is $M$, the expected sum of the weighted integrals of $H^2$ over all cycles is at most $CM(d+\log(2+\log\Delta))$. The expected total weighted cycle length is $4M$. By \eqref{flux} the expected sum of the left sides of Lemma~\ref{cycle}, with cycle weights, is exactly $4$. Applying that lemma and Cauchy--Schwarz over the weighted cycles and the draw gives
+\[
+       4\le C M\sqrt{d+\log(2+\log\Delta)}.
+\]
+This proves Theorem~\ref{main}. The scale dependence entered only in counting the radii at each anchor.
+
+\section{Replacing the aspect ratio by cardinality}\label{card}
+Very distant clusters might seem to bypass the aspect ratio constraint even when the number of sites is small. We show that the number of sites must itself obey the same lower bound. We use the random ordering from probabilistic tree approximations \cite{FRT}, keeping only one residue class of scales.
+
+\begin{lem}\label{range}
+Every $N$-point metric space $X$, $N\ge2$, admits a linear embedding of $\TC(X)$ with universal distortion into an $\ell_1$ sum of transportation cost spaces of subsets of $X$ of aspect ratio at most $24N$.
+\end{lem}
+\begin{proof}
+For all dyadic scales $s=2^h$, $h\in\mathbb Z$, fix nested maximal $s$-separated sets $N_s\subseteq N_{s/2}$ by starting with a common singleton above the diameter and extending greedily. Take a uniform random ordering of $X$ and an independent uniform $\beta\in[1,2]$. To form $P_s(x)$ choose the first point in the ordering within $\beta s$ of $x$, then send this point to a fixed nearest member of $N_s$. In particular $d(x,P_s(x))\le3s$.
+
+For $t=d(x,y)>0$,
+\begin{equation}\label{frt}
+ \sum_{s\ \mathrm{dyadic}} s\Pr(P_s(x)\ne P_s(y))\le Ct(1+\log N).
+\end{equation}
+Order the sites $v$ deterministically by $a_v=\min(d(v,x),d(v,y))$, breaking ties arbitrarily, and denote their ranks by $k_v\ge1$. For $v$ to be first in the random order among sites in either ball and separate the two, $\beta s$ must lie between $a_v$ and $a_v+t$. Conditional on this radius, its probability of being first is at most $1/k_v$. For $s\ge t$ this contributes at most $t/(s k_v)$, and only when
+$\max(t,a_v/2)\le s\le a_v+t$. There are boundedly many such dyadic scales per site. Sum over sites, and use the geometric series for $s<t$. Projection to the net can only merge choices. This proves \eqref{frt}.
+
+Put $m=\lceil\log_2 N\rceil$ and $B=2^m$. Independently take a uniform $j\in\{0,\ldots,m-1\}$ and use $R=2^j B^k$, $k\in\mathbb Z$. Put $r=R/B$. For each $z\in N_R$ define
+\[
+       A_{R,z}\delta_x=\mathbf 1_{\{P_R(x)=z\}}(\delta_{P_r(x)}-\delta_z).
+\]
+The image is supported on $N_r\cap\overline B(z,6R)$ by nesting and the displacement bounds. This set has aspect ratio at most $12B\le24N$ when nontrivial. On zero-sum vectors $f$, summing $A_{R,z}f$ over $z$ and $R$ telescopes to $f$, since the projections eventually become constant at the coarse end and the identity at the fine end.
+
+For $f=\delta_x-\delta_y$ the contribution of scale $R$ satisfies
+\[
+ \sum_z\|A_{R,z}f\|_{\TC}\le
+ 12 R\mathbf 1_{\{P_R(x)\ne P_R(y)\}}+
+ 7r\mathbf 1_{\{P_r(x)\ne P_r(y)\}}+7t\mathbf 1_{\{r<t\le R\}}
+ +12R\mathbf 1_{\{R<t\}} .
+\]
+Indeed, if the coarse choices differ the cost is at most $12R$. Otherwise the difference is one dipole at the fine scale of length at most $t+6r$, zero for coincident fine choices. When $R<t$ simply bound the two terms separately by $6R$ each. The third indicator occurs once, and the last term sums to at most $24t$. The expectation of the first two sums is at most $Ct(1+\log N)/m$ by \eqref{frt}, since each dyadic scale occurs with probability $1/m$ as a coarse and as a fine scale. Hence by linearity on an optimal transport plan and the triangle inequality
+\[
+ \|f\|_{\TC}\le\mathbb E\sum_{R,z}\|A_{R,z}f\|_{\TC}\le C\|f\|_{\TC}
+\]
+for every zero-sum $f$. The lower estimate uses telescoping and the isometric inclusion of subset transportation spaces. Only finitely many scales can contribute, and there are finitely many possible map tuples even though $\beta$ is continuous. Weighting the direct sum coordinates by their probabilities gives the claimed embedding.
+\end{proof}
+
+\begin{cor}\label{cardc}
+For every $N$-point subset of a geodesic space of doubling dimension at most $d$,
+\[
+ C_2(\TC(X))\le C\sqrt{d+\log(2+\log N)}.
+\]
+In particular a linear embedding of $\ell_\infty^n$ into $\TC(X)$ with distortion $L$ requires $n\le CL^2(d+\log(2+\log N))$.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{main} on each subset from Lemma~\ref{range}. The estimate passes to their $\ell_1$ sum by the triangle inequality in $\ell_2$ on the sequence of norms, then summation under the expectation. Transfer it through the embedding and test on the coordinate vectors.
+\end{proof}
+\section{A finite metric test for the number of atoms}
+We now allow arbitrary nonlinear embeddings. The following bound applies even if different images have disjoint supports or are separated by very large distances in the plane.
+
+\begin{thm}\label{grid}
+For $n\ge2$ let $m=64 n^3$ and give $G=\{0,\ldots,m\}^n$ the maximum metric. Suppose $F:G\to W_1(Y)$ satisfies
+\[
+       a\|x-y\|_\infty\le W_1(F(x),F(y))\le aL\|x-y\|_\infty
+\]
+for $a>0$ and each image is within $a/4$ in $W_1$ of some probability supported on at most $q$ sites. Then
+\[
+ n\le C L^2\left(d+\log(2+\log q)+\log(n+1)\right).
+\]
+For $Y=\mathbb R^2$ and fixed $L$, at least one image therefore requires $\exp(\exp(c_L n))$ sites for approximation at that accuracy, for all sufficiently large $n$.
+\end{thm}
+
+\begin{proof}
+Choose the indicated approximations and let $X$ be the union of their supports, so $N=|X|\le q(m+1)^n$. Subtract the approximation at zero and multiply by $2/a$. The resulting map $f:G\to E=\TC(X)$ is noncontracting and $D$-Lipschitz for $D=3L$ by the triangle inequality and the minimum grid separation. If $D>n$ the bound is immediate. Assume $D\le n$.
+
+Extend $f$ by multilinear interpolation on each cube of side one. This extension $g$ has each coordinate derivative bounded in norm by $D$ almost everywhere, as every such derivative averages differences on unit edges. At every point its value is within $D$ of the value at any vertex of its cube. Take coordinatewise floors for the two vertices, changing their mutual distance by at most one. In particular for arbitrary $x,y$ in the large cube,
+\[
+ \|x-y\|_\infty-1-2D\le\|g(x)-g(y)\|\le D(\|x-y\|_\infty+3).
+\]
+
+Average $g$ over translates of $[-h,h]^n$, $h=n^2$, to obtain $H$ on the interior cube $B=[h,m-h]^n$. This is continuously differentiable there, with one-sided extensions at the boundary, since each weak derivative is bounded and translations of the averaging kernel are continuous in $L_1$. For any sign vector $s$, the derivative $D_s g$ has norm at most $nD$. The normalized symmetric difference of two averaging cubes with centers at distance $t\le1$ in the maximum metric is at most $nt/h$ by summing the contributions of the coordinates. Hence
+\[
+ \|D_s H(x+ts)-D_s H(x)\|\le n^2Dt/h=Dt
+\]
+whenever both centers are in $B$. On $B'=[h+1,m-h-1]^n$, the difference $H(x+s)-H(x)$ has norm at most $4D$ by the estimate on $g$. Integration over the unit segment thus gives $\|D_s H(x)\|\le5D$.
+
+Write $b=m-2h-2$ for the side length of $B'$. At every point $\|H-g\|\le D(h+3)$. The images under $H$ of the endpoints of each full coordinate segment of $B'$ are therefore at distance at least $b-1-2D-2D(h+3)\ge b/2$. Integration along the segment and then over the remaining coordinates gives
+\[
+ \frac1{|B'|}\int_{B'}\sum_{i=1}^n\|\partial_i H(x)\|\,dx\ \ge\ n/2 .
+\]
+On the other hand the integrand is at most $\sqrt n C_2(E)\mathbb E_s\|D_s H(x)\|\le5\sqrt n C_2(E)D$. Apply Corollary~\ref{cardc} and $\log N\le\log q+n\log(64n^3+1)$ to conclude.
+\end{proof}
+
+Theorem~\ref{grid} gives a necessary resource bound for Bourgain's question. The definition of universality permits approximations of arbitrarily large finite support. In particular this bound alone does not settle the question.
+\section{An obstruction at every image}
+In the plane we can remove the simultaneous approximation hypothesis of Theorem~\ref{grid}. Only one image needs to be tested, and its approximation error can be much larger than the diameter of the embedded grid. Write $\ell(t)=\log(2+\log(1+t))$ for $t\ge0$.
+
+\begin{thm}\label{single}
+Let $G,a,L,m$ be as in Theorem~\ref{grid}, with $Y=\mathbb R^2$, and assume only the two metric inequalities for $F$. For every $v\in G$ and every nonempty finite $S\subset\mathbb R^2$ set
+\[
+           K=\frac1a\int \operatorname{dist}(x,S)\,dF(v)(x).
+\]
+Then
+\[
+           n\le C L^2\big(1+\ell(|S|)+\ell(n)+\ell(K)\big).
+\]
+In particular, for each fixed $L$ and all sufficiently large $n$, every image has Wasserstein distance at least $a\exp(\exp(c_L n))$ from every probability supported on at most $\exp(\exp(c_L n))$ points, for some $c_L>0$.
+\end{thm}
+
+The integral times $1/a$ is the best normalized cost of moving the image onto $S$, since one can send each point to a nearest site. We use a linear decomposition relative to $S$ before we approximate. It is important that the decomposition, prior to rounding, have distortion bounded independently of the precision.
+
+\begin{proof}
+Write $r(x)=\operatorname{dist}(x,S)$. At each dyadic scale $R$ use all lattice points $z\in R\mathbb Z^2$ with $3R\le r(z)\le 10R$. Label centers by the pair of point and scale, writing $R_z$ for the latter. Fix a nearest site $b_z\in S$ to $z$. Outside $S$ normalize the weights
+\[
+     w_z(x)=(2R_z-|x-z|)_+,\qquad
+     p_z(x)=w_z(x)\big/\sum_{z'} w_{z'}(x).
+\]
+At active centers $R_z\le r(x)\le12R_z$. There are boundedly many relevant scales and boundedly many centers by planar packing. If $4R\le r(x)<8R$ a nearest lattice point is eligible and has weight at least $R$. Thus the denominator is at least $r(x)/8$. Put $p_z(x)=0$ on $S$. By the Lipschitz bounds on the unnormalized weights and bounded overlap at each of the two points,
+\[
+        \sum_z |p_z(x)-p_z(y)|\le C|x-y|/\max(r(x),r(y))
+\]
+when the maximum is positive. Indeed, subtract using the larger normalizing denominator first and bound the change of the denominator by the sum of the absolute weight differences. If one point lies in $S$ the estimate follows directly.
+
+Fix $b\in S$. Map $x\notin S$ into an $\ell_1$ sum of transportation spaces by
+\[
+ J(x)=\left(\sum_z p_z(x)\delta_{b_z}-\delta_b,\;
+            \big(p_z(x)(\delta_x-\delta_{b_z})\big)_z\right).
+\]
+For $x\in S$ take $(\delta_x-\delta_b,0)$. The first space is $\TC(S)$ and the others use $\overline B(z,2R_z)\cup\{b_z\}$. We use completed spaces. Adding all components recovers $\delta_x-\delta_b$ by a contraction.
+
+To bound the change of the local components, match the common weight $\min(p_z(x),p_z(y))$ at cost $|x-y|$ per unit and move the excess at each end to the anchor $b_z$. This costs in total at most
+\[
+ |x-y|+12\max(r(x),r(y))\sum_z|p_z(x)-p_z(y)|\le C|x-y|.
+\]
+The first component changes by at most this plus $|x-y|$, by the addition identity. Thus $J$ is Lipschitz with a universal constant $C_0$. Integrate $J$ against a probability $\mu$ with finite first moment. Comparing the integrals using any coupling gives an upper bound $C_0W_1(\mu,\nu)$ for their distance. Addition gives the lower bound $W_1(\mu,\nu)$. For general probabilities this follows from the finite-support identity by approximation in $W_1$, attained for example by truncation and rounding.
+
+For $0<\epsilon<1$, choose a finite $\epsilon R_z$-net in each closed ball with at most $C\epsilon^{-2}$ sites. In each local component replace $\delta_x$ by the point mass at a nearest net point, using Borel tie breaking, and retain $\delta_{b_z}$. Leave the first component unchanged. At $x$ the norm of this modification is at most $\epsilon\sum_z p_z(x) R_z\le\epsilon r(x)$. The integral against any $F(u)$ therefore changes by at most
+\[
+ \epsilon\int r\,dF(u)\le \epsilon(aK+W_1(F(u),F(v)))
+                           \le \epsilon a(K+Lm).
+\]
+Here $r$ is $1$-Lipschitz. Take $\epsilon=1/(4(1+K+Lm))$. The new map on the grid has lower constant $a/2$ and upper constant $(C_0+1)L a$. No continuity of the rounding map is necessary.
+
+The new range is contained in an $\ell_1$ sum of the core and countably many spaces on at most $1+C\epsilon^{-2}$ sites. By Corollary~\ref{cardc} and the triangle inequality in $\ell_2$ its cotype two constant is at most
+\[
+          C\sqrt{1+\ell(|S|)+\ell(1/\epsilon)}.
+\]
+A singleton contributes the zero space. The smoothing argument of Theorem~\ref{grid} applies to the finite-dimensional span of the finitely many grid images in this sum, with $D=2(C_0+1)L$. If $D>n$ the desired inequality already holds. Otherwise $\ell(1/\epsilon)\le C(1+\ell(K)+\ell(n))$, which proves the estimate. Choosing $c_L$ sufficiently small gives the last assertion.
+\end{proof}
+
+\begin{cor}\label{width}
+For the same planar grid, every image $\mu$ satisfies
+\[
+  \inf_{\text{lines }H\subset\mathbb R^2}
+       \int\operatorname{dist}(x,H)\,d\mu(x)\ge a\exp(\exp(c_L n))
+\]
+for every sufficiently large $n$ at fixed distortion $L$.
+\end{cor}
+\begin{proof}
+Use $S=H$ throughout the proof of Theorem~\ref{single}. The only appeal to its cardinality was to bound the cotype of the core. On a line this cotype is universally bounded. Indeed the norm on a finite zero-mass vector is the integral of the absolute value of its cumulative sum, by sending the net excess across each successive gap. This gives an isometry into $L_1$, also after completion. The cotype estimate follows from the scalar Khintchine inequality and the triangle inequality in $\ell_2$. The bound is independent of the line.
+\end{proof}
+
+The full question allows measures of arbitrarily large spread relative to the lower distance scale. Thus even the stronger conclusion at each individual image leaves the question open.
+
+\section{A consequence for snowflakes}
+Scale localization gives a bound independent of the aspect ratio once the metric is replaced by a snowflake, even for exponents arbitrarily close to one.
+\begin{cor}\label{snow}
+Let $X$ be a subset of a geodesic space $Y$ with doubling dimension at most $d$, and $1/2\le\alpha<1$. On $X$ use the distance $d_Y^\alpha$. Then
+\[
+ C_2\big(\TC(X,d_Y^\alpha)\big)
+    \le C_d\sqrt{\log(2/(1-\alpha))}.
+\]
+Here $C_2$ uses the expectation of the norm of the signed sum. For infinite $X$ the space means the completion of finitely supported zero-sum vectors.
+\end{cor}
+The constant $C_d$ may depend on $d$. Cheng and Liu \cite[Proposition 2.1]{Cheng} obtain cotype $q>2/(1-\alpha)$ for snowflakes of arbitrary metric spaces. Our proof uses a sequence of widely spaced scales to keep the dependence on $\alpha$ small.
+\begin{proof}
+It suffices to treat finite $X$, since finite subsets carry the same transportation norm on their vectors. In this proof $\rho=d_Y$ and $B=2^{1/(1-\alpha)}$. Use scales $R=B^k$ with integer $k$. Choose nested maximal $R$-separated subsets $N_R\subset N_{R/B}$ of $X$, starting with a single point at large scales and extending greedily. Let $P_R(x)$ be a probability vector on $N_R$ obtained by normalizing weights
+\[
+          (2R-\rho(x,z))_+,\quad z\in N_R .
+\]
+The denominator is at least $R$. By doubling, at most $C_d$ weights are positive at a given $x$, since balls of radius less than $R/2$ contain at most one net point. Normalizing the two sets of weights therefore gives
+\[
+        \|P_R(x)-P_R(y)\|_1\le C_d\min(1,\rho(x,y)/R).
+\]
+Extend $P_R$ linearly to measures. For $z\in N_R$ define a linear map on measures by
+\[
+       A_{R,z}\delta_x=P_R(x)(z)\big(P_{R/B}(x)-\delta_z\big).
+\]
+Its values have mass zero and support in $N_{R/B}\cap \overline B(z,4R)$. On a zero-sum vector $f$, the sum over $z$ equals $(P_{R/B}-P_R)f$. The sum over scales telescopes to $f$. Indeed $P_R$ becomes the identity for sufficiently small $R$ and a constant point map for sufficiently large $R$. At both extremes each $A_{R,z}f$ vanishes too.
+
+Writing $\|\cdot\|_\alpha$ for the snowflaked transportation norm we claim
+\[
+ \|f\|_\alpha\le\sum_{R,z}\|A_{R,z} f\|_\alpha\le C_d\|f\|_\alpha.
+\]
+The first estimate follows by summation. For the second, take $f=\delta_x-\delta_y$ with $t=\rho(x,y)$. At every scale the sum over $z$ is at most $C R^\alpha$ by the support bound. For $t\le R$, split the difference into the change of the weights $P_R(\cdot)(z)$ and the change of $P_{R/B}$. The former costs at most $C_dt R^{\alpha-1}$. For $r=R/B$, the latter costs at most $C_d t r^{\alpha-1}$: if $t\le r$, use the total variation bound above with diameter $5r$, while if $t>r$ the supports have joint diameter at most $5t$ and $t^\alpha\le t r^{\alpha-1}$. Since $r^{\alpha-1}=2R^{\alpha-1}$, the bound for $t\le R$ is $C_d t R^{\alpha-1}$. Sum over $R<t$ using $B^\alpha\ge2$ and over $R\ge t$ using $B^{\alpha-1}=1/2$. This gives $C_dt^\alpha$. Now apply the estimate to an optimal flow of $f$.
+
+On each support of $A_{R,z}$ with at least two points the original aspect ratio is at most $8B$. The original and snowflaked distances there agree after rescaling up to distortion $(8B)^{1-\alpha}\le 6$. This comparison also holds for transportation norms. Thus Theorem~\ref{main} gives the desired cotype bound on every summand, uniformly in $R,z$. The same estimate holds on their $\ell_1$ sum by the triangle inequality in $\ell_2$ followed by linearity of expectation. The two-sided estimate above finishes the proof.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the proof and wrote this research draft.
+\begingroup\footnotesize\begin{thebibliography}{6}
+\bibitem{Cheng} L. Cheng and C. Liu, \emph{A coarsely and uniformly universal Banach space with finite cotype}, \href{https://arxiv.org/abs/2612.09743}{arXiv:2612.09743}.
+\bibitem{FRT} J. Fakcharoenphol, S. Rao and K. Talwar, \emph{A tight bound on approximating arbitrary metrics by tree metrics}, Journal of Computer and System Sciences \textbf{69} (2004), 485--497. \href{https://doi.org/10.1016/j.jcss.2004.04.011}{doi:10.1016/j.jcss.2004.04.011}.
+\bibitem{Haar} S. J. Dilworth, D. Kutzarova, M. Ostrovskii and T. Speckhofer, \emph{Quotients of $L_1$ by subsequences of the Haar system have cotype 2}, \href{https://arxiv.org/abs/2609.31542}{arXiv:2609.31542}.
+\bibitem{Laakso} S. J. Dilworth, W. B. Johnson, D. Kutzarova, M. Ostrovskii and T. Speckhofer, \emph{Transportation cost spaces on Laakso graphs have uniform cotype 2}, \href{https://arxiv.org/abs/2612.21110}{arXiv:2612.21110}.
+\bibitem{ANN} A. Andoni, A. Naor and O. Neiman, \emph{Snowflake universality of Wasserstein spaces}, \href{https://arxiv.org/abs/1509.08677}{arXiv:1509.08677}.
+\bibitem{Naor} A. Naor, \emph{Metric dimension reduction, a snapshot of the Ribe program}, \href{https://arxiv.org/abs/1809.02376v1}{arXiv:1809.02376v1}.
+\end{thebibliography}\endgroup
+\end{document}
