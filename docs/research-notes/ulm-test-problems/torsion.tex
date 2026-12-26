@@ -1,0 +1,593 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.21in,textheight=8.85in,centering,headheight=14pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16456A}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={The reverse mathematics of two test problems for Ulm theory},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\scshape Two test problems for Ulm theory}
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\rca}{\mathsf{RCA}_0}
+\newcommand{\aca}{\mathsf{ACA}_0}
+\newcommand{\atr}{\mathsf{ATR}_0}
+\newcommand{\pca}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ra}{\rightarrow}
+\newcommand{\tw}{\preccurlyeq_{\mathrm{tr}}}
+\newcommand{\la}{\langle}
+\newcommand{\raangle}{\rangle}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\iso}{\cong}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The reverse mathematics of two\\[4pt] test problems for Ulm theory\par}
+\vspace{11pt}
+{\large Wentao Li \quad and \quad ChatGPT (OpenAI)\par}
+\vspace{6pt}
+{\small December 26, 2026}
+\end{center}
+\begin{abstract}
+We study Kaplansky's double cancellation and direct-summand
+Schr\"oder--Bernstein principles for countable torsion abelian groups.
+We show that each is equivalent to arithmetical transfinite
+recursion over $\rca$. This holds equally
+for reduced groups and for groups of a single fixed prime.
+For the reversal, a hypothetical family of nine incomparable
+well-orders lets us encode vector spaces with distinguished subspaces
+into reduced abelian $p$-groups with no named subgroups.
+The upper bound uses only a bounded segment of the Ulm filtration,
+with the bound obtained from the tree of partial isomorphisms.
+\end{abstract}
+
+\section{Statements and scope}
+For countable torsion abelian groups $G,H$, put $G\mid H$ if
+$H\iso G\oplus K$ for some countable group $K$. Consider the universal
+closures of
+\begin{align*}
+ (\mathrm{D})\quad &G\oplus G\iso H\oplus H\ \Longrightarrow\ G\iso H,\\
+ (\mathrm{S})\quad &G\mid H\ \land\ H\mid G\ \Longrightarrow\ G\iso H.
+\end{align*}
+Write $\mathrm{D}_{\rm red},\mathrm{S}_{\rm red}$ for the restrictions to
+groups with no nonzero divisible subgroup. All maps and structures
+are coded by sets of integers. Kaplansky's two tests \cite{K} ask how much of Ulm's
+classification one needs to settle these isomorphism questions.
+The reverse mathematics problems go back to Friedman and Simpson
+\cite{FS}, as recorded by Montalb\'an \cite[Section~3.1, Question~12]{M}.
+Friedman \cite[pp.~1, 31--32]{F} made precise predictions for both
+the unrestricted and the reduced cases.
+
+\begin{theorem}\label{th:main}
+Over $\rca$, each of $\mathrm{D},\mathrm{S},
+\mathrm{D}_{\rm red},\mathrm{S}_{\rm red}$ is equivalent to $\atr$.
+This holds also if the groups are restricted to abelian $p$-groups
+for any fixed prime $p$.
+\end{theorem}
+
+Friedman proved the reduced upper bounds
+\cite[Lemmas~3.6--3.7 and 5.8--5.9]{F}. He conjectured the reduced
+equivalences and proposed $\pca$ for the two unrestricted principles.
+Theorem~\ref{th:main} confirms the first prediction and refutes the second
+by the strictness of the standard subsystems \cite{Si}.
+
+The distinction matters because splitting every countable torsion
+abelian group into its divisible and reduced parts requires
+$\pca$ even at a fixed prime \cite[Lemma~B, p.~5]{F} (see also \cite{FSS,M}). One might expect to need that splitting before
+applying the reduced result. Instead, suppose two groups have no
+isomorphism. The failed search for one yields a well-order. Running
+the Ulm filtration only along that well-order with each point replaced by a copy of $\omega$
+already gives enough information to contradict the failure.
+In particular the proof never needs to recognize the divisible part.
+
+We start with the lower bound for the reduced case. In a weak
+system, the inability to compare well-orders can make several
+subspaces independently invariant under every available group
+isomorphism. We use these subspaces to encode a single algebraic
+example violating both conclusions. The example owes its two
+properties to the same fact about a shift by two positions.
+For the unrestricted upper bound, we measure how many levels of a
+filtration suffice for one step of the usual back-and-forth argument.
+
+\section{A comparison principle with a fixed number of orders}
+
+For a linear order $L$, let $T(L)$ consist of the finite strictly
+descending sequences in $L$, including the empty sequence.
+Write $L\tw M$ if there is a function
+$F:T(L)\to T(M)$ taking the root to the root and each child to a
+child of the image of its parent. In particular $F$ need not be
+injective. Equivalently, each nonempty $s\in T(L)$ receives a label
+$\ell(s)\in M$ that decreases strictly on proper extensions. A labelling
+also determines the function $F$, by reading labels along prefixes.
+
+\begin{lemma}\label{l:comp}
+For each fixed standard integer $k\ge2$, the following implies $\atr$
+over $\rca$. Among any $k$ nonempty countable well-orders
+$L_0,\dots,L_{k-1}$ there are distinct $i,j$ such that $L_i\tw L_j$.
+\end{lemma}
+
+\begin{proof}
+First we derive $\aca$ by obtaining the range of any injection
+$f:\N\to\N$. Use $\N=\{0,1,\ldots\}$. Form an order $B$ consisting of
+a sequence of blocks indexed by $n\in\N$. Block $n$ contains an anchor
+$a_n$ and, following it, $s+1$ more points if $f(s)=n$.
+Code each extra point with $s$ and its position, so that the
+presentation is computable from $f$. Every element has finitely many
+predecessors in $B$ since the witnesses $s$ for values of $f$ up
+to any given $n$ are bounded. This uses bounded $\Sigma^0_1$
+comprehension and $\Sigma^0_1$ bounding in $\rca$, applied to a
+single finite interval. There is no claim of a function giving these
+bounds uniformly in $n$. In particular $B$ is a well-order.
+
+Take $L_i$ to be a sum of $k$ infinite blocks in positions
+$0,\dots,k-1$, followed by a finite tail of size $i$. Each block is
+a standard $\omega$ except at position $i$, where it is $B$.
+Take the promised $i\ne j$ and labels in $L_j$ on $T(L_i)$.
+Number the finite tail as position $k$.
+
+A node ending in position $r$ must receive a label in position
+$\ge r$, for $0\le r\le k$. Indeed the assertion starts trivially
+at $0$. If the assertion holds for $r$, a node ending in position
+$r+1$ has extensions by arbitrarily long chains in position $r$.
+The labels of the extensions must all be in positions $\ge r$.
+A label in position $r$ has only finitely many predecessors there,
+so the original label must be higher. Applying this to the finite
+tail gives $i\le j$, hence $i<j$.
+
+To read the range we must also force some labels into position $i$. There
+is a fixed descending prefix $s$ in positions $>i$ of $L_i$ and a
+fixed number $d$ such that at most $d$ elements of $L_j$ in positions
+$>i$ are still available below its last label. Start with the empty
+prefix, for which the number of elements above position $k-1$ is $j$.
+Working downwards through $r=k-1,\ldots,i+1$, suppose at most $b$
+elements above position $r$ are still available. Append a descending
+chain of $b+1$ elements of position $r$. Its last label is in
+position $r$ by the preceding lower bound. It has only finitely many
+predecessors there, giving the next bound. Both this argument and
+the preceding induction on positions use a fixed finite number of
+steps, so require no induction for formulas of high complexity.
+
+For each $n$, extend this same $s$ by the $d+1$ anchors
+$a_{n+1+d},\ldots,a_{n+1}$ from the source block $B$. The last
+label lies in position $i$ of the target, a standard $\omega$.
+Let its coordinate be $g(n)$. This gives a function in $\rca$ using
+the fixed parameters $s,d$. If $f(t)=n$, the sequence can be
+extended by at least $t+1$ more elements from position $i$.
+Their labels must stay in that position. Thus $t+1\le g(n)$, and
+bounded search gives the range of $f$.
+
+Now work in $\aca$. A labelling witnessing $L\tw M$ yields an order
+embedding $L\hookrightarrow M$ by taking for each $x\in L$ the least
+label of a sequence ending in $x$. For $y<x$, append $y$ to a sequence
+realizing the minimum for $x$. This proves strict increase.
+Consequently every infinite sequence of well-orders has two distinct
+terms comparable by order embedding (an empty order causes no
+difficulty). By Shore's no-infinite-antichain theorem for well-orders
+\cite[Theorem~3.8]{Sh}, in the formulation confirmed in
+\cite[Section~4, immediately before Theorem~4.3]{FM}, this implies
+$\atr$. The invocation is over $\aca$.
+\end{proof}
+
+\section{Recovering subspaces from unmarked groups}
+
+Fix $p$ and suppose in $\rca$ that $L_0,\ldots,L_{k-1}$ are nonempty
+well-orders with $L_i\not\tw L_j$ whenever $i\ne j$. A diagram
+$\mathcal V=(V;V_0,\ldots,V_{k-1})$ here consists of a countable
+$\F_p$-vector space with $k$ distinguished subspaces that together span $V$. Their membership
+sets are part of the data. Isomorphisms respect the named subspaces
+in order. Sums of diagrams are taken componentwise.
+
+\begin{lemma}\label{l:code}
+There is a construction $\mathcal V\mapsto A(\mathcal V)$ of countable
+reduced abelian $p$-groups with the following properties.
+\begin{enumerate}
+\item $A(\mathcal V\oplus\mathcal W)\iso
+       A(\mathcal V)\oplus A(\mathcal W)$.
+\item $A(\mathcal V)\iso A(\mathcal W)$ if and only if
+       $\mathcal V\iso\mathcal W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use a variation of the usual tree presentation of an abelian
+$p$-group (compare \cite[Section~5.2]{GM}).
+Start with the additive group of $V$ as a subgroup, called the root
+space. For every $i$, $v\in V_i$ including zero, and $m\in\N$, add
+a copy of the nonempty nodes of $T(L_i)$, with generators
+$x_{i,v,m,s}$, subject only to
+\[
+ p x_{i,v,m,s} =
+ \begin{cases}
+ v & (|s|=1),\\
+ x_{i,v,m,s^-} & (|s|>1),
+ \end{cases}
+\]
+where $s^-$ deletes the last entry. Every element has a unique expression
+as a root vector plus a finite sum of node generators with coefficients
+in $\{0,\ldots,p-1\}$. Addition carries multiples of $p$ up to parents,
+starting at maximum depth. To verify these rules in $\rca$, on any
+finite prefix-closed collection of nonempty nodes one adjoins them in parent-first
+order. A step adjoining $x$ with $p x=a$ to a group $C$ amounts to
+$(C\oplus\mathbb Z)/\langle(-a,p)\rangle$ with unique remainder in
+$C\times\{0,\dots,p-1\}$. The rules agree on enlarging the finite
+collection. Equivalently, the normal forms and the carrying algorithm
+directly present the group. Each element is killed by a finite power
+of $p$.
+
+Two observations about support will be used repeatedly.
+\begin{enumerate}
+\item[(a)] If $p z=y$ and the normal form of $y$ has nonzero
+coefficient at a node, the normal form of $z$ contains a
+\emph{strict descendant} of that node in the same copy. Indeed the
+coefficient at the node in $p z$ contributed by the node itself
+vanishes modulo $p$. All other contributions come from below it.
+\item[(b)] If $p z$ is in the root space, it belongs to the sum of
+the subspaces $V_i$ for the types $i$ occurring in the node support
+of $z$. This follows by carrying all the way to the roots.
+\end{enumerate}
+In particular, an infinite chain $y_0\ne0$, $p y_{n+1}=y_n$ would
+give a descending sequence in some $L_i$. Start with a node in the
+support of $y_0$, or in that of $y_1$ if $y_0$ is a root vector.
+Then use (a), choosing the first eligible descendant in each finite
+support and reading its last entry. Such a chain could be constructed
+by search in any nonzero divisible subgroup. Thus the group is reduced.
+
+Any diagram isomorphism induces a group isomorphism by relabelling
+the roots and copies. For sums, fix $i$ and index the copies on the
+left by $(u,w,m)$ with $u\in V_i$, $w\in W_i$. The copies with exactly
+one nonzero coordinate are already the pure copies needed on the
+right. For each mixed copy ($u\ne0$ and $w\ne0$), subtract the corresponding
+two pure generators from each of its generators, at the same node
+and with the same $m$. This changes its root to zero. The change
+of presentation is invertible by adding back the pure generators.
+There remain countably many copies with root zero on both sides,
+including the original copies with both coordinates zero. Match them
+in numerical order. All operations are explicit, with no need to
+choose bases of the subspaces.
+
+It remains to recover a diagram from an arbitrary group isomorphism.
+We show that a homomorphism $h:A(\mathcal V)\to A(\mathcal W)$
+maps $V_i$ into $W_i$. Fix $v\in V_i$, and in a single source copy
+write $y_{\varnothing}=h(v)$, $y_s=h(x_{i,v,0,s})$ for nonempty $s$.
+Thus $p y_{s^\frown a}=y_s$ whenever the indicated extension is defined.
+
+If $y_{\varnothing}$ has a node in its support of type $j$, take that
+node and recursively choose, for each child in the source tree, a
+strict descendant in the support of the child's image, by (a).
+The last entries label the nonempty source nodes in $L_j$ below
+the last entry $b$ of the initial target node. This contradicts
+incomparability if $j\ne i$. For $j=i$ it would label $T(L_i)$
+in $L_i$ strictly below $b$. Start with the source sequence
+$\seq{b}$, append its label, then append the new label and continue,
+contradicting well-foundedness. Hence $h(v)$ is a root vector.
+
+Suppose this vector is outside $W_i$. For each $a\in L_i$,
+observation (b) gives a node of some type $j(a)\ne i$ in the support
+of $y_{\seq{a}}$. Select the first such node. For some fixed $j\ne i$
+the selected type is $j$ on a cofinal subset of $L_i$. Otherwise a
+maximum of finitely many bounds would contradict coverage. Here $k$
+is a fixed standard constant. Given a first entry $a$, find by search
+$a'\ge a$ with $j(a')=j$. Use the selected node for $a'$ to label
+$\seq{a}$ by its last entry. For extensions of $\seq{a}$ replace
+just the first entry by $a'$, and follow strict descendants in their
+image supports using (a). This gives $L_i\tw L_j$, a contradiction.
+All choices along a given finite sequence are finite searches after
+the first cofinal search, hence yield a coded labelling in $\rca$.
+
+By definition of a diagram we have $V_0+\cdots+V_{k-1}=V$
+and $W_0+\cdots+W_{k-1}=W$. Thus applying the argument to an isomorphism and its inverse restricts them to inverse
+linear maps of the root spaces, carrying each named subspace onto
+its counterpart.
+\end{proof}
+
+\section{A single diagram for both reversals}
+
+\begin{lemma}\label{l:alg}
+In $\rca$ there are countable diagrams $\mathcal V,\mathcal W$ of
+nine subspaces over $\F_p$ which are direct summands of one another,
+have isomorphic doubles, and are not isomorphic.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the space of finite vectors over $\F_p$ with basis
+$e_0,e_1,\ldots$. Write $E_{ij}$ for the matrix unit sending $e_j$ to
+$e_i$. On $E$ let $S$ be the forward shift by two and $T$ its
+backward shift, killing $e_0,e_1$. Use the unital algebra $R$ generated by
+\[
+ S,\quad T,\quad E_{00},\quad E_{01},\quad E_{10},\quad E_{11}.
+\]
+In particular $TS=1$ and $ST=1-E_{00}-E_{11}$. A finite matrix
+means one with only finitely many nonzero entries.
+
+For clarity, a computable presentation of $R$ consists of finite
+matrices plus finite sums $\sum_{r\in\mathbb Z} c_r U_r$, where
+$U_r=S^r$ for $r\ge0$ and $U_r=T^{-r}$ otherwise. Indeed, every
+matrix unit is obtained by shifting one of the four displayed units
+on both sides. The difference $U_rU_s-U_{r+s}$ vanishes on all
+sufficiently large basis vectors with an explicit bound, e.g.\
+$i\ge 2(|r|+|s|)$ suffices for $e_i$. This proves closure. The
+coefficients are unique since on a sufficiently large $e_i$ the
+terms have distinct positions $i+2r$ and the finite matrix vanishes.
+Thus arithmetic is by finite operations and
+\[
+ \sigma:R\longrightarrow\F_p[z,z^{-1}],\qquad
+ \sigma\bigl(C+\sum c_r U_r\bigr)=\sum c_r z^r
+\]
+for finite $C$ is a ring homomorphism.
+
+Put $e=E_{00}$, $P=Re$, $M={}_RR$ and $N=M\oplus P$ as left modules.
+The left ideal $P$ consists of finite matrices supported in column
+zero. The three orthogonal idempotents $ST,E_{00},E_{11}$ sum to $1$,
+so
+\[
+ M\iso RST\oplus RE_{00}\oplus RE_{11}\iso M\oplus P\oplus P .
+\]
+Indeed $r\mapsto rT$ maps $R$ onto $RST$ with inverse $x\mapsto xS$,
+and right multiplication by $E_{01}$ identifies $RE_{00}$ with
+$RE_{11}$, with inverse right multiplication by $E_{10}$.
+In particular $N=M\oplus P$, $M\iso N\oplus P$, and
+$N\oplus N\iso M\oplus M$.
+
+Suppose $M\iso N$. A left module map out of $R$ is determined by the
+image of $1$, and one out of $Re$ by the image of $e$. The isomorphism
+and its inverse therefore have forms
+\[
+ x\longmapsto(xa,xb),\qquad (u,v)\longmapsto uc+vd,
+ \qquad b\in Re,\quad d\in eR.
+\]
+Their compositions give
+\[
+ ac+bd=1,\qquad ca=1,\quad cb=0,\quad da=0,\quad db=e .
+\]
+As operators on $E$ these relations make the family
+\[
+ b e_0,\ a e_0,\ a e_1,\ a e_2,\ldots
+\]
+a basis. Independence follows by applying $c$ and $d$, and spanning
+by $ac+bd=1$ since $dE\subseteq\F_p e_0$.
+
+On the other hand $\sigma(c)\sigma(a)=1$, so by the lowest and highest
+exponents $\sigma(a)=\lambda z^r$ for a nonzero $\lambda\in\F_p$
+and $r\in\mathbb Z$. In particular $a e_i=\lambda e_{i+2r}$ for
+all sufficiently large $i$. Choose $n$ large enough that this holds
+for $i\ge n$, that $n+2r>0$, and that $b e_0$ and the finitely many
+exceptional columns of $a$ are supported in coordinates $<n+2r$.
+Then $b e_0,a e_0,\ldots,a e_{n-1}$ form a basis of the first $n+2r$
+coordinates. Indeed the remaining basis vectors are nonzero multiples
+of the distinct coordinate vectors from $n+2r$ onward. Finite
+dimension gives $n+1=n+2r$, impossible.
+
+Finally, for each of the left modules $X$ used here, take as ambient
+space $X\oplus X$ with the two coordinate subspaces, the diagonal,
+and the six graphs $\{(x,gx):x\in X\}$ for the displayed generators
+$g$ of $R$. A diagram isomorphism must be $f\oplus f$ by the first
+three subspaces. The six graphs force $f$ to commute with the
+action of every generator and hence to be a module isomorphism.
+Conversely any module isomorphism gives a diagram isomorphism.
+This construction commutes with direct sums by rearranging
+coordinates. The diagrams of $M,N$ have all the required properties.
+\end{proof}
+
+\section{The unrestricted upper bound}
+
+We work in $\atr$. A full Ulm resolution of an arbitrary $p$-group
+could reveal its divisible part. We only need the filtration through
+a specified countable well-order. The key observation is that a
+single extension of a partial isomorphism by a $p$-root costs at
+most one level of this filtration.
+
+For abelian $p$-groups $U,V$ and a coded ordinal $\Omega$, construct by
+arithmetical transfinite recursion
+\[
+ U_0=U,\qquad U_{\xi+1}=pU_\xi,\qquad
+ U_\lambda=\bigcap_{\xi<\lambda}U_\xi
+ \quad(\lambda\text{ a nonzero limit}),
+ \qquad \xi,\lambda\le\Omega ,
+\]
+and similarly for $V$. Write $U_\xi[p]=\{u\in U_\xi:p u=0\}$.
+We impose the two dimension conditions
+\begin{align}
+ \dim U_\xi[p]&=\dim V_\xi[p] &&(\xi\le\Omega),\label{eq:whole}\\
+ \dim (U_\xi[p]/U_{\xi+1}[p])&=
+ \dim (V_\xi[p]/V_{\xi+1}[p]) &&(\xi<\Omega).\label{eq:ulp}
+\end{align}
+Dimensions are finite or countably infinite. Equality can equivalently
+be read as agreement on the existence of independent tuples of each
+finite size. For finite subgroups $A\le U$, $B\le V$, an isomorphism
+$f:A\to B$ respects levels through $\eta$ if for $a\in A$ and
+$\xi\le\eta$ we have $a\in U_\xi$ exactly when $f(a)\in V_\xi$.
+
+\begin{lemma}\label{l:extend}
+Under \eqref{eq:whole} and \eqref{eq:ulp}, suppose $f:A\to B$
+respects levels through $\eta+1\le\Omega$. If $x\in U$ and $p x\in A$,
+then $f$ extends to an isomorphism on $A+\langle x\rangle$ respecting
+levels through $\eta$.
+\end{lemma}
+
+\begin{proof}
+Assume $x\notin A$. For each $a\in A$, the levels $\xi\le\eta$ with
+$x+a\in U_\xi$ have a largest member, by continuity at limits.
+Choose $a_0$ making this member as large as possible, write it as
+$\alpha$, and put $z=x+a_0$, $q=p z\in A$. It suffices to send $z$
+to some $w\notin B$ with $p w=f(q)$, matching the memberships of
+$z+a$ and $w+f(a)$ through $\eta$ for every $a\in A$. Indeed, the
+relations then define an isomorphism on the extended groups since
+the two new cosets have order $p$. For a coefficient $1\le r<p$
+one reduces $rz+a$ to the case of $z+a'$ by solving $ra'=a$ in $A$.
+Multiplication by $r$ is invertible on every $p$-group and on all
+its subgroups.
+
+Since $q\in U_{\alpha+1}$, there is at least one $w\in V_\alpha$
+with $p w=f(q)$. For any such $w$, membership through $\alpha$ is
+automatic because at those levels $z+a$ has exactly the memberships of $a$,
+and similarly on the other side.
+
+If $\alpha=\eta$, the set of eligible roots on either side is a
+coset of $U_\eta[p]$ or $V_\eta[p]$, respectively. Their sizes agree
+by \eqref{eq:whole}. Moreover $f$ matches the eligible roots in $A$
+with those in $B$. Only roots inside these finite subgroups are forbidden. Since the source has an
+eligible root outside $A$, the target has one outside $B$. This
+finishes the case $\alpha=\eta$.
+
+Suppose $\alpha<\eta$. By maximality, $z+a\notin U_{\alpha+1}$ for
+every $a\in A$. We must find an eligible $w$ such that
+\[
+ w+f(a)\notin V_{\alpha+1}\qquad(a\in A).
+\]
+This also ensures $w\notin B$. Consider the residues modulo
+$U_{\alpha+1}$ of all roots of $q$ in $U_\alpha$. They form a
+translate of $U_\alpha[p]/U_{\alpha+1}[p]$ inside
+$U_\alpha/U_{\alpha+1}$. The corresponding target set has the
+same size by \eqref{eq:ulp}. The forbidden residues are those
+represented by $-a$, $a\in A$, which actually occur in this translate.
+Such occurrence is equivalent to
+\[
+ a\in U_\alpha\quad\text{and}\quad q+p a\in U_{\alpha+2}.
+\]
+Indeed a root $z'$ congruent to $-a$ gives $p(z'+a)=q+p a$.
+Conversely if $p t=q+p a$ with $t\in U_{\alpha+1}$ then $t-a$
+is the required root. Two such residues agree exactly when the
+corresponding elements of $A$ differ by a member of $U_{\alpha+1}$.
+All these tests are preserved by $f$ because
+$\alpha+2\le\eta+1$. Thus the two finite sets of forbidden residues
+have equal size. The source has an allowed residue, that of $z$.
+An allowed residue and a representative root $w$ therefore exist
+in the target. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{p:upper}
+The theory $\atr$ proves both $\mathrm D$ and $\mathrm S$.
+\end{proposition}
+
+\begin{proof}
+Let $G,H$ satisfy either hypothesis. For every prime $p$ their
+$p$-primary components $U,V$ satisfy \eqref{eq:whole} and
+\eqref{eq:ulp} through any prescribed $\Omega$. Indeed an isomorphism
+respects the filtration by transfinite induction, and both forming
+primary components and forming each level commute with finite direct
+sums. Hence each dimension is additive. Equality of doubles forces
+equality of the dimensions, as do inequalities in both directions
+from mutual direct summands.
+
+Enumerate the elements of primary order of $G$ and of $H$ in two
+lists, allowing repetitions and padding with zero. These elements
+generate their respective groups by the finite primary decomposition
+of each cyclic group. Form the tree of finite sequences of extending
+isomorphisms between finite subgroups of $G,H$, starting at the
+empty sequence with the trivial map. At step $n$ require the new
+domain and range to include the $n$th elements on the respective
+lists. An infinite path gives an isomorphism by taking the union.
+
+Suppose there is no such isomorphism. The Kleene--Brouwer order $K$
+of this tree is a well-order, with children below parents
+(\cite[Chapter~V]{Si}). Take $\Omega$ to be the order sum of a block
+of type $\omega$ for each node in order $K$. For a node $s$ let
+$\theta_s$ denote the position at the start of its block. Thus for
+any child $t$ of $s$,
+\[
+ \theta_t+\omega\le\theta_s,\qquad
+ \theta_s+\omega\le\Omega .
+\]
+All these are positions in an explicit coded order with an added
+endpoint. Construct the two filtrations through $\Omega$ simultaneously
+for all primes. This is a single arithmetical transfinite recursion,
+with the prime as a number parameter in each column.
+
+Call a node $s$ good if its last map respects levels through
+$\theta_s+\omega$ on each primary component. This is an arithmetical
+test from the filtrations, and the root is good. Take the
+$K$-least good node $s$. Its map can be extended to meet the next
+two requirements while respecting levels through $\theta_s$.
+In fact adjoining an element of order $p^m$ takes at most $m$
+applications of Lemma~\ref{l:extend}, adjoining its successive multiples
+by $p^{m-1},p^{m-2},\ldots,1$ in that order. Apply the lemma to the
+inverse map for a range requirement. Finite subgroups split into
+their primary components, so each operation changes only the
+component in question. If $d$ is the sum of the two exponents needed,
+start with agreement through $\theta_s+d$ and spend at most $d$
+successor levels. The final map witnesses a child $t$ of $s$
+which is good because $\theta_t+\omega\le\theta_s$. This contradicts
+minimality. The tree therefore has a path, as required.
+\end{proof}
+
+\section{The equivalences}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+In $\rca$ assume either reduced principle. If nine nonempty
+well-orders were pairwise incomparable for $\tw$, apply
+Lemma~\ref{l:code} to the two diagrams in Lemma~\ref{l:alg} and to
+the diagram of $P$. The resulting two reduced abelian $p$-groups have
+isomorphic doubles and are direct summands of each other. They cannot
+be isomorphic, by recovery of the diagrams. This contradicts the
+assumed principle. Lemma~\ref{l:comp} for $k=9$ now gives $\atr$.
+
+In this argument the diagrams with nine incomparable orders witness
+a failure inside the weak system. There is no assertion that such a family
+of well-orders exists in ordinary set theory.
+
+The unrestricted principles imply their reduced restrictions.
+Conversely Proposition~\ref{p:upper} proves the unrestricted
+principles in $\atr$. The reasoning works verbatim for a single
+fixed prime.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{ACM}
+R.~Alvir, B.~F.~Csima and L.~MacLean,
+\href{https://arxiv.org/abs/2407.06940}{\emph{Scott complexity of reduced abelian $p$-groups}},
+\href{https://doi.org/10.1016/j.apal.2026.103727}{Ann. Pure Appl. Logic \textbf{177} (2026), 103727}.
+\bibitem{F}
+H.~M.~Friedman,
+\href{https://u.osu.edu/friedman.8/files/2014/01/MetaUlmThy112501-1y3co03.pdf}{\emph{Metamathematics of Ulm theory}},
+incomplete draft, 25 November 2001.
+\bibitem{FM}
+A.~Freund and D.~Manca,
+\href{https://arxiv.org/abs/2304.03021}{\emph{Weak well orders and
+Fra\"iss\'e's conjecture}},
+\href{https://doi.org/10.1017/jsl.2023.70}{J. Symbolic Logic \textbf{90} (2025), 1522--1537}.
+Theorem references follow \href{https://arxiv.org/abs/2304.03021}{arXiv:2304.03021}.
+\bibitem{FS}
+H.~M.~Friedman and S.~G.~Simpson,
+\href{https://doi.org/10.1090/conm/257/04031}{\emph{Issues and problems in reverse mathematics}},
+Contemp. Math. \textbf{257} (2000), 127--144.
+\bibitem{FSS}
+H.~M.~Friedman, S.~G.~Simpson and R.~L.~Smith,
+\href{https://doi.org/10.1016/0168-0072(83)90012-X}{\emph{Countable algebra and set existence axioms}},
+Ann. Pure Appl. Logic \textbf{25} (1983), 141--181.
+\href{https://doi.org/10.1016/0168-0072(85)90020-X}{Addendum}, ibid. \textbf{28} (1985), 319--320.
+\bibitem{GM}
+N.~Greenberg and A.~Montalb\'an,
+\href{https://math.berkeley.edu/~antonio/papers/ranked.pdf}{\emph{Ranked structures and arithmetic transfinite recursion}},
+Trans. Amer. Math. Soc. \textbf{360} (2008), 1265--1307.
+\bibitem{JL}
+C.~Jacoby and P.~Loth,
+\href{https://arxiv.org/abs/1507.06572}{\emph{The classification of $\mathbb Z_p$-modules with partial decomposition bases in $L_{\infty\omega}$}},
+arXiv:1507.06572.
+\bibitem{K}
+I.~Kaplansky, \emph{Infinite Abelian Groups}, revised edition,
+University of Michigan Press, Ann Arbor, 1969.
+\bibitem{M}
+A.~Montalb\'an,
+\href{https://math.berkeley.edu/~antonio/papers/questionsRM.pdf}{\emph{Open questions in reverse mathematics}},
+author's preprint dated 17 August 2010, p.~6.
+Published in \href{https://doi.org/10.2178/bsl/1309952320}{Bull. Symbolic Logic \textbf{17} (2011), 431--454}.
+\bibitem{Sh}
+R.~A.~Shore, \href{https://doi.org/10.1007/978-1-4612-0325-4_26}{\emph{On the strength of Fra\"iss\'e's conjecture}},
+in \emph{Logical Methods: In Honor of Anil Nerode's Sixtieth
+Birthday}, Birkh\"auser, 1993, 782--813.
+\bibitem{Si}
+S.~G.~Simpson, \emph{Subsystems of Second Order Arithmetic},
+second edition, Cambridge University Press, 2009.
+\end{thebibliography}
+\end{document}

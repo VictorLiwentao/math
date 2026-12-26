@@ -1,0 +1,387 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.09in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{214D6B}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A sharp connectivity bound for the pressing game}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape A sharp connectivity bound for the pressing game}
+\fancyhead[R]{\small\thepage}
+
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A sharp connectivity bound\\[4pt]for the pressing game\par}
+\vspace{11pt}
+{\large Wentao Li \quad and \quad ChatGPT (OpenAI)\par}
+\vspace{6pt}
+{\small December 26, 2026}
+\end{center}
+\begin{abstract}
+We give a proof of the pressing sequence conjecture of Bixby, Flint and Miklós. Any two successful pressing sequences of a bicolored graph can be joined through successful sequences by deleting at most four letters and inserting at most four per move. A six-vertex example shows that four is necessary. The argument uses elimination of symmetric binary matrices. In a minimal counterexample, incompatible initial and final letters give an alternating block. Minimizing its size reduces the problem to finding a cut of an elimination order with two prescribed parity conditions.
+\end{abstract}
+
+\section{The problem}
+
+A \emph{press} at a black vertex of a finite simple graph toggles the colors of its neighbors, complements the graph they induce, and leaves the pressed vertex white and isolated. A successful sequence uses only legal presses and ends with an edgeless all-white graph. Isolated white vertices can always be ignored. As recalled below, all successful sequences on a fixed graph have the same length.
+
+\begin{theorem}\label{thm}
+Let \(P\) and \(Q\) be successful pressing sequences of length \(m\) on the same bicolored graph. There is a chain of successful sequences from \(P\) to \(Q\) such that each consecutive pair has a common subsequence of length at least \(m-4\). The constant four is best possible.
+\end{theorem}
+
+This is Conjecture~6 of Bixby, Flint and Miklós~\cite{bfm}, who proved the stronger bound \(m-2\) on paths. Their formulation permits up to four deletions \emph{and} up to four insertions in a move. Only the two endpoints of the move have to be successful. We use the binary matrix description studied by Cooper and Davis~\cite{cd}. Section~\ref{sharp} gives the sharpness example and explains the distinction between the common-subsequence bound and a bound on the total number of individual edits.
+
+\paragraph{Proof strategy.}
+In a smallest counterexample, prescribing the first letter places an order
+in a single connected component of the graph of successful orders.
+If the matrix is singular, orders that omit a common vertex are also
+connected. We show that one can change an omitted vertex to bridge the
+two components. In the nonsingular case, reversing the order exchanges
+the roles of the first and last letters. A pair of endpoints in different
+components leaves a white component after one press and one deletion
+when the two labels are distinct. The proof minimizes this white component.
+When both endpoint choices force the same interior label, the remaining
+freedom is to move a block of presses into the same position in two
+orders. Section~\ref{cut} finds a position that works in both directions,
+with at most one additional letter displaced.
+
+\section{Elimination and first letters}
+
+All matrices are symmetric over \(\mathbb F_2\) unless stated otherwise. Encode a bicolored graph by its adjacency matrix \(M\) with a one on the diagonal at each black vertex. A component ignores diagonal entries. A component is \emph{marked} if it contains a black vertex, and \emph{white} otherwise. A matrix is \emph{playable} if it admits a successful sequence.
+
+Write \(M[A]\) for a principal submatrix, \(M-A\) for deletion, and \(M/A\) for the Schur complement of an invertible principal block. We use a single label for a singleton. A press at \(x\) is precisely \(M/x\), with the isolated white vertex discarded. Indeed, if
+\[
+ M=\begin{pmatrix}1&a^t\\ a&K+aa^t\end{pmatrix},
+ \qquad\text{then}\qquad M/x=K .
+\]
+For any component of \(K\) we call the corresponding entries of \(a\) its links to \(x\). If a component has no link to \(x\), it was already a component before the press. If it has such a link, it lies in the original component containing \(x\), since any vertex outside that original component has no link and all its edges are unchanged.
+
+\begin{lemma}\label{play}
+A matrix is playable if and only if each white component is an isolated zero row.
+\end{lemma}
+\begin{proof}
+Necessity is immediate. For sufficiency, work in a connected marked component and choose a black vertex \(x\) minimizing the total number of vertices in nontrivial white components after its press. Suppose \(U\) is such a component of \(M/x\). By connectedness of the original component, some \(y\in U\) was adjacent to \(x\). Then \(y\) was black. Compare pressing \(y\) first with pressing \(x\) first. On the labels outside \(U\cup\{x\}\) the resulting matrices agree, since \(x\) and \(y\) originally had the same links there. After pressing \(y\), the neighbors of \(x\) are precisely the neighbors of \(y\) in \((M/x)[U]\), and each is black. Thus \(x\) belongs to a marked component. Outside \(U\cup\{x\}\) no previously marked component loses its mark, and at most \(|U|-1\) labels of \(U\) remain. This contradicts minimality. The result follows by induction.
+\end{proof}
+
+Each press reduces rank by one. A successful sequence therefore has length \(\operatorname{rank}M\) and selects a nonsingular principal block with every leading principal minor in that order nonzero. Conversely these conditions suffice by elimination. A successful sequence on a principal restriction of the same rank is thus successful on the full matrix. For nonsingular \(M\), reversing a successful order gives a successful order of \(M^{-1}\) by the complementary minor identity. Also \(M\) and \(M^{-1}\) have the same components, as is seen by inverting block by block.
+
+Write \(\ell(L)\) for the column of diagonal entries of \(L\). For invertible \(L\),
+\begin{equation}\label{diag}
+ L\ell(L^{-1})=\ell(L).
+\end{equation}
+Indeed, take the diagonal of \(LL^{-1}L\), using \(z^t A z=\ell(A)^t z\) in \(\mathbb F_2\). A symmetric matrix with zero diagonal is called alternating. In particular the inverse of a nonsingular alternating matrix is alternating, and such a matrix has even size.
+
+\begin{lemma}\label{switch}
+Let \(M\) be nonsingular and playable, and let \(x\) be black. Each white component of \(M/x\) contains a possible first letter of \(M\). If \(s\) is the unique possible first letter, pressing any other black \(x\) leaves exactly one white component, which contains \(s\). In particular \(M_{xs}=1\).
+\end{lemma}
+\begin{proof}
+For such a component \(U\), put \(K=(M/x)[U]\) and \(a=M_{U,x}\). The vector \(a\) is nonzero, and \(K\) is nonsingular alternating. Then
+\begin{equation}\label{update}
+ (K+aa^t)^{-1}=K^{-1}+K^{-1}aa^t K^{-1},\qquad
+ a^t(K+aa^t)^{-1}a=0 .
+\end{equation}
+These follow from \(a^t K^{-1}a=0\). Every component of \(M[U]=K+aa^t\) meets \(\operatorname{supp}a\), since a component missing it would be a separate component of \(K\). Hence \(M[U]\) is playable. All its external links are multiples of \(a\), so pressing the whole block leaves the other entries unchanged by~\eqref{update}. Start with any such order on \(U\), do likewise on the other white components, press \(x\), and finish on the marked components of \(M/x\). The assertions for a unique first letter follow, since \(s\) must become white after pressing \(x\).
+\end{proof}
+
+We also use a \emph{replacement rule}. If an order omits a nonzero row \(j\), express that row in the basis of rows indexed by the order. Replace the last letter having a nonzero coefficient by \(j\). This still succeeds. Indeed, keeping discarded rows as zeros, a press acts on all rows by the same linear map \(z\mapsto z+z_x M_{x,*}\). The row relation persists, so the row of \(j\) and that of the letter being replaced coincide at the moment of replacement. Their colors agree and the two presses have identical effects.
+
+\section{Reduction to opposed endpoints}
+
+Call a move as in Theorem~\ref{thm} an edge of the graph of successful sequences. Suppose a counterexample has as few labels as possible. All orders starting with a given letter belong to a single component by induction on the residual matrix. For nonsingular \(M\), all orders ending with a given letter likewise belong to a single component by reversal. All orders omitting a given letter belong to a single component, by induction on the corresponding deletion of full rank. We call two such specifications \emph{opposed} if they occur in different components. A letter in different roles may have different component assignments.
+
+\subsection{Singular matrices}
+
+Suppose \(M\) is singular. Pick a first letter \(i\) opposed to an omitted letter \(j\), with \(i\ne j\). This is possible since each component of the order graph has at least two possible omissions by the replacement rule. A zero row could be omitted by all orders and is already excluded.
+
+Let \(K=(M/i)-j\). Deleting \(j\) retains full rank in \(M/i\) since \(M-j\) has full rank and contains the black pivot \(i\). Thus in \(M/i\), the row of \(j\) on the remaining labels is a linear combination of the rows of \(K\), with diagonal given by the quadratic form of that combination. The block \(K\) must contain nontrivial white components or \(i,j\) would be compatible.
+
+In fact \(K\) is nonsingular. Otherwise choose a connected singular component \(F\) and a nonzero kernel vector on it, with support \(R\). If \(F\) is a single zero row \(q\), then \(q\) is isolated in \(M/i\). In \(M-j\) it is either zero or a duplicate of \(i\), so it can be omitted in both branches, a contradiction. Otherwise \(|R|\ge2\). For every \(q\in R\), every component of \(F-q\) meets \(R\setminus\{q\}\), because a component missing that support has no edge to \(q\) by the kernel equation. At least two choices of \(q\in R\) leave \(F-q\) connected. Take leaves of a minimal tree in \(F\) spanning \(R\). Each leaf lies in \(R\), and its deletion keeps the remaining support connected.
+
+If \(F\) has a black vertex, deleting either of these labels retains a black vertex by the kernel equation dotted with the kernel vector. If \(F\) is white, it must be linked to \(i\) in \(M-j\), since otherwise it would be an unplayable component there. Choose one of the two labels \(q\) so this link persists. Any link to \(j\) in \(M/i\) also persists since the link vector is orthogonal to the kernel vector. Thus \((M/i)-q\) stays playable. So does \(M-j-q\). To see the latter directly, a component after pivoting \(i\) that has no link to \(i\) was already a separate component before pivoting, and every component with a link lies in the original marked component of \(i\) (a row with no link has unchanged edges). The deletion of \(q\) retained rank after pivoting \(i\), hence in both branches. This gives a common omission, as required for a contradiction.
+
+Now write \(K=L\oplus K_W\) with \(W\) the union of white components, \(L\) playable, and both blocks invertible. Write the links from \(j\) in \(M/i\) as \((v,b)\). Each white component is linked to \(j\), and also to \(i\) in \(M-j\). We have \(v\ne0\), since otherwise the component of \(j\) in \(M/i\) is white with diagonal at \(j\) equal to \(b^tK_W^{-1}b=0\). Take an order omitting \(j\) by pressing all of \(W\) as in Lemma~\ref{switch} applied to \(M-j\), then \(i\), then an order for \(L\). At the stage after \(W,i\) the residual matrix on \(L,j\) is just the corresponding restriction of \(M/i\), since eliminating \(K_W\) changes nothing there. Apply the replacement rule to insert \(j\) in the order for \(L\), omitting some \(q\) of \(L\). This is possible because \(v\ne 0\). Now \((M/i)-q\) is playable, since adjoining the white components to the playable reduced matrix only links them to the component of \(j\), which is marked (it has a successful order pressing \(j\)). Rank is retained, since the replacement already gives an order of full length omitting \(q\). This yields the same omission in the two branches.
+
+\subsection{Nonsingular matrices}
+
+From now on \(M\) is invertible. If no opposed first and last labels are distinct, the only endpoint pairs are \((i,j),(j,i)\). Indeed, fixing one order in each of two different components forces the endpoints of every order in the other component, and the two endpoints of any order are distinct.
+
+In this case there are no further black vertices. Indeed, for any other black \(x\), \(M-j\) has unique start \(i\) and \(M-i\) has unique start \(j\). By Lemma~\ref{switch}, after pressing \(x\), deleting \(j\) leaves a unique white component \(U\) containing \(i\), and deleting \(i\) leaves a unique white component containing \(j\). Both \(i,j\) are white after pressing \(x\). The component \(U\) must attach to \(j\) since otherwise deleting \(i\) leaves white vertices of \(U\) separate from \(j\) (\(|U|\) is even and positive). Hence after pressing \(x\) any white component would be exactly \(U\cup\{j\}\), impossible because its order is odd. This would make \(x\) a possible start. The same argument for the reversed orders gives the conclusion for \(M^{-1}\). Thus \(M(e_i+e_j)=e_i+e_j\) by~\eqref{diag}, where \(e_i\) denotes a unit column. Interchanging \(i,j\) preserves \(M\), connecting the two classes by moving just two letters.
+
+\section{A smallest white component}
+
+Choose distinct opposed endpoints, first \(i\) and last \(j\). Then \(K=(M/i)-j\) is invertible since \(M-j\) is invertible. It has a white component by opposition. Let \(R\) denote the labels other than \(i,j\). The Schur complement of \(K\) in \(M/i\) is the scalar one, so in the order \(i,R,j\) we have
+\[
+ M=\begin{pmatrix}
+ 1&a^t&t\\
+ a&K+aa^t&b+ta\\
+ t&b^t+ta^t&1+b^tK^{-1}b+t
+ \end{pmatrix}.
+\]
+Write \(H=K^{-1},\ c=Ha,\ d=Hb\). In the reverse block order \(j,R,i\), \(M^{-1}\) has the analogous form with \((H,d,c,t+a^td)\) replacing \((K,a,b,t)\). This follows by block inversion. We call this symmetry together with reversal \emph{duality}. Every white component of \(K\) meets both \(a\) and \(b\) since \(M-j\) and \(M/i\) are playable.
+
+There is just one white component. If there were two or more, first press one such component as in Lemma~\ref{switch}, then \(i\), then all marked components of \(K\), then \(j\), then the remaining white blocks, now playable by the rank-one update from \(j\). To verify this, eliminating a whole white block after \(i\) leaves the diagonal at \(j\) unchanged, and after \(j\) the remaining white blocks have the rank-one update in~\eqref{update}. They can be pressed a block at a time, each leaving the others unchanged.
+
+The resulting order starts as in an order ending \(j\), obtained by pressing all white blocks before \(i\). It ends as in an order starting \(i\), obtained by pressing the marked blocks, then \(j\), then the initially chosen white block followed by exactly the same remaining blocks. This contradicts opposition.
+
+Among all distinct opposed endpoints choose a pair minimizing the size of its white block \(W\). Denote the remaining block by \(L\), with label set \(D\), and set \(u=a_D,v=b_D\). Unless subscripted otherwise, in calculations inside \(W\) we restrict \(K,H,a,b,c,d\) to that block.
+
+Let \(P\) be the possible starts on \(K+aa^t\) in \(W\), and \(Q\) the possible starts on \(H+dd^t\) there. They are nonempty. Each \(p\in P\) can start an order ending \(j\), and each \(q\in Q\) can end an order starting \(i\). Thus \(p,q\) are opposed.
+
+\subsection{Distinct choices inside the white block}
+
+Suppose \(p\ne q\). Put \(k=Ke_p\) on \(W\), extended by zero on \(D\). Since \(a_p=1\), in \(M/p\) the submatrix on the remaining labels of \(R\) is
+\[
+ K+ak^t+ka^t+kk^t
+\]
+with \(p\) removed, using the full blocks here. The links from \(i\) to \(R-p\) are \(k\) and the link from \(i\) to \(j\) is \(b_p\). Adding the outer product of column \(p\) gives the other identities
+\begin{align}
+ (M/p)_{R-p,j}&=\big(b+b_pa+(b_p+t)k\big)_{R-p},\label{jcol}\\
+ (M/p)_{jj}&=1+v^tL^{-1}v+b_p,\label{jdiag}
+\end{align}
+where \(H[W]\) is alternating. These pivot formulas hold for every \(p\in W\) with \(a_p=1\).
+
+ In \((M/p)-q\), all of \(D\) is still in marked components. Thus the white component lies in \((W-\{p,q\})\cup\{i,j\}\). By minimality it equals this set. Its zero diagonal forces \(k\) to vanish outside \(q\). Since \(K\) is nonsingular this implies \(Ke_p=e_q\), and hence \(He_q=e_p\). Since \(d_q=1\) we have \(b_p=1\). The zero diagonal at \(j\) and the vanishing links from \(j\) to \(D\) now give, by~\eqref{jcol} and~\eqref{jdiag},
+\[
+ v^tL^{-1}v=0,\qquad v=u.
+\]
+
+Put \(Z=W-\{p,q\}\). We claim that \(a_Z=d_Z=0\). Every possible first vertex of \(K+aa^t\) other than \(q\) would by the same argument have column \(e_q\) in \(K\), hence must equal \(p\). If \(r\in Z\) has \(a_r=1\), its press on this block leaves a white component \(U\) containing a possible first vertex, thus \(p\) or \(q\). In the inverse \(H+cc^t\) with \(r\) deleted, that same component is white, because the inverse of a nonsingular alternating matrix is alternating. Thus \(c_U=0\), and \(U\) is a component of \(H-r\). But \(c_q=a_p=1\) and \(H_{pq}=1\), impossible. The dual proof gives \(d_Z=0\). We will not need to determine \(a_q\) or \(d_p\).
+
+Write \(g=K_{Z,q}\) and \(J=K[Z]\). Then \(J\) is invertible alternating by the leaf \(p\) in \(K\), and
+\[
+ K[W]=\begin{pmatrix}0&1&0\\1&0&g^t\\0&g&J\end{pmatrix},
+ \qquad
+ H[W]=\begin{pmatrix}0&1&g^tJ^{-1}\\1&0&0\\J^{-1}g&0&J^{-1}\end{pmatrix}.
+\]
+The order \(p,q\) on \(K+aa^t\) leaves \(J+gg^t\), irrespective of \(a_q\). The order \(q,p\) on \(H+dd^t\) leaves its inverse irrespective of \(d_p\). Write \(S\) for a successful order on the former, which is playable since every component of \(J\) meets \(g\). Take any successful order \(E\) of \(L\). There are orders
+\[
+ p\,E\,q\,S\,i\,j,\qquad i\,E\,j\,S\,p\,q .
+\]
+For the first, start with \(p,q,S,i,E,j\) and move \(E\) to just after \(p\). Indeed, after \(p\) the block on \(D\) is \(L\) and its only possible links are to \(q\), by the white-component equality above. The link vector there is \(u\), of zero quadratic form \(u^tL^{-1}u=0\), so the move is valid. The second follows by reversal on \(W\) since \((K+bb^t)^{-1}=H+dd^t\). The two orders share \(E,S\) and differ by moving only four letters, a contradiction.
+
+\subsection{A common interior label}
+
+We are left with \(P=Q=\{p\}\). We claim \(a=d=e_p\) on \(W\). Suppose \(r\ne p\) has \(a_r=1\). In \((K+aa^t)/r\) there is a unique white component \(U\) containing \(p\). Put \(k=Ke_r\). Then \(k_U=0\), and for \(Y=W-(U\cup\{r\})\) the block formula above gives
+\[
+ K_{U,Y}=a_Uk_Y^t.
+\]
+Consequently \(U\) stays a white component of \((M/r)-j\). It is the only one. Indeed, \(i\) attaches to every vertex of the nonempty support of \(k\), all of which are now black. The blocks on \(Y\) and \(D\) have only marked components. To compute the links from \(j\) to \(U\), note that \(b=Kd\) and \(k_U=0\), whence \(b_r=k_Y^td_Y\) and
+\[
+ b_U=K[U]d_U+K_{U,Y}d_Y=K[U]d_U+a_U b_r.
+\]
+Using~\eqref{jcol} at \(r\), the links to \(U\) from \(j\) in \(M/r\) are therefore
+\[
+ b_U+b_ra_U=K[U]d_U\ne0
+\]
+since \(K[U]\) is the invertible white component on \(U\) and \(d_p=1\). Moreover \(j\) is marked or attaches to a marked component outside \(U\). Indeed the link to \(i\) is \(b_r\). If this is zero then the links to \(D\) are \(v\) and the diagonal is \(1+v^tL^{-1}v\). Hence \(r\) is a possible start. It cannot be opposed to \(j\) by minimality. It is therefore opposed to the last letter \(p\). But in \((M/r)-p\) every component of \(D\) remains marked and \(i\) still attaches to a marked neighbor in \(k\) since \(k_p=0\). This leaves at most \(|W|-1\) vertices for the white component. This contradiction and the dual argument prove the claim.
+
+Set \(Z=W-p\), \(k=K_{Z,p}\), and let \(S\) be an order on \(K[Z]+kk^t\), which is playable as the residual after starting \(p\) in \(K+e_pe_p^t\). An order \(E\) for \(L\) gives the two orders
+\[
+ p\,S\,i\,E\,j,\qquad i\,E\,j\,S\,p .
+\]
+For the second, note that \(b_W=K[W]e_p\), so after \(i,E,j\) the block on \(Z\) is again \(K[Z]+kk^t\) and the last pivot at \(p\) is forced. We need to place \(S\) compatibly among the letters of \(E\).
+
+\section{A cut of the elimination order}\label{cut}
+
+Form the two matrices
+\[
+ T=\begin{pmatrix}1&u^t\\u&L+uu^t\end{pmatrix},\qquad
+ V=\begin{pmatrix}1+v^tL^{-1}v&v^t\\v&L\end{pmatrix}.
+\]
+Here the extra label of \(T\) is \(i\) and that of \(V\) is \(j\). The only start of \(T\) is \(i\). Indeed, any order of \(T\) starting elsewhere extends to an order ending \(p\) by appending \(j,S,p\). In \(M-p\), the vertices of \(Z\) see only \(j\) outside \(Z\), and elimination of \(T\) makes \(j\) black. The same start gives an order ending \(j\) by inserting \(p,S\) immediately before \(i\) and appending \(j\). Within \(M-j\), the two labels \(i,p\) have identical rows on \(i,p,D\) until \(i\) is reached. This holds initially, and equality persists under pivots in \(D\). The block on \(Z\) and its only external links, to \(p\), stay unchanged. Just before \(i\) is pressed both \(i\) and \(p\) are black. At this stage the block on \(W\) is \(K[W]+e_pe_p^t\) with all external links multiples of \(e_p\). Thus \(p,S\) is legal and leaves the remaining \(T\) unchanged by~\eqref{update}. This would connect the two classes. Dually \(V^{-1}\) has unique start \(j\).
+
+\subsection{The two parity conditions}
+
+We identify each subword of an order with its set of labels when taking matrix restrictions. For a prefix \(A\) of an order \(E\) on \(L\), define
+\[
+ e(A)=u_A^tL[A]^{-1}u_A.
+\]
+For a suffix \(C\) define
+\[
+ f(C)=(L^{-1}v)_C^t\,\big((L^{-1})[C]\big)^{-1}(L^{-1}v)_C.
+\]
+These are the same definitions under reversal and the exchange \((L,u,v)\mapsto (L^{-1},L^{-1}v,L^{-1}u)\). The empty prefix or suffix has value zero.
+
+\paragraph{Claim.} There is an order \(E=A\,B'\,C\) with \(|B'|\le1\) and \(e(A)=f(C)=0\).
+
+To see why this suffices, start with \(p\). Pressing \(A\) is possible since its matrix is \(L[A]\). It does not change the matrix on \(Z\), since its links there are \(u_A k^t\) and \(e(A)=0\). Then \(S,i\) are legal (the links from \(i\) to \(A\) after \(p\) are zero), and the rest follows by order independence of the Schur complement. Dually the same works for the suffix in the other order. Indeed, the reversal of \(S\) works in the dual argument. The inverse of \(K[Z]+kk^t\) is the restriction of \((K[W]+e_pe_p^t)^{-1}\) to \(Z\), exactly the block left by the corresponding pivot at \(p\) in the dual by~\eqref{update}. We obtain
+\[
+ p\,A\,S\,i\,B'\,C\,j,\qquad i\,A\,B'\,j\,S\,C\,p ,
+\]
+with common subsequence \(A,S,C\).
+
+We prove the claim under the standing assumption of opposed endpoints. Within the cut argument, write
+\[
+ H=L^{-1},\quad l=\ell(L),\quad h=\ell(H),\quad
+ w=Hu,\quad d=Hv,\quad X=\operatorname{supp}(u+l),\quad Y=\operatorname{supp}(d+h).
+\]
+These symbols now refer only to \(D\). If \(X\) is empty then \(u=l\), so \(e(A)=|A|\pmod 2\) for every prefix (diagonalize by the given sequence, noting that the diagonal column transforms by the same row operations under congruence). Taking the largest even prefix works. Likewise for \(Y\) by duality. Assume both nonempty. We can also assume \(u^tHu=v^tHv=1\), since otherwise the cut with \(A=D\) or \(C=D\) works.
+
+\subsection{Structure at a forced initial move}
+
+For each \(x\in X\), this label is black in \(T\), so \(u_x=1,l_x=0\) by the unique start rule. Pressing \(x\) in \(T\) leaves a unique white component \(U\) containing \(i\). Partition \(D=B\cup F\) where \(B=(U-i)\cup\{x\}\). Put \(N=L[B]\), \(R=L[F]\), \(r=Ne_x\). Then
+\[
+ L_{B,F}=r u_F^t,\qquad R\text{ is playable},\qquad
+ \ell(N^{-1})=e_x.
+\]
+Indeed, the links from \(i\) after \(x\) are \(L_{x,D-x}\), so \(L_{x,F}=0\), and zero links from \(U-i\) to \(F\) give the rectangular block displayed. The residual on \(F\) is \(R\). The block of \(T\) on \(i,B\) is invertible by eliminating \(x\) and then the alternating block \(U\). Eliminating \(i\) instead proves \(N\) invertible. Its inverse is the \(B\)-block in the inverse of that restriction of \(T\), whose diagonal can only be nonzero at \(x\) by eliminating \(x\) first. It is nonzero because the original has a black vertex. Thus \(N\) is playable as well. Indeed, \(r=\ell(N)\) by the diagonal identity. Any component of \(N\) not containing \(x\) would have zero diagonal and no links to \(F\) since its coordinates of \(r\) are zero. It would therefore be a white component of \(L\), impossible. Hence \(N\) is connected and nonalternating.
+
+Block inversion, using \(r^tN^{-1}r=0\), gives
+\[
+ H_{F,F}=R^{-1},\quad H_{B,F}=e_x u_F^t R^{-1},\quad
+ H_{B,B}=N^{-1}+e_xe_x^t(u_F^tR^{-1}u_F).
+\]
+In particular \(w_F=R^{-1}u_F+R^{-1}u_Fu_x=0\). Write \(B_x\) for the block \(B\) arising from \(x\), and \(B_y^{\rm dual}\) for its counterpart on the dual side. The dual statement for \(y\in Y\) shows \(v\) vanishes outside the corresponding dual \(B_y^{\rm dual}\). Moreover every label of \(B_y^{\rm dual}-y\) is white in \(L\), and has no links in \(L\) outside \(B_y^{\rm dual}\), by the dual inverse formula.
+
+The sets \(B_x\) for \(x\in X\) are nested, strictly ordered by inclusion. Indeed, in \(T^{-1}-x\) the component of \(i\) is exactly \(U\), with no black vertices. In \(T^{-1}\), each \(x\) separates \(i\) from all black vertices except possibly itself. Every path from \(i\) to a fixed black vertex passes through all of \(X\) (the matrix is connected since otherwise another component supplies a first move). Their order on such a simple path gives the nesting. For two successive separators the earlier component is contained in the later one and the earlier separator lies in the later component. Thus the smallest \(B_x\) contains no other member of \(X\) and the largest contains them all.
+
+\subsection{When both sets meet the opposite support}
+
+Suppose \(v_x=1\) at some \(x\in X\) and \(w_y=1\) at some \(y\in Y\). Choose such an \(x\) with \(B_x\) smallest. In fact \(x\ne y\). Otherwise \(w_x=1\) forces \(x\) to be in every \(B_{x'}\), so \(B_x\) is smallest among \emph{all} of them. Then \(u_B=\ell(N)+e_x\). The two terms involving \(u_F^tR^{-1}u_F\) cancel in \(w_x\), since \(u_x=1\). Thus
+\[
+ w_x=(N^{-1}u_B)_x
+ =\ell(N^{-1})_x+(N^{-1})_{xx}=0,
+\]
+a contradiction.
+
+In \(M/x\), the vertex \(j\) becomes black by \(v_x=1\). Indeed, the new diagonal is
+\(1+v^tHv+t+(v_x+t)=1\).
+Its links to \(i\) and \(p\) are both \(t+(v_x+t)=1\), and its links to \(Z\) are \(k\). Thus \((M/x)-p\) is playable. In detail, \(U\) attaches via \(i\), \(R\) is playable, and each component of \(K[Z]\) meets \(k\). Dually \(y\) can end an order starting at \(p\). The initial letter \(x\) thus belongs to the component of the last letter \(p\), and the final letter \(y\) to the component of the first letter \(p\). Hence \(x,y\) are opposed.
+
+In \((M/x)-y\), any white component avoids \(i,p,j,Z\). Since \(w_y=1\) implies \(y\in B_x\), the whole block on \(F\) remains playable. A white component \(G\) must therefore be contained in \(B_x-\{x,y\}\). Its vertices have zero links to \(i\), so \(L_{G,x}=0\). Their zero diagonal gives \(l_G=0\), and their zero links to \(j\) give \(v_G=u_G\). By nesting and the choice of \(x\), there is no label in \(B_x-x\) with \(u_r=v_r=1\) and \(l_r=0\). Thus \(u_G=0\), and all links from \(G\) in \(M/x\) to other labels of \(D\) are the original links in \(L\). In particular the only possible connection out of \(G\) in \(L\) is to \(y\).
+
+But \(M_{x,G}=0\) as well, so \(G\) would already be an isolated white component of \(M-y\), impossible because \(y\) is an admissible last letter. This settles this case.
+
+\subsection{Finishing the cut}
+
+By duality it remains to treat \(v_X=0\). Choose \(x\) with largest \(B_x\), so \(u_F=\ell(R)\). Take any successful order on \(R\). Each prefix of it has \(e\) equal to its parity.
+
+If \(|F|\) is even we can press this order on \(L\) and then an order on \(N\), since eliminating \(F\) leaves \(N\) unchanged. The cut between these orders works. Indeed, \(H[B]=N^{-1}\) and \(d_B=N^{-1}v_B+\lambda e_x\), giving
+\[
+ f(B)=d_B^tN d_B=v_B^tN^{-1}v_B+\lambda^2N_{xx}=v_x=0.
+\]
+
+Suppose \(|F|\) is odd. Let \(z\) be the last letter of the chosen order on \(R\). We may press all of \(F-z\) followed by \(B\) in a successful order on \(N\), and finally \(z\), since the eliminated even prefix leaves \(N\) unchanged. If the cut fails for this order, then for every prefix contained in \(F-z\) the complementary suffix has \(f=1\). Indeed, if it had \(f=0\), use the prefix itself when even or move its last letter to the one-letter gap when odd.
+
+For any successful order of \(L\), the value of \(f\) on the complementary suffix changes across a pivot exactly when that label has a nonzero residual link to \(j\) in \(V\). This follows by Schur complementation. If \(A\) is eliminated, the remaining matrix on \(C\) is \(H[C]^{-1}\) and the residual links are \(H[C]^{-1}d_C\). Indeed \(Ld=v\) gives
+\[
+ v_C+L_{C,A}L[A]^{-1}v_A
+ =\big(L[C]+L_{C,A}L[A]^{-1}L_{A,C}\big)d_C
+ =H[C]^{-1}d_C.
+\]
+The diagonal at \(j\) at that stage is \(1+f(C)\), since eliminating \(C\) leaves the diagonal one and changes it by \(d_C^tH[C]^{-1}d_C\). A single press toggles this diagonal precisely for a nonzero residual link. Thus no pivot in the prefix changes any remaining link to \(j\), because all the pivots have zero residual link to \(j\). In particular the original links satisfy \(v_{F-z}=0\). Also \(f(D)=v^tHv=1\), and the block inverse formula, \(v_x=0\), and \(\ell(N^{-1})=e_x\) imply \(v_F^tR^{-1}v_F=1\). Hence \(v_F=e_z\).
+
+We show \(v_B=0\). For any \(y\in Y\), the support of \(v\) lies in the dual block \(B_y^{\rm dual}\). All its vertices except \(y\) are white in \(L\) and have no links outside \(B_y^{\rm dual}\). Suppose a vertex of \(B\) is in that support. If \(y\in F\), the connected marked block \(N\) cannot meet \(B_y^{\rm dual}-y\), since this would place an entire marked component there. Hence \(y\in B\). But then the component of \(R\) containing \(z\) would be entirely in \(B_y^{\rm dual}-y\), also impossible since \(R\) is playable. This proves the assertion.
+
+It follows that \(d_x=(u_F^tR^{-1})_z=\ell(R^{-1})_z=1\) by~\eqref{diag} and the fact that \(z\) can be last on \(R\), whereas \(h_x=1+|F|=0\) in the field. Thus \(x\in Y\). This is impossible. The dual structural statement would give a nonempty all-white region \(B_x^{\rm dual}-x\) with no links to the rest of \(L-x\). Yet \(L-x\) is playable with no white components. Indeed, \(R\) is playable and \(N-x\) is playable since \(N\) is playable and its only possible last letter is \(x\), by \(\ell(N^{-1})=e_x\). Both are invertible. This last contradiction completes the cut argument and the induction. \hfill\(\square\)
+
+\clearpage\section{Sharpness}\label{sharp}
+
+Take the cycle \(1,2,3,6,5,1\), add the leaf \(4\) at \(3\), and color only \(1,5\) black. The symmetry \((1\,5)(2\,6)\) exchanges the two legal opening moves. Suppose the first press is \(1\). Figure~\ref{fig:sharp} shows the initial coloring. The table exhausts the branch starting at \(1\). We write \(xy\) for an edge and omit isolated white vertices.
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,inner sep=0pt,minimum size=19pt,draw=black,line width=0.8pt,font=\small\bfseries},edge/.style={draw=black!80,line width=.85pt}]
+ \node[vertex,fill=black,text=white] (n1) at (0,0.77) {1};
+ \node[vertex,fill=black,text=white] (n5) at (0,-0.77) {5};
+ \node[vertex] (n2) at (1.62,1.13) {2};
+ \node[vertex] (n6) at (1.62,-1.13) {6};
+ \node[vertex] (n3) at (2.85,0) {3};
+ \node[vertex] (n4) at (4.3,0) {4};
+ \draw[edge] (n1)--(n2)--(n3)--(n6)--(n5)--(n1);
+ \draw[edge] (n3)--(n4);
+ \foreach \u/\s/\t in {0/{1\,2}/{5\,6},1/{3\,4}/{3\,4},2/{5\,6}/{1\,2}}{
+  \node[draw=ink!45,fill=ink!4,rounded corners=2pt,minimum width=1.22cm,minimum height=.58cm] (a\u) at (6.6+1.45*\u,.96) {$\s$};
+  \node[draw=ink!45,fill=ink!4,rounded corners=2pt,minimum width=1.22cm,minimum height=.58cm] (b\u) at (6.6+1.45*\u,-.96) {$\t$};
+ }
+ \draw[ink,thick] (a0.south)--(b2.north) (a2.south)--(b0.north) (a1.south)--(b1.north);
+\end{tikzpicture}
+\par\smallskip
+\refstepcounter{figure}\label{fig:sharp}
+{\small Figure~\thefigure. The only two successful orders reverse the three blocks.}
+\par\bigskip
+\begin{tabular}{lll}
+\toprule
+Presses so far & Black vertices & Remaining edges\\
+\midrule
+\(1\) & \(2\)& \(23,25,34,36,56\)\\
+\(1\,2\)& \(3,5\)& \(34,35,36,56\)\\
+\(1\,2\,5\)& \(6\)& \(34\)\\
+\(1\,2\,5\,6\)& none & \(34\)\\
+\(1\,2\,3\)& \(4,6\)& \(45,46\)\\
+\(1\,2\,3\,6\)& none & \(45\)\\
+\(1\,2\,3\,4\)& \(5\)& \(56\)\\
+\(1\,2\,3\,4\,5\)& \(6\)& none\\
+\(1\,2\,3\,4\,5\,6\)& none & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both premature dead ends leave an edge. Thus the only successful sequences are
+\[
+ (1,2,3,4,5,6)\qquad\text{and}\qquad (5,6,3,4,1,2).
+\]
+They use the same three two-letter blocks in opposite block order. Every common subsequence lies in one block, so the maximum length is two. This proves sharpness.
+
+If one counts single-letter insertions and deletions separately, the distance between equal-length words is twice the deficit of their longest common subsequence. Indeed, the surviving letters form a common subsequence, and keeping a longest one attains the bound. Thus this example requires eight individual edits. In particular the stronger reading of the wording in \cite[Conjecture~1]{cd} as four individual edits in total would be false.
+
+\section{A sampling consequence}
+
+One motivation in \cite{bfm,cd} is the use of local moves to sample
+successful sequences. For completeness, suppose at least one such
+sequence exists. There is an explicit reversible chain with the uniform
+law on these sequences as its unique stationary distribution.
+
+At each step choose \(a\) uniformly from \(0,\ldots,\min(4,m)\).
+Delete a uniformly chosen set of \(a\) positions. Choose a new set
+of \(a\) positions uniformly and independently, and fill them with
+a uniformly chosen ordered tuple of distinct vertices absent from
+the retained subsequence. Place the retained letters in order in
+the remaining positions. Stay put if the resulting sequence fails.
+
+Indeed, each particular choice leading from one successful word to
+another has a reverse choice with the same probability. Exchange
+the two position sets and use the originally deleted letters as the
+new tuple. The number of available letters is constant for a fixed
+\(a\). This proves detailed balance for the uniform law. Theorem~\ref{thm}
+gives irreducibility and the choice \(a=0\) gives a self-loop.
+The finite chain therefore converges to the uniform law. No bound
+on the mixing time follows from connectivity alone.
+
+\paragraph{Finite verification.}
+An independent check of the small instances can avoid enumerating all
+colorings of all labelled graphs. Relabel a successful order as \(1,\ldots,m\).
+At the \(i\)th press, record the row at \(i\) just before the press, keeping
+zero rows for previously pressed vertices. Stacking those rows gives a unit
+upper trapezoidal matrix \(U\), and summing the successive rank-one updates
+gives \(M=U^tU\). Conversely every such \(U\) produces a playable matrix,
+since the first \(m\) labels in order remove its rows one at a time.
+
+For six vertices the total number of such presentations, with repetitions, is
+\[
+  \sum_{m=0}^{6} 2^{\,6m-m(m+1)/2}=86{,}561.
+\]
+The accompanying script \texttt{verify\_six.py} exhausts these presentations
+and checks connectivity using common subsequences of length
+\(\max(0,m-4)\). The proof of Theorem~\ref{thm} uses no computation.
+
+\begin{thebibliography}{9}
+\bibitem{bfm}
+E. Bixby, T. Flint and I. Miklós,
+\href{https://doi.org/10.2140/involve.2016.9.41}{Proving the pressing game conjecture on linear graphs},
+\emph{Involve} \textbf{9} (2016), 41--56.
+\href{https://msp.org/involve/2016/9-1/involve-v9-n1-p03-s.pdf\#page=8}{Conjecture~6, p.~47}.
+
+\bibitem{cd}
+J. Cooper and J. Davis,
+\href{https://doi.org/10.1016/j.laa.2015.11.001}{Successful pressing sequences for a bicolored graph and binary matrices},
+\emph{Linear Algebra Appl.} \textbf{490} (2016), 162--173.
+\href{https://arxiv.org/abs/1502.07450}{arXiv:1502.07450}.
+\end{thebibliography}
+\end{document}

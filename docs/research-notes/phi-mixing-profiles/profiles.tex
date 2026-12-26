@@ -1,0 +1,526 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.82in,centering,headheight=14pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163C55}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Exact dependence profiles for stationary sequences},pdfauthor={Wentao Li and ChatGPT (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CT}{\operatorname{CT}}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\scshape Exact dependence profiles for stationary sequences}
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\past}{\mathcal P}
+\newcommand{\future}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\tv}{\mathrm{TV}}
+\raggedbottom
+\begin{center}
+{\LARGE\bfseries Exact profiles of the $\phi$-mixing coefficients\\[4pt] of stationary sequences\par}
+\vspace{11pt}
+{\large Wentao Li \quad and \quad ChatGPT (OpenAI)\par}
+\vspace{6pt}
+{\small December 26, 2026}
+\end{center}
+\begin{abstract}
+We characterize the sequences of forward $\phi$-coefficients of strictly
+stationary processes. A nonincreasing sequence in $[0,1]$ occurs if and only
+if its limit is zero or at least $1/2$. Every allowable sequence has a
+countable-state realization. In particular, every nonincreasing null sequence
+occurs exactly, with no error at any lag. A finite-window construction
+produces a plateau of any height and length. Its response at the end of the
+window is biased by a local maximum at the beginning. A choice of the
+bias depending on the height of that maximum controls the entire conditional
+future law, even when the past also affects the next local maximum.
+\end{abstract}
+
+\section{The realization problem}
+Let $X=(X_i)_{i\in\Z}$ be strictly stationary, with real-valued observations.
+Write $\past=\sigma(X_i:i\le0)$ and $\future_n=\sigma(X_i:i\ge n)$. We use
+the directed coefficient
+\begin{equation}\label{def}
+ \phi_X(n)=\sup_{E\in\past,\ \PP(E)>0}\ \sup_{B\in\future_n}
+       |\PP(B\mid E)-\PP(B)|,\qquad n\ge1 .
+\end{equation}
+Stationarity lets us put the cut at zero. The restriction to real-valued
+observations permits arbitrary countable alphabets by an injective coding.
+
+\begin{theorem}\label{main}
+Let $1\ge b_1\ge b_2\ge\cdots\ge0$, with limit $L$.
+There is a strictly stationary sequence $X$ with $\phi_X(n)=b_n$ at every lag
+if and only if
+\[
+                  L\in\{0\}\cup[1/2,1].
+\]
+One can take $X$ to be countable-valued. If $L=0$, it can be obtained as
+a factor of an i.i.d. process. If $b_{K+1}=0$ for some $K\ge1$, windows
+of length $2K$ suffice.
+\end{theorem}
+
+Bradley asks for realization of an arbitrary nonincreasing sequence in
+\cite[Question~7, p.~125]{survey}. The distinction between arbitrary profiles
+and rates of mixing matters here. As recorded one page earlier in the same
+survey \cite[p.~124, consequence (1)(a) after Corollary~4.3]{survey}, a strictly
+stationary sequence with $\phi_X(n)<1/2$ at one lag is $\phi$-mixing, meaning
+$\phi_X(n)\to0$. This proves necessity and already excludes, for example,
+$b_n\equiv 1/4$. The issue addressed here is sufficiency throughout the
+remaining range, including every rate tending to zero.
+
+Kesten and O'Brien \cite[Theorem~2]{KO} and Bradley
+\cite[Theorem~2]{B80} gave constructions with a tolerance in the prescribed
+coefficients, as discussed in \cite[Section~4.2]{survey}. Immediately after
+Question~7, Bradley singles out the case $1>\phi_X(1)=\phi_X(2)>0=\phi_X(3)$.
+Zixuan He \cite{He} gives a four-symbol solution of this two-lag problem at
+each height. We allow countably many symbols and prescribe the whole
+infinite sequence at once. Section~\ref{erg} identifies exactly
+which profiles admit ergodic realizations. Section~\ref{finite} gives a separate six-symbol construction for a single plateau of any length.
+
+\subsection*{Why a plateau is enough}
+A dependence of size $c$ carried from time $i$ to $i+k$ can be detected
+at every lag up to $k$. Simply repeating such a transmission at every time
+can put several independent signals across a single cut. We allow only a
+strict local maximum of priority to transmit. This leaves one further
+difficulty. Observing the past can change the chance that a priority
+\emph{in the future} is a local maximum. We arrange that the two changes of
+law cost at most $c$ in total variation \emph{together}.
+
+For stacking independent plateaux we need sharp lower bounds along with
+the usual product upper bound. We will produce events on which a future
+outcome of probability $1-c$ becomes almost certain. Intersecting these
+events multiplies the probabilities $1-c$ and makes the product bound sharp.
+
+\section{A single finite plateau}
+
+\begin{proposition}\label{plateau}
+For $k\ge1$ and $0\le c\le1$ there is a countable-valued stationary
+process $X$ given by a function of the $2k$ most recent i.i.d. inputs,
+including the current one, with
+\[
+             \phi_X(n)=c\,\mathbf 1_{\{n\le k\}}.
+\]
+For each $1\le n\le k$ there are $E_m\in\past$ of positive probability
+and $B_m\in\future_n$ such that
+\begin{equation}\label{wit}
+              \PP(B_m)\longrightarrow 1-c,\qquad
+              \PP(B_m\mid E_m)\longrightarrow 1.
+\end{equation}
+When $0<c<1$ one symbol has probability at least $1-c-2^{1-k}$.
+\end{proposition}
+
+For $c=0$ take a constant process, with both events certain.
+For $c=1$ use $X_i=(D_i,D_{i-k})$ for independent identically distributed
+positive integers with $\PP(D_i=m)=2^{-m}$. Both sides of the cut see
+$D_0$ when $n\le k$, so use $\{D_0=m\}$ on both sides. For $n>k$ the
+input sets are disjoint. In the rest of the proof fix $0<c<1$.
+
+\subsection{The response laws}
+Let $F$ be the probability law on $\{0,1\}$ with $F(1)=1-c$.
+Set
+\begin{equation}\label{laws}
+ r=\min\{2^{-k},c,1-c\},\qquad
+ H_1=\delta_1,\qquad H_0=\frac{F-rH_1}{1-r}.
+\end{equation}
+The inequality $r\le1-c$ makes $H_0$ a probability measure. Directly,
+\begin{equation}\label{bounds}
+  (1-r)H_0+rH_1=F,\qquad (1-c)H_d\le F\quad(d=0,1).
+\end{equation}
+For $H_0$ the bound follows from $r\le c$. Inequalities between measures
+are understood on every measurable set. The first identity hides a
+transmission when its key $d$ is unobserved. The two inequalities limit
+how much it can concentrate the response when its key is known.
+
+Independently at each integer $i$, draw a priority $A_i$, a key $D_i$
+and a uniform random variable $T_i$ on $[0,1)$, all independent, with
+\[
+ \PP(A_i\ge a)=2^{-ka}\quad(a=0,1,\ldots),\qquad \PP(D_i=1)=r,
+\]
+where $A_i$ is a nonnegative integer and $D_i$ is binary. Say that $i$ wins
+if $A_i>A_j$ for every $j$ with $0<|i-j|<k$. Ties fail the strict test.
+Write $s(a)=\PP(A_i<a)$ and set
+\begin{equation}\label{weight}
+    w(a)=\frac{c}{1-(1-c)s(a)^{k-1}}.
+\end{equation}
+Use the convention $s^0=1$, including at zero. Thus $0<w(a)\le1$
+and $w(a)\to1$ as $a\to\infty$.
+
+Conditional on all priorities and keys, generate a binary reply $Y_i$ using
+$T_i$ alone, with law
+\begin{equation}\label{reply}
+ \begin{cases}
+        (1-w(A_i))F+w(A_i)H_{D_i}, & i\text{ wins},\\
+        F, & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Specifically, take $Y_i=1$ if $T_i$ is below the indicated mass at $1$.
+The observations are
+\begin{equation}\label{obs}
+                       X_i=(A_i,D_i,Y_{i-k}).
+\end{equation}
+This rule commutes with shifts and uses only inputs in $[i-2k+1,i]$.
+Every $Y_i$ has law $F$ even given the entire priority sequence by
+\eqref{bounds}. Consequently the symbol $(0,0,1)$ has the claimed
+probability by a union bound.
+
+\subsection{Two changes of law at a cut}
+For probability measures $P,Q$, let $\|P-Q\|_{\tv}=\sup_B|P(B)-Q(B)|$.
+If both dominate a measure of mass $1-c$, then their distance is at most
+$c$, by subtracting that measure. We use the following simple instance.
+If $\mu,F_*$ are probabilities on one space and $\nu,\nu'$ on another, with
+\begin{equation}\label{two}
+      (1-c)\mu\le F_*,\qquad (1-c)\nu\le\nu',
+\end{equation}
+then $F_*\otimes\nu$ and $\mu\otimes\nu'$ both dominate
+$(1-c)\mu\otimes\nu$. The same comparison holds after tensoring
+both probabilities with any identical extra factor.
+
+For the past, we condition on the enlarged field
+\begin{equation}\label{past}
+   \calG=\sigma(A_i,D_i:i\le0)\vee\sigma(T_i:i\le-k).
+\end{equation}
+Indeed $\past\subseteq\calG$ by \eqref{obs}. The randomizers with
+$-k<i\le0$ remain fresh. This is essential because their replies are
+still to be observed.
+
+Fix $n\ge1$. Compare the conditional future law given $\calG$ with
+its unconditional law. In both laws first fix the visible inputs
+$(A_i,D_i)_{i\ge n}$, which have the same distribution independent of
+$\calG$. On the conditional side also fix the gap priorities
+$A_1,\ldots,A_{n-1}$. Call the resulting two laws of the visible replies
+the conditional and reference laws, respectively. All conditionings use
+regular conditional probabilities on standard Borel spaces. We will prove
+a uniform bound for these laws, then average over the gap and the visible
+inputs.
+
+\paragraph{Starts before the future.}
+The replies visible in the future have start indices $i\ge n-k$.
+For $n-k\le i<n$ the reference law averages out the unobserved keys.
+By \eqref{bounds} the resulting block has law $F_*=F^{\otimes k}$,
+independently of all other visible replies. Indeed this holds even
+given all priorities since each key is used in just one reply.
+
+On the conditional side the same averaging works for $0<i<n$ in
+this block. Among $n-k\le i\le0$ at most one index can win, since
+any two such indices are at distance less than $k$. All reply
+randomizers in the block are fresh by \eqref{past}. Its law $\mu$
+is therefore a product of $F$'s except possibly for one mixture
+in \eqref{reply}. By \eqref{bounds}, $(1-c)\mu\le F_*$. The block
+is independent of the other visible replies under the fixed conditioning.
+
+\paragraph{Starts in the future.}
+For $i\ge n+k-1$ all comparisons are known from the visible priorities.
+For $n\le i\le n+k-2$ a win is possible only if $i$ beats every
+visible neighbor at distance less than $k$. At most one index $j$ passes
+these comparisons, since each pair in that interval compares directly.
+All the other replies with starts $i\ge n$ thus have the same product
+law in both comparisons, independently of the potentially exceptional
+reply. If no $j$ exists, the second factor in \eqref{two} can be a
+one-point space.
+
+Otherwise put $a=A_j$, $w=w(a)$ and $H=H_{D_j}$. The unseen neighbors
+of $j$ number $n+k-1-j$. Under the reference law they are independent,
+each strictly below $a$ with probability $s(a)$. Thus the reference
+win probability and reply law are
+\begin{equation}\label{q}
+ q=s(a)^{n+k-1-j}\ge s(a)^{k-1},\qquad
+ \nu=(1-wq)F+wqH.
+\end{equation}
+On the conditional side every priority is fixed. In case of a loss
+$\nu'=F\ge(1-c)\nu$ by \eqref{bounds}. In case of a win,
+\begin{align*}
+ \nu'-(1-c)\nu
+ &=\big[c-w\{1-(1-c)q\}\big]F
+    +w\{1-(1-c)q\}H\ \ge\ 0 .
+\end{align*}
+The first coefficient is nonnegative because
+$w\{1-(1-c)s(a)^{k-1}\}=c$ and \eqref{q} holds.
+This explains the choice of weight in \eqref{weight}.
+
+Both inequalities in \eqref{two} now apply. Hence the entire laws of
+the replies differ by at most $c$ in total variation. Averaging the
+comparison proves the same bound for the future given $\calG$ against
+the unconditional future. Further averaging on any positive-probability
+$E\in\past$ gives $\phi_X(n)\le c$.
+
+When $n>k$, the first block has only positive start indices and hence
+law $F_*$ on both sides. All priority comparisons for $i\ge n$ then
+involve only positive indices. After integrating the gap priorities,
+the future law is independent of $\calG$, and $\phi_X(n)=0$.
+
+\subsection{Attaining the bound}
+For $1\le n\le k$, take
+\[
+ E_m=\{A_0=m,\ D_0=1,\ A_i<m\text{ for }-k<i<0\},\qquad
+ B_m=\{Y_0=1\}.
+\]
+For $m\ge1$ the past event has positive probability. The reply is
+observed at time $k$, so the future event is available at every such lag.
+It has probability $1-c$. On $E_m$ the win probability is $s(m)^{k-1}$,
+and consequently
+\[
+  \PP(B_m\mid E_m)=1-c+c\,s(m)^{k-1}w(m)\longrightarrow1.
+\]
+This proves \eqref{wit} and completes the proof of
+Proposition~\ref{plateau}.\hfill$\square$
+
+\section{Independent products and exact realization}
+We recall the product inequality \cite[Theorem~5.2(d)]{survey} and
+derive an equality criterion for our construction. For independent stationary processes
+$X^{(j)}$, let $X$ record all the coordinates. Fix $n$ and put
+$d_j=\phi_{X^{(j)}}(n)$. Then
+\begin{equation}\label{prod}
+                   \phi_X(n)\le 1-\prod_j(1-d_j).
+\end{equation}
+Indeed the conditional law of each future given its own past is almost
+surely within $d_j$ of its marginal law in total variation. To see this,
+first use \eqref{def} on a fixed future event, taking as the past event
+the set where the conditional probability deviates in a specified direction
+by more than $d_j$. A countable generating algebra and the monotone class
+theorem give the simultaneous bound. Conditional on all pasts the future
+laws factor by independence, as one checks first on rectangles.
+For any finite list of coordinates take the product of the common parts
+of the two laws in each coordinate. The common part of two probabilities
+is the measure with density the smaller of their two densities relative to
+their sum. Its mass is one minus their total variation distance. The
+finite product therefore gives the claimed bound on all events using
+finitely many coordinates. The uniform bound with the full product
+extends to the whole future by monotone class and averaging.
+
+Suppose conversely each coordinate has witnesses as in \eqref{wit} at
+this lag, with $d_j$ in place of $c$. Intersect the past events for any
+finite set $J$ of coordinates and do the same for the future events.
+The past intersection has positive probability. Independence and passage
+to the limit in the witness sequences give
+\[
+              \phi_X(n)\ge 1-\prod_{j\in J}(1-d_j).
+\]
+Increasing $J$ proves equality in \eqref{prod}. This argument never
+conditions on an infinite intersection of rare events.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Necessity was noted in Section~1. If $L=1$, all coefficients are one.
+Repeat a single random positive integer of law $\PP(D=m)=2^{-m}$ at
+every time and use singleton events with $m\to\infty$.
+
+Suppose $L<1$ is admissible. Take one constant-in-time coordinate
+with two masses $1-L,L$ if $L\ge1/2$, or a deterministic coordinate
+if $L=0$. Its coefficient is $L$ at every lag. Indeed a point mass
+conditioned on either atom differs from the unconditional distribution
+in total variation by one minus the atom's mass. The smaller atom, or
+the certain event when $L=0$, provides the requisite witness.
+
+Independently of this coordinate and one another, take the processes
+of Proposition~\ref{plateau} with endpoint $k$ and heights
+\begin{equation}\label{heights}
+ c_k=\begin{cases}
+ (b_k-b_{k+1})/(1-b_{k+1})& b_{k+1}<1,\\
+ 0 & b_{k+1}=1 .
+ \end{cases}
+\end{equation}
+These lie in $[0,1]$ and solve $1-b_k=(1-c_k)(1-b_{k+1})$ even on
+an initial string of ones. For $k<n$ the witnesses at lag $n$ may
+both be the certain event. The equality case of \eqref{prod} gives
+\[
+  1-\phi_X(n)=(1-L)\prod_{k\ge n}(1-c_k)=1-b_n ,
+\]
+where the last equality follows by iterating the recurrence through
+$K$ and letting $K\to\infty$.
+
+Finally $\sum_k c_k<\infty$ since the denominators in
+\eqref{heights} are eventually bounded away from zero and the
+numerators telescope. By Proposition~\ref{plateau} the probabilities
+of deviations from one designated symbol per layer are summable.
+The finitely many exceptional layers of height $1$ make no difference.
+By Borel--Cantelli, almost surely at each time only finitely many
+coordinates deviate. The set of such tuples is countable. Encode these
+tuples injectively and use a fixed default on the null exceptional set.
+This preserves all coefficients since there are only countably many
+times. With $L=0$ the random inputs across all layers at each time
+constitute a single i.i.d. input sequence. If $b_{K+1}=0$, only the
+first $K$ layers are needed.
+\end{proof}
+
+\paragraph{Example.}
+For $b_n=1/(n+1)$ the heights are $c_k=1/(k+1)^2$.
+The lag-$n$ overlap is then
+$\prod_{k\ge n}(1-1/(k+1)^2)=n/(n+1)$.
+For a profile with repeated heights the corresponding layers simply
+disappear at every index $k$ with $b_k=b_{k+1}$.
+
+\section{Ergodic realizations}\label{erg}
+
+\begin{corollary}
+A nonincreasing sequence in $[0,1]$ admits a strictly stationary ergodic
+realization precisely when
+\[
+ L\in\{1-1/p:p=1,2,\ldots\}\cup\{1\}.
+\]
+Again a countable alphabet suffices.
+\end{corollary}
+
+\begin{proof}
+For necessity use Berbee's periodic decomposition \cite{Berbee} as
+summarized in \cite[Theorem~4.2, Corollary~4.3 and p.~124, (2)(b)]{survey}.
+In the finite periodic case of period $p\ge2$, the limit of $\phi$
+is $1-1/p$ or all coefficients are $1$. Outside these cases,
+Corollary~4.3 and Theorem~4.1(3)(c) of the survey give limit zero
+or one.
+
+For $L=1-1/p$ replace the constant coordinate in the proof of
+Theorem~\ref{main} by $(Z+i\bmod p)_{i\in\Z}$ with independent
+uniform phase $Z$. Either half-line determines the phase, so the
+coefficient and witness are unchanged. The remaining coordinates are a
+factor of a Bernoulli shift, whose $p$th power is ergodic. For an
+invariant event each section at a phase is thus null or conull,
+and the shift cycles these sections. The product is ergodic.
+
+For $L=1$ take consistent uniform residues $Z_m$ modulo $2^m$, obtained
+from the first $m$ independent fair binary digits, starting at the
+least significant digit. Translation by one preserves this law and
+is ergodic. Indeed an invariant event has equal conditional probabilities
+on all residues at each level, hence is independent of the generating
+algebra and of itself. At time $i$ record the largest $m\ge0$ with
+$Z_m+i\equiv0\bmod 2^m$, using $Z_0=0$ and an arbitrary default if
+the maximum fails to exist. This exceptional event is null at each
+time. On either half-line the indices with recorded value at least $m$
+reveal a single residue class modulo $2^m$, determining $Z_m$.
+The event $Z_m=0$ then witnesses a difference $1-2^{-m}$ at every lag.
+\end{proof}
+\section{A six-symbol process for any plateau length}\label{finite}
+
+Zixuan He \cite{He} constructs a four-symbol process for a two-lag plateau.
+We give a fixed alphabet for all lengths. The argument uses
+complementary Bernoulli laws, so that an additional change of law
+with a bounded likelihood ratio leaves the total variation distance
+unchanged.
+
+\begin{proposition}
+For each integer $k\ge1$ and each $0<c<1$, there is a strictly stationary
+six-symbol process with $\phi_X(n)=c$ for $1\le n\le k$ and $\phi_X(n)=0$
+for $n>k$.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ F=\operatorname{Bern}\bigl((1-c)/2\bigr),\qquad
+ P=\operatorname{Bern}\bigl((1+c)/2\bigr),\qquad a=\frac{1+c}{1-c}.
+\]
+Write $D=2^{-(k-1)}$, choose $0<\delta\le\min(D,1/(2a))$, and put
+\[
+ r=\frac{\delta}{1+\delta},\qquad Q=F-\delta(P-F).
+\]
+At the outcomes $1,0$, respectively, $P/F$ takes values $a,1/a$ and
+$Q/F$ takes values
+\[
+ 1-\delta(a-1),\qquad 1+\delta(1-1/a).
+\]
+The first is at least $1/a$ since $\delta\le1/a$, and the second
+is at most $a$ since $\delta\le a$. Thus $Q$ is a strictly positive
+probability law. We have
+\[
+ rP+(1-r)Q=F,\qquad \tv(P,F)=c,\qquad \tv(Q,F)=\delta c .
+\]
+
+Take independent sequences of i.i.d. fair bits $T_i$, i.i.d.
+$\operatorname{Bern}(r)$ keys $U_i$, and i.i.d. uniform $[0,1]$ variables
+$W_i$, indexed by $\Z$. Call $i$ active if
+\[
+ (T_{i-k+1},\ldots,T_i)=1^{k-1}0 .
+\]
+Distinct active indices are at least $k$ apart. Generate the reply
+$R_{i+k}$ using $W_i$ with law $F$ for an inactive index, and with
+law $P$ or $Q$ for an active index according as $U_i=1$ or $0$.
+The observed variable $X_i$ consists of $R_i$ and one of three symbols,
+recording $T_i=1$ or the value of $U_i$ when $T_i=0$. This construction
+is translation invariant. All six symbols have positive probability.
+
+Averaging an unobserved key gives reply law $F$ even with all markers
+$T_i$ fixed. In particular $R_k$ has law $F$. The event $E$ that $0$ is active and $U_0=1$
+belongs to $\past$, since activity requires $T_0=0$. Thus
+$\PP(E)=2^{-k}r>0$ and
+$\PP(R_k=1\mid E)-\PP(R_k=1)=P(1)-F(1)=c$, giving $\phi_X(k)\ge c$.
+
+To bound $\phi_X(1)$ enlarge $\past$ to
+\[
+ \mathcal G=\sigma(T_i,U_i:i\le0)\vee\sigma(W_i:i\le-k).
+\]
+This contains the observed past since replies through time zero use
+only starts $i\le-k$. Compare the conditional future law given
+$\mathcal G$ with the marginal law, including all $T_i,U_i$ for
+$i\ge1$ in the future observation. These markers and keys have the
+same law on the two sides, so fix them on both sides.
+
+The replies from starts $1-k,\ldots,0$ have joint marginal law
+$F^{\otimes k}$. Indeed, for any fixed markers the hidden keys and
+reply randomizers are independent, and averaging them gives this
+same joint law. Consequently these replies are also independent of
+the replies from positive starts on the marginal side. Given
+$\mathcal G$ at most one of their $k$ laws changes, to $P$ or $Q$.
+Denote that law by $\mu$, taking $\mu=F$ if none changes.
+
+For starts $j\ge k$, all markers determining activity are fixed on
+both sides. Among starts $1,\ldots,k-1$, only the first zero of
+$T_1,\ldots,T_{k-1}$ can be active. If it occurs at $j$, its
+marginal chance of activity is $q=2^{-(k-j)}$, as the $k-j$ hidden
+markers must all be ones. Thus $D\le q\le1/2$. Write $H=P$ or $Q$
+according to the observed key there. This reply has marginal law
+$\nu=(1-q)F+qH$ and conditional law $\nu'=F$ or $H$. If there is
+no candidate, use a common dummy factor $\nu'=\nu=F$. In particular,
+for $k=1$ the marker word is just $0$ and this candidate range is empty.
+
+All other factors are common and independent. We therefore compare
+$\mu\otimes\nu'$ with $F\otimes\nu$. At either bit value $\nu$ lies
+between $F$ and $H$, so $1/a\le\nu'/\nu\le a$ by the ratios above.
+If $\mu=P$, the joint likelihood ratio is at least one when the
+first bit is $1$ and at most one when it is $0$. The total positive
+difference is exactly $P(1)-F(1)=c$. Otherwise
+\[
+ \tv(\mu\otimes\nu',F\otimes\nu)
+ \le\delta c+\tv(\nu',\nu)
+ \le\delta c+(1-D)c\le c .
+\]
+Here $\tv(\nu',\nu)$ is zero for the dummy factor and otherwise
+at most $\max(q,1-q)\tv(F,H)$. Integrating over the fixed future
+markers and keys proves $\phi_X(1)\le c$.
+
+Finally, for $\future_{k+1}$ the earliest reply start is $1$.
+The starts $1,\ldots,k$ have unobserved independent keys, so their
+replies have joint law $F^{\otimes k}$ even given $\mathcal G$,
+all markers, and all keys and randomizers at indices at least $k+1$.
+Later starts use only positive marker indices. Hence the full future
+from time $k+1$ is independent of $\mathcal G$. Monotonicity now gives
+the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Berbee}
+H.~Berbee, \href{https://doi.org/10.1007/BF02765027}{Periodicity and absolute regularity},
+\emph{Israel J. Math.} \textbf{55} (1986), 289--304.
+\bibitem{B80}
+R.~C.~Bradley,
+\href{https://doi.org/10.1215/S0012-7094-80-04725-0}{On the $\phi$-mixing condition for stationary random sequences},
+\emph{Duke Math. J.} \textbf{47} (1980), 421--433.
+\bibitem{survey}
+R.~C.~Bradley,
+\href{https://doi.org/10.1214/154957805100000104}{Basic properties of strong mixing conditions. A survey and some open questions},
+\emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\href{https://arxiv.org/pdf/math/0511078\#page=19}{Question~7}.
+\bibitem{He}
+Z.~He, \href{https://doi.org/10.5281/zenodo.24701169}{Exact two-lag phi-mixing plateaux in a four-symbol process}, Zenodo preprint (2026).
+\bibitem{KO}
+H.~Kesten and G.~L.~O'Brien, \href{https://doi.org/10.1215/S0012-7094-76-04336-2}{Examples of mixing sequences},
+\emph{Duke Math. J.} \textbf{43} (1976), 405--415.
+\end{thebibliography}
+\end{document}
