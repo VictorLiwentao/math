@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{navy}{HTML}{154563}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Counting near-Hadamard matrices and computing the maximal determinant},pdfauthor={Wentao Li and ChatGPT (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counting near-Hadamard matrices and\\[4pt] computing the maximal determinant\par}
+\vspace{13pt}
+{\large Wentao Li \qquad ChatGPT (OpenAI)\par}
+\vspace{6pt}
+Research draft \enspace$\cdot$\enspace December 25, 2026
+\end{center}
+\begin{abstract}
+We give a deterministic algorithm computing the maximal determinant of an
+order-$n$ sign matrix, a maximizing matrix and the number of labelled maximizers
+in $\exp(O(n^2/\log n))$ bit operations. We count rectangular sign
+matrices whose squared row volume is at least $n^t e^{-d}$, where $t\le n$
+is the row count. For $1\le d\le n$ their number is at most
+$\exp(O(n^2/\log(2n/d)))$, with no Gram matrix prescribed. The transition
+from subexponentially many to exponentially many square matrices on the
+$n^2$ scale occurs at linear log deficit. Spectral truncation removes
+a small number of directions with unusually large energy. A changing quadratic
+form then records approximate orthogonality to selected rows. Two nearby
+lattice scales control how many rows can have little effect on this form.
+\end{abstract}
+
+\section{Results}
+Let $D(n)$ be the largest absolute determinant of a matrix in
+$\{-1,1\}^{n\times n}$. Hadamard's inequality gives $D(n)\le n^{n/2}$, with
+equality precisely when an order-$n$ Hadamard matrix exists. The classical
+maximal determinant problem asks for $D(n)$ at every order \cite[\S2]{survey}.
+A finite algorithm follows at once by trying all $2^{n^2}$ matrices.
+Our result concerns the cost of an exact determination.
+
+\begin{theorem}\label{th:algorithm}
+There is a deterministic algorithm which, for every $n\ge 1$, returns $D(n)$,
+a sign matrix attaining it and the number of labelled sign matrices attaining
+it. Its bit complexity is $\exp(O(n^2/\log(2n)))$. Polynomial space suffices.
+\end{theorem}
+
+The estimate is asymptotic. It gives neither a practical computation at the
+larger open orders nor a classification of the orders attaining the
+Hadamard bound. The counting theorem underlying the algorithm is as follows.
+
+\begin{theorem}\label{th:count}
+For $1\le t\le n$ and $d\ge 1$, let $N(n,t,d)$ count the labelled matrices
+$A\in\{-1,1\}^{t\times n}$ satisfying
+\begin{equation}\label{eq:near}
+  \det(AA^{\mathsf T})\ \ge\ n^t e^{-d}.
+\end{equation}
+With an absolute implied constant, uniformly for $1\le d\le n$,
+\[
+ \log(1+N(n,t,d))=O\left(\frac{n^2}{\log(2n/d)}\right).
+\]
+For any sequence $d_n\ge1$, one has
+$\log(1+N(n,n,d_n))=o(n^2)$ if and only if $d_n=o(n)$.
+\end{theorem}
+
+In particular the upper bound is $\exp(O_\delta(n^2/\log n))$ on the count
+whenever $d\le n^{1-\delta}$ for fixed $0<\delta<1$.
+Blackthorn \cite[Theorems 3.1 and 5.1]{black} obtains this
+scale of counting and listing for a \emph{prescribed} Gram matrix, extending
+the work of Ferber, Jain and Zhao \cite{fjz} on Hadamard matrices.
+His lower bound for partial Hadamard matrices
+\cite[Theorem 4.4(2)]{black} shows that the exponent in Theorem~\ref{th:count}
+has optimal order for a bound uniform in $t$.
+The freedom to vary the Gram matrix is essential to the application.
+A bound for each individual Gram matrix cannot simply be summed here
+without also controlling the number of possible Gram matrices.
+
+Exact searches at individual orders often use simultaneous constraints on
+the row and column Grams. Examples include Brent, Orrick, Osborn and
+Zimmermann \cite{booz} and the recent analysis of orders 27 and 29 by
+Huang \cite{huang}. Our worst-case estimate concerns a simpler test on
+the volume of the rows already chosen.
+
+\paragraph{Main idea.}
+In the prescribed-Gram setting a selected row provides an exact inner
+product with every later row. Here even the values of these inner products
+are unknown. We encode a small correction to the matrix and use the corrected
+rows $w_i$ to define
+\[
+   M=I+b^{-2}\sum_{i\ \mathrm{selected}} w_iw_i^{\mathsf T}.
+\]
+Most original rows stay short in this metric for \emph{every} selection
+that omits them.
+If the next update barely increases a minimum normalized lattice volume,
+the new measurement is small on a large subspace. The subspace depends on
+the row we want to encode. Controlling this dependence is the crucial step.
+We show that the possible missing directions have short generators in a
+single dual lattice determined before the update. A short list of projections
+and an ordinary Hamming ball then suffice to specify the row.
+
+\section{An exact recurrence for the upper tail}\label{sec:algorithm}
+We give the algorithm first, conditional on Theorem~\ref{th:count}.
+For $n\ge1$ put
+\[
+ s=2^{\lceil(65+\log_2 n)/6\rceil},\qquad
+ h=\min\{2^{\lceil\log_2 n\rceil},\ s\lceil n/s\rceil\},\qquad
+ T= h^n\big/\binom hn.
+\]
+All these operations are exact. For instance, $s$ is the least power of two
+whose sixth power is at least $2^{65}n$.
+
+\begin{lemma}\label{lem:threshold}
+One has $D(n)^2\ge T$ and $\log(n^n/T)=O(n^{1/6}\log(2n))$.
+\end{lemma}
+\begin{proof}
+The first candidate for $h$ is a Sylvester order. For the second write
+$s=2^j$ and $q=\lceil n/s\rceil$. If $s>n$, then $q=1$. Otherwise
+$q\le 2n/s$ and $2^{5j}\ge 2^{64}q$. Write $q=2^a u$ with $u$ odd.
+Then $5(j+a)\ge 64+\log_2 u$. By Livinskyi's theorem in the form recorded in
+\cite[\S6]{bos}, $2^{j+a}u$ is a Hadamard order.
+Choose any $n$ rows of an order-$h$ Hadamard matrix. Their Gram determinant
+is $h^n$. Cauchy--Binet writes this as a sum of the squares of
+$\binom hn$ minors of order $n$, proving the bound by averaging.
+Finally $0\le h-n<s=O(n^{1/6})$ and
+$\log(n^n/T)\le \log\binom h{h-n}\le (h-n)\log h$.
+\end{proof}
+
+Let $V=\{v\in\{-1,1\}^n:v_1=1\}$. Use states $(S,q)$ consisting of a
+rational row space $S$ and a positive integer $q$. Initialize $F_0(0,1)=1$.
+Start each subsequent table empty. From every occupied state of $F_i$ and
+every $v\in V\setminus S$ form
+\begin{equation}\label{eq:update}
+ U=S+\R v,\qquad u=q\dist(v,S)^2.
+\end{equation}
+At $i=0$ allow just the all-ones row.
+If $n^{n-i-1}u\ge T$, add $F_i(S,q)$ to $F_{i+1}(U,u)$. Retain one
+predecessor and its last row at each new state.
+Define the univariate polynomial
+\[
+ P_n(z)=2^{2n-1}\sum_{q:\, F_n(\R^n,q)>0} F_n(\R^n,q)z^{\sqrt q}.
+\]
+Then
+\begin{equation}\label{eq:formula}
+ D(n)=\deg P_n,\qquad
+ \#\{A:|\det A|=D(n)\}=[z^{\deg P_n}]P_n(z).
+\end{equation}
+In fact the polynomial gives the entire absolute determinant distribution
+above the cutoff $\sqrt T$, with equality included.
+
+\begin{proof}[Proof of Theorem~\ref{th:algorithm} from Theorem~\ref{th:count}]
+The Gram determinant of the empty prefix is one. Adjoining a row multiplies
+the squared volume by its squared distance from the old span. Hence $u$
+in \eqref{eq:update} is an integer, and the tables count all independent
+normalized prefixes satisfying the cutoff. Each squared distance is at most
+$n$, so a prefix failing the cutoff can never recover. At depth $n$ the Gram
+determinant is the square of an integer determinant. Each normalized matrix
+has $2^{2n-1}$ preimages, by freely specifying the first row and first column
+and undoing the corresponding sign changes. Lemma~\ref{lem:threshold} ensures
+the maximizers survive, proving \eqref{eq:formula}. Backtracking constructs one.
+
+At depth $i$, every retained prefix has Gram determinant at least
+$n^iT/n^n$. For all sufficiently large $n$, Lemma~\ref{lem:threshold}
+makes Theorem~\ref{th:count} applicable with $d=\sqrt n$. The number of states
+is at most the number of these prefixes. There are at most $2^n$ row trials
+per state. Reduced echelon forms, distances, integer square roots and the
+cutoff test take polynomial bit complexity, by the minor bounds for sign
+matrices and exact rational elimination. Each counter has at most $n^2+1$
+bits. Keys can be merged by sorting or balanced trees. These costs fit the
+claimed bound. A depth-first traversal without merging visits at most the
+same bound on prefixes and needs only the current path, loop counters,
+a running count and an incumbent witness.
+\end{proof}
+
+The recurrence also works with $T=n^n/2^j$, testing $j=0,1,\ldots$ until the
+first nonempty terminal table. Lemma~\ref{lem:threshold} bounds the last
+$j$ by $O(n^{1/6}\log(2n))$, so the same complexity applies. This variant
+does not need explicit Hadamard orders in the implementation.
+
+\section{Approximate orthogonality after spectral truncation}
+We write the rows of $A$ as $v_i^{\mathsf T}$ and use $\|\cdot\|$ for
+Euclidean length. Unless indicated otherwise, logs are natural. In a
+counting argument a record costing $L$ means that it has at most $\exp(L)$
+possibilities. The record need not be found by the algorithm of
+Section~\ref{sec:algorithm}.
+
+\begin{lemma}\label{lem:truncation}
+Suppose \eqref{eq:near} holds with $1\le d\le n$. Set $L=n/d$ and $b=\sqrt n L^{-1/4}$.
+There is a record of cost $O(nd)$ specifying
+vectors $c_1,\ldots,c_t\in\R^n$. With $w_j=v_j-c_j$, all but
+$O(n/\sqrt L)$ row indices $i$ satisfy
+\begin{equation}\label{eq:short}
+ \sum_{j\ne i}\langle v_i,w_j\rangle^2\le nb^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $G=AA^{\mathsf T}/n$ and let $\lambda_i$ be its eigenvalues. The
+trace is $t$, so the nonnegative function $f(x)=x-1-\log x$ satisfies
+\[
+  \sum_i f(\lambda_i)=-\log\det G\le d.
+\]
+Let $P$ project onto the eigenspaces for $\lambda_i>2$. Its rank $r$
+is at most $d/f(2)$. With $G_0=(I-P)G$, we have
+\[
+ \|G_0-I\|_F^2=r+\sum_{\lambda_i\le2}(\lambda_i-1)^2
+       =O(d),
+\]
+since $f''(x)\ge1/4$ on $(0,2]$. This truncation matters because $f$
+grows only linearly at infinity.
+
+We need a low-cost description of the correction $PA$, accurate after
+right multiplication by $A^{\mathsf T}$. Write its singular expansion
+\[
+ PA=\sum_{\lambda_j>2} a_j y_j^{\mathsf T},\qquad
+ \|a_j\|^2=n\lambda_j,\quad \|y_j\|=1,\quad Ay_j=a_j .
+\]
+Here $\sum_{\lambda_j>2}\lambda_j=O(d)$ since $x/f(x)$ is bounded
+on $[2,\infty)$. Round the coordinates of $a_j$ to integers and those
+of $y_j$ to multiples of $1/\sqrt n$. Use independent unbiased rounding
+to the adjacent grid points, and denote the results by $a'_j,y'_j$.
+All entries of the vectors $a'_j$ and $\sqrt n\,y'_j$ together form an
+integer list of length $O(nd)$ and sum of squares $O(nd)$.
+This costs $O(nd)$ to specify, since the number of integer lists of
+length $m$ and squared norm at most $B$ is at most
+$e^B(\sum_{k\in\Z}e^{-k^2})^m$. Include $r$ in the record.
+
+Put $C=\sum a'_j(y'_j)^{\mathsf T}$. The $j$th contribution to
+$A(C-PA)^{\mathsf T}$ is
+\[
+ a_j(a'_j-a_j)^{\mathsf T}+A(y'_j-y_j)(a'_j)^{\mathsf T}.
+\]
+These contributions are centered and independent across $j$. The first
+term has squared Frobenius norm at most $n^2\lambda_j$. Conditional on
+$a'_j$, the second is centered and its expected squared norm is at most
+$\|A\|_F^2\|a'_j\|^2/n=O(n^2\lambda_j)$, since the coordinate errors in
+$y'_j$ are independent with variance at most $1/n$. Consequently some
+record satisfies $\|A(C-PA)^{\mathsf T}\|_F^2=O(n^2d)$.
+Using $AA^{\mathsf T}(I-P)=nG_0$ gives
+\[
+ \|A(A-C)^{\mathsf T}-nI\|_F^2=O(n^2d).
+\]
+The rows of $C$ specify $c_i^{\mathsf T}$. Divide the bound on the
+off-diagonal squares by $nb^2=n^2/\sqrt L$ to count the exceptions.
+\end{proof}
+
+\section{A bound for one new row}
+For a positive definite $M\succeq I$ use the metric
+$\|x\|_M^2=x^{\mathsf T}Mx$. All lattice determinants below are covolumes,
+not squared covolumes. For a rational subspace $S\subset\R^n$ let
+$L_S=S\cap\Z^n$, $d_M(S)=\det_M L_S$, with $d_M(0)=1$. For $K\ge1$ set
+\[
+ p_K(M)=\min_S \frac{d_M(S)}{K^{\dim S}},
+ \qquad K^{-n}\le p_K(M)\le1.
+\]
+The minimum exists. In each dimension the exterior product of an integral
+basis is an integer vector of ordinary length at most $d_M(S)$ and specifies
+its span. Thus only finitely many candidates have normalized covolume at
+most one. Increasing $M$ in positive semidefinite order increases $p_K$
+weakly.
+
+We recall the lattice facts used in the proof. A lattice is \emph{weakly
+stable} if all its sublattices have covolume at least one in their spans.
+The following consequence of the lift theorem of Letwin, Reis and
+Rothvoss \cite{lrr} is also in \cite[Proposition 2.3]{black}.
+
+\begin{lemma}\label{lem:ball}
+In a weakly stable lattice of rank at most $n$, a ball of radius $r$ contains
+at most $2\binom{n+d}{d}$ lattice points, for some integer $d=O(1+r^2)$.
+\end{lemma}
+\begin{proof}
+For completeness take the lattice $\Gamma$ in its own span and apply
+\cite[Theorem 1.1 and Corollary 1.5]{lrr} to its dual. This supplies a
+symmetric subgaussian vector $X$ with absolute subgaussian parameter,
+uniform modulo $\Gamma^*$. Thus $e^{2\pi i\langle y,X\rangle}$ for
+$y\in\Gamma$ are orthonormal. Multiply by the common phase removing the ball
+center. Each remaining frequency has length at most $r$. The Taylor
+polynomial of degree $d$ for the exponential approximates each such function
+in $L^2$ with error bounded by
+\[
+ \frac{(C r\sqrt{d+1})^{d+1}}{(d+1)!}.
+\]
+Indeed the real-argument Taylor remainder of $e^{iu}$ is at most
+$|u|^{d+1}/(d+1)!$, and the subgaussian tail gives the displayed moment
+bound by integration. Take $d=\lceil C'(1+r^2)\rceil$ with $C'$ large
+enough for error at most $1/2$. Each projection onto polynomials of degree
+at most $d$ has squared norm at least $3/4$. Bessel's inequality and the
+dimension of this polynomial space give the claim. Rank zero is immediate.
+\end{proof}
+
+For rational $S,T$ the covolumes satisfy
+\begin{equation}\label{eq:submodular}
+ d_M(S\cap T)d_M(S+T)\le d_M(S)d_M(T).
+\end{equation}
+Indeed, extend a basis of the intersection lattice to bases of $L_S,L_T$.
+The union with the common basis used once spans a sublattice of finite
+index in $L_{S+T}$. Projecting the added $T$ vectors off $S$ gives at most
+their volume after projecting off $S\cap T$. This proves the inequality
+(cf.\ \cite[Lemma 2.4]{rs}).
+
+\begin{lemma}\label{lem:one}
+Let $3\le L\le n$, $b=\sqrt n L^{-1/4}$, $R=L^{1/16}$, $1\le K\le 2\log L$
+and $M\succeq I$. Fix a vector $c\in\R^n$. For all sufficiently large $n$,
+the number of sign vectors $v$ with
+\begin{equation}\label{eq:cheap}
+ \|v\|_M^2\le 2n,\qquad
+ p_{2K}\big(M+b^{-2}(v-c)(v-c)^{\mathsf T}\big)
+      \le R\,p_{2K}(M)
+\end{equation}
+is at most
+\[
+  \exp\left(O\left(
+     n\frac{\log(2K)}{K^2}+ nL^{-1/8}
+  \right)\right).
+\]
+The constants are independent of $c$ and $M$.
+\end{lemma}
+\begin{proof}
+All projections and dual lattices in this proof use the $M$ metric.
+Pairing a measurement $w$ with an argument $x$ always means the original
+linear functional $w^{\mathsf T}x$.
+
+\paragraph{A fixed space and its quotient.}
+Take $W$ minimizing at $K$ for $M$. Write $L=L_W$. Every rational $U\subset W$
+of codimension $k$ in $W$ satisfies
+\begin{equation}\label{eq:inside}
+ \frac{d_M(U)}{d_M(W)}\ge K^{-k}.
+\end{equation}
+The lattice $L^*$ in $W$ therefore becomes weakly stable upon multiplication
+by $K$. Indeed the sublattice of dual vectors annihilating $U$ has covolume
+$d_M(U)/d_M(W)$, being dual to the projection of $L$ off $U$ within $W$.
+Every primitive sublattice of $L^*$ arises in this way, by taking common
+kernels of its integral-valued functionals on $L$. This argument works
+also when $M$ has irrational entries.
+
+Likewise, the projection of $\Z^n$ off $W$, divided by $K$, is weakly
+stable. The unscaled covolume of any primitive rank-$k$ sublattice of the
+projection is $d_M(S)/d_M(W)$ for a rational $S\supset W$ of dimension
+$\dim W+k$, by lifting a basis. Minimality gives a lower bound $K^k$.
+Projection is discrete since a basis of $L$ extends to one of $\Z^n$.
+In both arguments nonprimitive sublattices only increase covolume.
+By Lemma~\ref{lem:ball} with radius $\sqrt{2n}/K$, the logarithm of the
+number of possible projections of $v$ off $W$ is
+\begin{equation}\label{eq:quotcount}
+ O\big(n\log(2K)/K^2\big).
+\end{equation}
+Here we used $\binom{n+d}d\le(e(n+d)/d)^d$ and $K\le2\log n$.
+
+\paragraph{How much of $W$ can a new row remove?}
+Put $w=v-c$, $M'=M+b^{-2}ww^{\mathsf T}$ and let $T$ minimize at $2K$
+for $M'$. For any subspace $S$ define
+$\|w\|_{S,*}=\sup_{\|x\|_M\le1,\ x\in S}|w^{\mathsf T}x|$.
+The matrix determinant lemma in an $M$-orthonormal basis of $T$ gives
+\[
+ \frac{d_{M'}(T)}{d_M(T)}
+   =\sqrt{1+b^{-2}\|w\|_{T,*}^2}.
+\]
+Since $d_M(T)/(2K)^{\dim T}\ge p_{2K}(M)$, condition \eqref{eq:cheap}
+implies both
+\[
+ \|w\|_{T,*}\le bR,\qquad
+ \frac{d_M(T)}{(2K)^{\dim T}}\le R\,p_{2K}(M).
+\]
+Put $U=T\cap W$ and $k=\dim W-\dim U$. Apply \eqref{eq:submodular} to
+$W,T$ and use $W+T$ as a competitor at $2K$ to get
+\begin{equation}\label{eq:keysandwich}
+ K^{-k}\le\frac{d_M(U)}{d_M(W)}
+ \le \frac{d_M(T)}{d_M(W+T)}
+ \le R(2K)^{-k}.
+\end{equation}
+Thus $k\le\log_2 R$. The factor two between the scales gives this rank
+bound without any uniqueness assumption on a minimizing space.
+
+\paragraph{Counting the possible intersections.}
+In the fixed weakly stable lattice $K L^*$, the sublattice annihilating $U$
+has rank $k$ and covolume at most $R$, by \eqref{eq:keysandwich}. If $k>0$
+it has $k$ independent vectors of length at most $2kR$. To see this, project
+successively off the directions already chosen. The projected covolume
+is at most $R$ because the full lattice in the previously chosen span has
+covolume at least one. In each positive remaining dimension $a$,
+Minkowski's first theorem on a cube gives a nonzero projected vector of
+length at most $\sqrt a R^{1/a}\le\sqrt k R$.
+Lift it and subtract integer multiples of preceding vectors in reverse
+order, reducing its coefficients along the preceding Gram--Schmidt
+directions to absolute value at most $1/2$. The squared length of the lift
+is then at most $k R^2(1+(k-1)/4)$, as required.
+
+These vectors determine $U$ by their common kernel. By
+Lemma~\ref{lem:ball} with radius $2kR$ and $k=O(\log n)$, the logarithm of
+the number of possibilities for $U$, including $k=0$, is
+\[
+ O\big((1+\log n)^4 R^2\big).
+\]
+In particular we have counted the possible intersections using a lattice
+that is independent of the candidate row.
+
+\paragraph{From a dual estimate to Hamming distance.}
+Fix $U$ and the projection of $v$ off $W$. In the $M$-orthogonal complement
+of $U$ within $W$, record a point of a unit net within distance one of the
+corresponding component of $v$. A packing argument in dimension $k$ gives
+at most $(1+2\sqrt{2n})^k$ choices. Two candidates $v,v'$ with the same
+record satisfy $v-v'=u+e$, with $u\in U$, $\|u\|_M\le2\sqrt{2n}$ and
+$\|e\|_M\le2$. Their respective minimizing spaces both contain $U$.
+Since the correction $c$ is fixed,
+\[
+ \|v-v'\|^2
+ \le |(v-c)^{\mathsf T}u|+|(v'-c)^{\mathsf T}u|
+       +\|v-v'\|\,\|e\|
+ \le 4bR\sqrt{2n}+4\sqrt n .
+\]
+The squared Euclidean distance is four times the Hamming distance.
+The logarithm of the size of such a class is therefore at most
+$O(nL^{-3/16}\log(2L))$. Indeed the radius is $O(nL^{-3/16})$.
+For $L$ large use $\sum_{j\le m}\binom nj\le(en/m)^m$ for $1\le m\le n/2$,
+and for bounded $L$ use the full sign cube.
+This, the net cost and the cost of $U$ are $O(nL^{-1/8})$,
+since $R^2=L^{1/8}$ and $L\le n$.
+Adding \eqref{eq:quotcount} proves the lemma.
+\end{proof}
+
+\section{Counting all the rows}
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Put $L=n/d$. The trivial count suffices for $L<3$ or bounded $n$. First fix the
+record in Lemma~\ref{lem:truncation}. Record the exceptional row indices
+and their signs in full. These two steps have total cost
+\[
+ O(nd+n^2/\sqrt L+n)
+       =O(n^2/\log L).
+\]
+For the remaining indices, called good, use the parameters $b,R$ of
+Lemma~\ref{lem:one}. For any subset $J$ of good indices set
+\[
+ M(J)=I+b^{-2}\sum_{j\in J}w_j w_j^{\mathsf T}.
+\]
+For every good $i\notin J$, equation \eqref{eq:short} yields
+$\|v_i\|_{M(J)}^2\le 2n$.
+
+Take scales $K_j=2^j$ for $0\le j\le m=\lceil\log_2\log L\rceil$.
+At each scale start afresh with $J=\varnothing$. While some good $i\notin J$
+satisfies
+\[
+ p_{2K_j}(M(J\cup\{i\}))> R\,p_{2K_j}(M(J)),
+\]
+add the least such $i$ to $J$. Let $J_j$ be the terminal set. Since $p_{2K_j}$
+ranges between $(2K_j)^{-n}$ and one, we have
+\begin{equation}\label{eq:size}
+ |J_j|\le\frac{n\log(2K_j)}{\log R}
+     =O\big((j+1)n/\log L\big).
+\end{equation}
+Given $J_j$ and the actual rows there, its terminal matrix is known.
+For each good position outside $J_j$ the possible rows are now contained
+in the set in Lemma~\ref{lem:one}, with $c=c_i$. Its log size is at most
+\[
+ B_j=C\big(n(j+1)4^{-j}+nL^{-1/8}\big).
+\]
+
+Record all the sets $J_j$ as bit vectors at cost $O(n(m+1))$, and the
+rows of $J_0$ in full at cost $O(n^2/\log L)$.
+At stage $j\ge1$, each row of $J_j$ already in $J_{j-1}$ is known.
+Specify every other row of $J_j$ by its position in the lexicographic list
+for its index at the preceding stage. Recording a second copy of an earlier
+row when needed causes no difficulty. The log cost is at most
+\[
+ \sum_{j=1}^{m}|J_j|B_{j-1}
+ \ \ll\
+ \frac{n^2}{\log L}\sum_{j=1}^{\infty}\frac{j(j+1)}{4^{j-1}}
+  + \frac{n^2L^{-1/8}}{\log L}(m+1)^2
+ \ \ll\ \frac{n^2}{\log L}.
+\]
+Finally specify all good rows outside $J_m$ by the last lists, at cost at
+most $nB_m=O(n^2/\log L)$ since $2^m\ge\log L$.
+Each list depends only on information already specified. Multiplying the
+bounds on the successive numbers of choices proves the upper bound.
+
+For the converse, fix $\eta>0$ and suppose $d_n\ge\eta n$ along an infinite
+subsequence. Choose $0<p<1/2$ with $\alpha=-\log(1-2p)<\eta/4$.
+Start with an order-$n$ sign matrix of determinant $D(n)>0$ and flip each
+entry independently with probability $p$. Call the result $B$. By the
+determinant expansion and Lemma~\ref{lem:threshold},
+\[
+ \mathbb E\det B=(1-2p)^nD(n)\ge n^{n/2}e^{-\alpha n-o(n)} .
+\]
+The event $|\det B|\ge n^{n/2}e^{-\eta n/2}$ thus has probability at least
+$e^{-\alpha n-o(n)}-e^{-\eta n/2}$, using Hadamard's bound on this event
+and the threshold off it. This is at least $\exp(-O_\eta(n))$ for large
+$n$. Each individual outcome has probability at most $(1-p)^{n^2}$.
+The event therefore contains $\exp(\Omega_\eta(n^2))$ distinct matrices.
+All are counted by $N(n,n,d_n)$ along the subsequence, as required.
+\end{proof}
+
+\paragraph{Relation to the algorithm.}
+The lattice minimizations, spectral truncation and successive lists enter
+only the counting proof. The algorithm uses rational subspaces and integer
+Gram determinants. In particular it never has to evaluate a densest
+sublattice oracle or determine an eigenspace from floating-point data.
+
+\section{Reproduction and scope}\label{sec:checks}
+The accompanying \texttt{solve.py} implements the merged recurrence with
+integer arithmetic. The optional \texttt{--adaptive} flag selects the
+dyadic variant. The companion \texttt{depth.py} implements the
+polynomial-space traversal and discards branches whose upper bound falls
+strictly below the incumbent. An independent C++ program enumerates
+normalized row subsets
+with column symmetries and computes a histogram by integer cofactors.
+The check compares every retained coefficient against this histogram and
+recomputes each returned witness by cofactor expansion. The first eight
+orders give the following values for both merged runs, with no quotient by equivalence in the
+last column.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $D(n)$ & Labelled maximizers\\
+\midrule
+1 & 1 & 2\\
+2 & 2 & 8\\
+3 & 4 & 192\\
+4 & 16 & 768\\
+5 & 48 & 61\,440\\
+6 & 160 & 14\,745\,600\\
+7 & 576 & 8\,670\,412\,800\\
+8 & 4096 & 4\,954\,521\,600\\
+\bottomrule
+\end{tabular}
+\end{center}
+The depth-first check covers orders one to six. These are checks of the implementations. The general complexity bound
+comes from the unrestricted count in Theorem~\ref{th:count}, not an
+extrapolation of the table. The theorem leaves open the structural problem
+of predicting the extremal value from the order without a search.
+
+\paragraph{Example.}
+At $n=7$ the fixed cutoff uses $h=8$ and $T=8^6$.
+The two surviving absolute determinants are 512 and 576. The largest
+merged table has 30\,065 states. One can recover the maximum and its
+multiplicity without computing the lower coefficients or generating all
+$2^{36}$ normalized matrices. The asymptotic estimate does not guarantee
+that merging is preferable to direct enumeration at a particular order.
+
+\paragraph{Contributions.}
+Wentao Li initiated the research project. ChatGPT (OpenAI) developed
+the argument, wrote the draft and implemented the checks.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{black}
+B. Blackthorn, \emph{An upper bound of $\exp(O(n^2/\log n))$ on the number
+of Hadamard matrices}, 2026.
+\href{https://hexagonmath.org/pdf/2612.00850v1}{Hexagon 2612.00850v1}.
+See Proposition 2.3 and Theorems 3.1, 4.4 and 5.1.
+
+\bibitem{booz}
+R. P. Brent, W. Orrick, J.-a. Osborn and P. Zimmermann,
+\emph{Maximal determinants and saturated D-optimal designs of orders 19 and 37},
+\href{https://arxiv.org/abs/1112.4160}{arXiv:1112.4160}.
+
+\bibitem{bos}
+R. P. Brent, J.-a. H. Osborn and W. D. Smith,
+\emph{Lower bounds on maximal determinants of binary matrices via the
+probabilistic method}, \href{https://arxiv.org/abs/1402.6817v6}{arXiv:1402.6817v6},
+\S6. The order bound used here is due to I. Livinskyi,
+\emph{Asymptotic existence of Hadamard matrices},
+\href{https://hdl.handle.net/1993/8915}{M.Sc. thesis}, University of Manitoba, 2012.
+
+\bibitem{survey}
+P. Browne, R. Egan, F. Hegarty and P. \'O Cath\'ain,
+\emph{A survey of the Hadamard maximal determinant problem},
+Electronic Journal of Combinatorics \textbf{28} (2021), P4.41.
+\href{https://doi.org/10.37236/10367}{doi:10.37236/10367}.
+
+\bibitem{fjz}
+A. Ferber, V. Jain and Y. Zhao,
+\emph{On the number of Hadamard matrices via anti-concentration},
+\href{https://arxiv.org/abs/1808.07222}{arXiv:1808.07222}.
+
+\bibitem{huang}
+H. Huang, \emph{The Hadamard maximal determinant problem at orders 27 and 29},
+2026. \href{https://hexagonmath.org/pdf/2612.06134v1}{Hexagon 2612.06134v1}.
+
+\bibitem{lrr}
+B. Letwin, V. Reis and T. Rothvoss,
+\emph{Strongly log-concave measures and lattices},
+\href{https://arxiv.org/abs/2610.29238}{arXiv:2610.29238}, 2026.
+Theorem 1.1 and Corollary 1.5.
+
+\bibitem{rs}
+O. Regev and N. Stephens-Davidowitz,
+\emph{A reverse Minkowski theorem},
+\href{https://arxiv.org/abs/1611.05979v6}{arXiv:1611.05979v6}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\s}{\sigma}
+\newcommand{\tq}{\tau}
+\newcommand{\signs}{\{-1,1\}^n}
+\newcommand{\dive}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\fint}{\mathop{\rlap{$-$}\int}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\title{A planar area obstruction for transport representations of sign sums}
+\author{Wentao Li \qquad ChatGPT (OpenAI)}\date{Research note \enspace$\cdot$\enspace December 26, 2026}
+\begin{document}
+\maketitle
+\noindent
+This is a partial result on Bourgain's question about universality of the planar
+$1$-Wasserstein space. It gives a necessary condition for uniformly bounded
+linear copies of $\ell_\infty^n$ in planar transportation cost space.
+The condition involves area terms for both a family of fluxes and a family of scalar test functions.
+It does not settle universality.
+
+\section{Statement}
+In the plane let $F_\s$ be smooth compactly supported real vector fields indexed
+by the uniform signs $\s\in\signs$, with
+\[
+  -\dive F_\s=\sum_{i=1}^n\s_i f_i
+\]
+for fixed scalar distributions $f_i$. In particular, $f_i=-\dive \E_\s\s_i F_\s$.
+Let $u_1,\ldots,u_n$ be compactly supported Lipschitz functions on $\R^2$.
+Write $D$ for the matrix with columns $\nabla u_i$ and use two independent signs
+$\s,\tq$. Define
+\begin{align*}
+  A&=\int_{\R^2}\sqrt{\det(DD^T)}
+    =\int_{\R^2}\left(\sum_{i<j}|\det(\nabla u_i,\nabla u_j)|^2\right)^{1/2},\\
+  B&=\int_{\R^2}\E_{\s,\tq}|\det(F_\s,F_\tq)|,\\
+  M&=\int_{\R^2}\E_\s |D^TF_\s|_2 .
+\end{align*}
+All spatial integrals use Lebesgue measure.
+\begin{thm}\label{thm:area}
+For a universal finite $C$ one has
+\[
+ \left|\sum_i\ip{f_i}{u_i}\right|\le C\left(M+\sqrt{AB}\right).
+\]
+\end{thm}
+For example, suppose each $\ip{f_i}{u_i}\ge1$, each $u_i$ is $1$-Lipschitz, and
+$\E_\s\|F_\s\|_{L^1}\le L$. Then $M\le L\sqrt n$. For
+$n\ge 4C^2 L^2$ necessarily $AB\ge n^2/(4C^2)$. Thus almost collinearity
+of the fluxes measured by small $B$ forces large area for \emph{every}
+simultaneous family of such tests. Smooth fields may concentrate on narrow
+sets, so there is no automatic upper bound on $B$ from their $L^1$ norms.
+
+\section{A projection estimate}
+Let $P$ denote the orthogonal projection of $L^2(\R^2,\R^2)$ onto the
+gradient fields. Its Fourier symbol is $\xi\xi^T/|\xi|^2$ off zero.
+\begin{lem}\label{lem:mixed}
+For any finite family $g_j\in L^2(\R^2,\R^2)$ and any probability law on its indices,
+\[
+ \left\|\big(\E_j |P g_j|^{1/2}\big)^2\right\|_2
+ \le C_0\|\E_j |g_j|\|_2 .
+\]
+\end{lem}
+\begin{proof}
+Write $p=1/2$, $G=\E_j|g_j|$ and $h=\E_j|P g_j|^p$.
+We use the classical weak $(1,1)$ estimate for a Calder\'on--Zygmund operator,
+the Hardy--Littlewood maximal theorem and the Fefferman--Stein sharp function inequality.
+The entries of $P$ are signed products of Riesz transforms. Off the diagonal its
+kernel has gradient bounded by $C|x|^{-3}$, by differentiating the logarithmic
+fundamental solution. Given a cube $Q$ centered at $z$, split
+$g_j=a_j+b_j$ by restriction to $4Q$ and its complement.
+Weak $(1,1)$ and distribution-function integration give
+\[
+ \fint_Q |Pa_j|^p\le C\left(\fint_{4Q}|g_j|\right)^p.
+\]
+Here and below $\fint$ means the average integral.
+The kernel estimate and summation over dyadic annuli yield, for $x\in Q$,
+\[
+ |Pb_j(x)-Pb_j(z)|\le C\sum_{k\ge2}2^{-k}\fint_{2^{k+1}Q}|g_j|.
+\]
+The far integrals at $z$ are well defined by Cauchy--Schwarz.
+Subtract the constant $c_Q=\E_j|Pb_j(z)|^p$, use
+$||a|^p-|b|^p|\le|a-b|^p$, and apply Jensen's inequality in $j$
+to each of the two bounds. This gives
+$\fint_Q|h-c_Q|\le C(\inf_Q \mathcal M G)^p$ for the uncentered maximal operator
+$\mathcal M$. The sharp function of $h$ is therefore bounded by
+$C(\mathcal M G)^p$. Since $h\in L^{2/p}$ by finiteness and the $L^2$ bound on $P$,
+Fefferman--Stein in $L^{2/p}$ gives $\|h\|_{2/p}\le C\|G\|_2^p$.
+\end{proof}
+
+\begin{lem}\label{lem:basic}
+In the notation of Theorem~\ref{thm:area},
+\[
+ \left|\sum_i \ip{f_i}{u_i}\right|\le C_1
+ \|\E_\s|F_\s|\|_2\,\|D\|_{L^2(\mathrm{HS})}.
+\]
+Here $\mathrm{HS}$ denotes the Euclidean norm of all matrix entries.
+\end{lem}
+\begin{proof}
+Set $Z_i=P\E_\s\s_i F_\s$. The divergence constraint gives
+$P F_\s=\sum_i\s_i Z_i$ because $P$ kills divergence-free fields.
+The lower Khintchine inequality with exponent $1/2$, for each of the two
+components, gives pointwise
+\[
+ (\sum_i |Z_i|^2)^{1/2}\le C(\E_\s|P F_\s|^{1/2})^2 .
+\]
+Apply Lemma~\ref{lem:mixed} and integrate against $D$ by Cauchy--Schwarz,
+using $\ip{f_i}{u_i}=\int\nabla u_i\cdot Z_i$.
+\end{proof}
+
+\section{Planar optimization}
+Let $J$ denote counterclockwise rotation through $\pi/2$.
+Fix $a>0$. For any smooth orientation preserving diffeomorphism $\Phi$ of the plane,
+put $g=(\det D\Phi)^{-1/2}D\Phi$ (here $D\Phi$ is the usual Jacobian matrix).
+The fluxes and tests transform by
+\[
+ \widetilde F_\s(\Phi(x))=\frac{D\Phi(x)F_\s(x)}{\det D\Phi(x)},\qquad
+ \widetilde u_i(\Phi(x))=u_i(x).
+\]
+Change of variables in the weak formulation preserves the divergence relations
+with the $f_i$ pushed forward, and preserves all pairings. Since the fields
+and tests have compact support the transformed hypotheses hold.
+Apply Lemma~\ref{lem:basic} and $2rs\le ar^2+a^{-1}s^2$. This yields
+\begin{equation}\label{eq:energy}
+ \left|\sum_i \ip{f_i}{u_i}\right|\le
+ \tfrac12 C_1\int\left[a(\E_\s|gF_\s|)^2+a^{-1}|gJD|_{\mathrm{HS}}^2\right].
+\end{equation}
+Indeed $Jg^{-T}=gJ$ for $\det g=1$.
+
+We can use \emph{any} bounded measurable $g(x)\in\mathrm{SL}_2(\R)$
+equal to the identity off a compact set on the right of~\eqref{eq:energy}.
+For clarity, approximate the positive symmetric square root of $g^Tg$
+by smooth such fields $S$ of determinant one, uniformly bounded with uniformly
+bounded inverses, equal to the identity outside a fixed compact set. This
+is done by convolution of the bounded traceless symmetric matrix logarithm
+and exponentiation, giving convergence almost everywhere.
+For each smooth $S$, the smooth planar Beltrami theorem produces a smooth
+orientation preserving global diffeomorphism $\Phi$ with
+$D\Phi=\rho R S$, where $\rho>0$ and $R$ is a rotation field.
+Indeed the complex-linear and antilinear coefficients of the real linear map
+$S$ are $\alpha,\beta$ with $|\alpha|^2-|\beta|^2=1$.
+Solve $\partial_{\bar z}\Phi=(\beta/\alpha)\partial_z\Phi$ with the
+principal normalization at infinity. The smooth coefficient is compactly supported
+with supremum norm strictly less than one. The classical smooth case gives
+a diffeomorphism, and the derivative differs from $S$ by complex multiplication.
+Rotations do not affect either norm in~\eqref{eq:energy}. Dominated convergence
+now proves the assertion.
+
+At a fixed point define a symmetric convex set by Minkowski addition,
+\[
+ K=\sum_{\s\in\signs}[-2^{-n}\sqrt a F_\s,2^{-n}\sqrt a F_\s]
+       + a^{-1/2} J D(B_2^n),
+\]
+where $B_2^n$ is the Euclidean unit ball. Writing $|K|$ for planar area,
+\begin{equation}\label{eq:area}
+ |K|=2a\E_{\s,\tq}|\det(F_\s,F_\tq)|
+       +4\E_\s|D^TF_\s|_2+\pi a^{-1}\sqrt{\det(DD^T)} .
+\end{equation}
+Integrate parallel slices of a symmetric convex body $L$. Adding $[-v,v]$
+increases its area by $4\sup_{w\in L}|\det(v,w)|$. The last summand in $K$ is an ellipse, possibly degenerate, and
+$\det(v,Jw)=v\cdot w$. This proves~\eqref{eq:area}, also for degenerate sets by continuity.
+
+There exists $g$ of determinant one for which $gK$ is contained in a disk
+of radius $\sqrt{|K|}$ if $K$ has interior. Indeed choose $v,w\in K$
+maximizing $d=\det(v,w)>0$. In their basis $K$ is contained in the unit
+coordinate square $[-1,1]^2$ by maximality, and contains the diamond of area
+$2d$. Send $v,w$ to $\sqrt d$ times the coordinate basis. For degenerate
+$K$ the containing radius can be made arbitrarily small.
+If $gK$ is in a disk of radius $r$, its support functions in the two coordinate
+directions show $\sqrt a\,\E_\s |gF_\s|\le 2r$ and
+$a^{-1/2}|gJD|_{\mathrm{HS}}\le\sqrt2 r$.
+Thus the pointwise infimum of the integrand in~\eqref{eq:energy}
+is at most $6|K|$.
+
+To justify optimizing under the integral, use successively the first $k$
+elements of a countable dense subset of $\mathrm{SL}_2(\R)$ starting with the
+identity. Choose the first minimizer at each point. Each field is bounded,
+measurable and the identity off a fixed compact set. Its integrand decreases
+to the infimum by continuity, dominated by the identity integrand.
+Equations~\eqref{eq:energy} and~\eqref{eq:area} give a bound by a constant times
+$aB+M+a^{-1}A$. Optimizing in $a>0$, with limiting choices permitted,
+proves Theorem~\ref{thm:area}.
+
+\section{An obstruction for atomic plans}
+For finite signed measures $f_i$ of mass zero and finite support, choose
+finite straight-segment fluxes $F_\s$ representing plans for
+$\sum_i\s_i f_i$. A directed segment $e$ carries coefficient $m_e\ge0$
+times its oriented unit tangent times length measure, and has length $d_e$.
+Let
+\[
+  X=\E_{\s,\tq}\sum_{e\in F_\s,\,e'\in F_\tq}
+   m_e m_{e'}\,
+    \mathbf 1_{\{e,e'\text{ meet and are not parallel}\}} .
+\]
+Endpoint contacts count as meetings. For smooth nonnegative compactly supported
+approximate identities, use the same convolution on every $F_\s$ and $f_i$.
+The divergence identity persists and the smoothed value of $B$ has
+$\limsup$ at most $X$. To see this, decompose the determinants bilinearly and
+use the triangle inequality. Parallel segments contribute zero. Disjoint segments
+eventually contribute zero. For two nonparallel segments majorize the convolved
+length densities by those of their full lines. The integral of the product of
+the two line densities is the reciprocal of the absolute determinant of the unit
+tangents by the linear change of variables to the two signed normal distances.
+This cancels the determinant factor. The pairings converge by continuity of $u_i$.
+Consequently for $1$-Lipschitz compactly supported tests one obtains
+\[
+ \left|\sum_i\ip{f_i}{u_i}\right|\le C\left(
+ \sqrt n\,\E_\s\sum_{e\in F_\s}m_e d_e+\sqrt{AX}\right).
+\]
+In particular suppose the union of supports of the measures has diameter $R>0$
+and each $f_i$ has transportation norm at least one. By finite transport duality
+choose norming tests on this union, vanishing at one fixed point of it.
+Prescribe zero outside the disk of radius $2R$ centered at that point.
+These prescriptions are jointly $1$-Lipschitz and admit scalar $1$-Lipschitz
+extensions. Then $A\le 2\pi nR^2$ by the arithmetic--geometric mean inequality
+on the two eigenvalues of $DD^T$. Hence if the expected cost of the plans is at
+most $L$ and $n\ge4C^2L^2$, we must have
+\[
+             R^2 X\ge n/(8\pi C^2).
+\]
+In general many tiny segments can carry large coefficients, and no adequate
+upper bound on $X$ follows from this argument. The result does not exclude
+such configurations.
+
+\section*{Background}
+The question and the reduction to finite cotype are discussed by A.~Naor,
+\emph{Metric dimension reduction, a snapshot of the Ribe program},
+\href{https://arxiv.org/abs/1809.02376}{arXiv:1809.02376}, Section~1.2.2.
+The mixed projection approach parallels S.~Dilworth, D.~Kutzarova, M.~Ostrovskii
+and T.~Speckhofer,
+\emph{Quotients of $L_1$ by subsequences of the Haar system have cotype 2},
+\href{https://arxiv.org/abs/2609.31542}{arXiv:2609.31542}.
+For the standard analytic inputs see E.~M.~Stein, \emph{Harmonic Analysis}
+(Princeton, 1993), and K.~Astala, T.~Iwaniec and G.~Martin,
+\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings
+in the Plane} (Princeton, 2009).
+\end{document}

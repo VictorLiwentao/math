@@ -23,6 +23,10 @@ Give the n-dimensional integer grid of side 64n³ the maximum metric. Suppose it
 
 Compare [Naor, Question 7](https://arxiv.org/pdf/1809.02376v1#page=6), [Andoni, Naor and Neiman, §1.5](https://arxiv.org/pdf/1509.08677), [Haar quotients](https://arxiv.org/abs/2609.31542), [Laakso graphs](https://arxiv.org/abs/2612.21110) and [Cheng and Liu](https://arxiv.org/abs/2612.09743). These are written arguments. No claim of formal verification or priority.
 
+## A necessary area bound
+
+The [companion paper](area.pdf) derives an area constraint on representations of sign sums in the plane. For finite transport plans this gives a bound involving weighted crossings. Controlling crossings across scales remains open here. [Source](area.tex)
+
 ## Reproduction
 
 Run the following commands with Python 3 and pdfLaTeX.
