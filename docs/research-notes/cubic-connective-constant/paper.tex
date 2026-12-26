@@ -1,0 +1,513 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.92in,headheight=13pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{154967}
+\definecolor{warm}{HTML}{A24117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Two integrals for the cubic lattice connective constant},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ord}{\mathcal O}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Op}{\mathcal S}
+\newcommand{\slot}{\Phi}
+\newcommand{\hood}{\mathcal D}
+\DeclareMathOperator{\Log}{Log}
+\title[Integrals for the cubic lattice connective constant]{Two convergent integrals for the\\ cubic lattice connective constant}
+\author{Wentao Li \and ChatGPT (OpenAI)}
+\date{December 25, 2026}
+\begin{document}
+\begin{abstract}
+We give two nested integral expressions for the connective constant
+of the simple cubic lattice. One uses six real variables and the other
+uses seven. The outer corrections have opposite signs and yield
+two-sided bounds with an explicit error estimate.
+A clock at each occupied site excludes spurious cycles in three dimensions.
+A single Fourier average enforces agreement of all the clocks.
+The frequencies grow very rapidly, making the formulas ill-suited
+to computing decimal digits.
+\end{abstract}
+\maketitle
+
+\section{The value as a definite integral}
+A self-avoiding walk starts at the origin, takes steps in
+$\hood=\{\pm e_1,\pm e_2,\pm e_3\}$ and visits each site at most once.
+Write $c_n$ for the number of such $n$-step walks, $c_0=1$ and
+$\mu=\lim c_n^{1/n}$. Slade \cite[\S2.1.2]{Slade} discusses the problem
+of evaluating $\mu$. We seek an expression without any walk counts,
+unspecified thresholds or limits of finite computations as inputs.
+
+For a function $H$ on $[16,\infty)$ put
+\begin{equation}\label{J}
+ J(H)=\frac1{\log 2}\left[
+ \int_{16}^{32}\frac{H(r)}{r^2}\,\dd r
+ +\int_{16}^\infty\frac{H(2r)/2-H(r)}{r^2}\,\dd r\right].
+\end{equation}
+
+\begin{theorem}\label{main}
+For the explicit functions $F,G$ of Section~\ref{formula},
+\begin{equation}\label{answer}
+ \boxed{\displaystyle
+ \mu=\exp\left(6\left(\frac{J(F)}5\right)^{5/6}\right)
+     =\exp\left(6\left(\frac{J(G)}5\right)^{5/6}\right).}
+\end{equation}
+The integrals converge absolutely in the prescribed order. The second
+integrand in \eqref{J} is nonpositive for $F$ and nonnegative for $G$.
+If $J_R$ ends the second integral at $R\ge16$ and $L=J(F)=J(G)$, then
+\begin{equation}\label{tail}
+ L-\frac{16}{\sqrt R}\ \le\ J_R(G)\ \le\ L\ \le\
+ J_R(F)\ \le\ L+\frac{16}{\sqrt R}.
+\end{equation}
+\end{theorem}
+
+\noindent\textbf{Idea.}
+A soft constraint on walk length turns the exponential growth rate
+into a linear coefficient. Splitting a walk and concatenating bridges
+give inequalities in opposite directions. Integrating the
+two resulting differences recovers this coefficient. To specify the
+integrands using only local data, we place a clock on each occupied site.
+The clock increases at each step, even if a path winds through space.
+This replaces any reliance on planar turning numbers.
+
+\medskip
+\noindent\textbf{Scope.} Equation~\eqref{answer} is an integral representation.
+The phases still encode lattice constraints. We obtain neither an
+algebraic evaluation comparable to the honeycomb result \cite{DS}
+nor an improvement in numerical bounds. Section~\ref{finite} gives
+finite certificates for the value, including error from the length cutoff.
+
+\clearpage
+\section{The integrands}\label{formula}
+All ingredients of \eqref{answer} are given here.
+Section~\ref{walks} explains why they work.
+
+\smallskip
+\noindent\textbf{An integration operator.}
+For a variable $y$ write
+\[
+ W(y)=\frac{\arccos^2(-\cos(2\pi y))}{8\pi^2},\qquad
+ \Op_y f=\int_{\R}(f-W(y)\partial_y^2 f)\,\dd y .
+\]
+Use $\Op_y^+$ for the same integral over $[1/2,\infty)$.
+Set $\Op_x=\Op_{x_1}\Op_{x_2}\Op_{x_3}$ for $x\in\R^3$.
+Only $f$ is differentiated. For the angle $u$, use
+$\avg{f}=(2\pi)^{-1}\int_0^{2\pi} f\,\dd u$.
+
+\smallskip
+\noindent\textbf{Phases and weights.}
+Take $r\ge16$, $t\ge1/2$, $b=2t+1$ and put
+\begin{align*}
+ A(x,t)&=8t^4+\sum_{j=1}^3 (x_j+t)b^{j-1},
+ &\slot(x,t)&=\exp(\ii u\,7^{A(x,t)}),\\
+ D(z)&=\tfrac12\left(1+\frac{z}{\sqrt{z^2+\cos^2(\pi z)}}\right),&
+ \eta(z)&=D(\tfrac12-z)D(\tfrac12+z).
+\end{align*}
+Write $d_{j,\pm}=D(t+\tfrac12\pm x_j)$ and put
+\[
+ a=\frac1{12(1+r^5)},\qquad
+ C(x,t)=\prod_{j=1}^3\prod_{\pm}
+ d_{j,\pm}\exp\big(-(1-d_{j,\pm})x_j^6\big).
+\]
+Choose one of the two columns. A new variable $h\ge1/2$ occurs only in
+the second column.
+\[
+\begin{array}{c|cc}
+ & F & G\\ \midrule
+ \Delta(t)&(t-1)^6-(t-2)^6+\eta(t-1)&t^6-(t-1)^6\\
+ M(x)&1-\prod_{j=1}^3\eta(x_j)&D(x_1-\tfrac12)D(h+\tfrac12-x_1)\\
+ E(x)&1&\eta(h-x_1)\\
+ v(t)&1&1/(8t^2)
+\end{array}
+\]
+Define the following functions for the chosen column, suppressing $r,u,h$.
+\begin{align}
+ P(x,t)&= M(x) C(x,t)\,
+   \frac{\exp(-\Delta(t)/r^5)}{\slot(x,t)}, \nonumber\\
+ T(x)&=a\,\Op_t^+\left(P(x,t)\sum_{d\in\hood}\slot(x+d,t+1)\right),
+ & B(x)&=\Op_t^+\left(P(x,t)E(x)v(t)a^{1-t}\right).
+ \label{local}
+\end{align}
+Use the principal logarithm and set
+\begin{equation}\label{integral}
+ I=\left\langle
+ \left(\sum_{d\in\hood}\slot(d,1)\right)
+ \exp\!\left(\Op_x\Log(1+T(x))\right)
+ \Op_x\!\left(\frac{B(x)}{1+T(x)}\right)
+ \right\rangle.
+\end{equation}
+Finally, using subscripts for the column,
+\begin{equation}\label{fg}
+ F(r)=\log(1+I_F),\qquad G(r)=\log\big(\Op_h^+ I_G\big).
+\end{equation}
+Both real logarithms have positive arguments. The distinct variables
+in \eqref{J}--\eqref{fg} are $r,u,x_1,x_2,x_3,t$ and, for $G$, $h$.
+Every sum or product defining these kernels has at most six terms.
+
+\medskip
+\noindent\textbf{Why the sixth power?}
+In the region $|x_j|\le t+1$ the address $A$ grows at most as $t^4$.
+Differentiation therefore costs at most an exponential in $t^4$ times a
+polynomial. The increment $\Delta(t)$ grows as $6t^5$ and absorbs this cost.
+
+\clearpage
+\section{How the integral isolates one walk}\label{walks}
+For $n\ge1$, a \emph{bridge} is a self-avoiding walk $\omega$ with
+$0<(\omega_j)_1\le(\omega_n)_1$ at times $1\le j\le n$.
+Let $b_n$ count these walks. Write $s_+=\max(s,0)$.
+
+\begin{prop}\label{eval}
+The two logarithms have the following expansions.
+\begin{equation}\label{series}
+ \ee^{F(r)}=\sum_{n\ge0}c_n\exp\big(-(n-1)_+^6/r^5\big),
+ \qquad
+ \ee^{G(r)}=\sum_{n\ge1}\frac{b_n}{8n^2}\exp\big(-n^6/r^5\big).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We first perform the calculation. The convergence estimates that justify
+these steps are given immediately below.
+
+\smallskip
+\noindent\textbf{Integer sampling.}
+On the interval $[k-1/2,k+1/2]$, $k\in\Z$, the function $W$ is
+$\tfrac12(\tfrac12-|y-k|)^2$. Both $W$ and its first derivative
+vanish at the ends. Its second derivative is $1$ away from $k$, and
+its first derivative jumps by $-1$ at $k$. Two integrations by parts
+give
+\[
+ \int_{k-1/2}^{k+1/2}(f-Wf'')\,\dd y=f(k).
+\]
+Thus $\Op_y$ sums over all integers and $\Op_y^+$ sums over the positive
+integers. At half-integers $D$ is the indicator of positivity. At
+integer arguments $\eta$ is the indicator of zero and $C$ is the
+indicator of $\|x\|_\infty\le t$.
+
+\smallskip
+\noindent\textbf{One choice at each site.}
+Fix an integer $h\ge1$ in column $G$. After sampling in $x$, the last
+two factors in the angle average \eqref{integral} together become
+\begin{equation}\label{sites}
+ \sum_{y\in\Z^3} B(y)
+ \prod_{\substack{x\in\Z^3\\x\ne y}} (1+T(x)).
+\end{equation}
+The term $B(y)$ selects the unique terminal site. Each other site is
+unused or selects one transition in $T$. No site can be selected twice.
+Since $M(0)=0$, the origin is reserved for the initial step, supplied
+by the first factor in \eqref{integral}.
+
+Write $(x,t)$ for a site together with a positive integer arrival time.
+The initial step emits a factor $\slot(d,1)$. A transition at $x$ consumes
+$\slot(x,t)$ by multiplying by its inverse and emits $\slot(x+d,t+1)$.
+The terminal site consumes but does not emit. Every such pair satisfies
+$\|x\|_\infty\le t$, including pairs just emitted, by the triangle inequality.
+
+\smallskip
+\noindent\textbf{No cancellation between distinct addresses.}
+For fixed integer $t$, the three digits $x_j+t$ in base $2t+1$
+specify $x$ uniquely. The addresses occupy the integer interval
+$[8t^4,8t^4+(2t+1)^3-1]$, which lies strictly below $8(t+1)^4$.
+Let $m_{x,t}$ be the number of emissions minus consumptions of a pair.
+Each of the six neighbors can supply it at most once, including the
+origin. Hence $-1\le m_{x,t}\le6$. The average vanishes unless
+\[
+ \sum_{x,t} m_{x,t}\,7^{A(x,t)}=0.
+\]
+In a finite term of the expansion, division by the lowest power with
+nonzero coefficient and reduction modulo seven rule out this equality
+unless every $m_{x,t}$ vanishes.
+
+\smallskip
+\noindent\textbf{No extra components.}
+Every selected nonorigin site now has exactly one predecessor.
+Following predecessors reduces the time by one at each step, so it
+must reach the initial step. Thus all sites lie on one directed path.
+Conversely a self-avoiding walk of positive length gives exactly one
+surviving term, with its true arrival times. In column $G$ the factors
+$M,E$ require $1\le x_1\le h$ throughout and $x_1=h$ at the end.
+Summing over $h$ counts each bridge once.
+
+A path of length $n$ has $n-1$ transitions, so $a^{n-1}$ cancels
+$a^{1-n}$ from its terminal site. The sum of the $\Delta(t)$ from
+$1$ through $n$ telescopes to $(n-1)^6$ in column $F$ and $n^6$ in
+column $G$. The special term $\eta(t-1)$ in column $F$ corrects the first
+increment. The factor $v(n)$ gives the remaining weight. The empty
+walk is supplied by the $1$ in \eqref{fg}. This proves \eqref{series}.
+\end{proof}
+
+\section{Justification of the inner integrations}\label{analytic}
+
+\noindent\textbf{Clocks.}
+Keep $r$ in any compact subinterval of $[16,\infty)$.
+The functions $D$ and $\eta$ are real analytic on $\R$ with bounded
+derivatives of each order, since the denominator in $D$ never vanishes.
+For large $|z|$, $\eta$ and its derivatives of any fixed order are
+$O((1+|z|)^{-2})$. Indeed the factor with large negative argument
+has this bound by rationalizing $1+z/\sqrt{z^2+\cos^2(\pi z)}$.
+All derivatives of any fixed order of a phase or its inverse are
+bounded in modulus by
+$\exp(K(1+t+\|x\|_\infty)^4)$, uniformly in $0\le u\le2\pi$,
+with $K$ depending on the order. This follows by the chain rule and
+the degree of $A$. The bound includes phases evaluated at $(x+d,t+1)$.
+
+The clock weight satisfies $\Delta(t)=6t^5+O(t^4)$ at infinity,
+and $a^{1-t}\le\exp(Kt)$ on our compact range of $r$. Set
+$X=\|x\|_\infty$. If $X>t+1/2$, one factor of $C$ at a largest
+coordinate has $d_{j,\pm}\le1/2$, giving decay $\exp(-X^6/2)$
+even after differentiation up to polynomial factors. If $X\le t+1/2$,
+the clock weight alone dominates the phase derivative bound.
+Consequently for each fixed number of derivatives the two integrands
+inside $\Op_t^+$ in \eqref{local} and their derivatives are bounded by
+\[
+ K'\exp\big(-c(t^5+X^5)\big)
+\]
+with $c>0$, uniformly in $h$. For the terminal term this bound can
+also include $(1+h)^{-2}$ in column $G$, after decreasing $c$: use
+$1+h\le (1+|h-x_1|)(1+X)$ and the decay of $\eta(h-x_1)$.
+These estimates justify sampling and differentiation under the integral.
+The same estimates with $t$ omitted hold after integration.
+
+\medskip
+\noindent\textbf{Sites.}
+At each positive integer $k$ both increments satisfy $\Delta(k)\ge k-1$.
+Sampling in $t$ first, even for real $x,h$, gives
+\[
+ |T(x)|\le 6a\sum_{k\ge1}\exp(-(k-1)/r^5)
+ \le6a(1+r^5)=\tfrac12.
+\]
+Thus the principal logarithm and the quotient in \eqref{integral} are
+well defined. They inherit the spatial decay with derivatives, using
+$|\Log(1+T)|\le 2|T|$. Hence the spatial integrations are absolutely
+convergent, as are the first two $h$ derivatives needed for sampling
+the height. The terminal term retains the $(1+h)^{-2}$ decay, so
+the last integration in \eqref{fg} is justified as well.
+
+\medskip
+\noindent\textbf{Expansion.}
+Write $T_*,B_*$ for the sums of absolute values of the individual
+clock and direction terms after sampling. The same decay estimates
+give finite spatial sums of $T_*,B_*$ uniformly in $u$.
+The absolute sum of terms in \eqref{sites} is bounded by
+$\exp(\sum_x T_*(x))\sum_y B_*(y)$. Finite choices of occupied sites
+exhaust this expansion, permitting the angle integration term by term.
+In particular all inner quantities exist for each fixed $r$. We do
+not interchange the outer scale integral with a phase expansion.
+
+\section{Two inequalities in opposite directions}
+In this section $r\ge16$ and we work with the identities
+\eqref{series}. We prove
+\begin{equation}\label{sign}
+ F(2r)\le2F(r),\qquad G(2r)\ge2G(r).
+\end{equation}
+
+\noindent\textbf{Upper side.}
+Split a walk of length $n$ after $i=\lfloor n/2\rfloor$ steps
+and translate the remaining $j=n-i$ steps to start at zero.
+The ordered pair determines the original walk. For $n\ge1$,
+$i-1$ and $j-1$ are both at most $(n-1)/2$. Consequently
+\[
+ (i-1)_+^6+(j-1)_+^6\le (n-1)_+^6/32 .
+\]
+This also holds at $n=0$. Its direction makes the weight of the
+pair at scale $r$ at least the weight of the original at scale $2r$.
+Summing proves the first inequality. The shift by one in the weight
+keeps this true for odd lengths.
+
+\medskip
+\noindent\textbf{Lower side.}
+Two bridges of the same length $n$ concatenate to a bridge of
+length $2n$. The translated second bridge lies strictly beyond the
+terminal plane of the first after their junction. Splitting at $n$
+recovers the pair, so $b_{2n}\ge b_n^2$. With $w_n=1/(8n^2)$,
+Cauchy--Schwarz gives
+\begin{align*}
+ \ee^{2G(r)}
+ &\le\left(\sum_{n\ge1}\frac{w_n^2}{w_{2n}}\right)
+      \left(\sum_{n\ge1} w_{2n} b_n^2\exp(-2n^6/r^5)\right)
+ \le \ee^{G(2r)} .
+\end{align*}
+The first factor is $\sum_{n\ge1}1/(2n^2)\le1$ by integral
+comparison. The second fits into the even terms at scale $2r$.
+This explains the weight $v$ in column $G$.
+
+\section{Extracting the coefficient}\label{growth}
+Put $\alpha=\log\mu$. Cutting arbitrary walks gives
+$c_{m+n}\le c_mc_n$, so the limit defining $\mu$ exists and
+$c_n\ge\mu^n$. Since $3^n\le c_n\le6^n$ by monotone walks and
+unrestricted walks, $1<\alpha<2$.
+
+\begin{lemma}\label{hw}
+For $n\ge0$ one has
+\[
+ \mu^n\le c_n\le (n+1)\exp(2\sqrt{2(n+1)})\, b_{n+1},
+ \qquad b_{n+1}\le\mu^{n+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is a convenient all-length version of the Hammersley--Welsh
+argument \cite{HW,lectures}. Put $b_0=1$. Concatenation gives
+$b_m b_n\le b_{m+n}$. Iterating $b_m^k\le c_{km}$ and taking
+$k$th roots gives the last assertion.
+
+Let $h_j$ count walks whose first coordinate is strictly positive
+after time zero, with $h_0=1$. Split such a walk of positive length
+at the last maximum of its first coordinate, then at the last minimum
+of the remainder, and continue alternating. Reflect the first
+coordinate of the descending pieces and translate the pieces to
+concatenate them. They are bridges. Their spans are strictly decreasing
+positive integers, since after each chosen extremum the path never
+revisits that level and the first piece starts at a strict minimum.
+The sum of the spans is at most $j$. Given the spans, the cut times
+are the last visits of the unfolded bridge to their successive
+partial sums. Thus unfolding is injective when the spans are recorded.
+The number of possible lists, for $s>0$, is at most
+\[
+ \ee^{sj}\prod_{k\ge1}(1+\ee^{-sk})
+ \le\exp(sj+1/s).
+\]
+Taking $s=j^{-1/2}$ yields $h_j\le\exp(2\sqrt j)b_j$, also true at
+zero. Split an unrestricted walk at its last minimum in the first
+coordinate, at time $m$. Its tail translates to a positive walk.
+Reverse the prefix and prepend one step from one level below the
+minimum to obtain a positive walk of length $m+1$. Translation loses
+no information since the original starting site was fixed. Hence
+\[
+ c_n\le\sum_{m=0}^n h_{m+1}h_{n-m}
+ \le (n+1)\exp(2\sqrt{2(n+1)})b_{n+1}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The maximum of $\alpha z-z^6$ for $z\ge0$ occurs at
+$z_*=(\alpha/6)^{1/5}$ and equals $L=5(\alpha/6)^{6/5}$.
+We show that for $r\ge16$,
+\begin{equation}\label{quant}
+ Lr-16\sqrt r\le G(r)\le F(r)\le Lr+16\sqrt r .
+\end{equation}
+The middle inequality is termwise. For the upper bound, restrict
+first to $n\le2r+1$. Then
+\[
+ \alpha n-(n-1)_+^6/r^5\le Lr+2.
+\]
+By Lemma~\ref{hw}, replacing $\alpha n$ with $\log c_n$ costs at
+most $2+\log(4r)+2\sqrt{8r}\le2+8\sqrt r$.
+There are at most $4r$ such terms. For $n>2r+1$ the penalty is
+at least $32(n-1)\ge16n$, so the remaining sum is less than one
+by $c_n\le6^n$. Taking logarithms gives the stated upper bound.
+
+For the lower bound use just $m=\lfloor r z_*\rfloor$ in the
+bridge sum, where $1\le m\le r$. We have
+$\alpha m-m^6/r^5\ge Lr-2$. Lemma~\ref{hw} gives
+\[
+ G(r)\ge Lr-2-\alpha-\log m-2\sqrt{2m}-\log(8m^2)
+       \ge Lr-16\sqrt r.
+\]
+This proves \eqref{quant}. A change of variable in the finite
+integrals defining $J_R$ now gives the key cancellation
+\begin{equation}\label{cancel}
+ J_R(H)=\frac1{\log 2}\int_R^{2R}\frac{H(r)}{r^2}\,\dd r .
+\end{equation}
+The error relative to $L$ is at most $16/\sqrt R$ for either
+choice of $H$. By \eqref{sign}, $J_R(F)$ decreases and $J_R(G)$
+increases, proving \eqref{tail} and absolute convergence.
+Solving for $\mu$ proves \eqref{answer}.
+\end{proof}
+
+\section{A version with analytic sampling kernels}\label{poisson}
+The piecewise quadratic $W$ can be eliminated. With $y$ on either
+domain of integration and $0<\rho<1$ use
+\[
+ D_\rho(y)=1-2\rho\cos(2\pi y)+\rho^2,\qquad
+ P_\rho(y)=\frac{1-\rho^2}{D_\rho(y)},\qquad
+ Q_\rho(y)=\frac{\sin(2\pi y)}{\pi D_\rho(y)} .
+\]
+One may replace $\Op_y$ or $\Op_y^+$ by
+\begin{equation}\label{alt}
+ \int_0^1\int\big(f(y)-Q_\rho(y) f'(y)\big)\,\dd y\,\dd\rho.
+\end{equation}
+Indeed $\partial_\rho P_\rho=\partial_y Q_\rho$ by differentiation.
+On each unit cell with integer center $k$, integration by parts has
+no boundary term, since $Q_\rho$ vanishes at the endpoints.
+The integral of $P_\rho f$ on the cell starts at the integral of
+$f$ and tends to $f(k)$ as $\rho\uparrow1$: the Poisson kernel has
+integral one and tends uniformly to zero away from $k$.
+This proves \eqref{alt} cell by cell. Absolute convergence follows
+from the bound $\int_{k-1/2}^{k+1/2}|Q_\rho(y)|\,\dd y
+=O(1+|\log(1-\rho)|)$ by substitution, and the summable cell
+suprema in Section~\ref{analytic}.
+
+The three spatial variables can share a single $\rho$. Differentiate
+$\prod_j P_\rho(x_j)$ in $\rho$ and integrate by parts in the
+differentiated coordinate. The resulting integrand is
+\[
+ f(x)-\sum_{j=1}^3 \partial_{x_j}f(x) Q_\rho(x_j)
+                 \prod_{\ell\ne j}P_\rho(x_\ell).
+\]
+The other two factors have unit mass in their cells, so the same
+absolute convergence argument applies. This version uses only first
+derivatives per sampling stage and adds two variables for $F$ and
+three for $G$. Its elementary kernels are real analytic in the
+interiors of their domains. This assertion concerns the kernels and
+does not require analyticity of intermediate integrals.
+
+
+\subsection{Bounded intervals in the six- and seven-variable formulas}
+Each integral can be given a continuous integrand on a compact interval,
+with its exterior parameters fixed. For the correction in \eqref{J}
+put $r=s^{-4}$. By \eqref{quant} the transformed integrand is
+$O(s)$ at zero. For the height integral put $h=s^{-1/2}-1/2$
+on $(0,1]$. The decay in Section~\ref{analytic} makes the new integrand
+$O(s^{1/2})$. For the spatial coordinates use $y=\tan(\pi(s-1/2))$
+and for time use $t=1/s-1/2$. Their integrands tend to zero at
+the infinite endpoints even after multiplication by the Jacobians.
+All these substitutions take place after the indicated
+differentiations. This gives a compact nested formula. There is no
+claim of a uniform bound on all inner integrands as $r$ increases.
+
+\input{finite}
+\begin{thebibliography}{9}
+\bibitem{lectures}
+R. Bauerschmidt, H. Duminil-Copin, J. Goodman and G. Slade,
+\emph{Lectures on self-avoiding walks}, in Probability and Statistical
+Physics in Two and More Dimensions, Clay Math. Proc. \textbf{15}
+(2012), 395--467. \arx{1206.2092}, \S2.1, especially Proposition~2.5
+and Theorem~2.6.
+\bibitem{DS}
+H. Duminil-Copin and S. Smirnov,
+\emph{The connective constant of the honeycomb lattice equals
+$\sqrt{2+\sqrt2}$}, Ann. of Math. (2) \textbf{175} (2012), 1653--1665.
+\href{https://doi.org/10.4007/annals.2012.175.3.14}{doi:10.4007/annals.2012.175.3.14}.
+\bibitem{HW}
+J. M. Hammersley and D. J. A. Welsh,
+\emph{Further results on the rate of convergence to the connective
+constant of the hypercubical lattice}, Quart. J. Math. Oxford Ser. (2)
+\textbf{13} (1962), 108--110.
+\bibitem{Hen}
+A. Henriksson, \emph{Exact self-avoiding walk counts by signed sums
+across sparse cuts}, preprint, December 8, 2026.
+\href{https://zenodo.org/records/24968707/files/Walk-Cuts.pdf}{Zenodo 24968707},
+Theorem~1 and Proposition~2.
+\bibitem{Slade}
+G. Slade, \emph{Self-avoiding walk, spin systems, and renormalization},
+Proc. R. Soc. A \textbf{475} (2019), 20180549.
+\arx{1808.04476}, \S\S2.1.2--2.1.3.
+\bibitem{Zbarsky}
+S. Zbarsky, \emph{Asymptotically faster algorithm for counting
+self-avoiding walks and self-avoiding polygons}, \arx{1903.04054}, \S3.
+\end{thebibliography}
+\end{document}

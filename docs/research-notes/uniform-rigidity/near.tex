@@ -1,0 +1,200 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Near isometric rigidity below two}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\overline{\mathbb N}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ulim}{\lim_{i,\U}}
+\newcommand{\vlim}{\lim_{j,\V}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Lp}{L_p}
+\newcommand{\Lq}{L_q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\dV}{\,d\nu}
+\newcommand{\dm}{\,dm}
+\newcommand{\dP}{\,d\mathbb P}
+\newcommand{\gN}{\boldsymbol n}
+\newcommand{\cd}{\mathcal D}
+\newcommand{\hot}{\mathsf H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\clos}{\overline}
+\title[Near isometric rigidity below two]{Near isometric coarse embeddings of $L_p$ below two}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026 (working draft)}
+\begin{document}
+\begin{abstract}
+For a fixed $1<p<2$, a complemented subspace of $L_p$ which admits a coarse Lipschitz embedding of $L_p$ of sufficiently small distortion contains a complemented copy of $L_p$. Here the distortion threshold may depend on the projection norm. The proof first corrects the image of every finite sign cube to a signed point evaluation, with uniform errors, then obtains a linear map by taking weak limits. In particular any Banach space coarsely equivalent to $L_p$ with sufficiently small distortion depending only on $p$ is linearly isomorphic to it.
+\end{abstract}
+\maketitle
+
+All spaces are real and $L_p=L_p[0,1]$. We distinguish the source $S$ with probability $\mu$ from the target $\Omega$ with probability $\nu$.
+
+\begin{main}\label{main}
+Let $1<p<2$ and $K\ge1$. There is $\eta=\eta(p,K)>0$ such that the following holds. Suppose $X\subset L_p(\Omega)$ is the range of a linear projection $P$ of norm at most $K$. Suppose a map $F:L_p(S)\to X$ satisfies, for some $a>0$, $b\ge0$,
+\[
+ a\norm{x-y}_p-b\le\norm{F(x)-F(y)}_p\le (1+\eta)a\norm{x-y}_p+b.
+\]
+Then $X$ contains a complemented copy of $L_p$ and is isomorphic to $L_p$.
+\end{main}
+
+Uniform rigidity in the sense of Johnson, Lindenstrauss and Schechtman \cite[\S8, Question 1(a)]{JLS} asks for all uniform homeomorphisms, with no distortion bound. Their question remains open here. Our argument assumes a specified embedding of the target as a complemented subspace, and uses the near-isometry hypothesis in this given norm.
+
+\section{Correcting finite sign cubes}
+
+For $F$ as above, replace $F(x)$ by $(F(Rx)-F(0))/(Ra)$ with $b/(Ra)\le\eta$. Write $o(1)$ for a bound tending to zero as $\eta\downarrow0$, for fixed $p,K$, uniformly in the choices of map, sign functions and partitions. Thus on the unit ball the distance error is $o(1)$, and $F(0)=0$. By uniform convexity, the image of the midpoint of two points differs from the midpoint of their images by $o(1)$. Indeed this follows by the definition of uniform convexity for pairs at distances bounded below, and the triangle inequality for the rest. Hence $F(-x)=-F(x)+o(1)$ and $F(x+y)=F(x)+F(y)+o(1)$ whenever all arguments belong to that ball.
+
+Let $v=F(1)$ and let $\lambda=|v|^p\nu/\norm v_p^p$.
+For every sign function $r:S\to\{-1,1\}$ take
+$\sigma_r=\operatorname{sgn}(F(r)/v)$, using the value $1$ for zero arguments or zero denominators.
+
+\begin{lemma}\label{boolean}
+One has $\norm{F(r)-v\sigma_r}_p=o(1)$ uniformly in $r$. For all $r,s$,
+\[
+ \lambda\{\sigma_{rs}\ne\sigma_r\sigma_s\}=o(1).
+\]
+If $r,s$ have disjoint negative sets, then
+$\lambda\{\sigma_r=\sigma_s=-1\}=o(1)$. Also
+$\lambda\{\sigma_{-1}=1\}=o(1)$.
+\end{lemma}
+\begin{proof}
+For the partition $A_i$ of $S$ into at most four nonempty sets given by the pair $(r,s)$ put $v_i=F(\mathbf 1_{A_i})$. Distinct $i,j$ satisfy
+\[
+ \norm{v_i}_p^p+\norm{v_j}_p^p-
+ \tfrac12(\norm{v_i+v_j}_p^p+\norm{v_i-v_j}_p^p)=o(1)
+\]
+by approximate additivity and the distance bounds. For scalar arguments the left side dominates $c_p\min(|v_i|,|v_j|)^p$ for some $c_p>0$. Indeed the mean of the two powers is at most $(|v_i|^2+|v_j|^2)^{p/2}$ by concavity, and after scaling the smaller magnitude to one the gap is at least $2-2^{p/2}$.
+At each output choose $i$ of maximal $|v_i|$, breaking ties measurably. The $L_p$ norm of the sum of the remaining absolute values is $o(1)$ by the pairwise estimates. Approximate additivity then gives $v=v_i+o(1)$ and $F(r)=r(A_i)v+o(1)$ in $L_p$, with the same choice of $i$ for $s$ and $rs$. Whenever the chosen sign disagrees with $\sigma_r$, the pointwise error is at least $|v|$. This proves the assertions.
+\end{proof}
+
+Fix a level $n$ and identify its dyadic signs with the group $G=\{-1,1\}^{2^n}$. A character is a product of coordinates, with the empty product allowed.
+\begin{lemma}\label{select}
+There is a measurable coordinate $J(\omega)$ such that
+\[
+ \sup_{r\in G}\lambda\{\sigma_r\ne r_{J}\}=o(1).
+\]
+\end{lemma}
+\begin{proof}
+At a fixed $\omega$, write $f(r)=\sigma_r(\omega)$. With $r,s$ independent uniform on $G$, let $e=\Pr(f(rs)\ne f(r)f(s))$. Orthogonality gives
+\[
+ 1-2e=\E f(rs)f(r)f(s)=\sum_\chi\widehat f(\chi)^3
+ \le\max_\chi\widehat f(\chi)
+\]
+by Parseval. A maximizing character $\chi_\omega$ therefore differs from $f$ with probability at most $e$. Integrate over $\lambda$ and use Lemma~\ref{boolean}. For each fixed $r$, compare at $s$ and $rs$ for random $s$ and use the multiplicative estimate once more. This yields
+$\sup_{r\in G}\lambda\{\sigma_r\ne\chi_\omega(r)\}=o(1)$.
+The empty character occurs on a set of $\lambda$-measure $o(1)$ by testing $-1$.
+Choose independently for each coordinate the pair of signs $(+,+),(+,-),(-,+)$ with equal probabilities. If the character uses $m\ge2$ coordinates, the probability that both its values are negative is
+$(1-2\cdot3^{-m}+(-1/3)^m)/4\ge 1/6$.
+By Lemma~\ref{boolean} and the uniform approximation, the integral of this probability is $o(1)$. Thus almost all characters use exactly one coordinate, up to error $o(1)$. Define $J$ by that coordinate, using any default on the exceptional set.
+\end{proof}
+
+\section{Linearization and a diagonal test}
+
+Let $r=1-2\mathbf 1_A$ for $A$ a union of level-$n$ cells. By comparing $F(r)$ with $F(1)$, Lemmas~\ref{boolean} and \ref{select} yield
+$\lambda\{J\in A\}\le\mu(A)+o(1)$, where membership means the selected cell is in $A$. The union $B$ of the cells receiving more than twice their own mass therefore receives mass $o(1)$. For $h$ on $S$ define $Q_n h$ on $\Omega$ to be its average on the selected cell, replaced by zero on $\{J\in B\}$. For $t=p$ and $t=p'=p/(p-1)$ we have
+\[
+ \norm{Q_n h}_{L_t(\lambda)}\le2^{1/t}\norm h_{L_t(\mu)},\qquad
+ \sup_{r\in G}\norm{vQ_n r-F(r)}_p=o(1).
+\]
+By weak subsequential compactness on a common countable dense set, we obtain a single operator $Q$ with both norm bounds. The two limits agree by testing bounded functions. Every dyadic sign belongs to all sufficiently large sign cubes. Hence $\norm{vQr-F(r)}_p=o(1)$ for all dyadic signs by weak lower semicontinuity.
+
+Define $T:L_p(S)\to X$ by $Th=P(vQh)$ and $R:X\to L_p(S)$ by
+\[
+ \langle Rx,h\rangle=\int_\Omega x\,|v|^{p-2}v\,Qh\,d\nu
+ \qquad(h\in L_{p'}(S)).
+\]
+Both are bounded by H\"older and the two bounds on $Q$. For any dyadic sign $r$, the image $Tr$ differs from $vQr$ by $o(1)$ since $PF(r)=F(r)$ and $K$ is fixed. Thus
+\[
+ \langle RT r,r\rangle=\norm v_p^p\int |Qr|^2\,d\lambda+o(1)\ge 1-o(1),
+\]
+using $\norm{vQr}_p\ge1-o(1)$ and $p<2$. In particular for $\eta$ sufficiently small these pairings are at least $1/2$.
+
+\begin{lemma}\label{factor}
+Suppose $1<p<2$ and $D:L_p[0,1]\to L_p[0,1]$ is bounded, with $\langle Dr,r\rangle\ge c>0$ for all dyadic signs. The identity of $L_p$ factors through $D$.
+\end{lemma}
+\begin{proof}
+For level $n$ let $\epsilon_n$ be a uniform random dyadic sign. The operators $\E M_{\epsilon_n} D M_{\epsilon_n}$, where $M$ denotes multiplication, have a subsequential weak operator limit. It commutes with every dyadic indicator by independence of the signs on the cells, hence equals multiplication by some $g\in L_\infty$. In fact apply the limit operator to $1$ to get $g$, test on dyadic sets to bound its essential supremum, and use density. We have $\int g\ge c$.
+
+For every fixed measurable $A$,
+\[
+ \langle D(\epsilon_n\mathbf 1_A),\epsilon_n\mathbf 1_A\rangle
+ \longrightarrow\int_A g\,d\mu
+\]
+in probability along the chosen subsequence. Indeed writing $B_i$ for the intersections of $A$ with the level-$n$ cells, the variance is at most $2\sum_{i,j}|\langle D\mathbf1_{B_i},\mathbf1_{B_j}\rangle|^2$. For fixed $i$, the sum over $j$ is at most $\norm D^2\mu(B_i)^{2/p}$ by the $L_1$ bound followed by the $L_p$ bound. Its sum over $i$ tends to zero. Also $\epsilon_n\mathbf1_A$ tends weakly to zero in probability in $L_p$ and $L_{p'}$ by the same variance calculation on scalar integrals. We may alter an arbitrarily small fraction of the signs on $A$ to split $A$ into two sets of exactly equal measure, since $\int_A\epsilon_n\to0$ in probability. This changes all the preceding tests by a quantity tending to zero.
+
+Take as root a set $E$ of positive measure on which $g\ge c/2$. Starting with $E$, successively bisect each node $A$ using the preceding balanced signs $r_A$, in breadth first order. Put $b_A=r_A\mathbf1_A/\mu(A)^{1/p}$ and $b_A^*=r_A\mathbf1_A/\mu(A)^{1/p'}$. If $i,j$ number the nodes, we can require
+\[
+ d_i=\langle Db_i,b_i^*\rangle\ge c/4,\qquad
+ |\langle Db_i,b_j^*\rangle|\le \tau 2^{-i-j}\quad(i\ne j).
+\]
+At each stage only finitely many conditions concern earlier nodes. The system $b_i$ spans a copy $Y$ of the mean-zero $L_p[0,1]$ by its dyadic distribution. Its natural projection $J$ is conditional expectation on $E$ onto the generated sigma algebra followed by subtraction of the mean on $E$, extended by zero outside. The coordinates are $b_i^*$. By unconditionality of the Haar system, the diagonal operator $b_i\mapsto d_i b_i$ is invertible on $Y$ with inverse norm at most $4C_p/c$, where $C_p$ is a Haar multiplier bound. The off-diagonal part of $JD|_Y$ has norm at most $\tau$, by summing the norms of the rank-one terms. Taking $\tau<c/(4C_p)$ gives invertibility. This factors the identity on $Y$ through $D$. The mean-zero space contains a complemented copy of $L_p$ by taking functions with opposite values on corresponding points of the two halves, with projection given by antisymmetrization.
+\end{proof}
+
+Apply Lemma~\ref{factor} to $D=RT$. Thus the identity on $L_p$ factors through $X$, so $L_p$ is complemented in $X$. Conversely $X$ is complemented in $L_p$ by assumption. Write $X\simeq L_p\oplus Y$ and $L_p\simeq X\oplus Z$. Taking a countable $\ell_p$ sum of $L_p\simeq L_p\oplus Y\oplus Z$ shows $L_p$ absorbs another copy of $Y$, proving Theorem~\ref{main}.
+
+\section{A gap for coarse equivalences}
+
+\begin{main}\label{gap}
+Given $1<p<2$ there exists $D_p>1$ with the following property. Let $Y$ be a Banach space and $f:L_p\to Y$ a map with coarsely dense image, meaning every point of $Y$ is at uniformly bounded distance from the image. If
+\[
+ a\norm{x-y}_p-b\le\norm{f(x)-f(y)}_Y\le D_p a\norm{x-y}_p+b
+ \qquad (x,y\in L_p)
+\]
+for some $a>0$, $b\ge0$, then $Y$ is linearly isomorphic to $L_p$.
+\end{main}
+
+\begin{proof}
+We track the constants in the Heinrich--Mankiewicz argument, following \cite[Theorems~3.6.1 and 3.7.3]{BL}. Rescale to $a=1$ and subtract $f(0)$. The space $Y$ is separable by coarse density and the upper estimate, since a countable set within bounded distance of every point of $Y$ can be rescaled to give a countable dense set. It is superreflexive by \cite[Theorem~3.7.2]{BL}, as a coarse inverse is a coarse Lipschitz embedding into $L_p$.
+
+Use a free ultrafilter $\mathcal U$ on the positive integers. The maps $f_n(x)=f(nx)/n$ induce a bijection $V:L_p^{\mathcal U}\to Y^{\mathcal U}$ with $\operatorname{Lip}V\le D_p$ and $\operatorname{Lip}V^{-1}\le1$. Surjectivity follows from coarse density. The restriction of $V^{-1}$ to the constant copy of $Y$ is G\^ateaux differentiable somewhere, since the target is reflexive and the domain separable \cite[Theorem~3.3.6]{BL}. Translate both maps to put this point and its image at zero. Call the derivative $A$, so that $\norm A\le1$.
+
+Let $\Pi:Y^{\mathcal U}\to Y$ be weak ultralimit. The map $h:L_p^{\mathcal U}\to Y$ given by
+\[
+ h(w)=\operatorname{weak}\!\lim_{n,\mathcal U} n\Pi V(w/n)
+\]
+is $D_p$-Lipschitz and $h(Ay)=y$, since $nV^{-1}(y/n)\to Ay$ in norm. For clarity, linearize $h$ by averaging its increments first over translates in $A(Y)$ and then over all translates. With translation invariant means on the additive groups in question, put
+\[
+ B(w)=M_{z\in L_p^{\mathcal U}} M_{y\in Y}
+             \big(h(z+Ay+w)-h(z+Ay)\big).
+\]
+These bounded-vector averages are defined by duality since $Y$ is reflexive. Translation invariance of the outer mean and telescoping give additivity and $\norm B\le D_p$. For $w=Au$, the function $y\mapsto h(z+Ay)-y$ is bounded by $D_p\norm z$. Translation invariance of the inner mean therefore gives $BAu=u$.
+
+Thus $A(Y)$ is complemented by $AB$ with norm at most $D_p$. A separable subspace of the abstract $L_p$ space $L_p^{\mathcal U}$ lies in a separable $L_p$ subspace which in turn embeds isometrically and $1$-complementably in $L_p[0,1]$. Indeed, pass to the band generated by a strictly positive combination of the absolute values of a dense sequence, represent that band on a probability space, and restrict to the sigma algebra generated by the sequence. Realize its atoms by constant functions on intervals and project by conditional expectation. Restricting $AB$ and composing with this last projection preserves the norm bound.
+
+Finally $Af$ has lower bound $(\norm{x-y}_p-b)/D_p$ and upper bound $D_p\norm{x-y}_p+b$. Choose $D_p\le2$ with $D_p^2\le1+\eta(p,2)$. Theorem~\ref{main} applies and gives the result.
+\end{proof}
+
+\paragraph{Limitation.}
+The correction argument uses near equality in the scalar disjointness estimate at all four-cell partitions simultaneously. For a general uniform homeomorphism the distortion bound is finite, but this does not imply the required approximate preservation of disjointness.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~P. Baudier and G.~Lancien, \emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions}, \arx{2512.00817v1}.
+\bibitem{JLS} W.~B. Johnson, J.~Lindenstrauss and G.~Schechtman, \emph{Banach spaces determined by their uniform structures}, Geom. Funct. Anal. \textbf{6} (1996), 430--470. \arx{math/9701203}.
+\end{thebibliography}
+\end{document}

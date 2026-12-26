@@ -12,7 +12,7 @@ The numbers below refer to [Barloy, Cadilhac, Paperman and Straubing (2025), p. 
 
 ## Scope and sources
 
-The [dot-depth membership problem](dot-depth/target.json) includes all the integer levels of dot-depth. The modular paper also treats the classical dot-depth hierarchy at every strict half level and decides Boolean combinations of a supplied size. Proposition 6.2 rules out a uniform truncation across starting words. Section 8 treats bounded Boolean formulas. These arguments leave the full ProofAtlas question open.
+The [dot-depth membership problem](dot-depth/target.json) includes all the integer levels of dot-depth. The modular paper also treats the classical dot-depth hierarchy at every strict half level and decides Boolean combinations of a supplied size. Proposition 6.2 rules out a uniform truncation across starting words. Section 8 treats bounded Boolean formulas. The [integer-level follow-up](dot-depth/dotdepth.md) and its [finite example](dot-depth/local.py) isolate the remaining obstacle involving incomparable idempotents. The full question remains open here.
 
 The general negative result for Boolean closure uses a specially constructed variety. It does not imply a negative answer for dot-depth. The tightness counterexample addresses a proposed algorithmic route and supplies no complexity lower bound.
 

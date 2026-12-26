@@ -6,6 +6,10 @@ Wentao Li and ChatGPT (OpenAI) · Research draft · December 25, 2026
 
 Given two automata and an alternation level, can a formula at that level accept the first language and reject the second? The proposed algorithm handles every existential-first positive level over ordered words, including arbitrary unary modular predicates. It runs two searches in parallel. One finds a separator. The other finds a finite derivation explaining why none can exist.
 
+## Integer levels
+
+The [follow-up note](dotdepth.md) reduces a remaining test to simultaneous comparisons involving two incomparable idempotents. A 15-element example shows why separate tests on proper principal ideals can miss a global obstruction. Run `python3 local.py` to reproduce the [check](local.py). Deciding membership at arbitrary integer levels remains open here.
+
 ## Scope
 
 | Question | Coverage of this draft |

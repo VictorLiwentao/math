@@ -1,0 +1,118 @@
+
+\clearpage
+\section{Finite certificates without numerical integration}\label{finite}
+The bound in \eqref{tail} controls the outer truncation only.
+Here is a separate, finite way to enclose the answer using rational
+operations on the local factors. No numerical quadrature of the
+oscillating phases is needed.
+
+Choose an integer $R\ge17$ and set
+\[
+ z=1-R^{-5},\qquad r=(-\log z)^{-1/5},\qquad N=2R+1.
+\]
+Then $R-1\le r\le R$ by $w\le-\log(1-w)\le w/(1-w)$
+for $0<w<1$. Form two Laurent polynomials as follows.
+\begin{enumerate}
+\item In \eqref{local} replace $\slot(x,t)$ by $X^{7^{A(x,t)}}$,
+$\exp(-\Delta(t)/r^5)$ by $z^{\Delta(t)}$, and $a$ by $1$.
+Use only integer $x$ in $[-N,N]^3$. Replace $\Op_t^+$ by the
+sum over $1\le t\le N$, skipping any term with $M(x)C(x,t)=0$
+before evaluating the power of $X$.
+\item Multiply \eqref{sites} on this cube by
+$\sum_{d\in\hood} X^{7^{A(d,1)}}$. For $F$ add $1$.
+For $G$ sum these products over $h=1,\ldots,N$.
+Let $U,V$ be the respective constant coefficients.
+\end{enumerate}
+All masks are evaluated by their integer rules in Section~\ref{walks}.
+These formulas have only rational coefficients. They can be evaluated
+using finite polynomial arithmetic. In particular there is no dependence
+on any known walk counts.
+
+\begin{prop}\label{cert}
+With $L$ as in Theorem~\ref{main},
+\begin{equation}\label{certif}
+ \frac{\log V}{r}\ \le\ L\ \le\ \frac{\log(U+2^{-R})}{r}.
+\end{equation}
+The width is at most $32/\sqrt{R-1}+2^{1-R}/(R-1)$.
+\end{prop}
+
+\begin{proof}
+The cancellation in Proposition~\ref{eval} is exact for these
+polynomials. Indeed a chain passing time $N$ would emit a marker
+at $N+1$ that nobody could consume. No path up to length $N$ can
+leave the cube. Hence $U,V$ are precisely the sums in \eqref{series}
+through $N$. Both are at least one. For $V$ consider the bridges
+starting with $e_1$ and taking seven more positive coordinate steps.
+They contribute at least
+$3^7\exp(-8^6/16^5)/(8\cdot 8^2)>1$.
+
+The tails are at most $\sum_{n>N}\ee^{-14n}<2^{-R}$ by the
+large-length estimate in Section~\ref{growth}. By \eqref{sign},
+$F(2^jr)/(2^jr)$ decreases and $G(2^jr)/(2^jr)$ increases to $L$.
+This proves \eqref{certif}. The width follows from \eqref{quant}
+and the unit Lipschitz bound for $\log$ on $[1,\infty)$.
+\end{proof}
+
+Applying the increasing function in \eqref{answer} to the two
+endpoints gives bounds on $\mu$. The elementary functions can
+themselves be enclosed to arbitrary precision by rational intervals.
+For instance one can range-reduce logarithms by powers of two,
+use $\log x=2\sum_{j\ge0}w^{2j+1}/(2j+1)$ with
+$w=(x-1)/(x+1)$ and a geometric tail bound, and use bisection for
+positive roots. The exponential series has a geometric tail majorant
+once the ratio of consecutive terms falls below $1/2$.
+
+\subsection{A scalar arithmetic version}
+One can dispense even with formal polynomials. Write $P$ for either
+finite expression above, evaluated directly at a positive number.
+Set $q=(2N+1)^3$ and
+\[
+ D_0=8(N!)^2 R^{5qN^6},\qquad
+ B_0=2+D_0\big(1+6qN^2(1+6N)^q\big).
+\]
+For either choice the required rational number is
+\[
+ \frac{\lfloor D_0 P(B_0)\rfloor\bmod B_0}{D_0}.
+\]
+Indeed $D_0$ clears denominators since a term uses at most $q$ sites,
+each clock increment is at most $N^6$, and there is just one terminal
+factor. The coefficients are nonnegative. At $X=1$ the initial factor
+is six, each terminal sum is at most $N$, and each site with its empty
+option contributes at most $1+6N$. There are at most $q$ choices of
+terminal and $N$ choices of height. Thus $D_0P(1)<B_0-1$.
+Negative powers contribute less than one to $D_0P(B_0)$, and
+positive powers contribute multiples of $B_0$. This proves the claim.
+The integers in this specification are far too large for practical use.
+
+\subsection{Relation to enumeration}
+In practice one would evaluate the finite sums by counting walks.
+Zbarsky \cite{Zbarsky} gives a subexponential enumeration algorithm.
+Henriksson \cite[Theorem~1]{Hen} gives a deterministic
+$\exp(O(n^{2/3}))$ bit bound for cubic walks with specified endpoints
+and deleted edges. The latter result is stated in an AI-generated
+preprint. Its endpoint version also counts bridges by summing over
+endpoints $y$ and retaining only the origin and sites
+$1\le x_1\le y_1$. The rational weights above have polynomial bit
+length as functions of $R$. Thus using that algorithm gives the
+same $\exp(O(R^{2/3}))$ bound for computing $U,V$.
+No counting-time improvement is asserted here.
+
+
+Henriksson's Proposition~2 also represents walk counts by averaging
+an operator exponential against one independent angle per lattice
+site. Here only one phase variable occurs. The price of sharing it is
+the size of the frequencies in Section~\ref{formula}. The passage
+from the length weights to the two definite integrals uses the
+separate inequalities of Section~5.
+
+\section*{Reproducibility and scope of the checks}
+The accompanying script \texttt{check.py} uses integer and rational
+arithmetic. On four small induced subgraphs it expands all local
+choices at four time cutoffs and three choices of the height condition.
+It retains terms only by testing the Fourier exponent, then compares
+the result with direct path enumeration. Of 736,368 product terms,
+126 survive, counted across the tests, with the expected terminal
+times and total penalties. A separate check in the full cubic lattice
+recovers the first eight positive-length counts in \cite[Table~2]{Slade}.
+These are checks on the construction. The identity at all lengths
+and the convergence bounds follow from the arguments above.

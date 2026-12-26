@@ -10,6 +10,12 @@ Must the mixing time of every bounded-degree vertex-transitive expander family e
 
 The final example is an abstract random field satisfying the path estimates. It illustrates why those estimates alone cannot exclude fluctuations for actual graph walks. The general conjecture remains open.
 
+## Symmetry and the mixing window
+
+The [quantitative note](window.pdf) obtains a mixing window of order at most (log N)²ᐟ³ when the transition kernel commutes with the matrices of entrywise negative log transition probabilities. This holds when an automorphism can interchange each pair of vertices. [Source](window.md)
+
+The [commutator criterion](angular.md) also treats asymptotic symmetry. Neither argument derives the extra hypothesis from vertex transitivity alone.
+
 ## Rebuild
 
 Run `sh build.sh` in this folder with Pandoc and pdfLaTeX installed. To check the files as downloaded, run `sha256sum -c SHA256SUMS` before rebuilding. The checksums verify the files only.
