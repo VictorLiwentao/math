@@ -1,0 +1,429 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Euclidean distortion at growing exponents},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\En}{\mathcal E}
+\newcommand{\lp}{L_p}
+\newcommand{\dif}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\title[Euclidean distortion at growing exponents]{Euclidean distortion of finite subsets of $L_p$\\ at growing exponents}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+For $n\ge2$ and $2\le p<\infty$, we bound the Euclidean distortion of
+every $n$-point subset of $L_p$ by a universal constant times
+$\sqrt{(\log n)(p+\log(2+\log n))}$.
+Consequently the worst distortion is $o(\log n)$ whenever
+$p=o(\log n)$, answering a conjecture of Naor and Ren. We compare
+two quadratic forms through a reversible random walk. An entropy
+bound controls the cost of distinguishing pairs of starting points.
+To estimate displacement simultaneously over all distance scales,
+we flatten the embedding near points of small local volume growth
+and stop a martingale twice. The resulting bound is independent
+of the aspect ratio.
+\end{abstract}
+\maketitle
+
+\section{The growing-exponent problem}
+
+Write $c_2(X)$ for the least $D$ such that there is a map $h$ from
+the finite metric space $(X,d)$ into a real Hilbert space satisfying
+\[
+         d(x,y)\le\|h(x)-h(y)\|\le Dd(x,y)\qquad(x,y\in X).
+\]
+Let $c_2^n(L_p)$ be its supremum over all subsets of $L_p[0,1]$
+of size at most $n$. All logarithms are natural except where indicated.
+
+\begin{main}\label{result}
+There is a universal constant $C$ such that
+\begin{equation}\label{target}
+ c_2^n(L_p)\le C\sqrt{(\log n)(p+\log(2+\log n))}
+                    \qquad(n\ge2,\ 2\le p<\infty).
+\end{equation}
+\end{main}
+
+In particular, for every sequence $p_n\ge2$ with $p_n=o(\log n)$,
+\[
+                     \lim_{n\to\infty}\frac{c_2^n(L_{p_n})}{\log n}=0.
+\]
+This proves Conjecture~1.2 of Naor and Ren \cite[p.~5]{NR}. They also
+explain the necessity of this growth condition. If $p_n\ge c\log n$
+on a subsequence for some $c>0$, the distance-coordinate embedding
+of every $n$-point metric into $\ell_\infty^n$, followed by the identity
+into $\ell_{p_n}^n$, loses at most $e^{1/c}$. The usual expander lower
+bound \cite{LLR} therefore precludes a sublogarithmic bound on that
+subsequence.
+
+The distinction between fixed and variable exponents matters.
+Naor and Ren proved an upper bound of order
+$p^3\sqrt{(\log n)\log\log n}$ for large $n$.
+Siyuan Li \cite[Theorem~1]{Li} gives the sharp exponent
+$|1/2-1/p|$ of $\log n$ for each fixed finite $p$, allowing the
+constant to depend on $p$. Theorem~\ref{result} concerns uniformity
+in $p$. For fixed $p$ the sharper estimate in \cite{Li} is preferable.
+
+\subsection*{Proof outline}
+We must compare two edge energies that are ordered for scalar
+functions. The larger form defines a walk. At a scale $r$ we run it
+for time proportional to $r^2/K$, with
+$K$ a large multiple of $p+\log(2+\log n)$. If the walk typically
+moves less than $r/3$ from each endpoint of a pair at distance at
+least $r$, the two transition distributions are distinguishable.
+Their squared Hellinger distances can be summed over all scales at
+a total cost controlled by entropy, as in the resolvent approach
+of \cite[\S3]{Li}. We use a single lazy transition matrix.
+
+The main difficulty is that an estimate for the mean square
+displacement at each time separately might lose the number of
+scales. We split off long jumps and charge their expected lengths
+geometrically across scales.
+We then change the map at each scale to make it locally constant
+where nearby balls have comparable cardinalities. The new maps
+have total energy at most logarithmic in $n$ times the original
+energy. An initial martingale estimate charges escape to this
+energy, while a second estimate gives an exponentially small
+factor after a first crossing. Both are needed to sum over scales.
+
+\section{The two forms and the entropy estimate}
+
+Use unordered distinct pairs $e=\{x,y\}$ on a set $V$ of $n$ points.
+For weights $B_e\ge0$ write
+\[
+                   \En_B(f)=\sum_e B_e\|f(x)-f(y)\|^2.
+\]
+Write $D\preceq B$ when $\En_D(g)\le\En_B(g)$ for every real-valued
+$g$ on $V$. By summation this also holds for Hilbert-valued maps.
+
+It suffices to prove that for $D\preceq B$ and an injective $f:V\to L_p$,
+\begin{equation}\label{goal}
+                      \En_D(f)\lesssim K\log n\,\En_B(f).
+\end{equation}
+Here and below implicit constants are universal. Indeed, the cone of
+squared Hilbert distances on $V$ is closed and convex, by recovering
+the positive semidefinite Gram matrix after fixing one point at the
+origin. If it misses the box
+$\prod_e [d_e^2,M^2d_e^2]$, with $d_e=\|f(x)-f(y)\|_p$, strict separation
+gives a linear functional $B-D$ nonnegative on the cone and strictly
+negative on the box. Take its positive and negative parts so their
+supports are disjoint. Maximizing on the box gives
+$\En_D(f)>M^2\En_B(f)$, with $D\preceq B$. This is the
+Linial--London--Rabinovich criterion \cite{LLR}.
+
+Assume $\En_D(f)>0$, which also forces $\En_B(f)>0$.
+Scale the two weight systems together to have $\En_B(f)=1$, and set
+$R=\En_D(f)$. Discard isolated vertices of both systems, keeping $n$
+as an upper bound for the remaining size. Take the vertex measure
+\begin{equation}\label{pi}
+       \pi_x=\sum_{e\ni x} B_e d_e^2+
+                     \frac1R\sum_{e\ni x}D_e d_e^2 .
+\end{equation}
+It has total mass four. For $h>0$ small, define a reversible transition
+matrix by $P(x,y)=hB_{\{x,y\}}/\pi_x$ off the diagonal, filling in
+the diagonal to make each row sum to one. Require $P(x,x)\ge1/2$.
+The conditional squared step size is at most $h$ at every vertex.
+
+For distributions put $\HH(a,b)^2=\sum_z(\sqrt{a_z}-\sqrt{b_z})^2$.
+Write $H_j(e)=\HH(P^j(x,\cdot),P^j(y,\cdot))$. Let $\mathcal R$ be the
+finite set of dyadic $r$ for which some distance belongs to $[r,2r)$.
+Choose $h$ small enough that $r^2/(Kh)\ge2$ for all $r\in\mathcal R$,
+and set
+\[
+              m_r=\left\lceil r^2/(Kh)\right\rceil .
+\]
+In particular $r^2/K\le h m_r\le2r^2/K$ and successive times increase
+by at least a factor two.
+
+\begin{lemma}\label{entropy}
+One has
+$\displaystyle\sum_{r\in\mathcal R} r^2\sum_e D_e H_{m_r}(e)^2
+                 \lesssim K\log n$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S_j$ be the sum of the Shannon entropies of the rows
+of $P^j$, weighted by $\pi$. At vertex $x$ put
+$a_y=P^j(y,\cdot)$, $b_x=\sum_y P(x,y)a_y$. By stationarity,
+\[
+ \mathcal S_{j+1}-\mathcal S_j=
+ \sum_x\pi_x\sum_y P(x,y)\,\mathrm{KL}(a_y\Vert b_x).
+\]
+This identity follows by expanding the logarithms, omitting zero
+weights. Relative entropy dominates $\HH^2$ by
+$-\log t\ge 2(1-\sqrt t)$. Laziness and the triangle inequality give
+\[
+ \sum_y P(x,y)\HH(a_x,a_y)^2
+           \le 6\sum_y P(x,y)\HH(a_y,b_x)^2.
+\]
+Indeed the term $2\HH(a_x,b_x)^2$ is controlled by four times the
+diagonal contribution. Summing over $x$ and then $j$, we obtain
+\[
+              h\sum_{j\ge0}\sum_e B_e H_j(e)^2
+                         \le 3\sup_j\mathcal S_j\le12\log n .
+\]
+The same bound holds for $D$ by applying $D\preceq B$ to the
+square-root rows. Hellinger distance decreases under a common
+stochastic matrix, by Cauchy--Schwarz. Thus on
+$\lfloor m_r/2\rfloor\le j<m_r$ we have $H_j(e)\ge H_{m_r}(e)$.
+These integer intervals are disjoint, and $r^2\le Kh m_r$.
+\end{proof}
+
+\section{Flattening the map on sparse scales}
+
+For each $r\in\mathcal R$ we construct $f_r:V\to L_p$ such that
+\begin{equation}
+ \|f_r(x)-f(x)\|_p \le r/16,\qquad
+                 \mathrm{Lip}(f_r)\le 3. \label{flat}
+\end{equation}
+Distances and closed balls here use the original metric $d$.
+Call $x$ a center at scale $r$ if
+\[
+                  |B(x,10r)|<2|B(x,r/100)|.
+\]
+Any two centers at distance at most $5r$ are at distance at most $r/50$.
+Otherwise their $r/100$-balls are disjoint, and the $10r$-ball of
+the center with the smaller such ball contains both, a contradiction.
+Consequently being within $5r$ is an equivalence relation on centers.
+Take one representative $z$ per class.
+
+For each representative, on $B(z,r/16)$ put
+\[
+    f_r(x)=f(z)+\theta(d(x,z))(f(x)-f(z)),
+\]
+where $\theta$ is zero up to $r/32$, linear up to $r/16$, and one
+thereafter. Elsewhere retain $f$. The balls are disjoint. For a
+single cutoff the Lipschitz estimate follows from
+$1+(32/r)(r/16)=3$, expanding the difference with the cutoff
+variation multiplying the shorter vector. Points in different
+cutoff balls are more than $4r$ apart, so the displacement bound
+gives \eqref{flat} there too.
+
+If $x$ is a center and $d(x,y)\le r/128$, then $x,y$ both lie within
+$r/32$ of the representative, since $1/50+1/128<1/32$.
+Thus $f_r(x)=f_r(y)$. For fixed $x$ there are $O(\log n)$ scales
+at which $x$ is not a center. Indeed, in each residue class of
+$\log_2 r$ modulo ten, the intervals $[r/100,10r]$ are disjoint,
+and at each failure the ball size at least doubles. For each pair,
+the scales $r\ge128d_e$ therefore contribute $O(\log n)d_e^2$ to
+the sum of squared increments. There are at most eight dyadic
+scales between $d_e$ and $128d_e$. Only edges of length at most $r$ enter our energy estimate. Thus for
+$e=\{x,y\}$ we obtain
+
+\begin{equation}\label{localenergy}
+       E_r=\sum_{e:\ d_e\le r}B_e\|f_r(x)-f_r(y)\|_p^2,
+                       \qquad \sum_r E_r\lesssim\log n .
+\end{equation}
+This is precisely the energy needed below, for increments of length at most $r$. The bound follows by summing the preceding
+pair estimate against $B$ and using $\En_B(f)=1$.
+
+\section{An escape bound with a local energy factor}
+
+Let $K\ge 10^6p$ and $L=K/10^5$, increasing the absolute lower bound
+on $K$ as needed so that $L\ge512$. For $r\in\mathcal R$, put $m=m_r$
+and $u=f_r$. Take a stationary $P$-walk $(X_i)_{i=0}^m$ with initial
+law $\pi/4$. Let $\E_{i-1}$ denote conditional expectation given the past.
+Split $\Delta_i=u(X_i)-u(X_{i-1})$ into the two increments
+\[
+    A_i=\Delta_i 1_{\{d(X_i,X_{i-1})\le r/L\}},\qquad
+    B_i'=\Delta_i-A_i .
+\]
+Center each part separately and write
+\[
+     M_j=\sum_{i=1}^j(A_i-\E_{i-1}A_i),\qquad
+     W_j=\sum_{i=1}^j(B_i'-\E_{i-1}B_i').
+\]
+
+\begin{lemma}\label{escape}
+For absolute $c,C>0$,
+\[
+     \PP\{d(X_m,X_0)\ge r/3\}
+      \le C e^{-cL}\frac pK E_r
+            +\frac{192r}K\sum_{e:\ d_e>r/L}B_ed_e .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\widehat M,\widehat W$ denote the corresponding martingales
+along the reversed path. They have the same joint law as $M,W$ by
+reversibility. The forward sum $M_m+W_m$ has increments
+$u(X_i)-Pu(X_{i-1})$. Telescoping as in \cite[Lemma~4.3]{NPSS} gives
+\[
+  M_m+W_m-\widehat M_m-\widehat W_m=(\id+P)u(X_m)-(\id+P)u(X_0).
+\]
+Since $\|Pu-u\|_\infty\le3\sqrt h\le 3r/\sqrt K$ by Jensen,
+a displacement of at least $r/3$ gives a norm on the right of
+at least $2(r/3-r/8)-6r/\sqrt K\ge 3r/8$, by \eqref{flat}.
+Thus either one small-jump sum has norm at least $r/8$ or one
+large-jump sum has norm at least $r/16$.
+
+For the latter, centering and stationarity give
+\[
+ \E\|W_m\|_p\le 2m\E\|B_1'\|_p
+       \le 3mh\sum_{e:\ d_e>r/L}B_e d_e .
+\]
+By Markov's inequality these probabilities together
+are at most $(192r/K)\sum_{d_e>r/L} B_ed_e$, since $mh\le2r^2/K$.
+
+It remains to control $M_m$. Write $\xi_i=M_i-M_{i-1}$.
+The step bound, Lipschitz estimate and
+the first term of \eqref{pi} give
+\begin{equation}\label{steps}
+ \|\xi_i\|_p\le 6r/L,\qquad
+ \E_{i-1}\|\xi_i\|_p^2\le36h,\qquad
+ \E\|\xi_i\|_p^2\le 2h E_r .
+\end{equation}
+Indeed centering increases a second moment of a norm by at most
+a factor four, by Jensen and the squared triangle inequality.
+For the uncentered short steps, use stationarity for
+the last bound. Each unordered pair contributes twice with
+coefficient $hB_e/4$.
+
+\smallskip\noindent\emph{First crossing.}
+For $v,w\in L_p$ one has
+\begin{equation}\label{smooth}
+  \|v+w\|_p^2\le\|v\|_p^2 + 2j_v(w)+(p-1)\|w\|_p^2 ,
+\end{equation}
+where $j_v(w)=\|v\|_p^{2-p}\int |v|^{p-2}vw$ for $v\ne0$ and $j_0=0$.
+Indeed the second derivative of $\|v+tw\|_p^2$ where $z=v+tw\ne0$
+is at most
+$2(p-1)\|z\|_p^{2-p}\int |z|^{p-2}w^2\le2(p-1)\|w\|_p^2$
+by H\"older. A line through zero gives a quadratic directly.
+
+Let $\tau$ be the first $j\le m$ for which $\|M_j\|_p\ge r/16$,
+setting $\tau=\infty$ if there is none. Apply \eqref{smooth} to
+the stopped increments. The linear terms have mean zero, so
+\[
+    (r/16)^2\PP(\tau\le m)\le\E\|M_{\tau\wedge m}\|_p^2
+       \le (p-1)\sum_{i=1}^m\E\|\xi_i\|_p^2
+       \lesssim \frac{p r^2}K E_r .
+\]
+On crossing, $\|M_\tau\|_p\le r/16+6r/L\le 5r/64$.
+A final norm of at least $r/8$ thus requires a further displacement
+of at least $r/32$.
+
+\smallskip\noindent\emph{After the crossing.}
+Condition on any history through $\tau\le m$ and start
+$Y_i=M_i-M_\tau$ at zero there. Put $a=r/128$ and
+$\Phi(v)=(a^2+\|v\|_p^2)^{1/2}$. This function is $1$-Lipschitz.
+Concavity of the square root and \eqref{smooth} give
+\[
+   \Phi(v+w)-\Phi(v)\le \frac{j_v(w)}{\Phi(v)}
+                          +\frac{p-1}{2a}\|w\|_p^2 .
+\]
+The total conditional drift
+is bounded above by $18phm/a\le4608pr/K\le r/128$.
+Subtracting the conditional means leaves real martingale
+differences $Z_i$ with $|Z_i|\le12r/L$ and
+$\E_{i-1}Z_i^2\le36h$, by the Lipschitz property. Thus
+$\|Y_m\|_p\ge r/32$ requires $\sum_{i>\tau} Z_i\ge r/64$.
+
+With $\lambda=L/(12r)$, the inequality $e^t\le1+t+t^2$ for
+$|t|\le1$ gives $\E_{i-1}e^{\lambda Z_i}\le e^{36h\lambda^2}$.
+Iteration and exponential Markov give the conditional tail bound
+\[
+         \exp(-L/768+36mh\lambda^2)
+           \le \exp(-L/768+L^2/(2K))\le e^{-L/800}.
+\]
+This is uniform over the history at the first crossing. Multiplying
+by its probability and applying the same argument to the reversed
+walk proves the lemma.
+\end{proof}
+
+\section{Summing the scales}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Choose
+\[
+ K=A\big(p+\log(2+\log n)\big),\qquad L=K/10^5,
+\]
+with $A$ a sufficiently large universal constant. Define
+\[
+  U_r=\{x:P^{m_r}(x,\{z:d(x,z)\ge r/3\})>1/4\}.
+\]
+We first verify
+\begin{equation}\label{small}
+                         \sum_{r\in\mathcal R}\pi(U_r)<1/2 .
+\end{equation}
+Each displacement probability in Lemma~\ref{escape} is at least
+$\pi(U_r)/16$. Summing the second term there costs at most
+\[
+    \frac{192}{K}\sum_e B_e d_e \sum_{r<Ld_e}r
+       \le\frac{384L}{K}\sum_e B_e d_e^2=\frac{384}{10^5}.
+\]
+By \eqref{localenergy}, the sum of the first terms is at most
+\[
+             C' e^{-cL}(p/K)\log n .
+\]
+By increasing $A$ this is less than $1/100$ uniformly in $n,p$,
+because $L\ge A\log(2+\log n)/10^5$. This proves \eqref{small}.
+
+Call a pair $e$ with $r\le d_e<2r$ exceptional if an endpoint
+belongs to $U_r$. By the second term of \eqref{pi} and \eqref{small},
+the exceptional pairs contribute less than $R/2$ to $\En_D(f)$.
+For any other such pair, the two transition rows at time $m_r$
+give mass at least $3/4$ to their respective disjoint open balls of
+radius $r/3$. Their total variation distance is at least $1/2$,
+and hence $H_{m_r}(e)\ge1/2$ by Cauchy--Schwarz. Lemma~\ref{entropy}
+now gives
+\[
+          R/2\le16\sum_{r\in\mathcal R}r^2\sum_e D_e H_{m_r}(e)^2
+                                      \lesssim K\log n .
+\]
+This proves \eqref{goal}, completing the argument.
+\end{proof}
+
+The argument uses two measures for different purposes. The ball
+counts in Section~3 bound the number of scales at which a given
+short edge remains active. The measure $\pi$ in \eqref{pi} makes the
+walk slow at each vertex and charges a demand of length $d_e$ in
+proportion to its squared length. No uniformity of vertex degrees
+is required.
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+argument and prepared the manuscript. The use of entropy for squared
+Hellinger distances draws directly on \cite{Li}.
+
+\begin{thebibliography}{NPSS}
+\raggedright
+\bibitem[Li]{Li} S. Li.
+Euclidean distortion of finite subsets of $L_p$ at fixed finite exponents.
+\href{https://hexagonmath.org/2612.04510v1}{Hexagon 2612.04510v1},
+2026, Theorems~1--2 and Lemma~4.
+
+\bibitem[LLR]{LLR} N. Linial, E. London and Y. Rabinovich.
+The geometry of graphs and some of its algorithmic applications.
+\emph{Combinatorica} \textbf{15} (1995), 215--245.
+\href{https://doi.org/10.1007/BF01200757}{doi:10.1007/BF01200757}.
+
+\bibitem[NPSS]{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield.
+Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces.
+\emph{Duke Math. J.} \textbf{134} (2006), 165--197.
+\href{https://arxiv.org/pdf/math/0410422v1}{arXiv:math/0410422v1}, \S4.
+
+\bibitem[NR]{NR} A. Naor and K. Ren.
+Euclidean embedding, randomized clustering, and Lipschitz extension for
+finite and doubling subsets of $L_p$ when $p>2$.
+\emph{Ars Inveniendi Analytica} (2026), Paper No.~2, 60 pp.
+\href{https://doi.org/10.15781/d72xfr59}{doi:10.15781/d72xfr59}.
+\href{https://arxiv.org/pdf/2502.10543v3\#page=5}{arXiv:2502.10543v3},
+Conjecture~1.2.
+\end{thebibliography}
+\end{document}

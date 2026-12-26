@@ -1,0 +1,289 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.40in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A strict Rudin-Keisler extension of the Martin measure},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RK}{\mathrm{RK}}
+\newcommand{\Cantor}{2^\omega}
+\newcommand{\K}{\mathbf{0}'}
+\title[A strict extension of Martin measure]{A strict Rudin--Keisler extension of the Martin measure on the Turing degrees}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+Under determinacy we construct an ultrafilter on the Turing
+degrees strictly above the Martin measure in the Rudin--Keisler
+order. It concentrates on degrees which do not compute the halting
+problem, yet joining the halting problem sends it to Martin measure.
+The construction uses a fixed sparse set of columns of a binary
+array. The distinguished columns can carry arbitrary information
+without forcing a generic array to compute the halting problem.
+We give a separate argument for strictness using the recent
+measure theorem for Turing-invariant functions.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+
+Work in $\mathsf{ZF}+\mathsf{AD}$. Write $\D$ for the Turing degrees,
+$[x]$ for the degree of $x\in\Cantor$ and $\M$ for Martin measure,
+the ultrafilter of subsets of $\D$ containing a cone. Recall why it
+is an ultrafilter. In a game where the players alternate bits of $x$
+and I wins if $[x]$ belongs to a given set, a winning strategy for
+either player secures that outcome on the cone above its code.
+Indeed an opponent playing a real computing the code makes the
+whole play Turing equivalent to that real.
+
+Write $\U\le_{\RK}\V$ if $\U=F_*\V$ for some function $F$, where
+$A\in F_*\V$ means $F^{-1}(A)\in\V$. Strict inequality excludes a
+reduction in the reverse direction. Write $\vee$ for the join of
+degrees, and let $\K$ be the degree of the halting problem.
+
+\begin{main}\label{result}
+There is an ultrafilter $\V$ on $\D$ such that
+\[
+  \{d:d\not\ge_T\K\}\in\V,\qquad
+  (d\mapsto d\vee\K)_*\V=\M,\qquad
+  \M<_{\RK}\V.
+\]
+The jump map $d\mapsto d'$ also sends $\V$ to $\M$.
+\end{main}
+
+This answers Lutz and Siskind \cite[\S7, Question~6]{LS}.
+There is a related result of Conley, Jackson, Marks, Seward and
+Tucker-Drob \cite[Theorem~1.8]{CJ}: an ultrafilter on the quotient
+by eventual equality lies Rudin--Keisler above Martin measure.
+An injection of that quotient into $\D$ (by the Glimm--Effros
+dichotomy for nonsmooth Borel equivalence relations) transports the reduction
+to the degrees. This observation by itself gives no obstruction
+to a reverse reduction. Here the projection has the particular
+form of adjoining one fixed oracle. We obtain an ultrafilter
+directly on the degrees and prove strictness for arbitrary
+maps of the quotient, without a uniformization axiom.
+
+The construction is a category argument with two levels.
+For each degree $a$, a typical array encodes $a$ in fixed
+columns whose positions can be found from $\K$. Row permutations
+make each invariant question about the array have a definite
+category answer. We take the Martin limit of these answers.
+The key point is to make the coding positions sufficiently sparse
+to prevent the array from computing the very oracle that locates
+them.
+
+\section{The sparse columns}
+
+Identify binary arrays on $\N\times\N$ with binary reals by a
+computable pairing. Let $k$ be the characteristic function of the
+halting problem. Given an infinite set $C=\{n_0<n_1<\cdots\}$
+and a degree $a$, put
+\[
+  P_a=\{y\in\Cantor:[y]\le_T a\},\qquad
+  X_a=P_a^{\N}\times 2^{\N\times(\N\setminus C)} .
+\]
+Here $P_a$ is \emph{discrete}. A point represents the array $d$
+whose $i$th row on $C$ is the $i$th real from $P_a$, in order,
+and whose remaining bits are the second factor.
+Thus a basic condition specifies the entire coded part of
+finitely many rows and finitely many individual bits off $C$.
+Each $X_a$ is a nonempty Polish space. Indeed $P_a$ is countable
+using any representative of $a$. These spaces are defined directly
+from $a$ and require no simultaneous choice of representatives.
+
+\begin{lemma}\label{sparse}
+There exists one infinite $C\le_T k$ such that for every degree
+$a$ the arrays $d\in X_a$ with $k\not\le_T d$ are comeager.
+\end{lemma}
+
+\begin{proof}
+For any finite partial array $p$ and any oracle program $\Phi_e$,
+one of the following witnesses can be found with oracle $k$:
+\begin{enumerate}
+\item a finite extension $q\supseteq p$ and input $t$ on which
+$\Phi_e^q(t)$ converges to a value different from $k(t)$,
+\item an input $t$ for which no finite extension of $p$ gives
+a convergent computation.
+\end{enumerate}
+Finite convergence means that only specified bits are queried.
+If both alternatives failed, searching through extensions for a
+convergent computation would compute $k$, with $p,e$ hardwired.
+To find a witness, use $k$ to decide the existence of a convergent
+extension separately for each input, and search in parallel for a
+wrong answer.
+
+Suppose $n_0,\ldots,n_{m-1}$ have been fixed. For every $e\le m$,
+take all partial arrays on $\{0,\ldots,m\}^2$ and all assignments
+of bits on
+\[
+                 \{0,\ldots,m\}\times\{n_0,\ldots,n_{m-1}\}.
+\]
+For each compatible union $p$ find a witness as above. There are
+only finitely many tasks. Choose $n_m$ larger than $m$, all
+previous $n_j$ and all column numbers in these witnesses, taking the least such
+number of parity $k(m)$. This gives $C\equiv_T k$.
+
+Fix $a,e$ and any basic condition in $X_a$. Take $m\ge e$ so large
+that its row indices and its finitely specified off-$C$ coordinates
+are bounded by $m$. Complete the first $m+1$ coded rows to stage
+$m$ using the prescribed reals and, on the unspecified rows, the
+zero real. Combine these bits with the off-$C$ specifications.
+This is one of the unions $p$ treated at stage $m$.
+In the second alternative the original condition together with
+these additional row choices already forces failure. In the first,
+all new bits in the witness $q$ are compatible with the chosen
+rows. Earlier coding columns on rows up to $m$ were already set,
+and no later coding column occurs in $q$. Bits on earlier coding
+columns in higher rows can be realized by choosing eventually
+zero reals, all of which belong to $P_a$. Off-$C$ bits are free.
+Thus there is a nonempty stronger basic condition forcing failure.
+
+The union of basic conditions forcing failure is open dense for
+each $e$. Intersect over the programs.
+\end{proof}
+
+\section{The ultrafilter and the projection}
+
+Fix the set $C$ from Lemma~\ref{sparse}. For each $a$ let
+\[
+ \U_a=\{A\subseteq\D:\{d\in X_a:[d]\in A\}
+                         \text{ is comeager in }X_a\}.
+\]
+This is an ultrafilter. Each set in the category test has the
+Baire property by determinacy. It is invariant under finite
+permutations of rows, as these are computable permutations of
+array coordinates. If it is nonmeager, it is comeager in some
+nonempty basic open set. The countably many translates of that
+open set have dense union, since its finitely many rows can be
+moved away from those in any given condition. Invariance gives
+comeagerness in the whole space. The Baire theorem ensures
+properness.
+
+For every $a$ we have
+\[
+ \{d:d\not\ge_T\K\}\in\U_a,\qquad
+ \{d:d\vee\K\ge_T a\}\in\U_a .
+\]
+The first assertion is Lemma~\ref{sparse}. For the second, fix
+one representative of $a$. The condition that it occur on the
+coded part of some row is open dense, by using a fresh row.
+With oracle $k$ one can read that row, whose index is a single
+integer parameter.
+
+Take the ultrafilter limit
+\[
+           A\in\V\quad\Longleftrightarrow\quad
+                  \{a:A\in\U_a\}\in\M.
+\]
+This defines an ultrafilter since each inner test respects
+complements and finite intersections, and the outer test does
+as well. The first assertion above passes to the limit. For
+every fixed $b$, if $a\ge_T b$ then $\U_a$ gives full measure
+to $\{d:d\vee\K\ge_T b\}$. Hence the pushforward by $d\mapsto
+d\vee\K$ contains every cone, so equals $\M$. Since $d'\ge_T
+d\vee\K$, the same holds for the jump.
+
+\section{Why the reduction is strict}
+
+We include the argument here to separate strictness from mere
+inequality. We use the measure theorem of Kjos-Hanssen \cite{K},
+also proved in Liu \cite[Theorem~1.2 and \S2]{L}. For any Borel
+map $h:\Cantor\to\Cantor$ preserving Turing equivalence, either
+$[h(r)]$ is almost surely constant for fair coin measure or
+$r\le_T h(r)$ almost surely. One can apply this theorem in
+$L[c]$ for a real Borel code $c$ for $h$, using codes of the
+bit preimages. Turing equivalence and values on its reals agree
+there. The resulting measure-one conclusion transfers back:
+the sets are Borel with codes there, including a witnessing
+representative in the constant case, and measures of coded
+Borel sets are absolute by recursion on codes using finite
+Boolean combinations and increasing unions.
+
+Suppose for a contradiction that $F_*\M=\V$ and set
+$H(d)=F(d)\vee\K$. Then $H_*\M=\M$. On a cone we have
+$F(d)\not\ge_T\K$. Fix $a$ computing $k$ and a base of that cone.
+We claim
+\[
+                  H([a\oplus r])\text{ is almost surely constant
+                  as a function of }r.                         \tag{1}
+\]
+Here $\oplus$ interleaves two reals. By the measure game theorem
+\cite[Theorem~5.7]{C} applied to the relation
+$[y]=F([a\oplus r])$ there is a continuous choice $y=u(r)$ on
+a positive-measure closed set $K$. Its Turing saturation $S$ is
+Borel: test whether some oracle program on $r$ computes a total
+real in $K$ computing $r$ back. It is conull by finite-change
+invariance. Use the first successful program to select
+$s(r)\in K$ Turing equivalent to $r$ on $S$. Putting $h=u\circ s$
+there and $h=0^\omega$ elsewhere gives a Borel map preserving
+Turing equivalence with $[h(r)]=F([a\oplus r])$ almost surely.
+
+If $r\le_T h(r)$ almost surely, apply this also to the bitwise
+xor $r+a$, a measure-preserving translate. Since
+$a\oplus(r+a)\equiv_T a\oplus r$, the same degree $F([a\oplus r])$
+would compute both $r$ and $r+a$, hence $k$, a contradiction.
+The constant alternative gives (1).
+
+We finish with the splitting game of Liu \cite[\S3]{L}. In round
+$n$, I plays the next bit of $x$ and offers two incompatible
+proper extensions of the current string, initially empty.
+Player II chooses one by the next bit of $y$. Let $w$ be the
+union of the chosen strings. II wins if
+\[
+                       [w]\not\le_T H([x\oplus y]).
+\]
+Against any fixed strategy for I let II play $y=a\oplus r$,
+increasing $a$ above the strategy code before applying (1).
+Then $x\le_T y$, so the right side degree is almost surely
+constant. Distinct $r$ give distinct $w$ by incompatibility,
+so that degree computes $w$ with probability zero. By
+determinacy II has a winning strategy $\tau$.
+
+Fix $z\not\le_T\tau$. At any finite history along $z$ and
+with the next bit of $x$ prescribed, I can make an offer
+which $\tau$ answers along $z$. Otherwise, for any prefix of
+$z$ extending the current string, offering its two immediate
+successors would make $\tau$ choose the wrong one, computing
+$z$ from $\tau$ with the history and bit hardwired.
+Search for the first successful offer at each stage. For
+$x$ computing $z,\tau$ this produces $y\le_T x$ and $w=z$.
+Thus $[z]\not\le_T H([x])$ on a cone, contradicting $H_*\M=\M$.
+This proves Theorem~\ref{result}.
+
+\begin{thebibliography}{9}
+\bibitem{CJ} C.~T. Conley, S.~C. Jackson, A.~S. Marks, B.~Seward
+and R.~D. Tucker-Drob, \emph{Hyperfiniteness and Borel
+combinatorics}, \href{https://doi.org/10.4171/JEMS/935}{J. Eur.
+Math. Soc. \textbf{22} (2020), 877--892}, \href{https://arxiv.org/abs/1611.02204}{arXiv:1611.02204}.
+\bibitem{C} L.~Crone, L.~Fishman, S.~Jackson, H.~Schuerger and
+D.~Simmons, \emph{The measure game}, Theorem~5.7,
+\href{https://arxiv.org/abs/1910.11181v1}{arXiv:1910.11181v1} (2019).
+\bibitem{K} B.~Kjos-Hanssen,
+\emph{The random-slice dichotomy for Borel Turing-invariant functions},
+Lean formalization,
+\href{https://github.com/bjoernkjoshanssen/martin/tree/1d5f4e90c817d68f1bb496a51b6c5e58f2acfbcd/palomar/random-slice}{random-slice package} (2026).
+\bibitem{L} L.~Liu, \emph{Lebesgue measure version of Martin conjecture},
+\href{https://arxiv.org/abs/2612.38576v2}{arXiv:2612.38576v2} (2026).
+\bibitem{LS} P.~Lutz and B.~Siskind,
+\emph{Part 1 of Martin's Conjecture for order-preserving and
+measure-preserving functions},
+\href{https://doi.org/10.1090/jams/1046}{J. Amer. Math. Soc. \textbf{38} (2025), 319--367}.
+Numbering follows
+\href{https://arxiv.org/abs/2305.19646v3}{arXiv:2305.19646v3}.
+\end{thebibliography}
+\end{document}

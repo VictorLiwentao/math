@@ -1,0 +1,26 @@
+# Proof audit and literature
+
+## Exact question
+
+[Naor, Question 5, printed p. 6](https://content.ems.press/assets/public/full-texts/books/283/online-pdf/978-3-98547-569-8.pdf#page=15) asks whether SEP(X) is bounded above and below by universal constant multiples of the minimum of diam<sub>X*</sub>(ΠB<sub>Y</sub>)/vol(B<sub>Y</sub>) over all norms Y on the same space whose unit ball lies in the unit ball of X. See also [arXiv:2112.11523v5, p. 5](https://arxiv.org/pdf/2112.11523v5#page=5). The origin-symmetric convex bodies in Theorem A are exactly those unit balls.
+
+The comparison holds for all real finite-dimensional normed spaces of positive dimension, with no symmetry hypothesis on the isometry group. The two constants are 1/2 and 2. The paper proves an exact identity for the geometric minimax problem in Theorem 2.1. The conclusion about SEP is a comparison up to constants, as requested.
+
+## Main checks
+
+1. Naor’s Definitions 63 and 64 use partitions at every scale Δ and bound the probability of a cut by the separation profile divided by Δ. [Theorem 75, printed p. 63](https://content.ems.press/assets/public/full-texts/books/283/online-pdf/978-3-98547-569-8.pdf#page=72) gives the profile 4 h<sub>ΠL</sub>(x−y)/|L|. The polar gauge is the support function. Symmetry of ΠL supplies the factor two between its maximal support value on the unit ball and its dual diameter.
+2. The perimeter counts the entire reduced boundary, including portions on the container boundary. [Caselles, Chambolle, Moll and Novaga, Definition 2.7, (4.4) and Theorem 6.3](https://www.numdam.org/item/AIHPC_2008__25_4_803_0.pdf#page=23) use the *polar* of their anisotropy as the surface tension. Our Wulff shape is a full-dimensional zonotope because the vectors span and the weights are positive. The enlarged container is a Minkowski sum with a positive multiple of that zonotope for every weight vector, so the same container satisfies each required rolling condition.
+3. The volume reward is strictly above the Cheeger threshold of every enlarged problem. This guarantees a nonempty unique minimizer, up to null sets, and convexity by the cited theorem. Reflecting it preserves the objective and container, so its convex representative is symmetric. The argument does not require uniqueness at the Cheeger threshold.
+4. At a maximizing weight vector, the objective is strictly negative. Along the perturbed weights this gives a positive lower bound on the minimizing volumes. Compactness and uniqueness justify passage to the limit in (2.3). The test weights retain a positive floor δ until after all directions have been bounded. In (2.4), spanning ensures a common inner body as the auxiliary parameters tend to their limits.
+5. A grid point can have several preimages. The smoothing sums count the preimages with multiplicity. The derivative in each direction telescopes in the discrete box, with any further cancellation after projection harmless. Each cut edge contributes twice to the boundary sum. The exterior faces contribute 2N<sup>m−1</sup> in each direction. The limit in N precedes the limit in step size.
+6. In Section 4 all finite direction sets contain a fixed spanning set. The inner body from (2.4) therefore persists in the final Hausdorff limit. A dense union and continuity of the projection body’s support function yield the simultaneous estimate for all directions.
+
+## Finite tests
+
+Run `python3 check.py`. The program enumerates 26,231 partitions of finite grid images, verifies the cut and face count and checks that projection cannot increase the variation of the discrete differences. It records 892 instances of strict cancellation among cell-direction pairs. A further 3,564 rational box and direction tests check the chord estimate in (2.4). These finite calculations do not establish the analytic or minimax arguments.
+
+## Related work and priority
+
+[Gunes and Naor](https://arxiv.org/abs/2508.03853) give sharp estimates for unitarily invariant matrix norms. [Su, Sun and Xiong](https://arxiv.org/abs/2611.16898) address Naor’s Conjecture 9 on isomorphic reverse isoperimetry. [Colbrook and Stepaniants](https://arxiv.org/abs/2611.02279) address the affine reverse Faber–Krahn problem. [Aliaga and Medina](https://arxiv.org/abs/2611.15672) study separation in relation to Nagata dimension and tree embeddings. [Siyuan Li](https://hexagonmath.org/2612.04624v1) addresses Naor’s Conjecture 60 on Lipschitz extension. These results have distinct statements from the general converse for arbitrary X in Question 5.
+
+On December 26, 2026 UTC, searches included arXiv papers, Crossref, DataCite, Hexagon and GitHub, using variants of “separation modulus”, “Naor”, “random partitions”, “projection body”, “reverse isoperimetry”, “anisotropic Cheeger” and “Question 5”. Some keyword searches were rate limited. No earlier general resolution was located in the available sources. Naor’s [note added in proof, pp. 233–234](https://content.ems.press/assets/public/full-texts/books/283/online-pdf/978-3-98547-569-8.pdf#page=243) mentions additional separation results in Braverman and Naor’s *Quantitative Wasserstein rounding*. [Naor’s webpage](https://www.math.princeton.edu/~naor/) lists that preprint without a linked manuscript. Its full contents could not be checked. No claim of priority is made.

@@ -1,0 +1,359 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.07in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Rudin-Keisler rigidity of the Martin measure},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\V}{\mathcal V}
+\newcommand{\RK}{\mathrm{RK}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cantor}{2^\omega}
+\newcommand{\ZZ}{\omega^\omega}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\degT}{\operatorname{deg}_T}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\title[Rudin--Keisler rigidity of the Martin measure]{Rudin--Keisler rigidity of the Martin measure}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+Assume determinacy. The Martin measure is the only ultrafilter on
+the Turing degrees weakly Rudin--Keisler equivalent to it.
+An arbitrary map on degrees preserves this measure exactly when
+it dominates the identity on a cone. All other images satisfy a
+bounding principle for arbitrary assignments of countable families
+of functions. This principle persists under further images and
+fails for the Martin measure itself. The proof combines local
+uniformization, the random-slice dichotomy of Kjos-Hanssen and an
+interval game of Liu. No global lift of a map on degrees is needed.
+\end{abstract}
+\maketitle
+
+\section{Rigidity}
+
+Write $\D$ for the set of Turing degrees and $[x]=\degT(x)$ for the
+degree of $x\in\Cantor$. Work in $\ZF+\AD$. By Martin's cone theorem
+the sets containing a cone
+$\Cone(d)=\{e\in\D:e\ge_T d\}$ form an ultrafilter $\M$ on $\D$.
+For $F\colon\D\to\D$, write
+\[
+ F_*\M=\{A\subseteq\D:F^{-1}(A)\in\M\}.
+\]
+The order $\V\le_{\RK}\M$ means $\V=F_*\M$ for some such $F$.
+Lutz and Siskind call mutual reducibility in this order
+\emph{weak Rudin--Keisler equivalence} \cite[Definition~5.12]{LS}.
+
+\begin{main}\label{rigid}
+If $\V$ is an ultrafilter on $\D$ and
+$\M\le_{\RK}\V\le_{\RK}\M$, then $\V=\M$.
+\end{main}
+
+This answers Question~4 of Lutz and Siskind \cite[\S7]{LS} in the
+negative. Equivalently, if a composite $G\circ F$ preserves the
+Martin measure, then $F$ preserves it. Neither map is required to
+be injective, order preserving or induced by a map on reals.
+
+Here is the obstruction to recovering the Martin measure. For
+$p,b\in\ZZ$, write $p\le^* b$ if $p(n)\le b(n)$ for all sufficiently
+large $n$. Call an ultrafilter $\V$ on $\D$ \emph{bounding} if for
+each assignment $Q$ of an at most countable subset $Q(d)\subseteq
+\ZZ$ to each $d\in\D$, there exists $b\in\ZZ$ such that
+\begin{equation}\label{bound}
+  \{d:\forall p\in Q(d)\ \ p\le^* b\}\in\V .
+\end{equation}
+This asks for no enumeration of the sets $Q(d)$ as $d$ varies.
+
+\begin{main}\label{strong}
+For any $F\colon\D\to\D$, exactly one of the following holds.
+\begin{enumerate}
+\item $F(d)\ge_T d$ on a cone, and $F_*\M=\M$.
+\item $F_*\M$ is bounding.
+\end{enumerate}
+\end{main}
+
+\begin{proof}[Proof of Theorem~\ref{rigid} from Theorem~\ref{strong}]
+Every image of a bounding ultrafilter is bounding, by composition
+of the assignment $Q$ with the witnessing map. But the assignment
+\[
+                 Q(d)=\{p\in\ZZ:p\le_T d\}
+\]
+witnesses failure for $\M$. For each proposed $b$, the function
+$n\mapsto b(n)+1$ belongs to $Q(d)$ on the cone above the degree
+of $b$. Thus if $\V=F_*\M\ne\M$, no further image can be $\M$.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+Lutz and Siskind connect Part~I of Martin's conjecture to the
+stronger assertion that every nonprincipal image of $\M$ on $\D$
+equals $\M$ \cite[Theorem~5.15]{LS}. Here we settle rigidity under mutual
+reduction. Whether a nonprincipal image strictly below $\M$ exists
+is a separate question.
+
+With global lifts available, a short route to Theorem~\ref{rigid}
+is suggested by recent results. If $(G\circ F)_*\M=\M$ and the
+composite has a lift as in \cite[Theorem~3.4]{LS} under real
+uniformization, then $G(F(d))\ge_T d$ on a cone. Thus $F$ has
+countable fibers there. Steifer's work \cite{S} and the subsequent
+random-slice results \cite{K,L} show how countable fibers force
+large range. Here we avoid choosing any global representatives.
+A local lift on a positive-measure set is enough to control one
+random slice. Theorem~\ref{strong} thus gives the
+measure-preserving conclusion directly on degrees under $\AD$.
+The bound \eqref{bound} comes from applying Liu's two-play method
+\cite[\S4]{L} to countable families on the quotient.
+
+\section{Constant random slices without a global lift}
+
+Use fair-coin probability $\lambda$ on $\Cantor$. Let $a\oplus r$
+denote the interleaving of two reals, and $r+a$ their coordinatewise
+sum modulo two. We use two available theorems.
+
+\begin{enumerate}
+\item For a relation $R\subseteq\Cantor\times\ZZ$ with full first
+projection, determinacy gives a continuous uniformization on a
+closed set of positive measure. This is the measure game theorem
+of Crone, Fishman, Jackson, Schuerger and Simmons
+\cite[Theorem~5.7]{C}, which in fact allows measure arbitrarily
+close to one.
+\item If $h:\Cantor\to\Cantor$ is Borel and preserves Turing
+equivalence, either $[h(r)]$ is almost surely constant or
+$r\le_T h(r)$ almost surely. This is the measure theorem of
+Kjos-Hanssen \cite{K}, stated and proved in
+Liu \cite[Theorem~1.2 and \S2]{L}.
+\end{enumerate}
+
+For clarity about foundations, the first theorem uses a determined
+game on a countable alphabet. The second input only concerns
+Borel codes. One may apply its usual choice-based formulation in
+$L[c]$ for a real code $c$ for $h$ (use a code for the preimage
+of each bit). Preservation of Turing equivalence holds there since
+membership in the coded sets and Turing computations agree on its
+reals. The resulting measure-one statement is absolute back to the
+universe. Indeed it concerns a Borel set coded there, using also
+the witnessing real from $L[c]$ in the constant case. The measure
+of a coded Borel set agrees by the usual recursion on codes, taking
+finite Boolean combinations together and passing to countable
+unions by increasing finite unions.
+
+\begin{lemma}\label{slice}
+If $F$ does not dominate the identity on any cone, there is a degree $d_0$ such that for every
+$a$ with $[a]\ge_T d_0$ there is a degree $e$ with
+\begin{equation}\label{constant}
+                 F([a\oplus r])=e
+                 \quad\text{for $\lambda$-almost every $r$.}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the cone theorem there is a degree $d_0$ such that $F(d)\not\ge_T d$
+whenever $d\ge_T d_0$.
+
+Fix $a$ as in the lemma. Apply the first input to the relation
+\[
+                  R(r,y)\iff y\in\Cantor
+                         \text{ and } [y]=F([a\oplus r]).
+\]
+Obtain a continuous choice $u$ on a positive-measure closed
+set $K$. Its Turing saturation $S$ is Borel. Indeed, for each
+$r$ we can test by a Borel condition whether a given oracle
+program on $r$ computes a total binary real in $K$ which in turn
+computes $r$. Taking the first successful program gives a Borel
+map $s:S\to K$ with $s(r)\equiv_T r$. Since $S$ contains $K$
+and is invariant under finite bit changes, $\lambda(S)=1$ by
+the zero-one law.
+
+Define $h(r)=u(s(r))$ on $S$, and $h(r)=0^\omega$ off $S$.
+Then $h$ is a Borel map preserving Turing equivalence, with
+$[h(r)]=F([a\oplus r])$ almost surely. If the second alternative
+of the measure theorem held, we would have almost surely
+\[
+       [r]\le_T F([a\oplus r]),\qquad
+       [r+a]\le_T F([a\oplus(r+a)])=F([a\oplus r]).
+\]
+Here translation preserves $\lambda$, and $a\oplus r\equiv_T a\oplus(r+a)$.
+The common degree would compute both $r$ and $a$, a contradiction. The first
+alternative gives \eqref{constant}.
+\end{proof}
+
+Notice that we need no relation between $e$ and $F([a])$ and
+no simultaneous choice of the local uniformizations.
+
+\section{Bounding an entire family}
+
+\begin{proof}[Proof of Theorem~\ref{strong}]
+If $F$ dominates the identity on a cone then $F_*\M$ contains
+every cone and hence equals $\M$, which is not bounding.
+Otherwise Lemma~\ref{slice} applies. Fix an arbitrary assignment $Q$.
+The following game is adapted from \cite[Definitions~4.3 and
+4.7]{L}. At stage $n=0,1,\ldots$, player I plays a bit $x(n)$
+and a list of $2^{2n}$ pairwise disjoint nonempty finite intervals
+of $\N=\{0,1,\ldots\}$. Player II plays a block of $2n$ bits,
+regarded as an index starting at zero, selecting an interval $I_n$.
+The empty block selects index zero. Concatenate II's blocks to
+obtain $y\in\Cantor$. Player II wins if for every
+$p\in Q(F([x\oplus y]))$,
+\begin{equation}\label{avoid}
+                 p(n)\notin\bigcup_{m\ge n} I_m
+                  \qquad\text{for all sufficiently large $n$.}
+\end{equation}
+All moves have integer codes, so this game is determined even
+though $Q$ and $F$ are arbitrary.
+
+\smallskip\noindent\emph{A winning strategy for II.}
+Suppose I had a winning strategy. Choose $a$ computing this strategy
+with $[a]\ge_T d_0$ from Lemma~\ref{slice}. Let II use
+$y=a\oplus r$ with $r$ chosen by fair coins. Since $x$ is computable
+from $y$ and the strategy, $[x\oplus y]=[y]$. By the lemma
+$Q(F([x\oplus y]))$ equals a single fixed countable family $Q(e)$
+almost surely.
+
+For fixed $p\in Q(e)$ and $n\le m$, conditional on the history
+through I's move at stage $m$, at most one listed interval can
+contain $p(n)$. There are $2^m$ equally likely indices, since
+exactly $m$ fresh random bits occur in that block. Hence
+\[
+   \sum_{n\ge0}\Pr\!\left(p(n)\in\bigcup_{m\ge n} I_m\right)
+       \le\sum_{m\ge0}(m+1)2^{-m}=4.
+\]
+The first Borel--Cantelli lemma and countability of $Q(e)$ give
+\eqref{avoid} simultaneously for every member almost surely.
+This contradicts I's winning strategy. Fix a winning strategy
+$\sigma$ for II.
+
+\smallskip\noindent\emph{Which intervals can I force?}
+At a finite history $s$ before stage $n$, with I's next bit $i$
+prescribed, call an interval attainable if a legal list makes
+$\sigma$ select it. There is a threshold $M(s,i)$ beyond which
+every interval is attainable, meaning its left endpoint is at
+least the threshold. Otherwise one could successively find
+$2^{2n}$ unattainable intervals, each strictly to the right of
+the preceding one. Offering this list contradicts unattainability.
+Use the least such threshold and the least coded witnessing list
+for each attainable interval. The table $M$ is a real parameter.
+There is no requirement that $\sigma$ compute it.
+
+\smallskip\noindent\emph{Two plays with the same input.}
+For each $x$, run two plays against $\sigma$, called A and B,
+using $x$ for I's bits in both. Schedule their stages in order
+\[
+               \mathrm A_0,\ \mathrm B_0,\ \mathrm A_1,\
+               \mathrm B_1,\ \mathrm A_2,\ \mathrm B_2,\ldots .
+\]
+At step $k$ of this schedule let $t_k$ be the threshold for the
+scheduled history and prescribed bit. The threshold $t_{k+1}$
+of the other play is already known before taking step $k$.
+Define
+\[
+      L_0=t_0,\qquad
+      L_{k+1}=\max\{L_k+1,t_{k+1}\}.
+\]
+At step $k$ force the interval $[L_k,L_{k+1})\cap\N$.
+This works because $L_k\ge t_k$. No circular dependence occurs,
+as the current move leaves the other history unchanged.
+
+Each $L_{2n}$ depends only on $x\upharpoonright(n+1)$ and the
+fixed tables. Thus
+\[
+                  b(n)=\max_{x\in\Cantor}L_{2n}(x)
+\]
+is finite. On the cone of $x$ computing $\sigma$ and $M$, both
+resulting response reals are computable from $x$. In both plays
+the family in the payoff is therefore $Q(F([x]))$. For each $n$
+the intervals from stages $m\ge n$ in the two plays together cover
+every integer at least $L_{2n}$. By \eqref{avoid} applied in both
+plays, every $p\in Q(F([x]))$ satisfies $p(n)<L_{2n}\le b(n)$
+eventually. This proves \eqref{bound} for $F_*\M$.
+\end{proof}
+
+\section{Two consequences}
+
+\begin{corollary}
+If $F_*\M\ne\M$ and $G:\D\to\D$ is arbitrary, only countably
+many degrees $c$ satisfy $G(F(d))\ge_T c$ on a cone of $d$.
+\end{corollary}
+\begin{proof}
+Use the same slice argument as in Lemma~\ref{slice}. If $G(F(d))$
+eventually computes a real $z$, the base of that assertion may
+depend on $z$. To obtain one countable bound, apply Liu's splitting
+game \cite[\S3]{L} as follows.
+
+At each round I gives the next bit of $x$ and two incompatible
+proper extensions of the current binary string, initially empty.
+II chooses one by a bit of $y$. Let $w$ be the union of the chosen
+strings. II wins if $[w]\not\le_T G(F([x\oplus y]))$.
+Against any fixed strategy for I, use $y=a\oplus r$ as before.
+The output degree $G(F([x\oplus y]))$ is almost surely fixed.
+The map from $r$ to $w$ is injective by incompatibility, so this
+degree computes $w$ with probability zero. By determinacy II has
+a winning strategy $\tau$.
+
+For any $z\not\le_T\tau$ and any next bit of $x$, I can always
+continue along $z$ against $\tau$. If at a history along $z$ this were
+impossible, then for each prefix of $z$ extending the current
+string, offering its two immediate successors would make $\tau$
+choose the one off $z$. This computes $z$ from $\tau$ with the
+finite history and bit hardwired. Taking the first successful
+offer at every round computes $y$ from $x,z,\tau$ and produces
+$w=z$. On the cone where $x$ computes $z,\tau$, this rules out
+$[z]\le_T G(F([x]))$. Thus all the degrees in question lie below
+$[\tau]$.
+\end{proof}
+
+\begin{corollary}
+The Baire ultrafilter on $\D$ is not Rudin--Keisler below $\M$.
+\end{corollary}
+\begin{proof}
+This ultrafilter consists of the sets whose inverse images in
+$\Cantor$ are comeager. It differs from $\M$ because the reals
+computing a fixed noncomputable real form a meager set. Indeed,
+if one program computed that real on a nonmeager set, it would do
+so on a dense subset of some cylinder, letting us compute every
+bit by searching for a convergent finite extension there.
+
+For every $b\in\ZZ$, comeagerly many binary reals have infinitely
+many ones with the position of the $n$th one exceeding $b(n)$
+infinitely often. For each lower cutoff on $n$ this condition
+can be forced by extending any finite string with zeros and then
+a one. Thus the family of all functions computable from the
+degree violates \eqref{bound} for the Baire ultrafilter.
+Apply Theorem~\ref{strong}.
+\end{proof}
+
+This last conclusion concerns the Baire alternative in
+\cite[\S7, Question~5]{LS}. The argument gives no exclusion for the
+Lebesgue ultrafilter.
+
+\begin{thebibliography}{9}
+\bibitem{C} L.~Crone, L.~Fishman, S.~Jackson, H.~Schuerger and
+D.~Simmons, \emph{The measure game}, Theorem~5.7,
+\href{https://arxiv.org/abs/1910.11181v1}{arXiv:1910.11181v1} (2019).
+\bibitem{K} B.~Kjos-Hanssen,
+\emph{The random-slice dichotomy for Borel Turing-invariant functions},
+Lean formalization,
+\href{https://github.com/bjoernkjoshanssen/martin/tree/1d5f4e90c817d68f1bb496a51b6c5e58f2acfbcd/palomar/random-slice}{random-slice package} (2026).
+\bibitem{L} L.~Liu, \emph{Lebesgue measure version of Martin conjecture},
+\href{https://arxiv.org/abs/2612.38576v2}{arXiv:2612.38576v2} (2026).
+\bibitem{LS} P.~Lutz and B.~Siskind,
+\emph{Part 1 of Martin's Conjecture for order-preserving and
+measure-preserving functions},
+\href{https://doi.org/10.1090/jams/1046}{J. Amer. Math. Soc. \textbf{38} (2025), 319--367}.
+Numbering follows
+\href{https://arxiv.org/abs/2305.19646v3}{arXiv:2305.19646v3}.
+\bibitem{S} T.~Steifer, \emph{On the nonuniversality of Turing equivalence},
+\href{https://arxiv.org/abs/2612.13960v1}{arXiv:2612.13960v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,608 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Sharp separation growth in Lp}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sep}{SEP}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\inter}{int}
+\newcommand{\sfin}{\mathrm{SEP}_{\mathrm{fin}}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\Mt}{M_2}
+\title[Sharp separation growth in $L_p$]{Sharp separation growth in $L_p$}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We determine the largest separation modulus of an $n$-point subset
+of $L_p$ up to universal constants, simultaneously in $n$ and $p$.
+It is of order $(\log n)^{1/p}$ for $1\le p\le2$, and of order
+$\min\{\log n,\sqrt{p\log n}\}$ for $2\le p<\infty$.
+This proves a conjecture of Naor below two and answers the
+growing-exponent question of Naor and Ren above two. The same
+estimates hold for doubling subsets with the doubling constant in
+place of cardinality. We diffuse labels on a weighted graph at rates
+chosen so that entropy production controls the cost of cutting edges.
+Markov type keeps the labels close enough to localize them above
+two. Below two we interpolate a dual formula for displacement
+between variance and entropy dissipation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+At scale $\Delta>0$ a random partition of a metric space $(D,d)$
+is $\sigma$-separating if its cells have diameter at most $\Delta$
+and
+\[
+     \Prob\{x,y\text{ lie in different cells}\}
+                      \le \sigma\,d(x,y)/\Delta\qquad(x,y\in D).
+\]
+We use the measurability convention of \cite[\S1.3]{NR}.
+Let $\sep(D)$ be the infimum of constants $\sigma$ which work at
+every scale. Define
+\[
+ \sep^n(M)=\sup_{\substack{D\subseteq M\\|D|\le n}}\sep(D),\qquad
+ \sep_{\mathrm{dbl}}^\lambda(M)
+       =\sup_{\substack{D\subseteq M\\D\text{ is }\lambda\text{-doubling}}}\sep(D).
+\]
+In a $\lambda$-doubling space every closed ball of radius $2r$ is
+covered by $\lambda$ closed balls of radius $r$ centered in the space.
+
+\begin{main}\label{main}
+With universal comparison constants, for all integers $n\ge2$
+and all $1\le p<\infty$,
+\[
+   \sep^n(L_p)\ \asymp\ \sep_{\mathrm{dbl}}^n(L_p)
+   \ \asymp\ \Phi(p,n):=
+   \begin{cases}
+    (\log n)^{1/p}&1\le p\le 2,\\
+    \min\{\log n,\sqrt{p\log n}\}&2<p<\infty.
+   \end{cases}
+\]
+Here $L_p=L_p[0,1]$ over the reals. The same estimates hold in $\ell_p$.
+\end{main}
+
+For $1<p\le 2$, Naor obtained an upper bound of
+$O((\log n)^{1/p}/(p-1))$ in \cite[Theorem 81]{Naor} and
+conjectured in \cite[Conjecture 1]{SODA} and
+\cite[Conjecture 82]{Naor} that the factor
+$1/(p-1)$ can be removed. Theorem~\ref{main} proves this.
+In particular, along $1\le p(n)\le2$, the ratio
+$\sep^n(L_{p(n)})/\log n$ tends to zero exactly when
+$(p(n)-1)\log\log n\to\infty$.
+
+Naor asked whether the growth is sublogarithmic at each fixed
+$p>2$, and more ambitiously whether it is $O_p(\sqrt{\log n})$
+\cite[Question 1]{SODA}, \cite[Question 83]{Naor}.
+Krauthgamer and Petruschka \cite{KP} obtained $O((\log n)^{1-1/p})$.
+The sharp order at fixed $p$ was established independently by
+Naor and Ren \cite{NR} and Krauthgamer, Petruschka and Sapir
+\cite{KPS}. The estimate
+$O(p^2\sqrt{\log n})$ in \cite[Theorem 1.10]{NR} left the range
+$(\log n)^{1/4}\lesssim p=o(\log n)$ open, as stated just before
+Remark 1.11 there. Theorem~\ref{main} gives, for any $p(n)\ge2$,
+\[
+   \sep^n(L_{p(n)})=o(\log n)
+          \quad\Longleftrightarrow\quad p(n)=o(\log n).
+\]
+The corresponding question for Euclidean distortion
+\cite[Conjecture 1.2]{NR} concerns a different invariant.
+
+\subsection*{The general principle}
+Write $\Mt(M)$ for the least $A\ge1$ such that for every finite
+stationary reversible Markov chain $(Z_j)$, every map $f$ of
+its states into $M$ and every integer $k\ge1$,
+\[
+     \E d(f(Z_0),f(Z_k))^2\le A^2 k\,\E d(f(Z_0),f(Z_1))^2 .
+\]
+All implicit constants below are universal. Set
+$B_M(D,r)=\{x\in M:\exists\,y\in D,\ d(x,y)\le r\}$.
+
+\begin{main}\label{general}
+Let $D\subseteq M$ be nonempty and $\lambda$-doubling, $\lambda\ge2$.
+For every $\Delta>0$ the neighborhood $B_M(D,\Delta/64)$
+admits a random partition at scale $\Delta$ with
+\[
+             \sigma\lesssim
+         \min\{\log\lambda,\Mt(M)\sqrt{\log\lambda}\}.
+\]
+If $M$ is a subset of $L_p$ or $\ell_p$ for $1\le p\le2$, the
+conclusion holds with $\sigma\lesssim(\log\lambda)^{1/p}$.
+\end{main}
+
+By \cite[Theorem 1.2]{NPSS}, $\Mt(L_p)\le 4\sqrt{p-1}$ for
+$2\le p<\infty$. Every $n$-point metric space is $n$-doubling.
+Thus Theorem~\ref{general}, also applicable with ambient space $D$
+itself, gives both upper bounds in Theorem~\ref{main}.
+A second consequence is Lipschitz extension.
+
+\begin{corollary}\label{extension}
+If $M$ is complete, every Lipschitz map from $D$ as above into a
+Banach space extends to $M$ with loss at most
+$O(\min\{\log\lambda,\Mt(M)\sqrt{\log\lambda}\})$.
+For $M=L_p$ the loss is at most $O(\Phi(p,\lambda))$ for
+every $1\le p<\infty$.
+\end{corollary}
+
+In particular this gives the sublogarithmic extension bound
+conjectured after \cite[Theorem 1.9]{NR} for every fixed
+$1<p<2$. The question at $p=1$ about extension remains separate.
+
+\begin{proof}
+Take the closure of $D$ and extend the map to it by continuity.
+This complete subset is $\lambda^2$-doubling. Indeed a ball of
+radius $2r$ there, with $r>0$, is contained in the closure of a
+radius-$4r$ ball in $D$ centered within $r$ of its center. Use two
+covering steps and take closures. Complete doubling spaces are
+locally compact since their bounded sets are totally bounded.
+Apply \cite[Theorem 1.13]{NR} with $L=64$ and
+Theorem~\ref{general} for the closure.
+\end{proof}
+
+\subsection*{Idea of proof}
+It suffices to build nearby random labels which disagree rarely
+along weighted edges. For a prescribed edge cost $w_{xy}$, the
+conductance $w_{xy}/d(x,y)$ makes the weighted cut estimate match
+the energy in the Markov type inequality. Entropy dissipation
+bounds the change of the label distributions across edges.
+A related use of row entropy and Hellinger distances for graph
+resolvents appears in Li \cite[\S3]{Li}. Here we run the heat flow
+on coarse labels. This limits the entropy by the local doubling
+dimension even on arbitrarily large finite sets.
+We only need localization on average, since we can extract one
+cell and start again on the remaining vertices.
+
+\section{Diffusion of labels}
+
+Fix $\Delta>0$ and put $r=\Delta/64$.
+Choose a maximal subset $S$ of $D$ whose distinct points have
+distance greater than $r$. For any $x\in M$ and $R\ge1$,
+\begin{equation}\label{packing}
+            |S\cap B_M(x,Rr)|\le\lambda^{\lceil\log_2(4R)\rceil}.
+\end{equation}
+Indeed the points in question lie in a ball of radius $2Rr$ in
+$D$, centered at one of them if present. Iterate doubling to
+obtain balls of radius at most $r/2$. In particular $S$ is countable.
+For $x$ in the neighborhood $U=B_M(D,r)$ choose a label
+$\ell(x)\in S$ with $d(x,\ell(x))\le2r$.
+
+\begin{lemma}\label{peel}
+Put $L=\log(2\lambda)$ and define
+\[
+   K=\Mt(M)\sqrt L,\qquad\text{or}\qquad
+   K=L^{1/p}\quad\text{if }M\subseteq L_p,\ 1\le p\le2.
+\]
+We allow the same second choice for $\ell_p$ by isometric inclusion
+in $L_p$. Let $V\subset U$ be a finite set with nonnegative weights $w_{xy}$
+on unordered distinct pairs. Suppose some weight is positive.
+There is $s\in S$ and a nonempty $B\subseteq V\cap B_M(s,32r)$
+such that
+\begin{equation}\label{peelbound}
+ \sum_{x\in B,\ y\in V\setminus B}w_{xy}
+    \lesssim
+ \frac Kr
+               \sum_{x\in B}\sum_{y\ne x}w_{xy}d(x,y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume $K<\infty$. Ignore isolated vertices. Write
+$d_{xy}=d(x,y)$ and put
+\[
+   c_{xy}=w_{xy}/d_{xy},\qquad
+   m_x=\sum_{y\ne x} w_{xy}d_{xy},\qquad m=\sum_x m_x.
+\]
+Thus $2\sum_{\{x,y\}}c_{xy}d_{xy}^2=m$. Run the continuous-time
+reversible chain with generator
+\[
+    Gf(x)=\frac1{m_x}\sum_{y\ne x} c_{xy}(f(y)-f(x))
+\]
+started from the law $m_x/m$. Denote the chain by $Z_t$.
+
+Write $P_t=\exp(tG)$ and $D(t)=\E d(Z_0,Z_t)$.
+
+\smallskip\noindent\emph{Entropy of the endpoint label.}
+Put $p_t(x,s)=\Prob\{\ell(Z_t)=s\mid Z_0=x\}$.
+Let $H(t)$ be the average row entropy,
+\[
+           H(t)=-m^{-1}\sum_{x,s}m_x p_t(x,s)\log p_t(x,s).
+\]
+Only finitely many labels occur. We have
+\begin{equation}\label{entropy}
+              H(0)=0,\qquad H(t)\lesssim L(1+D(t)/r).
+\end{equation}
+Indeed for fixed $x$ split labels into shells
+$j=\lfloor d(x,s)/r\rfloor$. By \eqref{packing} the logarithm
+of the number of labels in a nonempty shell is bounded by
+$C(1+j)L$. The entropy of the shell index is at most
+$(1+\E[j\mid Z_0=x])\log 2$ by comparison with the distribution
+$2^{-j-1}$, $j\ge0$. The entropy chain rule gives the claim after
+averaging, since $\E j\le2+D(t)/r$.
+
+\smallskip\noindent\emph{Variation along edges.}
+The label columns solve $\partial_t p_t=G p_t$. For $t>0$,
+writing $a_s=p_t(x,s)$ and $b_s=p_t(y,s)$ inside each edge sum,
+we have
+\begin{align*}
+ m H'(t)
+   &=\sum_{\{x,y\}}c_{xy}\sum_s(a_s-b_s)(\log a_s-\log b_s)\\
+   &\ge\sum_{\{x,y\}}c_{xy}\|p_t(x,\cdot)-p_t(y,\cdot)\|_1^2.
+\end{align*}
+The equality follows by summing by parts. The inequality follows
+from $(a-b)\log(a/b)\ge 2(a-b)^2/(a+b)$ and Cauchy--Schwarz.
+Within a connected component an occurring label has positive
+probability at every vertex at positive times. Omit absent labels
+and zero-weight edges. Integrating
+from zero is justified by continuity of entropy there.
+
+\smallskip\noindent\emph{Choice of time.}
+We claim that for a sufficiently small absolute $c_0>0$,
+\begin{equation}\label{distance}
+      T=c_0r^2 L/K^2\quad\Longrightarrow\quad
+             D(t)\le 9r\qquad(0\le t\le T).
+\end{equation}
+For the Markov type choice of $K$, uniformization gives
+$D(t)\le \Mt(M)\sqrt t$. Indeed if $a$ dominates the exit rates,
+the discrete kernel $I+G/a$ has stationary one-step mean square
+displacement $1/a$. Apply Markov type, average over a Poisson
+number of steps with mean $at$ and take a square root.
+
+For $1\le p\le2$, the dual estimate proved in
+Section~\ref{sec:dual} gives
+\[
+             D(t)\le8r+\sqrt t\,(2H(t))^{1/p-1/2}.
+\]
+Here a zeroth power is one. By \eqref{entropy}, if $D(t)=9r$
+at some $t\le T$, then
+$r\le\sqrt t\,(CL)^{1/p-1/2}\lesssim \sqrt{c_0}\,r$.
+This is impossible for small enough $c_0$, uniformly in $p$.
+Continuity and $D(0)=0$ give \eqref{distance}.
+
+Thus $H(T)\lesssim L$. Some $0<t\le T$ satisfies
+$H'(t)\lesssim L/T$.
+At that time, Cauchy--Schwarz yields
+\begin{equation}\label{TV}
+ \sum_{\{x,y\}}w_{xy}\|p_t(x,\cdot)-p_t(y,\cdot)\|_1
+       \lesssim m\sqrt{(\log\lambda)/T},
+\end{equation}
+because $\sum_{\{x,y\}}w_{xy}^2/c_{xy}=m/2$ on positive edges.
+
+\smallskip\noindent\emph{Cutoff and extraction.}
+Choose $\chi$ equal to one on $[0,16r]$, zero on $[32r,\infty)$
+and linear in between. Set $q(x,s)=p_t(x,s)\chi(d(x,s))$.
+Then
+\[
+  \sum_{x,s}m_x q(x,s)\ge m\Prob\{d(Z_0,Z_t)\le14r\}\ge m/3
+\]
+by \eqref{distance} and $d(Z_t,\ell(Z_t))\le2r$.
+The left side of \eqref{TV} increases by at most $m/(32r)$ when
+$p_t$ is replaced by $q$, by the Lipschitz bound on $\chi$.
+For each $s$ integrate the sets $B_{s,h}=\{x:q(x,s)>h\}$ over
+$0<h<1$. Summing their weighted boundaries over labels and
+integrating over $h$ gives exactly the left side of \eqref{TV}
+with $q$. The corresponding total vertex mass is at least $m/3$.
+Some nonempty level set therefore satisfies \eqref{peelbound};
+its support lies within $32r$ of its label.
+\end{proof}
+
+\section{A dual displacement estimate}\label{sec:dual}
+
+We give the argument for $M\subseteq L_p$ with $1\le p\le2$ in
+the notation of Lemma~\ref{peel}. The important point is that the
+entropy is that of the \emph{labels}, even for the estimate of the
+distance traveled in the original metric.
+
+\begin{lemma}\label{dual}
+For every $t>0$ we have
+\[
+             D(t)\le 8r+\sqrt t\,(2H(t))^{1/p-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+We first establish a bilinear estimate for arbitrary $f:V\to\ell_p^N$
+with the graph, masses and labels fixed. We will then use it for
+the inclusion $f(x)=x\in L_p$. Denote the conjugate exponent by
+$q\in[2,\infty]$.
+Use ordered edges $xy$ of positive weight and measure $c_{xy}\,ds$
+on their product with $0<s<t$.
+
+\smallskip\noindent\emph{A linear estimate.}
+For an array $h_{ab}\in\ell_q^N$ indexed by labels define
+\[
+    (Th)_s(x,y)=\sum_{a,b}p_{t-s}(x,a)
+                  \big(p_s(x,b)-p_s(y,b)\big)h_{ab}.
+\]
+We claim
+\begin{equation}\label{interp}
+  \left(\int_0^t\sum_{x,y} c_{xy}\|(Th)_s(x,y)\|_q^2\,ds\right)^{1/2}
+         \le \sqrt m\,(2H(t))^{1/2-1/q}
+                    \max_{a,b}\|h_{ab}\|_q.
+\end{equation}
+When $q=\infty$ the integrand is controlled by squared row
+differences in $\ell_1$, after normalizing the maximum to one.
+Integrating the entropy dissipation inequality in
+Lemma~\ref{peel} gives $2mH(t)$ for the squared bound, the factor
+two coming from ordered edges.
+
+When $q=2$ put $u_{a,s}(x)=\sum_b p_s(x,b)h_{ab}$. With the
+same normalization, Jensen's inequality gives
+\[
+   \|(Th)_s(x,y)\|_2^2\le \sum_a p_{t-s}(x,a)
+                         \|u_{a,s}(x)-u_{a,s}(y)\|_2^2.
+\]
+On summing with conductances, the right side equals
+\[
+    -\frac{d}{ds}\sum_{x,a}m_x p_{t-s}(x,a)\|u_{a,s}(x)\|_2^2 .
+\]
+Indeed $\partial_s u_{a,s}=G u_{a,s}$, the other column evolves
+by $-G$, and $G$ is self-adjoint for the vertex masses.
+The sum being differentiated (before the minus sign) is between
+zero and $m$. This gives the asserted bound at $q=2$.
+
+For clarity, interpolate these two estimates as follows.
+For $2<q<\infty$ put $\theta=1-2/q$. Take an array of norm
+at most one in the right-hand maximum and a simple test field of
+norm at most one in $L_2(c_{xy}\,ds;\ell_{q'})$, $q'=q/(q-1)$.
+On the strip $0\le\Re z\le1$ replace each nonzero coordinate of
+each array vector, keeping its phase, by its modulus raised to
+$q(1-z)/2$. For each nonzero test vector first divide it by its
+$\ell_{q'}$ norm, use exponent $q'(1+z)/2$ on the moduli and
+restore the norm. Zero entries stay zero. These functions agree
+with the original vectors at $z=\theta$. On the left boundary
+the relevant coordinate norms are both $\ell_2$ and on the right
+they are $\ell_\infty$ and $\ell_1$, respectively, with the same
+unit bounds on the input and test field. Both endpoint arguments
+work for complex vectors. Apply the three-lines lemma to the
+integral of the bilinear pairing of the transformed output with
+the transformed test field. Duality yields \eqref{interp}.
+
+\smallskip\noindent\emph{Pairing with displacement.}
+Take $h_{ab}=-h_{ba}$ with $\|h_{ab}\|_q\le1$. Define
+\[
+  F(s)=\sum_{x,a,b} m_x p_{t-s}(x,a)p_s(x,b)
+                          \langle f(x),h_{ab}\rangle.
+\]
+Reversibility gives
+\[
+  F(t)-F(0)=m\,\E\langle f(Z_0)-f(Z_t),
+                                h_{\ell(Z_0),\ell(Z_t)}\rangle .
+\]
+Differentiation gives the ordered-edge sum of $c_{xy}$ times
+$\langle f(x),h_{ab}\rangle$ times
+\[
+       p_{t-s}(x,a)p_s(y,b)-p_{t-s}(y,a)p_s(x,b),
+\]
+summed over $a,b$. The displayed difference is antisymmetric in
+$x,y$, so $f(x)$ can be replaced by $(f(x)-f(y))/2$.
+Adding and subtracting $p_{t-s}(x,a)p_s(x,b)$ and using
+$h_{ab}=-h_{ba}$ now gives
+\[
+ F'(s)=-\tfrac12\sum_{x,y}c_{xy}
+    \langle f(x)-f(y),(Th)_s(x,y)+(Th)_{t-s}(x,y)\rangle .
+\]
+Cauchy--Schwarz in the ordered-edge and time variables together
+with \eqref{interp} yields
+\[
+ |F(t)-F(0)|\le
+ \left(t\sum_{x,y}c_{xy}\|f(x)-f(y)\|_p^2\right)^{1/2}
+                        \sqrt m\,(2H(t))^{1/2-1/q}.
+\]
+This last estimate holds with an arbitrary $L_p$-valued $f$ and
+dual functionals $h_{ab}$ of norm at most one. Indeed, approximate
+the finitely many $f(x)$ by simple functions on a common finite
+partition. Their ambient step-function space is isometric to
+$\ell_p^N$ by scaling the atom values. Restrict the functionals to
+this space, apply the estimate, then pass to the limit. The graph
+and its kernels stay fixed.
+
+Now take $f(x)=x$. For each label pair choose a norming functional for $a-b$,
+antisymmetrically, and zero on the diagonal. Each endpoint is
+within $2r$ of its label. Thus the pairing with $f(x)-f(y)$ is
+at least $d(x,y)-8r$, by the triangle inequality applied to
+the norm of the label difference and to the evaluation error.
+The ordered energy is $m$, giving the claim.
+\end{proof}
+
+\section{From a single cell to random partitions}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Suppose $K<\infty$ for one of the choices in Lemma~\ref{peel}. For finite $V\subset U$ and any
+weights as in Lemma~\ref{peel}, apply the lemma, assign the selected
+cell its label and repeat on the remaining induced graph. Label
+isolated vertices by $\ell$. If $b:V\to S$ is the resulting map,
+then $d(x,b(x))\le32r$ and
+\[
+ \sum_{\{x,y\}}w_{xy}\mathbf1_{\{b(x)\ne b(y)\}}
+   \le C\frac Kr\sum_{\{x,y\}}w_{xy}d_{xy}.
+\]
+Indeed a separated edge is counted at its first deletion, and
+the sum of the masses charged in \eqref{peelbound} counts any
+original edge cost $w_{xy}d_{xy}$ at most twice.
+
+For $x\in U$ let $S_x=S\cap B_M(x,32r)$, a finite nonempty set.
+There is a random labeling of $V$ in $\prod_{x\in V}S_x$ with the
+above bound pair by pair. Otherwise the convex hull of the cut
+vectors would miss the closed box of vectors bounded above by
+$CK\,d_{xy}/r$. Strict separation gives
+nonnegative weights contradicting the deterministic bound.
+Here the box is unbounded below, which forces the separating
+weights to be nonnegative.
+
+Consequently there exist probability vectors $\mu_x$ supported
+on $S_x$ with
+\[
+       \|\mu_x-\mu_y\|_1
+          \le 2CK\,d_{xy}/r.
+\]
+On finite sets take the marginals of the random labels. On all of
+$U$ apply compactness to the product of the finite-dimensional
+probability simplices, imposing the closed pairwise inequalities.
+Every finite subfamily holds by the finite-set conclusion.
+
+\smallskip\noindent\emph{A second bound.}
+Without a Markov type assumption take instead the vectors
+\[
+         v_x(s)=(1-d(x,s)/(32r))_+,\qquad
+         \mu_x(s)=v_x(s)^a/\|v_x\|_a^a,\quad
+         a=1+\log(2\lambda^7).
+\]
+Then $\|v_x\|_a\ge 3/4$, while
+$\|v_x-v_y\|_a\le (2\lambda^7)^{1/a}d_{xy}/(32r)$ by
+\eqref{packing}. Normalizing costs a bounded factor.
+On the positive unit sphere of $\ell_a$, taking coordinatewise
+$a$th powers is $2a$-Lipschitz into $\ell_1$ by the mean value
+theorem and H\"older's inequality. Thus
+$\|\mu_x-\mu_y\|_1\lesssim (\log\lambda)d_{xy}/r$.
+
+\smallskip\noindent\emph{Common labels.}
+Use the better family of vectors. Take independent mean-one
+exponential variables $\xi_s$, $s\in S$, and give each $x$ the
+label minimizing $\xi_s/\mu_x(s)$ over its positive coordinates.
+Break ties by a fixed enumeration. Every resulting cell has
+diameter at most $64r$. For two distributions $a,b$, the
+probability that both choices equal $s$ with $a_sb_s>0$ is
+\[
+        \left(\sum_j\max\{a_j/a_s,b_j/b_s\}\right)^{-1}
+           \ge\frac{\min\{a_s,b_s\}}{\sum_j\max\{a_j,b_j\}},
+\]
+by conditioning on $\xi_s$ and integrating. Summing gives
+disagreement at most $\|a-b\|_1$.
+
+For completeness, on the completed product probability space
+every event that a given cell hits a prescribed set $E\subset U$
+is measurable. For label $s$, restrict $E$ first to points
+with the same positive support $J$ containing $s$. There are
+countably many such finite $J$. Condition on all variables except
+$\xi_s$. Strict victory somewhere in this part of $E$ occurs when
+\[
+        \xi_s<\sup_{x\text{ in this part}}\ \min_{j\in J\setminus\{s\}}
+                   \xi_j\mu_x(s)/\mu_x(j).
+\]
+For a nonempty part the supremum is lower semicontinuous in the
+other variables, with empty minimum interpreted as infinity.
+Tie-breaking can change the event only at equality, a null set by
+independence. This proves strong measurability and the desired bound.
+\end{proof}
+
+\section{Rademacher cubes}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The upper bounds follow from Theorem~\ref{general} as explained
+above. For the lower bound put $k=\lfloor\log_2 n\rfloor$.
+When $1\le p\le2$, use $\{0,1\}^k$ in $\ell_p^k$. Its distance
+at Hamming distance $h$ is $h^{1/p}$.
+
+Now suppose $p\ge 2$. For independent uniform signs $\epsilon_1,\ldots,\epsilon_k$,
+consider the $2^k$ points of $L_p$ given by
+\[
+              f_a=\sum_{i=1}^k a_i\epsilon_i,
+                       \qquad a\in\{0,1\}^k.
+\]
+They lie isometrically in $\ell_p^{2^k}$ by listing their values
+on the equiprobable atoms and scaling by $2^{-k/p}$.
+
+If $a,b$ differ in $h$ coordinates then
+\begin{equation}\label{signs}
+    \|f_a-f_b\|_p=\|\epsilon_1+\cdots+\epsilon_h\|_p
+                   \ge c\min\{h,\sqrt{ph}\}
+\end{equation}
+for some universal $c>0$, and edges have length one.
+Indeed for $h\ge1$ put $j=\min\{h,\lfloor p/2\rfloor\}$.
+In the moment of order $2j$, keep just monomials with $j$
+distinct signs, each repeated twice. The remaining nonzero
+expectations are positive, so
+\[
+  \E(\epsilon_1+\cdots+\epsilon_h)^{2j}
+       \ge\binom hj\frac{(2j)!}{2^j}
+       \ge \left(\frac hj\right)^j\frac{(2j/e)^{2j}}{2^j}.
+\]
+Taking roots and using monotonicity of moments proves \eqref{signs}.
+
+Choose $\Delta=k^{1/p}/8$ in the first case and
+$\Delta=(c/8)\min\{k,\sqrt{pk}\}$ in the second. Every cell of
+diameter at most $\Delta$ has Hamming diameter less than $k/4$.
+It therefore lies in a Hamming ball of radius $k/4$ about any
+one of its elements, with cardinality at most $2^{\theta k}$,
+where $\theta=-\frac14\log_2\frac14-\frac34\log_2\frac34<1$.
+Indeed in the product measure that flips each coordinate with
+probability $1/4$, each such vertex has mass at least
+$2^{-\theta k}$.
+
+For any nonempty set $B$ in the cube, the average number of its
+internal neighbors per vertex is at most $\log_2 |B|$. To see this,
+take a uniform vertex $Y$ of $B$. The conditional entropy in bits
+of $Y_i$ given all other coordinates equals the probability that
+flipping bit $i$ stays in $B$. Sum these entropies and use that
+conditioning only on the preceding coordinates increases each
+term, giving the claimed bound by the entropy chain rule.
+Consequently at least a fraction $1-\theta$ of the cube edges
+are cut by every such partition. The same holds on average for
+a random partition. Since edges have length one, we must have
+$\sigma\ge (1-\theta)\Delta$. This proves the lower bound for
+both invariants, as the example has at most $n$ points.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KP}
+R.~Krauthgamer and N.~Petruschka,
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2025.66}{Lipschitz
+decompositions of finite $\ell_p$ metrics},
+\emph{41st International Symposium on Computational Geometry},
+LIPIcs \textbf{332} (2025), Art.~66.
+
+\bibitem{KPS}
+R.~Krauthgamer, N.~Petruschka and S.~Sapir,
+The power of recursive embeddings for $\ell_p$ metrics,
+\emph{66th IEEE Symposium on Foundations of Computer Science} (2025).
+\href{https://arxiv.org/abs/2503.18508}{arXiv:2503.18508}.
+
+\bibitem{Li}
+S.~Li, Euclidean distortion of finite subsets of $L_p$ at fixed finite
+exponents, \href{https://hexagonmath.org/2612.04510v1}{Hexagon
+2612.04510v1} (2026).
+
+\bibitem{SODA}
+A.~Naor, \href{https://doi.org/10.1137/1.9781611974782.44}{Probabilistic
+clustering of high dimensional norms},
+\emph{28th Annual ACM--SIAM Symposium on Discrete Algorithms}
+(2017), 690--709.
+
+\bibitem{Naor}
+A.~Naor,
+\href{https://doi.org/10.4171/MEMS/11}{\emph{Extension, Separation and
+Isomorphic Reverse Isoperimetry}}, Memoirs of the European Mathematical
+Society \textbf{11}, EMS Press, Berlin, 2024.
+
+\bibitem{NPSS}
+A.~Naor, Y.~Peres, O.~Schramm and S.~Sheffield,
+\href{https://www.math.princeton.edu/~naor/homepage\%20files/Mtype.pdf}{Markov
+chains in smooth Banach spaces and Gromov hyperbolic metric spaces},
+\emph{Duke Math. J.} \textbf{134} (2006), 165--197.
+
+\bibitem{NR}
+A.~Naor and K.~Ren, \href{https://doi.org/10.15781/d72xfr59}{Euclidean
+embedding, randomized clustering, and Lipschitz extension for finite
+and doubling subsets of $L_p$ when $p>2$},
+\emph{Ars Inven. Anal.} (2026), Paper No.~2, 60 pp.
+\href{https://arxiv.org/abs/2502.10543v3}{arXiv:2502.10543v3}.
+\end{thebibliography}
+\end{document}

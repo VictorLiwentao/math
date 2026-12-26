@@ -1,0 +1,452 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.20in,textheight=9.07in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Part 1 of Martin's conjecture for order-preserving maps on the hyperdegrees},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cantor}{2^\omega}
+\newcommand{\AD}{\mathsf{AD}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\hyp}{\le_{\mathrm h}}
+\newcommand{\hyq}{\equiv_{\mathrm h}}
+\newcommand{\Hdeg}[1]{[#1]_{\mathrm h}}
+\newcommand{\Tor}[1]{[#1]_T}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\op}{\Psi}
+\title[Order-preserving maps on the hyperdegrees]{Part 1 of Martin's conjecture for\\ order-preserving maps on the hyperdegrees}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+Assume the axiom of determinacy. Every order-preserving map on
+the hyperarithmetic degrees is constant on a cone or dominates
+the identity on a cone. This answers Question~1 of Lutz and Siskind.
+The same conclusion holds for maps from the Turing degrees to the
+hyperdegrees, with the identity replaced by the natural projection.
+We use order preservation to attach a continuous injective label
+to a random input without changing its output hyperdegree.
+A majority argument then recovers the base of the random input.
+The central point is to certify the votes by lightface coanalytic
+predicates even when intermediate hyperarithmetic operations are
+partial and use different well-orders.
+\end{abstract}
+\maketitle
+
+\section{The dichotomy}
+
+Write $x\hyp y$ when $x$ is hyperarithmetic in $y$, or equivalently
+$x$ is $\Delta^1_1(y)$. We write $\Hdeg{x}$ for the hyperdegree of a
+real $x\in\Cantor$, and $\DD_{\mathrm h}$ for the set of hyperdegrees.
+The corresponding Turing notation is $\le_T,\Tor{x},\DD_T$.
+A cone consists of all degrees above a fixed degree in the indicated
+order. Throughout we work in $\ZF+\AD$.
+
+\begin{main}\label{main}
+Let $F:\DD_{\mathrm h}\to\DD_{\mathrm h}$ be order preserving.
+Then either $F$ is constant on a cone of hyperdegrees or
+$d\hyp F(d)$ on a cone of hyperdegrees.
+\end{main}
+
+Lutz and Siskind ask for this assertion in \cite[\S7, Question~1]{LS}.
+They prove the order-preserving case for Turing degrees and explain
+in \cite[\S6.1]{LS} why the analogous statement for arithmetic
+degrees fails. Lutz \cite[Theorem~1.2]{Lutz} proves the regressive
+case for hyperdegrees. Here no comparison between the input and
+output is assumed. We prove a stronger statement.
+
+\begin{main}\label{mixed}
+If $f:\DD_T\to\DD_{\mathrm h}$ is order preserving, then either
+$f$ is constant on a Turing cone or
+\[
+                        \Hdeg{x}\hyp f(\Tor{x})
+\]
+on a Turing cone.
+\end{main}
+
+To deduce Theorem~\ref{main}, take $f(\Tor{x})=F(\Hdeg{x})$.
+Every hyperdegree above $\Hdeg{b}$ has a representative in the
+Turing cone above $\Tor{b}$, by joining a representative with $b$.
+Thus either conclusion transfers. This proves the statement for
+maps on the quotient itself, without requiring a lift to reals.
+
+\paragraph{Idea.}
+For a sufficiently complicated base $a$ we will show that almost
+all outputs $f(\Tor{a\oplus r})$ compute $a$ hyperarithmetically.
+Here $\oplus$ is the interleaved join and $r$ consists of fair
+coin flips. Using two independent random strings then gives a
+single output computing the entire input on a cofinal set.
+
+The coding method comes from Steifer's proof of nonuniversality of
+Turing equivalence \cite[\S3]{S}, and in particular the paired
+row flips in Liu's version \cite[\S2.3]{L}. Kjos-Hanssen's
+random-slice theorem \cite{K} concerns Turing-equivalence-valued
+outputs. Hyperarithmetic equivalence of two outputs does not give
+Turing equivalence, so the existing Turing decoding step does not
+apply. We use a criterion for finite computations that avoids any
+prior bound on the ordinals in the decoder.
+
+\section{Finite computations with hyperarithmetic transitions}
+
+We use the relativized jump characterization of hyperarithmetic
+reducibility \cite{Kl,Lutz}. Fix an effective list $(\op_e)$ of
+partial operations from binary reals to binary reals, specified as
+follows. The index $e$ codes two oracle programs.
+\begin{enumerate}
+\item On oracle $y$ the first program must compute a well-order
+of $\N$ with least element $0$.
+\item Form the jump hierarchy $H$ on this order, with $H_0=y$
+and with each later column the Turing jump of the coded family of
+all strictly earlier columns. The second program on $y\oplus H$
+must compute a total binary real, which is $\op_e(y)$.
+\end{enumerate}
+Otherwise the operation is undefined. For an actual well-order,
+recursion gives a unique hierarchy. The hierarchy equations
+themselves, without well-foundedness, are arithmetic in the order,
+the oracle and the proposed hierarchy. By the jump characterization
+\begin{equation}\label{enum}
+       z\hyp y\quad\Longleftrightarrow\quad
+                  \exists e\ \op_e(y)=z.
+\end{equation}
+One can always lengthen a finite well-order to an infinite one,
+and relabel to put the least element first. We use the hierarchy
+convention of \cite[\S2.1]{Lutz}.
+
+A transition rule chooses an index $e$ from a finite table using
+a fixed finite initial segment of the current real and a letter
+from a finite alphabet. It replaces that real by $\op_e$ of it.
+A transition is successful when the output is defined.
+
+\begin{lemma}\label{uniform}
+Run two such computations along the same finite word, starting
+from a pair $Y=(y_0,y_1)$ of reals. The assertion that both
+computations succeed and a prescribed finite test accepts their
+final outputs is $\Pi^1_1(Y)$, uniformly in the word and the
+finite tables. Here the test is a Boolean function of finitely
+many output bits.
+\end{lemma}
+
+\begin{proof}
+We give a $\Sigma^1_1(Y)$ certificate for failure. Supply a finite
+transcript up to a failing step. Each earlier step includes its
+proposed order, hierarchy and output. Check the program equations,
+the hierarchy equations and the table lookups arithmetically.
+At these earlier steps omit the well-foundedness checks.
+
+At the failing step, a first program that is partial, has nonbinary
+output or fails the linear order conditions with the prescribed
+least element is detected by an arithmetic condition. An ill-founded
+order is witnessed by a descending sequence. Failure of the
+second program can be witnessed by a proposed hierarchy satisfying
+the equations on which it fails to give a total binary real.
+Alternatively the transcript can reach the end of both words with
+the finite test rejecting. These are existential real certificates
+with arithmetic verification. A single real codes a transcript of
+any prescribed finite length.
+
+A genuine failure has such a certificate, using the actual history
+up to the first failure. If the computations succeed, every
+transcript satisfying the earlier arithmetic checks agrees step
+by step with the true history. Indeed the computed order at each
+such step is then well-founded, so its hierarchy is unique.
+Consequently no failure certificate exists. This proves the lemma
+even on inputs where an attempted transition could otherwise
+encounter an ill-founded order.
+\end{proof}
+
+\begin{corollary}\label{vote}
+Let the alphabet have size $D$. A bit $i$ has a certificate at
+depth $n$ if there is a finite tree of words, rooted at the empty
+word, whose leaves all have length $n$, such that
+\begin{enumerate}
+\item each internal vertex has strictly more than $D/2$ children,
+\item along each leaf both computations succeed and a fixed
+finite bit test returns $i$.
+\end{enumerate}
+If for every $n$ the bit $b(n)$ has such a certificate for the
+same $Y$, rules and test, then $b\hyp y_0\oplus y_1$.
+\end{corollary}
+
+\begin{proof}
+Two such trees have a common leaf, by intersecting the majority
+sets of children at each step. Hence opposite votes cannot both
+have certificates. Existence of a certificate is $\Pi^1_1(Y)$
+uniformly in $n,i$ by Lemma~\ref{uniform}. More explicitly,
+there are only finitely many candidate trees at each depth.
+Nonexistence can be certified by listing a failed leaf and failure
+transcript for every candidate, all in one real. Thus each of
+the two complementary bit predicates is $\Pi^1_1(Y)$, which gives
+$\Delta^1_1(Y)$.
+\end{proof}
+
+In particular the finite tables may vary with $Y$ or with an
+external parameter when proving reducibility at different points.
+For one fixed input the same tables must work at every depth.
+No real coding a sequence of tables is supplied to the reduction.
+
+\section{Shifts with many good successors}
+
+Let $S$ consist of $D=4096$ positive free generators of the free
+group $\Gamma$. Use a computable presentation of the group by
+reduced words and computably identify $\Cantor$ with
+$\Omega=2^{\Z\times\Gamma}$, with product probability $\lambda$.
+Write $1$ for the group identity. For $s\in S$ put
+\[
+                   (\theta_s r)(j,g)=r(j+1,sg).
+\]
+These measure-preserving permutations and their inverses are
+computable. We record the elementary expansion argument, with
+enough margin for two simultaneous computations.
+
+\begin{lemma}\label{prune}
+If $\lambda(B)<1/128$, there exists $X\subseteq\Omega\setminus B$
+with $\lambda(X)>63/64$ such that every $r\in X$ satisfies
+\[
+               |\{s\in S:\theta_s r\in X\}|>7D/8 .
+\]
+\end{lemma}
+
+\begin{proof}
+The operator $P u=D^{-1}\sum_{s\in S} u\circ\theta_s$ has norm at
+most $2/\sqrt D$ on the mean-zero subspace of $L^2(\Omega)$.
+Indeed the Walsh characters indexed by nonempty finite coordinate
+sets are an orthonormal basis there. The generators permute them
+by the action $(j,g)\mapsto(j+1,sg)$. This extends to a free
+action on nonempty finite sets. A stabilizer element would have a
+positive power fixing a coordinate, hence be torsion. On each
+orbit of characters we obtain the left regular representation.
+For completeness let $\ell_s$ be left translation on
+$\ell^2(\Gamma)$. For each $s$ split $\xi$ into the part $\xi_s$
+supported on words beginning with $s^{-1}$ and the remainder.
+The $\xi_s$ have disjoint supports, while the
+$\ell_s(\xi-\xi_s)$ have disjoint supports as $s$ varies.
+Cauchy--Schwarz and orthogonality give
+\[
+ \Big\|\sum_s\ell_s\xi\Big\|
+ \le \sum_s\|\xi_s\|+
+          \Big(\sum_s\|\xi-\xi_s\|^2\Big)^{1/2}
+ \le 2\sqrt D\,\|\xi\|.
+\]
+
+For a set $C$ of measure $p\le 1/64$ let
+$J(C)=\{r:P\ind_C(r)\ge 1/8\}$. The estimate applied to
+$\ind_C-p$ gives
+\[
+     \lambda(J(C))\le\frac{4p(1-p)}{D(1/8-p)^2}\le p/2.
+\]
+Set $C_0=B$ and $C_{n+1}=B\cup J(C_n)$. These sets increase with
+measures bounded by $2\lambda(B)$. Their union $C$ contains $J(C)$
+since only finitely many shifts are involved. Take $X=\Omega\setminus C$.
+\end{proof}
+
+\section{Recovering the base}
+
+For this section suppose $f:\DD_T\to\DD_{\mathrm h}$ preserves
+order and is constant on no cone. We first obtain a supply of
+injective labels.
+
+\begin{lemma}\label{perfect}
+There are continuous maps $p,h:\Cantor\to\Cantor$, with $h$
+injective, satisfying
+\[
+                        \Hdeg{h(r)}= f(\Tor{p(r)})
+                        \quad(r\in\Cantor).
+\]
+\end{lemma}
+
+\begin{proof}
+The range of $f$ is uncountable. Otherwise choose one input real
+for each value and take their countable join $b$. Every input
+above $\Tor{b}$ must map to a greatest element of the range.
+Here countable choice for reals follows from determinacy, by
+letting one player name an index and the other produce a witness
+in the corresponding nonempty set.
+
+Use the unfolded perfect set game, as in \cite[proof of
+Theorem~4.12]{LS}, for pairs $(x,y)$ with $\Hdeg{y}=f(\Tor{x})$.
+At each turn player I offers two pairs of binary strings properly
+extending the previously selected pair in both coordinates, with
+incompatible second coordinates. Start at the empty strings.
+Player II picks one of the pairs. Player I wins when the limit
+pair satisfies the relation.
+
+If II had a winning strategy, then for every target pair $(x,y)$
+there would be a finite position consistent with the strategy,
+still along $(x,y)$, where no legal offer makes the strategy
+continue along $(x,y)$. Otherwise the first successful offer at
+each stage would produce this pair. At most one second coordinate
+$y$ can be blocked at any position, since two distinct such reals
+would allow an offer following the corresponding pairs to a point
+of disagreement. There are countably many positions, contradicting
+the uncountable projection. A winning strategy for I now yields
+$p,h$ by reading the two limits as functions of II's bits.
+Continuity and injectivity of $h$ follow from the rules.
+\end{proof}
+
+\begin{lemma}\label{base}
+There is a real $c$ such that for every $a\ge_T c$,
+\[
+       \lambda\{r:\Hdeg{a}\hyp f(\Tor{a\oplus r})\}=1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $c$ coding a continuous description of $p$, so that
+$p(r)\le_T c\oplus r$ for all $r$. Fix $a\ge_T c$. Order
+preservation gives
+\begin{equation}\label{tag}
+                \Hdeg{h(r)}\hyp f(\Tor{a\oplus r}).
+\end{equation}
+By the measure uniformization theorem \cite[Theorem~5.7]{C}
+applied to the full-domain relation
+$\{(r,y)\in\Omega\times\Cantor:\Hdeg{y}=f(\Tor{a\oplus r})\}$,
+there is
+a closed $K\subseteq\Omega$ of measure greater than $1-1/1024$
+and a continuous selector $u:K\to\Cantor$. Extend $u$ by zero
+off $K$ and put
+\[
+                    z(r)=u(r)\oplus h(r).
+\]
+By \eqref{tag}, $\Hdeg{z(r)}=f(\Tor{a\oplus r})$ for $r\in K$.
+The second component of $z$ is a continuous injection on all of
+$\Omega$. This is where order preservation enters the decoder.
+
+\smallskip\noindent\emph{Finite transition tables.}
+If $r,\theta_s r\in K$, then $z(\theta_s r)\hyq z(r)$ since
+$\theta_s$ preserves Turing degree. Choose the least index $e_s(r)$
+in \eqref{enum} taking $z(r)$ to $z(\theta_s r)$, with a default
+index elsewhere. This countable-valued function is measurable
+since all sets of reals are Lebesgue measurable under $\AD$.
+There are finitely many $s$. Approximate the tuple of indices by
+a function constant on a finite clopen partition of $\Omega$,
+wrong on a set of measure less than $1/1024$. Indeed one can
+discard a small tail of the countably many fibers, approximate
+the remaining fibers by clopen sets and disjointify.
+
+Because $h$ is a continuous injection on a compact space, the
+block of this partition containing $r$ is determined by finitely
+many initial bits of $h(r)$. The images of the finitely many
+blocks are disjoint compact sets. The same applies to the bit
+$r(0,1)$. Consequently there are finite transition rules $R_s$
+of the form in Section~2 and a finite bit test $q$ with
+\[
+                     q(z(r))=r(0,1)
+                     \quad\text{for all }r.
+\]
+Take $B$ to be the union of $\Omega\setminus K$ and the error set
+of the index approximation. Thus $\lambda(B)<2/1024<1/128$.
+For the set $X$ of Lemma~\ref{prune}
+we have
+\begin{equation}\label{step}
+       r,\theta_s r\in X
+           \quad\Longrightarrow\quad R_s(z(r))=z(\theta_s r).
+\end{equation}
+This implication only concerns successful transitions in $X$.
+
+\smallskip\noindent\emph{Two copies of the observation.}
+Flip a whole row at a time by setting
+\[
+    \widetilde r(j,g)=
+     \begin{cases}
+          r(j,g)+a(j)\pmod 2,&j\ge0,\\
+          r(j,g),&j<0.
+     \end{cases}
+\]
+This is a measure-preserving involution and
+$a\oplus r\equiv_T a\oplus\widetilde r$. Hence on a set of
+measure greater than $31/32$ both $r,\widetilde r$ belong to $X$,
+and then
+\[
+             \Hdeg{z(r)\oplus z(\widetilde r)}=f(\Tor{a\oplus r}).
+\]
+Fix such a pair. Start the computations of
+Corollary~\ref{vote} at $z(r),z(\widetilde r)$.
+At every pair of current points in $X$ more than $3D/4$ letters
+keep both in $X$. Following just these letters gives trees of
+arbitrary finite depth on which all computations succeed by
+\eqref{step}. For a leaf at depth $n$, the two bit tests $q$
+read the same coordinate $(n,g)$ in the original and flipped
+arrays, for a group element $g$ determined by the word.
+Thus the sum modulo two of their answers is $a(n)$.
+Corollary~\ref{vote} gives
+\[
+                     a\hyp z(r)\oplus z(\widetilde r).
+\]
+The finite lookup tables in this application were chosen after
+fixing $a$. Only natural numbers coding those tables appear in
+the bit predicates, and no index for $a$ or for the map $h$ is
+required. The event in the lemma has positive measure and is
+invariant under changing finitely many bits of $r$, so the
+zero-one law gives measure one.
+\end{proof}
+
+\section{From the base to the full input}
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+Suppose $f$ is constant on no cone. Fix any $b\ge_T c$ as in
+Lemma~\ref{base}, and take independent fair reals $s,r$. Put
+$x=(b\oplus s)\oplus r$. For each fixed $s$, the lemma with
+base $b\oplus s$ gives
+\[
+                       \Hdeg{b\oplus s}\hyp f(\Tor{x})
+\]
+with probability one over $r$. Interchanging
+$s,r$ leaves $\Tor{x}$ unchanged and gives the same assertion for
+$\Hdeg{b\oplus r}\hyp f(\Tor{x})$. These are measurable events
+by determinacy, so Fubini gives a pair
+satisfying both. The join of the two lower degrees is $\Hdeg{x}$.
+
+This shows $\Hdeg{x}\hyp f(\Tor{x})$ on a Turing-cofinal set.
+The assertion depends only on Turing degree, so by Martin's cone
+theorem it holds on a Turing cone. Indeed, have two players
+alternate bits of a real, with I winning exactly when the assertion
+holds of that real. Either player's winning strategy ensures the
+corresponding outcome on the cone above its code, since an
+opponent playing any real in that cone makes the play Turing
+equivalent to it. Cofinality rules out a win for II.
+\end{proof}
+
+The vote argument uses closure under finite computations of
+unbounded length encoded by a single lightface coanalytic test.
+It would give a hyperarithmetic bound even for arithmetic
+transitions. It gives no uniform finite jump bound, which would
+be needed for an analogous conclusion about arithmetic degrees.
+
+\begin{thebibliography}{9}
+\bibitem{C} L.~Crone, L.~Fishman, S.~Jackson, H.~Schuerger and
+D.~Simmons, \emph{The measure game}, Theorem~5.7,
+\href{https://arxiv.org/abs/1910.11181v1}{arXiv:1910.11181v1} (2019).
+\bibitem{Kl} S.~C. Kleene, \emph{Hierarchies of number-theoretic
+predicates}, Bull. Amer. Math. Soc. \textbf{61} (1955), 193--213.
+\bibitem{K} B.~Kjos-Hanssen,
+\emph{The random-slice dichotomy for Borel Turing-invariant functions},
+\href{https://github.com/bjoernkjoshanssen/martin/tree/1d5f4e90c817d68f1bb496a51b6c5e58f2acfbcd/palomar/random-slice}{Lean formalization} (2026).
+\bibitem{L} L.~Liu, \emph{Lebesgue measure version of Martin conjecture},
+\href{https://arxiv.org/abs/2612.38576v2}{arXiv:2612.38576v2} (2026).
+\bibitem{Lutz} P.~Lutz, \emph{Martin's conjecture for regressive functions
+on the hyperarithmetic degrees},
+\href{https://doi.org/10.1142/S0219061324500156}{J. Math. Log. \textbf{25} (2025), no.~2, 2450015},
+\href{https://arxiv.org/abs/2306.05746v2}{arXiv:2306.05746v2}.
+\bibitem{LS} P.~Lutz and B.~Siskind,
+\emph{Part 1 of Martin's Conjecture for order-preserving and
+measure-preserving functions},
+\href{https://doi.org/10.1090/jams/1046}{J. Amer. Math. Soc. \textbf{38} (2025), 319--367}.
+Numbering follows
+\href{https://arxiv.org/abs/2305.19646v3}{arXiv:2305.19646v3}.
+\bibitem{S} T.~Steifer, \emph{On the nonuniversality of Turing equivalence},
+\href{https://arxiv.org/abs/2612.13960v1}{arXiv:2612.13960v1} (2026).
+\end{thebibliography}
+\end{document}

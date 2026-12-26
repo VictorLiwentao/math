@@ -1,0 +1,421 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A projection body formula for the separation modulus}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sep}{SEP}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\inter}{int}
+\newcommand{\sfin}{\mathrm{SEP}_{\mathrm{fin}}}
+\title[Projection bodies and the separation modulus]{A projection body formula for the separation modulus}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We characterize the separation modulus of every finite-dimensional
+normed space up to a factor of two in each direction. We minimize the ratio of the
+dual diameter of a projection body to the volume of the underlying
+body over all origin-symmetric convex bodies in the unit ball.
+This answers a question of Naor. We prove the lower bound using only
+partitions of finite sets. The key is an exact minimax identity
+between directional perimeters of a single convex body and
+anisotropic Cheeger constants. We obtain the identity by varying the
+surface tension in a perimeter minimization problem with a fixed
+volume reward strictly above the Cheeger threshold.
+\end{abstract}
+\maketitle
+
+\section{The separation modulus}
+
+A random partition at scale $\Delta>0$ divides a metric space into
+clusters of diameter at most $\Delta$. The separation modulus
+$\sep(X)$ is the infimum of the constants $\sigma$ for which at
+every scale there exists such a partition satisfying
+\[
+ \mathbb P\{x,y\text{ belong to different clusters}\}
+       \le \frac{\sigma}{\Delta}\|x-y\|_X
+       \qquad(x,y\in X).
+\]
+We use the conventions of Naor \cite[Definitions 63--64]{Naor}
+for random partitions on infinite spaces.
+
+Let $X=(\R^n,\|\cdot\|_X)$, $n\ge1$, with unit ball $K=B_X$.
+For a convex body $L$, let $|L|$ denote its volume and $\Pi L$ its
+projection body. The support function of $\Pi L$ is
+\begin{equation}\label{proj}
+ h_{\Pi L}(u)=\|u\|_2\,\vol_{n-1}(\operatorname{proj}_{u^\perp} L)
+                    \qquad (u\ne0).
+\end{equation}
+Bodies are compact, convex and have nonempty interior. Symmetry always
+refers to the origin. Put
+\[
+    A(X)=\min_{L=-L\subseteq K}\frac{\diam_{X^*}(\Pi L)}{|L|},
+\]
+where the minimum runs over bodies. The diameter is computed in
+the dual norm under the Euclidean identification of covectors with
+vectors.
+
+\begin{main}\label{main}
+Every real normed space of positive finite dimension satisfies
+\[
+           \tfrac12 A(X)\ \le\ \sep(X)\ \le\ 2 A(X).
+\]
+\end{main}
+
+The upper bound is Naor's partition theorem \cite[Theorems 3 and
+75]{Naor}. The reverse inequality answers \cite[Question 5, p.~6]{Naor}.
+In particular, using translates of a suitable auxiliary ball in
+Naor's construction is optimal up to a universal factor, even
+compared to random partitions with arbitrary clusters.
+
+\subsection*{How to choose a single body}
+Consider a finite collection of directions. A partition theorem
+controls how frequently a short step in each direction changes
+clusters. After smoothing the clusters, one obtains an upper bound
+on the least weighted average of their directional perimeters per
+unit volume. The weights can be chosen arbitrarily. This leaves two
+issues. The minimizing set may depend on the weights, and the
+argument gives no convexity of the clusters.
+
+We resolve both issues in Section~\ref{sec:game}. Given a weighted
+perimeter $P_w$ on the unit ball, choose $\lambda$ strictly above
+every relevant Cheeger constant and minimize
+\[
+                      P_w(E)-\lambda |E|.
+\]
+A theorem of Caselles, Chambolle, Moll and Novaga \cite{CCMN} gives
+a unique convex minimizer on a suitable enlargement of the ball.
+Maximize the resulting minimum over $w$. If any single direction
+costs more than the average, increasing its weight would improve
+the minimum to first order. Uniqueness makes this argument rigorous.
+Working strictly above the threshold avoids needing uniqueness of
+Cheeger sets themselves.
+
+\subsection*{Two norms}
+The proof allows the diameter constraint and the separation
+probability to be measured in different norms. Write $Z$ for a
+second norm on $\R^n$ and define $\sep(X;Z)$ by imposing the diameter
+bound in $X$ and using $\|x-y\|_Z$ on the right of the probability
+bound. Let $\sfin(X;Z)$ be the supremum of the corresponding
+constants over finite subsets of $\R^n$. Define
+\[
+          A(X;Z)=\min_{L=-L\subseteq K}\frac{\diam_{Z^*}(\Pi L)}{|L|}.
+\]
+We prove
+\begin{equation}\label{strong}
+    \tfrac12 A(X;Z)\ \le\ \sfin(X;Z)\ \le\ \sep(X;Z)
+                          \ \le\ 2 A(X;Z).
+\end{equation}
+This also characterizes, up to constants, the separation profiles
+of $X$ that arise from norms. The case $Z=X$ gives
+Theorem~\ref{main}.
+
+\section{A minimax identity for anisotropic perimeters}\label{sec:game}
+
+For a bounded set $E$ of finite perimeter and $u\in\R^n$, put
+\[
+       P_u(E)=\int_{\partial^* E}|\langle u,\nu_E\rangle|\,
+                              d\mathcal H^{n-1}.
+\]
+Here $\partial^* E$ is the reduced boundary and $\nu_E$ is the
+measure-theoretic unit normal. We use whole-space perimeter, so
+parts of the boundary lying on the boundary of a container count.
+For a body $L$, Cauchy's projection formula gives
+\begin{equation}\label{cauchy}
+       P_u(L)=2 h_{\Pi L}(u),\qquad
+       \diam_{Z^*}(\Pi L)=\max_{u\in B_Z}P_u(L).
+\end{equation}
+Indeed, almost every line through the interior of the projection
+parallel to $u$ has two endpoints on the surface. The second equality
+uses the central symmetry of $\Pi L$. In dimension one we use
+$\vol_0(\{0\})=1$.
+
+Fix nonzero vectors $u_1,\ldots,u_m$ spanning $\R^n$. For
+positive weights $w_i$ with $\sum_i w_i=1$, write
+\[
+        P_w(E)=\sum_{i=1}^m w_i P_{u_i}(E),\qquad
+        h_w(K)=\inf_{\substack{E\subseteq K\\ |E|>0}}
+                              \frac{P_w(E)}{|E|}.
+\]
+The infimum is over measurable sets of finite perimeter, modulo
+null sets. Consequently $h_w(K)$ equals the Cheeger constant of
+$\inter K$ with this surface tension. Inclusion of containers
+decreases the constant and $h_w(rK)=h_w(K)/r$ for $r>0$.
+
+\begin{theorem}\label{duality}
+For any symmetric body $K=-K$ one has
+\begin{equation}\label{game}
+ \min_{L=-L\subseteq K}\ \max_{1\le i\le m}\frac{P_{u_i}(L)}{|L|}
+ =
+ \sup_{\substack{w_i>0\\ \sum_i w_i=1}} h_w(K).
+\end{equation}
+\end{theorem}
+
+The left side chooses one convex body, and the right side permits
+arbitrary finite-perimeter competitors for each choice of weights.
+The ratios in \eqref{game} involve both volume and projection volume,
+which makes averaging bodies directly problematic.
+
+\begin{proof}
+Write $H$ for the supremum on the right. Testing with $K$ shows
+$H<\infty$, and testing with any $L$ proves the inequality $\ge$.
+For dimension one, intervals immediately give the reverse inequality
+since every bounded set of positive length and finite perimeter has
+at least two boundary points in the sense of perimeter.
+Suppose now $n\ge2$.
+
+\smallskip\noindent\emph{A common container.}
+Let $I_i=[-u_i,u_i]$ and let $W_w=\sum_i w_i I_i$ be the Minkowski
+sum. Its support function is $\sum_i w_i|\langle u_i,\cdot\rangle|$.
+In the notation of \cite{CCMN}, take the anisotropy $\phi$ to be
+the gauge of $W_w$. Then its polar $\phi^\circ$ is this support
+function, so their perimeter $P_\phi$ equals our $P_w$.
+
+For $\eps>0$ set
+\[
+           C=K+\eps\sum_i I_i,\qquad
+           b=\sum_i\|u_i\|_K ,
+\]
+where $\|\cdot\|_K$ denotes the gauge of $K$. Then
+$K\subseteq C\subseteq(1+\eps b)K$. For every $w$,
+\[
+ C=\left(K+\eps\sum_i(1-w_i) I_i\right)+\eps W_w.
+\]
+Every point of $\partial C$ therefore lies on the boundary of an
+inscribed translate of $\eps W_w$. Indeed, in any such sum
+representation of the point, the second summand belongs to
+$\partial(\eps W_w)$, since an interior summand would give an
+interior point. This verifies the rolling condition of
+\cite[Definition 2.7]{CCMN} for $\inter C$ simultaneously for all $w$.
+
+\smallskip\noindent\emph{The volume reward.}
+Fix $\lambda>H$. Consider
+\[
+       F(w)=\min_{E\subseteq C}\{ P_w(E)-\lambda |E|\}.
+\]
+Here the empty set is allowed. Since
+$h_w(C)\le h_w(K)<\lambda$, the minimum is strictly negative.
+By \cite[equation (4.4) and Theorem 6.3]{CCMN} it is attained
+uniquely up to null sets by a convex set. Taking its closure gives
+a body $L_w$. Uniqueness and reflection symmetry imply $L_w=-L_w$.
+The use of closures does not affect volumes or perimeters.
+
+\smallskip\noindent\emph{Varying the weights.}
+Fix $0<\delta<1/m$ and consider the compact simplex
+\[
+           S_\delta=\{w:w_i\ge\delta,\ \textstyle\sum_iw_i=1\}.
+\]
+The function $F$ is upper semicontinuous as an infimum of affine
+functions of $w$, so it attains a maximum at some $w\in S_\delta$.
+For $v\in S_\delta$, let $w_t=(1-t)w+tv$ and $L_t=L_{w_t}$ for
+$0<t\le1$. Optimality at $w$ and testing $F(w)$ on $L_t$ yield
+\begin{equation}\label{direction}
+  0\ \ge\ \frac{F(w_t)-F(w)}t\
+              \ge\ \sum_i (v_i-w_i)P_{u_i}(L_t).
+\end{equation}
+
+To pass to $t=0$, note that $|L_t|\ge -F(w)/\lambda>0$.
+Every sequence $t\downarrow0$ has a subsequence along which
+$L_t$ converges in the Hausdorff metric to a body $L'$ by
+Blaschke selection and volume continuity. Projection volumes
+converge as well \cite{Schneider}. Thus by \eqref{cauchy}
+\[
+  P_w(L')-\lambda |L'|=\lim F(w_t)\le F(w)
+\]
+along that subsequence. Uniqueness forces $L'=L_w$. Hence
+\eqref{direction} gives $P_v(L_w)\le P_w(L_w)$ for every
+$v\in S_\delta$. In particular $v=\delta\mathbf1+(1-m\delta)e_i$
+gives
+\[
+   (1-m\delta)P_{u_i}(L_w)\le P_w(L_w)<\lambda |L_w|
+                          \qquad(1\le i\le m).
+\]
+The rescaled body $L_w/(1+\eps b)\subseteq K$ therefore has
+maximum ratio at most $(1+\eps b)\lambda/(1-m\delta)$.
+
+\smallskip\noindent\emph{Compactness.}
+Take $\eps,\delta\downarrow0$ and $\lambda\downarrow H$.
+The resulting bodies have uniformly bounded ratios. For any
+symmetric body $L$, integration on the chords parallel to $u_i$
+gives
+\begin{equation}\label{inradius}
+    |L|\le \frac{2\|u_i\|_2}{\|u_i\|_L}\,
+                \vol_{n-1}(\operatorname{proj}_{u_i^\perp}L)
+          =\frac{P_{u_i}(L)}{\|u_i\|_L}.
+\end{equation}
+In fact the difference of the endpoints of each chord belongs to
+$L-L=2L$. A uniform bound $B$ on all ratios gives
+$L\supseteq B^{-1}\operatorname{conv}\{\pm u_1,\ldots,\pm u_m\}$,
+which has interior. Blaschke selection and continuity now give
+a limiting body with all ratios at most $H$.
+\end{proof}
+
+\section{From a partition to a perimeter bound}\label{sec:partition}
+
+\begin{proposition}\label{partition}
+Suppose $K=B_X$ and $u_1,\ldots,u_m\in B_Z$ are nonzero and
+span $\R^n$. Then
+\[
+                     h_w(K)\le 2\sfin(X;Z)
+\]
+for every positive probability vector $w$.
+\end{proposition}
+
+\begin{proof}
+Let $\sigma>\sfin(X;Z)$ be finite. Fix a step $s>0$ and a positive
+integer $N$. Map the discrete box $Q=\{1,\ldots,N\}^m$ into
+$\R^n$ by
+\[
+                   x_a=s\sum_{i=1}^m a_i u_i .
+\]
+Use a random partition of its finite image into clusters of
+$X$-diameter at most one with separation probabilities at most
+$\sigma\|x-y\|_Z$. Pull it back to a partition $\mathcal P$ of $Q$.
+For every $a,a+e_i\in Q$ the probability of separation is at most
+$\sigma s$. Repeated image points cause no difficulty.
+
+\smallskip\noindent\emph{A smoothing kernel matched to the box.}
+For each $i$, let $\eta_i$ be the law of $t u_i$ for $t$ uniform on
+$[0,s]$. Choose a smooth probability density $\psi$ supported in
+$sK$ and put
+\[
+            q=\psi*\eta_1*\cdots*\eta_m,\qquad
+            q_i=\psi*\eta_1*\cdots*\widehat{\eta_i}*\cdots*\eta_m .
+\]
+The hat means that the factor is omitted. The fundamental theorem of calculus gives
+\[
+       \partial_{u_i}q=\frac{q_i-q_i(\cdot-su_i)}{s}.
+\]
+For a cell $B\in\mathcal P$, define
+$f_B=\sum_{a\in B}q(\cdot-x_a)$. It integrates to $\#B$.
+Writing $b=\sum_i\|u_i\|_X$, the support of $f_B$ lies in a
+translate of $(1+s(1+b))K$. Indeed, subtract $x_a$ for any one
+$a\in B$. All centers then lie in $K$, and the kernel is supported
+in $s(1+b)K$.
+
+By the coarea formula \cite{AFP}, applied to the smooth
+nonnegative $f_B$, and translation and scaling of $h_w$,
+\begin{equation}\label{smooth}
+ \sum_i w_i\|\partial_{u_i}f_B\|_{L^1}
+ =\int_0^\infty P_w(\{f_B>t\})\,dt
+ \ \ge\ \frac{h_w(K)}{1+s(1+b)}\,\# B.
+\end{equation}
+On the other hand, the derivative formula cancels all terms
+indexed by $B\cap(B+e_i)$. Since $\|q_i\|_{L^1}=1$,
+\[
+             \|\partial_{u_i}f_B\|_{L^1}
+               \le \frac{\#(B\triangle(B+e_i))}{s}.
+\]
+Any further collisions of image points can only reduce this bound.
+
+\smallskip\noindent\emph{Counting the boundary.}
+Write $D_i$ for the number of internal edges in direction $e_i$
+cut by the partition. Each cut edge contributes to two cells,
+and the two exterior faces of $Q$ each contribute $N^{m-1}$.
+Consequently
+\[
+ \sum_{B\in\mathcal P}\#(B\triangle(B+e_i))
+     =2D_i+2N^{m-1},\qquad \mathbb E D_i\le N^m\sigma s.
+\]
+Summing \eqref{smooth} and taking expectations proves
+\[
+           \frac{h_w(K)}{1+s(1+b)}
+                           \le 2\sigma+\frac{2}{Ns}.
+\]
+First let $N\to\infty$ at fixed $s$, then $s\downarrow0$ and
+$\sigma\downarrow\sfin(X;Z)$. This argument needs no regularity
+assumptions on clusters in an infinite space.
+\end{proof}
+
+\section{All directions and the reverse construction}
+
+\begin{proof}[Proof of \eqref{strong} and Theorem~\ref{main}]
+For any symmetric body $L\subseteq B_X$, apply
+\cite[Theorem 75]{Naor} to the auxiliary norm with ball $L$.
+For every $\Delta>0$ it gives a random partition into clusters of
+diameter at most $\Delta$ in that norm, hence also in $X$. Its
+separation probability at $x,y$ is at most
+\[
+  \frac{4h_{\Pi L}(x-y)}{\Delta |L|}
+  \le \frac{2\diam_{Z^*}(\Pi L)}{|L|}
+                         \frac{\|x-y\|_Z}{\Delta}.
+\]
+Here the gauge of the polar projection body in Naor's theorem
+equals the support function of $\Pi L$. Thus $\sep(X;Z)$ is finite
+and at most twice the infimum defining $A(X;Z)$. Restriction gives
+$\sfin(X;Z)\le\sep(X;Z)$.
+
+Conversely, take increasing finite sets of nonzero directions
+$U_j\subseteq B_Z$ with dense union, with $U_1$ spanning $\R^n$.
+By Proposition~\ref{partition} and Theorem~\ref{duality} there is
+a symmetric body $L_j\subseteq K$ such that
+\[
+           P_u(L_j)\le 2\sfin(X;Z)|L_j|\qquad(u\in U_j).
+\]
+By \eqref{inradius} applied on $U_1$, the bodies contain a common
+neighborhood of the origin. A subsequence therefore converges to
+a body $L\subseteq K$. For each $u$ in the union of the $U_j$,
+projection volume continuity gives the same inequality for $L$.
+Continuity in $u$ and \eqref{cauchy} yield
+$\diam_{Z^*}(\Pi L)\le 2\sfin(X;Z)|L|$.
+The same compactness argument applied to any minimizing sequence
+shows that the infimum defining $A(X;Z)$ is attained. This proves
+\eqref{strong}.
+\end{proof}
+
+\subsection*{The geometric dual}
+In particular, Theorem~\ref{duality} and the same passage to dense
+directions give the exact identity
+\[
+       A(X;Z)=\sup_{m,U,w}\ \inf_{E\subseteq B_X,\ |E|>0}
+                           \frac{\sum_{i=1}^m w_i P_{u_i}(E)}{|E|}.
+\]
+Here $U=(u_1,\ldots,u_m)$ ranges over finite spanning lists of
+nonzero elements of $B_Z$, with $w$ a positive probability vector.
+The infimum uses arbitrary finite-perimeter sets. Thus a lower
+bound for the separation modulus can be certified by choosing a
+single anisotropic perimeter and bounding its Cheeger constant.
+For the converse a single auxiliary ball suffices for the partition
+construction in every direction and at every scale.
+
+\begin{thebibliography}{9}
+\bibitem{AFP}
+L.~Ambrosio, N.~Fusco and D.~Pallara,
+\emph{Functions of Bounded Variation and Free Discontinuity Problems},
+Oxford Mathematical Monographs, Clarendon Press, Oxford, 2000.
+
+\bibitem{CCMN}
+V.~Caselles, A.~Chambolle, S.~Moll and M.~Novaga,
+\href{https://doi.org/10.1016/j.anihpc.2008.04.003}{A characterization of convex
+calibrable sets in $\mathbb R^N$ with respect to anisotropic norms},
+\emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} \textbf{25} (2008),
+803--832.
+
+\bibitem{Naor}
+A.~Naor,
+\href{https://doi.org/10.4171/MEMS/11}{\emph{Extension, Separation and
+Isomorphic Reverse Isoperimetry}}, Memoirs of the European Mathematical
+Society \textbf{11}, EMS Press, Berlin, 2024.
+Preprint \href{https://arxiv.org/abs/2112.11523v5}{arXiv:2112.11523v5}.
+
+\bibitem{Schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Encyclopedia of Mathematics and its
+Applications \textbf{151}, Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}

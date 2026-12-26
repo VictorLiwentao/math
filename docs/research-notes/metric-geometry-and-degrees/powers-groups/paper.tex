@@ -1,0 +1,680 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Pure infiniteness without clopen paradoxicality},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cl}{\operatorname{Clop}}
+\newcommand{\typ}{\operatorname{Typ}}
+\newcommand{\G}{\Gamma}
+\newcommand{\E}{\mathsf E}
+\title[Pure infiniteness without clopen paradoxicality]{Pure infiniteness of crossed products by Powers groups\\ and a clopen counterexample}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+For a minimal action of a countable Powers group on a compact Hausdorff
+space, the reduced crossed product is purely infinite precisely when the
+action has no invariant probability. We require neither amenability of
+the action nor topological freeness. The proof converts a continuous
+fractional redistribution of mass into a single operator bounded below.
+In particular there is a free minimal Cantor action of the free group on
+two generators whose reduced crossed product is purely infinite but whose
+clopen type semigroup contains a nonzero directly finite element. This
+separates conditions (1) and (8) in a question of Kwa\'sniewski, Meyer
+and Prasad, even for principal minimal transformation groupoids.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+For a discrete group $\G$ acting on a nonempty compact Hausdorff
+space $X$, write $A=C(X)\rtimes_r\G$. An invariant probability always
+means a regular Borel probability. Recall the Powers property \cite{powers}
+\cite[Definition~9]{dH}. For every finite $F\subseteq\G\setminus\{e\}$
+and every positive integer $k$, there are a partition $\G=C\sqcup D$
+and elements $w_1,\ldots,w_k\in\G$ such that
+\begin{equation}\label{power}
+       C\cap gC=\varnothing\quad(g\in F),\qquad
+       w_iD\cap w_jD=\varnothing\quad(i\ne j).
+\end{equation}
+We use the term Powers group for an infinite group with this property.
+The class includes nonabelian free groups and torsion-free
+non-elementary hyperbolic groups \cite[Corollary~12]{dH}.
+
+\begin{main}\label{dichotomy}
+Let a countable Powers group act minimally on $X$.
+If there is an invariant probability, $A$ is stably finite.
+Otherwise, for every $0\ne a\in A_+$ there exists $z\in A$ with
+$z^*az=1$. In the latter case $A$ is simple and purely infinite.
+\end{main}
+
+The issue in the second case is the passage from many translates to
+one operator. A finite family of continuous weights can send unit mass
+from every point into a prescribed open set with arbitrarily small
+total incoming weight at every point. Even on a Cantor set, this need
+not be possible with disjoint clopen pieces. To retain the fractional
+estimate, we use the columns of a Fourier matrix and apply
+\eqref{power} to a \emph{matrix} of Fourier polynomials. On one part of
+the regular representation the resulting operators are orthogonal.
+On the other part the incoming weights bound the norm of the entire
+row. This last bound is independent of the number of weights after
+normalization.
+
+Here is a consequence for the relationship between two notions of
+infiniteness. A clopen $U$ has type $[U]$ in the commutative monoid of
+finite labelled disjoint unions of clopens up to finite clopen
+equidecomposition by translations. Labels may change freely.
+The order $b\le c$ means $b+d=c$ for some $d$, or equivalently that
+a representative of $b$ can be moved into one of $c$.
+A nonzero type $b$ is properly infinite if $2b\le b$ and directly
+finite if $b+d=b$ forces $d=0$.
+
+\begin{main}\label{example}
+There is a free minimal action $\F_2\curvearrowright X$ on the Cantor
+set and a nonempty clopen $U$ such that
+\[
+ C(X)\rtimes_r\F_2\ \text{is purely infinite},\qquad
+ 3[U]=2[U],\qquad 2[U]\not\le [U].
+\]
+Every nonzero type $b$ satisfies $(n+1)b\le nb$ for some $n$, yet
+$[U]$ is directly finite. The projection $1_U$ is properly infinite.
+\end{main}
+
+Kwa\'sniewski, Meyer and Prasad \cite[Remark~6.3]{KMP} ask whether
+pure infiniteness of the reduced algebra and pure infiniteness of the
+type semigroup remain equivalent without a regularity assumption on
+the latter. Theorem~\ref{example} answers this in the negative.
+It also separates the projection condition from paradoxicality
+\emph{by open pieces} in the discussion before
+\cite[Proposition~5.5]{RS}. This distinction concerns the allowed
+pieces. Unrestricted set-theoretic paradoxicality does hold here.
+
+Boldrini and Prasad \cite[Theorem~7.4]{BP} already obtain a simple
+purely infinite crossed product for a minimal action failing comparison
+by letting an infinite direct summand act trivially. Such an action
+fails topological freeness. Their topologically free examples in
+\S6 establish type obstructions. Our example uses the free action
+constructed in \cite[Theorem~B]{previous}. We recall the needed
+construction in Section~\ref{construction}. The analytic argument
+applies to \emph{every} minimal action of $\F_2$. In contrast to
+results on amenable actions such as \cite[Theorem~B]{GGKN}, it gives
+no dynamical comparison conclusion.
+
+\section{Moving mass into an open set}
+
+We write $\alpha_s(f)(x)=f(s^{-1}x)$, so $u_s f u_s^*=\alpha_s(f)$.
+For continuous nonnegative weights $p_s$ indexed by finitely many
+$s\in\G$, think of $p_s(x)$ as sent from $x$ to $sx$.
+The total arriving at $y$ is $\sum_s\alpha_s(p_s)(y)$.
+
+\begin{lemma}\label{weights}
+Suppose the action is minimal and has no invariant probability.
+Let $V$ be nonempty and open. For every $\eta>0$ there is a finite
+family of weights with
+\begin{equation}\label{flow}
+ \sum_s p_s=1,\qquad \sum_s\alpha_s(p_s)\le\eta 1,\qquad
+                         \operatorname{supp}(p_s)\subset s^{-1}V .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The real span of $f-\alpha_s(f)$ in $C(X,\mathbb R)$ contains a
+strictly positive function. Indeed, separation from the open positive
+cone otherwise gives a nonzero positive functional vanishing on this
+span, hence an invariant probability after normalization. Write such
+a function as $\sum_s(d_s-\alpha_s(d_s))\ge\delta1$ with $\delta>0$,
+adding constants to make all $d_s$ nonnegative. Divide by
+$M>\|\sum_s d_s\|$ and put the unused weight at $e$. The outgoing
+weight is one and the incoming weight is bounded by $c=1-\delta/M<1$.
+
+If one family has incoming bound $c_1$ and the next has bound $c_2$,
+compose them by assigning $p_s(x)q_t(sx)$ to $ts$, summing over repeated
+labels. The outgoing total stays one, and at $y$ the incoming total is
+\[
+       \sum_t q_t(t^{-1}y)\sum_s p_s(s^{-1}t^{-1}y)\le c_1c_2 .
+\]
+Iterate the first family $l$ times. By minimality, finitely many sets
+$t^{-1}V$ cover $X$. A continuous partition of unity subordinate to
+this cover gives a final family with incoming bound the size of the
+cover. Composing with it on the last step gives \eqref{flow} for $l$
+large enough, including the support assertion.
+\end{proof}
+
+
+A complication arises when some group elements fix open sets. We
+need separation of labels only at points where both weights are
+positive. This permits merging precisely the troublesome pairs.
+
+\begin{lemma}\label{separate}
+Let $L$ be finite, symmetric and contain $e$. In the setting of
+Lemma~\ref{weights}, given a nonempty open $O$ we can choose
+$\varnothing\ne V\subseteq O$ open and weights satisfying \eqref{flow}
+for any prescribed $\eta>0$, with label set $S$ satisfying
+\begin{equation}\label{separation}
+        s,t\in S,\quad s\ne t,\quad st^{-1}\in L
+                   \quad\Longrightarrow\quad p_s p_t=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shrink $O$ successively for each $h\in L$. If $h$ does not fix the
+current open set pointwise, take a nonempty smaller open set disjoint
+from its image. Thus each $h$ fixes $V$ pointwise or moves it off itself.
+Obtain \eqref{flow} with bound $\eta$ and weights $q_t$. Declare
+two distinct labels $s,t$ incompatible if $st^{-1}\in L$ and
+$s^{-1}V\cap t^{-1}V\ne\varnothing$. For an incompatible pair
+$s^{-1}V=t^{-1}V$, since $st^{-1}V$ meets $V$.
+
+Choose a maximal pairwise compatible subset $S$. Assign each discarded
+$t$ to some incompatible $s\in S$ and each retained label to itself.
+Set $p_s$ equal to the sum of weights assigned to $s$. The support
+condition is preserved and \eqref{separation} holds. For each assignment
+$t\mapsto s$, the element $st^{-1}$ fixes $V$ pointwise. Hence
+$sx=tx$ whenever $q_t(x)>0$. This gives
+$\alpha_s(q_t)=\alpha_t(q_t)$, so the incoming total is unchanged.
+\end{proof}
+
+\section{One compression from a Fourier row}
+
+Let $\E:A\to C(X)$ be the faithful conditional expectation taking the
+identity coefficient. Work in the faithful regular representation on
+$\mathcal H=\ell^2(\G)\otimes\mathcal H_0$ induced by a faithful
+representation of $C(X)$ on $\mathcal H_0$. Functions act diagonally in
+the group coordinate, and $u_s$ shifts this coordinate by left
+multiplication. We also write $\E$ for its entrywise matrix extension.
+
+\begin{lemma}\label{row}
+Suppose $b\in A_+$ is a finite Fourier polynomial,
+$\E(b)\ge\delta$ on a nonempty open $O$, and $\delta>0$.
+Under the hypotheses of the second case of Theorem~\ref{dichotomy},
+for any $\eta>0$ there are $k\ge2$ and a row $T=(T_1,\ldots,T_k)$ of
+Fourier polynomials such that
+\begin{equation}\label{rowbounds}
+ \E(T^*T)=I_k,\qquad \E(T^*bT)\ge\delta I_k,\qquad
+                     \|T\|\le\sqrt{k\eta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $L$ finite symmetric containing $e$ and the group support of
+$b=\sum_{g\in L} b_g u_g$. Use Lemma~\ref{separate}. Choose
+$k\ge\max(2,|S|)$ and distinct columns $(\omega_{is})_{i=1}^k$ of
+the unnormalized $k$-point Fourier matrix, one per label. Put
+\[
+                R_i=\sum_{s\in S}\omega_{is} u_s p_s^{1/2}.
+\]
+Then $\E(R_i^*R_i)=1$. For $\E(R_i^* b R_i)$ a pair $s,t$ contributes
+only for $g=st^{-1}$, and its coefficient contains $p_s^{1/2}p_t^{1/2}$.
+Thus \eqref{separation} gives
+\[
+             \E(R_i^* b R_i)(x)=\sum_s p_s(x)b_e(sx)\ge\delta .
+\]
+Column orthogonality, applied in the other multiplication order, gives
+\[
+            \sum_i R_iR_i^*= k\sum_s\alpha_s(p_s)\le k\eta 1.
+\]
+This is where the incoming bound enters.
+
+Set $T_i=R_i u_{v_i}$. Choose $v_i\in\G$ successively so that
+$v_i v_j^{-1}\notin S^{-1}LS$ for $i\ne j$, possible since $\G$ is
+infinite. The off-diagonal entries of both expectations in
+\eqref{rowbounds} vanish because an identity coefficient would require
+$v_i^{-1}s^{-1}gtv_j=e$. The diagonal bounds survive translation and
+$TT^*=\sum_i R_iR_i^*$.
+\end{proof}
+
+\begin{lemma}\label{compression}
+With $b,T$ as above, there is $y\in A$ such that $\|y\|\le1+\sqrt\eta$
+and for every unit vector $\xi\in\mathcal H$,
+\begin{equation}\label{compressionbound}
+       \|b^{1/2}y\xi\|\ge
+       \sqrt{\delta(1-1/k)}-\sqrt{\eta\|b\|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{power} with $F$ the union of the nonidentity supports of
+all entries of $T^*T$ and $T^*bT$. Let $P,Q$ be the complementary
+projections onto group coordinates in $C,D$, respectively. Denote
+their $k$-fold amplifications by $P_k,Q_k$. Both matrices $B$ satisfy
+\[
+                   P_k B P_k=P_k\E(B)P_k,
+\]
+since every nonidentity term moves $C$ off itself. Define the isometric
+column and the desired element by
+\[
+        J=k^{-1/2}(u_{w_1}^{*},\ldots,u_{w_k}^{*})^{\mathsf t},
+                       \qquad y=TJ.
+\]
+The projections $u_{w_i}Q u_{w_i}^*$ have orthogonal ranges.
+Thus $\|Q_kJ\|\le k^{-1/2}$, and
+$\|P_kJ\xi\|^2\ge 1-1/k$ for each unit $\xi$.
+
+By the compression identity and \eqref{rowbounds},
+\[
+ \|TP_kJ\xi\|=\|P_kJ\xi\|,\qquad
+ \|b^{1/2}TP_kJ\xi\|\ge\sqrt\delta\,\|P_kJ\xi\|.
+\]
+On the remaining coordinates
+$\|TQ_kJ\|\le\sqrt{k\eta}/\sqrt{k}=\sqrt\eta$.
+The triangle inequality gives both assertions. The projections were
+only used to estimate norms. The element $y$ itself belongs to $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dichotomy}]
+An invariant probability has full support by minimality. Its integral
+after $\E$ is a faithful trace, by direct multiplication of Fourier
+monomials. The induced matrix traces give stable finiteness.
+
+Now suppose no invariant probability exists. Given $0\ne a\in A_+$,
+let $d=\|\E(a)\|>0$. Choose a positive Fourier polynomial $b$ with
+$\|a-b\|<d/100$, by approximating $a^{1/2}$ and taking a square.
+There is a nonempty open set where $\E(b)\ge d/2$. Use
+Lemmas~\ref{row} and~\ref{compression} with $\delta=d/2$ and
+$0<\eta\le1$ so small that $\eta\|b\|\le d/64$. Then $\|y\|\le2$
+and $\|b^{1/2}y\xi\|\ge3\sqrt d/8$ for each unit vector. Hence
+\[
+           y^*ay\ \ge\ (9/64-4/100)d\,1>0.
+\]
+Taking $z=y(y^*ay)^{-1/2}$ proves the claim.
+
+Every nonzero ideal now contains the unit. To see pure infiniteness
+directly, $X$ is infinite since a finite action has an invariant
+probability. Two nonzero positive functions with disjoint supports yield
+two isometries with orthogonal ranges by the formula $a^{1/2}z$.
+Thus the unit is properly infinite. For every nonzero positive $a$,
+the hereditary algebra generated by $a$ contains a projection
+equivalent to the unit, namely $a^{1/2}zz^*a^{1/2}$.
+\end{proof}
+
+\section{A free Cantor action with a finite type}\label{construction}
+
+For completeness, this section reproduces the relevant construction
+and proofs from \cite[\S\S2, 3 and 5]{previous}, specialized to
+\[
+           C_{2,3}=\{0,a,2a\},\qquad 2a+a=2a.
+\]
+The obstruction $2a\not\le a$ will rule out every clopen decomposition.
+In this section $A$ denotes a space, and $a$ denotes a monoid element.
+
+\subsection{Clopen sets with prescribed values}
+
+For a commutative monoid $M$, write $x\le y$ if $x+z=y$ for some $z$.
+It is \emph{conical} if $x+y=0$ forces $x=y=0$, and \emph{simple}
+here means that for every $x\ne0$ and every $y$ there exists $N$
+with $y\le Nx$. Finite refinement means any equality
+$\sum_i x_i=\sum_j y_j$ between finite sums can be refined by a
+matrix of elements having row sums $x_i$ and column sums $y_j$.
+
+\begin{lemma}\label{monoid}
+There is a countable simple conical refinement monoid $M$ in which
+every element can be divided by two, containing $C_{2,3}$ via an
+injective homomorphism reflecting the algebraic preorder.
+\end{lemma}
+
+\begin{proof}
+The cyclic monoid is conical. It is simple since
+every nonzero multiple of $a$ dominates $a$. Wehrung
+\cite[Corollary~2.7]{W} gives a unitary embedding into a simple
+normally divisible refinement cone. A unitary embedding is injective
+and reflects the algebraic preorder. Normal divisibility in particular
+gives $2x=y$ for every $y$ with a suitable $x$.
+
+Starting with the image, successively enlarge the countable
+submonoid by adjoining a choice of halves of its elements, a
+refinement for each finite equality, and witnesses $N,z$ to
+$y+z=Nx$ for all pairs $x\ne0,y$. At each step take the submonoid
+generated by the enlarged set. The union after countably many
+steps has all the stated properties.
+\end{proof}
+
+Identify $a$ with its image in $M$. On a compact zero-dimensional space $A$ a \emph{value} is a finitely
+additive map $\mu:\cl(A)\to M$ that vanishes exactly on the empty set.
+Say it has the splitting property if for any clopen $U$ and
+$\mu(U)=\sum_i c_i$ it admits a finite clopen partition $U=\bigsqcup_i U_i$
+with $\mu(U_i)=c_i$, allowing empty parts. Only finite sums are meant.
+
+\begin{lemma}\label{space}
+There is a Cantor space $A$ with a value $\mu$ of total $a$ and
+the splitting property. Extend $\mu$ additively to finite disjoint
+unions of copies of $A$. Any two clopen sets of equal value there
+are homeomorphic by a map preserving the value of every clopen subset.
+\end{lemma}
+
+\begin{proof}
+Build nested finite partitions, starting with one atom labelled $a$.
+At each refinement assign nonzero labels to the new atoms so that
+their sum inside an old atom equals its label. If a union of current
+atoms is required to have parts of specified values with the correct
+total, refine the equality between the sum of its labels and the sum
+of the desired values. Split each atom according to its row of the
+refinement matrix, discarding zero entries. The columns give the
+requested parts.
+
+All such requests can be met. Enumerate the finite lists of elements
+of $M$. At step $r$ meet the applicable requests for the first $r$
+lists and all unions of atoms of the partition at the start of the
+step. A request can still be met after earlier refinements by using
+the current subatoms. At the end split every atom into two equal
+nonzero parts using Lemma~\ref{monoid}.
+
+Let $A$ be the space of infinite paths through the refining
+partitions. It is compact metrizable and zero-dimensional, with
+no isolated points. All finite-stage atoms give nonempty clopen
+sets and every clopen is a union of atoms at a common stage, by
+compactness. Summing the labels therefore gives a well-defined
+value by compatibility and conicality. The schedule gives the
+splitting property. This property passes to finite disjoint unions
+by refining any proposed splitting against the individual copies.
+
+For equal-valued clopens, start with the two sets paired.
+Refine each side in turn into clopens of decreasing diameter and
+match the refinement on the other side by splitting, keeping
+corresponding values equal. The meshes tend to zero on both sides,
+so the nested paired partitions define a homeomorphism. Every
+clopen is a union of members of a sufficiently fine partition,
+proving preservation.
+\end{proof}
+
+This construction is a direct version of the homogeneous Boolean
+algebra method. See Boldrini and Prasad \cite[Theorem~5.3 and
+Proposition~5.6]{BP} for the corresponding construction via
+Fra\"iss\'e limits. Their Corollary~6.14 and Remark~6.15 give
+minimal actions of the countably generated free group for which
+plain paradoxes fail.
+
+\subsection{One minimal homeomorphism}
+
+We need a single minimal homeomorphism that preserves the given
+values. The issue is to make every new tower visit every piece
+of the previous partition while respecting equalities in $M$.
+
+\begin{lemma}\label{positive}
+For any finite nonempty list $c_1,\ldots,c_r$ of nonzero elements
+of $M$, there are nonzero $b_1,\ldots,b_s$ and strictly positive
+integers $p_{ij}$ with
+\[
+                    c_i=\sum_{j=1}^s p_{ij} b_j\qquad(1\le i\le r).
+\]
+\end{lemma}
+
+\begin{proof}
+Any two nonzero elements $x,y$ have a nonzero common lower bound.
+Indeed $x\le Ny$ for some $N$. Refine $x+z=Ny$ against the $N$
+copies of $y$. A nonzero entry in the row for $x$ works. Iterating,
+obtain a common $b\ne0$ below all $c_i$, and write $c_i=b+d_i$.
+
+By simplicity $d_i\le N_i b$. Refining again expresses $d_i$ as a
+sum of elements each below $b$. For every such summand $e$ fix
+a splitting $b=e+f_e$. Refine all these splittings simultaneously.
+To do so, refine the current sum for $b$ against each new splitting
+in turn and retain all nonzero entries of the matrix. Earlier
+groupings remain available. The resulting list $b_1,\ldots,b_s$
+sums to $b$ and each $e$ is a subsum. Hence $d_i$ is a sum of
+members of this list with repetitions allowed. The reserved copy
+of $b$ in $c_i$ ensures every coefficient is positive.
+\end{proof}
+
+\begin{theorem}\label{minimal}
+The space $(A,\mu)$ of Lemma~\ref{space} admits a minimal
+homeomorphism $T$ preserving $\mu$ on every clopen set.
+\end{theorem}
+
+\begin{proof}
+A tower is a finite ordered list of disjoint nonempty clopen levels,
+equipped with value-preserving homeomorphisms from each level to
+the next. The first and last levels are its base and top. Start with
+one tower of height one. At each stage the levels of the towers
+partition $A$. The prescribed maps give a homeomorphism from the
+complement of the tops to the complement of the bases.
+
+\smallskip\noindent\emph{Refining and stacking.}
+At step $k$ cut each old tower into subcolumns so every resulting
+level has diameter at most $2^{-k}$ for a fixed compatible metric.
+Pull fine clopen partitions of the levels back to the base, take
+their common refinement and transport it up the tower. This keeps
+the old maps on their domains. Use at least two subcolumns in total,
+splitting further if needed. Let $c_i$ be the value of one level of
+subcolumn $i$.
+
+Use Lemma~\ref{positive} and split each subcolumn $i$, again cutting
+its base and transporting the cut, into $p_{ij}$ columns of level
+value $b_j$ for every $j$. For each $j$ stack all columns assigned
+to $j$ into one new tower. Join the top of one column to the base
+of the next by Lemma~\ref{space}. Choose two distinct original
+subcolumns $i_0,i_1$. Each new tower can start with a column from
+$i_0$ and end with one from $i_1$, since every $p_{ij}$ is positive.
+
+Thus every new tower visits every old level. The unions of tops
+are nested, and at step $k$ all new tops lie in the single top of
+subcolumn $i_1$, of diameter at most $2^{-k}$. The same holds for
+bases using $i_0$.
+
+\smallskip\noindent\emph{Closing the map.}
+The union of the prescribed maps is a bijection off one remaining
+top point onto the complement of one remaining base point. Send
+that top point to the base point. At each stage the resulting
+bijection sends the union of tops onto the union of bases, since it
+agrees with the prescribed maps elsewhere. The shrinking diameters
+give continuity at the remaining point in both directions. Continuity
+elsewhere holds on a clopen level at a finite stage.
+
+For any clopen $U$, take a stage so fine that $U$ is a union of
+levels and contains either all tops or none of them. On levels
+below the tops the map preserves values. The total value of the tops
+equals that of the bases by the tower bijections. Hence
+$\mu(TU)=\mu(U)$, without any cancellation.
+Finally the two-sided orbit of each point runs through every level
+of its tower at each stage, so it visits every level of the preceding
+stage. As the mesh tends to zero, each orbit is dense.
+\end{proof}
+
+\subsection{Eliminating fixed points}
+
+Let $Z$ be a Cantor space with a value $\mu$ as in
+Lemma~\ref{space}, including the splitting property and halves.
+Write $G$ for its group of value-preserving homeomorphisms, with
+the topology of uniform convergence of maps and inverses.
+It is a Baire space. Indeed this metric is complete for a compatible
+compact metric on $Z$, since limits in both directions are inverses
+and preservation of each clopen value is closed. For fixed clopens
+$U,V$, the requirement $g(U)=V$ is open as well as closed.
+
+\begin{lemma}\label{avoid}
+Let $U$ be a nonempty clopen and $f_1,\ldots,f_d$ homeomorphisms
+of $Z$. There exists $p\in G$ supported in $U$ such that
+$p(x)\ne f_i(x)$ for all $x\in U$ and all $i$.
+\end{lemma}
+
+\begin{proof}
+Take a power of two $q\ge\max(2,2d)$. Split $U$ into $q$ equal-valued
+clopens by successive halving, identifying them by value-preserving
+homeomorphisms. Thus $U=C\times\{1,\ldots,q\}$ in these coordinates.
+For each $t\in C$ forbid the pair $(r,s)$ when
+$f_i(t,r)=(t,s)$ for some $i$. Each row and column forbids at most
+$d$ positions by injectivity. The allowed graph has a perfect matching.
+Indeed a nonempty set of at most $q/2$ rows has at least $q/2$
+neighbors, and a larger set meets the neighborhood of every column.
+Apply Hall's theorem \cite{Hall}.
+
+Each chosen permutation remains valid on an open neighborhood of
+$t$, since it avoids finitely many equalities of continuous functions.
+A finite clopen refinement of this cover gives locally constant
+choices $\pi_t$. The map $(t,r)\mapsto(t,\pi_t(r))$ is a
+homeomorphism preserving every clopen value, since on each part of
+the refinement it just permutes copies via the chosen identifications.
+Extend by the identity.
+\end{proof}
+
+\begin{theorem}\label{free}
+Fix a minimal $g\in G$. A dense $G_\delta$ set of $h\in G$ gives
+a free action of $\F_2$ with generators $g,h$.
+\end{theorem}
+
+\begin{proof}
+For $k\ge0$ let $O_k$ consist of those $h$ for which all nonempty
+reduced words of length at most $k$ have no fixed points.
+These sets are open by compactness and continuity of word evaluation.
+We show $O_k$ dense in $O_{k-1}$ for $k\ge1$, starting at $O_0=G$.
+
+Fix $h\in O_{k-1}$ and a neighborhood inside $O_{k-1}$.
+Choose a finite clopen partition $\mathcal U$ so fine that for
+every $p\in G$ preserving all its cells setwise,
+$h p$ lies in that neighborhood and no nonempty reduced word
+of length less than $k$ in $g,hp$ carries any point back into
+its own cell. Indeed for the original pair there is a positive
+minimum displacement over all such words and points, when the
+list is nonempty. Small perturbations keep at least half this
+displacement. Preserving small cells makes both $p$ and $p^{-1}$
+uniformly close to the identity.
+
+A fixed point for a reduced word of length $k$ must give a cyclically
+reduced cycle, since removing inverse letters at the ends would give
+a shorter fixed word. The $k$ vertices before the final return occupy
+distinct cells, since a shorter subword cannot return to its cell.
+Some edge uses the second generator since $g$ has no periodic points.
+Associate to such an edge the cell of its domain point when traversed
+in the positive direction, even for an inverse occurrence. These
+cells are distinct among the second-generator edges. A repeated
+domain vertex would require adjacent inverse letters in cyclic order.
+
+Process the cells successively. With $h_0$ denoting the current
+second generator and $U$ the cell being processed, replace $h_0$
+by $h_0p$ with $p$ supported in $U$. All cumulative changes are
+of the allowed form above. To eliminate cycles using a second-generator
+edge with domain point in $U$, orient and rotate any such putative
+new cycle to start at $x\in U$ with the positive step $h_0p$.
+All its other second-generator edges use domain points outside $U$,
+so they are unchanged, also when traversed backwards.
+Consequently the cycle requires
+\[
+                  W h_0 p(x)=x
+\]
+for some word $W$ of length $k-1$ in the old pair $g,h_0$, including
+the empty word when $k=1$. Apply Lemma~\ref{avoid} with the finite
+list $(W h_0)^{-1}$. This rules out every such cycle.
+A cycle using no changed edge would already have existed before this
+step. Thus cells processed earlier remain clear. After the last
+cell no length-$k$ cycle remains. This proves density. The Baire
+theorem completes the proof.
+\end{proof}
+
+
+\section{The separation of infiniteness conditions}
+
+\begin{proof}[Proof of Theorem~\ref{example}]
+Take six copies $U_1,\ldots,U_6$ of the Cantor space of
+Lemma~\ref{space}, with union $X$, and write $U=U_1$. In the
+construction of Theorem~\ref{minimal} start with one tower of height
+six, consisting of these copies joined in order. The refinements
+preserve its arrows, so we have a minimal value-preserving $g$ with
+$gU_i=U_{i+1}$ for $1\le i<6$.
+
+The two clopens $U_1\sqcup U_2\sqcup U_3$ and $U_4\sqcup U_5$ have
+the same value $3a=2a$. They can be exchanged by an element of $G$
+fixing $U_6$ pointwise. Thus the condition
+\[
+                 h(U_1\sqcup U_2\sqcup U_3)=U_4\sqcup U_5
+\]
+is nonempty and open in $G$. By Theorem~\ref{free} we can choose
+$h$ in it so that $g,h$ generate a free action of $\F_2$.
+The action is minimal because $g$ alone is minimal.
+
+Write $b=[U]$. The maps give $3b=2b$, while the value map on the
+type monoid sends $b$ to $a$, so $2b\not\le b$. The copies have equal
+mass under any invariant probability and the equality $3b=2b$ would
+make that mass zero. Theorem~\ref{dichotomy} thus applies. In
+particular $1_U$ contains a subprojection equivalent to the unit, so
+it dominates two orthogonal copies of itself in the algebra.
+
+If $d$ is a nonzero type, finitely many translates of a nonempty
+clopen piece of $d$ cover $X$. Disjointifying the cover gives
+$[X]\le Nd$ for some $N$. Thus $b+d=b$ would force
+$2b\le b+Nd=b$, proving direct finiteness. Also
+$[X]=6b=2b$ and $2[X]=[X]$, so $(N+1)d\le [X]\le Nd$ because
+every type is bounded by a finite multiple of $[X]$.
+\end{proof}
+
+For the transformation groupoid $\mathcal G=X\rtimes\F_2$ and the
+trivial twist, the hypotheses in \cite[Theorem~6.2]{KMP} other than
+the monoid condition hold. It is Hausdorff, second countable, ample,
+minimal and principal. Residual topological freeness follows, and
+exactness in \cite[Definition~3.5]{KMP} is automatic because the only
+invariant open subsets are $\varnothing$ and $X$. The reduced and
+essential algebras agree in the Hausdorff case. Compact open
+bisections split into finitely many clopen translations. Hence the
+classical monoid $S(\mathcal G)$ is the one used here. Passing to
+the ordered quotient in \cite[Proposition~5.28]{KMP} preserves and
+reflects its inequalities. Thus condition (1) holds and (8) fails
+for both versions.
+
+Finally, two finite open covers of $U$ with all their translated
+pieces disjoint inside $U$ could each be refined to a finite clopen
+partition by compactness and zero-dimensionality. This would give
+$2b\le b$. With arbitrary pieces, however, $3b=2b$ already rules out
+an invariant finitely additive measure normalized at $U$, so Tarski's
+theorem gives unrestricted paradoxicality. These distinctions are
+essential to the interpretation of \cite[\S5]{RS}.
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the analytic proof and prepared the manuscript. The clopen example
+uses the earlier construction \cite{previous}.
+
+\begin{thebibliography}{GGKN}
+\raggedright
+\bibitem[BP]{BP} P. Boldrini and A. Prasad.
+Topologically free minimal actions without dynamical comparison.
+\href{https://arxiv.org/pdf/2607.01896v2}{arXiv:2607.01896v2}, 2026.
+
+\bibitem[dH]{dH} P. de la Harpe.
+On simplicity of reduced $C^*$-algebras of groups.
+\emph{Bull. London Math. Soc.} \textbf{39} (2007), 1--26.
+\href{https://arxiv.org/pdf/math/0509450v1}{arXiv:math/0509450}, Definition~9 and Corollary~12.
+
+\bibitem[GGKN]{GGKN} E. Gardella, S. Geffen, J. Kranz and P. Naryshkin.
+Classifiability of crossed products by nonamenable groups.
+\href{https://arxiv.org/pdf/2201.03409v3}{arXiv:2201.03409v3}, 2023.
+
+\bibitem[H]{Hall} P. Hall. On representatives of subsets.
+\emph{J. London Math. Soc.} \textbf{10} (1935), 26--30.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{doi:10.1112/jlms/s1-10.37.26}.
+
+\bibitem[KMP]{KMP} B. K. Kwa\'sniewski, R. Meyer and A. Prasad.
+Type semigroups for twisted groupoids and a dichotomy for groupoid $C^*$-algebras.
+\href{https://arxiv.org/pdf/2502.17190v3\#page=37}{arXiv:2502.17190v3},
+2026, Theorem~6.2 and Remark~6.3.
+
+\bibitem[LC]{previous} W. Li and ChatGPT (OpenAI).
+\href{https://github.com/VictorLiwentao/math/tree/8a20f16a1d3d43f2f473f57c1030d22443231fd8/docs/research-notes/cantor-actions-and-analysis/minimal-actions}{Minimal Cantor systems and clopen type monoids}.
+Research manuscript, 26 December 2026, Theorem~B.
+
+\bibitem[P]{powers} R. T. Powers.
+Simplicity of the $C^*$-algebra associated with the free group on two generators.
+\emph{Duke Math. J.} \textbf{42} (1975), 151--156.
+
+\bibitem[RS]{RS} M. R{\o}rdam and A. Sierakowski.
+Purely infinite $C^*$-algebras arising from crossed products.
+\emph{Ergodic Theory Dynam. Systems} \textbf{32} (2012), 273--293.
+\href{https://arxiv.org/pdf/1006.1304v3}{arXiv:1006.1304v3}, Definition~4.2 and \S5.
+
+\bibitem[W]{W} F. Wehrung.
+Embedding simple commutative monoids into simple refinement monoids.
+\emph{Semigroup Forum} \textbf{56} (1998), 104--129.
+\href{https://arxiv.org/pdf/math/0503155}{arXiv:math/0503155}, Corollary~2.7.
+\end{thebibliography}
+\end{document}
