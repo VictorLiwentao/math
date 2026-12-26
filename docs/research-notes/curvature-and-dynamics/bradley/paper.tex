@@ -1,0 +1,507 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Banach-valued dependence beyond the alpha-beta dichotomy}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\op}{\mathrm{op}}
+\title[Banach-valued dependence]{Banach-valued dependence beyond the alpha--beta dichotomy}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+Bradley asked whether covariance of bounded random variables taking
+values in a real Banach space and its dual always detects either
+strong mixing or absolute regularity, up to equivalence.
+We give a negative answer. Even for separable superreflexive spaces
+the comparison order of the resulting coefficients contains the
+inclusion order of subsets of the integers modulo finite differences.
+All the coefficients in this copy are strictly between the two endpoints.
+The same order holds for mixing implications on strictly stationary
+real sequences. The construction uses high-girth graphs. A norm
+built from rooted forests detects adjacency in its own graph but
+has a Hilbert-space estimate on all preceding graphs.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}
+For two sub-$\sigma$-fields $\A,\B$ of a probability space, write
+\[
+ \alpha(\A,\B)=\sup_{A\in\A,\,B\in\B}
+       |\PP(A\cap B)-\PP(A)\PP(B)|,\qquad
+ \beta(\A,\B)=\tfrac12\sup\sum_{i,j}|p_{ij}-p_i q_j|,
+\]
+where the last supremum is over finite partitions $(A_i)$ in $\A$
+and $(B_j)$ in $\B$, with $p_{ij}=\PP(A_i\cap B_j)$ and marginals
+$p_i,q_j$. For a nonzero real Banach space $X$ let
+\[
+ R_X(\A,\B)=\sup_{f,g}
+   \big|\E\langle f,g\rangle-\langle \E f,\E g\rangle\big|,
+\]
+where $f$ and $g$ are simple, respectively $\A$- and $\B$-measurable,
+and take values in the closed unit balls of $X$ and $X^*$.
+This is $R^X_{\infty,\infty}$ in \cite[\S1.2]{Bradley}. Pairing a unit
+vector and a norming functional and, for the upper bound, summing
+over level sets gives
+\begin{equation}\label{bounds}
+             \alpha\le R_X\le 2\beta .
+\end{equation}
+Write $D\preceq E$ if $E\to0$ implies $D\to0$ along every sequence
+of pairs of $\sigma$-fields. Mutual implication is equivalence. We
+write $D\prec E$ for strict comparison. All the finite examples below
+can be realized on the same atomless probability space.
+
+Bradley \cite[Question~1, p.~110]{Bradley} asks whether $R_X$ must
+be equivalent to $\alpha$ or to $\beta$. The Hilbert-space case
+gives the former, while $\ell_1$, $c_0$ and $\ell_\infty$ give the
+latter \cite{BBJ,Bradley}. The restricted dichotomy in
+\cite{restricted} assumes a fixed upper bound on the ratios
+$p_{ij}/(p_i q_j)$ for positive denominators. Our tests have unbounded ratios.
+
+\begin{main}\label{main}
+There are separable superreflexive real Banach spaces $X_A$ indexed
+by $A\subseteq\N=\{1,2,\ldots\}$ such that
+\[
+ \alpha\prec R_{X_A}\prec\beta,\qquad
+ R_{X_A}\preceq R_{X_B}\quad\Longleftrightarrow\quad
+                        A\setminus B\ \text{is finite}.
+\]
+All failures of comparison have witnesses on finite probability spaces.
+\end{main}
+
+\begin{main}\label{stationary}
+The comparisons in Theorem~\ref{main} hold with the same spaces if
+$D\preceq E$ means
+that every strictly stationary real sequence that is $E$-mixing is
+$D$-mixing. Here $D$-mixing of $(Z_t)_{t\in\Z}$ means
+\[
+ D\big(\sigma(Z_t:t\le0),\sigma(Z_t:t\ge n)\big)\longrightarrow0 .
+\]
+\end{main}
+
+For example, identify the finite binary strings with positive
+integers. The sets of initial segments of distinct infinite binary
+strings are infinite with finite pairwise intersections. Thus both
+orders contain continuum many pairwise incomparable coefficients.
+
+\subsection*{The construction}
+The test law is a uniformly chosen oriented edge of a regular
+graph. Its discrepancy on rectangles is small by a spectral estimate.
+In contrast, if the adjacency matrix is a table of pairings between
+uniformly bounded vectors and functionals, its covariance distinguishes
+an edge from two independent vertices.
+
+We adapt the local quadratic forms and the weighted norm of
+Hamad \cite[\S\S2--3]{Hamad}, whose aim is coarse embedding of
+graphs of large girth. Here it suffices to represent adjacency.
+A real form counting sums over descendants at equal depths lets us
+do this without radial analysis. For the order assertion we tune the
+weights so that the cost of taking the union of an entire earlier
+matrix's row tests is bounded by a universal constant. This permits
+a choice of graphs whose associated norms distinguish just their
+own test laws. We give all details of the norm construction.
+
+\section{A norm for adjacency}
+
+Write $G=(V,E)$ for a finite simple graph, $d$ for its maximum
+degree and $N_G(v)$ for the neighbors of $v$. For a matrix $T$ with
+$n$ rows and $m$ columns and a real Banach space $X$, put
+\[
+ \|T\|_X=\|T\otimes I_X:\ell_2^m(X)\to\ell_2^n(X)\|.
+\]
+We use counting measure and write $\|T\|_2$ for its scalar Euclidean
+operator norm.
+
+\begin{prop}\label{graphnorm}
+Fix $7/8\le\theta<1$ and a positive integer $d$. There is an integer
+$g_0(\theta,d)$ such that every $G$ of maximum degree at most $d$
+and girth greater than $g_0$ admits a norm $N$ on $\R^V$
+with the following properties. In $Y=(\R^V,N)$,
+\begin{align}
+ N(x+y)^2+N(x-y)^2&\le\tfrac{24}{7}\big(N(x)^2+N(y)^2\big),\label{ns}\\
+ N(\ind_{N_G(v)})&\le18,\qquad \|\delta_v\|_{Y^*}\le2,\label{adj}\\
+ \|T\|_Y&\le \big(\tfrac32\theta^{-\lceil\log_2 n\rceil}\big)^{1/2}
+                      \|T\|_2\qquad(T\text{ with }n\ge1\text{ rows}).\label{rows}
+\end{align}
+Here $\delta_v(x)=x_v$.
+\end{prop}
+
+\subsection{Rooted trees}
+Put $r=1/16$. For a finite tree with a chosen root $o$, attach
+an infinite ray above $o$. Every vertex has a parent towards the end
+of this ray. For a vector $a$ on the original tree, extend by zero
+to the ray and define
+\begin{equation}\label{form}
+ Q_o(a)=\sum_w\sum_{k\ge0}
+       r^{2k}\Big(\sum_{x:\,\operatorname{par}^k(x)=w}a_x\Big)^2,
+\end{equation}
+where $w$ runs over the extended tree. Sum such forms on forests.
+The $k=0$ terms give $\|a\|_2^2$. Two vertices $x,y$ of unequal
+depth in the original rooted tree have zero Gram entry. At equal depth
+their entry is $r^{d(x,y)}/(1-r^2)$, by summing from the first
+common ancestor. In particular the form is finite.
+
+\begin{lemma}\label{root}
+For any two roots,
+\[
+ Q_{o'}(a)\le \Big(\frac{1+r}{1-r}\Big)^2 Q_o(a).
+\]
+\end{lemma}
+
+\begin{proof}
+For distinct roots, attach rays at both and identify the extended
+path between them with the integer line. Orient that line towards
+one end or the other according to the choice of root. Adding the
+unused ray, which carries only zeros, does not alter the form.
+The terms at vertices off the line agree.
+
+Let $b_{j,k}$ be $r^k$ times the sum of $a_x$ over vertices whose
+nearest point on the line is $j$ and whose distance to it is $k$.
+On $\ell_2(\Z\times\{0,1,\ldots\})$ set
+$(U_\pm b)_{j,k}=b_{j\pm1,k-1}$, with entries at negative depth zero.
+The two line contributions in \eqref{form} are
+$\|(I-rU_\pm)^{-1}b\|_2^2$. Indeed the term $r^i U_\pm^i b$
+counts the last $i$ parent steps along the line. Each shift has norm
+one. Both displayed norms before squaring lie between
+$\|b\|_2/(1+r)$ and $\|b\|_2/(1-r)$, as required.
+\end{proof}
+
+\subsection{Local forms}
+Choose a positive integer $J$ large enough that $\theta^{J+1}d\le1$,
+set $m=2^J$, and choose $L\ge2$ with
+\[
+            m r^L/(1-r^2)\le1/8 .
+\]
+Take $g_0=m^2 L$. For every nonempty $S\subseteq V$ with
+$|S|\le m$ let $W_S$ consist of $S$ and the shortest paths between
+each two of its vertices at graph distance at most $L$.
+They are unique by girth, and their union is a forest since it has
+at most $\binom{m}{2}L$ edges. Choose roots independently for the
+components. Write $q_S$ for \eqref{form} on $W_S$ restricted by
+zero extension from $\R^S$.
+
+For $S\subseteq U$, $|U|\le m$ and $a$ supported on $S$,
+\begin{equation}\label{incl}
+             \|a\|_2^2\le q_S(a),\qquad q_U(a)\le\tfrac32 q_S(a).
+\end{equation}
+Indeed each component of $W_S$ is a subtree of a component of
+$W_U$. On that subtree alone $q_U$ is the form rooted at the
+nearest vertex to the larger root, since the continuation of its
+parent path has the effect of an attached ray. By Lemma~\ref{root}
+the within-component contribution is at most $(17/15)^2 q_S(a)$.
+Vertices of $S$ from different components are at graph distance
+greater than $L$. Their total cross contribution is at most
+$r^L\|a\|_1^2/(1-r^2)\le\|a\|_2^2/8$ in absolute value.
+This proves \eqref{incl}.
+
+\subsection{The weighted norm}
+Following \cite[Lemma~3.1]{Hamad}, put
+\[
+ P_S(x)=\sup_{0\ne a\in\R^S}
+     \frac{|\sum_{v\in S}a_v x_v|}{\sqrt{q_S(a)}},\qquad
+ p_j(x)=
+ \begin{cases}
+  \max_{1\le |S|\le 2^j} P_S(x),&0\le j\le J,\\
+  \|x\|_2,& j>J,
+ \end{cases}
+\]
+and define
+\[
+ N(x)^2=(1-\theta)\sum_{j\ge0}\theta^j p_j(x)^2 .
+\]
+Each $P_S$ is a Hilbert seminorm, as it is a dual Hilbert norm
+after restriction. We have $P_S\le\|\cdot\|_2$ and
+$P_{\{v\}}(x)=\sqrt{1-r^2}\,|x_v|$. Thus $N$ is a norm, and
+$\|\delta_v\|_{Y^*}\le2$.
+
+For any $S$, consider $P_S(\ind_{N_G(v)})$.
+If at most one neighbor is in $S$ the bound $1$ suffices.
+Otherwise $W_S$ contains $v$ and its edges to all neighbors in $S$.
+At most one of these neighbors is its parent. The $k=1$ term at
+$v$ in \eqref{form} controls the absolute value of the sum over children by
+$r^{-1}\sqrt{q_S(a)}$, and the $k=0$ terms bound the possible
+parent contribution by $\sqrt{q_S(a)}$. Thus
+\[
+            N(\ind_{N_G(v)})^2\le(1+r^{-1})^2+\theta^{J+1}d
+                           \le 290 ,
+\]
+which gives \eqref{adj}.
+
+\smallskip\noindent\emph{Taking unions of tests.}
+For any $n$ vectors $z_i$, any $j\ge0$, and $h=\lceil\log_2 n\rceil$,
+one Hilbert seminorm $H$ satisfies simultaneously
+\begin{equation}\label{common}
+ p_j(z_i)^2\le\tfrac32 H(z_i)^2\quad(1\le i\le n),
+ \qquad H(x)\le p_{j+h}(x)\quad(x\in Y).
+\end{equation}
+If $j+h>J$, take $\|\cdot\|_2$. Otherwise choose maximizing
+sets $S_i$ for the $z_i$ and set $U=\bigcup_i S_i$. This set has
+at most $2^{j+h}$ elements and \eqref{incl} gives
+$P_{S_i}^2\le\tfrac32 P_U^2$ by extending test vectors by zero.
+Take $H=P_U$.
+
+Apply \eqref{common} to $z_i=\sum_\ell T_{i\ell}x_\ell$.
+The scalar norm of $T$ also bounds its norm on Hilbert-valued
+vectors by expanding in an orthonormal basis. Hence
+\[
+ \sum_i p_j(z_i)^2\le\tfrac32\sum_i H(z_i)^2
+       \le\tfrac32\|T\|_2^2\sum_\ell p_{j+h}(x_\ell)^2 .
+\]
+Multiply by $(1-\theta)\theta^j$ and sum over $j\ge0$ to obtain
+\eqref{rows}. For the two-row matrix taking $(x,y)$ to
+$(x+y,x-y)$ this gives \eqref{ns}, since $3/\theta\le24/7$.
+This proves Proposition~\ref{graphnorm}.
+
+\section{A family of separating tests}\label{tests}
+
+Let $G$ be a simple $d$-regular graph on $n$ vertices. Let $P$ be its
+random-walk matrix and $\Pi$ the matrix with all entries $1/n$.
+Choose $U$ uniformly on the vertices, then $V$ uniformly among its
+neighbors. Both marginals are uniform. Write $D(G)$ for $D$ on the
+pair of $\sigma$-fields generated by $U,V$. With $T=P-\Pi$ we have
+\begin{equation}\label{upper}
+ \alpha(G)\le\|T\|_2,\qquad R_X(G)\le\|T\|_X,\qquad
+ \beta(G)=1-d/n .
+\end{equation}
+Indeed the covariance of $f(U),g(V)$ is
+$n^{-1}\sum_v\langle(Tf)(v),g(v)\rangle$ by symmetry of $T$.
+Cauchy--Schwarz proves the first two bounds. The last equality follows
+by comparing the edge law to the uniform product on the vertex pairs.
+
+For a graph satisfying Proposition~\ref{graphnorm} we have
+\begin{equation}\label{lower}
+                  R_Y(G)\ge (1-d/n)/36 .
+\end{equation}
+Use $f(u)=\ind_{N_G(u)}/18$ and $g(v)=\delta_v/2$.
+Their pairing is precisely the indicator of adjacency divided by $36$.
+Each edge has likelihood ratio $n/d$ against the product law. We
+will let this ratio grow without bound.
+
+\begin{lemma}\label{diag}
+There are graphs $G_i$, $i\ge1$, and spaces $Y_i$ as in
+Proposition~\ref{graphnorm} such that, writing $T_i=P_i-\Pi_i$,
+\begin{align*}
+ \alpha(G_i)&\le 2^{-i},&\beta(G_i)&\ge1/2,&
+ R_{Y_i}(G_i)&\ge1/72,\qquad
+ \sup_{j\ne i}\|T_i\|_{Y_j}\le2^{-i}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+We use the following standard existence consequence of the random
+regular graph theorems. For fixed even $d\ge4$ and girth bound $g$
+there exist arbitrarily large simple $d$-regular graphs of girth
+greater than $g$ with
+$\|P-\Pi\|_2\le3/\sqrt d$. Indeed, among uniformly random simple
+$d$-regular graphs of even order tending to infinity, the event of no
+cycles of lengths $3,\ldots,g$ has limiting probability strictly
+positive by the joint Poisson law \cite{Wormald}. With probability
+tending to one every nontrivial adjacency eigenvalue has absolute
+value at most $2\sqrt{d-1}+1$ by Friedman's theorem
+\cite[Corollary~1.4 and subsequent discussion]{Friedman}.
+We hold both $d$ and $g$ fixed as the order tends to infinity.
+
+Suppose the graphs and norms before $i$ have been chosen. Choose
+$\theta_i\in[7/8,1)$ so close to one that
+$\theta_i^{\lceil\log_2 n_j\rceil}\ge1/2$ for every $j<i$,
+where $n_j$ is the order of $G_j$. Each earlier finite-dimensional
+$Y_j$ has a finite constant $C_j$ such that
+$\|T\|_{Y_j}\le C_j\|T\|_2$ for all scalar matrices, by equivalence
+with a Euclidean norm. Choose even $d_i\ge4$ so large that
+\[
+       \frac3{\sqrt{d_i}}\max\big(\{2\}\cup\{C_j:j<i\}\big)\le2^{-i}.
+\]
+Use the existence assertion with $g=g_0(\theta_i,d_i)$ and take
+$n_i\ge2^i d_i$. Construct $Y_i$ by Proposition~\ref{graphnorm}.
+Then \eqref{upper} and \eqref{lower} give the three coefficient
+bounds. The choice of degree gives the required operator estimate on
+earlier spaces. On every later $Y_j$, \eqref{rows} and the choice
+of $\theta_j$ give $\|T_i\|_{Y_j}\le\sqrt3\,\|T_i\|_2\le 2^{-i}$.
+\end{proof}
+
+\section{Comparison of coefficients}
+
+For $A\subseteq\N$ define
+\[
+ I(A)=\{3k:k\in\N\}\cup\{3k+1:k\in A\},
+ \qquad X_A=\Big(\bigoplus_{i\in I(A)}Y_i\Big)_{\ell_2}.
+\]
+Every such space includes all blocks with indices $3k$ and omits
+all those with indices $3k+2$.
+
+The spaces are separable. The inequality \eqref{ns} passes to
+$\ell_2$ sums by addition, and to all spaces finitely representable
+in such a sum by testing one pair of vectors at a time and passing
+to the limit of distortions tending to one. For unit vectors it
+bounds the smaller of $\|x+y\|,\|x-y\|$ by $\sqrt{24/7}<2$.
+Thus every such finitely representable space is uniformly nonsquare,
+hence reflexive by James's theorem \cite{James}. This proves
+superreflexivity.
+
+The $\ell_2$ sum has matrix norm $\|T\|_{X_A}=\sup_{j\in I(A)}\|T\|_{Y_j}$
+by exchanging the two sums of squares. Also a block embeds
+isometrically, with its functionals extended by zero on the
+complement. Lemma~\ref{diag} therefore gives
+\begin{equation}\label{test}
+ R_{X_A}(G_i)\ge1/72\quad(i\in I(A)),\qquad
+ R_{X_A}(G_i)\le2^{-i}\quad(i\notin I(A)).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $A\setminus B$ is infinite, take $i=3k+1$ with
+$k\in A\setminus B$ tending to infinity in \eqref{test}.
+Thus $R_{X_A}\npreceq R_{X_B}$. Indices $3k$ and $3k+2$
+give the strict comparisons in \eqref{bounds}, respectively.
+
+Conversely, for $A\setminus B$ finite, split $X_A$ as
+$Z\oplus_2 F$ with $Z$ the sum over $I(A)\cap I(B)$ and $F$
+finite-dimensional. For every pair of fields, by projecting
+the bounded functions and their dual functions onto the two factors,
+\[
+ R_{X_A}\le R_Z+R_F\le R_{X_B}+C_F\alpha.
+\]
+Here the term for a zero summand is zero. For finite-dimensional $F$
+expand in a fixed basis and its dual and apply the bound
+$|\operatorname{Cov}(u,v)|\le4\|u\|_\infty\|v\|_\infty\alpha$
+coordinatewise, which follows by integration of level sets.
+Since $\alpha\le R_{X_B}$, this proves the comparison.
+\end{proof}
+
+\section{Strictly stationary witnesses}
+
+\begin{lemma}\label{tensor}
+Let $(U_j,V_j)$ be a finite or countable collection of independent
+pairs of finite random variables. For any $D$ equal to $\alpha$,
+$\beta$ or $R_X$,
+\[
+ \sup_j D(U_j,V_j)
+ \ \le\ D((U_j)_j,(V_j)_j)\ \le\ \sum_j D(U_j,V_j),
+\]
+where notation by variables refers to their generated fields.
+\end{lemma}
+
+\begin{proof}
+The lower bound is monotonicity. For a finite product replace one
+pair law at a time by the product of its marginals. At each step
+fix the values of every other pair. For $R_X$ the change in the
+conditional expectation of the pairing is bounded by the
+corresponding $R_X(U_j,V_j)$, since fixing the other coordinates
+leaves two unit-ball functions. Integrate and telescope to the fully
+independent law. The same proof with indicators gives $\alpha$.
+For $\beta$ use the triangle inequality for total variation
+distance, which is unchanged by taking a product with a fixed law.
+
+For a countable product, any simple test on either side is
+approximable in probability by tests on finitely many coordinates
+taking the same finite set of values. Indeed its level sets are
+approximable in measure by cylinder sets, which can be made into
+a partition by taking the first applicable index and a default last
+index. This works also for the partitions defining $\beta$. Pass
+to the limit for each fixed test by boundedness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stationary}]
+Positive comparisons follow from the pointwise estimates already
+proved. For the other direction fix any infinite $J\subseteq\N$.
+Independently for all $t\in\Z$ and $i\in J$ sample an oriented
+edge $(U_{t,i},V_{t,i})$ of $G_i$ uniformly. At time $t$ observe
+\[
+              Z_t=\big(U_{t,i},V_{t-i,i}\big)_{i\in J}.
+\]
+The sequence is strictly stationary. It can be made real-valued
+without changing its fields by encoding each finite alphabet by
+fixed-length bit strings and concatenating them as ternary digits
+zero and two. This is a continuous injection from a compact space
+and has a measurable inverse on its image.
+
+A pair contributes both to the past through time zero and to the
+future from time $n\ge1$ precisely when $t\le0$ and $t+i\ge n$.
+At lag $i\ge n$ this gives $i-n+1$ pairs. Variables visible on
+only one side may be grouped as independent pairs with a constant
+on the other side. Lemma~\ref{tensor} gives
+\[
+ \sup_{i\in J,\,i\ge n}D(G_i)\le D_Z(n)\le
+       \sum_{i\in J,\,i\ge n}(i-n+1)D(G_i).
+\]
+Thus $Z$ is $\alpha$-mixing and it is $R_{X_A}$-mixing precisely
+when $J\cap I(A)$ is finite, by \eqref{test} and $\sum_i i2^{-i}<\infty$.
+In fact $\beta_Z(n)=1$ for every $n$. Choose $m$ crossing pairs.
+All $m$ are adjacent with probability one under the joint law, and
+with probability at most $2^{-m}$ under the product of the two marginals.
+Let $m\to\infty$.
+Use $J=\{3k:k\ge1\}$ and $J=\{3k+2:k\ge1\}$ for the two endpoint
+separations. For $A\setminus B$ infinite take
+$J=\{3k+1:k\in A\setminus B\}$. This proves all assertions.
+\end{proof}
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the argument and prepared the manuscript. The weighted norm method
+comes from Hamad \cite{Hamad}. This paper gives a written proof.
+
+\begin{thebibliography}{BBJ}
+\raggedright
+\bibitem[B01]{restricted}
+R. C. Bradley.
+A restricted dichotomy of equivalence classes for some measures of dependence.
+\emph{Rocky Mountain J. Math.} \textbf{31} (2001), 831--872.
+\href{https://doi.org/10.1216/rmjm/1020171670}{doi:10.1216/rmjm/1020171670}.
+
+\bibitem[B05]{Bradley}
+R. C. Bradley.
+Basic properties of strong mixing conditions. A survey and some open questions.
+\emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{doi:10.1214/154957805100000104}.
+\href{https://arxiv.org/pdf/math/0511078}{arXiv:math/0511078}, Question~1, p.~110.
+
+\bibitem[BBJ]{BBJ}
+R. C. Bradley, W. Bryc and S. Janson.
+Remarks on the foundations of measures of dependence.
+In \emph{New Perspectives in Theoretical and Applied Statistics},
+M. L. Puri, J. P. Vilaplana and W. Wertz, eds., Wiley, 1987,
+421--437. MR0900202.
+
+\bibitem[F]{Friedman}
+J. Friedman. A proof of Alon's second eigenvalue conjecture and related problems.
+\emph{Mem. Amer. Math. Soc.} \textbf{195} (2008), no.~910.
+\href{https://doi.org/10.1090/memo/0910}{doi:10.1090/memo/0910}.
+Numbering follows \href{https://arxiv.org/pdf/cs/0405020}{arXiv:cs/0405020}.
+
+\bibitem[H]{Hamad}
+S. Hamad. Coarse embeddings of graphs of large girth into a superreflexive
+Banach space. Preprint, 15 December 2026.
+\href{https://hexagonmath.org/2612.02179v2}{Hexagon 2612.02179v2}.
+
+\bibitem[J]{James}
+R. C. James. Uniformly non-square Banach spaces.
+\emph{Ann. of Math.} (2) \textbf{80} (1964), 542--550.
+\href{https://doi.org/10.2307/1970663}{doi:10.2307/1970663}.
+
+\bibitem[W]{Wormald}
+N. C. Wormald. The asymptotic distribution of short cycles in random regular graphs.
+\emph{J. Combin. Theory Ser. B} \textbf{31} (1981), 168--182.
+\href{https://doi.org/10.1016/S0095-8956(81)80022-6}{doi:10.1016/S0095-8956(81)80022-6}.
+
+\end{thebibliography}
+\end{document}

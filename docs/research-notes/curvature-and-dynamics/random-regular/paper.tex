@@ -1,0 +1,569 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Random regular graphs are not super-expanders}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\gr}{\operatorname{girth}}
+\newcommand{\rk}{\operatorname{exc}}
+\title[Random regular graphs and super-expansion]{Random regular graphs are not super-expanders}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We give a negative answer to the random super-expansion question
+of Mendel and Naor. There is a separable uniformly convex Banach space
+$X$ such that, for every fixed $d\ge3$, a uniformly random simple
+$d$-regular graph on $n$ vertices has quadratic Poincar\'e constant
+in $X$ at least $c_d(\log\log n)^{1/5}$ with summably small failure
+probabilities. Almost surely the entire sequence of connected samples
+embeds coarsely in $X$, even under arbitrary coupling across orders.
+The key is a distribution of high-girth spanning subgraphs under which
+each original edge has expected stretch at most seven. We transfer
+finite-scale maps from high-girth graphs by averaging over these
+subgraphs.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+For a finite simple graph $G=(V,E)$ with edges and a normed space
+$X$, let $\gamma_X(G)$ be the least $\gamma$ such that every
+$f:V\to X$ satisfies
+\begin{equation}\label{poincare}
+ \frac1{|V|^2}\sum_{u,v\in V}\|f(u)-f(v)\|^2
+ \le\frac{\gamma}{|E|}\sum_{\{u,v\}\in E}\|f(u)-f(v)\|^2 .
+\end{equation}
+For disconnected $G$ this constant is infinite. A sequence of regular
+graphs of bounded degree and growing order is a \emph{super-expander}
+if $\gamma_X$ stays bounded for each uniformly convex Banach space
+$X$. The bound may depend on $X$.
+
+Mendel and Naor \cite[\S2.1, p.~12 in the preprint]{MN} ask whether
+random $3$-regular graphs are super-expanders with positive probability.
+They give a Hadamard target for which expansion typically fails.
+Here a single uniformly convex Banach target suffices. The question
+treated here is distinct from the adjacent Question~2.4 in \cite{MN},
+concerning expansion of random graphs relative to each other.
+Altschuler, Dodos, Tikhomirov and Tyros \cite[Theorem~1.3]{ADTT}
+answered that question affirmatively.
+
+\begin{main}\label{result}
+There is a separable uniformly convex real Banach space $X$ with the
+following properties. Fix $d\ge3$ and let $G_n$ be a uniformly random
+simple $d$-regular graph, along the orders $n>d$ with $dn$ even.
+For some constant $c_d>0$,
+\begin{equation}\label{mainbound}
+ \PP\!\left\{\gamma_X(G_n)<c_d(\log\log n)^{1/5}\right\}
+                           = O_d(n^{-3/2}).
+\end{equation}
+For any coupling of these graphs across orders, almost surely the
+subsequence of connected samples embeds coarsely in $X$. Both
+assertions hold also for the uniform connected model.
+\end{main}
+
+Here coarse embeddability means that there are maps $f_n:V(G_n)\to X$
+and common nondecreasing functions $\rho_\pm$ with $\rho_-(t)\to\infty$
+such that $\rho_-(\dd_{G_n}(x,y))\le\|f_n(x)-f_n(y)\|
+\le\rho_+(\dd_{G_n}(x,y))$ for all vertices in each graph. We obtain
+this also on the coarse disjoint union.
+
+\subsection*{The role of girth}
+Recent work of Hamad \cite{H} and of Cheng and Wang \cite{CW}
+provides new norms for graphs of large girth. In particular,
+\cite[Proposition~1.2]{H} gives small edge lengths and uniform
+separation at scale $R$ once the girth exceeds $\exp(a_dR^5)$.
+These estimates already rule out super-expansion of a sequence
+of independent random samples in a weak sense. For every fixed
+girth bound the probability of exceeding it has a positive limit
+\cite{W}. Independence then supplies a subsequence of growing girth
+almost surely. That reasoning alone gives neither failure with
+probability tending to one at each order nor a coarse embedding
+of the whole sequence.
+
+In fact, the per-order conclusion with a weaker failure bound can
+be deduced by combining earlier results. By \cite[Lemma~3.12 and
+its proof]{MN}, outside an event of probability $O_d(n^{-1/3})$,
+deleting at most $\sqrt n$ edges leaves a connected graph of
+girth $\gtrsim_d\log n$ and diameter $O_d(\log n)$. Apply
+\cite[Proposition~1.2]{H} to this graph at scale
+$R\asymp_d(\log\log n)^{1/5}$ with small implied constant.
+The deleted edges add only $O_d(n^{-1/2}(\log n)^2/R)$ to the
+original edge average, by the diameter bound and the triangle
+inequality. Almost all pairs remain separated. For a qualitative
+version one can also combine the short-cycle count in
+\cite[Lemma~4.1]{Wi} with the bounded vectors of
+\cite[Proposition~3.1]{CW}. Delete one edge per remaining short
+cycle until none remain, preserving connectivity, and the $o(n)$
+deleted edges contribute $o(1)$ at every fixed scale.
+Willett's work \cite{Wi} concerns asymptotic embeddings into
+Hilbert space.
+
+Our aim is a summable bound and simultaneous control on every edge
+for an ordinary coarse embedding. We use a condition that allows
+many short cycles, even triangles.
+For a connected graph $H$ write $\rk(H)=|E(H)|-|V(H)|+1$,
+the dimension of its cycle space over $\mathbb F_2$. Balls always
+carry the induced graph. For an integer $L\ge1$ consider the condition
+\begin{equation}\label{local}
+       \rk(B_G(v,3L))\le2\quad\text{for all }v\in V .
+\end{equation}
+In Section~\ref{sec:cut} we transfer square-root distance bounds to
+such graphs by an edge deletion procedure. Section~\ref{sec:random}
+checks \eqref{local} for $L$ proportional to $\log n$.
+Appendix~\ref{sec:input} gives the finite-scale estimate used in
+the transfer, including a proof adapted from \cite{H}.
+
+\section{Cutting short cycles}\label{sec:cut}
+
+\begin{lemma}\label{stretch}
+If $G$ is finite, connected and satisfies \eqref{local}, there is a
+probability on connected spanning subgraphs $H$ of girth greater
+than $L$ such that
+\[
+  \dd_G(x,y)\le\dd_H(x,y),\qquad
+             \E\dd_H(x,y)\le7\dd_G(x,y)\quad(x,y\in V).
+\]
+\end{lemma}
+
+\begin{proof}
+Order all simple cycles of length at most $L$ by nonincreasing
+length, breaking ties arbitrarily. Visit each once. If the cycle
+is still intact, delete a uniformly chosen edge from it, using fresh
+randomness. Such a deletion preserves connectivity. At the end no
+listed cycle survives, and deletions cannot create new cycles.
+
+Call a cycle used if it triggers a deletion. The used cycles are
+linearly independent over $\mathbb F_2$. The deleted edge of any
+used cycle belongs to none of the later ones, so the first cycle
+in any nonempty sum contributes a nonzero coordinate. Thus at most
+two used cycles can be contained in any one ball in \eqref{local}.
+
+Fix an original edge $e=\{x,y\}$. If deleted on a cycle of length
+$\ell$, it has a replacement path of length $\ell-1$ in that cycle.
+If a later deletion strikes this path, the cycle producing it has
+length at most $\ell$ and is contained in $B_G(x,2L)$.
+Replace the lost edge by the rest of that second cycle. Any further
+deletion on the resulting walk would come from a third used cycle
+contained in $B_G(x,3L)$, which is impossible. Thus in this case
+$\dd_H(x,y)\le2\ell$. The decreasing order of lengths is what
+prevents an unbounded increase at the second replacement.
+
+At most three listed cycles contain $e$, since they give distinct
+nonzero vectors in the cycle space of $B_G(x,3L)$. For any one of
+them, say $C$, the unconditional probability of deleting $e$ on $C$
+is at most $1/|C|$. Therefore
+\[
+                  \E\dd_H(x,y)\le 1+\sum_{C\ni e,\ |C|\le L}
+                                 2|C|\frac1{|C|}\le7 .
+\]
+Summing along an original shortest path proves the upper bound.
+The lower bound is deterministic.
+\end{proof}
+
+\begin{lemma}[Finite-scale maps]\label{input}
+There are absolute $K<4$, $b>0$ and $C<\infty$, and for each
+$d\ge3$ a constant $a_d$, with the following property. For any
+integer $R\ge1$ and finite connected graph $H$ of maximum degree at most
+$d$ with $\gr(H)>\exp(a_d R^5)$, there are a real finite-dimensional
+normed space $Y$ and a map $f:V(H)\to Y$ with
+\begin{align}
+ \|u+v\|^2+\|u-v\|^2&\le K(\|u\|^2+\|v\|^2) \quad(u,v\in Y),\label{james}\\
+ \|f(x)-f(y)\|^2&\le C\dd_H(x,y)/R,\label{upper}\\
+ \|f(x)-f(y)\|&\ge b \quad\text{if }\dd_H(x,y)\ge R.\label{lower}
+\end{align}
+\end{lemma}
+
+In \cite[Proposition~1.2]{H} the upper bound is stated for edges.
+We need it for all pairs, as proved in Appendix~\ref{sec:input}.
+For a second route to the qualitative conclusion, use
+\cite[Proposition~3.1]{CW} with its parameter equal to $R^2$ for
+$R\ge2$. That proposition gives the two metric bounds with its
+own girth threshold. The dual norms have a common modulus of
+uniform convexity, so their Hilbertian sum is uniformly convex
+and its dual is superreflexive. This suffices in place of
+\eqref{james} in the construction below if one omits the explicit
+rate in \eqref{mainbound}.
+
+\begin{prop}\label{transfer}
+For each triple $(d,G,R)$ with $G$ finite, connected, of maximum
+degree at most $d$ and satisfying \eqref{local} with
+$L=\lceil\exp(a_dR^5)\rceil$, there are a space $Z$ satisfying
+\eqref{james} and a map $F:V(G)\to Z$ such that
+\[
+ b^2\ind_{\{\dd_G(x,y)\ge R\}}\le\|F(x)-F(y)\|^2
+                               \le 7C\dd_G(x,y)/R.
+\]
+\end{prop}
+
+\begin{proof}
+For each possible outcome $H$ of Lemma~\ref{stretch} let $p_H$ be
+its probability and $f_H$ the map from Lemma~\ref{input} into $Y_H$.
+Use $Z=(\bigoplus_H Y_H)_{\ell_2}$, which inherits \eqref{james}
+by summation. Take $F(x)=(\sqrt{p_H} f_H(x))_H$. The upper bound
+follows from expected stretch. The lower bound holds before averaging
+since each deletion can only increase distances.
+\end{proof}
+
+\subsection*{One space for all the maps}
+Take the $\ell_2$ sum $X_0$ of the spaces $Z$ over all the triples
+in Proposition~\ref{transfer} with graphs on initial segments of
+$\N$, and add an $\ell_2$ summand. This is a countable sum. Increasing
+$K$ to at least two if needed, \eqref{james} passes to this sum and
+to every space finitely representable in it, by applying the inequality
+on the span of two vectors and letting the distortion tend to one.
+For two unit vectors the smaller of the two norms on the left is at
+most $\sqrt K<2$. Thus every such space is uniformly nonsquare and
+is reflexive by James's theorem \cite{J}. By superreflexivity and
+Enflo's renorming theorem \cite{E}, $X_0$ admits an equivalent uniformly
+convex norm. Denote this renorming by $X$. We do estimates in $X_0$,
+since both sides of any metric comparison change by fixed factors.
+
+\section{Random regular graphs}\label{sec:random}
+
+Fix $d\ge3$ and put
+\[
+            L_n=\left\lfloor\frac{\log n}{36\log d}\right\rfloor.
+\]
+
+\begin{lemma}\label{typical}
+For all sufficiently large admissible $n$, the probability that
+\eqref{local} fails at $L_n$ is $O_d(n^{-3/2})$ in both models
+of Theorem~\ref{result}.
+\end{lemma}
+
+\begin{proof}
+First use the uniform pairing of $dn$ half-edges, with $d$ at
+each vertex. From one fixed vertex expose a breadth-first search
+through distance $3L_n$, pairing all half-edges incident to vertices
+at this distance or closer, including those needed to see edges
+between boundary vertices. The number of exposures and the number of
+discovered vertices, including one extra layer, are both bounded by
+$M=C_d d^{3L_n}=O_d(n^{1/12})$ by the degree bound.
+
+At each exposure the conditional probability of a partner at an
+already discovered vertex is at most $dM/(dn-2M-1)=O_d(M/n)$.
+Every edge in the induced ball outside the exploration tree
+requires such a collision. The probability of three or more
+collisions is at most
+\[
+           \binom{\lceil M\rceil}{3} O_d((M/n)^3)=O_d(n^{-5/2}),
+\]
+by successive conditioning on three specified times, with a stopped
+search counted as having no further collisions. A union bound over
+centres proves the desired estimate for the pairing.
+
+The probability that the pairing is simple stays bounded below by
+a positive constant \cite{Bollobas}. Conditioning on simplicity
+gives the uniform simple model since each simple graph has the same
+number of pairings. For fixed $d\ge3$ the probability of connectivity
+under this model tends to one \cite{Wcon}. The estimate therefore
+survives both conditionings.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{result}]
+Work on the event of Lemma~\ref{typical} where the local condition
+holds. For the Poincar\'e estimate we may assume connectivity.
+Take
+\[
+       R=\left\lfloor\left(\frac{\log L_n}{2a_d}\right)^{1/5}
+                                                    \right\rfloor,
+\]
+with $a_d>0$. For large $n$ we have $R\ge1$ and
+$\lceil\exp(a_dR^5)\rceil\le L_n$. Every ball of radius $R$
+has size at most $O_d(d^R)=o(n)$. Thus the left side of
+\eqref{poincare} for the map from Proposition~\ref{transfer}
+is at least $b^2/2$, while the edge average on the right before
+multiplication by $\gamma$ is at most $7C/R$.
+Since $R\gtrsim_d(\log\log n)^{1/5}$, this proves
+\eqref{mainbound} after renorming.
+
+By the first Borel--Cantelli lemma, almost surely all sufficiently
+large samples satisfy \eqref{local} at $L_n$. For each such connected
+sample choose a base vertex $v_n$ and use all powers of two
+$R=2^j$, $j\ge0$, with $\lceil\exp(a_dR^5)\rceil\le L_n$.
+Writing $F_{n,R}$ for the corresponding maps, take
+\[
+       x\longmapsto \big( F_{n,R}(x)-F_{n,R}(v_n)\big)_R
+\]
+in the indicated summands of $X_0$. For a fixed distance $t$
+the squared image distance is at most $7Ct\sum_{j\ge0}2^{-j}=14Ct$.
+Use the zero map on the finitely many exceptional samples.
+For each $k$ the first $k$ scales occur on every sufficiently large
+connected sample. Once $t$ exceeds $2^{k-1}$ and the diameters of
+the finitely many earlier graphs, the squared image distance at
+distance at least $t$ is at least $kb^2$. Taking the infimum over
+all pairs of distance at least $t$ gives the common lower control.
+
+For the coarse disjoint union add $n e_n$ in the extra Hilbert
+summand on component $n$. For any bounded domain distance only
+finitely many cross-component pairs occur, and for bounded image
+distance the added coordinates give the same finiteness. This
+proves the last assertion.
+\end{proof}
+
+\appendix
+\section{The finite-scale estimate}\label{sec:input}
+
+For clarity we derive Lemma~\ref{input} using Hamad's method
+\cite[\S\S2--4]{H}. We keep the dependence on the distance of
+the tested pair in place of the single-edge estimate. This is
+needed because the replacement path in Lemma~\ref{stretch} can
+be long even though its expected length is bounded.
+
+\subsection{Radial functions on forests}
+Use the function
+$F(t)=\exp(1-t-(1+t)^{5/4})$ for $t\ge0$ and $F(\infty)=0$.
+There is a complex measure $\nu$ supported on
+$\{\Re z\ge1,\ |\Im z|\le(\Re z)/3\}$ with
+\[
+ F(t)=\int e^{-tz}\,\dd\nu(z),\qquad
+                   M_j=\int |z|^j\,\dd|\nu|(z)<\infty\quad(j=0,1).
+\]
+
+Indeed choose $\arctan(3)<\phi<2\pi/5$, write $b_\pm=e^{\pm i\phi}$,
+$q_\pm=1\pm i/3$, and put $h(w)=\exp(1-w^{5/4})$ on the sector
+$|\arg w|\le\phi$. Cauchy's formula at $1+t$ on the boundary of
+this sector gives, after the inner and outer arcs vanish,
+\[
+ h(1+t)=\sum_{\sigma=\pm1}\frac{\sigma b_\sigma}{2\pi i}
+               \int_0^\infty\frac{h(s b_\sigma)}
+                                     {1+t-sb_\sigma}\,\dd s .
+\]
+As $\Re(q_\sigma b_\sigma)<0$, replace the reciprocal by
+$q_\sigma\int_0^\infty e^{-u q_\sigma(1+t-sb_\sigma)}\,\dd u$.
+Multiply by $e^{-t}$ and push each measure, with its $t$-independent
+density, forward under $(s,u)\mapsto1+u q_\sigma$.
+The integrands after removing $e^{-tz}$ and multiplying by
+$1+|z|$ are bounded by a constant times
+$(1+u)e^{-u}\exp(-s^{5/4}\cos(5\phi/4))$, proving the claims.
+
+On a finite rooted tree attach an infinite ray above the root.
+For a vertex $x$ let $x_j$ be its $j$th ancestor, with $x_0=x$.
+For $z$ in this sector put $\lambda=e^{-z/R}$, $\rho=|\lambda|$,
+and
+\[
+      h_x=(1-\rho^2)^{1/2}\sum_{j\ge0}\lambda^j e_{x_j}.
+\]
+This is the ray factorization used in \cite[Lemma~2.2]{H},
+following \cite[Theorem~1.12]{HSS}. Denote the Hermitian and
+bilinear pairings by $\langle\cdot,\cdot\rangle$ and
+$[\cdot,\cdot]$, respectively. For vertices at distance $t$,
+summing after their first common ancestor gives
+\[
+ |\langle h_x,h_y\rangle|=\rho^t,\qquad
+ [h_x,h_y]=\frac{1-\rho^2}{1-\lambda^2}\lambda^t.
+\]
+For neighbors the real part of the Hermitian pairing is
+$\Re\lambda$. More generally, if the first common ancestor is
+$i$ steps from $x$ and $j$ from $y$, the pairing is
+$\lambda^i\overline\lambda^j$ for the convention linear in the
+first argument. Thus
+\[
+ \|h_x-h_y\|_2^2\le 2t|z|/R ,
+\]
+by $|1-e^{-w}|\le |w|$ for $\Re w\ge0$.
+
+Changing the root increases $\|\sum_x a_x h_x\|_2^2$ by a factor
+of at most $A=((\sqrt{10}+1)/3)^2<2$. Here is the comparison.
+Extend the path joining the roots by a ray at each end, identifying
+this line with $\Z$. Off-line coordinates agree. If $j(x)$ is the
+nearest point of the line and $s(x)$ its distance from $x$, the
+on-line coordinates are, apart from the common normalizing factor,
+the two one-sided convolutions of $\sum_{x:j(x)=k}a_x\lambda^{s(x)}$
+with the geometric sequence $\lambda^j$, $j\ge0$. Their Fourier
+multipliers have moduli $1/D_\pm$, where
+$D_\pm=|1-\lambda e^{\pm i\xi}|$. We have
+\[
+ |D_+^2-D_-^2|=4|\Im\lambda|\,|\sin\xi|,\qquad
+ D_+D_-\ge(1-\rho^2)|\sin\xi|,\qquad
+ 2|\Im\lambda|\le\tfrac23\rho\log(1/\rho)\le(1-\rho^2)/3 .
+\]
+The middle inequality follows by taking the imaginary part of
+$e^{-i\xi}-2\Re\lambda+\rho^2e^{i\xi}$.
+The positive ratio $u=D_+/D_-$ therefore satisfies
+$|u-u^{-1}|\le2/3$ (also at $\sin\xi=0$). Parseval gives the
+asserted factor.
+
+On a finite forest $W$ with roots chosen in each component, put
+\[
+ Q_W(a)=\int\Big\|\sum_x a_x h_x\Big\|_2^2\,\dd|\nu|(z),
+\]
+using disjoint coordinates on the components. Set distance between
+components to infinity. The bilinear identity, the bound
+$|1-\lambda^2|\le(1-\rho^2)+2\rho|\Im\lambda|$ and
+Cauchy--Schwarz imply
+\begin{equation}\label{kernel}
+ \left|\sum_{w,x}a_w b_x F\big(\dd_W(w,x)/R\big)\right|
+             \le \tfrac43 \sqrt{Q_W(a)Q_W(b)} .
+\end{equation}
+For vertices in one component we have
+$Q_W(e_x-e_y)\le2M_1\dd_W(x,y)/R$ and always $Q_W(e_x)=M_0$.
+
+\subsection{Local tests on the graph}
+Choose $A/2<\theta<1$ once. Since
+$F(t)\le\exp(-t-t^{5/4})$, we have
+\[
+        B_R=\sum_{l\ge0}d^l F(l/R)^2\le\exp(C_d R^5).
+\]
+Indeed $\sup_{t\ge0}(Rt\log d-t^{5/4})\le C_dR^5$ and
+$\sum_{l\ge0} e^{-l/R}\le1+R$.
+Take the least integer $J\ge0$ with $4\theta^{J+1}B_R\le R^{-1}$
+and put $m=2^J$. Choose the least integer $D\ge R$ with
+\[
+          (m+2)(1+M_0)e^{-D/R}\le1/(2\sqrt R).
+\]
+Then $J=O_d(R^5)$ and $D=O_d(R^6)$. We may choose $a_d$ so that
+$(m+2)^2D\le\exp(a_d R^5)$.
+
+For each nonempty $S\subseteq V(H)$ with $|S|\le m+2$, let $W_S$
+be the union of $S$ and the shortest paths joining pairs in $S$ at
+distance at most $D$ in $H$. The girth bound guarantees uniqueness
+of these paths and makes $W_S$ a forest by the bound on its total
+edge count. Assign roots arbitrarily. Set
+$q_S(a)=\|a\|_2^2+Q_{W_S}(a)$ for real $a$ supported on $S$.
+For $S\subseteq U$ of the allowed sizes,
+\begin{equation}\label{qbound}
+                     q_U(a)\le A q_S(a)\quad(a\in\R^S),
+\end{equation}
+extending $a$ by zero outside $S$. In fact each old component embeds
+as a subtree in a new one. On the old component the new form is
+given by rooting at the vertex nearest the new root, since continuing
+the path to the new root and above it plays the role of the infinite
+ray. The root comparison bounds the within-component contribution by
+$A Q_{W_S}(a)$. Distinct old components have their points of $S$
+more than $D$ apart in $H$. By the Hermitian pairing formula the
+total cross contribution is bounded by $M_0 e^{-D/R}\|a\|_1^2
+\le \|a\|_2^2/2$. As $A>3/2$ this proves \eqref{qbound}.
+
+For $x\in\R^{V(H)}$, define
+\[
+ P_S(x)=\sup_{0\ne a\in\R^S}
+       \frac{\big|\sum_{w\in S}a_w x_w\big|}{\sqrt{q_S(a)}},
+ \qquad p_j(x)=
+ \begin{cases}
+   \max_{1\le |S|\le 2^j} P_S(x),& 0\le j\le J,\\
+   \|x\|_2,& j>J .
+ \end{cases}
+\]
+Every $P_S$ is a Hilbert seminorm bounded above by $\|\cdot\|_2$.
+Set
+\[
+ N(x)^2=(1-\theta)\sum_{j\ge0}\theta^j p_j(x)^2 .
+\]
+The singleton tests give $N(x)\ge\|x\|_\infty/\sqrt{1+M_0}$.
+For $j<J$ take maximizing sets for $x+y$ and $x-y$ and let $U$ be
+their union. By \eqref{qbound}, $p_j(x\pm y)^2\le A P_U(x\pm y)^2$.
+The parallelogram identity for $P_U$ gives
+\[
+ p_j(x+y)^2+p_j(x-y)^2
+                 \le 2A(p_{j+1}(x)^2+p_{j+1}(y)^2).
+\]
+For $j\ge J$ the same follows using $\|\cdot\|_2$. Summing gives
+\eqref{james} for $Y=(\R^{V(H)},N)$ with $K=2A/\theta<4$.
+
+Finally set $f(x)_w=F(\dd_H(w,x)/R)$. If $t=\dd_H(x,y)\ge R$,
+the $x$ coordinate gives \eqref{lower} with
+$b=(1-F(1))/\sqrt{1+M_0}$. To prove \eqref{upper} for any $t\ge1$
+take $|S|\le m$, $S\ne\varnothing$, and $U=S\cup\{x,y\}$. In the
+pairing of $a\in\R^S$ with $f(x)-f(y)$ replace distances in $H$
+by those in $W_U$. Distances up to $D$ are unchanged and larger
+ones can only increase, so this costs at most
+$2\sqrt m e^{-D/R}\|a\|_2\le R^{-1/2}\sqrt{q_S(a)}$.
+By \eqref{kernel} and \eqref{qbound} the remaining pairing has
+absolute value at most
+\[
+ \tfrac43\sqrt{A q_S(a) Q_{W_U}(e_x-e_y)} .
+\]
+For $t\le D$ the last quadratic form is at most $2M_1t/R$, and
+for $t>D$ it is at most $4M_0\le4M_0t/R$. Thus every term
+$p_j(f(x)-f(y))^2$ with $j\le J$ is at most $Ct/R$.
+Each vertex has at most $d^l$ vertices at distance $l$, so the
+contribution of the remaining indices to $N(f(x)-f(y))^2$ is
+at most $4\theta^{J+1}B_R\le1/R$. This proves Lemma~\ref{input}.
+
+\section*{Provenance}
+Wentao Li initiated this investigation. ChatGPT (OpenAI) developed
+the cycle deletion argument and prepared the manuscript. The appendix
+adapts the high-girth construction of Samir Hamad \cite{H}.
+
+
+\begin{thebibliography}{ADTT}
+\raggedright
+\bibitem[ADTT]{ADTT}
+D. J. Altschuler, P. Dodos, K. Tikhomirov and K. Tyros.
+Discrete Poincar\'e inequalities and universal approximators for random graphs.
+\href{https://arxiv.org/abs/2506.17433}{arXiv:2506.17433}.
+
+\bibitem[B]{Bollobas}
+B. Bollob\'as. A probabilistic proof of an asymptotic formula for the
+number of labelled regular graphs. \emph{European J. Combin.}
+\textbf{1} (1980), 311--316.
+\href{https://doi.org/10.1016/S0195-6698(80)80030-8}{doi:10.1016/S0195-6698(80)80030-8}.
+
+\bibitem[CW]{CW}
+Q. Cheng and Z. Wang. A super-reflexive Banach space whose unit sphere
+does not uniformly embed into Hilbert space.
+\href{https://arxiv.org/abs/2612.22918v2}{arXiv:2612.22918v2}, December 2026.
+
+\bibitem[E]{E}
+P. Enflo. Banach spaces which can be given an equivalent uniformly
+convex norm. \emph{Israel J. Math.} \textbf{13} (1972), 281--288.
+\href{https://doi.org/10.1007/BF02762802}{doi:10.1007/BF02762802}.
+
+\bibitem[HSS]{HSS}
+U. Haagerup, T. Steenstrup and R. Szwarc. Schur multipliers and
+spherical functions on homogeneous trees.
+\emph{Internat. J. Math.} \textbf{21} (2010), 1337--1382.
+\href{https://doi.org/10.1142/S0129167X10006537}{doi:10.1142/S0129167X10006537}.
+
+\bibitem[H]{H}
+S. Hamad. Coarse embeddings of graphs of large girth into a
+superreflexive Banach space. Preprint, 15 December 2026.
+\href{https://hexagonmath.org/2612.02179v2}{Hexagon 2612.02179v2}.
+
+\bibitem[J]{J}
+R. C. James. Uniformly non-square Banach spaces.
+\emph{Ann. of Math.} (2) \textbf{80} (1964), 542--550.
+\href{https://doi.org/10.2307/1970663}{doi:10.2307/1970663}.
+
+\bibitem[MN]{MN}
+M. Mendel and A. Naor. Expanders with respect to Hadamard spaces
+and random graphs. \emph{Duke Math. J.} \textbf{164} (2015), 1471--1548.
+\href{https://doi.org/10.1215/00127094-3119525}{doi:10.1215/00127094-3119525}.
+\href{https://arxiv.org/pdf/1306.5434v2\#page=12}{arXiv:1306.5434v2}, p.~12.
+
+\bibitem[Wi]{Wi}
+R. Willett. Random graphs, weak coarse embeddings, and higher index
+theory. \href{https://arxiv.org/abs/1404.6456}{arXiv:1404.6456}.
+\href{https://doi.org/10.1142/S1793525315500156}{doi:10.1142/S1793525315500156}.
+
+\bibitem[Wo1]{Wcon}
+N. C. Wormald. The asymptotic connectivity of labelled regular graphs.
+\emph{J. Combin. Theory Ser. B} \textbf{31} (1981), 156--167.
+
+\bibitem[Wo2]{W}
+N. C. Wormald. The asymptotic distribution of short cycles in random regular graphs.
+\emph{J. Combin. Theory Ser. B} \textbf{31} (1981), 168--182.
+\href{https://doi.org/10.1016/S0095-8956(81)80022-6}{doi:10.1016/S0095-8956(81)80022-6}.
+\end{thebibliography}
+\end{document}

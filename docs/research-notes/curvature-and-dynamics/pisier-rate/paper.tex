@@ -1,0 +1,442 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Arbitrarily slow decay of the modulus of uniform curvature}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\parnt}{\operatorname{par}}
+\title[Arbitrarily slow uniform curvature]{Arbitrarily slow decay of the modulus of uniform curvature}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We construct a separable uniformly curved Banach space whose
+curvature modulus admits no power bound, answering Problem~2.3 of
+Pisier. More generally the modulus can decay arbitrarily slowly.
+We use norms on large-girth graphs built from sums over descendants
+in finite rooted forests. The local Hilbert representations change
+little, in a common Hilbert space, when their supports are enlarged.
+Sampling a finite collection of dual tests converts this compatibility
+into an estimate on matrices of arbitrary size. A random-walk matrix
+on the underlying graph gives the opposite estimate at a much smaller
+scalar scale.
+\end{abstract}
+\maketitle
+
+\section{The question and the counterexample}
+
+For a finite scalar matrix $T$ let $\|T\|_2$ denote its Euclidean
+operator norm, $\|T\|_{\reg}=\||T|\|_2$ the norm obtained by taking
+entrywise absolute values, and
+\[
+ \|T\|_X=\|T\otimes I_X:\ell_2^m(X)\longrightarrow\ell_2^n(X)\|
+          \qquad(T\text{ of size }n\times m).
+\]
+Following Pisier \cite[(2.2)]{Pisier}, set
+\[
+ \Delta_X(\e)=\sup\{\|T\|_X:\|T\|_{\reg}\le1,\ \|T\|_2\le\e\},
+                  \qquad 0<\e\le1 ,
+\]
+with the supremum over all finite sizes. Zero padding allows one to
+use only square matrices. By the triangle inequality $\Delta_X\le1$.
+The space $X$ is \emph{uniformly curved} if $\Delta_X(\e)\to0$ as
+$\e\downarrow0$. Pisier asks whether this forces a power rate
+\cite[Problem~2.3]{Pisier}.
+
+\begin{main}\label{main}
+For every function $\omega:(0,1]\to(0,\infty)$ tending to zero at
+zero there exists a separable uniformly curved complex Banach space
+$X$, an $\ell_2$ sum of finite-dimensional spaces, such that
+\[
+          \lim_{\e\downarrow0}\frac{\Delta_X(\e)}{\omega(\e)}=+\infty .
+\]
+The construction also works over the reals.
+\end{main}
+
+Taking $\omega(\e)=1/\log(e/\e)$ gives a negative answer to
+Problem~2.3, also asked by Fantato and Ferenczi
+\cite[\S5.4, after Corollary~5.10]{FF}. The failure of every power
+bound persists under isomorphism, since conjugation by an isomorphism
+costs at most its distortion in every matrix inequality.
+In particular the complex space so obtained is not isomorphic to
+a subquotient of a $\theta$-Hilbertian space for any $\theta>0$.
+Indeed such spaces have the power bound by interpolation
+\cite[\S6]{Pisier}, and it passes to subspaces and quotients by
+restriction and coordinatewise lifting.
+
+\subsection*{The finite-dimensional assertion}
+The proof rests on two estimates with different parameters.
+Throughout, $|T|$ denotes entrywise modulus, also over complex scalars.
+
+\begin{prop}\label{block}
+For $0<r\le 1/16$ and $0<\delta<1$ there is a finite-dimensional
+Banach space $Y$ such that
+\begin{align}
+ \|T\|_Y &\le \sqrt2\,\big(\|T\|_2+6r\|T\|_{\reg}\big)
+            &&\text{for every finite matrix }T,\label{all}\\
+ \Delta_Y(\delta)&\ge r/8. \label{one}
+\end{align}
+\end{prop}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{block}]
+Set $r_i=2^{-i-4}$ for $i\ge1$. Take a strictly decreasing sequence
+$\delta_i\downarrow0$ in $(0,1)$ so that
+$\omega(\e)\le r_{i+1}^2$ for $0<\e\le\delta_i$.
+Choose $Y_i$ for $(r_i,\delta_i)$ and set $X=(\bigoplus_iY_i)_2$.
+Interchanging the sums of squares gives
+$\|T\|_X=\sup_i\|T\|_{Y_i}$, so
+$\Delta_X(\e)=\sup_i\Delta_{Y_i}(\e)$.
+For fixed $b$, the first $b$ terms have maximum bounded by $C_b\e$
+by finite-dimensional norm equivalence. The remaining terms are at
+most $\sqrt2(\e+6r_{b+1})$. Take the upper limit as $\e\downarrow0$
+and then let $b\to\infty$. This proves uniform curvature.
+For $\delta_{i+1}\le\e\le\delta_i$ we have
+\[
+ \frac{\Delta_X(\e)}{\omega(\e)}\ge
+ \frac{\Delta_{Y_{i+1}}(\delta_{i+1})}{r_{i+1}^2}
+ \ge\frac1{8r_{i+1}} ,
+\]
+which proves the claimed limit.
+\end{proof}
+
+\subsection*{Why the two estimates can coexist}
+We adapt Hamad's method of weighting Hilbert tests on local forests
+\cite[\S\S2--3]{Hamad}. That work gives a negative answer to Pisier's
+Problem~2.4 on superreflexivity. Here we need an upper estimate tending
+to zero. The related example of Cheng and Wang \cite{CW} also fails
+uniform curvature, as observed in \cite[Remark~5.11]{FF}.
+
+For the lower bound we use the adjacency test from our companion
+paper on Bradley's question \cite{Brad}. A star in a graph is cheap
+in the new norm because the children of its centre contribute to
+one common coordinate. For the upper bound a difficulty arises.
+A separate test can maximize the norm in each row of the output
+matrix. Combining all these tests by taking the union of their supports
+would cost a factor depending on the number of rows.
+
+Instead we put the local tests into a common Hilbert space. We stop
+each ancestor path at the root. Enlarging a test support changes
+its representing vector by a relative $O(r)$, even if the roots
+change and several components merge. Thus $O(r^{-2})$ tests at a
+time have an approximate simultaneous representation. A sampling
+argument then gives one representative valid against \emph{all} tests
+at that scale. This is a local form of the approximate Hilbert
+factorization perspective of \cite[Theorem~9.2]{Pisier}.
+
+\section{Representing the local tests}\label{sec:local}
+
+Fix $0<r\le 1/16$ and a positive integer $M$. Choose an integer $L\ge2$
+with
+\begin{equation}\label{separate}
+                   M r^L/(1-r^2)\le r^2 .
+\end{equation}
+Let $G=(V,E)$ be a finite simple graph of girth greater than $2M^2L$.
+For each nonempty $S\subseteq V$ with $|S|\le M$ let $W_S$ be the
+subgraph consisting of $S$ together with the shortest paths between
+its pairs at graph distance at most $L$. Each such path is unique
+by girth. Their union is a forest, since it has at most
+$\binom{M}{2}L$ edges. In particular $S\subseteq U$ implies
+$W_S\subseteq W_U$. Choose one root per component for each forest.
+No compatibility of these choices is assumed.
+
+In the Hilbert space $\HH=\ell_2(V\times\{0,\ldots,|V|\})$ define
+\[
+ (K_S a)_{w,k}=r^k\!\sum_{\substack{x\in S\\ \parnt_S^k(x)=w}}a_x,
+                  \qquad a\in\C^S .
+\]
+Here the parent points toward the chosen root. A summand is absent
+if the path has already ended before the $k$th step. Thus the
+$k=0$ layer is $a$ extended by zero and $\|K_S a\|\ge\|a\|_2$.
+In comparing tests we always extend coefficients by zero.
+
+\begin{lemma}\label{compatible}
+If $\varnothing\ne S\subseteq U$ and $|U|\le M$, then
+\[
+                   \|K_U a-K_S a\|\le 5r\|K_S a\|
+                      \qquad (a\in\C^S).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Changing one root.}
+In a tree component number the vertices of the path joining the old
+and new roots from $0$ to $b$. Off this path the parent orientations
+and all descendant sums agree. Define $c_{j,k}$ to be $r^k$ times the
+sum of the coefficients of vertices whose nearest path vertex is $j$
+and whose distance from it is $k$. Let $D_\pm$ act by
+$(D_\pm c)_{j,k}=c_{j\pm1,k-1}$, with zero outside the coordinate
+range. Both are contractions. For one orientation the vector of path
+coordinates is $u=(I-rD_+)^{-1}c$ and for the other it is
+$u'=(I-rD_-)^{-1}c$. Indeed each further step after reaching the
+path shifts by one and multiplies by $r$. Consequently
+\[
+ u'-u=(I-rD_-)^{-1}r(D_--D_+)u,\qquad
+ \|u'-u\|\le \frac{2r}{1-r}\|u\|.
+\]
+The same bound holds for the whole component and, by summing squares,
+for simultaneous root changes in a forest.
+
+\smallskip\noindent\emph{Joining components.}
+Each component $C$ of $W_S$ is a subtree of a tree in $W_U$.
+Reroot $C$ at its nearest point to the root of that tree. Call the
+resulting map on $S$ $\widetilde K$. The preceding estimate gives
+\[
+ \|(\widetilde K-K_S)a\|\le\frac{2r}{1-r}\|K_Sa\|,\qquad
+ \|\widetilde Ka\|\le\frac{1+r}{1-r}\|K_Sa\|.
+\]
+The path from $x\in C$ in $W_U$ now follows its path in $C$ and
+possibly continues above the new root of $C$. Write
+$K_Ua-\widetilde Ka=\sum_C t_C$ for these continuations.
+For fixed $C$ the coordinate at the exit vertex and depth $k$
+is copied to the $\ell$th subsequent ancestor at depth $k+\ell$
+with multiplier $r^\ell$, $\ell\ge1$, until the path ends. Distinct
+$(k,\ell)$ here give distinct coordinates. Hence
+\[
+                  \sum_C\|t_C\|^2\le\frac{r^2}{1-r^2}
+                                      \|\widetilde Ka\|^2.
+\]
+Vertices $x,y\in S$ in distinct components have graph distance greater
+than $L$. A shared ancestor at the same depth $k$ requires $2k>L$,
+so the absolute inner product between their individual unit
+continuations is at most $\sum_{2k>L}r^{2k}\le r^L/(1-r^2)$.
+Thus the total of all cross terms in the squared norm is bounded in
+absolute value by $r^L\|a\|_1^2/(1-r^2)\le r^2\|K_Sa\|^2$ by
+\eqref{separate}. In particular
+\[
+ \frac{\|K_Ua-K_Sa\|}{\|K_Sa\|}
+ \le \frac{2r}{1-r}+r\sqrt{1+\frac{(1+r)^2}{(1-r)^2(1-r^2)}}<5r
+\]
+for $a\ne0$. The zero vector is immediate.
+\end{proof}
+
+\section{From small unions to all matrix sizes}
+
+\begin{lemma}[Sampling]\label{sampling}
+Let $(v_i,b_i)_{i\in I}$ be a family in $\HH\times\C$ with
+$\|v_i\|\le1$ in a finite-dimensional Hilbert space. Let $k\ge1$
+be an integer and $B,\eta\ge0$. Suppose for every list of $k$
+indices, repetitions allowed, there is a linear functional $z$
+with $\|z\|\le B$ and $|b_i-z(v_i)|\le\eta$ for all indices on
+that list. Then a single such $z$ of norm at most $B$ satisfies
+\[
+               |b_i-z(v_i)|\le\eta+B/\sqrt{k}\qquad(i\in I).
+\]
+\end{lemma}
+
+\begin{proof}
+Adjoin all simultaneous phase multiples of each $(v_i,b_i)$ to the
+family. The hypothesis is unchanged, and it suffices to bound
+$\operatorname{Re}(b_i-z(v_i))$ from above.
+By compactness of the dual ball it suffices to solve each finite
+set of real inequalities. By finite-dimensional minimax, their
+optimal worst error equals
+\[
+ \max_\lambda
+ \left(\operatorname{Re}\sum_i\lambda_i b_i
+                - B\left\|\sum_i\lambda_i v_i\right\|\right),
+\]
+where $\lambda$ ranges over the probability vectors on that finite
+set. Indeed for fixed $\lambda$ the minimizing functional norms
+the mean vector, scaled by $B$.
+
+Draw $k$ indices independently according to $\lambda$ and let
+$\bar b,\bar v$ be the sample means. The hypothesis implies
+$\operatorname{Re}\bar b\le\eta+B\|\bar v\|$ for every draw.
+The Hilbert variance identity gives
+$\E\|\bar v-\E\bar v\|^2\le 1/k$. Taking expectations proves the
+bound for each $\lambda$ and hence the assertion. Real signs replace
+phases over $\R$.
+\end{proof}
+
+\subsection{The weighted norm}
+Fix $k=\lceil r^{-2}\rceil$, $h=\lceil\log_2 k\rceil$, and take
+$0<\theta<1$ with $\theta^h=1/2$. Fix a degree bound $d$ and an
+integer $J\ge1$ with $\theta^{J+1}d\le1$. Use Section~\ref{sec:local}
+with $M=2^J$ on a graph of maximum degree at most $d$ meeting
+the girth requirement. For $x\in\C^V$ and $a\in\C^S$ use the bilinear
+pairing $a\cdot x=\sum_{v\in S}a_v x_v$. Define
+\[
+ p_j(x)=
+ \begin{cases}
+   \displaystyle\max_{\substack{1\le |S|\le 2^j\\\|K_Sa\|\le1}}
+                      |a\cdot x|,& 0\le j\le J,\\
+   \|x\|_2,&j>J ,
+ \end{cases}
+ \qquad
+ N(x)^2=(1-\theta)\sum_{j\ge0}\theta^j p_j(x)^2.
+\]
+Singleton tests give $\|x\|_\infty\le p_j(x)$ since $K_{\{v\}}$
+has just the zero-depth term. Also $p_j(x)\le\|x\|_2$.
+Each $p_j$ is a norm, as is $N$. Write $Y=(\C^V,N)$.
+
+\begin{lemma}\label{onefunctional}
+For each $0\le j\le J$ and each $x\in Y$ there exists a functional
+$z\in\HH^*$ with $\|z\|\le p_{j+h}(x)$ such that
+\begin{equation}\label{approx}
+    |a\cdot x-z(K_Sa)|\le 6r\,p_{j+h}(x)
+       \qquad(1\le |S|\le2^j,\ \|K_Sa\|\le1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j+h>J$ pair the depth-zero layer with $x$, with no error.
+Otherwise select any $k$ tests $(S_i,a_i)$ as in \eqref{approx} and
+put $U=\bigcup_iS_i$. We have $|U|\le2^{j+h}\le M$. By definition
+of $p_{j+h}$, the functional $K_Ua\mapsto a\cdot x$ on the range
+of $K_U$ has norm at most $p_{j+h}(x)$. Extend it by zero on the
+orthogonal complement. By Lemma~\ref{compatible}, each of the
+$k$ errors is at most $5r p_{j+h}(x)$. Apply Lemma~\ref{sampling}
+to $(K_Sa,a\cdot x)$, using $1/\sqrt{k}\le r$.
+\end{proof}
+
+\subsection{The upper estimate}
+Given any matrix $T=(T_{i\ell})$ and vectors $x_\ell\in Y$, put
+$y_i=\sum_\ell T_{i\ell}x_\ell$. Fix $j\le J$ and choose $z_\ell$
+from Lemma~\ref{onefunctional} for each $x_\ell$. For any permissible
+test in row $i$, its error is bounded by summing \eqref{approx}
+against the absolute values of the entries of that row. Taking the
+maximum gives
+\[
+ p_j(y_i)\le
+ \Big\|\sum_\ell T_{i\ell}z_\ell\Big\|_{\HH^*}
+       +6r\sum_\ell |T_{i\ell}|p_{j+h}(x_\ell).
+\]
+Only the second term needs the regular norm. Since $\HH^*$ is Hilbert,
+the first term admits the scalar operator bound after taking the
+Euclidean norm in $i$. Thus
+\[
+ \Big(\sum_i p_j(y_i)^2\Big)^{1/2}
+ \le \big(\|T\|_2+6r\|T\|_{\reg}\big)
+       \Big(\sum_\ell p_{j+h}(x_\ell)^2\Big)^{1/2}.
+\]
+The estimate also holds for $j>J$ by the Hilbert space inequality.
+Squaring, weighting by $(1-\theta)\theta^j$ and summing gives
+\[
+ \sum_i N(y_i)^2
+ \le \theta^{-h}\big(\|T\|_2+6r\|T\|_{\reg}\big)^2
+                            \sum_\ell N(x_\ell)^2 .
+\]
+As $\theta^{-h}=2$, this proves \eqref{all} independently of the
+size of $T$, the graph degree and the girth.
+
+\section{The lower estimate}
+
+\begin{lemma}\label{star}
+For $v\in V$ let $x_v=\ind_{\{w:\{v,w\}\in E\}}$ be the neighborhood
+indicator. Then $N(x_v)\le 2/r$.
+\end{lemma}
+
+\begin{proof}
+Take any test with $\|K_Sa\|\le1$. If $S$ contains at most one neighbor
+of $v$, the pairing is at most one in modulus. Otherwise the tree
+through those neighbors contains $v$ and the incident edges to them,
+by girth and $L\ge2$. At most one of those neighbors is the parent of
+$v$, and its coefficient is bounded by one by the depth-zero layer.
+The sum of the other coefficients has modulus at most $1/r$ by the
+coordinate $(v,1)$. This bounds $p_j(x_v)$ by $1+1/r$ for $j\le J$.
+The tail contributes at most $\theta^{J+1}d\le1$ to $N(x_v)^2$,
+so $N(x_v)^2\le(1+1/r)^2+1\le4/r^2$.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{block}]
+Choose an even integer $d\ge4$ so large that $3/(2\sqrt d)\le\delta$.
+Choose $k,h,\theta,J,M,L$ as above, all before choosing the order of
+the graph. We need a simple $d$-regular graph $G$ on $n\ge2d$ vertices,
+of girth greater than $2M^2L$, with random-walk matrix $P$ satisfying
+\[
+                 \|P-\Pi\|_2\le 3/\sqrt d,\qquad \Pi_{uv}=1/n .
+\]
+For fixed $d$ and fixed girth requirement, the probability of meeting
+that requirement in the uniform simple $d$-regular model along even
+$n$ has positive limit by Wormald's joint Poisson theorem for short
+cycles \cite{Wormald}. By Friedman \cite[Corollary~1.4 and the
+discussion following it]{Friedman}, with probability tending to one
+the adjacency operator on the orthogonal complement of constants has
+norm at most $2\sqrt{d-1}+1\le3\sqrt d$. Hence such a graph exists.
+
+Apply the preceding construction to $G$. Take $T=(P-\Pi)/2$.
+Then $\|T\|_2\le\delta$ and $\|T\|_{\reg}\le1$ by entrywise
+domination by $(P+\Pi)/2$. Feed the vectors $(x_v)_{v\in V}$
+of Lemma~\ref{star} to $T$. At row $u$ the $u$th coordinate is
+\[
+              \sum_v T_{uv}x_v(u)=\tfrac12(1-d/n)\ge\tfrac14.
+\]
+Since $N$ dominates the supremum norm, the output has $\ell_2(Y)$
+norm at least $\sqrt n/4$, whereas the input has norm at most
+$2\sqrt n/r$. This proves \eqref{one}. Together with the matrix
+estimate of Section~3 it proves the proposition.
+\end{proof}
+
+\subsection*{Scope and provenance}
+Theorem~\ref{main} concerns the rate of the curvature modulus.
+The question in \cite[\S5.4]{FF} about embedding the sphere of a
+uniformly curved space into a Hilbert space is distinct.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the argument and prepared the manuscript, with AI-agent checks.
+The proof is written and uses no numerical assumption.
+
+\begin{thebibliography}{CW}
+\raggedright
+\bibitem[CW]{CW}
+Q. Cheng and Z. Wang. A super-reflexive Banach space whose unit
+sphere does not uniformly embed into Hilbert space.
+\href{https://arxiv.org/abs/2612.22918v2}{arXiv:2612.22918v2}, 2026.
+
+\bibitem[FF]{FF}
+G. Fantato and V. Ferenczi. Bi-H\"older maps between spheres of
+Banach spaces via complex interpolation of families.
+\href{https://arxiv.org/pdf/2612.37423v1}{arXiv:2612.37423v1}, 2026.
+
+\bibitem[F]{Friedman}
+J. Friedman. A proof of Alon's second eigenvalue conjecture and related problems.
+\emph{Mem. Amer. Math. Soc.} \textbf{195} (2008), no.~910.
+\href{https://doi.org/10.1090/memo/0910}{doi:10.1090/memo/0910}.
+Numbering follows \href{https://arxiv.org/pdf/cs/0405020}{arXiv:cs/0405020}.
+
+\bibitem[H]{Hamad}
+S. Hamad. Coarse embeddings of graphs of large girth into a superreflexive
+Banach space. Preprint, 15 December 2026.
+\href{https://hexagonmath.org/2612.02179v2}{Hexagon 2612.02179v2}.
+
+\bibitem[LC]{Brad}
+W. Li and ChatGPT (OpenAI). Banach-valued dependence beyond the
+alpha--beta dichotomy. Companion manuscript, 26 December 2026.
+
+\bibitem[P]{Pisier}
+G. Pisier. Complex interpolation between Hilbert, Banach and operator
+spaces. \emph{Mem. Amer. Math. Soc.} \textbf{208} (2010), no.~978.
+\href{https://doi.org/10.1090/S0065-9266-10-00601-0}{doi:10.1090/S0065-9266-10-00601-0}.
+Numbering follows \href{https://arxiv.org/pdf/0802.0476v5}{arXiv:0802.0476v5}.
+
+\bibitem[W]{Wormald}
+N. C. Wormald. The asymptotic distribution of short cycles in random regular graphs.
+\emph{J. Combin. Theory Ser. B} \textbf{31} (1981), 168--182.
+\href{https://doi.org/10.1016/S0095-8956(81)80022-6}{doi:10.1016/S0095-8956(81)80022-6}.
+
+\end{thebibliography}
+\end{document}

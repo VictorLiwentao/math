@@ -1,0 +1,590 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Recovering well-founded trees from a Furstenberg--Zimmer tower}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbf E}
+\newcommand{\ACA}{\mathsf{ACA}_0}
+\newcommand{\PICA}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\FZ}{\mathsf{FZ}}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\od}{\mathbb Z_2}
+
+\newcommand{\rk}{\operatorname{rk}}
+\title[Recovering trees from a Furstenberg--Zimmer tower]{Recovering well-founded trees from a\\ Furstenberg--Zimmer tower}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+Over $\mathsf{ACA}_0$ the Furstenberg--Zimmer structure theorem
+for ergodic probability-preserving transformations implies
+$\Pi^1_1$ comprehension. From a sequence of trees we construct a single
+ergodic skew product over the dyadic odometer. In any tower of compact
+extensions ending in relative weak mixing, the terminal projection
+of a designated character has norm one for a well-founded tree and zero
+for an ill-founded tree. To prove the exclusion we work along one
+given path at a time. This avoids forming the well-founded part of
+the forest before comprehension is available.
+\end{abstract}
+\maketitle
+
+\section{The reversal}
+
+The Furstenberg--Zimmer structure theorem $\FZ$ decomposes an ergodic
+system into a transfinite tower of compact extensions followed by a
+relatively weakly mixing extension. We consider the following question
+of Avigad and Towsner, recorded by Montalb\'an \cite[Question~19]{Mon}.
+
+\begin{quote}
+Does the Furstenberg--Zimmer structure theorem imply
+$\Pi^1_1$ comprehension?
+\end{quote}
+
+\begin{main}\label{reversal}
+Over $\ACA$, the principle $\FZ$ implies $\PICA$.
+It suffices to apply $\FZ$ to invertible ergodic skew products over
+the dyadic odometer with a countable product of circles as fibre.
+\end{main}
+
+The base and statement are those of Avigad
+\cite[Theorems~4.3 and 5.3]{Avi}. That paper states the equivalence.
+Montalb\'an \cite[p.~8]{Mon} records Avigad's subsequent clarification
+that the implication in Theorem~\ref{reversal} remained open.
+We prove this direction directly. No appeal to the equivalence in
+\cite[Theorem~5.3]{Avi} is made.
+
+The classical point of comparison is the work of Beleznay and
+Foreman \cite{BF} on the complete coanalytic complexity of
+measure distality. A Borel reduction in the ambient universe does
+not by itself supply a proof in $\ACA$. In particular, one needs
+a construction available in the base theory and a way to recover a
+\emph{set} of answers from the output of the structure theorem.
+
+\begin{main}\label{coding}
+Given a sequence $(T_i)_{i\in\N}$ of trees on $\N$, one can construct
+in $\ACA$ an invertible ergodic system and unit-modulus characters
+$f_i$ such that, for the last factor $Y$ of \emph{any} tower witnessing
+$\FZ$ for that system,
+\begin{equation}\label{dichotomy}
+ \E(f_i\mid Y)=
+ \begin{cases}
+ f_i & \text{if $T_i$ has no infinite path},\\
+ 0   & \text{if $T_i$ has an infinite path}.
+ \end{cases}
+\end{equation}
+The input system and the characters have codes computable uniformly
+from the sequence of trees.
+\end{main}
+
+Here is the construction in brief. Give each vertex a circle
+coordinate. At each step the odometer selects an edge, and we add
+the child's coordinate to its parent's, in addition to a fixed rotation.
+If a terminal factor knows all the children, then the parent's
+character transforms by a phase in that factor. Relative weak mixing
+forces the parent into the factor as well. In the other direction,
+a frequency involving a path gets pushed farther and farther out
+in one of the coordinates on that path. Even multiplication by
+arbitrary bounded functions of the off-path coordinates cannot bring
+it back into a fixed finite frequency list. That is the obstruction
+to any compact extension first seeing the path.
+
+\section{The tower and two elementary tests}\label{tower}
+
+Use complex $L^2$ with $\langle f,g\rangle=\int f\overline g$.
+For an invertible probability-preserving transformation $S$ write
+$Uf=f\circ S$. A factor $Y$ is identified with its closed $L^2$
+subspace. Write $P_Y f=\E(f\mid Y)$ for orthogonal projection.
+The factor contains constants and is closed under conjugation,
+truncation and bounded products. We use invariance under the Koopman
+operator. For bounded $a\in Y$, the identity $P_Y(af)=aP_Y f$
+follows by testing against bounded elements of $Y$.
+
+In the formulation of \cite[Theorem~4.3]{Avi}, $\FZ$ supplies
+an increasing tower $(Y_\xi)_{\xi\le\gamma}$ indexed by a coded
+countable well-order with last element. Its first factor is the
+constants. Successor stages are compact extensions, limit stages are
+the closed unions of the preceding stages, and the ambient system
+is weakly mixing relative to $Y_\gamma$. The proof works without
+any maximality requirement on the individual compact steps.
+
+\subsection{A necessary approximation property of a compact step}
+For a compact extension $Z$ of $Y$, every $f\in Z$ has the following
+property. For each $\ep>0$ there exist $g_1,\ldots,g_m\in L^2$ so
+that for every $n\in\N$ there are $a_{1,n},\ldots,a_{m,n}\in Y$
+with
+\begin{equation}\label{module}
+ |a_{j,n}|\le1,\qquad
+ \norm{U^n f-\sum_{j=1}^m a_{j,n}g_j}<\ep .
+\end{equation}
+Only this necessary condition is used below.
+
+For clarity, in the conditional almost-periodicity formulation
+of compactness (cf.\ \cite[\S2]{AT}), approximate $f$ to within
+$\ep/2$ by a relatively almost periodic $h$. For a finite list of
+centres $g_j$ the minimum over $j$ of
+\[
+            \E(|U^n h-g_j|^2\mid Y)
+\]
+is less than $(\ep/2)^2$ almost everywhere for each $n$. Partition
+the base according to the first successful index. The indicators of
+these $Y$-sets give the $a_{j,n}$ in \eqref{module}, by integration
+and unitarity. Finite linear combinations of such approximations
+are allowed by absorbing constant scalars into the centres.
+One may first truncate $h$ and the centres radially at the same large
+radius. This preserves the conditional error bound by contraction
+and makes all squared errors bounded. Thus the only projections
+needed here are projections of bounded functions.
+
+Equivalently, in the finite-rank module formulation, use finite sums
+of bounded multiples of the members of conditional orthonormal frames.
+On an invariant finite-rank module the matrix entries of the iterate
+on a frame are bounded by one by conditional Cauchy--Schwarz.
+Expanding the iterated finite sum and absorbing the bounds of its
+coefficients into the centres gives the same estimate.
+
+\subsection{An obstruction at the last factor}
+Relative weak mixing over $Y$, in the conditional-correlation
+formulation of \cite[Definition~2.1]{AT}, gives for bounded $f,g$
+\begin{equation}\label{wm}
+ \lim_{N\to\infty}\frac1N\sum_{n<N}
+  \norm{P_Y(f U^n g)-(P_Y f)(P_Y U^n g)}^2=0.
+\end{equation}
+The real formulation implies the complex one by splitting real and
+imaginary parts and applying the finite-sum inequality.
+
+\begin{lemma}\label{phase}
+If \eqref{wm} holds, $|h|=1$ and $Uh=ah$ for a unit-modulus $a\in Y$,
+then $h\in Y$.
+\end{lemma}
+
+\begin{proof}
+For every $n$ we have $U^n h=a_n h$ with $a_n=\prod_{j<n}U^j a$
+a unit-modulus element of $Y$. Apply \eqref{wm} to $\overline h,h$.
+The function inside the norm is $a_n(1-|P_Y h|^2)$, with norm
+independent of $n$. Thus $\norm{P_Y h}=1=\norm h$, so $P_Y h=h$.
+\end{proof}
+
+\section{One odometer for the whole forest}\label{system}
+
+Use a fixed enumeration of the vertices $v=(i,\sigma)$ with
+$i\in\N$ and $\sigma\in\N^{<\N}$. Add an edge
+\[
+           (i,\sigma)\longrightarrow(i,\sigma^\frown j)
+           \quad\Longleftrightarrow\quad
+           \sigma^\frown j\in T_i.
+\]
+We keep every vertex, including isolated ones. Write $V$ for this
+vertex set and $r_i=(i,\langle\rangle)$ for the $i$th root.
+Every non-root vertex has at most one incoming edge. Fix a computable
+bijection between $\N$ and the set of possible edges, retaining the
+numbers of absent edges. Denote the number for $(v,w)$ by $l(v,w)$.
+
+Let $B=\od$ be the additive group of $2$-adic integers with its Haar
+probability, and put $\T=\R/\Z$. For $\ell\ge0$ set
+\[
+ D_\ell=\{b\in B:b\equiv 2^\ell\pmod {2^{\ell+1}}\}.
+\]
+These disjoint clopen sets have measures $2^{-\ell-1}$.
+For any $b$ and any $n$ the number $N_\ell(b,n)$ of $0\le j<n$
+with $b+j\in D_\ell$ satisfies
+\begin{equation}\label{visits}
+              N_\ell(b,n)\ge \lfloor n/2^{\ell+1}\rfloor .
+\end{equation}
+This is the only recurrence estimate needed.
+
+Fix a computable sequence of reals $\theta_v$ such that $1$ and the
+$\theta_v$ are linearly independent over $\mathbb Q$. For example,
+enumerate all nontrivial rational affine equations in finitely many
+coordinates. At stage $j$ take closed rational intervals with nonempty
+interiors in the interiors of the intervals already chosen, including
+all coordinates used by the next equation and at least the first $j$.
+Choose the box disjoint from the corresponding hyperplane and with
+side lengths below $2^{-j}$. The search terminates by varying one
+coordinate with nonzero coefficient. Equations with only nonzero
+constant term can be ignored. The nested intervals give such a
+sequence.
+
+On $X=B\times\T^V$ with product Haar probability define
+\begin{equation}\label{systemrule}
+       S(b,x)=(b+1,M(b)x+\theta).
+\end{equation}
+If $b\in D_{l(v,w)}$ for a present edge $v\to w$, then $M(b)$
+adds $x_w$ to $x_v$ and fixes the other coordinates. Otherwise it
+is the identity. Each fibre map is an invertible Haar-preserving
+affine map, with inverse obtained by
+subtracting $\theta$ and undoing the shear. Thus $S$ is invertible
+and preserves the probability measure.
+
+\subsection{Fourier coordinates}
+Put $e(t)=\exp(2\pi i t)$. For $a\in\Z[1/2]/\Z$ write
+$\eta_a(b)=e(p(b\bmod 2^d)/2^d)$ if $a=p/2^d\bmod1$. For a
+finitely supported integer vector $k=(k_v)_{v\in V}$ put
+\[
+    h_{a,k}(b,x)=\eta_a(b)e\Big(\sum_v k_v x_v\Big).
+\]
+These functions are an orthonormal basis, by finite Fourier analysis
+on cyclic quotients of $B$ and trigonometric approximation in finitely
+many circle coordinates. Denote the single-coordinate character
+$e(x_v)$ by $z_v$.
+
+In the expression for $U^n h_{a,k}$ the fibre frequency at $b$ is
+\[
+     k(n,b)=M(b)^{\mathsf t} M(b+1)^{\mathsf t}\cdots
+                  M(b+n-1)^{\mathsf t}k .
+\]
+The extra phase depends only on $b$. The matrices act on $k$ from
+right to left. Each selected edge adds the current coefficient of its
+parent to that of its child.
+
+\begin{lemma}[Escape along one edge]\label{escape}
+If $k_v\ne0$ and every strict ancestor of $v$ has coefficient zero,
+then for every child $w$ of $v$
+\[
+          k(n,b)_w=k_w+N_{l(v,w)}(b,n)\,k_v.
+\]
+In particular its absolute value tends to infinity uniformly in $b$.
+\end{lemma}
+
+\begin{proof}
+The zero ancestor coefficients stay zero and the coefficient at $v$
+stays $k_v$. The only updates of the coefficient at $w$ come from
+$v$. Now apply \eqref{visits}.
+\end{proof}
+
+\begin{proposition}\label{ergodic}
+The transformation $S$ is ergodic.
+\end{proposition}
+
+\begin{proof}
+Let $F\in L^2$ be invariant. If $k$ has a nonzero coefficient at a
+vertex with a child, take such a vertex of least depth.
+Every strict ancestor also has a child, so Lemma~\ref{escape} applies.
+For every finite Fourier sum $p$ we get
+$\langle p,U^n h_{a,k}\rangle=0$ eventually by integrating in the
+child coordinate. Approximating $F$ by such $p$ gives
+\[
+     \langle F,h_{a,k}\rangle
+             =\langle F,U^n h_{a,k}\rangle\longrightarrow0 .
+\]
+Otherwise $k$ is supported on leaves. In this case $h_{a,k}$ is an
+eigenvector of $U$ with eigenvalue $e(a+\sum_v k_v\theta_v)$,
+different from one unless $a=0$ and $k=0$. Thus $F$ has no nonconstant
+Fourier coefficients. In particular every invariant event has
+probability zero or one.
+\end{proof}
+
+\section{What the tower can see}\label{paths}
+
+Fix an infinite path $P=(v_0,v_1,\ldots)$ starting at a root.
+Let $W_P$ be the factor generated by the odometer and the coordinates
+outside $P$. It is the closed span of the $h_{a,k}$ with $k|_P=0$.
+It is invariant in both directions because a vertex outside $P$ has
+no child on $P$.
+
+\begin{lemma}[No compact step sees the path]\label{nopath}
+Suppose $Y\subseteq W_P$. Every function $f$ satisfying
+\eqref{module} over $Y$ belongs to $W_P$.
+\end{lemma}
+
+\begin{proof}
+Take any $h=h_{a,k}$ with $k|_P\ne0$. Let $v_j$ be the first vertex
+of the path with nonzero coefficient. By Lemma~\ref{escape}, the
+frequency of $U^n h$ at $v_{j+1}$ leaves every fixed finite interval
+uniformly in the base variable. Consequently for every Fourier
+polynomial $p$, for all sufficiently large $n$,
+\begin{equation}\label{kill}
+             \langle U^n h, c p\rangle=0
+                          \qquad (c\in W_P).
+\end{equation}
+Indeed multiplying by a polynomial supported off the path introduces
+no new path frequencies. Pass to the limit using boundedness of $p$.
+The threshold in $n$ depends on $p,h$ and works for all $c$.
+
+Apply \eqref{module} with tolerance $\ep$ and approximate each centre
+$g_i$ by a Fourier polynomial $p_i$ with
+$\sum_i\norm{g_i-p_i}<\ep$. Since the coefficients are bounded by one,
+$\norm{U^n f-\sum_i a_{i,n}p_i}<2\ep$ for every $n$. For large $n$,
+\eqref{kill} annihilates every summand. Unitarity gives
+\[
+           |\langle h,f\rangle|
+            =|\langle U^n h,U^n f\rangle|\le2\ep .
+\]
+Thus $f$ is orthogonal to all basis vectors with nontrivial path
+frequencies, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{coding}]
+Let $(Y_\xi)_{\xi\le\gamma}$ be any witnessing tower and put
+$Y=Y_\gamma$. For each given path $P$ we have
+\begin{equation}\label{miss}
+                    Y_\xi\subseteq W_P\qquad(\xi\le\gamma).
+\end{equation}
+The constants satisfy this inclusion. At a successor apply
+Lemma~\ref{nopath} and at a limit use closedness. The precise
+arithmetical induction justifying this step is given in
+Section~\ref{codingdetails}. If $T_i$ has an infinite path, its root
+character $z_{r_i}$ is orthogonal to $W_P$ and has projection zero
+on $Y$.
+
+In the other direction, every $\eta_a$ belongs to $Y$ by
+Lemma~\ref{phase}, since $U\eta_a=e(a)\eta_a$. This supplies all
+odometer cylinder indicators by finite Fourier inversion. Form the
+set of vertices
+\[
+                       D=\{v:z_v\in Y\}.
+\]
+If all children of $v$ belong to $D$, then
+\begin{equation}\label{cocycle}
+ Uz_v=a_v z_v,\qquad
+ a_v=e(\theta_v)\left(1+\sum_{w:\,v\to w}
+                  \mathbf 1_{D_{l(v,w)}}(b)(z_w-1)\right)
+\end{equation}
+with $a_v\in Y$. In fact the partial sums restricted to edge numbers
+below $L$ are in $Y$, and the norm of the omitted tail is at most
+$2\cdot 2^{-L/2}$. The coefficient has modulus one. Lemma~\ref{phase}
+gives $v\in D$.
+
+It follows that from any $v\notin D$ one can successively choose the
+least child outside $D$. In particular $r_i\notin D$ produces an
+infinite path in $T_i$. Thus $f_i=z_{r_i}$ satisfies
+\eqref{dichotomy}.
+\end{proof}
+
+\section{Coding the argument in second-order arithmetic}\label{codingdetails}
+
+We detail the resources used in the reduction. All the arguments of
+this section take place in $\ACA$. The input trees and the tower
+supplied by $\FZ$ are permitted as set parameters. The goal is to
+construct a single set of indices, so the uniformity of the coding
+over the entire forest matters.
+
+\subsection{The probability space and action}
+Use the countable algebra of finite unions of product boxes. A box
+specifies a residue class of $b$ modulo a power of two and half-open
+dyadic intervals in finitely many circles. Box measures and the
+Boolean operations are computable. Complete in the symmetric-difference
+metric for events and in the $L^2$ norm for simple functions, using
+rapid Cauchy names. Equivalently these are finite binary cylinders
+in interleaved binary coordinates, modulo the null ambiguity of
+binary expansions. We use the two real components of a complex
+function. Neither a choice of pointwise representatives for all
+events nor a completed power set is needed.
+
+To code $S$ and its inverse, at cutoff $L$ omit the shears with
+numbers at least $L$ while retaining every rotation. The error set
+in the base has measure at most $2^{-L}$. For the inverse, the same
+bound holds with the base shifted by one. Each truncated map uses
+finitely many affine maps on every finite cylinder calculation.
+Preimages of boxes have effective inner and outer box approximations.
+Indeed, after refining the base residues, each tested circle
+coordinate is a translate of a coordinate or of a sum or difference
+of two coordinates. On a dyadic grid of mesh $\delta$ its oscillation
+in the circle metric is at most $2\delta$. Approximate the translation
+to within $\delta$ and mark as uncertain cells whose image may
+meet an endpoint. These cells lie over endpoint neighborhoods of
+radius at most $8\delta$, of total measure bounded by $32\delta$
+per tested coordinate, by integrating first in the coordinate with
+coefficient one. All bounds are uniform. The truncated maps and
+their inverses preserve measure by the same finite integration.
+The limits are inverse measure-algebra automorphisms by continuity.
+
+Equivalently the associated Koopman maps are limits on a dense
+sequence of uniformly bounded test functions, with $L^2$ error
+at most $2\|f\|_\infty 2^{-L/2}$ on the test $f$. For a fixed
+iterate $n$ the error set has measure at most $n2^{-L}$ by the
+union bound. Thus the frequency calculations also follow from
+finite identities. In Lemma~\ref{escape} one retains the specified
+edge by taking $L>l(v,w)$, then lets $L$ tend to infinity for that
+$n$. No infinite simultaneous matrix computation is required.
+
+The Fourier polynomials with rational complex coefficients are
+effectively dense. For example, replace a dyadic interval indicator
+by a piecewise linear periodic function, smoothing within small
+rational neighborhoods of the endpoints. Approximate the result
+by its Fej\'er means. For a periodic function bounded by one with
+Lipschitz constant $K$, the error of convolution with
+$N^{-1}|\sum_{j<N} e(jt)|^2$ is at most
+$K\delta+2/(N\sin^2(\pi\delta))$ for $0<\delta<1/2$, by splitting
+at distance $\delta$ from zero. The coefficients are computable
+by Riemann sums. Products in finitely many coordinates and discrete
+Fourier inversion on the base complete the approximation.
+These computations justify the use of the stated basis and give
+the uniform input codes in Theorem~\ref{coding}.
+
+\subsection{Factor codes}
+A factor can be named by a sequence of generators with dense
+rational linear span in its $L^2$ subspace, as in the closed-subspace
+presentation of \cite[\S4]{Avi}. A countable generating algebra of
+events gives such a sequence by taking indicators. Conversely the
+bounded lattice operations and rational level tests recover a
+generating family of events. To see the latter construction, for a
+real generator $f$ and a rational $q$, take the $L^2$ limit of
+$\min(1,n(f-q)^+)$ as $n$ increases. These functions are increasing
+between zero and one. The squared norm of a difference is at most
+the difference of integrals. Bounded monotone convergence for a
+sequence of reals in $\ACA$ supplies the Cauchy rate by arithmetic
+search. The limit is the level indicator modulo null sets. For
+example, idempotence follows from the pointwise bound
+$u_n(1-u_n)\le u_{2n}-u_n$ where
+$u_n=\min(1,n(f-q)^+)$. These level indicators approximate bounded
+truncations of $f$ by ordinary step sums.
+
+Projections of given vectors onto a coded factor also require
+only arithmetical comprehension. Take the infimum of the squared
+distances to its countable rational span and select successively
+closer approximants. The parallelogram law shows that two
+approximants with squared errors within $\delta$ of the infimum
+have squared distance at most $4\delta$. This produces a rapid
+name, uniformly for a sequence of projections. The module identity
+and boundedness of conditional expectations are elementary in these
+codes. For the latter, truncating the projection radially to the
+bound of the original function could only reduce squared error,
+strictly if truncation changed the projection in $L^2$. Truncations,
+absolute values and multiplication with prescribed bounds are
+continuous operations on the names. Multiplication by a bounded
+function on an arbitrary $L^2$ vector is obtained by first
+approximating that vector by bounded ones. Thus the finite partitions
+in Section~\ref{tower} and the estimates in Lemmas~\ref{phase}
+and \ref{nopath} are available in the base theory.
+
+\subsection{Induction along the supplied tower}
+Code the entire family of factor names by a single set of natural
+numbers. For the one path $P$ under consideration, failure of
+$Y_\xi\subseteq W_P$ is arithmetical. It says that some named
+generator of $Y_\xi$ has nonzero inner product with some $h_{a,k}$
+whose finite support meets $P$. The criterion is exact because
+orthogonality to those characters characterizes the closed subspace
+$W_P$. Indeed one can discard the terms with path frequencies from
+any Fourier approximation to a vector with this orthogonality
+without increasing the error.
+
+Thus the set of failing stages exists by arithmetic comprehension.
+If nonempty it has a first member by well-foundedness of the
+supplied order. It cannot be the first stage or a limit, and
+Lemma~\ref{nopath} rules out a successor. This proves \eqref{miss}
+for the chosen path. The argument never takes a union over paths
+or performs recursion on the well-founded part of an arbitrary
+ill-founded relation.
+
+\begin{proof}[Proof of Theorem~\ref{reversal}]
+For a given sequence of trees, use Theorem~\ref{coding} and apply
+$\FZ$ once. Membership of $z_v$ in the last factor is the
+arithmetical condition that for every $m$ some rational combination
+of the given generators is at distance less than $2^{-m}$ from
+$z_v$. Thus the set $D$ used in \eqref{cocycle} exists, and the
+least-child search uses only ordinary recursion with $D$ as a
+parameter. Arithmetic comprehension gives
+\[
+                    \{i:r_i\in D\}=\{i:T_i\text{ is well-founded}\}.
+\]
+This yields $\Pi^1_1$ comprehension by the tree normal form
+\cite[Chapter~V]{Sim}. Explicitly, the negation of a $\Pi^1_1$
+predicate asserts the existence of a set satisfying an arithmetic
+formula. Skolemize its existential number quantifiers by functions
+of the preceding universal numbers, coding these functions together
+with the set by one sequence. Such functions, when witnesses exist,
+are obtained by arithmetic least-witness search relative to the set.
+A finite string passes the tree test when none of the boundedly many
+checks run up to its length has failed using the information already
+available. An infinite branch supplies exactly a full successful
+witness. The construction is uniform in the index and all set
+parameters, proving the theorem.
+\end{proof}
+
+\section{The canonical tower of the example}
+
+For comparison, working now in ordinary set theory, the same
+calculation describes every stage of the canonical tower for
+\eqref{systemrule}. Put $V_0=\varnothing$,
+\[
+   V_{\alpha+1}=\{v:\text{every child of }v\text{ lies in }V_\alpha\},
+   \qquad V_\lambda=\bigcup_{\alpha<\lambda}V_\alpha
+                       \quad(\lambda\text{ a limit}).
+\]
+These sets are increasing and closed under descendants.
+
+\begin{proposition}
+Start with the constants and take the maximal compact extension at
+each successor stage. For every nonzero countable ordinal $\alpha$,
+the $\alpha$th factor of \eqref{systemrule} is generated by the
+odometer and the coordinates in $V_\alpha$.
+\end{proposition}
+
+\begin{proof}
+At the first stage we obtain the odometer and the leaf coordinates
+as eigenfunctions. At any later successor we obtain the new
+coordinates by \eqref{cocycle}. Indeed a phase whose iterates are
+unit-modulus multiples of itself by elements of the old factor is
+relatively almost periodic, by a finite net on the unit circle.
+Thus it lies in the maximal compact extension.
+
+Conversely take a character involving a vertex outside
+$V_{\alpha+1}$, choosing such a vertex $v$ in its support of least
+depth. Every strict ancestor is outside $V_{\alpha+1}$ and has zero
+coefficient. Pick a child $w\notin V_\alpha$. Lemma~\ref{escape}
+applies at $w$. Every multiplier from the $\alpha$th factor has no
+$w$-frequency by induction, also when $\alpha=0$. The proof of
+Lemma~\ref{nopath} with $w$ as the escaping coordinate shows that
+this character is orthogonal to the next factor. At limits the
+claim follows from finite support and closed union.
+\end{proof}
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the construction and prepared this manuscript. This is a written
+argument in reverse mathematics. No machine formalization is claimed.
+
+\begin{thebibliography}{Sim}
+\raggedright
+\bibitem[A]{Avi}
+J. Avigad. The metamathematics of ergodic theory.
+\emph{Ann. Pure Appl. Logic} \textbf{157} (2009), 64--76.
+\href{https://doi.org/10.1016/j.apal.2008.09.001}{doi:10.1016/j.apal.2008.09.001}.
+\href{https://avigad.github.io/Papers/ergodic.pdf}{Author's version},
+Theorems 4.3 and 5.3.
+
+\bibitem[AT]{AT}
+J. Avigad and H. Towsner. Metastability in the Furstenberg--Zimmer
+tower. \emph{Fund. Math.} \textbf{210} (2010), 243--268.
+\href{https://doi.org/10.4064/fm210-3-2}{doi:10.4064/fm210-3-2}.
+\href{https://arxiv.org/pdf/0902.0356}{arXiv:0902.0356}, \S2.
+
+\bibitem[BF]{BF}
+F. Beleznay and M. Foreman.
+The complexity of the collection of measure-distal transformations.
+\emph{Ergodic Theory Dynam. Systems} \textbf{16} (1996), 929--962.
+\href{https://doi.org/10.1017/S0143385700010129}{doi:10.1017/S0143385700010129}.
+
+\bibitem[M]{Mon}
+A. Montalb\'an. Open questions in reverse mathematics.
+\emph{Bull. Symbolic Logic} \textbf{17} (2011), 431--454.
+\href{https://doi.org/10.2178/bsl/1309952320}{doi:10.2178/bsl/1309952320}.
+\href{https://math.berkeley.edu/~antonio/papers/questionsRM.pdf}{Author's version},
+\S3.5, Question~19.
+
+\bibitem[S]{Sim}
+S. G. Simpson. \emph{Subsystems of Second Order Arithmetic}.
+Second edition, Perspectives in Logic, Cambridge University Press
+and Association for Symbolic Logic, 2009.
+\href{https://doi.org/10.1017/CBO9780511581007}{doi:10.1017/CBO9780511581007}.
+\end{thebibliography}
+\end{document}

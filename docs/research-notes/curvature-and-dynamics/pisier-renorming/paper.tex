@@ -1,0 +1,337 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Renorming curved Banach spaces}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}
+\title{Renorming curved Banach spaces}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We show that a curved Banach space admits a fully curved norm
+arbitrarily close to its given norm, answering Pisier's Problem~2.2.
+We use a consequence of the classical characterization by $J$-convexity. On every nonsuperreflexive
+space the amplification norm of a real matrix with at most one
+sign change per row equals its regular norm. In particular, the
+finite discrete Hilbert transforms attain their full regular norms.
+We then use uniform convexity to propagate one strict curvature bound to
+every scalar scale below one.
+\end{abstract}
+\maketitle
+
+\section{A renorming theorem}
+
+Let $X$ be a nonzero real or complex Banach space. For a finite
+matrix $T=(t_{ij})$ over its scalar field let $|T|=(|t_{ij}|)$ and
+write
+\[
+ \|T\|_{\reg}=\||T|\|_2,\qquad
+ \|T\|_X=\left\|T\otimes I_X:
+       \ell_2^n(X)\longrightarrow\ell_2^m(X)\right\|,
+\]
+where $T$ has $m$ rows and $n$ columns and $\|\cdot\|_2$ denotes
+the scalar Euclidean operator norm. The triangle inequality gives
+$\|T\|_X\le\|T\|_{\reg}$. Following Pisier \cite[(2.2)]{Pisier}, put
+\[
+ \Delta_X(\eps)=\sup\{\|T\|_X:\|T\|_{\reg}\le1,\ 
+                      \|T\|_2\le\eps\},\qquad 0<\eps<1.
+\]
+The supremum is over all finite sizes. This finite form is equivalent
+to Pisier's definition using regular operators on general $L^2$ spaces
+\cite[pp.~12--13]{Pisier}. Padding by zeros does not
+change any of the norms. A space is \emph{curved} if $\Delta_X(\eps)<1$
+for some such $\eps$, \emph{fully curved} if this holds for every
+such $\eps$, and \emph{uniformly curved} if $\Delta_X(\eps)\to0$
+as $\eps\downarrow0$.
+
+\begin{main}\label{renorm}
+Let $(X,\|\cdot\|)$ be curved. For every $\eta>0$ there exists
+a uniformly convex, fully curved norm $p$ on $X$ satisfying
+\[
+                  \|x\|\le p(x)\le(1+\eta)\|x\|\qquad(x\in X).
+\]
+\end{main}
+
+This answers \cite[Problem~2.2]{Pisier} affirmatively, including
+the case of mere curvature. The proof first shows that curvature
+forces superreflexivity. For this step the issue is the sharp
+constant in a matrix estimate.
+
+\begin{main}\label{threshold}
+If $X$ is nonsuperreflexive and $T$ is a real matrix in which the
+nonzero entries of each row change sign at most once in column order,
+then $\|T\|_X=\|T\|_{\reg}$.
+\end{main}
+
+Pisier \cite[p.~14]{Pisier}, referring to \cite{P75}, uses the logarithmic growth of
+vector-valued Hilbert matrices in nonsuperreflexive spaces to deduce
+that uniformly curved spaces are superreflexive. For mere curvature,
+a fixed positive lower bound on the ratio of the two norms would
+still allow $\Delta_X$ to stay strictly below one. Theorem~\ref{threshold}
+gives a ratio of one at each finite size.
+
+Theorem~\ref{threshold} follows directly from the characterization
+of superreflexivity by $J$-convexity. The cut signs in that criterion
+give a simultaneous norm estimate on every row of the matrix.
+The second step is a stability statement. In a uniformly convex
+space, almost preserving a vector's norm under $T$ forces $T^*T$
+to nearly fix the vector. Taking powers then turns curvature into
+full curvature. The last step is a small perturbation of the norm.
+
+The assumption of curvature matters. Hamad \cite{Hamad} proposes a
+uniformly convex space on which no equivalent norm is curved, addressing
+the converse direction in \cite[Problem~2.4]{Pisier}. Our argument
+requires no converse and imposes no rate of decay on $\Delta_X$.
+
+\section{The matrix consequence of \texorpdfstring{$J$}{J}-convexity}
+
+Recall that a Banach space is superreflexive if every Banach space
+finitely representable in it is reflexive. We use the following
+classical criterion of James and Sch\"affer--Sundaresan
+\cite{James,SS} in the form of \cite[Theorem~1, (i)--(ii)]{Wenzel}.
+If $X$ is nonsuperreflexive, then for every $n$ and every
+$0<\delta<1$ there are $x_1,\dots,x_n$ in its unit ball such that
+\begin{equation}\label{Jconvex}
+ \left\|\sum_{j=1}^n s_{kj} x_j\right\|\ge n-\delta
+ \quad (1\le k\le n),\qquad
+ s_{kj}=\begin{cases}
+  1& j\le k,\\
+ -1& j>k.
+ \end{cases}
+\end{equation}
+Indeed one takes $\delta/n$ as the parameter in failure of
+$J(n,\delta/n)$-convexity. For complex spaces we may work on the
+underlying real space since the amplification norm of a real matrix
+is unchanged. Superreflexivity passes between the two by the
+uniformly convex renorming theorem \cite{Enflo} and the complex
+norm construction in the proof of Theorem~\ref{renorm}.
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+Let $n$ be the number of columns. Multiplying individual rows by
+$-1$ leaves both norms unchanged. After such changes write
+$t_{ij}=s_{k_i j}|t_{ij}|$ with $1\le k_i\le n$. This includes
+rows of one sign, for which we may take $k_i=n$.
+
+Choose $x_j$ as in \eqref{Jconvex}. For each $k$ let $f_k$ be a real
+norm-one functional norming the corresponding sum. Each of the $n$
+summands $f_k(s_{kj}x_j)$ is at most one, and their sum is at least
+$n-\delta$. Thus every summand is at least $1-\delta$. This passes
+from unweighted cuts to arbitrary nonnegative weights, simultaneously
+for all cuts.
+
+Take a nonnegative Euclidean unit vector $u$ with
+$\||T|u\|_2=\|T\|_{\reg}$, which exists by taking absolute values of
+a maximizing vector. The input $(u_jx_j)_j$ has norm at most one,
+and in each output row
+\[
+ \left\|\sum_j t_{ij}u_j x_j\right\|
+ \ge\sum_j |t_{ij}|u_j f_{k_i}(s_{k_i j}x_j)
+ \ge(1-\delta)(|T|u)_i .
+\]
+Taking the Euclidean norm across rows and letting $\delta\downarrow0$
+proves the lower bound. The reverse bound holds in every space.
+\end{proof}
+
+\begin{proposition}\label{super}
+Every curved Banach space is superreflexive.
+\end{proposition}
+
+\begin{proof}
+For $n\ge2$ let $H_n$ have diagonal zero and entries $1/(i-j)$
+off the diagonal. Then $\|H_n\|_2\le\pi$, since $H_n$ is the
+compression to $n$ Fourier modes of multiplication by $\mathrm i(\pi-t)$
+on $L^2[0,2\pi]$. Indeed the multiplier has mean zero and for
+$k\ne0$ integration by parts gives
+\[
+             \frac1{2\pi}\int_0^{2\pi}\mathrm i(\pi-t)e^{-\mathrm i kt}
+             \,dt=\frac1k,\qquad \mathrm i=\sqrt{-1}.
+\]
+The same bound applies to real vectors. Its regular norm satisfies
+\[
+ \|H_n\|_{\reg}\ge
+ \frac1n\sum_{i\ne j}\frac1{|i-j|}
+ =2\sum_{k=1}^{n-1}\frac1k-\frac{2(n-1)}n
+ \longrightarrow\infty .
+\]
+If $X$ is nonsuperreflexive, Theorem~\ref{threshold} gives
+$\|H_n/\|H_n\|_{\reg}\|_X=1$ for every $n$. These regular
+contractions have scalar norms tending to zero. Thus
+$\Delta_X(\eps)=1$ for every $\eps>0$ in its domain.
+\end{proof}
+
+\section{From one strict bound to all scales}\label{scales}
+
+For scalar matrices $T$, let $T^*$ denote the conjugate transpose.
+We write $T$ and $T^*$ also for their amplifications on vectors with
+entries in $X$. In particular $T^*$ here acts on $X$-valued vectors,
+without any identification of $X$ with its dual.
+
+\begin{lemma}\label{stability}
+Assume $X$ is uniformly convex. Along any sequence of finite matrices
+$T$ and vectors $x$ of compatible sizes such that
+\[
+        \|T\|_{\reg}\le1,\qquad \|x\|_{\ell_2(X)}=1,\qquad
+        \|Tx\|_{\ell_2(X)}\longrightarrow1,
+\]
+one has $\|T^*Tx-x\|_{\ell_2(X)}\to0$.
+\end{lemma}
+
+\begin{proof}
+Let $A=(a_{ij})=|T|$, $y=Tx$, and put
+\[
+ u_j=\|x_j\|,\qquad w_i=\|y_i\|,\qquad v=Au,\qquad b=A^\top v .
+\]
+Since $0\le w\le v$ and $\|w\|_2\to1$ while $\|v\|_2\le1$, we have
+$\|v-w\|_2^2\le\|v\|_2^2-\|w\|_2^2\to0$. Moreover $\|b\|_2\le1$
+and $\langle b,u\rangle=\|v\|_2^2\to1$, so $\|b-u\|_2\to0$.
+
+Write $x_j=u_j\xi_j$, $y_i=w_i\zeta_i$, $t_{ij}=a_{ij}\lambda_{ij}$
+with unit vectors $\xi_j,\zeta_i$ and unit scalars $\lambda_{ij}$,
+chosen arbitrarily at zeros. Choose norm-one functionals $\varphi_i$
+with $\varphi_i(\zeta_i)=1$. Set $e_{ij}=\|\lambda_{ij}\xi_j-\zeta_i\|$.
+The total loss in the supporting functionals is
+\begin{equation}\label{loss}
+ \sum_{i,j}v_i a_{ij}u_j(1-\Rea\varphi_i(\lambda_{ij}\xi_j))
+     = \|v\|_2^2-\langle v,w\rangle\longrightarrow0 .
+\end{equation}
+For every fixed $\tau\in(0,2)$, uniform convexity bounds the
+parenthesis below by $2\delta_X(\tau)>0$ whenever $e_{ij}\ge\tau$,
+because
+\[
+ \frac{1+\Rea\varphi_i(\lambda_{ij}\xi_j)}2
+   \le\left\|\frac{\lambda_{ij}\xi_j+\zeta_i}2\right\|
+   \le 1-\delta_X(\tau),
+\]
+where $\delta_X$ is the modulus of uniform convexity. The weights sum to $\|v\|_2^2\le1$.
+Hence the contribution of $e_{ij}<\tau$ to the weighted sum of
+squares is at most $\tau^2$, and that of $e_{ij}\ge\tau$ tends to
+zero by \eqref{loss}, since $e_{ij}\le2$. Thus
+\[
+                 \sum_{i,j}v_i a_{ij}u_j e_{ij}^2\to0.
+\]
+Replacing $u_j$ by $b_j$ costs at most
+$4\sum_j b_j|b_j-u_j|\to0$. This replacement gives precisely the
+weights needed for Cauchy--Schwarz in the reverse direction. For
+$z=(v_i\zeta_i)_i$ we have
+\[
+ \|(T^*z)_j-b_j\xi_j\|^2
+     \le\Big(\sum_i a_{ij}v_i e_{ij}\Big)^2
+     \le b_j\sum_i a_{ij}v_i e_{ij}^2 .
+\]
+The sum over $j$ tends to zero. Since $\|z-y\|_{\ell_2(X)}\to0$,
+$\|T^*\|_X\le\|T^*\|_{\reg}\le1$ and $\|b-u\|_2\to0$, this gives
+the assertion.
+\end{proof}
+
+\begin{proposition}\label{propagate}
+A uniformly convex curved space is fully curved.
+\end{proposition}
+
+\begin{proof}
+Suppose $\Delta_X(\eps)=1$ for some $0<\eps<1$. Choose a sequence as
+in Lemma~\ref{stability} with $\|T\|_2\le\eps$. Set $B=T^*T$. Then
+$\|B\|_{\reg}\le1$ by the entrywise inequality $|B|\le |T|^\top|T|$.
+For each fixed positive integer $k$ we have
+\[
+ \|B^k x-x\|_{\ell_2(X)}
+     \le k\|Bx-x\|_{\ell_2(X)}\longrightarrow0.
+\]
+But $\|B^k\|_{\reg}\le1$ and $\|B^k\|_2\le\eps^{2k}$. Hence
+$\Delta_X(\eps^{2k})=1$ for all $k$, which contradicts curvature
+by monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{renorm}]
+By Proposition~\ref{super} and Enflo's theorem \cite{Enflo}, $X$
+admits an equivalent uniformly convex norm $q$. For complex $X$
+one may pass from a real such norm $q_0$ to
+$q(x)=\sup_{|\lambda|=1}q_0(\lambda x)$. Indeed, the rotated norms
+are uniformly equivalent to $q$ and have the same modulus of uniform
+convexity. Two points in the $q$-unit ball separated in $q$ are
+therefore separated uniformly in every rotated norm, giving a common
+strict midpoint bound.
+
+For $t>0$ set
+\[
+                   p(x)=(\|x\|^2+t q(x)^2)^{1/2}.
+\]
+This norm is uniformly convex. To see this, consider sequences of
+$p$-unit vectors $x,y$ with $p((x+y)/2)\to1$. The Euclidean unit
+vectors $(\|x\|,\sqrt t\,q(x))$ and $(\|y\|,\sqrt t\,q(y))$ have
+midpoints whose norms tend to one, by the two triangle inequalities.
+Hence the two vectors approach each other. Also
+$q((x+y)/2)-(q(x)+q(y))/2\to0$, since the nonnegative losses
+in the two squared coordinates tend to zero. As $q(x),q(y)$ are
+bounded below away from zero, we get
+$q((x/q(x)+y/q(y))/2)\to1$. Uniform convexity of $q$ now gives
+$p(x-y)\to0$.
+
+Choose $\eps_0$ with $\Delta_X(\eps_0)<1$ and $0<\eta'\le\eta$
+so small that $(1+\eta')\Delta_X(\eps_0)<1$. For sufficiently small
+$t>0$ we have $\|\cdot\|\le p\le(1+\eta')\|\cdot\|$, whence
+$\Delta_{(X,p)}(\eps_0)\le(1+\eta')\Delta_X(\eps_0)<1$.
+Proposition~\ref{propagate} finishes the proof.
+\end{proof}
+
+\section*{Provenance}
+Wentao Li initiated this investigation. ChatGPT (OpenAI) developed
+the argument and drafted the manuscript. The proof is not formalized.
+
+\begin{thebibliography}{P75}
+
+\bibitem[E]{Enflo}
+P.~Enflo. Banach spaces which can be given an equivalent uniformly
+convex norm. \emph{Israel J. Math.} \textbf{13} (1972), 281--288.
+\href{https://doi.org/10.1007/BF02762802}{doi:10.1007/BF02762802}.
+
+\bibitem[H]{Hamad}
+S.~Hamad. Coarse embeddings of graphs of large girth into a superreflexive
+Banach space. Preprint, 15 December 2026.
+\href{https://hexagonmath.org/2612.02179v2}{Hexagon 2612.02179v2}.
+
+\bibitem[J]{James}
+R.~C.~James. Some self-dual properties of normed linear spaces.
+In \emph{Symposium on Infinite Dimensional Topology},
+Ann. of Math. Stud. \textbf{69}, Princeton University Press, 1972.
+\href{https://doi.org/10.1515/9781400881406-016}{doi:10.1515/9781400881406-016}.
+
+\bibitem[P75]{P75}
+G.~Pisier. Martingales with values in uniformly convex spaces.
+\emph{Israel J. Math.} \textbf{20} (1975), 326--350.
+\href{https://doi.org/10.1007/BF02760337}{doi:10.1007/BF02760337}.
+
+\bibitem[P10]{Pisier}
+G.~Pisier. Complex interpolation between Hilbert, Banach and
+operator spaces. \emph{Mem. Amer. Math. Soc.} \textbf{208} (2010), no.~978.
+\href{https://doi.org/10.1090/S0065-9266-10-00601-0}{doi:10.1090/S0065-9266-10-00601-0}.
+Numbering follows \href{https://arxiv.org/pdf/0802.0476v5}{arXiv:0802.0476v5}.
+
+\bibitem[SS]{SS}
+J.~J.~Sch\"affer and K.~Sundaresan. Reflexivity and the girth of spheres.
+\emph{Math. Ann.} \textbf{184} (1970), 163--168.
+\href{https://doi.org/10.1007/BF01351559}{doi:10.1007/BF01351559}.
+
+\bibitem[W]{Wenzel}
+J.~Wenzel. Superreflexivity and $J$-convexity of Banach spaces.
+Preprint, 1997.
+\href{https://arxiv.org/pdf/math/9710204}{arXiv:math/9710204}.
+\end{thebibliography}
+\end{document}
