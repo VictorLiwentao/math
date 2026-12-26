@@ -1,0 +1,494 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A binary random field with independent half-spaces and full tail}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{cor}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Rad}{\mathcal R}
+\newcommand{\dd}{\mathrm d}
+\title[Independent half-spaces and full tail]{A binary random field with independent\\ half-spaces and full tail}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+On every integer lattice of dimension at least two we construct a
+stationary field of fair bits in which the two sides of any omitted
+coordinate hyperplane are independent, yet the complement of any
+finite set determines the missing bits almost surely. This answers
+a question of Robert Burton. The field can have full support, entropy per site
+arbitrarily close to one bit and independence of any prescribed
+finite order. We impose sparse parity equations on large squares.
+A local test ensures that every combination of equations meeting
+an omitted line cancels on integrating out that line. The equations
+are detected from the same binary field that they constrain.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Let $X=(X_z)_{z\in\Z^d}$, write $\F(S)=\sigma(X_z:z\in S)$, and let
+\[
+ \T=\bigcap_{m\ge1}\F(\Z^d\setminus[-m,m]^d)
+\]
+be the tail $\sigma$-field. In 1994 Bradley \cite{B94} constructed
+a strictly stationary real-valued field for $d\ge2$ satisfying
+\begin{equation}\label{half}
+ \F(\{z:z_i\le j\})\ \perp\!\!\!\perp\
+ \F(\{z:z_i\ge j+2\})\qquad(1\le i\le d,\ j\in\Z)
+\end{equation}
+and $\T=\F(\Z^d)$ modulo null sets. Condition \eqref{half} is lattice
+half-space $1$-dependence, or $\rho(2)=0$ in \cite[Definition~1.3 and
+Remark~2.2]{B11}. Robert Burton asked whether one can use a finite
+alphabet or even two states \cite[Question~10, pp.~135--136]{B05}.
+
+\begin{main}\label{main}
+For each $d\ge2$, integer $m\ge1$ and $\epsilon>0$ there is a strictly
+stationary field $X$ of fair bits on $\Z^d$ with full tail modulo
+null sets. For each coordinate $i$, if $G,H\subset\Z$ satisfy
+$|g-h|\ge2$ for all $g\in G,h\in H$, then
+\[
+        \F(\{z:z_i\in G\})\ \perp\!\!\!\perp\ \F(\{z:z_i\in H\}).
+\]
+Any $m$ distinct bits are independent. The Shannon entropy of the bits
+in any finite integer box $B$ is at least $(1-\epsilon)|B|$ bits.
+\end{main}
+
+The coordinate condition allows the two collections of slabs to
+interlace. Independence for arbitrary sets at distance greater than
+one would be impossible, since it would make each bit independent
+of its own tail. The one-dimensional analogue of \eqref{half} is
+different as well. In dimension one a gap separates the two half-lines
+but contains only finitely many bits. For example, if \eqref{half}
+holds on $\Z$, the $\sigma$-fields to the left and right of a
+finite interval enlarged by one site on each side are jointly
+independent of that interval, by applying \eqref{half} twice.
+This precludes a nonconstant field with full tail. With the exact
+independence assumption relaxed to exponential $\rho$-mixing,
+Shmalo \cite{S} constructs a binary sequence with full double tail,
+addressing the distinct Question~3 in \cite{B05}.
+
+Bradley's construction in \cite{B94} uses a stationarization by
+independent translated copies \cite[Remark~2.2]{B11}. The finite
+alphabet restriction matters because recording a countable list of
+observations at each site can require infinitely many states.
+Our construction uses one bit at each site for both the parity
+equations and the information specifying where they apply.
+
+\subsection*{How parity equations allow both properties}
+Work on $\Z^2$. Starting from independent fair bits, we double the
+density for satisfying an active parity equation and set it to zero
+for violating one. A large square can test many bits with a single
+equation. Infinitely many such squares will give enough equations
+to recover any finite erasure, even when the equations themselves
+must be located from the unerased bits.
+
+Independence across a missing line requires a second property.
+In the product expansion of the density, any collection of equations
+touching that line must have a bit on it with nonzero net coefficient.
+Moreover, flipping the bit must preserve the decision to use each
+equation. We construct locally recognizable bits with this invariance.
+For the coefficient condition, choose the largest participating
+square and examine its slice on the line. The number of possible
+patterns contributed there by smaller squares is small enough that
+a random binary array avoids every cancellation with high probability.
+We turn this probabilistic estimate into an exact local test and
+only use squares passing the test.
+
+\section{Sites that can be flipped}\label{sec:sites}
+
+Throughout, distances between lattice sites are in the sup norm,
+and intervals used as index sets contain their integer points.
+Denote the law of independent fair bits $x=(x_z)$ by $\nu$.
+A pattern consists of a finite footprint, a distinguished site
+called the centre, and a prescribed bit at each other site. Occurrence
+does not depend on the bit at the centre.
+
+\begin{lemma}\label{patterns}
+Put $k=32$. On each of the four rotations by multiples of $90^\circ$
+of $[0,k]\times[-k,k]$ about the origin there is a pattern centred
+at zero with the following properties.
+\begin{enumerate}
+\item Two distinct translated patterns cannot both occur if the
+centre of either belongs to the footprint of the other.
+\item On each of the two length-$k$ rays along the long side
+from the centre there is at least one prescribed zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose all prescribed bits independently and fairly. Place the first
+centre at zero inside the other footprint. The intersection contains
+at least $k+1$ sites of the first long side through zero, since the
+parallel side length of the other rectangle is at least $k$.
+Deleting the two centres leaves at least $k-1$ equalities to check.
+
+For different orientations the two lists of compared bits are
+independent, with distinct entries within each. For the same
+orientation the shift is nonzero, and each equality joins two
+indices differing by that shift. These edges are distinct and
+form a forest, since each orbit of the shift is a copy of $\Z$.
+Thus in both cases the probability of compatibility is at most
+$2^{-(k-1)}$. The total probability of a defect in either condition
+is at most
+\[
+                16(2k+1)^2\,2^{-(k-1)}+8\cdot2^{-k}<1 .
+\]
+\end{proof}
+
+Fix these patterns. A site is \emph{free} if it is the centre of
+an occurrence. A flip there preserves the set of all occurrences. Indeed,
+the witnessing pattern remains, and no other pattern whose footprint
+contains that site can occur on either side of the flip. Also
+preserved are all squares of ones of side at least $2k+1$.
+Any such square containing the flipped site would contain one of
+the two rays in the second condition of Lemma~\ref{patterns}.
+Call an occurrence \emph{internal} to a square if its entire
+footprint is contained there.
+
+
+\section{Large squares and parity masks}
+
+Use the radii
+\[
+   \Rad=\{R_s=2^{s^2/2}: s\ge s_0,\ s\text{ even}\},
+       \qquad Q_R(z)=z+[-R,R]^2 ,
+\]
+where $s_0\ge2k+2$ is a sufficiently large even integer. Write $s=s(R)$.
+A \emph{mark} at $z$ of scale $R$ means that $z+[0,s-1]^2$
+consists of ones. It is a \emph{candidate} if there is no other
+mark of that scale within distance $R/16$ of $z$. This decision
+depends only on $Q_{R/8}(z)$, and is invariant under free flips.
+Distinct candidates at the same scale have separation greater than
+$R/16$.
+
+\begin{lemma}\label{density}
+At each position the candidate probability under $\nu$ is at least
+$\frac12R^{-2}$.
+\end{lemma}
+
+\begin{proof}
+A mark has probability $2^{-s^2}=R^{-2}$. Given this mark, a
+distinct overlapping mark needs at least $s$ further ones.
+A union bound for such marks and for disjoint ones gives a
+conditional probability at most
+\[
+             4s^2 2^{-s}+(R/8+1)^2R^{-2}<1/2
+\]
+of another mark within the prescribed distance.
+\end{proof}
+
+A \emph{mask} $A_R$ is a binary array on $Q_R(0)$, extended by
+zero elsewhere. Write $A_{R,z}(v)=A_R(v-z)$ for its translate.
+All mask sums and dot products are over $\mathbb F_2$.
+
+\subsection{A test on each slice}
+A slice $I$ of $Q_R(z)$ is its intersection with any horizontal
+or vertical lattice line meeting it. For this slice consider the
+following finite collections $\mathcal C$ of other squares, including
+the empty collection.
+\begin{enumerate}
+\item Each $Q_r(w)$ in $\mathcal C$ meets $I$ and has
+$r\in\Rad$, $r\le R$. Centres at the same scale $r$ have pairwise
+separation greater than $r/16$, including the original centre at
+scale $R$.
+\item For a horizontal slice, any other centre $w$ of scale $R$
+satisfies $w_1\ge z_1$. For a vertical slice require $w_2\ge z_2$.
+\end{enumerate}
+We count the sites $v\in I$ with an internal occurrence centred
+at $v$ and with
+\begin{equation}\label{witness}
+        A_{R,z}(v)+\sum_{Q_r(w)\in\mathcal C} A_{r,w}(v)=1 .
+\end{equation}
+Here internality always refers to $Q_R(z)$. Let $L_{R,z}(x)$ be
+the minimum count over all slices and all their allowed collections.
+In particular this is a function only of the bits in $Q_R(z)$,
+once the masks have been fixed. It is invariant under every free
+flip. The other squares need not be candidates. Testing against
+all their possible positions avoids inspecting any bits outside
+$Q_R(z)$.
+
+For later use put
+\[
+       D_R=\big([R/3,R/2]\times[-R/4,R/4]\big)\cap\Z^2.
+\]
+
+\begin{lemma}\label{masks}
+There exist masks and a number $\delta>0$ such that
+\begin{enumerate}
+\item For $\nu$-almost every $x$, for all sufficiently large
+$R\in\Rad$ and all $z\in D_R$, we have $L_{R,z}(x)\ge\delta R$.
+\item For every finite nonempty box $B\subset\Z^2$ and each
+$v\in B$, for all sufficiently large $R\in\Rad$ at least
+$c_B R^2$ centres $z\in D_R$ have $A_{R,z}|_B=\mathbf 1_{\{v\}}$,
+where $c_B>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose independent fair bits for all entries of all masks, independently
+of $x\sim\nu$. For a fixed slice and collection, the left side
+of \eqref{witness} along the slice consists of independent fair bits.
+To see this for a horizontal slice, condition on all mask entries
+except the corresponding row of $A_R$. Any other translate using
+that same row has strictly greater first coordinate of its centre,
+by condition 2 and distinctness. In the left-to-right order the
+map from that row to the sum is therefore affine triangular
+with diagonal one. It is invertible. The vertical case uses the
+bottom-to-top order.
+
+On each slice one can place at least $cR$ disjoint pattern footprints
+inside $Q_R(z)$ centred on the slice, with $c>0$ absolute.
+For a row, point the rectangles upwards or downwards into the
+larger available margin, spacing the centres by $2k+1$ and keeping
+them at least $k$ from either end. For a column use the other two
+orientations. This includes the boundary slices. Each such trial
+has the same positive probability $2^{-(k+1)(2k+1)}$ of giving
+both an occurrence and a one in \eqref{witness}. The trials are
+independent. The binomial lower-tail estimate therefore bounds
+the probability of fewer than $\delta R$ successes by $e^{-aR}$
+for some fixed $a,\delta>0$.
+
+For each scale $r\le R$, possible centres are in a rectangle of
+side lengths $2R+2r$ and $2r$. Partition it into at most
+$C R/r$ boxes of diameter at most $r/16$. Each box contributes
+at most one centre, with at most $C r^2$ choices including absence.
+Thus the logarithm of the number of collections on a slice is at most
+\[
+           C' R\sum_{r\in\Rad}\frac{\log r}{r}\le aR/2
+\]
+upon choosing $s_0$ large enough. There are $O(R^3)$ pairs of a
+centre in $D_R$ and a slice. The union bound and Borel--Cantelli
+give the first assertion almost surely in the joint experiment.
+
+For the second assertion, for all large $R$ choose at least
+$c'_B R^2$ centres in $D_R$ for which the sets $B-z$ are pairwise
+disjoint subsets of $Q_R(0)$, using a grid of mesh greater than
+the diameter of $B$. Each independent trial succeeds with probability
+$2^{-|B|}$. The lower-tail bound is summable in $R$, and there are
+only countably many pairs $(B,v)$. Fubini now gives a deterministic
+choice of masks satisfying both assertions.
+\end{proof}
+
+
+\section{The law and the cancellation identity}
+
+Fix the masks from Lemma~\ref{masks}. A square $Q=Q_R(z)$ is
+\emph{active} when $z$ is a candidate of scale $R$ and
+$L_{R,z}(x)\ge1$. Write $a_Q(x)$ for this indicator, and write
+$\chi_Q(x)=(-1)^{\langle A_{R,z},x\rangle}$. Both depend only on
+the bits of $Q$. On a finite rectangle $B$ use the density
+\begin{equation}\label{law}
+    f_B(x)=\prod_{Q\subseteq B}\big(1+a_Q(x)\chi_Q(x)\big)
+\end{equation}
+relative to independent fair bits, the product ranging over all
+our scales and centres whose entire square lies in $B$.
+
+\begin{lemma}\label{cancel}
+Let $J$ be a row or column of $B$. Averaging $f_B$ over the bits
+on $J$ leaves exactly the product in \eqref{law} over the squares
+disjoint from $J$.
+\end{lemma}
+
+\begin{proof}
+Expand the product. Fix a term $\prod_{Q\in\mathcal S}(a_Q\chi_Q)$
+involving a square that meets $J$. It suffices to pair off the
+configurations where all selected squares are active, keeping the
+bits outside $J$ fixed.
+
+Among selected squares meeting $J$ take one with largest radius,
+breaking ties by leftmost centre for a row, bottommost centre for
+a column, and finally by the other coordinate. Call it $Q_R(z)$.
+The remaining selected squares meeting its slice $I=Q_R(z)\cap J$
+form an allowed collection. By activity there is a site on $I$
+witnessing \eqref{witness} with an internal occurrence.
+Choose the first such site in the line order and flip it. All
+occurrences and marks are preserved by Lemma~\ref{patterns},
+so the set of witnesses and all activation decisions are unchanged.
+In particular this map is an involution. It reverses the sign of
+the term by \eqref{witness}, since all other selected squares
+miss the site. Its contributions thus sum to zero.
+\end{proof}
+
+In particular, after removing a boundary line, the remaining
+product is exactly \eqref{law} for the smaller rectangle.
+Averaging out boundary lines proves consistency of the densities,
+and averaging out all rows proves normalization. Since the factors
+are nonnegative, we obtain a probability law $\mu$ on the plane.
+It is translation invariant because the same translated masks and
+tests are used everywhere. By \eqref{law}, almost surely every
+active square satisfies the equation
+\begin{equation}\label{eq}
+              \langle A_{R,z},x\rangle=0 .
+\end{equation}
+Indeed each violation has probability zero in the marginal on its
+own square, and there are only countably many squares.
+
+To see the coordinate independence, keep only the columns whose
+indices belong to $G\cup H$ in a rectangle. Repeated cancellation
+leaves just the factors on squares whose columns were all kept.
+Since each square uses an interval of columns and $G,H$ have a gap
+of at least one unused index between them, the remaining density
+factors into the two marginal densities. The proof for rows is
+identical, and cylinder events suffice for infinite sets.
+
+\begin{lemma}\label{unchanged}
+The joint law of all occurrences of the four patterns and all marks
+is the same under $\mu$ and $\nu$.
+\end{lemma}
+
+\begin{proof}
+For a bounded function of finitely many such indicators, choose a
+rectangle containing their footprints. In the integral against
+\eqref{law}, each nonconstant expansion term cancels by the flip in
+Lemma~\ref{cancel}, choosing any row meeting a selected square.
+The extra function is unchanged. Thus the expectation equals its
+value under $\nu$.
+\end{proof}
+
+In particular the two laws agree on the joint distribution of
+all candidate decisions and counts $L_{R,z}$. This allows us to
+use the estimates proved under independence for the final law.
+
+\section{Recovering an arbitrary erasure}
+
+Fix a finite box $B$ and a site $v\in B$. By Lemma~\ref{masks},
+for all large $R\in\Rad$ the deterministic set
+\[
+         D_R(v)=\{z\in D_R:A_{R,z}|_B=\mathbf 1_{\{v\}}\}
+\]
+has at least $c_B R^2$ centres. Under $\nu$, the expected number
+of candidates in $D_R(v)$ is at least $c_B/2$ by
+Lemma~\ref{density}. This count is bounded by an absolute constant
+by separation, so the probability of finding at least one is
+bounded below by a positive constant depending on $B$.
+
+Finding such a candidate only uses bits at sites $u$ in the band
+\[
+             5R/24\ \le u_1\le\ 5R/8.
+\]
+These bands are disjoint at our successive
+scales. By independence and Borel--Cantelli the event occurs
+infinitely often under $\nu$, hence also under $\mu$ by
+Lemma~\ref{unchanged}. By the same lemma, almost surely the lower
+bound $L_{R,z}\ge\delta R$ holds eventually for every $z\in D_R$.
+
+For all sufficiently large successful scales the candidate decision
+is unchanged under every filling of $B$, since its band misses $B$.
+Each slice and each allowed collection has at least $\delta R$
+witnesses for the original configuration. Only witnesses whose
+internal footprint intersects $B$ can be lost. Their centres lie
+in the fixed $k$-neighbourhood of $B$, of cardinality independent
+of $R$. Thus the square remains active under \emph{every} filling
+of $B$.
+
+This gives an explicit measurable rule. From the bits outside $B$,
+search in increasing scale and then lexicographically for $z\in D_R(v)$
+such that $B\subseteq Q_R(z)$ and the square is active under every
+filling of $B$. Each test is finite. Almost surely the search ends,
+and \eqref{eq} gives
+\[
+                 x_v=\sum_{u\in Q_R(z)\setminus B} A_{R,z}(u)x_u
+                    \pmod 2 .
+\]
+Assign value zero on failure of the search. Taking the limsup of the
+recovered bit over increasing boxes centred at the origin gives a
+tail-measurable version equal to $x_v$ almost surely. This proves
+the full-tail assertion.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Choose the initial scale large enough that every square has more
+than $m$ rows. Any set of at most $m$ sites leaves at least one
+row of each square unobserved. Integrating out the unobserved
+rows in a containing rectangle leaves density one. Thus the bits
+are fair and $m$-wise independent.
+
+At scale $R$, squares of radius $R/32$ around the active centres
+are pairwise disjoint and contained in $B$ if the active squares
+are contained in $B$. Therefore at most $256|B|/R^2$ such squares
+contribute in \eqref{law}. Taking $s_0$ large enough to ensure
+$256\sum_{R\in\Rad}R^{-2}<\epsilon$ gives $f_B\le2^{\epsilon|B|}$.
+Every atom has probability at most $2^{-(1-\epsilon)|B|}$,
+proving the entropy bound.
+
+For $d>2$ take independent copies of the planar field indexed by
+$\Z^{d-2}$. In the first two coordinates independence follows by
+products, and in each remaining coordinate the two sets involve
+disjoint copies. Recover any erased box separately in each affected
+plane. Stationarity, finite-order independence and the entropy bound
+pass directly to this product.
+\end{proof}
+
+
+\begin{cor}\label{support}
+The field in Theorem~\ref{main} can also be chosen to have full
+support. In particular no observation of finitely many other sites
+determines a bit, even though every finite erasure is recoverable
+from the remaining field.
+\end{cor}
+
+\begin{proof}
+In \eqref{law} replace each $a_Q$ by $(1-R^{-4})a_Q$, with $R$
+the radius of $Q$. All factors are now strictly positive. The two
+cancellation arguments, the independence properties and the upper
+bound on the density are unchanged.
+
+A given square of radius $R$ has probability at most $R^{-4}$
+of being active and violating \eqref{eq}. Indeed, in its marginal
+the corresponding factor equals $R^{-4}$ on that event. The
+product with this factor omitted integrates to one by the same
+cancellation proof. Since $\sum_{R\in\Rad}|D_R|R^{-4}<\infty$,
+almost surely only finitely many active equations centred in
+the respective $D_R$ fail.
+
+For each erased box and target, conduct the same search, retaining
+all successful squares in order. As before there are infinitely
+many, and their predicted bits are eventually correct almost surely.
+Take the limsup of the predictions and then pass to the tail as
+above. Independent planar copies again suffice for $d>2$.
+\end{proof}
+
+\section*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the construction and prepared the manuscript.
+
+\begin{thebibliography}{B94}
+\raggedright
+\bibitem[B94]{B94}
+R. C. Bradley. On regularity conditions for random fields.
+\emph{Proc. Amer. Math. Soc.} \textbf{121} (1994), 593--598.
+\href{https://doi.org/10.1090/S0002-9939-1994-1219721-3}{doi:10.1090/S0002-9939-1994-1219721-3}.
+
+\bibitem[B05]{B05}
+R. C. Bradley.
+Basic properties of strong mixing conditions. A survey and some open questions.
+\emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{doi:10.1214/154957805100000104}.
+\href{https://arxiv.org/pdf/math/0511078\#page=30}{arXiv:math/0511078}, Question~10.
+
+\bibitem[B11]{B11}
+R. C. Bradley.
+On possible mixing rates for some strong mixing conditions for
+$N$-tuplewise independent random fields.
+\href{https://arxiv.org/pdf/1107.3854v1}{arXiv:1107.3854v1} (2011),
+Definition~1.3 and Remark~2.2.
+
+\bibitem[S]{S}
+Y. Shmalo. A binary stationary process that is rho-mixing and bilaterally
+deterministic. Preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.24987587}{doi:10.5281/zenodo.24987587}.
+\end{thebibliography}
+\end{document}

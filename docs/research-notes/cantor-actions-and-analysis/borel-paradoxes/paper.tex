@@ -1,0 +1,517 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.16in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Realizing countable monoids by Borel equidecompositions},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\G}{\mathcal G}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Port}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\dom}{\operatorname{dom}}
+\title[Borel equidecompositions]{Realizing countable monoids by Borel equidecompositions}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+For every $m\ge2$ there is a free continuous action of the free group on
+two generators on a Cantor space with a nonempty clopen set $A$ for which
+$m+1$ copies are equidecomposable with $m$ copies by clopen pieces,
+yet $k+1$ copies cannot be injected into $k$ copies by Borel pieces for
+any $1\le k<m$. This answers Question~7.7 of Bernshteyn, Bowen and
+Weilacher. More generally every countable commutative monoid with
+antisymmetric algebraic order embeds, with its order, in such a Borel
+type semigroup. All image elements have clopen representatives.
+We turn an arbitrary Borel comparison into a finite sequence of
+applications of the defining relations. The proof uses games on
+trees, with edge counts truncated by distance to the destination
+of each path.
+\end{abstract}
+\maketitle
+
+\section{Which comparisons can Borel pieces witness?}
+
+Let a countable group $\Gamma$ act by Borel automorphisms of a
+standard Borel space $X$ with Borel sets $\B$. Its type semigroup
+$S(X,\Gamma,\B)$ is the commutative monoid on symbols $[A]$
+for $A\in\B$, with relations
+\[
+ [\varnothing]=0,\qquad [gA]=[A],\qquad
+ [A\sqcup B]=[A]+[B]\quad(A\cap B=\varnothing).
+\]
+In any commutative monoid the algebraic preorder is given by
+$a\le b$ if $a+c=b$ for some $c$.
+Thus $u\le v$ for finite sums of types means there is an injection
+from the labelled copies in $u$ into those in $v$, given on each
+member of a \emph{finite} Borel partition by
+$(x,i)\mapsto (gx,j)$ for fixed $i,g,j$.
+Indeed equivalence by finite piecewise bijections is a congruence,
+by refining partitions under composition. It contains the defining
+relations and conversely each such bijection gives an equality by those
+relations. Taking complements of ranges gives the order description.
+See \cite[Definition~1.32 and \S6]{BBW}.
+
+A monoid has \emph{plain paradoxes} if $n a\le m a$ for $n>m\ge1$
+always implies $2a\le a$ \cite{KMP}. Bernshteyn, Bowen and Weilacher
+\cite[Question~7.7]{BBW} ask if Borel type semigroups always have
+plain paradoxes.
+
+\begin{main}\label{threshold}
+For every $m\ge2$ there is a free continuous action of $\F_2$ on a
+Cantor space $X$ and a nonempty clopen set $A$ such that
+\[
+       (m+1)[A]=m[A],\qquad
+       (k+1)[A]\not\le k[A]\quad(1\le k<m)
+\]
+in $S(X,\F_2,\B)$. The equality uses clopen pieces.
+\end{main}
+
+Thus even $3[A]=2[A]$ need not imply $2[A]\le[A]$. There is
+no invariant finitely additive measure with values in $[0,\infty]$
+taking value one on this $A$, since it would give $3=2$.
+
+\begin{main}\label{main}
+Let $M$ be a countable commutative monoid with antisymmetric algebraic
+preorder. There exist a free continuous action of $\F_2$ on a Cantor
+space $X$ and a monoid embedding
+\[
+             \iota:M\longrightarrow S(X,\F_2,\B)
+\]
+such that $\iota(a)\le\iota(b)$ if and only if $a\le b$.
+Every element of $M$ has a clopen representative, and every true
+comparison between finite sums of the chosen representatives can be
+witnessed by clopen pieces.
+\end{main}
+
+\begin{proof}[Proof of Theorem~\ref{threshold} from Theorem~\ref{main}]
+Take $M=\{0,\ldots,m\}$ with $a\oplus b=\min(a+b,m)$.
+Its algebraic order is the usual order. Use the representative of $1$.
+\end{proof}
+
+Antisymmetry is necessary. Given piecewise injections $f:U\to V$,
+$g:V\to U$, take $D=\bigcup_{j\ge0}(gf)^j(U\setminus gV)$.
+This is Borel. Using $f$ on $D$ and $g^{-1}$ on its complement gives
+a bijection still using only finitely many group elements and pieces.
+
+Ara and Exel \cite[Theorem~7.5 and \S7]{AE} obtained an order embedding
+for finitely generated conical monoids using compact-open pieces
+(see also \cite[Theorem~4.22]{Ara}). Wehrung \cite[Theorem~4.8.9]{W}
+realized countable conical refinement monoids in the compact-open
+setting, as explained in \cite[Theorem~4.26]{Ara}.
+The inclusion of the clopen algebra
+into the Borel sets need not preserve distinctions between types. Theorem~\ref{main}
+rules this out on the specified image. The failure of almost
+unperforation in \cite[Proposition~6.22]{BBW} compares different
+elements. Theorem~\ref{threshold} compares multiples of the same one.
+
+\subsection*{Proof strategy}
+We realize each relation $L_s=R_s$ by matching its left and right
+occurrences along edges of a Borel forest. Any extra Borel injection
+would route tokens along paths of bounded length. At a vertex we count
+the signed crossings of each edge by paths \emph{ending} within
+radius $r$. The counts for opposite ends at successive radii have
+nonpositive sum. A determinacy argument gives the same inequality
+for bounds depending only on the occurrences in the presentation.
+These bounds yield a sequence of integer intervals, one per relation.
+Consecutive intervals intersect. Moving an integer between them
+corresponds to applying the relation, and the vertex balance inequality
+ensures that all the necessary summands are available before each move.
+This last condition is essential because cancellation is unavailable.
+
+\section{The presentation and its forest}\label{setup}
+
+We may suppose $M\ne\{0\}$, since the trivial monoid embeds in any
+example. Take one generator for each nonzero element of $M$ and
+all true relations between finite nonempty sums. No nonempty sum of
+generators is zero, since $a+b=0$ implies $a\le0\le a$.
+To bound degrees, replace each generator $a$ by copies $(a,i)$,
+$i\in\N=\{0,1,\ldots\}$, impose $(a,i)=(a,i+1)$, and assign a
+different copy to every occurrence of $a$ among the original relations.
+This presents the same monoid. Indeed any equality can be witnessed
+by moving copies along the indicated chains and then using the
+corresponding original relation.
+
+Call the resulting generators \emph{types} and write $I$ for their set.
+The relations are
+\[
+                  L_s=R_s,\qquad L_s,R_s\in\N^{(I)},\quad s\in S,
+\]
+where $S$ is countable and the vectors have finite support.
+Write $\val(u)$ for the element represented by $u\in\N^{(I)}$.
+Thus any inequality $\val(u)\le\val(v)$ is an equality of the form
+$\val(u+w)=\val(v)$ for some $w\in\N^{(I)}$.
+Each occurrence is called a \emph{port} at its type. Every type has
+at most three ports. Two ports are opposite if they are on opposite
+sides of the same relation. Every port has at least one opposite.
+
+\subsection{An auxiliary graph}
+Let $L$ be the free group on letters $b_{pqt}$ for each left port $p$,
+opposite right port $q$ and $t\in\N$. On the free part $Z$ of the
+fair Bernoulli shift $\{0,1\}^L$ use product measure $\mu$.
+This part is conull since every nonidentity element has infinite order.
+On $I\times Z$ put edges
+\[
+       (a,x)\ \xrightarrow{\ p,\,q\ }\ (b,b_{pqt}x),
+       \qquad p\text{ at }a,\quad q\text{ at }b.
+\]
+The underlying graph is a forest. Two consecutive inverse letters
+would traverse the same edge in reverse, and a nontrivial reduced
+word cannot fix $x$.
+
+If $D\subseteq Z$ is measurable in the completion and has positive
+measure, then for any opposite ports $p,q$, almost every root of
+type $b$ at $q$ has a neighbor of type $a$ at $p$ with label in $D$.
+Here either port can be the left one. Indeed the possible labels of
+the neighbor of $(b,y)$ are $b_t y$ for a sequence of distinct
+generators or inverses. For every measurable $E$ one has
+$\mu(E\cap b_t^{-1}D)\to\mu(E)\mu(D)$, first for finite cylinders
+by eventual disjointness of the coordinate sets, then by approximation.
+Take $E$ to be the set of $y$ with no such neighbor.
+
+\subsection{One selected edge per port}
+Let $V$ consist of pairs $(v,T)$ where $v\in I\times Z$ and $T$ is
+a connected subtree containing $v$ with exactly one edge at each
+port of each of its vertices. Such trees exist by extending one sphere
+at a time. This is a standard Borel space. One can code $T$ at
+$v=(a,x)$ by the subset of $I\times L$ listing its vertices $(b,gx)$
+as $(b,g)$. Inclusion of the root, connectivity by finite paths and
+the port counts are countable Borel tests. Moving the root to a vertex
+$(b,hx)$ replaces each code entry $(c,g)$ by $(c,gh^{-1})$.
+
+Join adjacent rerootings to obtain a Borel forest $\G$ of maximum
+degree three on $V$. Each component is a tree $T$ with all its roots.
+Let $V_a$ be the part of type $a$. For a vector $u\in\N^{(I)}$
+write $V(u)$ for the disjoint union of $u_a$ labelled copies of
+$V_a$ over all $a$. Each relation has an immediate bijection
+$V(L_s)\to V(R_s)$. Identify the copies with the ports and move
+each point from a left port to the right port at the other end of
+its selected edge. For each opposite pair $p,q$ in left-to-right
+order the move is a partial Borel bijection $s_{pq}$ of $V$.
+
+\begin{theorem}\label{obstruction}
+If there is a Borel injection $V(u)\to V(v)$ of bounded
+$\G$-displacement, ignoring the labels, then $\val(u)\le\val(v)$.
+\end{theorem}
+
+The converse follows by composing finitely many of the relation
+bijections and restricting to the required copies. We prove the
+theorem in the next two sections.
+
+\section{Bounds on edge crossings}\label{counts}
+
+Fix such an injection with displacement at most $D\in\N$.
+In each component regard every input as a token and draw its unique
+simple path to its destination. Stationary tokens are allowed.
+At a vertex $x$ of type $a$ there are $u_a$ starts and at most
+$v_a$ arrivals. For neighbors $x,y$ and $0\le r\le D$ define
+$H_r(x,y)$ by keeping just the paths whose \emph{destinations} lie in
+the closed ball $B_r(x)$. Count $+1$ for each crossing from $x$ to
+$y$ and $-1$ for each crossing from $y$ to $x$.
+These are uniformly bounded Borel integer functions. Indeed one can
+inspect all starts in $B_{D+r}(x)$ by following ports. The injection
+itself can depend on the entire rooted tree.
+
+\begin{lemma}\label{edge}
+For every vertex $x$ of type $a$ and every neighbor $y$,
+\begin{align}
+ H_0(x,y)&\le0,\label{zero}\\
+ \sum_{y\sim x}H_r(x,y)&\ge -v_a+\mathbf1_{\{r=D\}}u_a,\label{balance}\\
+ H_r(x,y)+H_t(y,x)&\le0\qquad (|r-t|\le1).\label{flip}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Paths ending at $x$ cannot leave it, giving \eqref{zero}.
+In the sum at $x$ the filter on destinations is identical on all
+incident edges. Each transit cancels. The sum equals the number of
+retained starts at $x$ less the number of arrivals there.
+At radius $D$ every start is retained, giving \eqref{balance}.
+
+For \eqref{flip}, a path crossing from $x$ to $y$ ends at a vertex
+$z$ on the $y$ side, so $\dist(x,z)=1+\dist(y,z)$. Any positive
+contribution at $(x,r)$ therefore appears negatively at $(y,t)$,
+since $t\ge r-1$. The reverse follows from $r\ge t-1$.
+\end{proof}
+
+Only finitely many types can lie on any path. Indeed the graph on $I$
+joining types with opposite ports is locally finite, since each
+relation is finite and each type has at most three ports.
+Take the $D$-neighborhood of the finite support of $u$ in this graph.
+All counts at ports outside those types vanish.
+
+\begin{lemma}\label{game}
+There are integers $c_{p,r}$, zero outside finitely many ports,
+such that
+\begin{align}
+ c_{p,0}&\le0,\label{c0}\\
+ \sum_{p\text{ at }a}c_{p,r}&\ge -v_a+\mathbf1_{\{r=D\}}u_a,
+                                      \label{cbalance}\\
+ c_{p,r}+c_{q,t}&\le0\quad
+      (p,q\text{ opposite},\ |r-t|\le1).\label{cflip}
+\end{align}
+\end{lemma}
+
+The point is that \eqref{cflip} must hold for \emph{every}
+possible pair of opposite ports, even though only one pairing per
+port occurs in a given tree.
+
+\begin{proof}
+Use the determinacy method of Marks \cite{Marks} in the rooted
+tree form of \cite[\S4.3]{Brandt}. At a root $x=(a,\xi)$ in
+the auxiliary graph fix a port $p$ of type $a$. Alice controls
+the branch through $p$ and Bob controls all other branches.
+At round $s=1,2,\ldots$, Alice first adds the vertices in her
+branch at distance $s$ from $x$. Bob then does the same in his
+branches. At round one each fills just the prescribed ports of the
+root. Thereafter all unused ports in the preceding sphere must
+be filled. Empty moves are allowed when there is nothing to add.
+The auxiliary graph is a forest, so the choices cannot collide.
+Every play gives a legal tree $T$.
+
+Abbreviate rooted pairs by their root vertices, and let $y$ be the
+neighbor at $p$. For an integer $h$, Alice wins if $H_r(x,y)\le h$.
+Write $d_{p,r}(\xi)$ for the least $h$ she can force. This exists
+by boundedness. Bob can force $H_r(x,y)\ge d_{p,r}(\xi)$ by
+determinacy at the preceding integer.
+
+The moves are finite tuples of integers and the payoff is Borel
+jointly in the label and the play. Thus the games are determined
+\cite{Martin}, and each $d_{p,r}$ is measurable in the completion of
+$\mu$. For the latter statement we use the Fenstad--Normann theorem
+on provably $\Delta^1_2$ sets \cite{FN}, as in \cite[\S4.3]{Brandt}.
+Indeed existence of a winning strategy is $\Sigma^1_2$ with the Borel
+payoff code as parameter, and Borel determinacy gives the same
+description of its complement by interchanging players, provably
+in ZFC. No measurable choice of strategies is needed.
+
+Put $c_{p,r}=\operatorname{ess\,sup}_\xi d_{p,r}(\xi)$.
+These integers have finite port support by the observation before
+the lemma. Equation~\eqref{zero} gives \eqref{c0}.
+
+\smallskip\noindent\emph{Combining strategies at a root.}
+At fixed $a,r$ choose $\xi$ where all the $d_{p,r}$ at $a$ are
+at most their essential suprema. Play the corresponding Alice
+strategies together. At each round each strategy sees all other
+branches through the preceding round, precisely the information
+it needs. This gives a single tree on which each $H_r$ is at most
+the corresponding $c_{p,r}$. Now \eqref{balance} gives \eqref{cbalance}.
+
+\smallskip\noindent\emph{Moving a strategy across an edge.}
+Fix opposite ports $p,q$ at types $a,b$ and $|r-t|\le1$.
+The set of $\xi$ with $d_{p,r}(\xi)=c_{p,r}$ has positive measure,
+since the values lie in a bounded set of integers.
+By the mixing observation, for almost every $y=(b,\eta)$, Alice
+at $q$ can choose an edge to some $x=(a,\xi)$ in this set, using
+port $p$ there. She then simulates Bob's strategy at $x$ forcing
+$H_r(x,y)\ge c_{p,r}$, with the edge to $y$ as the first Alice
+move in that game.
+
+Specifically, on round $s+1$ at $y$ she plays Bob's round $s$ at
+$x$. Alice's moves at $x$ up to round $s$ consist of $y$ and the
+other branches of $y$ through distance $s-1$ from $y$. They are
+already available. The two plays yield the same unrooted tree.
+Thus \eqref{flip} gives $H_t(y,x)\le -c_{p,r}$.
+This bounds $d_{q,t}(\eta)$ from above almost everywhere and proves
+\eqref{cflip}.
+\end{proof}
+
+\section{Recovering a finite sequence of relations}\label{rewrite}
+
+\begin{proof}[Proof of Theorem~\ref{obstruction}]
+For each relation form the interval of integers
+\[
+     J_{s,r}=
+     \left[\,\max_{p\text{ in }L_s}c_{p,r},\
+                   -\max_{q\text{ in }R_s}c_{q,r}\,\right]\cap\Z .
+\]
+By \eqref{cflip} each interval is nonempty and consecutive ones
+intersect. Indeed each of the two lower endpoints is at most each
+of the two upper endpoints. By \eqref{c0} every $J_{s,0}$ contains
+zero. All but finitely many relations have $J_{s,r}=\{0\}$ at all
+radii.
+
+Take $z_{s,0}=0$. At step $r+1$ choose $z_{s,r+1}$ in
+$J_{s,r}\cap J_{s,r+1}$. Define integer vectors
+\[
+               w_r=v+\sum_s z_{s,r}(L_s-R_s).
+\]
+For \emph{any} choices $z_s\in J_{s,r}$, each occurrence on the
+left contributes $z_s\ge c_{p,r}$ and each on the right contributes
+$-z_s\ge c_{q,r}$. Consequently \eqref{cbalance} gives
+\[
+              v+\sum_s z_s(L_s-R_s)\ \ge\ \mathbf1_{\{r=D\}}u
+\]
+coordinatewise. In particular all $w_r$ are nonnegative and $w_D\ge u$.
+
+We must actually pass from $w_r$ to $w_{r+1}$ in the monoid.
+Equality after adjoining formal negatives would not suffice.
+Write $z_s=z_{s,r}$ and $z'_s=z_{s,r+1}$. Both belong to $J_{s,r}$.
+Hence even the vector
+\[
+  b=v+\sum_s\big(\min(z_s,z'_s)L_s-\max(z_s,z'_s)R_s\big)
+\]
+is nonnegative, by the same occurrence-by-occurrence bound at $r$.
+Put $d_s=z'_s-z_s$ and $d_s^\pm=\max(\pm d_s,0)$. Then
+\[
+ w_r=b+\sum_s(d_s^-L_s+d_s^+R_s),\qquad
+ w_{r+1}=b+\sum_s(d_s^+L_s+d_s^-R_s).
+\]
+These are nonnegative sums related by the indicated defining
+relations. Thus $\val(v)=\val(w_0)=\val(w_D)\ge\val(u)$.
+\end{proof}
+
+\section{From the forest to a free Cantor action}\label{action}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $H$ be free on the countably many symbols $s_{pq}$ from
+Section~\ref{setup}. Each vertex of $\G$ has at most one neighbor
+in each signed direction, since $s_{pq}$ is a partial bijection.
+At each missing direction attach a fresh tree, continuing
+with every direction except the one back to the parent. Explicitly,
+the new vertices are pairs $(v,w)$, where $v\in V$ and $w$ is a
+nonempty reduced list of signed symbols in traversal order, starting
+in a direction missing at $v$. Following a direction appends its
+symbol with cancellation, returning to $v$ when the list becomes
+empty. From $v$ the originally present directions are unchanged.
+This Borel construction gives a forest with exactly one neighbor in
+each signed direction, with inverse signs on the two ends. It defines
+a free Borel action of $H$ on the enlarged space $V'$ since a reduced
+walk cannot close in a tree. A reduced walk between two points of
+$V$ stays in $V$, as each added tree is attached at just one vertex.
+
+Identify $H$ with a subgroup of $F=\F_2=\langle a,b\rangle$ using
+distinct conjugates $a^t b a^{-t}$ for the symbols. These freely
+generate, as is seen by grouping consecutive powers of the same
+conjugate and expanding a reduced word. Induce the action to $F$.
+In detail, choose representatives $C$ for the left cosets $F/H$,
+using $1$ for $H$. On $Y=C\times V'$ put
+$g(c,v)=(c',hv)$ when $gc=c'h$, $c'\in C$, $h\in H$.
+This is a free Borel action. Identify $V$ with $\{1\}\times V$.
+If $gV$ meets $V$, then $g\in H$. On the set of points returning to
+$V$, its displacement in $\G$ is at most its word length in $H$.
+Hence a comparison of $V(u)$ with $V(v)$ using a finite Borel
+partition implies $\val(u)\le\val(v)$ by Theorem~\ref{obstruction}.
+
+\smallskip\noindent\emph{A compact free model.}
+For each nonidentity $g\in F$, choose a Borel three-coloring $c_g$
+of the graph on $Y$ joining $y$ to $gy$. Such a coloring exists
+by the bounded-degree Borel coloring theorem \cite{KST}. Equivalently,
+first use a countable separating family to color by the shortest
+initial bit string distinguishing a point from its neighbors,
+including its length. Recolor the countably many independent classes
+in order by the least of three colors missing at earlier neighbors.
+
+Let $\ell(y)$ record membership in each $V_i$ and in the domains
+and ranges of the original partial maps $s_{pq}$, together with
+all the $c_g(y)$. It takes values in a compact metrizable
+zero-dimensional product $K$ of finite alphabets. Let $X_0$ be
+the closure of the image of
+\[
+          \Phi:Y\longrightarrow K^F,\qquad
+          \Phi(y)(h)=\ell(h^{-1}y).
+\]
+The map is Borel and equivariant for the left shift. For every
+$g\ne1$ the $c_g$ coordinates at $1$ and $g^{-1}$ differ on the
+image. This condition is clopen, so the action on $X_0$ is free.
+
+The bit of $V_i$ at $1$ defines a clopen set $A_i$ with preimage
+$V_i$. For each left port the recorded domains partition the
+corresponding $A_i$, and for each right port the ranges do so.
+Each $s_{pq}$ sends its recorded domain onto its recorded range.
+These are clopen identities on finitely many coordinates for each
+relation, holding on a dense set and hence everywhere.
+Thus $i\mapsto[A_i]$ respects all the defining relations with clopen
+pieces, giving a homomorphism on $M$. Use $A_{(a,0)}$ as the
+representative of $a\ne0$ and $\varnothing$ for zero. Composing
+relation bijections and restricting witnesses every true comparison
+with clopen pieces.
+
+Any Borel comparison between the indicated sums pulls back under
+$\Phi$. Use the preimage of each piece, keeping its group element
+and target slot. If two outputs coincide, projecting by $\Phi$
+shows that the two projected inputs coincide, including the source
+slot. Thus both inputs used the same piece, and applying the inverse
+group element gives equality of the original inputs.
+The resulting injection on $Y$ shows that the comparison holds
+in $M$. This proves order reflection and hence injectivity by
+antisymmetry.
+
+Finally take $X=X_0\times\{0,1\}^{\N}$ with trivial action on the
+second factor, multiplying every representative by the second
+factor. This removes isolated points, giving a Cantor space.
+The action remains free and any Borel comparison restricts to a
+slice with the second coordinate fixed.
+\end{proof}
+
+\subsection*{Scope and provenance}
+The partitions in the question are finite. This is what bounds
+the travel within the forest. The result gives no such obstruction
+for countable partitions. The group is nonamenable, leaving
+\cite[Question~7.8]{BBW} on amenable groups separate.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the argument and prepared the manuscript.
+\begin{thebibliography}{KMP}
+\raggedright
+\bibitem[A]{Ara} P.~Ara.
+An introduction to separated graphs and their type semigroups.
+\href{https://arxiv.org/pdf/2604.18304v1}{arXiv:2604.18304v1}, 2026.
+
+\bibitem[AE]{AE} P.~Ara and R.~Exel.
+Dynamical systems associated to separated graphs, graph algebras,
+and paradoxical decompositions. \emph{Adv. Math.} \textbf{252} (2014),
+748--804. \href{https://doi.org/10.1016/j.aim.2013.11.009}{doi:10.1016/j.aim.2013.11.009}.
+
+\bibitem[BBW]{BBW} A.~Bernshteyn, M.~Bowen and F.~Weilacher.
+Measurable matchings in unbalanced graphs.
+\href{https://arxiv.org/pdf/2606.11558v2\#page=61}{arXiv:2606.11558v2}, 2026,
+Question~7.7, p.~61.
+
+\bibitem[B+]{Brandt} S.~Brandt, Y.-J.~Chang, J.~Greb\'ik,
+C.~Grunau, V.~Rozho\v n and Z.~Vidny\'anszky.
+Local problems on trees from the perspectives of distributed
+algorithms, finitary factors, and descriptive combinatorics.
+\href{https://arxiv.org/pdf/2106.02066v1}{arXiv:2106.02066v1}, 2021, \S4.3.
+
+\bibitem[FN]{FN} J.~E.~Fenstad and D.~Normann.
+On absolutely measurable sets. \emph{Fund. Math.}
+\textbf{81} (1974), 91--98.
+\href{https://doi.org/10.4064/fm-81-2-91-98}{doi:10.4064/fm-81-2-91-98}.
+
+\bibitem[KST]{KST} A.~S.~Kechris, S.~Solecki and S.~Todorcevic.
+Borel chromatic numbers. \emph{Adv. Math.} \textbf{141} (1999), 1--44.
+
+\bibitem[KMP]{KMP} B.~K.~Kwa\'sniewski, R.~Meyer and A.~Prasad.
+Type semigroups for twisted groupoids and a dichotomy for groupoid
+$C^*$-algebras. \href{https://arxiv.org/pdf/2502.17190v3}{arXiv:2502.17190v3},
+2026.
+
+\bibitem[Ma]{Marks} A.~S.~Marks.
+A determinacy approach to Borel combinatorics.
+\emph{J. Amer. Math. Soc.} \textbf{29} (2016), 579--600.
+\href{https://doi.org/10.1090/jams/836}{doi:10.1090/jams/836}.
+
+\bibitem[Mt]{Martin} D.~A.~Martin. Borel determinacy.
+\emph{Ann. of Math.} \textbf{102} (1975), 363--371.
+\href{https://doi.org/10.2307/1971035}{doi:10.2307/1971035}.
+
+\bibitem[W]{W} F. Wehrung. \emph{Refinement Monoids, Equidecomposability
+Types, and Boolean Inverse Semigroups}. Lecture Notes in Math. 2188,
+Springer, 2017.
+\href{https://doi.org/10.1007/978-3-319-61599-8}{doi:10.1007/978-3-319-61599-8}.
+\end{thebibliography}
+\end{document}

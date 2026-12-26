@@ -1,0 +1,818 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Iterated jumps in the Furstenberg--Zimmer tower}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbf E}
+\newcommand{\norm}[1]{\left\|#1\right\|_2}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\cat}{^{\frown}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\jump}[1]{H^{A}_{#1}}
+\DeclareMathOperator{\ch}{ch}
+\title{Iterated jumps in the Furstenberg--Zimmer tower}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We construct a single computable ergodic transformation for which
+the $\alpha$th canonical Furstenberg--Zimmer factor computes the
+$\alpha$th Turing jump at every computable ordinal $\alpha$. A dense
+sequence in that factor suffices. This answers a question of Avigad
+and Towsner. We also give exact worst-case jump bounds for naming
+the factor by a dense sequence and for computing the conditional
+expectation operator. The latter can cost one further jump.
+The results relativize. The construction realizes a derivative of hereditary families
+by compact extensions. Finitely many remaining children can be removed
+by a change of coordinates. Infinitely many force decay of conditional
+correlations by an ergodic averaging argument on a torus.
+\end{abstract}
+\maketitle
+
+\section{One system for all ordinal stages}
+
+Let $Y_0$ consist of the constants in a probability-preserving system.
+Write $Y_{\alpha+1}$ for the maximal compact extension of $Y_\alpha$
+in the system and $Y_\lambda$ for the closed union at a limit.
+We identify a factor with its closed $L^2$ subspace and keep the
+sequence constant after stabilization.
+
+Immediately after Theorem~5.2 in \cite[p.~18 of the author's version]{Avi},
+Avigad asks, jointly with Towsner, for one system in which $H_\alpha$
+can be computed from $Y_\alpha$ for every computable $\alpha$.
+The stated upper bound is $H_{2\cdot\alpha}$ relative to the input.
+At a nonzero limit $\lambda$, $2\cdot\lambda=\lambda$.
+We prove the requested lower bound and determine the precise
+dependence on how a factor is given.
+
+Use effective ordinal notations with zero, successor and effective
+increasing cofinal sequences at limits. Write $\jump{0}=A$,
+$\jump{\beta+1}=(\jump{\beta})'$ and
+$\jump{\lambda}=\bigoplus_n\jump{\lambda[n]}$.
+These and subsequent recursion instructions can use Kleene
+notations relative to $A$. This is the iterated-jump convention for the hyperarithmetic
+hierarchy \cite{AK}. We suppress the choice of notation. The
+unrelativized hierarchy $H_\alpha$ starts with the empty set.
+A dense name supplies a sequence of vectors in the factor with
+dense linear span, given by arbitrarily accurate $L^2$ approximations
+in the ambient space. A projection name supplies the orthogonal
+projection on a fixed computable dense set to arbitrary precision.
+
+\begin{main}\label{main}
+For every oracle $A$ there is an $A$-computable ergodic
+Haar-preserving homeomorphism $S$ of $\T^\N$, $\T=\R/\Z$,
+such that for each positive $A$-computable ordinal $\alpha$
+every dense name of $Y_\alpha$ computes $\jump{\alpha}$.
+Given the notation, the reduction uses the dense name alone.
+\end{main}
+
+In particular $H_\alpha$ is obtained for every computable ordinal,
+including zero, as in \cite{Avi}. At zero the constants carry
+no oracle information, so the relativized statement starts at one.
+
+\begin{main}\label{degrees}
+Among ergodic Haar-preserving systems on $\T^\N$ with $A$-computable
+Koopman operator, the following jump levels suffice to compute names
+of $Y_\alpha$. The example of Theorem~\ref{main} attains both
+bounds, simultaneously for all positive $A$-computable ordinals.
+Here $\lambda$ denotes a nonzero limit.
+\[
+\begin{array}{c|cc}
+\text{stage} & \text{dense name} & \text{projection name}\\ \hline
+ n\ge 1 & 2n-1 & 2n\\
+ \lambda+n,\ n\ge 0 & \lambda+2n & \lambda+2n+1
+\end{array}
+\]
+Attainment means that every name of the indicated kind computes
+the indicated iterated jump of $A$.
+\end{main}
+
+For instance, at stage $\omega$ one can list a dense sequence
+from the join of the finite jumps. Testing exactly which coordinate
+characters occur in the factor of our example costs a further jump.
+The factor coding in \cite{Avi} is left implicit. Our dense-name
+bound is compatible with the bound in that paper. At infinite stages
+the same upper bound cannot be applied to projection names.
+
+Beleznay and Foreman \cite{BF} proved unboundedness of the distal
+ranks and complete coanalytic complexity of measure distality.
+Glasner and Weiss \cite{GW} constructed generic relatively distal
+extensions of arbitrary countable rank over an infinite ergodic base.
+The task here is to read information at a specified stage, simultaneously
+for all effective stages. An affirmative signal that persists after
+a coordinate has entered the tower is insufficient if the opposite
+answer can enter shortly thereafter. We arrange instead that one of
+two coordinates enters by the prescribed stage while the other stays
+out for the entire tower.
+
+\subsection*{The derivative}
+A hereditary family $\F$ consists of finite subsets of $\N$ and is
+closed under taking subsets. We view each set as an increasing list,
+with children $s\cat n$ for $n>\max s$ that belong to $\F$.
+Take $\max\varnothing=-1$. Set
+\[
+ \D\F=\{s\in\F:s\cat n\in\F\text{ for infinitely many }n\},
+\qquad \D^0\F=\F,
+\]
+\[
+ \D^{\alpha+1}\F=\D(\D^\alpha\F),
+ \quad \D^\lambda\F=\bigcap_{\beta<\lambda}\D^\beta\F.
+\]
+Each derivative is hereditary. When $s\in\G\setminus\D\G$ for
+a hereditary $\G$, its whole subtree in $\G$ is finite. Indeed
+any number appearing after $s$ in an extension must already be an
+immediate choice after $s$. This fact lets a single compact step
+remove the whole finite subtree.
+
+\begin{main}\label{realize}
+Let $(\F_i)$ be a uniformly $A$-computably enumerable sequence of
+hereditary families containing $\varnothing$. There is an
+$A$-computable ergodic Haar-preserving homeomorphism of $\T^\N$
+with one coordinate per vertex of this forest, and possibly extra
+isolated vertices, such that
+\begin{equation}\label{stage}
+ Y_\alpha=\sigma\{x_{i,s}:s\in\F_i\setminus\D^\alpha\F_i\}
+\end{equation}
+at every countable $\alpha$, with isolated vertices included from
+stage one. Root $i$ always has coordinate number $2i$.
+\end{main}
+
+Sections~\ref{sec:map} and \ref{sec:compact} prove
+Theorem~\ref{realize}. Section~\ref{sec:tests} proves Theorem~\ref{main}.
+Sections~\ref{sec:upper} and \ref{sec:sharp} prove Theorem~\ref{degrees}
+using the same universal forest.
+
+\section{A triangular transformation}\label{sec:map}
+
+Place roots at the even indices. Assign nonroot vertices at odd
+indices in enumeration order, waiting for the parent to be assigned
+first. To make this assignment total, dovetail a supply of isolated
+dummy vertices into the queue. In detail, at step $n$ enqueue all
+previously unlisted eligible vertices among the first $n$ enumeration
+steps, and enqueue a new dummy. Assign the oldest waiting item to
+index $2n+1$. Every vertex is eventually assigned by induction on
+depth. Thus parents are $A$-computable even when the original
+families are only enumerable.
+
+Write $\ch(v)$ for the children of vertex $v$. Put
+\[
+        p(t)=\frac{\sin(2\pi t)}{4\pi},\qquad e(t)=\exp(2\pi i t).
+\]
+For a parameter $\theta$ with $0\le\theta_v\le 2^{-v-2}$ and
+$x\in\T^\N$, define $S_\theta x=x+d$ modulo one, where
+$d\in\ell^1(\N,\R)$ solves
+\begin{equation}\label{fixed}
+ d_v=\theta_v+\sum_{w\in\ch(v)}
+                 \big(p(x_w+d_w)-p(x_w)\big).
+\end{equation}
+The right side as a function of $d$ is a contraction of ratio
+$1/2$ since each vertex has at most one parent and $p$ has
+Lipschitz constant $1/2$. In particular $\|d\|_1\le2\|\theta\|_1$.
+The increment at $v$ depends on $\theta_v$ additively, and
+otherwise only on strict descendants and their parameters. This
+follows by iterating the contraction from zero. Substitution shows
+that $S_{-\theta}$ is the inverse.
+
+For inputs $x,x'$ at finite summed circle distance $D_1(x,x')$,
+the same Lipschitz estimate, applied separately to the two terms in
+each difference, gives
+\begin{equation}\label{continuity}
+ D_1(S_\theta x,S_{\theta'}x')
+       \le 3D_1(x,x')+2\|\theta-\theta'\|_1 .
+\end{equation}
+Indeed the difference of increments in $\ell^1$ is at most
+$\|\theta-\theta'\|_1+D_1(x,x')$ plus half that difference.
+
+Truncating the \emph{parameters} to the first $m$ coordinates
+leaves a finite triangular transformation on these vertices and
+their ancestors. All other increments are zero. This finite map
+preserves product Haar measure by successive translations from
+the leaves upwards. By \eqref{continuity}, truncation gives uniform
+convergence for each fixed iterate, with error in summed distance
+at most $(3^n-1)\sum_{v\ge m}|\theta_v|$ for iterate $n$.
+Consequently $S_\theta$ and its inverse are continuous and preserve
+Haar measure. The same proof gives effective uniform approximation
+relative to $A$ and the parameters. Only finitely many parent
+queries are needed for each truncation. In particular, integrals
+of finite character expressions in fixed iterates are computable
+by finite-dimensional quadrature. We use trigonometric polynomials
+with rational complex coefficients for the ambient $L^2$ names.
+
+\begin{lemma}\label{erg}
+There is an $A$-computable choice of $\theta$ making $S_\theta$
+ergodic.
+\end{lemma}
+
+\begin{proof}
+Let $h(x)=e(\sum_v k_vx_v)$ be a nonconstant finite character.
+Choose $v$ in its support of least depth. No strict ancestor of
+$v$ occurs in $h$. Holding all other parameters fixed, we have
+\[
+     h(S_\theta^j x)=e(j k_v\theta_v)g_j(x),\qquad |g_j|=1,
+\]
+where $g_j$ is independent of $\theta_v$. For this identity one
+may vary $\theta_v$ over the full unit interval. Orthogonality
+in that parameter gives
+\[
+ \int_0^1 \norm{\frac1N\sum_{j<N}h\circ S_\theta^j}^2
+                    \,d\theta_v=\frac1N.
+\]
+Thus for any $r>0$ the open condition that this squared norm be
+less than $r$ for some $N$ is dense in the parameter box. Indeed
+an interval of length $l$ on the $v$ coordinate contains a successful
+choice for $N>1/(rl)$.
+
+Enumerate all characters as above and all $r=2^{-k}$, $k\ge1$.
+At each step search for a rational point with finite support in the
+interior of the current finite constraints, and an $N$ witnessing
+the next strict inequality. Dovetail the computations. Continuity
+and density guarantee success. Using \eqref{continuity} and the
+Lipschitz bound for the character, shrink to closed rational
+subintervals of positive length on finitely many coordinates
+so that the inequality persists throughout the cylinder. The unused
+tail has an effective $\ell^1$ bound. Also shrink the first $k$
+coordinates to widths at most $2^{-k}$ at step $k$.
+The nested constraints give an $A$-computable parameter. For each
+nonconstant character the invariant projection has norm bounded
+by every orbit-average norm, hence is zero. Completeness of the
+characters proves ergodicity.
+\end{proof}
+
+\section{One compact step}\label{sec:compact}
+
+Fix the ergodic $S=S_\theta$ and write $Uf=f\circ S$.
+For a factor $Y$ write $Z(Y)$ for its maximal compact extension.
+We recall two tests, using relative almost periodicity as in
+\cite[\S2]{AT} and \cite[Definition~3.3 and Theorem~3.6]{HK}.
+Here one finite set of centres must work for the entire orbit
+at each given error. If $|h|=1$ and $Uh=ah$ for a unit-modulus $a\in Y$,
+then $h\in Z(Y)$. Indeed each iterate is a unit-modulus
+$Y$-multiple of $h$, and a finite net on the unit circle gives
+relative orbit approximations.
+
+Conversely, if a bounded $h$ satisfies
+\begin{equation}\label{exclusion}
+ \lim_{N\to\infty}\frac1N\sum_{n<N}
+               \norm{\E(U^n h\,\overline g\mid Y)}^2=0
+                      \quad(g\in L^2),
+\end{equation}
+then $h$ is orthogonal to $Z(Y)$. To see this, for any
+$f\in Z(Y)$ and $\ep>0$ there are finitely many $g_j\in L^2$
+such that, for every $n$, the vector $U^nf$ is within $\ep$
+in $L^2$ of $\sum_j a_{j,n}g_j$, where the $a_{j,n}\in Y$ are
+bounded by one. Indeed first approximate by relative almost periodic
+functions. For each iterate partition the base according to the
+first centre within the prescribed conditional $L^2$ error and
+use the indicators of these sets. Finite linear combinations are
+handled by absorbing scalars into the centres. Now
+\[
+ |\langle h,f\rangle|\le \ep\norm h+
+               \sum_j\norm{\E(U^nh\,\overline {g_j}\mid Y)}.
+\]
+Average in $n$ and let $\ep$ decrease to zero.
+
+\begin{proof}[Proof of Theorem~\ref{realize}]
+Apply the derivative componentwise, treating dummy vertices as
+singleton families. Fix $\alpha$ and suppose \eqref{stage} holds.
+Call the vertices of $\G=\D^\alpha\F$ that remain in the forest
+unresolved, suppressing the component index. Conditioning on
+$Y=Y_\alpha$ integrates exactly the unresolved coordinates.
+
+\smallskip\noindent\emph{Removing finite branches.}
+For $v\in\G\setminus\D\G$, define the circle-valued coordinate
+\[
+             y_v=x_v-\sum_{w\in\ch(v)\cap\G}p(x_w).
+\]
+This sum is finite. By \eqref{fixed},
+\[
+ y_v(Sx)-y_v(x)=\theta_v+
+      \sum_{w\in\ch(v)\setminus\G}\big(p((Sx)_w)-p(x_w)\big)
+                     \pmod 1 .
+\]
+The right side belongs to the old factor, since the resolved set
+is closed under descendants and the sum converges absolutely.
+Thus $e(y_v)\in Z(Y)$. The entire unresolved subtree below $v$ is
+finite by heredity. Starting at its leaves we recover $e(x_v)$ in
+$Z(Y)$ as well. The coordinates removed at this step are therefore
+all available.
+
+\smallskip\noindent\emph{Excluding infinite branching.}
+Let $h=e(\sum_u k_ux_u)$ have finite support meeting $\D\G$.
+Choose $v$ of least depth in that intersection and write $k=k_v\ne0$.
+Every ancestor of $v$ belongs to $\D\G$ by heredity and hence
+has zero coefficient. Fix a finite character $g$.
+Given $m\ge1$, select distinct children $w_1,\ldots,w_m$ of $v$
+in $\G$ whose entire descendant subtrees, including their roots,
+avoid both supports. This is possible because the subtrees are disjoint.
+
+For each vertex $w$ let $C_w(n,x)=(S^nx)_w-x_w$ in $\T$.
+This increment is independent of $x_w$ and depends only on
+strict descendants. Telescoping \eqref{fixed} over $n$ steps gives
+\begin{equation}\label{tel}
+  C_v(n,x)=n\theta_v+\sum_{w\in\ch(v)}
+                \big(p(x_w+C_w(n,x))-p(x_w)\big)\pmod 1.
+\end{equation}
+The sum is absolutely convergent by the one-step bounds.
+The only dependence of $U^nh\,\overline g$ on $x_{w_j}$
+is through the corresponding summand in \eqref{tel}. Indeed
+the only possible other terms would come from ancestors of $v$
+or from the chosen subtrees.
+
+Define
+\[
+ Q_k(c)=\int_{\T} e\big(k(p(t+c)-p(t))\big)\,dt,\qquad
+ r_k=\int_\T |Q_k(c)|^2\,dc<1.
+\]
+For $c\ne0$ the sinusoidal difference is nonconstant, so the
+continuous unit-modulus integrand is nonconstant and its integral
+has modulus less than one. Integrate first over the chosen
+$x_{w_j}$. The remaining factor has modulus one before conditioning
+further. Contractivity of the remaining conditional expectation yields
+\begin{equation}\label{prod}
+ \norm{\E(U^n h\,\overline g\mid Y)}^2\le
+        \int \prod_{j=1}^m |Q_k(C_{w_j}(n,x))|^2\,d\mu(x).
+\end{equation}
+
+The Ces\`aro mean in $n$ of the right hand side tends to $r_k^m$.
+In fact for each nonzero $a\in\Z^m$, put
+$\chi(x)=e(\sum_j a_jx_{w_j})$. The corresponding Fourier
+coefficient of the averaged increment law is
+\[
+ \frac1N\sum_{n<N}\int e\Big(\sum_j a_j C_{w_j}(n,x)\Big)\,d\mu(x)
+   =\frac1N\sum_{n<N}\langle U^n\chi,\chi\rangle\longrightarrow0
+\]
+by ergodicity and the mean ergodic theorem. Approximate the continuous
+product in \eqref{prod} uniformly by trigonometric polynomials.
+This argument requires no independence between the increments at
+a given time.
+
+As $m$ is arbitrary, \eqref{exclusion} follows for finite characters
+$g$. It extends to all $g$ by linear combinations and $L^2$ density,
+using $|h|=1$. Thus every character meeting $\D\G$ is orthogonal
+to $Z(Y)$, proving the reverse inclusion at the successor.
+
+The initial factor is trivial. At a limit the resolved coordinates
+form the increasing union of the earlier ones, and every character
+supported on them uses only finitely many coordinates. This proves
+\eqref{stage} by transfinite induction.
+\end{proof}
+
+\section{Reading jumps from a dense name}\label{sec:tests}
+
+\subsection{Iterated limit tests}
+An effective test is a program with oracle $A$ that on a finite
+increasing list $s$ returns $0$, $1$, or a request for another
+integer. Answers are terminal and persist under extension.
+For the tests constructed below every branch reaches an answer.
+A rank assignment $\rho$ gives terminal nodes rank zero and open
+nodes \emph{successor} ranks strictly greater than all child ranks.
+The rank bound of a test refers to the assigned root rank.
+At a limit bound the actual label must therefore be smaller.
+The value of a terminal node is its answer, and the value of an open
+node is the eventual value of its children. We use only tests where
+these eventual values exist at every open node.
+
+\begin{lemma}\label{compile}
+From a valid notation for $\alpha$ and a number $e$ one obtains
+uniformly an index of a test of rank at most $\alpha$ whose value
+is the membership bit of $e$ in $\jump{\alpha}$.
+\end{lemma}
+
+\begin{proof}
+At zero ask $A$. At a limit decode the column of the join and
+invoke the corresponding smaller test without consuming an integer.
+For a successor $\beta+1$, use the next integer $n$ as a time
+bound for the halting question with oracle $\jump{\beta}$. The result
+of the bounded computation is a Boolean function of finitely many
+oracle bits, obtained by expanding the binary computation tree for
+$n$ steps. Run their tests in parallel on the remaining integers
+and return this Boolean function of the answers. Use only integers
+larger than the last one read. Omitting finitely many possible
+choices leaves eventual values unchanged.
+
+A finite parallel test has rank at most the largest component rank.
+At every move each nonterminal component drops strictly in rank,
+and the maximum drops while the test is open. A nonzero maximum
+is a successor. Give the initial time-bound request the label
+$\beta+1$, even if its children have ranks cofinal in $\beta$. Induction also gives
+the Boolean function of the component values, since finitely many
+eventual equalities hold together on a tail. The bounded halting
+answers stabilize to the jump bit, proving the successor step.
+
+These instructions are an interpreter for the notation, without
+any ordinal comparisons. On a finite input list each recursive
+call uses a smaller notation and only finitely many subcalls are
+made. Thus the interpreter terminates for valid notations.
+\end{proof}
+
+\subsection{Hereditary families of answers}
+For a test $P$ and bit $b$ form
+\[
+ \F(P,b)=\{\varnothing\}\cup
+ \{s\ne\varnothing:\text{for every }u\subseteq s,\ 
+       P(u)\text{ halts with a request or with answer }b\}.
+\]
+Here subsets are read in increasing order. The family is hereditary
+and $A$-enumerable even if the program is partial.
+
+\begin{lemma}\label{bracket}
+Suppose $P$ has value $b$ and rank at most $\alpha>0$.
+Then $\F(P,b)$ contains all finite subsets of an infinite set,
+whereas $\varnothing\notin\D^\alpha\F(P,1-b)$.
+\end{lemma}
+\begin{proof}
+Build an infinite list whose every finite sublist has value $b$.
+At each step there are only finitely many sublists so far. Each
+of them still has value $b$ upon appending any sufficiently large
+integer. Take one large enough for all of them. The resulting family
+of finite subsets survives every derivative, by induction.
+
+In the opposite family, a nonempty node $s$ of value $b$ is absent
+at stage $\rho(s)$, by induction on rank. This is immediate at
+a terminal node. At an open node all sufficiently large children
+have value $b$ and are absent at their own ranks. Write $\rho(s)=\beta+1$.
+All those children are therefore absent by $\beta$, so the next
+derivative removes $s$. This also works at an open root. A terminal
+root with value $b$ has no children in the opposite family and
+is removed at the first step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use one forest, with a root for every oracle program enumerating
+finite subsets. To ensure heredity even for arbitrary programs,
+include $\varnothing$ and admit a nonempty $s$ as soon as all its
+subsets, including itself, have been enumerated. This leaves every
+intended nonempty hereditary family unchanged. Apply
+Theorem~\ref{realize} once.
+
+Given a notation and an input, compute the two program indices
+in Lemmas~\ref{compile} and \ref{bracket}. There is no need to run
+the programs. By \eqref{stage}, the root character $e(x_{2i})$
+for the \emph{incorrect} candidate belongs to $Y_\alpha$ and
+the other is orthogonal to $Y_\alpha$. Dovetail searches for
+a nonzero inner product of either character with a member of
+the supplied sequence. Exactly one search succeeds. Return the
+opposite bit. The root locations were fixed independently of $A$,
+so the procedure needs no further oracle.
+\end{proof}
+
+\section{Computing names of a factor}\label{sec:upper}
+
+For the two columns of Theorem~\ref{degrees} use the oracles
+\begin{equation}\label{oraclescheme}
+ K_0=A,\qquad L_{\beta+1}=K_\beta',\qquad
+ L_\lambda=\bigoplus_i K_{\lambda[i]},\qquad
+ K_\alpha=L_\alpha'\quad(\alpha>0).
+\end{equation}
+Here $L_\lambda$ at a nonzero limit uses the earlier $K$'s.
+These are iterated jumps with exactly the levels displayed in the
+table. Indeed, each successor adds two jumps to the preceding
+$K$ level. At a limit the levels of $K_{\lambda[i]}$ strictly
+increase to $\lambda$, since each differs from $\lambda[i]$ by
+at most a finite tail and these ordinals are cofinal. This defines
+the corresponding jump notations effectively. As usual the Turing
+degree at a fixed ordinal is independent of the valid notation
+by Spector's uniqueness theorem \cite{Spe,AK}.
+
+\begin{proof}[Upper bounds in Theorem~\ref{degrees}]
+Use the standard product Haar presentation, with computable dense
+real trigonometric polynomials for the real $L^2$ space, and pass
+freely to complexifications. On $L^2$, products with known
+uniform bounds are computable. For example, clip approximating
+polynomials to the bounds and use
+$\norm{fg-f'g'}\le\|f\|_\infty\norm{g-g'}+
+\|g'\|_\infty\norm{f-f'}$. Clipped polynomials admit effective
+$L^2$ approximation by finite-dimensional integration and Fourier
+projection.
+
+At zero the projection is integration. At a successor suppose the
+old projection $P_Y$ is computable in $K_\beta$. For real bounded
+$f,g$ consider
+\[
+     V_N(f,g)=\frac1N\sum_{j<N}(U^jg)\,P_Y(f\,U^jg).
+\]
+These vectors converge in $L^2$ and the closed linear span of their
+limits is $Z(Y)$ by \cite[\S2, Lemma~2.3]{AT}. In the notation
+there this is the action of the mean ergodic kernel for $g\otimes g$
+on $f$. Bounded computable test functions suffice. Indeed, for
+fixed bounds $|g|,|g'|\le M$ and $|f|,|f'|\le B$, the $L^2$
+difference is at most
+$M^2\norm{f-f'}+2BM\norm{g-g'}$ uniformly in $N$.
+Use clipped trigonometric polynomials with integer bounds.
+The sequence $V_N$ is computable in $K_\beta$, so its limit is
+computable in $K_\beta'=L_{\beta+1}$. For each tolerance the jump
+decides whether a given tail contains two terms farther apart
+than half the tolerance. Searching for a tail without such a
+pair gives a sufficient rate.
+
+At a limit the join $L_\lambda$ supplies projections for a cofinal
+sequence of stages. Apply these to a dense set and dovetail the
+results. Their linear span is dense in $Y_\lambda$.
+
+Finally one jump over a dense name computes the projection. For a
+given vector take the infimum of the distances to the enumerated
+rational span, a real computable in that jump. Find a point with
+squared distance within $\ep^2$ of the squared infimum. Its distance
+to the projection is at most $\ep$ by Pythagoras. This gives
+$K_\alpha$ at every positive stage. All procedures are uniform in
+the notation. One can implement the recursion by a single interpreter
+which calls the earlier projection procedures at the predecessor or
+specified cofinal index, using the indicated columns or jump
+oracles. Termination on valid inputs follows by ordinal induction.
+\end{proof}
+
+\section{Exact lower bounds for both names}\label{sec:sharp}
+
+We continue with the system of Theorem~\ref{main}. The sharp bounds
+require controlling exactly when a root leaves the derivative.
+For that purpose we encode trees as hereditary families of chains.
+
+\subsection{Trees with ordinal bounds}
+For a tree $T$ of finite sequences containing the root,
+encode its nonroot nodes by distinct natural numbers increasing
+along proper extensions, for example by prime products with positive
+exponents. Let $\mathcal C(T)$ consist of the empty set and the
+codes of all finite chains of nonroot nodes, allowing skipped levels.
+This is hereditary. If $T$ is $A$-enumerable, so is $\mathcal C(T)$.
+
+Say that a node survives $\xi$ if its chain survives in
+$\D^\xi\mathcal C(T)$, using the empty chain for the root.
+For a nonroot node this does not depend on the preceding members
+of the chain. Indeed at stage zero all nodes survive, at limits
+we take intersections, and at a successor a node survives $\xi+1$
+exactly when infinitely many \emph{strict descendants} survive
+$\xi$. This follows by induction from the possible next chain
+entries and heredity.
+
+Suppose each node carries an ordinal bound decreasing strictly
+along edges. A node of bound $\gamma$ cannot survive $\gamma+1$,
+by induction on the bound. In particular, at a node of bound
+$\beta+1$ only immediate children of bound $\beta$ can witness
+survival to $\beta+1$. This explains the use of bounds in the
+following construction.
+
+\begin{lemma}\label{limit}
+Let $\lambda$ be a nonzero limit. Every $\Pi^0_1(L_\lambda)$
+predicate is uniformly expressible by survival to $\lambda$ of
+the root of an $A$-enumerable tree with root bound $\lambda$.
+\end{lemma}
+
+\begin{proof}
+Write the predicate as nonhalting of a machine with oracle
+$L_\lambda=\bigoplus_i K_{\lambda[i]}$ on the given input.
+For each $m$ consider all formal no-halt transcripts $t$ for
+the first $m$ steps of that computation. These use guessed oracle
+answers. Each assertion is about a bit of some $K_{\lambda[i]}$,
+an iterated jump of level strictly below $\lambda$. Intersect
+the finitely many hereditary answer families of
+Section~\ref{sec:tests} for those asserted bits, calling the
+intersection $\F_t$ and taking all finite subsets if the list
+is empty. A correct transcript gives an infinite set all of whose
+finite subsets belong to $\F_t$, by the finite-choice construction
+in Lemma~\ref{bracket} for finitely many tests simultaneously.
+
+Build a tree with a common root of bound $\lambda$. The first
+edge chooses $m$, a transcript $t$ as above, and an integer $n_1$.
+Later edges choose strictly increasing $n_2,n_3,\ldots$. Require
+that the list of numbers belong to $\F_t$. At the first edge put
+the new bound equal to $\lambda[m]$. At each later move $n$
+decrease the current bound $\gamma$ by the rule
+\[
+  \beta+1\longmapsto\beta,\qquad
+  \gamma\longmapsto\gamma[n]\quad(\gamma\text{ a nonzero limit}).
+\]
+No move is allowed at zero. This gives an $A$-enumerable tree.
+In particular, the transcript length controls how far its subtree
+can survive, independently of the guessed answers.
+
+If the machine never halts, use the correct transcript at each
+$m$. Restrict its moves to the infinite set obtained above.
+Every node reached along this restriction survives its bound,
+by induction. At a successor there are infinitely many choices
+reaching the predecessor. At a limit, for each smaller $\xi$
+there are infinitely many choices reaching at least $\xi$, giving
+survival to $\xi+1$. The common root therefore survives $\lambda$.
+
+If the machine halts after $h$ steps, every no-halt transcript of
+length $m\ge h$ differs on a query of the \emph{actual finite
+computation}. There are finitely many possible first errors.
+By Lemma~\ref{bracket} there is one $\delta<\lambda$ with
+$\D^\delta\F_t=\varnothing$ for all these transcripts. Indeed take
+the maximum of $1$ and the finitely many ordinal bounds for those
+queries. Absence of the root implies emptiness by heredity.
+
+Fix such a transcript. Send a nonempty chain in its subtree to
+the list of last move numbers of its nodes. This list is a subset
+of the move list at its deepest node, hence belongs to $\F_t$.
+For fixed $m,t$ only finitely many nodes can end in a given
+number, since the move lists are strictly increasing. It follows
+by induction that if a nonempty chain survives a derivative stage,
+its image survives that stage in $\F_t$. At a successor infinitely
+many extensions give infinitely many distinct last numbers. Thus
+no node in these subtrees survives $\delta$.
+
+All nodes in the remaining subtrees have bounds among or below the
+finitely many $\lambda[m]$ for $m<h$. Taking the maximum of
+$\delta$ and those $\lambda[m]+1$ gives $\eta<\lambda$ such that
+no nonroot node survives $\eta$. The common root fails by
+$\eta+1<\lambda$, as required.
+\end{proof}
+
+\subsection{Successor stages}
+Use the notation $\Pi^0_2(K)$ for predicates of the form
+$\forall u\,\exists v\,R(u,v)$ with $R$ total computable in $K$.
+We use two elementary transformations of these predicates.
+
+\begin{lemma}\label{oracles}
+Uniformly in the programs and the inputs, the following hold.
+\begin{enumerate}
+\item A $\Pi^0_2(K)$ predicate is equivalent to there being
+infinitely many $s$ satisfying a total $K$-computable test $B(s)$.
+\item If $B(s)$ is total computable in $K''$, there is a
+$\Pi^0_2(K)$ predicate $P(s,t)$ with exactly one successful $t$
+when $B(s)$ is true and none otherwise.
+\item The same holds with $K'$ and $\Pi^0_1(K)$ in place
+of $K''$ and $\Pi^0_2(K)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, at step $s$ find the least $u\le s$
+for which no $v\le s$ works, using $s+1$ if there is none.
+The resulting sequence is nondecreasing and is unbounded exactly
+when the predicate holds. Test for strict increases.
+
+For the second, use the standard form
+$q\in K''\iff\exists a\,\forall b\,R_q^K(a,b)$.
+Indeed guess a halting computation with oracle $K'$, supply
+finite evidence for the positive answers, and use a universal
+time bound to check nonhalting for all negative answers.
+Now guess an accepting computation of $B(s)$ up to its first
+halt. For every positive $K''$ answer specify the \emph{least}
+witness $a$ and, for each smaller candidate, the least counterexample
+$b$. The finite checks and the universal check for $a$ have
+complexity at most $\Pi^0_1(K)$. For each negative answer impose
+the corresponding $\Pi^0_2(K)$ condition. Finite conjunction
+is uniform. Use canonical codes with no padding. Determinism and
+the least choices give the asserted uniqueness. For the third
+assertion record the exact first halting time of each positive
+$K'$ answer. The negative answers require only universal checks
+relative to $K$.
+\end{proof}
+
+\begin{proposition}\label{successor}
+For $\alpha=\beta+1$, every $\Pi^0_2(K_\beta)$ predicate
+is uniformly expressible by survival to $\alpha$ of the root
+of an $A$-enumerable tree with root bound $\alpha$.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{oracles}(1) to get $B(s)$.
+If $\beta=0$, attach one leaf per successful $s$.
+If $\beta$ is a positive limit, $K_\beta=L_\beta'$. Apply
+Lemma~\ref{oracles}(3) to obtain $\Pi^0_1(L_\beta)$ conditions
+$P(s,t)$, and attach the tree of Lemma~\ref{limit} for each $(s,t)$
+as an immediate subtree.
+
+If $\beta=\gamma+1$, apply Lemma~\ref{oracles}(2) with
+$K=K_\gamma$. Attach, for each pair $(s,t)$, the subtree given by
+the induction hypothesis at $\beta$ for $P(s,t)$.
+In every case there are
+infinitely many children surviving $\beta$ exactly when infinitely
+many $s$ succeed. The uniqueness clause prevents a single $s$
+from creating infinitely many successes. Deeper descendants cannot
+witness the required survival, by the decreasing bounds.
+
+These are effective instructions on notations. In the successor
+case the recursive call reduces the notation. At a limit the
+construction of Lemma~\ref{limit} uses only finite transcripts,
+finite lists of ordinal moves and the programs of
+Lemma~\ref{compile}. Membership is enumerable by dovetailing the
+finite verifications. No step enumerates relative to a jump of $A$.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{degrees}]
+\emph{Projection names.}
+At a successor $\beta+1$ use Proposition~\ref{successor} for
+$e\notin K_\beta''$. At a positive limit $\lambda$ use
+Lemma~\ref{limit} for $e\notin K_\lambda$. In either case let $j$
+index the program enumerating the corresponding chain family in
+the universal forest of Section~\ref{sec:tests}. Theorem~\ref{realize}
+gives
+\[
+             \norm{\E(\exp(2\pi i x_{2j})\mid Y_\alpha)}
+                   =\mathbf{1}_{K_\alpha}(e).
+\]
+Approximation within $1/3$ distinguishes the two answers.
+
+\smallskip\noindent\emph{Dense names.}
+At a positive limit $L_\lambda$ is a jump at level $\lambda$,
+so Theorem~\ref{main} applies. At a successor $\beta+1$, membership
+in $L_{\beta+1}=K_\beta'$ and its negation are both
+$\Pi^0_2(K_\beta)$ predicates. Use Proposition~\ref{successor}
+to form the two chain families, one for each answer. The true
+one survives and the false one fails. The nonzero inner product
+search of Section~\ref{sec:tests} computes the bit from a dense
+name alone.
+\end{proof}
+
+\newpage
+\section{The stopping stage}
+
+\begin{proposition}
+The example of Theorem~\ref{main} first stabilizes at $\omega_1^{CK,A}$.
+Its terminal projection computes, and is computable from, the set
+of indices of well-founded $A$-enumerable trees.
+\end{proposition}
+
+\begin{proof}
+If a node has an infinite path above it, adjoining any finite subset
+of the path's later labels to that node stays in the family by
+heredity. Thus the node survives every derivative. If the subtree
+above a node is well-founded, its ordinary tree rank is below
+$\omega_1^{CK,A}$. Indeed the Kleene--Brouwer ordering of this
+subtree is a well-order and is $A$-computably presentable, using a
+one-to-one enumeration in the infinite case. The tree rank is
+bounded by this order type. Induction on tree rank shows that the
+node disappears no later than the successor of its rank. Thus at
+$\omega_1^{CK,A}$ exactly the nodes admitting infinite paths remain.
+No earlier stage can stabilize, since a dense name of that stage
+would be computable in a fixed iterated jump by Section~\ref{sec:upper},
+yet would compute every higher jump by Theorem~\ref{main}.
+
+The oracle for well-foundedness computes $A$ by testing simple trees
+that branch forever precisely when a given bit is set. It therefore
+identifies the subtree at each coordinate. By \eqref{stage} it
+decides for each finite character whether the terminal projection
+fixes it or sends it to zero. Conversely, the family of chains of
+an $A$-enumerable tree admits an infinite path exactly when the
+tree does. The projection norm at the corresponding root gives
+the well-foundedness bit.
+\end{proof}
+
+\section*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the construction and prepared the manuscript.
+
+\begin{thebibliography}{AK}
+\raggedright
+\bibitem[AK]{AK}
+C.~J. Ash and J. Knight.
+\emph{Computable Structures and the Hyperarithmetical Hierarchy}.
+Studies in Logic and the Foundations of Mathematics, vol.~144,
+North-Holland, Amsterdam, 2000.
+
+\bibitem[A]{Avi}
+J. Avigad. The metamathematics of ergodic theory.
+\emph{Ann. Pure Appl. Logic} \textbf{157} (2009), 64--76.
+\href{https://doi.org/10.1016/j.apal.2008.09.001}{doi:10.1016/j.apal.2008.09.001}.
+\href{https://avigad.github.io/Papers/ergodic.pdf\#page=18}{Author's version},
+Theorem~5.2 and the following paragraph.
+
+\bibitem[AT]{AT}
+J. Avigad and H. Towsner. Metastability in the Furstenberg--Zimmer
+tower. \emph{Fund. Math.} \textbf{210} (2010), 243--268.
+\href{https://doi.org/10.4064/fm210-3-2}{doi:10.4064/fm210-3-2}.
+\href{https://arxiv.org/pdf/0902.0356}{arXiv:0902.0356}, \S2.
+
+\bibitem[BF]{BF}
+F. Beleznay and M. Foreman.
+The complexity of the collection of measure-distal transformations.
+\emph{Ergodic Theory Dynam. Systems} \textbf{16} (1996), 929--962.
+\href{https://doi.org/10.1017/S0143385700010129}{doi:10.1017/S0143385700010129}.
+\bibitem[GW]{GW}
+E. Glasner and B. Weiss. A generic distal tower of arbitrary countable
+height over an arbitrary infinite ergodic system.
+\emph{J. Mod. Dyn.} \textbf{17} (2021).
+\href{https://doi.org/10.3934/jmd.2021015}{doi:10.3934/jmd.2021015}.
+\href{https://arxiv.org/abs/2005.06780}{arXiv:2005.06780}.
+
+\bibitem[HK]{HK}
+M. Haase and H. Kreidler. Precompactness notions in Kaplansky--Hilbert
+modules and extensions with discrete spectrum.
+\href{https://arxiv.org/abs/2505.14132v2}{arXiv:2505.14132v2}, 2026.
+
+\bibitem[S]{Spe}
+C. Spector. Recursive well-orderings.
+\emph{J. Symbolic Logic} \textbf{20} (1955), 151--163.
+\href{https://doi.org/10.2307/2266902}{doi:10.2307/2266902}.
+\end{thebibliography}
+\end{document}

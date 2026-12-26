@@ -1,0 +1,596 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=9.14in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A characterization of Banach spaces preserving mixing on graphs}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\g}{\gamma}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title[Banach spaces preserving mixing on graphs]{A characterization of Banach spaces\\
+preserving mixing on graphs}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\begin{document}
+\begin{abstract}
+We characterize the Banach spaces for which vanishing scalar
+nontrivial spectral norm on finite regular graphs implies vanishing
+norm on mean-zero vector-valued functions. This answers Problem~3.1
+of Pisier. The criterion is a one-sided approximation of the
+duality pairing by Hilbert inner products. It is also equivalent to
+a uniform implication from strong mixing to small Banach-valued
+covariances. We give a separable nonreflexive example with a power
+bound on every graph. Thus even the power form of the graph
+condition does not imply uniform curvature.
+\end{abstract}
+\maketitle
+
+\section{The characterization}
+
+For a finite undirected $k$-regular graph $G$, $k>0$, let
+$M_G f(v)=k^{-1}\sum_{w\sim v}f(w)$. For a Banach space $X$ set
+\[
+ \eps(G,X)=
+   \sup_{\substack{\sum_v f(v)=0\\\|f\|_{L_2(G;X)}\le1}}
+                    \|M_Gf\|_{L_2(G;X)},\qquad
+ \eps(G)=\eps(G,\R)
+\]
+with normalized counting measure. Pisier \cite[Problem~3.1]{Pisier}
+asks for a characterization of the spaces $X$ admitting a bound
+$\eps(G,X)\le d(\eps(G))$ on all finite nonbipartite regular graphs,
+where $d(t)\to0$ as $t\downarrow0$. We use real spaces throughout,
+taking the underlying real space of a complex one. This leaves
+$\eps(G,X)$ unchanged.
+
+Here is a criterion involving only the pairing between the two unit
+balls. Given finite lists $x_i\in B_X$, $y_j\in B_{X^*}$, write
+$F_{ij}=y_j(x_i)$. For a real matrix $K$, put
+\[
+ \g_2(K)=\inf\left\{ \max_i\|u_i\|\max_j\|v_j\|:
+                 K_{ij}=\langle u_i,v_j\rangle\right\},
+\]
+using vectors in a real Hilbert space. Direct sums with the two
+factors balanced show subadditivity. Restricting to a submatrix
+can only decrease $\g_2$.
+
+\begin{main}\label{thm:main}
+The following conditions on $X$ are equivalent.
+\begin{enumerate}
+\item For all sequences of finite nonbipartite regular graphs,
+$\eps(G)\to0$ implies $\eps(G,X)\to0$.
+\item For every $\eta>0$ there is a finite $C(\eta)$ such that
+for all lists as above and all probability weights $\mu,\nu$ on the
+two lists there is a matrix $K$ with
+\begin{equation}\label{major}
+       K\ge F\ \text{entrywise},\qquad
+       \sum_{ij}\mu_i\nu_j(K_{ij}-F_{ij})\le\eta,\qquad
+       \g_2(K)\le C(\eta).
+\end{equation}
+\item For all finite joint laws $P=(P_{ij})$ with marginals $\mu,\nu$,
+\begin{equation}\label{alpha}
+ \alpha(P)=\max_{A,B}\left|
+       \sum_{i\in A,j\in B}(P_{ij}-\mu_i\nu_j)\right|\to0
+ \quad\Longrightarrow\quad
+ \sup_{F}\left|\sum_{ij}(P_{ij}-\mu_i\nu_j)F_{ij}\right|\to0 ,
+\end{equation}
+uniformly over the sizes of the laws. The supremum runs over all
+pairing matrices of the indicated size.
+\end{enumerate}
+Moreover, (1) and (3) hold with power bounds if and only if in (2)
+one can take $C(\eta)=O(\eta^{-a})$ for some finite $a\ge0$ as
+$\eta\downarrow0$.
+\end{main}
+
+Condition (1) is the requested bound by taking the supremum for
+$\eps(G)\le t$. A zero scalar norm gives a zero vector-valued norm.
+Condition (2) uses a product average and simultaneous pointwise
+domination. The matrix may depend on both probability weights.
+Condition (3) is the implication from strong mixing to the
+Banach-valued covariance coefficient $R^X_{\infty,\infty}$ of
+Bradley \cite[\S1.2]{Bradley}, since bounded simple variables
+reduce to their finite level-set partitions.
+
+\begin{main}\label{thm:example}
+There is a separable nonreflexive Banach space $X$ and an absolute
+constant $C$ such that
+\[
+                  \eps(G,X)\le C\eps(G)^{1/3}
+\]
+for every finite regular graph. There are both real and complex examples.
+\end{main}
+
+Pisier's uniform curvature controls all regular contractions of
+small scalar norm. It implies (1), by applying the definition to
+$(M_G-\Pi)/2$, where $\Pi$ is the averaging matrix. In fact,
+taking entrywise absolute values gives a matrix dominated by
+$(M_G+\Pi)/2$, a scalar contraction. Since uniformly curved spaces
+are superreflexive \cite[p.~14]{Pisier}, Theorem~\ref{thm:example}
+separates the two classes.
+
+There is a parallel distinction on the level of the dual pairing.
+Pisier's characterization \cite[Theorem~9.2(iv)]{Pisier} gives
+uniform entrywise approximation of the pairing by Hilbert inner
+products for uniformly curved spaces. In (2) the approximation
+is from above and the error is small on average. The difference
+stems from positivity of the walk, as the last step of the proof
+of Theorem~\ref{thm:main} will show.
+
+The construction in Theorem~\ref{thm:example} uses real interpolation between variation and
+supremum norms, in the spirit of Pisier and Xu \cite{PX}. At each
+scale a weighted partition of the ordered index set approximates
+a discrete Stieltjes sum. A second Hilbert inner product dominates
+the error and is small on average for independent indices. This
+is the role of one-sided approximation in the example.
+
+\section{Couplings and regular graphs}\label{sec:couple}
+
+Drop zero marginal atoms when defining the following quantities.
+Write $W=P-\mu\nu^\top$ and set
+\[
+         \rho(P)=\|\diag(\mu)^{-1/2}W\diag(\nu)^{-1/2}\|_2 ,
+\]
+where $\|\cdot\|_2$ denotes the Euclidean operator norm. Thus
+$0\le\alpha(P)\le\rho(P)\le1$. By scalar duality and summing over
+orthogonal coordinates, for any Hilbert vectors $u_i,v_j$,
+\begin{equation}\label{hil}
+ \left|\sum_{ij}W_{ij}\langle u_i,v_j\rangle\right|
+       \le\rho(P)
+       \left(\sum_i\mu_i\|u_i\|^2\right)^{1/2}
+       \left(\sum_j\nu_j\|v_j\|^2\right)^{1/2}.
+\end{equation}
+Define
+\[
+ R_X(P)=\sup_F\left|\sum_{ij}W_{ij}F_{ij}\right|,\qquad
+ r_X(t)=\sup_{\rho(P)\le t}R_X(P).
+\]
+For the joint law of the two ends of a uniform oriented edge in $G$,
+$\rho(P)=\eps(G)$ since $M_G-\Pi$ vanishes on constants.
+
+\begin{lemma}\label{trunc}
+For every finite regular graph $G$ with $\eps(G)=t$, and every $B\ge1$,
+\[
+               \eps(G,X)\le B^2 r_X(t)+4/B+2t .
+\]
+\end{lemma}
+
+\begin{proof}
+By duality of finite $\ell_2$ sums the norm on mean-zero functions
+is at most the supremum of $|\sum W_{ij}y_j(x_i)|$ over inputs
+and dual tests of respective $L_2$ norms at most one for the edge
+law. Set $x_i$ to zero where $\|x_i\|>B$. The error is bounded by
+the sum of the expectations under $P$ and $\mu\nu^\top$ of
+$\|x_i\|\ind_{\{\|x_i\|>B\}}\|y_j\|$. The product expectation is
+at most $1/B$ and the two expectations differ by at most $t$
+by \eqref{hil}. Truncating $y$ costs at most the same amount.
+The truncated pairing contributes at most $B^2 r_X(t)$.
+\end{proof}
+
+\begin{lemma}\label{realization}
+Let $P$ be a finite joint law with $\rho(P)>0$. For every $\delta>0$
+there is a finite simple connected nonbipartite regular graph $G$
+with
+\[
+       \eps(G)\le \rho(P)/2+\delta,\qquad
+       R_X(P)\le 4\eps(G,X)+\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to treat rational $P$. Indeed laws on fixed finite
+index sets with positive marginals can be approximated by rational
+ones, $\rho$ is continuous there, and changing $W$ costs at most the
+sum of the absolute changes of its entries in $R_X$. Take positive
+marginals throughout.
+
+\smallskip\noindent\emph{Making a reversible walk.}
+Use the state space of pairs $(i,j)$ with probability $\mu_i\nu_j$.
+From $(i,j)$ first consider the transition $U$ that draws
+$i'$ with law $\mu$ and independently $j'$ with law $P_{ij'}/\mu_i$.
+Its adjoint draws $j'$ with law $\nu$ and independently $i'$ with
+law $P_{i'j}/\nu_j$. On the orthogonal sum of the two mean-zero
+one-coordinate subspaces, $Q=(U+U^*)/2$ is the self-adjoint
+off-diagonal dilation of the conditional expectation on centered
+functions, scaled by $1/2$. On the orthogonal complement of those
+subspaces and the constants it vanishes, since both conditional
+averages vanish. Thus its scalar norm off constants is $\rho(P)/2$.
+
+For unit-ball lists let $f(i,j)=x_i-\sum_a\mu_a x_a$. Its $L_2$
+norm is at most two and it has mean zero. Testing $Qf$ against
+$y_j$ gives
+\[
+       \sum_{ij}\mu_i\nu_j y_j((Qf)(i,j))
+                =\tfrac12\sum_{ij} W_{ij}y_j(x_i) .
+\]
+This proves the factor four as soon as $Q$ is represented by a graph
+on functions constant on vertex classes.
+
+\smallskip\noindent\emph{Replacing weights by edges.}
+First split each state into equal-mass copies in proportion to its
+rational mass, choosing uniformly among copies of each destination.
+This gives a symmetric rational stochastic matrix $A$ on $q$ states.
+The extra mean-zero directions within each class are sent to zero.
+
+Take arbitrarily large even integers $d$ with all $d A_{ab}$ even
+integers and put $m=2d+1$. Replace every state by a copy of
+$\Z/m\Z$. Between distinct classes $a,b$ use the shifts in a set
+$S_{ab}\subset\Z/m\Z$ of size $d A_{ab}$, with $S_{ba}=-S_{ab}$.
+Within class $a$ use $d A_{aa}/2$ distinct pairs of opposite
+nonzero shifts. This defines a simple undirected $d$-regular graph.
+On functions constant within classes the walk is $A$.
+
+The shifts can be chosen so the norm on the remaining directions
+tends to zero. For clarity, for each block choose uniformly a subset
+of the required size, from all shifts off the diagonal or from
+opposite pairs on the diagonal. At a nonzero frequency the matrix
+entry is $d^{-1}$ times the sum of the chosen character values
+(or pair sums). Their total population sum is zero off the diagonal
+and $-1$ on it. To see uniform concentration, first select each
+population element independently with probability equal to the
+desired fraction. Both the size and each character sum differ
+from their expectations by at most $d^{7/8}$ simultaneously for
+some choice, for large $d$. Indeed each centered fourth moment
+is $O(d^2)$ by independence and boundedness, since terms with
+a singleton index vanish. Apply Markov's inequality and a union
+bound to $O(q^2d)$ sums, separating real and imaginary parts.
+Adjusting the sizes exactly costs at most $O(d^{7/8})$ in each sum.
+Thus all the normalized entries at nonzero frequencies are
+$O(d^{-1/8})$. Fourier decomposition on the cyclic coordinate
+bounds the extra operator norms by $O(qd^{-1/8})$.
+
+Since $q$ is fixed and $\rho(P)/2\le1/2$, the resulting graph has
+scalar norm off constants strictly below one for large $d$, hence
+is connected and nonbipartite. The preceding test on the original
+states lifts unchanged. This proves the lemma.
+\end{proof}
+
+\section{The duality pairing}\label{sec:duality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{realization} shows that (1) implies $r_X(t)\to0$ as
+$t\downarrow0$. The case $\rho(P)=0$ is independence.
+If (1) has a power bound, then $r_X$ has a power bound as well.
+
+\smallskip\noindent\emph{From $r_X$ to a majorant.}
+Let $0<\eta\le1$. Choose $0<t\le1$ so that $r_X(t)\le\eta/2$.
+Since $R_X(P)\le2$, for $C=2/t$ we have
+\[
+           \sum_{ij}W_{ij} F_{ij}\le\eta/2+C\rho(P)
+\]
+for every coupling with the prescribed marginals. Assume first
+that all marginal weights are positive. By duality of operator
+and nuclear norms, $C\rho(P)$ is the maximum of $\sum W_{ij}H_{ij}$
+over matrices $H$ satisfying
+$\|\diag(\mu)^{1/2}H\diag(\nu)^{1/2}\|_*\le C$, where
+$\|\cdot\|_*$ is the sum of singular values. Both the coupling
+polytope and this matrix ball are compact convex sets. Applying
+finite-dimensional minimax to $\sum W_{ij}(F-H)_{ij}$ gives one
+such $H$ satisfying
+\[
+          \sup_{P}\sum_{ij}W_{ij}(F-H)_{ij}\le\eta/2 .
+\]
+Factor the weighted matrix as $AB^\top$ by taking its singular
+value decomposition and splitting each singular value into
+two square roots. With $u_i=A_{i,\cdot}/\sqrt{\mu_i}$ and
+$v_j=B_{j,\cdot}/\sqrt{\nu_j}$ we have
+\[
+ H_{ij}=\langle u_i,v_j\rangle,\qquad
+ \sum_i\mu_i\|u_i\|^2=\sum_j\nu_j\|v_j\|^2\le C .
+\]
+Center the two vector lists at their respective means, calling
+the new pairing matrix $H$ again. This subtracts row and column
+terms, which pair to zero with $W$, and decreases the second moments.
+
+The linear programming dual of maximizing
+$\sum P_{ij}(F-H)_{ij}$ gives scalars $a_i,b_j$ with
+$a_i+b_j\ge(F-H)_{ij}$ and with sum of their marginal means equal
+to that maximum. Thus
+\[
+          K_{ij}=H_{ij}+a_i+b_j\ge F_{ij},\qquad
+          \sum\mu_i\nu_j(K-F)_{ij}\le\eta/2 .
+\]
+Normalize $\sum\nu_j b_j=0$. Centering and $|F_{ij}|\le1$ give
+$a_i\ge-1$, $\sum\mu_i a_i\le2$, and $b_j\ge-3$. Consequently
+$\sum\mu_i|a_i|\le4$ and $\sum\nu_j|b_j|\le6$.
+
+Put $L=4(2C+10)/\eta$. Keep rows where
+$\|u_i\|^2+|a_i|\le L$ and columns where $\|v_j\|^2+|b_j|\le L$.
+Their product misses mass at most $\eta/4$. Replace $K$ outside
+this rectangle by $1$, also using $1$ on any omitted zero-mass
+rows and columns. This increases the average error by at most
+$\eta/2$. The new matrix is the all-ones matrix plus the restriction
+of $H+a+b-1$ to the rectangle, extended by zeros. Its $\g_2$
+norm is at most $3L+2$ by explicit factorization of each term.
+This proves (2). A power bound for $r_X$ permits a polynomial
+bound in $1/\eta$ on $L$.
+
+\smallskip\noindent\emph{Returning to measures and graphs.}
+If (2) holds, positivity of $P$ gives
+\[
+ \sum W_{ij}F_{ij}\le\eta+\sum W_{ij}K_{ij}
+       \le \eta+4K_{\mathrm G}\alpha(P) C(\eta).
+\]
+The last step is the real Grothendieck inequality
+\cite[Theorem~1.1]{Groth}.
+Indeed the maximum against two sign lists is $4\alpha(P)$
+because $W$ has zero marginals. Apply the same argument to $-F$.
+This proves (3), with power control by balancing the terms if
+$C(\eta)$ grows polynomially. Finally $\alpha\le\rho$ shows that
+(3) implies $r_X(t)\to0$. Lemma~\ref{trunc} gives (1) by first
+fixing $B$ and then letting $B\to\infty$. If $r_X(t)=O(t^a)$ for
+$a>0$, taking $B=t^{-a/3}$ gives a power bound. This closes both
+cycles of implications.
+\end{proof}
+
+\clearpage
+\section{A bound for ordered sums}\label{sec:ordered}
+
+For a vector $v=(v(1),\ldots,v(n))$, let
+\[
+     V(v)=\sum_{a=1}^n|v(a)-v(a+1)|,\qquad v(n+1)=0 .
+\]
+For another vector $w$ write $z(a)=\sum_{b=1}^a w(b)$ and $z(0)=0$.
+We use the following estimate with constants independent of the length
+of the ordered set and the variation bound.
+
+\begin{lemma}\label{ordered}
+Let $N\ge1$. Suppose
+\[
+    \|v_i\|_\infty\le1,\quad V(v_i)\le N,\qquad
+    \|z_j\|_\infty\le1,\quad \|w_j\|_1\le N
+\]
+for all indices, with $z_j$ the partial sums of $w_j$. Put
+$D_{ij}=N^{-1}\sum_{a=1}^n v_i(a)w_j(a)$. For any coupling $P$ and
+any nonnegative weights $s_i,t_j$,
+\begin{equation}\label{orderedbound}
+     \left|\sum W_{ij}s_it_jD_{ij}\right|
+       \le C\rho(P)^{2/3}
+                 \|s\|_{L_2(\mu)}\|t\|_{L_2(\nu)}
+\end{equation}
+for a universal $C$.
+\end{lemma}
+
+\begin{proof}
+Normalize the two $L_2$ norms to one, the zero cases being immediate.
+Fix $0<\delta\le1$. Assign to position $a$ the mass
+\[
+ m(a)=\sum_i\mu_i s_i |v_i(a)-v_i(a+1)|
+             +\sum_j\nu_j t_j |w_j(a)| .
+\]
+Its total is at most $2N$. Partition $[1,n]$ into consecutive intervals
+$I$ so that each has mass at most $\delta$ or is a singleton and the
+number of intervals is at most $1+4N/\delta$. Indeed, start with
+singletons and merge adjacent intervals whenever their combined
+mass is at most $\delta$. In the final partition each pair of
+consecutive intervals has combined mass greater than $\delta$.
+
+\smallskip\noindent\emph{The main term.}
+Write $l_I$ for the first position of $I$ and set
+\[
+        D^0_{ij}=\frac1N\sum_I v_i(l_I)\sum_{a\in I} w_j(a).
+\]
+The first vector of interval values has norm at most
+$\sqrt{1+4N/\delta}$. Every interval sum of $w_j$ has magnitude
+at most two, and the sum of their magnitudes is at most $N$.
+Thus $\g_2(D^0)\le\sqrt{10/\delta}$, and \eqref{hil} bounds the
+weighted covariance of $D^0$ by $\sqrt{10/\delta}\,\rho(P)$.
+
+\smallskip\noindent\emph{The error.}
+For each interval set
+\[
+   A_{iI}=\sum_{a\in I}|v_i(a)-v_i(a+1)|,\qquad
+   B_{jI}=\sum_{a\in I}|w_j(a)|.
+\]
+The unnormalized error on $I$ is
+$\sum_{a\in I}(v_i(a)-v_i(l_I))w_j(a)$. Its magnitude is bounded
+by $A_{iI} B_{jI}$ and by $2B_{jI}$. It is also bounded by $2A_{iI}$.
+Indeed expanding the difference of the $v_i$ values into increments
+pairs each increment with a suffix sum of $w_j$ within $I$, of
+magnitude at most two. Singletons give zero error.
+
+For $a\ge0$ put
+\[
+        h(a)=\big(\min(a,1),\ind_{\{1<u\le a\}}\big)
+                    \in\R\oplus_2 L_2([1,\infty),du).
+\]
+Then $\|h(a)\|^2\le a$ and
+$\langle h(a),h(b)\rangle=\min(a,b,ab)$. Consequently
+\[
+   |D-D^0|_{ij}\le K_{ij}:=
+       \frac2N\sum_{I:\,|I|\ge2}
+                     \langle h(A_{iI}),h(B_{jI})\rangle ,
+               \qquad \g_2(K)\le2.
+\]
+The product average $\sum\mu_i\nu_j s_it_j K_{ij}$ is at most
+$2\delta$. To see this, use $\langle h(a),h(b)\rangle\le ab$,
+then $\sum_i\mu_i s_i A_{iI}\le\delta$ on these intervals and
+$\sum_{I,j}\nu_j t_j B_{jI}\le N$.
+Replacing the product law by $P$ costs at most $2\rho(P)$ by
+\eqref{hil}. Positivity now bounds the weighted covariance of the
+error in absolute value by $4\delta+2\rho(P)$.
+For $\rho(P)>0$ take $\delta=\rho(P)^{2/3}$ and add the two
+estimates. Independence gives the remaining case.
+\end{proof}
+
+\section{A nonreflexive example}\label{sec:space}
+
+We give the norm explicitly so all estimates are independent of
+interpolation conventions. On real finitely supported sequences put
+$N_k=2^k$ and
+\[
+      J_k(v)=\max\{V(v)/\sqrt{N_k},\ \sqrt{N_k}\|v\|_\infty\},
+                      \qquad k=0,1,\ldots .
+\]
+Here $V$ is unchanged by appending zeros. Define
+\begin{equation}\label{norm}
+      \|x\|_X=\inf_{x=\sum_k x_k}
+                  \left(\sum_k J_k(x_k)^2\right)^{1/2}
+\end{equation}
+over finite decompositions into finitely supported sequences. The
+triangle inequality follows by adding decompositions. Also
+$\|x\|_\infty\le\sqrt2\|x\|_X$ by Cauchy--Schwarz and
+$\sum_k 1/N_k=2$. Truncating to an initial segment decreases both
+endpoint norms by the triangle inequality. Thus for $x$ supported
+in $[1,n]$ all decompositions may be taken there.
+
+Let $X$ be the completion. It is separable and admits the continuous
+coordinate map to $c_0$ by the supremum norm estimate. The initial-segment indicators have norm
+at most one by taking $k=0$ alone. If $X$ were reflexive these
+indicators would have a weak cluster point with every coordinate
+one, impossible in $c_0$.
+
+\begin{lemma}\label{decomp}
+For any $y\in X^*$, identify its restriction to $[1,n]$ with its
+coefficient vector. This vector has a decomposition
+$y=\sum_{l\ge0} y_l$ and nonnegative numbers $b_l$ satisfying
+\[
+ \|y_l\|_1\le\sqrt{N_l}\,b_l,\quad
+ U(y_l):=\max_{a\le n}\left|\sum_{r\le a}y_l(r)\right|
+       \le b_l/\sqrt{N_l},\qquad
+      \left(\sum_l b_l^2\right)^{1/2}\le4\|y\|_{X^*}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $c_l=J_l^*(y)$ for the dual norm on this finite segment.
+For any finite family $(v_l)$,
+\[
+       \sum_l y(v_l)=y\Big(\sum_l v_l\Big)
+              \le\|y\|_{X^*}\Big(\sum_l J_l(v_l)^2\Big)^{1/2}.
+\]
+Thus $\sum_l c_l^2\le\|y\|_{X^*}^2$ by finite sum duality.
+The dual of $V$ is $U$ by summation by parts, since successive
+differences are free coordinates. Duality of a maximum gives
+$y=g_l+h_l$ with
+\[
+             \sqrt{N_l}\,U(g_l)+\|h_l\|_1/\sqrt{N_l}=c_l .
+\]
+For instance, extend the functional from the diagonal in the
+$\ell_\infty$ sum of the two endpoint spaces by Hahn--Banach.
+Since $U(g_l)\to0$, the vectors $h_l$ converge to $y$.
+Set $y_0=h_0$, $y_l=h_l-h_{l-1}=g_{l-1}-g_l$ for $l\ge1$.
+The two descriptions give the two estimates with
+$b_l=2(c_l+c_{l-1})$, where $c_{-1}=0$ and
+$U(h_0)\le\|h_0\|_1$. Their square sum has the required bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:example}]
+We show for every coupling that
+\begin{equation}\label{allbound}
+ \left|\sum_{ij} W_{ij} y_j(x_i)\right|
+ \le C\rho(P)^{1/3}
+        \|x\|_{L_2(\mu;X)}\|y\|_{L_2(\nu;X^*)}.
+\end{equation}
+By density take all $x_i$ supported on the same finite segment.
+Choose decompositions in \eqref{norm} within a factor two of
+the infimum, and put $a_{ik}=J_k(x_{ik})$ for their summands.
+Apply Lemma~\ref{decomp} to $y_j$, with summands $y_{jl}$ and bounds
+$b_{jl}$. Write $A_k=\|(a_{ik})_i\|_{L_2(\mu)}$ and
+$B_l=\|(b_{jl})_j\|_{L_2(\nu)}$. Thus
+\[
+      \|A\|_2\le2\|x\|_{L_2(\mu;X)},\qquad
+      \|B\|_2\le4\|y\|_{L_2(\nu;X^*)}.
+\]
+
+Fix $k,l$ and let $h=|k-l|$. The two elementary pairing bounds
+$\|x_{ik}\|_\infty\|y_{jl}\|_1$ and $V(x_{ik})U(y_{jl})$ give
+\[
+             |y_{jl}(x_{ik})|\le 2^{-h/2} a_{ik} b_{jl}.
+\]
+Cauchy--Schwarz for each of the two laws $P,\mu\nu^\top$ bounds
+the covariance at these scales by $2^{1-h/2}A_k B_l$.
+
+A second bound uses Lemma~\ref{ordered} with $N=\max(N_k,N_l)$,
+$s_i=a_{ik}$, $t_j=b_{jl}$ and
+\[
+                v_i=\frac{\sqrt{N_k}}{a_{ik}} x_{ik},\qquad
+                w_j=\frac{\sqrt{N_l}}{b_{jl}} y_{jl},
+\]
+where zero denominators give zero vectors. The normalized vectors
+satisfy all the bounds of that lemma. Since
+$N/\sqrt{N_k N_l}=2^{h/2}$ we obtain
+\[
+ \left|\sum_{ij}W_{ij}y_{jl}(x_{ik})\right|
+   \le C \min\{2^{-h/2},\ 2^{h/2}\rho(P)^{2/3}\}\,A_k B_l .
+\]
+On each fixed diagonal $k-l$ the sum of $A_k B_l$ is at most
+$\|A\|_2\|B\|_2$. Summing the first bound alone justifies absolute
+convergence of the pairing expansion. For $0<\rho=\rho(P)\le1$,
+splitting at $2^h=\rho^{-2/3}$ gives
+\[
+   \sum_{h\ge0}\min\{2^{-h/2},2^{h/2}\rho^{2/3}\}\le C\rho^{1/3}
+\]
+by two geometric sums. This proves \eqref{allbound}, the case
+$\rho=0$ being immediate. For the oriented edge law it gives the
+desired graph estimate by duality.
+
+For a complex example take the complexification with norm
+\[
+        \|x+\mathrm i y\|^2=\frac1\pi\int_0^{2\pi}
+                  \|x\cos u+y\sin u\|_X^2\,du.
+\]
+Rotation of the variable proves invariance under complex phases.
+The triangle inequality holds by Minkowski, and integrating against
+$\cos u$ and $\sin u$ recovers each coordinate with norm at most
+the displayed norm. Thus it is complete and contains $X$ isometrically
+as a closed real subspace. The graph inequality follows by applying
+the real inequality at each $u$ and integrating the squares.
+\end{proof}
+
+\subsection*{Scope and provenance}
+The characterization concerns the norm of the walk on mean-zero
+functions as the scalar norm tends to zero. It makes no assertion
+that every fixed scalar gap yields a vector-valued norm strictly
+below one. Wentao Li initiated the investigation. ChatGPT (OpenAI)
+developed the proof and prepared the manuscript. The proof is not
+formalized.
+
+\begin{thebibliography}{PX}
+\raggedright
+\bibitem[B]{Bradley}
+R.~C.~Bradley. Basic properties of strong mixing conditions.
+A survey and some open questions. \emph{Probab. Surv.}
+\textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{doi:10.1214/154957805100000104}.
+\href{https://arxiv.org/pdf/math/0511078}{arXiv:math/0511078}.
+
+\bibitem[P]{Pisier}
+G.~Pisier. Complex interpolation between Hilbert, Banach and operator
+spaces. \emph{Mem. Amer. Math. Soc.} \textbf{208} (2010), no.~978.
+\href{https://doi.org/10.1090/S0065-9266-10-00601-0}{doi:10.1090/S0065-9266-10-00601-0}.
+Numbering follows \href{https://arxiv.org/pdf/0802.0476v5}{arXiv:0802.0476v5},
+pp.~15--17.
+
+\bibitem[G]{Groth}
+G.~Pisier. Grothendieck's theorem, past and present.
+\emph{Bull. Amer. Math. Soc.} \textbf{49} (2012), 237--323.
+\href{https://doi.org/10.1090/S0273-0979-2011-01348-9}{doi:10.1090/S0273-0979-2011-01348-9}.
+\href{https://arxiv.org/pdf/1101.4195v3}{arXiv:1101.4195v3}.
+
+\bibitem[PX]{PX}
+G.~Pisier and Q.~Xu. Random series in the real interpolation spaces
+between the spaces $v_p$. In \emph{Geometrical Aspects of Functional
+Analysis}, Lecture Notes in Math. \textbf{1267}, Springer, 1987, 185--209.
+\href{https://doi.org/10.1007/BFb0078146}{doi:10.1007/BFb0078146}.
+\end{thebibliography}
+\end{document}

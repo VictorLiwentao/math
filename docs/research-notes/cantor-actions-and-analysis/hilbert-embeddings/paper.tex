@@ -1,0 +1,391 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Hilbert embeddings for balls of uniformly curved Banach spaces}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}
+\title[Hilbert embeddings and uniform curvature]{Hilbert embeddings for balls of uniformly curved Banach spaces}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\En}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{abstract}
+The unit ball of every uniformly curved Banach space embeds
+uniformly into a Hilbert space by a $1/2$-H\"older map. We bound
+its inverse modulus in terms of Pisier's curvature modulus. This
+answers a question of Fantato and Ferenczi about unit spheres.
+The proof transfers a scalar comparison of two graph Dirichlet
+forms to a lower bound on a Banach-valued first moment. We choose
+the vertex measure using the edge lengths of the given configuration.
+This keeps a graph resolvent close to the configuration even when
+the graph has arbitrarily large weighted degrees.
+\end{abstract}
+\maketitle
+
+\section{The embedding theorem}
+
+Let $X$ be a real or complex Banach space with closed unit ball
+$B_X$ and unit sphere $S_X$. For a scalar matrix $T$ write $\|T\|_2$
+for its Euclidean operator norm, $\|T\|_{\reg}=\||T|\|_2$ for the
+same norm after taking entrywise absolute values, and
+$\|T\|_X$ for the norm of the amplification between the corresponding
+$\ell_2$ sums of copies of $X$. Pisier's modulus \cite[(2.2)]{Pisier}
+is
+\[
+ \Delta_X(\eps)=\sup\{\|T\|_X:\|T\|_{\reg}\le 1,\ \|T\|_2\le\eps\},
+                 \qquad 0<\eps\le1 ,
+\]
+where $T$ ranges over all finite scalar matrices. Padding by zeros
+permits rectangular matrices. The space $X$ is \emph{uniformly
+curved} if $\Delta_X(\eps)\to0$ as $\eps\to0$.
+
+\begin{main}\label{main}
+If $X$ is uniformly curved, there are a Hilbert space $H$ and a
+uniform embedding $F:B_X\to H$ with $F(0)=0$ such that for any
+distinct $x,y\in B_X$, writing $d=\|x-y\|$, one has
+\begin{equation}\label{target}
+ \frac{\eps d}{4}\ \le\ \|F(x)-F(y)\|_H\ \le\ \sqrt d
+ \qquad\text{whenever }0<\eps\le1,\quad\Delta_X(\eps)\le d/16 .
+\end{equation}
+If $X$ is separable one may take $H=\ell_2$.
+\end{main}
+
+For any $s>0$ the same $\eps>0$ works for all pairs at distance
+at least $s$. This is the uniform continuity of the inverse on the
+image. The estimate places no power-law assumption on $\Delta_X$.
+
+\begin{corollary}\label{sphere}
+The sphere of every uniformly curved Banach space embeds uniformly
+into a Hilbert sphere.
+\end{corollary}
+
+\begin{proof}
+By \eqref{target}, $\|F(x)\|\le1$ on the ball. On $S_X$ use the map
+\[
+ x\longmapsto \left(F(x)/2,\sqrt{1-\|F(x)\|^2/4}\right)
+           \in S_{H\oplus_2\R}.
+\]
+Its last coordinate is a Lipschitz function of $\|F(x)\|$ on $[0,1]$.
+The first coordinate preserves half of each image distance.
+\end{proof}
+
+Corollary~\ref{sphere} answers the question following
+Remark~5.11 of Fantato and Ferenczi \cite{FF}. They obtained
+bi-H\"older estimates under a power bound on $\Delta_X$ using
+interpolation. Our proof works directly with the matrix inequality.
+The issue cannot be settled using superreflexivity alone, in view of
+the example of Cheng and Wang \cite{CW}.
+
+\begin{corollary}\label{propertyH}
+Every separable infinite-dimensional real uniformly curved Banach
+space has Kasparov--Yu's Property~\textup{(H)}.
+Consequently, if a countable discrete group admits a coarse embedding
+into a uniformly curved Banach space, the strong Novikov conjecture
+with coefficients holds for that group.
+\end{corollary}
+
+\begin{proof}
+Apply Cheng, Wang and Zhang \cite[Theorem~A]{CWZ} to
+Corollary~\ref{sphere}. This uses the degree-one formulation
+of Property~(H) in \cite[Definition~1.1]{KY}.
+
+For the consequence, equip the group with a proper left-invariant
+length metric. The closed real span of the image is separable and
+uniformly curved. Indeed, amplification by a real matrix on that
+span is a restriction of the original amplification. If this span
+is finite-dimensional, it embeds linearly with finite distortion
+into $\ell_2$. Thus in either case the group coarsely embeds into
+a space with Property~(H). By \cite[Theorem~1.2]{KY}, the
+Baum--Connes assembly map for every $C^*$-algebra carrying an
+action of the group is injective.
+\end{proof}
+
+\subsection*{Idea of proof}
+Suppose a finite configuration in $B_X$ cannot be mapped into a
+Hilbert space with the desired upper bound while giving a prescribed minimum
+image distance to pairs originally at least $s$ apart. Separation of squared Hilbert
+distance matrices then produces a scalar inequality
+$\En_\beta\le\En_\alpha$ for two graph energies.
+The measure $\beta$ is a probability on the distant pairs. The
+product of the $\alpha$-weights with the given edge lengths has
+small total mass. The $\alpha$-weights themselves can be very large.
+
+We put the endpoint masses of $\beta$ and of the normalized product
+measure on the vertices. For this choice, applying the
+$\alpha$-Laplacian to the original configuration gives a small
+vector at \emph{each} vertex. Thus its resolvent nearly fixes the
+configuration. On the other hand, scalar energy comparison makes
+the $\beta$-gradient of that resolvent small on scalar functions,
+and uniform curvature transfers the bound to $X$. The two
+conclusions contradict the separation of the $\beta$-pairs.
+
+\section{A weighted energy comparison}\label{sec:transfer}
+
+Let $V$ be a finite set and $E$ the set of unordered pairs of
+distinct vertices. For nonnegative weights $\gamma=(\gamma_e)_{e\in E}$
+and a scalar function $g$ on $V$, put
+\[
+   \En_\gamma(g)=\sum_{\{i,j\}\in E}\gamma_{ij}|g_i-g_j|^2 .
+\]
+We use each unordered pair once and write $\gamma_{ij}=\gamma_{ji}$
+with $\gamma_{ii}=0$. For a configuration $(x_i)_{i\in V}$ in $B_X$
+write $d_{ij}=\|x_i-x_j\|$.
+
+\begin{proposition}\label{transfer}
+Suppose the $x_i$ are distinct and the weights $\alpha,\beta\ge0$
+satisfy
+\[
+ \En_\beta(g)\le\En_\alpha(g)\quad\text{for every scalar }g,\qquad
+ \sum_{e\in E}\beta_e=1 .
+\]
+Then, with $c=\sum_{e\in E}\alpha_e d_e$, for every $0<\eps\le1$,
+\begin{equation}\label{comparison}
+ \left(\sum_{e\in E}\beta_e d_e^2\right)^{1/2}
+ \le 2\sqrt2\left(\Delta_X(\eps)+\frac{c}{8\eps^2}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Some $\alpha_e$ is positive by the energy inequality, so $c>0$.
+Put a mass on the vertices by
+\begin{equation}\label{pi}
+       \pi_i=\sum_j\left(\beta_{ij}+\alpha_{ij}d_{ij}/c\right).
+\end{equation}
+The total mass is four. Remove the vertices of zero mass, which are
+isolated for both weights. Let $D$ act on $\ell_2(V,\pi)$ by
+\[
+             (Dg)_i=\frac{1}{\pi_i}\sum_j\alpha_{ij}(g_i-g_j).
+\]
+It is positive semidefinite and self-adjoint there, with
+$\langle Dg,g\rangle_\pi=\En_\alpha(g)$. Regard $x=(x_i)$ as an
+element of $\ell_2(V,\pi;X)$ and use the same notation for scalar
+operators and their amplifications. From \eqref{pi} we have
+\begin{equation}\label{cost}
+     \|x\|_{\ell_2(\pi;X)}\le2,\qquad
+     \|(Dx)_i\|\le\frac1{\pi_i}\sum_j\alpha_{ij}d_{ij}\le c,\qquad
+     \|Dx\|_{\ell_2(\pi;X)}\le2c .
+\end{equation}
+
+\smallskip\noindent\emph{The resolvent and its gradient.}
+For $t>0$ set $R_t=(I+tD)^{-1}$. It has nonnegative entries.
+Indeed if $g+tDg$ is real and nonnegative, a strictly negative
+minimum of $g$ gives a contradiction at that vertex.
+Since $R_t$ is a scalar contraction, positivity makes it a regular
+contraction. The weighted versions of all three operator norms
+are computed by identifying $\ell_2(V,\pi)$ with ordinary $\ell_2(V)$
+via multiplication by $\sqrt{\pi_i}$ in coordinate $i$. This positive
+diagonal change also intertwines entrywise absolute values.
+
+Orient the pairs arbitrarily and define $Q:\ell_2(V,\pi)\to\ell_2(E)$
+by $(Qg)_{\{i,j\}}=\sqrt{\beta_{ij}}(g_i-g_j)$ in the chosen orientation.
+For all scalar $g$,
+\[
+       \||Q|g\|_2^2\le
+        2\sum_{\{i,j\}\in E}\beta_{ij}(|g_i|^2+|g_j|^2)
+        \le 2\|g\|_{\ell_2(\pi)}^2 .
+\]
+Thus $\|Q\|_{\reg}\le\sqrt2$ and $\|QR_t\|_{\reg}\le\sqrt2$.
+Here regular norms are submultiplicative by entrywise domination.
+The scalar energy comparison and the spectral theorem give
+\begin{align*}
+   \|QR_tg\|_2^2
+   &\le \En_\alpha(R_tg)
+       =\|D^{1/2}R_tg\|_{\ell_2(\pi)}^2\\
+   &\le\sup_{\lambda\ge0}\frac{\lambda}{(1+t\lambda)^2}
+                  \|g\|_{\ell_2(\pi)}^2
+       = \frac1{4t}\|g\|_{\ell_2(\pi)}^2 .
+\end{align*}
+Comparison on real functions suffices, since real and imaginary
+energies add. The matrices themselves have real entries.
+
+\smallskip\noindent\emph{Applying curvature.}
+Take $t=1/(8\eps^2)$. The matrix $QR_t/\sqrt2$ has scalar norm at
+most $\eps$ and regular norm at most one. Thus
+\[
+              \|QR_tx\|_{\ell_2(E;X)}
+              \le 2\sqrt2\,\Delta_X(\eps).
+\]
+The remaining error has no curvature factor. Using
+$I-R_t=tR_tD$ and \eqref{cost},
+\[
+ \|Q(I-R_t)x\|_{\ell_2(E;X)}
+       \le t\|QR_t\|_{\reg}\,\|Dx\|_{\ell_2(\pi;X)}
+       \le 2\sqrt2\, t c.
+\]
+Adding the bounds gives \eqref{comparison} because the left side
+of that inequality is $\|Qx\|_{\ell_2(E;X)}$.
+\end{proof}
+
+\begin{corollary}\label{costlower}
+If $\beta$ in Proposition~\ref{transfer} is supported on pairs with
+$d_e\ge s>0$ and $\Delta_X(\eps)\le s/8$, then
+\[
+                        \sum_e\alpha_e d_e\ \ge\ s\eps^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+If $c\le s\eps^2$, the right side of \eqref{comparison} is at most
+$s/\sqrt2$, while the left side is at least $s$.
+\end{proof}
+
+\section{Constructing a single map}
+
+We give the separation argument explicitly. It belongs to the
+duality approach to Euclidean embeddings of finite metrics
+\cite{LLR} and is related to the Poincar\'e obstructions for
+coarse embeddings in \cite{Tessera}. Here the upper bound is on
+the squared Hilbert distance at every pair, while the positive
+lower bound is imposed only beyond a specified scale.
+
+\begin{lemma}\label{dual}
+Fix a finite metric space $(V,d)$, a set $A\subseteq E$ of pairs
+and a number $b>0$. Suppose
+\begin{equation}\label{dualtest}
+                         \sum_{e\in E}\alpha_e d_e\ge b
+\end{equation}
+whenever $\alpha,\beta$ are nonnegative weights with
+$\En_\beta\le\En_\alpha$ on real functions and $\beta$ a probability
+supported on $A$. Then there are vectors $(h_i)_{i\in V}$ in a
+real Hilbert space such that
+\begin{equation}\label{bound1}
+  \|h_i-h_j\|^2\le d_{ij}\quad(\{i,j\}\in E),\qquad
+  \|h_i-h_j\|^2\ge b\quad(\{i,j\}\in A).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The set $K\subseteq\R^E$ of squared Hilbert distance vectors is a
+closed convex cone. Convexity follows from orthogonal sums. To see
+closedness, fix a base point $o$ and extend $q\in\R^E$ by symmetry
+and zero diagonal. Then $q\in K$ precisely when the matrix
+\[
+         G_{ij}(q)=(q_{io}+q_{jo}-q_{ij})/2
+\]
+is positive semidefinite, by the Gram representation with $h_o=0$.
+
+If $A$ is empty, the zero map suffices. A single edge of $A$ with
+$\alpha=\beta$ concentrated there shows $b\le d_e$ on $A$. Hence
+the intervals in \eqref{bound1} give a nonempty compact box $B$
+with lower endpoints $b\mathbf 1_A$ and upper endpoints $d$.
+If $K$ and $B$ were disjoint, strict separation and the cone property
+would give $u\in\R^E$ such that
+\[
+      \inf_{q\in B} u\cdot q>0,\qquad u\cdot q\le0\quad(q\in K).
+\]
+Set $\beta=u_+$, $\alpha=u_-$. Testing one-dimensional maps gives
+$\En_\beta\le\En_\alpha$, while evaluating the infimum gives
+$b\sum_{e\in A}\beta_e>\sum_e\alpha_e d_e$. Discarding $\beta$
+outside $A$ only decreases its energy. Dividing both weights by
+$\sum_{e\in A}\beta_e>0$ now contradicts \eqref{dualtest}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $0<s\le2$ let
+\[
+        \sigma(s)=\sup\{\eps\in(0,1]:\Delta_X(\eps)\le s/8\}.
+\]
+Uniform curvature gives $\sigma(s)>0$. By
+Corollary~\ref{costlower}, on any finite subset of $B_X$ the
+hypothesis of Lemma~\ref{dual} holds for
+$A=\{e:d_e\ge s\}$ and $b=s\sigma(s)^2$. Taking the supremum
+here requires no continuity of $\Delta_X$.
+
+For each $s$ the same bounds hold on the whole ball. Indeed, consider
+the compact product of the closed intervals in \eqref{bound1} over
+all unordered pairs of distinct points of $B_X$. Impose positive
+semidefiniteness of $G(q)$ on every finite set containing $o=0$.
+These are closed conditions with the finite intersection property
+by Lemma~\ref{dual}, applied to the union of those finite sets.
+The resulting positive semidefinite kernel is a Gram kernel, as
+seen by quotienting the formal span by the null space and completing.
+We obtain a map $F_s:B_X\to H_s$ taking zero to zero with
+\[
+    s\sigma(s)^2\mathbf 1_{\{d\ge s\}}
+       \le\|F_s(x)-F_s(y)\|^2\le d,\qquad d=\|x-y\|.
+\]
+
+Let $s_j=2^{1-j}$ for integers $j\ge0$ and put
+\[
+           F(x)=\bigoplus_{j\ge0}\frac{\sqrt{s_j}}{2}\,F_{s_j}(x).
+\]
+As $\sum_js_j=4$, the map is well defined and satisfies the upper
+bound in \eqref{target}. For $d>0$ choose $j$ with $s_j\le d<2s_j$.
+Every $\eps$ as in \eqref{target} satisfies
+$\Delta_X(\eps)\le d/16\le s_j/8$, so $\sigma(s_j)\ge\eps$. This
+one coordinate gives
+\[
+          \|F(x)-F(y)\|\ge s_j\sigma(s_j)/2\ge d\eps/4 .
+\]
+For separable $X$ the closed linear span of the image is separable
+and embeds isometrically into $\ell_2$.
+\end{proof}
+
+\subsection*{Scope and provenance}
+The conclusion concerns uniform embeddings into Hilbert space.
+Surjectivity onto a Hilbert sphere and coarse embeddability of
+the unbounded Banach space are separate questions. Wentao Li
+initiated this investigation. ChatGPT (OpenAI) developed the proof
+and prepared the manuscript. The proof is not formalized.
+
+\begin{thebibliography}{CWZ}
+\raggedright
+\bibitem[CW]{CW}
+Q.~Cheng and Z.~Wang. A super-reflexive Banach space whose unit sphere
+does not uniformly embed into Hilbert space.
+\href{https://arxiv.org/abs/2612.22918v2}{arXiv:2612.22918v2}, 2026.
+
+\bibitem[CWZ]{CWZ}
+Q.~Cheng, Y.~Wang and Y.~Zhang. Uniform embeddings of Banach space
+spheres into Hilbert spaces and Property~(H).
+\href{https://arxiv.org/abs/2610.06543v1}{arXiv:2610.06543v1}, 2026.
+
+\bibitem[FF]{FF}
+G.~Fantato and V.~Ferenczi. Bi-H\"older maps between spheres of Banach
+spaces via complex interpolation of families.
+\href{https://arxiv.org/pdf/2612.37423v1}{arXiv:2612.37423v1}, 2026.
+See \S5.4, p.~25.
+
+\bibitem[KY]{KY}
+G.~Kasparov and G.~Yu. The Novikov conjecture and geometry of Banach
+spaces. \emph{Geom. Topol.} \textbf{16} (2012), 1859--1880.
+\href{https://doi.org/10.2140/gt.2012.16.1859}{doi:10.2140/gt.2012.16.1859}.
+
+\bibitem[LLR]{LLR}
+N.~Linial, E.~London and Y.~Rabinovich. The geometry of graphs and
+some of its algorithmic applications.
+\emph{Combinatorica} \textbf{15} (1995), 215--245.
+\href{https://doi.org/10.1007/BF01200757}{doi:10.1007/BF01200757}.
+
+\bibitem[P]{Pisier}
+G.~Pisier. Complex interpolation between Hilbert, Banach and operator
+spaces. \emph{Mem. Amer. Math. Soc.} \textbf{208} (2010), no.~978.
+\href{https://doi.org/10.1090/S0065-9266-10-00601-0}{doi:10.1090/S0065-9266-10-00601-0}.
+Numbering follows \href{https://arxiv.org/pdf/0802.0476v5}{arXiv:0802.0476v5}.
+
+\bibitem[T]{Tessera}
+R.~Tessera. Coarse embeddings into a Hilbert space, Haagerup Property
+and Poincar\'e inequalities. \emph{J. Topol. Anal.} \textbf{1} (2009),
+87--100.
+\href{https://doi.org/10.1142/S1793525309000047}{doi:10.1142/S1793525309000047}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+# Proof audit and literature
+
+## Exact question
+
+[Pisier, pp. 15–17, Problem 3.1](https://arxiv.org/pdf/0802.0476v5#page=15) asks for a characterization of the Banach spaces X for which ε(G,X) ≤ d(ε(G)) on finite regular nonbipartite graphs, with d tending to zero at zero. The walk is restricted to mean-zero functions with the L² norm. The norm of the centered walk on the whole space can differ on vector inputs. The proof respects this distinction.
+
+Theorem A characterizes precisely this class in terms of the pairing on the primal and dual unit balls, without any graphs in the criterion. It also identifies the class with one endpoint of Bradley’s comparison of dependence coefficients. Theorem B proves strict separation from uniformly curved spaces. Neither theorem requires a general statement about nonlinear spectral gaps for all superreflexive spaces.
+
+## Main checks
+
+1. For vector tests in the unit balls, the signed covariance uses P minus the product of its marginals. For L² tests of norm at most one, discarding entries above B in one list costs at most 2/B plus the scalar maximal correlation. This works even when some marginal masses are very small. Lemma 2.1 only needs an upper bound on the mean-zero operator norm.
+2. Lemma 2.2 starts with an arbitrary finite joint law P. The reversible walk on the product law has centered scalar norm ρ(P)/2. Its conditional expectation and its adjoint act between orthogonal coordinate subspaces, and it annihilates the space of functions with both conditional means zero. Centering the vector input costs a factor of at most two. The test for the walk produces half the original covariance, yielding the factor four.
+3. The rational lift first makes the stationary probability uniform. The cyclic lift then produces a simple graph. The number q of states is fixed before d tends to infinity. Every count has the required parity. Independent sampling is used only to choose the shifts. After rounding the set sizes exactly, each nonconstant Fourier entry tends to zero. The fourth moment O(d²) divided by d^(7/2) leaves O(d^(-3/2)) per event, enough for O(q²d) events.
+4. Minimax chooses a single matrix H simultaneously for all couplings of the given marginals. Centering its factors preserves the pairing against every covariance matrix W. The transportation dual supplies additive row and column terms. Their marginal L¹ bounds and the L² bounds for the centered factors justify replacing the majorant by the constant one off a product rectangle. The upper bound on the average error uses independence. In the reverse implication the pointwise majorant is used under the positive joint law. Sign reversal handles the other inequality.
+5. Lemma 4.1 partitions using the weighted average variation of both lists. A singleton may have arbitrary mass and contributes zero error. For every other interval, summation by parts and the trivial estimates bound the error by twice the minimum of A, B and AB. This minimum has an explicit Hilbert representation. Only its average under the independent product law needs to be small. Its covariance costs at most twice the scalar maximal correlation.
+6. In (5.1) the primal decomposition is finite. On any fixed initial segment the dual norm of variation with terminal value zero is the maximum absolute prefix sum. The two descriptions of the telescoping dual coefficients give both scale estimates. The summation over scale differences uses the better of a decaying deterministic bound and an increasing bound with the correlation factor. The normalization at each scale introduces exactly 2^(|k−l|/2). Geometric summation gives ρ^(1/3). The argument works for L² vector inputs directly.
+7. The coordinate map to c₀ is continuous. The initial-segment indicators are bounded in the constructed norm and cannot have a weak cluster point since each coordinate must be one. The complex example contains the real space as a closed real subspace and inherits the graph inequality by integration.
+
+## Exact checks
+
+Run `python3 check.py` with assertions enabled. It checks the covariance identity on all pairs of coordinate indicators in 3,321 rational coupling tests. The graph test verifies simplicity, degree 32, the walk quotient, connectivity and nonbipartiteness of a 260-vertex cyclic lift. The ordered-sum test checks 571,860 interval inequalities and the matching Hilbert kernel identity on short sequences. The script does not prove the limiting lift estimate, minimax, compactness or infinite-dimensional assertions.
+
+## Literature and search
+
+- [Pisier, Theorem 9.2(iv)](https://arxiv.org/pdf/0802.0476v5#page=39) characterizes uniform curvature using uniform approximation of the pairing by Hilbert products. Theorem A here instead asks for a one-sided majorant with small product-average error. Theorem B distinguishes these classes.
+- [Bradley, §1.2](https://arxiv.org/pdf/math/0511078#page=4) introduces the dependence question used for the probabilistic formulation. [Pisier’s survey, Theorem 1.1](https://arxiv.org/pdf/1101.4195v3) gives the precise real Grothendieck inequality used in the proof.
+- [Pisier and Xu](https://doi.org/10.1007/BFb0078146) study real interpolation between variation spaces. The example uses an explicit dyadic norm of this kind. No claim of novelty is made for that underlying interpolation construction.
+- [De Laat and de la Salle](https://arxiv.org/abs/1705.03296v3) use uniform curvature to transfer spectral estimates for group actions. [Mimura](https://arxiv.org/abs/1310.4737) studies nonlinear Poincaré inequalities. [De la Salle](https://arxiv.org/abs/1307.2475) uses nonreflexive examples from Pisier and Xu in work on strong Banach property (T) for SL(3,ℝ). These are distinct from the characterization asked for in Problem 3.1.
+
+Searches on December 26, 2026 UTC included arXiv, DataCite, Crossref, Hexagon and GitHub using combinations of “Pisier”, “Problem 3.1”, “uniformly curved”, “graph”, “expander”, “mixing”, “Bradley”, “James space”, “Banach” and “Pisier–Xu”. No earlier resolution was identified in the material checked. Searches cannot establish priority.
