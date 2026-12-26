@@ -1,0 +1,326 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lp}{L_p[0,1]}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X_p}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\kex}{\kappa_{\rm ex}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand\themainthm{\Alph{mainthm}}
+\newtheorem{prop}[theorem]{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\title[Coarse embeddings of Lebesgue spaces]{A sharp obstruction to coarse embeddings\\of $L_p$ into $\ell_p$ above two}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026 (working draft)}
+\subjclass[2020]{Primary 46B85. Secondary 46B20, 46E30}
+\keywords{Coarse embedding, uniform embedding, separation ratio, Lebesgue space, Hamming cube}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A sharp obstruction to coarse embeddings of Lp into ell-p above two}}
+\begin{document}
+\begin{abstract}
+For every $2<p<\infty$ we give a negative answer to Baudier and Lancien's Problem 24. For any map from $L_p[0,1]$ into $\ell_p$, the infimum of the image distances over all pairs at any prescribed distance is at most the small-scale oscillation of the map. The constant one is optimal. It suffices to test the map on $\ell_p(\ell_2)$. The proof uses a fixed number of sign changes in each of several blocks, a comparison of two Walsh multipliers and concentration of successive coordinate projections. We also exclude coarse embeddings into $\ell_p\oplus\ell_2$.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+Can $L_p[0,1]$ coarsely embed into $\ell_p$ when $p>2$? Albiac and Baudier asked this in 2012 \cite[Question~6.5]{AB}. It reappears in Baudier and Lancien as Problem~24 \cite[\S9.7, p.~222]{BL}. We write $L_p=L_p[0,1]$ and work over the reals. For a map $F$ between metric spaces define
+\[
+ \omega(F)=\inf_{r>0}\ \sup_{d(x,y)\le r} d(Fx,Fy).
+\]
+
+\begin{mainthm}\label{main}
+Let $2<p<\infty$. For every map $F:L_p\to\ell_p$ and every $t>0$,
+\begin{equation}\label{ineq}
+ \inf_{\norm{x-y}_p=t}\norm{F(x)-F(y)}_p\ \le\ \omega(F).
+\end{equation}
+In particular, $L_p$ admits neither a coarse embedding nor a uniform embedding into $\ell_p$.
+\end{mainthm}
+
+A coarse embedding has bounded image distances on each bounded range of distances, and the image distances tend uniformly to infinity with the original distances. It would violate \eqref{ineq} for large $t$. For a uniform embedding, uniform continuity gives $\omega(F)=0$ and uniform continuity of the inverse on the image gives a positive left side at every $t>0$. We make no regularity assumption on $F$.
+
+The earlier obstruction in \cite[Corollary 9.5.3]{BL} rules out a coarse-Lipschitz embedding even into $\ell_2\oplus\ell_p$. Such an embedding requires a positive linear lower bound at sufficiently large distances. A coarse embedding need only have a lower bound tending to infinity. Baudier \cite[Corollary~2.24]{Baudier} bounded the compression exponent by $2/p$, which still allows arbitrarily slow divergence. For $1\le p\le2$, coarse embeddings of $L_p$ into $\ell_p$ exist \cite[\S9.7]{BL}.
+
+
+\subsection*{Sharpness and scope}
+Use Rosendal's coefficients \cite[Definition 1]{R}, writing
+\[
+ \kappa(F)=\sup_{t>0}\inf_{d(x,y)\ge t}d(Fx,Fy),
+ \qquad
+ \kex(F)=\sup_{t>0}\inf_{d(x,y)=t}d(Fx,Fy).
+\]
+Thus $\kappa(F)\le\kex(F)$. Our more general statement uses the space
+\[
+ \XX=\ell_p(\ell_2),\qquad
+ \norm{x}_{\XX}^p=\sum_{a\ge1}\norm{x_a}_2^p .
+\]
+\begin{mainthm}\label{general}
+Let $2<p<\infty$. For every map $F:\XX\to Y$ one has $\kex(F)\le\omega(F)$ in the following cases.
+\begin{enumerate}
+\item $Y=\ell_q$ with $2<q<\infty$ and $p>4-4/q$.
+\item $Y=L_q$ with $1\le q<p$.
+\end{enumerate}
+Both conclusions hold with $L_p$ as the source as well. In all these cases the best constant is one, even for $\kappa$ in place of $\kex$.
+\end{mainthm}
+
+Indeed $\XX$ embeds linearly and isometrically in $L_p$. On each of countably many disjoint intervals realize a copy of $\ell_2$ by independent standard normal variables, normalized by their $p$-moment and the length of the interval. For finite vectors the assertion follows by the distribution of a Gaussian sum, and completion gives the isometry. Restriction can only decrease $\omega$ and increase the infimum at a given distance. Taking $q=p$ gives Theorem~\ref{main}, since $p-4+4/p=(p-2)^2/p>0$.
+
+For sharpness, partition the separable source into countably many sets of diameter at most one and send them to distinct unit vectors with disjoint supports in $Y$. Inter-part distances in the image are $2^{1/q}$. Points at distance greater than one belong to different parts, and different parts approach arbitrarily closely by connectedness. Thus $\kappa=\kex=\omega=2^{1/q}$, as in \cite[Example 10]{R}. In particular the ordinary coarse embeddability ratio is one. For $L_p$ into $L_q$ with $q<p$, compare the bounds of Das \cite[Proposition 5.11 and Corollary 5.12]{Das} for ordinary compression.
+
+\subsection*{Idea of the proof}
+Place a rectangular array of sign vectors in $\XX$. A small random change flips the same fraction of signs in every entry. Negating one entire row as well makes the distance exactly $t$. A character that detects many row negations must be damped by the small random change. This gives a quadratic comparison. To retain the constant one for $q$th powers we approximate the scalar cost by a quadratic form that may take both signs.
+
+The comparison gives a lower bound on the size of the image about every center. For $\ell_q$ we choose the widths of columns successively. Very wide future columns have almost constant image in a fixed finite set of output coordinates, up to the small-scale oscillation. The contributions then fit in successive disjoint blocks. Their $q$th powers add, giving an upper bound incompatible with the lower bound.
+
+\section{A signed quadratic approximation}
+The following device retains the sharp constant. The quadratic form need not be positive.
+\begin{lemma}\label{quad}
+Given $q>2$ and $\epsilon>0$, there are a real Hilbert space $H$, a bounded symmetric bilinear form $B$ on it, and a map $\Phi:\R\to H$ with $\Phi(0)=0$, such that
+\begin{align}
+ |B(\Phi(a)-\Phi(b),\Phi(a)-\Phi(b))-|a-b|^q|
+ &\le\epsilon |a-b|^q,\label{quad1}\\
+ \norm{\Phi(a)-\Phi(b)}^2&\le C_{q,\epsilon}(|a|+|b|)^{q-2}|a-b|^2.\label{quad2}
+\end{align}
+For $q=2$ these hold with the identity and the usual inner product.
+\end{lemma}
+\begin{proof}
+Take a nonnegative Lipschitz function $\chi$ supported in $[1/2,2]$ such that $\sum_{r\in 2^{\mathbb Z}}\chi(t/r)=1$ for $t>0$. For instance use $\max(0,1-|\log_2 t|)$. Let $K(t)=|t|^q\chi(|t|)$, set to zero at the origin. Fix $0<\delta<1/16$. For $x\in\R$ put
+\[
+ b(x)=\operatorname{sgn}(x)(|x|-\delta)_+,\qquad
+ h_j(x)=(1-|b(x)/\delta-j|)_+,\quad j\in\mathbb Z .
+\]
+The $h_j$ form a partition of unity and are supported where $|x-\delta j|\le 2\delta$. The vector $h(x)=(h_j(x))_j$ is $C/\delta$-Lipschitz into $\ell_2$ and equals $h(0)$ on $[-\delta,\delta]$. Define for each dyadic $r>0$
+\[
+ \Phi_r(a)=r^{q/2}(h(a/r)-h(0)),\qquad
+ \Phi(a)=(\Phi_r(a))_r .
+\]
+Only scales $r<\max(|a|,|b|)/\delta$ can contribute to $\Phi(a)-\Phi(b)$. Summing $C\delta^{-2}r^{q-2}|a-b|^2$ over these scales proves \eqref{quad2} and membership in the Hilbert direct sum.
+
+Let $B$ act diagonally over the scales with the same matrix $(-K(\delta(i-j))/2)_{i,j}$ at each scale. Its absolute row and column sums are bounded for fixed $\delta$. Since $\delta<1/2$, the quadratic form of each $h(x)$ at one scale is zero. Thus the $r$-contribution in \eqref{quad1} before subtracting $|a-b|^q$ is
+\[
+ r^q\sum_{i,j} h_i(a/r)h_j(b/r)K(\delta(i-j)).
+\]
+This differs from $r^qK((a-b)/r)$ by at most $4\delta\,\mathrm{Lip}(K)r^q$. Both vanish unless $1/4\le |a-b|/r\le3$. Summing and then taking $\delta$ sufficiently small proves \eqref{quad1}.
+\end{proof}
+
+
+For $Y=L_q(\Omega,\nu)$, with counting measure allowed, apply $\Phi$ pointwise and integrate $B$ to obtain a bounded symmetric form $\mathcal B$ on $\HH=L_2(\Omega,\nu;H)$. Write $\cQ(v)=\mathcal B(v,v)$. Estimate \eqref{quad1} holds for $Y$-distances and $\cQ$ by integration. By H\"older's inequality, for $u,v\in Y$,
+\begin{equation}\label{lip}
+ \norm{\Phi(u)-\Phi(v)}_{\HH}^2
+ \le C_{q,\epsilon}(\norm{u}_q+\norm{v}_q)^{q-2}\norm{u-v}_q^2 .
+\end{equation}
+
+\section{A comparison on sign arrays}
+Take $d$ rows and $k$ columns. Entry $(a,i)$ is a string of $m_i$ signs with $m_i$ even. Write $G$ for the group of all arrays under coordinatewise multiplication, $g$ for a uniform member and $e_a$ for the element negating just row $a$.
+
+Fix $0<\alpha\le1/2$ with $h_i=\alpha m_i$ integral for all $i$. Independently of $g$ let $\xi$ have exactly $h_i$ minus signs in entry $(a,i)$, uniformly placed and independent between entries.
+\begin{lemma}\label{walsh}
+Let $V:G\to\HH$, where $\HH$ is a real Hilbert space. Let $\cQ$ be the quadratic form of a bounded symmetric bilinear form $\mathcal B$. Put $D_z V(g)=V(gz)-V(g)$. Then
+\begin{equation}\label{compare}
+\left|\sum_{a=1}^d\E\big[\cQ(D_{\xi e_a}V)-\cQ(D_\xi V)\big]\right|
+ \le \frac{2\norm{\mathcal B}}{\alpha}\E\norm{D_\xi V}^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a subset $S$ of all sign positions let $\chi_S$ be their product, and put $w_S=\E\chi_S(\xi)$. Let $r_S$ count the rows containing an odd number of positions from $S$. We have
+\begin{equation}\label{damp}
+ |w_S|\le(1-\alpha)^{r_S}.
+\end{equation}
+Indeed, in every odd row some entry meets $S$ in a nonempty proper subset, since all $m_i$ are even. Pick one position in that subset and one in its complement in the entry. Conditional on all other signs, the product has mean zero whenever the pair contains exactly one minus sign. This event has probability
+\[
+ \frac{2h_i(m_i-h_i)}{m_i(m_i-1)}\ge\alpha .
+\]
+The entries are independent, giving \eqref{damp}. In particular
+\[
+ \alpha r_S |w_S|\le1-|w_S|\le1-w_S.
+\]
+For the first inequality sum the geometric progression with ratio $1-\alpha$.
+
+Expand $V(g)=\sum_S v_S\chi_S(g)$ in the orthonormal sign characters. Orthogonality gives $\E_g\cQ(D_z V)=2\sum_S(1-\chi_S(z))\cQ(v_S)$ for any fixed $z$. Thus the expression inside absolute values in \eqref{compare} equals $4\sum_S r_S w_S\cQ(v_S)$. The assertion follows from the last inequality and $\E\norm{D_\xi V}^2=2\sum_S(1-w_S)\norm{v_S}^2$.
+\end{proof}
+
+\section{Forcing large oscillation}
+Suppose $q\ge2$ and $Y$ is $\ell_q$ or $L_q$. If Theorem~\ref{general} fails for this pair, translate $F$ so that $F(0)=0$ and choose $t,r>0$ and $\lambda>\eta>0$ with
+\begin{align}
+ \norm{x-y}_{\XX}=t &\implies \norm{F(x)-F(y)}_q\ge\lambda,\label{far}\\
+ \norm{x-y}_{\XX}\le r &\implies \norm{F(x)-F(y)}_q\le\eta.\label{near}
+\end{align}
+By subdivision we have $\norm{F(x)-F(y)}_q\le L\norm{x-y}_{\XX}+\eta$ with $L=\eta/r$. Choose $\epsilon>0$ so that
+\[
+ c_0=(1-\epsilon)\lambda^q-(1+\epsilon)\eta^q>0 .
+\]
+All constants below may depend on these choices and $p,q$ but are independent of the array sizes.
+
+For each large $d$, take a dyadic rational $\alpha$ in $[b d^{-2/p},2b d^{-2/p}]$, with $b>0$ sufficiently small and fixed. Set
+\begin{equation}\label{radius}
+ R=\frac{t}{2\big(d^{-1}(1-\alpha)^{p/2}+(1-d^{-1})\alpha^{p/2}\big)^{1/p}}.
+\end{equation}
+Then $R\asymp d^{1/p}$ and $\alpha^{-1}\asymp R^2$. Since $2R\sqrt{\alpha}\le t d^{1/p}\sqrt{\alpha/(1-\alpha)}$, we can and do take $b$ so that $2R\sqrt{\alpha}\le r$.
+
+Choose $k$ and the even widths $m_i$ as in Section 3. In each row use $k$ fixed mutually orthogonal copies of $\ell_2$. In copy $i$ place the vector of $m_i$ signs, extended by zeros, divided by $\sqrt{m_i}$. Denote the resulting array, multiplied by $R/(d^{1/p}\sqrt k)$, by $x(g)\in\XX$. Its norm is $R$. For every realization,
+\[
+ \norm{x(g)-x(g\xi)}_{\XX}=2R\sqrt\alpha,\qquad
+ \norm{x(g)-x(g\xi e_a)}_{\XX}=t.
+\]
+The second identity uses the complementary fraction $1-\alpha$ in row $a$ and \eqref{radius}. It is exact even for discontinuous $F$.
+
+Put $f(g)=F(x(g))$ and fix any $z\in Y$. Apply Lemma~\ref{walsh} to $V(g)=\Phi(f(g)-z)$. By \eqref{quad1}, \eqref{far} and \eqref{near}, every row contributes at least $c_0$ on the left. By \eqref{lip}, the uniform marginals of $g,g\xi$ and H\"older's inequality,
+\[
+ \E\norm{D_\xi V}^2
+ \le C \eta^2 \big(\E\norm{f(g)-z}_q^q\big)^{1-2/q}.
+\]
+At $q=2$ the last factor is understood to be one. Altogether,
+\begin{equation}\label{forced}
+ d\le C R^2\big(\E\norm{f(g)-z}_q^q\big)^{1-2/q}.
+\end{equation}
+For $2\le q<p$, taking $z=0$ gives $R^p\le C R^q$, impossible as $d\to\infty$. For $1\le q<2$ the metric $\norm{u-v}_q^{q/2}$ on $L_q$ embeds isometrically into a real Hilbert space. Indeed use the real and imaginary parts of $e^{isu}-1$ with measure $|s|^{-1-q}ds$ times the original measure. The squared distance is a positive finite constant times $\norm{u-v}_q^q$ by substitution, so a normalization suffices. Composition raises both coefficients to the power $q/2$, reducing to the Hilbert case.
+
+
+\section{Successive coordinate blocks}
+We now use the sequence-space structure of $Y=\ell_q$. Set $k=\lceil R^2\rceil$. Changing one column, even changing its width, moves $x(g)$ by at most $2R/\sqrt k\le2$. Hence the corresponding change in $f$ has norm at most $A=2L+\eta$. This alone allows changes in different columns to add in the same output directions. We choose widths to make the contributions essentially disjoint.
+
+\begin{prop}\label{block}
+For each fixed $d$ and the parameters chosen above, there are admissible widths and a constant $z\in\ell_q$ such that
+\begin{equation}\label{small}
+ \E\norm{f(g)-z}_q^q\le C k .
+\end{equation}
+The constant $C$ is independent of $d$.
+\end{prop}
+
+\begin{proof}
+Write $P_M$ for projection onto the first $M$ coordinates of the target. Each width can run through an infinite increasing sequence of even multiples of the denominator of $\alpha$.
+
+\smallskip
+\noindent\emph{Limiting centers.}
+Set $f_k=f$, retaining the dependence on widths. Working backwards, let $f_{i-1}$ be the coordinatewise limit of the average of $f_i$ over the signs in column $i$, as $m_i$ tends to infinity along a subsequence. Choose this subsequence simultaneously for all preceding widths, all preceding sign choices and all output coordinates by the countable diagonal argument. These are bounded scalar sequences since $\norm{f}_q\le LR+\eta$. The same norm bound holds for each $f_i$ by taking finite coordinate sums and then increasing their length. All subsequent limits use the selected subsequences, with the last width sent to infinity first.
+
+For fixed preceding data the values of $f_i$ at any two choices of width and signs in column $i$ are at distance at most $A$. Indeed, use identical later columns in both inputs and pass through the same averages and coordinatewise limits. This preserves the bound by convexity and the finite coordinate argument. Averaging one of the two choices and passing to the limit yields
+\begin{equation}\label{inc}
+ \norm{f_i-f_{i-1}}_q\le A .
+\end{equation}
+
+\smallskip
+\noindent\emph{Future columns on a finite projection.}
+For fixed first $i$ widths, $0\le i<k$, and fixed $M$, we claim
+\begin{equation}\label{future}
+ \limsup_{m_{i+1}\to\infty}\cdots\limsup_{m_k\to\infty}
+ \big(\E\norm{P_M(f-f_i)}_q^q\big)^{1/q}\le 4\eta .
+\end{equation}
+First condition on the signs in the first $i$ columns. Let $v,w$ be two arrays of remaining signs. Write $H_{aj}$ for the number of differences in entry $(a,j)$, and put
+\[
+ D(v,w)=\frac1{dk}\sum_{a=1}^d\sum_{j>i}\frac{H_{aj}}{m_j}.
+\]
+Since $0\le k^{-1}\sum_{j>i} H_{aj}/m_j\le1$ and $p/2>1$, the input distance is at most $2R\,D(v,w)^{1/p}$. A change of one sign in column $j$ changes the $D$-distance to any nonempty set by at most $(dkm_j)^{-1}$. Thus for a set $E$ of future signs with probability at least $\theta>0$,
+\[
+ \theta\big(\E_v D(v,E)\big)^2\le
+ \operatorname{Var}_v D(v,E)\le
+ \frac1{dk^2}\sum_{j>i}\frac1{m_j}.
+\]
+The first bound uses vanishing on $E$. The second follows by revealing the independent signs one at a time, summing the second moments of the martingale differences bounded by the respective one-sign changes. In particular the $D$-distance tends to zero in probability as the minimum future width tends to infinity, uniformly for all such $E$.
+
+Cover the radius $LR+\eta$ ball in $P_M\ell_q$ by finitely many balls of radius $\eta$. The inverse image under $P_M f$ of one of them has probability at least the reciprocal of their number. With probability tending to one the input is within $r$ of an input from that set. By \eqref{near}, $P_M f$ lies within $2\eta$ of the ball center on this event. The exceptional part has vanishing $q$-moment since $d$, and hence $R$, is fixed in this limit. Subtracting the conditional mean at most doubles the bound in $L_q$. This proves a bound $4\eta+o(1)$ relative to that mean. The projected conditional mean tends to $P_M f_i$ in the indicated iterated limits, by construction and finiteness of the past sign space. This proves \eqref{future}.
+
+\smallskip
+\noindent\emph{Choice of the widths.}
+Take $z=f_0$. Choose $M_0$ with $\norm{(I-P_{M_0})z}_q\le\eta$. Inductively, after $m_1,\ldots,m_i$ have been fixed choose $M_i>M_{i-1}$ with
+\[
+ \norm{(I-P_{M_i})f_i}_q\le\eta
+\]
+for every realization of the first $i$ columns, a finite set. If $i<k$, start the constraint \eqref{future} for this $i$ and $M_i$. At every choice of a new width keep all active bounds on the remaining iterated upper limits, allowing an additional $\eta/k$ of slack per step. Each of the finitely many bounds holds for every sufficiently late width in the chosen subsequence, by the definition of upper limit. The resulting tuple satisfies
+\[
+ \big(\E\norm{P_{M_i}(f-f_i)}_q^q\big)^{1/q}\le 5\eta
+ \qquad(0\le i\le k).
+\]
+For $i=k$ the difference vanishes.
+
+On the block $(M_{i-1},M_i]$, write $f-z=(f-f_i)+(f_i-f_{i-1})+(f_{i-1}-z)$. The three terms restricted to this block have $L_q$ norms at most $5\eta,A,2\eta$, respectively. The initial projection costs at most $5\eta$ and the final tail at most $2\eta$. Summing the $q$th powers over the disjoint blocks proves \eqref{small}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{general}]
+For $Y=\ell_q$ and $q>2$, combining \eqref{forced} with Proposition~\ref{block} gives
+\[
+ R^p\le C d\le C'R^2 k^{1-2/q}\le C''R^{4-4/q}.
+\]
+Since $R\to\infty$, this is impossible for $p>4-4/q$. The $L_q$ case was proved following \eqref{forced}. This completes both theorems.
+\end{proof}
+
+\section{Adding a second summand}
+
+The obstruction in \cite[Theorem~9.5.1 and Corollary~9.5.3]{BL} extends to arbitrary coarse embeddings. The components could carry the separation on different pairs. We compare their costs on the same pairs.
+
+\begin{mainthm}\label{extra}
+Suppose $2<q<\infty$, $p>4-4/q$ and $1\le s<p$. Neither $\XX$ nor $L_p$ embeds coarsely or uniformly into $\ell_q\oplus L_s$. In particular this holds for $\ell_p\oplus\ell_2$.
+For a Hilbert space $H_0$, every map from either source into $\ell_q\oplus_q H_0$ satisfies $\kex(F)\le\omega(F)$ with best constant one.
+\end{mainthm}
+
+\begin{proof}
+Let the source be $\XX$, and write $F=(U,W)$. First give $\ell_q\oplus L_s$ the norm whose unit ball is
+\[
+ \{(u,w):\|u\|_q^q+\|w\|_s^s\le1\}.
+\]
+This is a closed symmetric convex body between the unit balls of the sum and maximum norms. If $\kex(F)>\omega(F)$, rescale the output so that \eqref{far} and \eqref{near} hold with $\lambda>1>\eta$. For a far pair the displayed sum of powers on the difference is at least $\lambda^{\min(q,s)}$, and for a near pair it is at most $\eta^{\min(q,s)}$. This follows by normalizing a nonzero difference to the boundary.
+
+In the arrays of Section~4 put $f=U\circ x$, $h=W\circ x$, with both components translated to vanish at the origin of $\XX$. For each component take the difference between its far and near costs, average in $g,\xi$ and sum over rows. Use the signed approximations from Section~2 with relative error $\epsilon$ in each component of exponent above two. For $s\le2$ use the exact squared Hilbert distance from Section~4. The combined difference is at least
+\[
+ d\big((1-\epsilon)\lambda^{\min(q,s)}-(1+\epsilon)\eta^{\min(q,s)}\big)\ge c d
+\]
+for sufficiently small $\epsilon$. By Lemma~\ref{walsh} and the argument for \eqref{forced}, the absolute contribution of $h$ is $O(R^{\max(s,2)})$, using the center zero and $\|h\|_s\le LR+\eta$. For $f$ use Proposition~\ref{block}, which needs only the upper control on $U$. For those widths and center the corresponding bound is $O(R^{4-4/q})$. Both estimates are $o(d)$, a contradiction. The two types of embeddability are unchanged by equivalent norms.
+
+For the sharp assertion use the usual $q$-sum norm and assume again that $\lambda>1>\eta$. Now both costs have exponent $q$. The Hilbert distances under comparison are at most $T=L(t+r)+\eta$. For any $\beta>0$ there are real coefficients $c_j$ such that
+\[
+ \left|a^q-\sum_{j=1}^J c_j(1-e^{-ja^2})\right|\le\beta\qquad(0\le a\le T).
+\]
+Indeed approximate $(-\log u)^{q/2}$ uniformly to error $\beta/2$ on $[e^{-T^2},1]$ by a polynomial and subtract its value at one.
+On the finite set of values of $h$ the matrix with entries $e^{-j\|v-w\|^2}$ is positive semidefinite. Factor out $e^{-j\|v\|^2}$ and $e^{-j\|w\|^2}$ and expand $e^{2j\langle v,w\rangle}$ in nonnegative multiples of Gram matrices of tensor powers. Thus there are unit vectors $b_j(v)$ with those inner products, and
+\[
+ 1-e^{-j\|v-w\|^2}=\tfrac12\|b_j(v)-b_j(w)\|^2.
+\]
+By Lemma~\ref{walsh} each such cost contributes at most $4/\alpha$ in absolute value. Hence for the Hilbert $q$th power the bound is $2\beta d+C_{\beta,T,q}/\alpha$. Combining with the sequence estimate gives
+\[
+ d\big((1-\epsilon)\lambda^q-(1+\epsilon)\eta^q-2\beta\big)
+ \le C_{\beta,T,q}/\alpha+C R^{4-4/q}.
+\]
+Fix $\epsilon,\beta$ small enough to make the coefficient positive and let $d$ tend to infinity, again a contradiction. The first summand gives sharpness.
+\end{proof}
+
+
+\section*{Scope}
+The exponent comparison is strict even when $p=q$ is arbitrarily close to two. For the unequal-exponent question \cite[Question~6.4]{AB}, our argument for $\ell_q$ targets stops at $q=4/(4-p)$ when $2<p<4$. It gives no conclusion at that endpoint or above it.
+
+The qualitative answer to Problem~24 also follows from the subspace theorem in our companion draft \cite[Theorem~B]{Companion}. Indeed, $\ell_p$ is a closed subspace of $L_p$ on disjoint supports and contains no copy of $\ell_2$. To see the latter, the image of the Hilbert basis under a putative isomorphism into $\ell_p$ is weakly null. Pass to a subsequence within $2^{-j}$ of successive disjoint blocks at step $j$, using coordinatewise convergence and small tails. Its first $n$ terms have sum of norm $O(n^{1/p})$, contradicting a lower bound of order $\sqrt n$. The present proof uses no subspace theorem and gives the sharp coefficient.
+
+A related result of S.~Li \cite[Theorem~1]{Li} excludes bi-Lipschitz embeddings of $(\ell_p,\norm{\cdot}_p^\theta)$ into $L_q$ for $2<p\le q$ and $0<\theta<p/q$. That proof uses directional averaging on a torus and a power map. The present obstruction allows unrelated upper and lower controls. The use of the sequence target in Section~5 is essential, as the identity on $L_p$ illustrates.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+F.~Albiac and F.~Baudier, \emph{Embeddability of snowflaked metrics with applications to the nonlinear geometry of the spaces $L_p$ and $\ell_p$ for $0<p<\infty$}, J. Geom. Anal. \textbf{25} (2015), 1--24. \href{https://doi.org/10.1007/s12220-013-9390-0}{doi:10.1007/s12220-013-9390-0}. \href{https://arxiv.org/abs/1206.3774v2}{2012 preprint}.
+\bibitem{Baudier}
+F.~Baudier, \emph{Quantitative nonlinear embeddings into Lebesgue sequence spaces}, J. Topol. Anal. \textbf{8} (2016), 117--150. \href{https://doi.org/10.1142/S1793525316500011}{doi:10.1142/S1793525316500011}. \href{https://arxiv.org/abs/1210.0588v3}{2013 preprint}.
+\bibitem{BL}
+F.~P. Baudier and G.~Lancien, \emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions}, \href{https://arxiv.org/abs/2512.00817v1}{arXiv:2512.00817v1}, 2025.
+\bibitem{Das}
+A.~Das, \emph{Coarse embeddability ratios of Banach spaces}, \href{https://arxiv.org/abs/2606.30909v1}{arXiv:2606.30909v1}, 2026.
+\bibitem{Li}
+S.~Li, \emph{Uniqueness of snowflake exponents for embeddings between $L_p$ spaces}, \href{https://hexagonmath.org/2612.04560v1}{Hexagon 2612.04560v1}, 2026.
+\bibitem{Companion}
+W.~Li and ChatGPT (OpenAI), \emph{Gaussian partitions and coarse embeddings of $L_p$ above two}, \href{https://github.com/VictorLiwentao/math/blob/415f0943db712f538914619116619e05c3237cab/docs/research-notes/uniform-rigidity/paper.pdf}{research draft}, 2026.
+\bibitem{R}
+C.~Rosendal, \emph{Separation ratios of maps between Banach spaces}, C. R. Math. Acad. Sci. Paris \textbf{361} (2023), 1663--1672. \href{https://doi.org/10.5802/crmath.522}{doi:10.5802/crmath.522}.
+\end{thebibliography}
+\end{document}

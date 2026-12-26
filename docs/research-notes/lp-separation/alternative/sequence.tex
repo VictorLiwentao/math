@@ -1,0 +1,119 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Coarse embeddings of Lebesgue spaces]{Nonexistence of coarse embeddings\\from $L_p[0,1]$ to $\ell_p$ above two}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026 (working draft)}
+\begin{document}
+\begin{abstract}
+For $2<p<\infty$, every map from $L_p[0,1]$ into $\ell_p$ has compression coefficient at most twice its expansion coefficient. We give a direct argument based on Gaussian step functions and successive coordinate blocks.
+\end{abstract}
+\maketitle
+
+\begin{theorem}
+Suppose $2<p<\infty$. Any map $F:L_p[0,1]\to\ell_p$ satisfies
+\[
+ \sup_{t>0}\ \inf_{\norm{x-y}\ge t}\norm{F(x)-F(y)}
+ \le 2\inf_{r>0}\ \sup_{\norm{x-y}\le r}\norm{F(x)-F(y)}.
+\]
+In particular, $L_p[0,1]$ embeds neither coarsely nor uniformly in $\ell_p$.
+\end{theorem}
+The two coefficients are those of Rosendal \cite[Definition 1]{R}.
+For a coarse embedding the left side is infinite and the right side finite.
+For a uniform embedding the left side is positive and the right side zero.
+This answers \cite[Problem 24]{BL} in the negative. The results for differing cotypes in \cite[\S5]{Das} leave the present case of equal exponents untreated.
+
+\begin{proof}
+Suppose the inequality fails. Subtract $F(0)$. Choose $t,\lambda,\eta,\tau>0$ with $\lambda>2\eta+10\tau$ such that images of pairs at distance at least $t$ are at distance at least $\lambda$, and images of pairs at some sufficiently small scale are at distance at most $\eta$. By subdivision there is $L>0$ such that
+\begin{equation}\label{aff}
+ \norm{F(x)-F(y)}\le L\norm{x-y}+\eta .
+\end{equation}
+Put $\gamma=(\E|N(0,2)|^p)^{1/p}>1$ and increase $t$ so that $(\gamma-1)t>2\tau/L$. Constants $c,C>0$ below may depend on these choices and $p$.
+
+Let $d$ be a large power of two and $R=t d^{1/p}$. For a positive integer $k$ and levels $n_1,\ldots,n_k$, let $g_{i,B}$ be independent standard normal variables, with $B$ ranging over all dyadic intervals at level $n_i$. Let $Q$ round to a lattice of step $\tau/(LR\sqrt k)$. Put
+\[
+ Z(g)=\frac{1}{\sqrt k}\sum_{i=1}^k\sum_B Q(g_{i,B})\one_B,
+ \qquad f(g)=R^{-1}F(R Z(g)).
+\]
+Rounding ensures measurability even for arbitrary $F$. It changes the unrounded input by at most $\tau/(LR)$ pointwise. All $L_p$ norms of random vectors below include the Gaussian probability. In particular $\norm f_{L_p(\ell_p)}\le C$.
+
+\medskip
+\noindent\emph{The oscillation stays large.}
+Divide $[0,1]$ into $d$ equal dyadic cells $A$. Assume all meshes resolve them.
+Write $\Delta_A f=f(g^A)-f(g)$ with $g^A$ independently resampling the coordinates over $A$. The unrounded input difference restricted to $A$ is pointwise $N(0,2)$. Its norm to the $p$-th power has expectation $\E|N(0,2)|^p/d$ and variance at most $C_p2^{-\min_i n_i}$. Indeed the covariance in the double integral for the variance vanishes on points in different cylinders at the coarsest mesh. Thus the unrounded distance after scaling by $R$ tends in probability to $\gamma t$. Rounding changes it by at most $2\tau/L$, so the probability that $R\norm{Z(g^A)-Z(g)}_p\ge t$ tends to one for fixed $d$. Thus
+\[
+ \norm{\Delta_A f}_{L_p(\ell_p)}\ge (\lambda-\tau)/R
+\]
+for all sufficiently high levels.
+
+Set $P_s f(g)=\E_{g'}f(\rho g+sg')$, with $g'$ independent and $\rho=\sqrt{1-s^2}$. Take $s=c_0/R$ with $c_0>0$ small enough that the unrounded input displacement has $L_p$ norm at most $\tau/(LR)$. This is possible because it is pointwise Gaussian with standard deviation at most $2s$. Equation \eqref{aff} gives
+\[
+ \norm{P_s f-f}_{L_p(\ell_p)}\le (\eta+3\tau)/R,
+ \qquad
+ \big\||\nabla P_s f|\big\|_{L_p(\ell_p)}\le C .
+\]
+For the second bound take the Euclidean norm of the gradient of each output coordinate. Use Bessel's inequality in $g'$ on
+$\nabla P_s f=(\rho/s)\E_{g'}g'(f(\rho g+sg')-f(g))$, followed by $L_2\le L_p$ in the probability variable.
+
+For any constant $z\in\ell_p$, set $u=P_s f-z$. The preceding bounds imply
+\begin{equation}\label{power}
+ c\le \sum_A\norm{\Delta_A u}_{L_p(\ell_p)}^p
+ \le C_p\E\sum_j |u_j|^{p-2}|\nabla u_j|^2
+ \le C\norm{f-z}_{L_p(\ell_p)}^{p-2}.
+\end{equation}
+Indeed, the first bound follows from $d/R^p=t^{-p}$ and $\lambda>2\eta+10\tau$. For the second, apply the transformation $v(w)=|w|^{p/2-1}w$ with $|w-w'|^p\le C_p|v(w)-v(w')|^2$. Rotate the coordinates in $A$ from $g$ to $g'$ through angle $\pi/2$. The Gaussian velocity is independent of the current position, so integrating the derivative gives $\E|\Delta_A v(u_j)|^2\le C\E|\nabla_A v(u_j)|^2$. Sum this inequality and apply H\"older and contraction for the last step. All constants are independent of $k,d$ and the levels.
+
+\medskip
+\noindent\emph{Successive coordinate blocks force small oscillation.}
+Fix $k,d$. For a prefix of $i$ levels take the expectation of $f$ in its last $k-i$ Gaussian slots, then take iterated weak limits in $\ell_p$ over $n_{i+1},\ldots,n_k$ along a fixed free ultrafilter $\mathcal U$, with $n_k$ innermost. Call the resulting function of the first $i$ slots $f_i$. Thus $f_0$ is constant and $f_k=f$. The limits are pointwise in the rounded prefixes. These have countable range, and for each fixed prefix of levels a common $L_p$ bound on the norms is provided by
+\[
+ C\left(1+k^{-1/2}\sum_{j\le i}\norm{\sum_B Q(g_{j,B})\one_B}_p\right).
+\]
+Here and below weak limits exist by reflexivity. Consequently each coordinate of the output can be integrated before or after taking the limits, by approximation with finitely many rounded prefixes. In particular
+$f_{i-1}=\operatorname{wlim}_{n_i,\mathcal U}\E_{g_i} f_i$.
+
+Replacing slot $i$, including its level, by an independent new version changes $f$ in $L_p(\ell_p)$ by at most $C(k^{-1/2}+R^{-1})$, by \eqref{aff}. The same bound holds for the change in $f_i$, by using common future levels and variables before taking the limits. Integrate the new slot and pass to its limit to get
+\begin{equation}\label{increment}
+ \norm{f_i-f_{i-1}}_{L_p(\ell_p)}\le C(k^{-1/2}+R^{-1}).
+\end{equation}
+These passages follow from weak lower semicontinuity, first summing over finitely many rounded prefixes and then increasing the finite sets.
+
+Write $P_M$ for projection onto the first $M$ coordinates of $\ell_p$. For fixed preceding levels and fixed $M$ we claim
+\begin{equation}\label{prefix}
+ \lim_{n_i,\mathcal U}\norm{P_M(f_i-f_{i-1})}_{L_p(\ell_p)}
+ \le C/R,
+\end{equation}
+where $C$ is independent of $M$. For a fixed past, the map $T(g_i)=P_M f_i$ satisfies
+\[
+ \norm{T(g_i)-T(h_i)}_p
+ \le L k^{-1/2}2^{-n_i/p}|g_i-h_i|+(\eta+2\tau)/R
+\]
+by \eqref{aff} and the bound $\ell_p\le\ell_2$ on the slot before rounding. The random norms $\norm{T(g_i)-T(0)}_p$ have uniformly bounded $2p$-th moments, by direct comparison of the step functions in \eqref{aff}. Cover a ball about $T(0)$ of probability at least $1/2$ by finitely many balls of radius $1/R$. One has preimage of Gaussian measure bounded below independently of $n_i$ and the past. Its Euclidean neighborhood of radius $2^{n_i/(2p)}$ has probability tending uniformly to one. Indeed the distance to the preimage has variance at most one by Gaussian Poincar\'e, and its mass at zero bounds its mean. On this neighborhood $T$ is within $C/R+o(1)$ of the chosen center. The complement has negligible contribution by the moment bound. Subtracting the mean costs at most a factor of two. Thus $P_M(f_i-\E_{g_i}f_i)$ has the required bound. Also $P_M(\E_{g_i}f_i-f_{i-1})$ tends to zero in $L_p$ along the ultrafilter by the finite-prefix approximation above, proving \eqref{prefix}.
+
+Start with $M_0=0$. Choose each $n_i$ sufficiently high for \eqref{power} and so that the left side before the limit in \eqref{prefix} for $M=M_{i-1}$ is at most $(C+1)/R$. Then choose $M_i>M_{i-1}$ so that the part of $f_i-f_{i-1}$ after $M_i$ has norm at most $1/R$. The retained blocks are disjoint in $\ell_p$, so \eqref{increment} gives
+\[
+ \norm{f-f_0}_{L_p(\ell_p)}
+ \le C k^{1/p-1/2}+Ck/R.
+\]
+Taking $k$ large and then $d$ large contradicts \eqref{power}.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{BL} F.~P. Baudier and G.~Lancien, \emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions}, \href{https://arxiv.org/abs/2512.00817}{arXiv:2512.00817}, 2025.
+\bibitem{Das} A.~Das, \emph{Coarse embeddability ratios of Banach spaces}, \href{https://arxiv.org/abs/2606.30909}{arXiv:2606.30909}, 2026.
+\bibitem{R} C.~Rosendal, \emph{Separation ratios of maps between Banach spaces}, C. R. Math. Acad. Sci. Paris \textbf{361} (2023), 1663--1672, \href{https://doi.org/10.5802/crmath.522}{doi:10.5802/crmath.522}.
+\end{thebibliography}
+\end{document}

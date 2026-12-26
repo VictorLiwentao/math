@@ -20,6 +20,7 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 | December 25, 2026 | Main result | Proof |
 | --- | --- | --- |
+| [Coarse embeddings of Lₚ into ℓₚ](docs/research-notes/lp-separation/) | **Proposed proof.** For every p > 2, Lₚ[0,1] admits no coarse embedding into ℓₚ, even with an added Hilbert summand. Theorem A gives the optimal separation bound. | [Paper](docs/research-notes/lp-separation/paper.pdf) · [Second proof](docs/research-notes/lp-separation/alternative/sequence.pdf) · [Checks](docs/research-notes/lp-separation/verification.md) |
 | [Closed geodesics](docs/research-notes/closed-geodesics/) | **Partial.** Under topological hypotheses, the argument removes the bumpiness assumption on the metric. | [Paper](docs/research-notes/closed-geodesics/paper.pdf) · [Source](docs/research-notes/closed-geodesics/paper.tex) |
 | [Uniform rigidity of nonatomic Lₚ](docs/research-notes/uniform-rigidity/) | **Partial.** For p > 2 the draft proves rigidity under coarse equivalence. The range 1 < p < 2 remains open here. | [Paper](docs/research-notes/uniform-rigidity/paper.pdf) · [Below two](docs/research-notes/uniform-rigidity/lower.pdf) |
 | [Cutoff on vertex-transitive expanders](docs/research-notes/expander-cutoff/) | **Partial.** A sufficient criterion for abrupt mixing includes families with piecewise linear limiting mean entropy. | [Paper](docs/research-notes/expander-cutoff/paper.pdf) · [Source](docs/research-notes/expander-cutoff/paper.md) |
