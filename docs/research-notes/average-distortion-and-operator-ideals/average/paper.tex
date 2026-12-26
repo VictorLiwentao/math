@@ -1,0 +1,278 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Average distortion into the line},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\En}{\mathcal E}
+\newcommand{\lp}{L_p}
+\newcommand{\dif}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\title[Average distortion into the line]{Sharp average distortion of $\ell_q^n$ into the line}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\newcommand{\Sp}{\mathsf S_p}
+\newcommand{\NL}{\log(1+n)}
+\begin{document}
+\begin{abstract}
+For every Borel probability distribution on $\ell_\infty^n$, some real-valued
+$1$-Lipschitz function preserves the $L_p$ norm of the distance between
+independent samples up to a factor of order $1+(\log n)/p$.
+This is sharp. We determine the corresponding order for all
+$2\le q\le\infty$ on $\ell_q^n$, with constants independent of all
+three parameters. The proof controls gaps in the ordered coordinates
+by deleting a block from a random maximum. It requires no independence
+between the coordinates of the sample.
+\end{abstract}
+\maketitle
+
+\section{The answer}
+
+Let $X,Y$ be independent with common Borel law $\mu$ on $\R^n$.
+For $1\le p<\infty$ and $2\le q\le\infty$, write
+\[
+  \Sp(\mu,q)=\sup_{\operatorname{Lip}_q(f)\le1}
+             \|f(X)-f(Y)\|_{L_p},
+\]
+where the functions take real values and the Lipschitz constant refers
+to $\|\cdot\|_q$. Following Chang, Naor and Ren \cite[p.~9]{CNR},
+write $D_p(n,q)$ for the infimal $D\ge1$ such that for every $\mu$
+there exists such an $f$ with
+\[
+            \big\|\|X-Y\|_q\big\|_{L_p}\le D\|f(X)-f(Y)\|_{L_p}.
+\]
+The function may depend on $\mu$. There is no lower bound imposed
+on its value at any specified pair. Throughout, logarithms are natural
+and $1/\infty=0$.
+
+\begin{main}\label{main}
+For every $n\ge1$, $1\le p<\infty$ and $2\le q\le\infty$,
+\begin{equation}\label{answer}
+ D_p(n,q)\asymp
+ \max\left\{1,\left(\frac np\right)^{1/q}\right\}
+ \left(1+\frac{\min\{q,\NL\}}p\right)
+\end{equation}
+with universal comparison constants. In particular,
+$D_2(n,\infty)\asymp\NL$.
+\end{main}
+
+This answers both parts of \cite[Question~74]{CNR}. Their
+Proposition~73 gives the lower bounds from expanders and from
+concentration on the $\ell_q$ sphere, and an upper bound of order
+$\max\{1,n/p\}^{1-1/q}$. For $q=\infty$ and $p=2$ this leaves
+a gap between logarithmic and linear growth. Our upper bound in
+this case uses only maxima and minima of subsets of the coordinates
+after subtracting their medians and adjoining zero.
+
+The two factors in \eqref{answer} arise differently. When $p\ge q$,
+the $p$th moment can pay for choosing a functional from an exponential
+size family on a block of $\lfloor p\rfloor$ coordinates. When $p\le q$,
+one must control rare, large coordinates as well as the bulk. The
+key estimate below detects a drop in size between ranks $k$ and
+$K+1$ at cost only $(K/k)^{1/p}$. This permits a jump of a factor
+$e^p$ in the ranks for a constant cost. For the matching lower bound
+a product of exponential laws realizes both the volume factor
+$n^{1/q}$ and the extra factor of order $q/p$ when
+$p\le q\le\log n$.
+
+We may work with laws having finite $p$th moment. Otherwise some
+coordinate has infinite $p$th moment and so does its difference on
+independent samples, by restricting the second sample to a bounded
+interval of positive probability. That coordinate suffices in the
+extended integral convention. For a finite moment it suffices to
+bound the left side of the defining inequality by the proposed
+bound times $\Sp(\mu,q)$, taking a near-maximizer if necessary.
+A law with zero spread is a point mass.
+
+\section{Removing the largest coordinates}
+
+Fix coordinate medians $m_i$ of $\mu$. Put $b_i(x)=(x_i-m_i)_+$
+and let $a_1(x)\ge\cdots\ge a_n(x)\ge a_{n+1}(x)=0$ be their
+decreasing rearrangement, breaking ties by index. For $S\subseteq[n]$
+define
+\[
+                   f_S(x)=\max\big(\{0\}\cup\{b_i(x):i\in S\}\big).
+\]
+Each $f_S$ is $1$-Lipschitz even in the supremum norm. Set
+$B=\max_S\|f_S(X)-f_S(Y)\|_{L_p}$.
+
+\begin{lemma}\label{gap}
+For $1\le k\le K\le n$,
+\[
+                  \|a_k(X)-a_{K+1}(X)\|_{L_p}
+                       \le 24(K/k)^{1/p}B.
+\]
+\end{lemma}
+
+\begin{proof}
+Sample $S$ independently of $X,Y$, including each index independently
+with probability $\rho=1/(2K)$. Write $I_j(x)$ for the indices
+of the largest $j$ entries and put $T=S\setminus I_K(X)$.
+Conditional on $X=x$, consider the event that $S$ selects
+exactly one index from $I_K(x)$, this index $i$ lies in $I_k(x)$,
+and $Y_i\le m_i$. Its probability is at least
+\[
+                 \tfrac12 k\rho(1-\rho)^{K-1}\ge k/(8K).
+\]
+On this event the deletion does not change the value at $Y$, whereas
+at $x$ the maximum drops by at least $a_k(x)-a_{K+1}(x)$. Thus, writing
+$D_U=f_U(X)-f_U(Y)$, we have
+\[
+     \frac{k}{8K}\E(a_k(X)-a_{K+1}(X))^p\le \E|D_S-D_T|^p.
+\]
+
+The choice of $T$ depends on the sample, so the definition of $B$
+cannot be applied directly to it. For fixed $x,y$, however, its
+distribution is the distribution of $S$ conditioned on missing
+$I_K(x)$. The probability of this condition is
+$(1-\rho)^K\ge1/2$. Consequently
+\[
+       \E(|D_T|^p\mid X,Y)\le 2\E(|D_S|^p\mid X,Y).
+\]
+Integration gives $\|D_T\|_{L_p}\le 2^{1/p} B$, while
+$\|D_S\|_{L_p}\le B$. The triangle inequality proves the claim.
+\end{proof}
+
+\subsection*{Upper bound by ranks}
+For $p\le q$, start with $k_1=1$ and at step $j$ put
+$K_j=\min\{n,\lceil e^p k_j\rceil\}$, $k_{j+1}=K_j+1$.
+Stop at the first $J$ with $K_J=n$. Let $g_j=a_{k_j}-a_{K_j+1}$.
+For each rank $i$ the telescope starting at the block containing
+$i$ gives
+\[
+           a_i\le\sum_{j=1}^J g_j{\bf1}_{\{i\le K_j\}}.
+\]
+Taking the $\ell_q$ norm first and the $L_p$ norm second gives
+\begin{equation}\label{sum}
+  \big\|\|b(X)\|_q\big\|_{L_p}
+      \le\sum_{j=1}^J K_j^{1/q}\|g_j(X)\|_{L_p}
+      \lesssim B\sum_{j=1}^J K_j^{1/q}.
+\end{equation}
+Here $K_j/k_j\le2e^p$, so Lemma~\ref{gap} costs an absolute
+constant per block. Before the last block the endpoints grow by
+at least $e^p$. Hence $J\le 1+(\log n)/p$, and for finite $q$
+the sum is also bounded by $n^{1/q}(1+(1-e^{-p/q})^{-1})$.
+The smaller of these estimates, using $J n^{1/q}$ for the first,
+gives
+\[
+                  \sum_{j=1}^J K_j^{1/q}
+             \lesssim n^{1/q}\left(1+\frac{\min\{q,\NL\}}p\right).
+\]
+For $q=\infty$ use the number of blocks alone. Applying
+\eqref{sum} also to $-X$ with medians $-m_i$ and then using
+$\|X-Y\|_q\le\|X-m\|_q+\|Y-m\|_q$ proves the required upper
+bound, since $B\le\Sp(\mu,q)$ and $p^{1/q}\le e^{1/e}$ for $p\le q$.
+
+\subsection*{Upper bound by blocks}
+For $p\ge q$, partition the coordinates into $h=\lceil n/\lfloor p\rfloor\rceil$
+blocks of size at most $\lfloor p\rfloor$. On a block $I$, a
+$1/2$-net of the dual unit ball has at most $5^{|I|}$ elements,
+by packing disjoint balls of radius $1/4$ inside the ball of radius
+$5/4$. At least one of the corresponding functionals has absolute
+value at least $\|v_I\|_q/2$ for any $v$. Bounding the $p$th power of
+a maximum by the sum of the $p$th powers gives
+\[
+    \big\|\|(X-Y)_I\|_q\big\|_{L_p}\le 2\cdot 5^{|I|/p}\Sp(\mu,q).
+\]
+Minkowski's inequality in $L_{p/q}$ therefore gives
+$\big\|\|X-Y\|_q\big\|_{L_p}\le10h^{1/q}\Sp(\mu,q)$, as desired.
+
+\section{Matching distributions}
+
+\subsection*{The bulk and the largest entries}
+Suppose $p\le q$. Let the coordinates be independent with density
+$\frac12 e^{-|t|}$. We first record that
+\begin{equation}\label{conc}
+                          \Sp(\mu,q)\lesssim p .
+\end{equation}
+Indeed every candidate is Euclidean $1$-Lipschitz. The one-dimensional
+Poincar\'e inequality for this law has constant at most four.
+To see this, subtract the value of a smooth bounded function $u$ at
+zero. On the positive half-line integration by parts gives
+$\int_0^\infty u^2 e^{-t}\,dt=2\int_0^\infty uu'e^{-t}\,dt$ for the
+shifted function, so Cauchy--Schwarz gives the bound. Reflect for the
+other half. Tensorization by the conditional variance inequality gives
+$\operatorname{Var}(u)\le4\E|\nabla u|_2^2$ for the product law.
+
+For bounded smooth $1$-Lipschitz $f$ of mean zero write
+$M(t)=\E e^{tf}$. Applying the inequality to $e^{tf/2}$ shows that
+$(1-t^2)M(t)\le M(t/2)^2$. For $|t|\le1/2$, iteration gives
+\[
+ \log M(t)\le \sum_{j\ge0}2^j\cdot 2(t/2^j)^2=4t^2 ,
+\]
+since $2^j\log M(t/2^j)\to0$. Truncation, smooth convolution and
+centering give the same bound for general Lipschitz $f$ after
+centering, by Fatou's lemma. The exponential tails at $t=\pm1/2$
+give \eqref{conc} by integration and the triangle inequality.
+
+Write $r=\min\{q,\NL\}$. Each coordinate has probability $e^{-r}$
+to exceed $r$ in absolute value. The count $N$ has mean
+$u=ne^{-r}\ge1/2$ and second moment at most $u^2+u$.
+Thus $\PP(N\ge u/2)\ge1/12$. On this event
+$\|X\|_q\ge r(u/2)^{1/q}\gtrsim r n^{1/q}$, also for $q=\infty$
+since $N\ge1$. Jensen's inequality and symmetry give
+\[
+   \big\|\|X-Y\|_q\big\|_{L_p}\ge\E\|X-Y\|_q
+          \ge \E\|X\|_q\gtrsim r n^{1/q}.
+\]
+Together with \eqref{conc} this proves the desired lower bound when
+$p\le r$. If $r<p\le q$, then $q>\NL$, so the right side of
+\eqref{answer} is bounded by $2e$, and $D_p(n,q)\ge1$ suffices.
+
+\subsection*{Large moments}
+For $p\ge q$ the bound follows already from \cite[Eq.~(345)]{CNR}.
+Here is another realization. Let $G$ be a standard Gaussian vector
+in $\R^n$ and put $X_i=\operatorname{sgn}(G_i)|G_i|^{2/q}$. By Jensen
+and the same second-moment estimate applied to the number of
+coordinates with $|G_i|\ge1$, the mean distance between two
+independent copies is at least $c n^{1/q}$ for a universal $c>0$.
+
+The map $g\mapsto X(g)$ is $2/q$-H\"older from Euclidean space to
+$\ell_q^n$ with constant at most two, by the scalar inequality
+$\big|\operatorname{sgn}(s)|s|^\alpha-\operatorname{sgn}(t)|t|^\alpha\big|
+\le 2|s-t|^\alpha$ for $0<\alpha\le1$. For a median $m$ of $f(X)$, both sets
+$\{g:f(X(g))\le m\}$ and $\{g:f(X(g))\ge m\}$ have Gaussian
+measure at least one half. By Gaussian isoperimetry \cite{Bor}, the
+probability of being at Euclidean distance greater than $t$ from
+either specified set is at most $e^{-t^2/2}$. Thus
+\[
+                 \PP\{|f(X)-m|>2t^{2/q}\}\le 2e^{-t^2/2}.
+\]
+Integrating gives $\|f(X)-m\|_{L_p}\le
+2(2^{1+p/q}\Gamma(1+p/q))^{1/p}\lesssim p^{1/q}$.
+The constants are uniform since $p/q\ge1$. This proves the lower
+bound $(n/p)^{1/q}$, and $D_p(n,q)\ge1$ completes
+Theorem~\ref{main}.
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+arguments and prepared the manuscript. The source of the problem,
+including the earlier large-moment lower bound, is \cite{CNR}.
+
+\begin{thebibliography}{CNR}
+\raggedright
+\bibitem[Bor]{Bor}
+C. Borell. The Brunn--Minkowski inequality in Gauss space.
+\emph{Invent. Math.} \textbf{30} (1975), 207--216.
+\href{https://doi.org/10.1007/BF01425510}{doi:10.1007/BF01425510}.
+\bibitem[CNR]{CNR}
+A. Chang, A. Naor and K. Ren. Random zero sets with local growth
+guarantees. \href{https://arxiv.org/pdf/2410.21931v3\#page=72}{arXiv:2410.21931v3},
+2025, pp.~9 and 71--74, Proposition~73 and Question~74.
+\end{thebibliography}
+\end{document}

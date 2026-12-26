@@ -1,0 +1,408 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.98in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Projections in cube sections and Holder extension}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\sep}{SEP}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\inter}{int}
+\newcommand{\sfin}{\mathrm{SEP}_{\mathrm{fin}}}
+\title[Projections in cube sections]{Small projections in every section of the cube\\
+and a lower bound for H\"older extension}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\MP}{MaxProj}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{abstract}
+Every central section of the unit cube contains an origin-symmetric
+convex body whose largest hyperplane projection has volume at most
+$5/2$ times the volume of the body. This proves the random-subspace
+conjecture in Naor's Remark 105 for every subspace. We also obtain
+the lower bound $c n^{\theta^2/2}$ for the loss of Banach-valued
+$\theta$-H\"older extension on $\ell_\infty^n$. Both arguments use
+the same density on a cube section. Its directional derivatives
+have bounded $L_1$ norm in every Euclidean unit direction.
+\end{abstract}
+\maketitle
+
+\section{Two consequences of one density}
+
+Let $E$ be an $m$-dimensional linear subspace of $\R^n$, $1\le m\le n$.
+Write $K_E=E\cap[-1,1]^n$. Volumes in $E$ and its subspaces use
+the inherited Euclidean structure. For a convex body $L\subset E$ put
+\[
+ \MP(L)=\max_{u\in E,\ |u|_2=1}
+        \vol_{m-1}\big(\operatorname{proj}_{E\cap u^\perp} L\big).
+\]
+In dimension one the projection of a nonempty interval has
+zero-dimensional volume one.
+
+\begin{main}\label{cube}
+For every such $E$ there is a convex body $L=-L\subseteq K_E$ with
+\[
+                         \MP(L)\le \tfrac52 |L|.
+\]
+\end{main}
+
+Naor \cite[Remark~105]{Naor} conjectured this conclusion up to a
+universal constant with high probability for a Haar random subspace of
+dimension $\lfloor n/2\rfloor$. There is no change of coordinates in
+Theorem~\ref{cube}. In particular the ambient cube and the Euclidean
+metric on the subspace are fixed simultaneously.
+
+For $0<\theta\le1$, let $e^\theta(X)$ denote the least extension loss
+in the $\theta$-H\"older seminorm for functions on arbitrary subsets
+of $X$ with values in any real Banach space. As usual we take
+the infimum over admissible losses.
+
+\begin{main}\label{holder}
+There is a universal $c>0$ such that
+\[
+                 e^\theta(\ell_\infty^n)\ge c n^{\theta^2/2}
+                 \qquad (n\ge1,\ 0<\theta\le1).
+\]
+\end{main}
+
+This implies the estimate with exponent $\theta^2-1/2$ sought in
+\cite[Eq.~(2.34)]{Naor}. It leaves a gap to the separate prediction
+of exponent $\theta/2$ for $0<\theta<1$. Theorem~\ref{holder} uses
+a subspace given by the graph of an orthogonal matrix. A trace
+identity lets us test a derivative only on directions having small
+supremum norm. We give that argument directly, without invoking
+Theorem~\ref{cube}.
+
+\section{A density on a section}
+
+\begin{lemma}\label{kernel}
+Let $b(t)=(1-t^2)_+^3$. Normalize
+$\rho_E(x)=c_E\prod_{i=1}^n b(x_i)$ on $E$ to integral one.
+Then $\rho_E$ is a compactly supported $C^2$ probability density
+satisfying
+\[
+       \int_E|\partial_u\rho_E(x)|\,dx\le5|u|_2
+                               \qquad (u\in E).
+\]
+\end{lemma}
+
+\begin{proof}
+The normalizing integral is positive since the origin is interior
+to $K_E$ in $E$. For $X$ with this density, each nonconstant
+coordinate $X_i$ has density proportional to $b(t)g_i(t)$, where
+$g_i(t)$ is the marginal obtained by removing the factor $b(x_i)$.
+Indeed the coordinate map on $E$ is linear with a constant coarea
+factor. The remaining product is even under central reflection and
+log-concave. Its integral on each fiber is finite because the
+remaining coordinates there are bounded on its support. By the
+Pr\'ekopa marginal theorem \cite{Prekopa}, $g_i$ is even and
+nonincreasing on $[0,\infty)$. One can restrict to $|t|\le1$
+before applying the theorem so that the integrand is integrable.
+
+The function $(1-t^2)^{-2}$ increases with $|t|$ on $(-1,1)$.
+Its covariance with $g_i(t)$ under the normalized law of $b(t)\,dt$
+is nonpositive, by multiplying the opposite increments at two
+independent samples and taking expectations. Therefore
+\begin{equation}\label{moment}
+ \E (1-X_i^2)^{-2}
+   \le\frac{\int_{-1}^1(1-t^2)\,dt}{\int_{-1}^1(1-t^2)^3\,dt}
+   =\frac{35}{24}.
+\end{equation}
+The same inequality holds for identically zero coordinates.
+
+On the relative interior, put $V=-\log\rho_E$. Since the integral
+of the second directional derivative of the compactly supported
+$C^2$ function $\rho_E$ vanishes, the identity
+$\partial_u^2\rho_E=\rho_E((\partial_u V)^2-\partial_u^2 V)$ gives
+\[
+ \E(\partial_u V(X))^2=\E\partial_u^2 V(X)
+   =6\sum_i u_i^2\E\frac{1+X_i^2}{(1-X_i^2)^2}
+   \le \frac{35}2 |u|_2^2.
+\]
+All terms are integrable by \eqref{moment} and the finite sum
+formula for $\partial_u V$. Cauchy--Schwarz proves the claim.
+\end{proof}
+
+\section{The trace test for extension}
+
+\begin{proof}[Proof of Theorem~\ref{holder}]
+First take $n=2m$ where $m$ is a power of two. Let $H$ be an
+orthogonal $m\times m$ matrix with all entries $\pm m^{-1/2}$,
+obtained by tensoring the normalized two by two Hadamard matrix.
+Set
+\[
+ W=\begin{pmatrix}0&H^*\\H&0\end{pmatrix},
+ \qquad E=\{(z,Hz):z\in\R^m\},\qquad P=(I+W)/2 .
+\]
+Then $P$ is the orthogonal projection onto $E$. Every column
+$w_i=We_i$ has $|w_i|_2=1$ and $\|w_i\|_\infty=m^{-1/2}$.
+
+The identity on $K_E$, with target $(E,\|\cdot\|_\infty)$, has
+$\theta$-H\"older seminorm at most $2^{1-\theta}$. Let $F$ extend
+it to $\R^n$ with seminorm $B$ for the supremum metric. Necessarily
+$B\ge1$, by comparing the origin with a boundary point.
+Smooth $F$ by convolution with the density from Lemma~\ref{kernel}
+on the full space dilated by $r=(40B)^{-1/\theta}$, and write
+$G=F*\rho_r$. Its values belong to $E$, and
+\begin{equation}\label{approx}
+             \|G(x)-x\|_\infty\le Br^\theta=1/40
+                                 \qquad (x\in K_E).
+\end{equation}
+Let $T=\int_E DG(x)\rho_E(x)\,dx$. Since $PT=T$, cyclicity of trace
+gives $\tr T=\tr(TP)$. By integration by parts on $E$,
+\[
+ \left|\tr T-m\right|
+ =\left|-\sum_{i=1}^n\int_E (G_i(x)-x_i)\partial_{Pe_i}\rho_E(x)\,dx\right|
+ \le 5n/40 .
+\]
+In this formula the identity is differentiated only along $E$.
+In particular $\tr T\ge m/2$.
+
+For any Euclidean unit vector $w$ the derivative of $G$ satisfies
+\[
+              \|\partial_wG\|_\infty
+                 \le 6 B\,r^{\theta-1}\|w\|_\infty^\theta,
+\]
+where the left side takes the supremum over points and coordinates.
+Indeed, replace $F$ by its moving average
+$F_0(x)=r^{-1}\int_0^r F(x+tw)\,dt$.
+The uniform error is at most $B r^\theta\|w\|_\infty^\theta$,
+and $\partial_w F_0(x)=(F(x+rw)-F(x))/r$.
+Differentiate the kernel for the error term, using
+$\|\partial_w\rho_r\|_1\le5/r$, and differentiate $F_0$ for
+the remaining term.
+
+Now $WT=T$ since $W$ is the identity on $E$. Hence
+\[
+ m/2\le \tr(TW)=\sum_{i=1}^n (Tw_i)_i
+       \le 6n B r^{\theta-1}m^{-\theta/2}.
+\]
+Substituting $r$ gives $(40B)^{1/\theta}\ge
+(40/24)m^{\theta/2}$, whence $B\ge m^{\theta^2/2}/40$.
+Dividing by the initial seminorm bound proves the estimate.
+For general $n\ge2$ restrict the problem to $2m$ coordinates
+where $m$ is the largest power of two with $2m\le n$.
+Then $m>n/4$, so only a universal factor is lost. The case $n=1$
+follows from $e^\theta\ge1$.
+\end{proof}
+
+\section{Simultaneous control of projections}
+
+For clarity we give the finite-direction minimax argument from
+our companion manuscript \cite{Companion}. Its role here is to
+convert the bound on a density into a bound on a single body.
+Taking an arbitrary level set of the density could optimize different
+directions at different levels.
+
+Identify $E$ with a Euclidean space. For a bounded set $A$ of
+finite perimeter write
+\[
+ P_u(A)=\int_{\partial^* A}|\langle u,\nu_A\rangle|\,d\mathcal H^{m-1}.
+\]
+Perimeter includes the boundary on the wall of a container. Cauchy's
+projection formula gives, for every body $L$ and $u\ne0$,
+\begin{equation}\label{cauchy}
+ P_u(L)=2|u|_2\vol_{m-1}(\operatorname{proj}_{u^\perp}L).
+\end{equation}
+In the following argument we write $d$ for the ambient dimension
+and $m$ for the number of directions.
+
+Fix nonzero vectors $u_1,\ldots,u_m$ spanning $\R^d$. For
+positive weights $w_i$ with $\sum_i w_i=1$, write
+\[
+        P_w(E)=\sum_{i=1}^m w_i P_{u_i}(E),\qquad
+        h_w(K)=\inf_{\substack{E\subseteq K\\ |E|>0}}
+                              \frac{P_w(E)}{|E|}.
+\]
+The infimum is over measurable sets of finite perimeter, modulo
+null sets. Consequently $h_w(K)$ equals the Cheeger constant of
+$\inter K$ with this surface tension. Inclusion of containers
+decreases the constant and $h_w(rK)=h_w(K)/r$ for $r>0$.
+
+\begin{theorem}\label{duality}
+For any symmetric body $K=-K$ one has
+\begin{equation}\label{game}
+ \min_{L=-L\subseteq K}\ \max_{1\le i\le m}\frac{P_{u_i}(L)}{|L|}
+ =
+ \sup_{\substack{w_i>0\\ \sum_i w_i=1}} h_w(K).
+\end{equation}
+\end{theorem}
+
+The left side chooses one convex body, and the right side permits
+arbitrary finite-perimeter competitors for each choice of weights.
+The ratios in \eqref{game} involve both volume and projection volume,
+which makes averaging bodies directly problematic.
+
+\begin{proof}
+Write $H$ for the supremum on the right. Testing with $K$ shows
+$H<\infty$, and testing with any $L$ proves the inequality $\ge$.
+For dimension one, intervals immediately give the reverse inequality
+since every bounded set of positive length and finite perimeter has
+at least two boundary points in the sense of perimeter.
+Suppose now $d\ge2$.
+
+\smallskip\noindent\emph{A common container.}
+Let $I_i=[-u_i,u_i]$ and let $W_w=\sum_i w_i I_i$ be the Minkowski
+sum. Its support function is $\sum_i w_i|\langle u_i,\cdot\rangle|$.
+In the notation of \cite{CCMN}, take the anisotropy $\phi$ to be
+the gauge of $W_w$. Then its polar $\phi^\circ$ is this support
+function, so their perimeter $P_\phi$ equals our $P_w$.
+
+For $\eps>0$ set
+\[
+           C=K+\eps\sum_i I_i,\qquad
+           b=\sum_i\|u_i\|_K ,
+\]
+where $\|\cdot\|_K$ denotes the gauge of $K$. Then
+$K\subseteq C\subseteq(1+\eps b)K$. For every $w$,
+\[
+ C=\left(K+\eps\sum_i(1-w_i) I_i\right)+\eps W_w.
+\]
+Every point of $\partial C$ therefore lies on the boundary of an
+inscribed translate of $\eps W_w$. Indeed, in any such sum
+representation of the point, the second summand belongs to
+$\partial(\eps W_w)$, since an interior summand would give an
+interior point. This verifies the rolling condition of
+\cite[Definition 2.7]{CCMN} for $\inter C$ simultaneously for all $w$.
+
+\smallskip\noindent\emph{The volume reward.}
+Fix $\lambda>H$. Consider
+\[
+       F(w)=\min_{E\subseteq C}\{ P_w(E)-\lambda |E|\}.
+\]
+Here the empty set is allowed. Since
+$h_w(C)\le h_w(K)<\lambda$, the minimum is strictly negative.
+By \cite[equation (4.4) and Theorem 6.3]{CCMN} it is attained
+uniquely up to null sets by a convex set. Taking its closure gives
+a body $L_w$. Uniqueness and reflection symmetry imply $L_w=-L_w$.
+The use of closures does not affect volumes or perimeters.
+
+\smallskip\noindent\emph{Varying the weights.}
+Fix $0<\delta<1/m$ and consider the compact simplex
+\[
+           S_\delta=\{w:w_i\ge\delta,\ \textstyle\sum_iw_i=1\}.
+\]
+The function $F$ is upper semicontinuous as an infimum of affine
+functions of $w$, so it attains a maximum at some $w\in S_\delta$.
+For $v\in S_\delta$, let $w_t=(1-t)w+tv$ and $L_t=L_{w_t}$ for
+$0<t\le1$. Optimality at $w$ and testing $F(w)$ on $L_t$ yield
+\begin{equation}\label{direction}
+  0\ \ge\ \frac{F(w_t)-F(w)}t\
+              \ge\ \sum_i (v_i-w_i)P_{u_i}(L_t).
+\end{equation}
+
+To pass to $t=0$, note that $|L_t|\ge -F(w)/\lambda>0$.
+Every sequence $t\downarrow0$ has a subsequence along which
+$L_t$ converges in the Hausdorff metric to a body $L'$ by
+Blaschke selection and volume continuity. Projection volumes
+converge as well \cite{Schneider}. Thus by \eqref{cauchy}
+\[
+  P_w(L')-\lambda |L'|=\lim F(w_t)\le F(w)
+\]
+along that subsequence. Uniqueness forces $L'=L_w$. Hence
+\eqref{direction} gives $P_v(L_w)\le P_w(L_w)$ for every
+$v\in S_\delta$. In particular $v=\delta\mathbf1+(1-m\delta)e_i$
+gives
+\[
+   (1-m\delta)P_{u_i}(L_w)\le P_w(L_w)<\lambda |L_w|
+                          \qquad(1\le i\le m).
+\]
+The rescaled body $L_w/(1+\eps b)\subseteq K$ therefore has
+maximum ratio at most $(1+\eps b)\lambda/(1-m\delta)$.
+
+\smallskip\noindent\emph{Compactness.}
+Take $\eps,\delta\downarrow0$ and $\lambda\downarrow H$.
+The resulting bodies have uniformly bounded ratios. For any
+symmetric body $L$, integration on the chords parallel to $u_i$
+gives
+\begin{equation}\label{inradius}
+    |L|\le \frac{2\|u_i\|_2}{\|u_i\|_L}\,
+                \vol_{d-1}(\operatorname{proj}_{u_i^\perp}L)
+          =\frac{P_{u_i}(L)}{\|u_i\|_L}.
+\end{equation}
+In fact the difference of the endpoints of each chord belongs to
+$L-L=2L$. A uniform bound $B$ on all ratios gives
+$L\supseteq B^{-1}\operatorname{conv}\{\pm u_1,\ldots,\pm u_m\}$,
+which has interior. Blaschke selection and continuity now give
+a limiting body with all ratios at most $H$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{cube}]
+Return to $K=K_E$ in dimension $\dim E$. For any finite spanning
+list of Euclidean unit directions and positive probability weights,
+apply the coarea formula \cite{AFP} to $\rho_E$. With
+$A_t=\{\rho_E>t\}$ it gives
+\[
+     \int_0^\infty P_w(A_t)\,dt
+        =\sum_i w_i \|\partial_{u_i}\rho_E\|_1\le 5,
+        \qquad \int_0^\infty |A_t|\,dt=1 .
+\]
+Thus $h_w(K_E)\le5$. By Theorem~\ref{duality}, some symmetric
+body in $K_E$ has $P_{u_i}(L)\le5|L|$ simultaneously in the chosen
+directions. Use increasing finite lists starting with an orthonormal
+basis and having dense union in the sphere. By \eqref{inradius}
+all these bodies contain the same scaled cross-polytope.
+A Hausdorff limit along a subsequence therefore has positive volume.
+Continuity of projection volumes gives the bound for every direction
+in the union and then for all directions. Formula \eqref{cauchy}
+gives the stated constant.
+\end{proof}
+
+\subsection*{Provenance}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+argument and prepared the manuscript. The proof of the minimax identity
+has been included from \cite{Companion} so that no unpublished input
+is required for the construction.
+
+\begin{thebibliography}{9}
+\bibitem{AFP}
+L.~Ambrosio, N.~Fusco and D.~Pallara,
+\emph{Functions of Bounded Variation and Free Discontinuity Problems},
+Oxford Mathematical Monographs, Clarendon Press, Oxford, 2000.
+
+\bibitem{CCMN}
+V.~Caselles, A.~Chambolle, S.~Moll and M.~Novaga,
+\href{https://doi.org/10.1016/j.anihpc.2008.04.003}{A characterization of convex
+calibrable sets in $\mathbb R^N$ with respect to anisotropic norms},
+\emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire} \textbf{25} (2008),
+803--832.
+
+\bibitem{Naor}
+A.~Naor,
+\href{https://doi.org/10.4171/MEMS/11}{\emph{Extension, Separation and
+Isomorphic Reverse Isoperimetry}}, Memoirs of the European Mathematical
+Society \textbf{11}, EMS Press, Berlin, 2024.
+Preprint \href{https://arxiv.org/abs/2112.11523v5}{arXiv:2112.11523v5}.
+
+\bibitem{Companion}
+W. Li and ChatGPT (OpenAI).
+\href{https://github.com/VictorLiwentao/math/blob/e4c72a173718a04ca06d25a55bad5225c4bf70c3/docs/research-notes/metric-geometry-and-degrees/separation-modulus/paper.pdf}{A projection body formula for the separation modulus},
+2026, Theorem 2.1.
+
+\bibitem{Prekopa}
+A.~Pr\'ekopa,
+On logarithmic concave measures and functions,
+\emph{Acta Sci. Math. (Szeged)} \textbf{34} (1973), 335--343.
+
+\bibitem{Schneider}
+R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory},
+second expanded edition, Encyclopedia of Mathematics and its
+Applications \textbf{151}, Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}

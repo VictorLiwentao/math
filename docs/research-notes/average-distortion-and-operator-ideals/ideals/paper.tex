@@ -1,0 +1,748 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\PassOptionsToPackage{expansion=false}{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Hilbert embeddings of unitary ideals and radial Mazur estimates},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\En}{\mathcal E}
+\newcommand{\lp}{L_p}
+\newcommand{\dif}{\operatorname{dist}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\title[Hilbert embeddings of unitary ideals]{Hilbert embeddings of unitary ideals\\
+and a radial estimate for the Mazur map}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 26, 2026}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\sm}{\mathcal S}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+
+\begin{abstract}
+Let $E$ have a $1$-symmetric basis, modulus of smoothness of power
+type two and modulus of convexity of power type $p$. We construct
+a Lipschitz embedding of the unit ball of the corresponding unitary
+ideal into Hilbert space with $(2/p)$-H\"older inverse. The proof
+retains the endpoint $p$ using only a lower estimate for disjoint
+vectors. A random selection of rows converts that estimate into
+a bound for noncommuting matrices. Separately, the classical
+noncommutative Mazur map on $S_p$ satisfies the radial inclusion
+of Naor and Ren with Hilbert radius $1/(100p)$ after Lipschitz
+normalization. We also give radii for spaces with an unconditional
+basis and quadratic smoothness.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $s(A)$ be the decreasing sequence of singular values of a compact
+operator on $\ell_2$. A Banach sequence space $E$ with a $1$-symmetric
+basis defines the unitary ideal $S_E$ with norm
+$\|A\|_{S_E}=\|s(A)\|_E$. Here $1$-symmetry means invariance under
+permutations and coordinatewise changes of phase. Write $B_X$
+for the closed unit ball of $X$.
+
+\begin{main}\label{ideal}
+Suppose $E$ has modulus of smoothness of power type $2$ and modulus
+of convexity of power type $p$, where $2\le p<\infty$. There is a map
+$F:B_{S_E}\to S_2$ and constants $c,C>0$ depending only on $p$ and
+the bounds for the moduli such that
+\[
+ c\|A-B\|_{S_E}^{p/2}\le\|F(A)-F(B)\|_2\le C\|A-B\|_{S_E}.
+\]
+\end{main}
+
+This is the unitary ideal conjecture in Naor and Ren
+\cite[\S1.4, pp.~16--17]{NR}. Their discussion explains why having
+a Lipschitz forward map matters for clustering and extension.
+Ch\'avez-Dom\'inguez \cite[Theorems~6.1 and 6.4]{CD} obtained uniform
+homeomorphisms of spheres under finite cotype. We need a specific
+power in each direction. Our construction is related to the entropy
+maps of Odell and Schlumprecht \cite{OS} and their operator analogues
+in \cite{CD}. It works under just type two and a lower $p$-estimate
+on disjoint vectors.
+
+There are two difficulties. A lattice renorming may replace $p$ by a
+larger exponent. We use a larger exponent only for smoothness and
+retain $p$ in the estimate for deleting coordinates. Also, small
+weighted row lengths do not by themselves control singular values.
+We compare the squared singular values with a random restriction of
+a diagonal matrix, using a different selection probability for each row.
+
+\subsection*{Radial contraction}
+For $2\le p<\infty$ put $M_p(A)=U|A|^{p/2}$ for the polar
+decomposition $A=U|A|$. Write $K_p$ for its Lipschitz constant
+from $B_{S_p}$ to $S_2$, and $\widetilde M_p=M_p/K_p$ on all of $S_p$.
+
+\begin{main}\label{radial}
+One has $K_p\le p$. For $A\in B_{S_p}$,
+\[
+ \widetilde M_p^{-1}\left(B_{S_2}\left(\widetilde M_p(A),
+                      \frac1{100p}\right)\right)
+       \subseteq B_{S_p}\left(\frac Ap,1-\frac1{4p}\right).
+\]
+Here $B_X(z,t)$ denotes the closed ball in $X$ of center $z$ and radius $t$.
+\end{main}
+
+This gives the requested noncommutative version of
+\cite[Eq.~(1.31), Problem~1.18]{NR}. The preimage is unrestricted.
+We read the normalization in \cite[Eq.~(1.30)]{NR} on the unit ball,
+as in the discussion after (1.31) there. On the whole space $M_p$
+has infinite Lipschitz constant for $p>2$ by homogeneity.
+An inverse H\"older estimate alone typically gives only an exponentially
+small radius. Section~\ref{sec:radial} uses the first variation of the
+squared norm instead. Lipschitz continuity on balls was known
+\cite[Theorem~2.6]{Ric}.
+
+For the unconditional basis question in the same problem, we obtain
+the following quantitative version. The constants need not be optimal.
+
+\begin{main}\label{uncond}
+Let $X$ have an unconditional basis and modulus of smoothness of
+power type $2$. There are $2\le p<\infty$ and $0<b\le1/4$ and
+a positively homogeneous $1$-Lipschitz map $G:X\to\ell_2$ such that
+for $x\in B_X$ and $0<t\le1$,
+\begin{equation}\label{unc}
+ G^{-1}\big(B_{\ell_2}(G(x),b t^{p/2})\big)
+              \subseteq B_X(tx,1-t/2).
+\end{equation}
+The parameters depend only on the smoothness bound and the unconditional
+constant. If $X$ also has modulus of convexity of power type $p$,
+one can use that $p$, allowing dependence on the convexity bound.
+\end{main}
+
+\section{A lattice norm that records deletions}\label{sec:norm}
+
+We work first with finitely supported vectors. Powers, products and
+order on nonnegative vectors are coordinatewise. A lattice norm depends
+only on absolute values and is monotone in them. Use a lattice norm
+$B$ with estimates
+\begin{align}
+ B\left((\textstyle\sum_j |x_j|^2)^{1/2}\right)
+      &\le T\left(\textstyle\sum_j B(x_j)^2\right)^{1/2},
+          \label{two}\\
+ \left(\textstyle\sum_j B(x_j)^p\right)^{1/p}
+      &\le D B\left(\textstyle\sum_j x_j\right)
+           \quad\text{for disjoint supports}.\label{lower}
+\end{align}
+
+\subsection*{Obtaining the estimates}
+For an unconditional basis take the supremum of the original norm
+over coordinate phases. This changes the norm by at most the
+unconditional constant for phases. For $1$-symmetric $E$ no change
+is needed. For clarity we justify the estimates quantitatively.
+
+If the original modulus of smoothness satisfies $\rho(t)\le S t^2$,
+then
+\[
+ \tfrac12(\|u+v\|^2+\|u-v\|^2)\le \|u\|^2+C_S\|v\|^2.
+\]
+Indeed for $\|v\|\le\|u\|$ square the mean of the two norms, bounded
+by $\|u\|(1+S\|v\|^2/\|u\|^2)$, and add the square of their
+half-difference, at most $\|v\|^2$. Use the triangle inequality
+otherwise. Iterating over independent random signs gives type two,
+$\E B(\sum\varepsilon_j x_j)^2\le T_0^2\sum B(x_j)^2$, after
+the equivalence of norms. The scalar Khintchine inequality applied
+in each coordinate, followed by Jensen's inequality for $B$, gives
+\eqref{two}. One can use $T=\sqrt{3}T_0$ by interpolating the
+first and fourth moments of a sign sum.
+
+A convexity bound $\delta(\epsilon)\ge c\epsilon^p$ gives
+\[
+ \tfrac12(\|u+v\|^p+\|u-v\|^p)\ge \|u\|^p+c'\|v\|^p .
+\]
+Indeed put $a=\|u+v\|\ge b=\|u-v\|$ by swapping the two vectors
+if necessary. If $a-b\ge\|v\|$, use
+$(a^p+b^p)/2\ge((a+b)/2)^p+((a-b)/2)^p$.
+Otherwise the two normalized vectors differ by at least $\|v\|/b$
+by the triangle inequality. Splitting off the excess length $a-b$
+bounds $\|u\|$ by $(a+b)/2-c b(\|v\|/b)^p$.
+Taking powers gives the claim. Iterating over signs and using
+disjoint supports proves \eqref{lower} after equivalence.
+
+Even without a prescribed convexity exponent, \eqref{lower} holds
+for some $p$ depending only on $T_0$. To see this choose an integer
+$d\ge 4T_0^2+2$ and $k=2^d$. For $k$ disjoint $B$-unit vectors
+$x_\sigma$ indexed by the sign strings of length $d$, set
+$y_j=\sum_\sigma\sigma_j x_\sigma$. Each $B(y_j)$ equals
+$B(\sum_\sigma x_\sigma)$. Every sign sum of the $y_j$ has norm at
+least $d$ by restricting to the matching block. Type two implies
+$B(\sum_\sigma x_\sigma)\ge\sqrt d/T_0\ge2$. Grouping recursively
+shows that a sum of $k^l$ disjoint unit vectors has norm at least
+$2^l$. Thus if $B(\sum_j x_j)=1$ and the disjoint summands are
+ordered by decreasing norm, $B(x_j)\le2j^{-1/d}$. Taking $p=2d$
+gives \eqref{lower}.
+
+\subsection*{Two operations on the norm}
+Define
+\[
+ M(x)^2=\inf\left\{\sum_j B(x_j)^2:\sum_j |x_j|^2=|x|^2\right\}.
+\]
+All families here and below may be taken finite. We have
+$B/T\le M\le B$. The function $v\mapsto M(\sqrt v)^2$ on the
+positive cone is homogeneous, subadditive by concatenation, and
+monotone by shrinking coordinates. It is therefore a supremum of
+nonnegative linear forms, by the supporting hyperplane theorem
+on each finite coordinate space. Equivalently extend it to all
+vectors by taking absolute values first. Thus $M$ is a supremum of
+weighted Euclidean norms, and \eqref{two} holds for $M$ with
+constant one. The estimate \eqref{lower} persists with a finite
+constant by equivalence. Replace $M$ by
+\[
+                x\longmapsto\sup_{\mathcal P}
+                   \left(\sum_{S\in\mathcal P}M(x_S)^p\right)^{1/p}
+\]
+over partitions of the coordinates, where $x_S$ is restriction
+with zeros elsewhere. This equivalent norm, still denoted by $M$,
+has \eqref{lower} with constant one by combining partitions.
+It retains \eqref{two} with constant one by Minkowski's inequality
+in $\ell_{p/2}$ and taking the supremum. If $p=2$, the two
+inequalities give a weighted Euclidean norm, which in the symmetric
+case is Euclidean up to a scalar. In that case the Hilbert embedding
+claims are immediate. In the construction below take $p>2$.
+
+\begin{lemma}\label{latt}
+Put $r=2p$. There is an equivalent lattice norm $N$ with
+$M\le N\le C_p M$, retaining permutation invariance whenever present,
+such that
+\begin{enumerate}
+\item $v\mapsto N(\sqrt v)^2$ is convex and
+$v\mapsto N(v^{1/r})^r$ is concave on the positive cone.
+\item For every set $S$,
+\begin{equation}\label{delete}
+                 N(x)^p\ge N(x_{S^c})^p+M(x_S)^p.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the usual concavity renorming (compare \cite[\S1.d]{LT})
+\[
+ N(x)=\sup\left\{\left(\sum_j M(a_j x)^r\right)^{1/r}:
+      a_j\ge0,\quad\sum_j a_j^r=\mathbf1\right\}.
+\]
+As above, Minkowski gives the first convexity. Concatenating
+decompositions of two nonnegative vectors in the $r$th powers
+gives superadditivity of $v\mapsto N(v^{1/r})^r$, hence concavity.
+All operations commute with relabeling coordinates.
+
+Here are details of finiteness. If a random subset $S$ has
+$\PP(i\in S)\le\delta$ for every $i$, then
+\begin{equation}\label{thin}
+                  \E M(x_S)^p\le 2^{p+2}\delta M(x)^p.
+\end{equation}
+For $0<\delta\le1/2$ take $l=\lfloor1/(2\delta)\rfloor$ independent
+copies $S_j$ and let $D_j$ consist of the elements of $S_j$ missed
+by every other copy. Conditionally on $S_j$, each element survives
+with probability at least $1/2$, so Jensen and monotonicity give
+$\E(M(x_{D_j})^p\mid S_j)\ge2^{-p} M(x_{S_j})^p$.
+Use disjointness and $l\ge1/(4\delta)$. Other cases are immediate.
+
+For fixed multipliers as in the supremum, let $Z_j$ be independent
+with $\PP(Z_j\le t)=\exp(-t^{-r})$ for $t>0$. The coordinatewise
+maximum $V=\max_j Z_j a_j$ has this same law in each coordinate.
+Since $V\le\mathbf1+\sum_{k\ge0}2^{k+1}\mathbf1_{\{V>2^k\}}$,
+\eqref{thin} and $\PP(V_i>2^k)\le 2^{-kr}$ give
+$\E M(Vx)\le C_p M(x)$ by a geometric sum. This bounds
+$\E\max_j Z_j M(a_jx)$ from above. By independence the latter is
+$\E Z_1$ times $(\sum_j M(a_jx)^r)^{1/r}$, proving equivalence.
+
+Finally take any decomposition of $x_{S^c}$ into disjoint or
+overlapping factors $a_j x_{S^c}$ and let $t_j=M(a_jx_{S^c})$,
+$t=\|(t_j)\|_r>0$. On $S$ extend $a_j$ by the constant $t_j/t$.
+These multipliers remain admissible. By the exact disjoint lower
+estimate,
+\[
+ M(a_j x)^p\ge (t_j/t)^p\big(t^p+M(x_S)^p\big).
+\]
+Take the $\ell_{r/p}$ norm and then the supremum. If $x_{S^c}=0$
+use $N\ge M$. This proves \eqref{delete}.
+\end{proof}
+
+\section{Weights and their square roots}\label{sec:weights}
+
+For $x\ge0$ with $N(x)=1$, write $j_x$ for its norming functional
+and $w_i(x)=x_i(j_x)_i$. We work in finite dimensions throughout
+this section. We first justify uniqueness and the estimates
+\begin{equation}\label{sand}
+ \sum_i w_i(x)|z_i/x_i|^2\le N(z)^2,\qquad
+ N(z)^r\le\sum_i w_i(x)|z_i/x_i|^r .
+\end{equation}
+Here and in the sequel a square of an absolute value is intended
+for complex coordinates. The first sum omits zero coordinates of $x$,
+and the second inequality requires $z$ supported on the support of $x$.
+
+For strictly positive $x$, support the convex function in
+Lemma~\ref{latt} from below at $x^2$ and the concave one from above
+at $x^r$. The two resulting bounds on $N$ have the same value
+there, so their first derivatives agree. This proves differentiability
+and \eqref{sand} with nonnegative weights summing to one. At a
+coordinate face, apply this argument on the support. A disjoint
+increment $h$ increases $N^2$ by at most $N(h)^2$ by exact
+two-convexity, so the other derivative coordinates vanish.
+In particular the weights are consistent under padding with zeros.
+
+There are two consequences. The first is the smoothness inequality
+\begin{equation}\label{smooth}
+ N(x+h)^2\le 1+2\langle j_x,h\rangle +(r-1)N(h)^2
+\end{equation}
+for real vectors. Indeed along a line at any nonzero point with
+all active coordinates nonzero, the upper bound in \eqref{sand},
+raised to the power $2/r$ after normalization, gives a touching
+upper function for $N^2$. Its second derivative in direction $h$
+is at most $2(r-1)\sum_i w_i(x)(h_i/x_i)^2$ at a unit point,
+by dropping the nonpositive second derivative term of the outer
+power. The first bound in \eqref{sand} controls the sum. The
+same estimate holds at any radius by homogeneity and in each
+orthant by symmetry. Thus along the line, subtracting
+$(r-1)N(h)^2 t^2$ leaves a concave function of $t$.
+To see this, first subtract an additional $\epsilon t^2$. A strict
+violation of a chord would give an interior minimum relative to the
+chord, impossible for a touching upper function with strictly
+negative second derivative. Let $\epsilon\downarrow0$ and join
+the intervals at coordinate zeros using differentiability. A line
+through the origin is immediate. The tangent bound gives \eqref{smooth}.
+
+The second consequence, essential for the exponent, is
+\begin{equation}\label{wt}
+              N(x_S)^p\lesssim_p w(x)(S):=\sum_{i\in S}w_i(x).
+\end{equation}
+In fact \eqref{delete} and the lower estimate in \eqref{sand} give
+\[
+ M(x_S)^p\le 1-(1-w(x)(S))^{p/2}\le(p/2)w(x)(S).
+\]
+
+Define on the unit sphere
+\[
+     U(x)_i=\operatorname{phase}(x_i)\sqrt{w_i(|x|)},
+\]
+using phase zero at zero. The weights have the same support as
+$x$ by \eqref{wt}.
+
+\begin{lemma}\label{lip}
+For unit vectors, $\|U(x)-U(y)\|_2\lesssim_p N(x-y)$.
+\end{lemma}
+\begin{proof}
+First take positive unit vectors and put $w=w(x)$, $v=w(y)$,
+$u_i=x_i(j_y)_i$. With $s=r/(r-1)$, duality in the upper estimate
+of \eqref{sand} at $x$ gives
+$\sum_i w_i(u_i/w_i)^s\le1$. Also
+$1-\sum_i u_i\le(r-1)N(x-y)^2/2$ by \eqref{smooth} at $y$.
+For $t\ge0$,
+\[
+       (\sqrt t-1)^2\lesssim_s t^s-1-s(t-1).
+\]
+This follows by continuity of the ratio at $1$ and its decay at
+infinity. Summing with weights $w_i$ gives
+$\|\sqrt u-\sqrt w\|_2^2\lesssim_p N(x-y)^2$. Moreover
+\[
+ \|\sqrt u-\sqrt v\|_2^2
+  \le\sum_i v_i(x_i/y_i-1)^2\le N(x-y)^2
+\]
+by \eqref{sand}. Continuity gives the result for nonnegative
+vectors, since the derivative of a differentiable convex function
+is continuous in finite dimensions. To restore phases, use the
+estimate for absolute values first, then change phases at fixed
+magnitudes $|x_i|$. The latter cost is bounded by $2N(x-y)$
+by \eqref{sand} and
+$|x_i||\operatorname{phase}(x_i)-\operatorname{phase}(y_i)|
+\le2|x_i-y_i|$.
+\end{proof}
+
+\begin{lemma}\label{overlap}
+For nonnegative unit vectors $a,b$, weights $w=w(a),v=w(b)$
+and a doubly stochastic matrix $P$, put
+$d_{ij}=|a_i-b_j|/(a_i+b_j)$, using $0/0=0$. Then
+\begin{equation}\label{ov}
+ \sum_{ij}P_{ij}(w_i+v_j)d_{ij}^2
+       \lesssim \sum_{ij}P_{ij}(\sqrt{w_i}-\sqrt{v_j})^2 ,
+\end{equation}
+provided $N$ is symmetric or $P$ is the identity.
+\end{lemma}
+\begin{proof}
+By the decomposition into permutation matrices and symmetry it
+suffices to take $P=I$. Work first with positive coordinates, writing
+$t_i=b_i/a_i$. By duality
+$\sum_i w_i t_i\le1$ and $\sum_i v_i/t_i\le1$. Hence
+\[
+       \sum_i(\sqrt{w_i t_i}-\sqrt{v_i/t_i})^2
+              \le\sum_i(\sqrt{w_i}-\sqrt{v_i})^2.
+\]
+If $t_i\le1$, write
+$\sqrt{w_i}(1-t_i)=\sqrt{w_i}-\sqrt{v_i}
+ +\sqrt{t_i}(\sqrt{v_i/t_i}-\sqrt{w_i t_i})$.
+This controls $\sqrt{w_i}d_{ii}$. The other weight costs at
+most an additional $|\sqrt{w_i}-\sqrt{v_i}|$. Exchange the roles
+when $t_i>1$. Squaring and summing proves the inequality.
+Pass to the limit at zeros, where both weights vanish if both
+coordinates do.
+\end{proof}
+
+For later use note that if $0\le t_i\le1$ then
+\begin{equation}\label{layer}
+              N((a_i t_i)_i)\lesssim_p
+                     \left(\sum_i w_i(a)t_i^2\right)^{1/p}.
+\end{equation}
+Indeed integrate the restrictions of $a$ to $\{t_i>s\}$ over
+$0<s<1$ and apply \eqref{wt} and Markov's inequality. The
+integral $\int_0^1s^{-2/p}\,ds$ is finite because $p>2$.
+
+\subsection*{The vector inverse}
+For unit $x,y$ use Lemma~\ref{overlap} with $a=|x|,b=|y|,P=I$.
+We can replace $d_{ii}$ by $|x_i-y_i|/(a_i+b_i)$ on the left
+if we use $\|U(x)-U(y)\|_2^2$ on the right. Indeed the additional
+term in the ratio is bounded by the phase difference. Its square
+times $w_i+v_i=(\sqrt{w_i}-\sqrt{v_i})^2+2\sqrt{w_iv_i}$
+is controlled by the squared output difference, as follows by
+expanding the latter when both entries are nonzero. A zero entry
+needs no change in the ratio. Applying \eqref{layer} to each
+vector and adding gives
+\begin{equation}\label{vector}
+                  N(x-y)\lesssim_p \|U(x)-U(y)\|_2^{2/p}.
+\end{equation}
+
+\section{From selected coordinates to singular values}
+
+From now on $N$ is symmetric. Write $\|A\|_N=N(s(A))$ and
+let $\|\cdot\|_2$ on matrices mean the Hilbert--Schmidt norm.
+
+\begin{lemma}[Row selection]\label{row}
+Let $a\ge0$, $N(a)=1$, $D_a=\diag(a)$ and
+$\|C\|_{\op}\le1$. Then
+\[
+         \|D_a C\|_N\lesssim_p
+             \left(\sum_i w_i(a)\sum_j |C_{ij}|^2\right)^{1/p}.
+\]
+\end{lemma}
+\begin{proof}
+Reorder the rows so $a$ is decreasing, carrying $C$ along. Put
+$t_i=\sum_j|C_{ij}|^2\le1$. Let $S$ select the indices independently
+with probabilities $t_i$. Write $z=s(D_a C)^2$ for the coordinatewise
+squared singular values. The variational principle for their top
+$k$ sum gives
+\[
+ \sum_{i\le k} z_i
+   =\max_{\operatorname{rank}Q=k}\Tr(D_a C Q C^*D_a)
+   \le\max_{\substack{0\le b_i\le t_i\\\sum b_i\le k}}
+               \sum_i a_i^2 b_i ,
+\]
+where $Q$ ranges over orthogonal projections. Indeed the diagonal
+of $CQC^*$ satisfies these constraints. Integrating the level sets
+of $a_i^2$, the right side is at most
+\[
+                 \int_0^\infty\min\left(k,\sum_{a_i^2>s}t_i\right)ds .
+\]
+For fixed $s$, the random count $Z=|\{i\in S:a_i^2>s\}|$
+has mean $u=\sum_{a_i^2>s}t_i$ and $\E Z^2\le u^2+u$.
+If $u\le1$, then $\PP(Z\ge1)\ge u/2$ by Cauchy--Schwarz.
+If $u\ge1$, then $\PP(Z\ge u/2)\ge1/8$. Hence
+$\E\min(k,Z)\ge\min(k,u)/16$ for every $k\ge1$.
+Integrating proves all the weak majorization inequalities
+\[
+                \sum_{i\le k} z_i
+                 \le 16\sum_{i\le k}\E[(a_S^2)^\downarrow_i],
+\]
+where the arrow sorts in decreasing order \emph{after} restriction.
+
+The function $v\mapsto N(\sqrt{|v|})^2$ is a symmetric norm
+by Lemma~\ref{latt}. Such a norm respects weak majorization,
+by pairing with decreasing nonnegative vectors in its dual ball
+and summing by parts. The triangle inequality and \eqref{wt} give
+\[
+     \|D_a C\|_N^2\le16\E N(a_S)^2
+            \lesssim_p\E w(a)(S)^{2/p}
+            \le C_p\left(\sum_i w_i(a)t_i\right)^{2/p},
+\]
+as required.
+\end{proof}
+
+\section{Proof of the unitary ideal theorem}
+
+First let $A,B$ be self-adjoint finite matrices of $N$-norm one.
+Define $\mathcal U(A)$ by applying the vector map $U$ to its
+list of real eigenvalues in an orthonormal eigenbasis. Permutation
+symmetry ensures that equal eigenvalues receive equal outputs, so
+the definition is independent of the diagonalization. The image
+has Hilbert--Schmidt norm one.
+
+\subsection*{Upper bound}
+For any two eigenvalues $\alpha_i,\alpha_j$ of the same matrix,
+put $a_i=|\alpha_i|$ and $w=w(a)$. If $a_i\ge a_j>0$,
+symmetry and convexity of $v\mapsto N(\sqrt v)^2$ give
+$w_i/a_i^2\ge w_j/a_j^2$ by testing the tangent inequality on a
+transposition. The concave function in Lemma~\ref{latt} likewise
+gives $w_i/a_i^r\le w_j/a_j^r$. Thus
+\[
+             (a_j/a_i)^{r/2}\le\sqrt{w_j/w_i}\le a_j/a_i.
+\]
+By the mean value theorem for equal signs, and the triangle
+inequality for opposite signs, this gives
+\[
+ |U(\alpha)_i-U(\alpha)_j|^2\lesssim_p
+     (w_i/a_i^2+w_j/a_j^2)|\alpha_i-\alpha_j|^2,
+\]
+where a coefficient at zero is set to zero.
+
+If $B$ is unitarily conjugate to $A$, multiply this estimate by
+the squared moduli of the change-of-basis entries and sum over
+$i,j$. The terms containing $w_i/a_i^2$ give
+$\sum_i (w_i/a_i^2)((A-B)^2)_{ii}$ in the eigenbasis of $A$.
+This is at most $\|A-B\|_N^2$ by \eqref{sand}, since the diagonal
+of a positive matrix is a doubly stochastic average of its
+eigenvalues and $v\mapsto N(\sqrt{|v|})^2$ is a symmetric norm.
+The other terms have the same bound in the eigenbasis of $B$.
+This proves the upper estimate on a unitary orbit.
+
+In general, form $A'$ with the eigenvalues of $B$ in the eigenbasis
+of $A$, both eigenvalue lists in decreasing algebraic order.
+Then $\|A-A'\|_N\le\|A-B\|_N$ by the Hermitian eigenvalue
+perturbation inequality \cite[Ch.~III]{Bhatia}.
+Apply Lemma~\ref{lip} to $A,A'$ and the orbit estimate to $A',B$,
+using $\|A'-B\|_N\le2\|A-B\|_N$.
+
+\subsection*{Lower bound}
+Let $\alpha_i,\beta_j$ be the eigenvalues of $A,B$ in respective
+orthonormal bases, $a_i=|\alpha_i|$, $b_j=|\beta_j|$,
+$w=w(a),\,v=w(b)$. Let $R$ be the unitary change of coordinates
+from the second basis to the first. In these mixed coordinates
+$A-B$ has entries $(\alpha_i-\beta_j)R_{ij}$. Put
+\[
+       \eta=\|\mathcal U(A)-\mathcal U(B)\|_2^2,\qquad
+       h_{ij}=\frac{|\alpha_i-\beta_j|}{a_i+b_j},
+\]
+again using $0/0=0$. Lemma~\ref{overlap} with
+$P_{ij}=|R_{ij}|^2$ gives
+\begin{equation}\label{mixed}
+               \sum_{ij}(w_i+v_j)h_{ij}^2|R_{ij}|^2\lesssim\eta.
+\end{equation}
+Indeed, absolute values can only decrease the Hilbert distance.
+For opposite signs the summand with $h_{ij}=1$ is controlled
+directly by $(\sqrt{w_i}+\sqrt{v_j})^2|R_{ij}|^2$ in $\eta$.
+
+A direct division by $a_i+b_j$ would require an operator norm
+estimate across widely separated scales. We divide only at comparable
+magnitudes. Fix a smooth cutoff $\chi:\R\to[0,1]$, equal to one
+on $[-1,1]$ and zero outside $[-2,2]$. Define
+\[
+ R^0_{ij}=R_{ij}\chi(\log(b_j/a_i))
+       \quad\text{if }\alpha_i\beta_j>0,\qquad R^0_{ij}=0
+                       \quad\text{otherwise}.
+\]
+Set $C=R-R^0$ and $D_{ij}=(1-b_j/a_i)R^0_{ij}$, setting this
+entry to zero when $a_i=0$. We have
+\begin{equation}\label{split}
+          D_\alpha R-RD_\beta
+                 =D_\alpha D+D_\alpha C-CD_\beta ,
+\end{equation}
+where $D_\alpha,D_\beta$ are the signed diagonal matrices.
+
+Both $C$ and $D$ have universally bounded operator norm. In fact
+for either function $\psi(t)=\chi(t)$ or $(1-e^t)\chi(t)$, the
+multiplier $\psi(\log(b_j/a_i))$ on each same-sign rectangle
+is a Fourier integral of left and right diagonal unitaries,
+with entries $a_i^{-is}$ and $b_j^{is}$. Its bound is at most
+$\|\widehat\psi\|_1$ with the Fourier inversion normalization,
+finite by smooth compact support. Restricting rows and columns
+costs nothing in operator norm.
+
+Entrywise we have $|D_{ij}|\le(1+e^2) h_{ij}|R_{ij}|$.
+For $C$ the bound $|C_{ij}|\lesssim h_{ij}|R_{ij}|$ holds
+except where both eigenvalues vanish, since outside the inner
+cutoff $h_{ij}\ge(e-1)/(e+1)$ for nonzero like signs. The
+exceptional entries carry zero weight on both sides.
+Apply Lemma~\ref{row} after absolute constant rescaling to $D,C$
+and to $C^*$ for the third term of \eqref{split}. Signs on the
+diagonals do not affect the singular values. By \eqref{mixed}
+each term has $N$-norm at most $C_p\eta^{1/p}$. This proves
+\[
+          \|A-B\|_N\lesssim_p
+                \|\mathcal U(A)-\mathcal U(B)\|_2^{2/p}.
+\]
+
+\subsection*{Balls, general operators and limits}\label{balls}
+A sphere map $V$ with Hilbert norm one, Lipschitz constant $L$
+and inverse bound $\|u-v\|\le H\|V(u)-V(v)\|_2^\gamma$,
+$0<\gamma\le1$, extends by positive homogeneity and value zero
+at the origin. The extension $\bar V$ has Lipschitz constant at
+most $1+2L$. For $x=su,y=tv$ with $s\ge t\ge0$,
+put $\delta=\|\bar V(x)-\bar V(y)\|_2$. Then $s-t\le\delta$
+and $t\|V(u)-V(v)\|_2\le2\delta$. Consequently
+\begin{equation}\label{rad}
+       \|x-y\|\le\delta+2^\gamma H t^{1-\gamma}\delta^\gamma
+\end{equation}
+when $t>0$. For $t=0$ equality holds with the first term alone.
+The Lipschitz bound follows by the same triangle inequalities
+in the other direction.
+
+For an arbitrary finite matrix $A$ apply the homogeneous self-adjoint
+map to $\left(\begin{smallmatrix}0&A\\ A^*&0\end{smallmatrix}\right)$.
+The singular value list is duplicated, so its $N$-norm lies between
+$\|A\|_N$ and $2\|A\|_N$. This works for differences as well. The
+estimates pass to the original unit ball by equivalence of norms
+and \eqref{rad}. Padding with zeros leaves all the constructions
+unchanged, since the lattice operations restrict to coordinate
+subspaces and zero eigenvalues map to zero. Thus one may complete
+the map from finite matrices to $S_E$. Finite sections are dense
+by truncating the singular value expansion and approximating
+the finitely many singular vectors by finite sequences. The target
+is Hilbert--Schmidt space on the doubled Hilbert space, isometric
+to $S_2$. This finishes Theorem~\ref{ideal}.
+
+\subsection*{Radii for unconditional bases}
+For Theorem~\ref{uncond} use Lemma~\ref{lip} and \eqref{vector}
+directly, then \eqref{rad} and completion. Choose $D_0\ge1$
+so $D_0^{-1}\|x\|_X\le N(x)\le D_0\|x\|_X$.
+Write $G=\bar U/K$ with $K=D_0(1+2L)$ and
+$\gamma=2/p$. If $\delta=K\|G(x)-G(y)\|_2\le1$ and
+$x\in B_X$, the smaller radius in \eqref{rad} is at most $D_0$,
+even for unrestricted $y$. Therefore
+\[
+   \|x-y\|_X\le C_0\delta^\gamma,\qquad
+     C_0=D_0(1+2^\gamma H D_0^{1-\gamma}).
+\]
+Taking $b=\min\{1/4,K^{-1}(2C_0)^{-1/\gamma}\}$ gives
+$\|x-y\|_X\le t/2$ in \eqref{unc}. Thus
+$\|y-tx\|_X\le t/2+(1-t)\|x\|_X\le1-t/2$.
+The choice of $p$ was given in Section~\ref{sec:norm}. For $p=2$
+with both moduli prescribed, use the weighted Euclidean norm
+obtained there.
+
+\section{The classical Schatten map}\label{sec:radial}
+
+We prove Theorem~\ref{radial} independently of the renorming.
+Let $J(B)=U|B|^{p-1}$ for $B=U|B|$ and use the real trace pairing
+$\langle C,D\rangle=\operatorname{Re}\Tr(C^*D)$.
+
+\begin{lemma}\label{first}
+For $A,B\in S_p$, write $s=\|A\|_p$, $t=\|B\|_p$ and
+$\delta=\|M_p(A)-M_p(B)\|_2$. Then
+\begin{align}
+   \delta^2&\le (p/2)^2(s^{p-2}+t^{p-2})\|A-B\|_p^2,\label{forw}\\
+   t^p-\langle J(B),A\rangle&\le 2t^{p/2}\delta .\label{rev}
+\end{align}
+At $p=2$ the zeroth powers in \eqref{forw} are one.
+\end{lemma}
+\begin{proof}
+For self-adjoint finite matrices use mixed eigenbases as above.
+With $m(b)=\operatorname{sgn}(b)|b|^{p/2}$ and
+$j(b)=\operatorname{sgn}(b)|b|^{p-1}$ one has
+\[
+  |m(a)-m(b)|^2\le(p/2)^2(|a|^{p-2}+|b|^{p-2})|a-b|^2,
+ \qquad
+  |b|^p-j(b)a\le2|m(b)|\,|m(a)-m(b)|.
+\]
+The first is the mean value theorem. For $b\ne0$, the second
+reduces to $1-u\le2|1-m(u)|$ with $u=a/b$. This follows on
+$[0,1]$ from $u^{p/2}\le u$, on $[1,\infty)$ by the sign,
+and for $u<0$ from $1+|u|\le2(1+|u|^{p/2})$.
+Sum against $|R_{ij}|^2$ for the two eigenvalue lists.
+In the first inequality the term involving $A$ uses
+$\Tr(|A|^{p-2}(A-B)^2)\le s^{p-2}\|A-B\|_p^2$
+by trace H\"older. The other term is identical with $B$ in place
+of $A$. In the second use Cauchy--Schwarz.
+
+For general finite matrices use the self-adjoint dilation of
+Section~5. Both odd functions on the dilation have the corresponding
+operator map in the upper-right corner. The factors of two on the
+two sides agree. Finite-rank truncations in the singular value
+expansion converge in $S_p$, with the two maps converging in $S_2$
+and $S_{p/(p-1)}$ respectively by their explicit powers. This gives
+the infinite-dimensional bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{radial}]
+Equation \eqref{forw} gives $K_p\le p$. Thus $s\le1$ and the
+hypothesis on the normalized map imply $\delta\le1/100$ and
+$t^{p/2}\le1+\delta$. If $t\le1-5/(4p)$, use the triangle
+inequality. Otherwise Bernoulli's inequality gives
+$t^{p/2}\ge3/8$. In this range
+\[
+      t^2\le(1+\delta)^{4/p}\le1+5\delta/p,\qquad
+                       t^{2-p/2}\le4.
+\]
+For the middle inequality differentiate $(1+u)^{4/p}$ for
+$0\le u\le1/100$.
+
+The Ball--Carlen--Lieb inequality \cite{BCL,RX} gives
+\[
+  \|B+H\|_p^2\le t^2+2t^{2-p}\langle J(B),H\rangle+(p-1)\|H\|_p^2.
+\]
+Indeed the two-point inequality gives midpoint concavity of
+$u\mapsto\|B+uH\|_p^2-(p-1)u^2\|H\|_p^2$.
+Use its tangent at zero, where the linear term follows from
+the norming functional $J(B)/t^{p-1}$ (or take a supporting
+line of the squared norm and use concavity from the other side).
+With $H=-A/p$ and \eqref{rev}, this yields
+\begin{align*}
+ \|B-A/p\|_p^2
+  &\le (1-2/p)t^2+(4\delta/p)t^{2-p/2}+(p-1)/p^2\\
+  &\le 1-(1-21\delta)/p
+     \le (1-1/(4p))^2 .
+\end{align*}
+This proves the inclusion.
+\end{proof}
+
+\subsection*{Scope and provenance}
+Theorem~\ref{ideal} treats the specified power types without relaxing
+the inverse exponent. Theorem~\ref{radial} uses the original Schatten
+norm and the original Mazur map. Theorem~\ref{uncond} permits a
+different map and gives sufficient radii in the original norm.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the arguments and prepared the manuscript.
+
+\begin{thebibliography}{BCL}
+\raggedright
+\bibitem[BCL]{BCL}
+K. Ball, E. A. Carlen and E. H. Lieb.
+Sharp uniform convexity and smoothness inequalities for trace norms.
+\emph{Invent. Math.} \textbf{115} (1994), 463--482.
+\href{https://doi.org/10.1007/BF01231769}{doi:10.1007/BF01231769}.
+\bibitem[Bha]{Bhatia}
+R. Bhatia. \emph{Matrix Analysis}. Graduate Texts in Mathematics 169,
+Springer, 1997.
+\bibitem[CD]{CD}
+J. A. Ch\'avez-Dom\'inguez.
+Uniform homeomorphisms between spheres of unitarily invariant ideals.
+\href{https://arxiv.org/abs/2305.07169}{arXiv:2305.07169}, 2023.
+\bibitem[LT]{LT}
+J. Lindenstrauss and L. Tzafriri. \emph{Classical Banach Spaces II.
+Function Spaces}. Ergebnisse der Mathematik 97, Springer, 1979.
+\bibitem[NR]{NR}
+A. Naor and K. Ren. Euclidean embedding, randomized clustering, and
+Lipschitz extension for finite and doubling subsets of $L_p$ when
+$p>2$. \emph{Ars Inveniendi Analytica} (2026), Paper No.~2.
+\href{https://doi.org/10.15781/d72xfr59}{doi:10.15781/d72xfr59}.
+\href{https://arxiv.org/pdf/2502.10543v3\#page=16}{Section 1.4}.
+\bibitem[OS]{OS}
+E. Odell and T. Schlumprecht. The distortion problem.
+\emph{Acta Math.} \textbf{173} (1994), 259--281.
+\href{https://doi.org/10.1007/BF02398436}{doi:10.1007/BF02398436}.
+\bibitem[Ric]{Ric}
+\'E. Ricard. An $L_p$-inequality for anticommutators.
+\emph{Integral Equations Operator Theory} \textbf{93} (2021).
+\href{https://doi.org/10.1007/s00020-020-02622-4}{doi:10.1007/s00020-020-02622-4}.
+\href{https://arxiv.org/abs/2012.02566}{Preprint}, Theorem 2.6.
+\bibitem[RX]{RX}
+\'E. Ricard and Q. Xu. A noncommutative martingale convexity inequality.
+\emph{Ann. Probab.} \textbf{44} (2016), 867--882.
+\href{https://arxiv.org/pdf/1405.0431v4\#page=2}{Theorem 2}.
+\end{thebibliography}
+\end{document}
