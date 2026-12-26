@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Mt}{\widetilde M}
+\newcommand{\ip}[1]{\mathcal P_{#1}}
+\newcommand{\Ev}{\mathcal E}
+\title{Centralizers and higher homotopy under a finite closed geodesic hypothesis}
+\author{Wentao Li and ChatGPT (OpenAI)}
+\date{December 25, 2026 (working draft)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a closed Riemannian manifold carries only finitely many prime closed geodesics. For each element $g$ of its fundamental group whose powers occupy infinitely many conjugacy classes, we obtain an infinite cyclic centralizer and invertibility of $1-g^r$ on every higher homotopy group for every $r\ne0$. The argument uses a covering of each free loop component in which the starting point has a specified lift. This keeps the homology transverse to a critical circle even when the ordinary local homology of the circle loses information. The result yields the conclusion of Shelukhin and Zhang's Theorem A for arbitrary Riemannian metrics. When the universal cover is noncontractible, we further obtain escape from every fixed tube about a minimizing axis at bounded excess length, for all sufficiently large powers. The unrestricted closed geodesic conjecture remains open.
+\end{abstract}
+
+\section{Statement}
+
+Let $M$ be a closed connected smooth Riemannian manifold of dimension $n\ge 2$, and put $G=\pi_1(M)$. We use the deck action on the universal cover $\Mt$ to specify the action of $G$ on $\pi_i(M)$ for $i\ge 2$. Write $[g]$ for a conjugacy class.
+\begin{theorem}\label{main}
+Suppose that $M$ has only finitely many geometrically distinct prime closed geodesics. Let $g\in G$ be such that $\{[g^j]:j\ge1\}$ is infinite. Then
+\begin{enumerate}
+\item $g$ has positive stable translation length on $\Mt$.
+\item All the centralizers $C_G(g^r)$ for $r\ne 0$ are the same infinite cyclic subgroup.
+\item For every $i\ge 2$ and $r\ne0$, the endomorphism $1-g^r$ of $\pi_i(M)$ is an automorphism.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Suppose $G$ has infinitely many conjugacy classes. If some $\pi_i(M)$ for $i\ge2$ has a nonzero $G$-invariant or a nonzero group of $G$-coinvariants, every Riemannian metric on $M$ has infinitely many geometrically distinct prime closed geodesics. The same conclusion holds if any $\pi_i(M)$, $i\ge 2$, is a nonzero finitely generated abelian group.
+\end{corollary}
+\begin{proof}
+Under the finiteness hypothesis, choose one representative for each oriented prime orbit. There are only finitely many, since two prime geodesics with the same image agree up to time shift and reversal by uniqueness of the geodesic equation (use a common subarc of their images). Every nontrivial free homotopy class has a length minimizer. Thus finitely many elements of $G$ represent all conjugacy classes by their positive powers. At least one such element $g$ satisfies the hypothesis of Theorem~\ref{main}. Injectivity and surjectivity of $1-g$ rule out invariants and coinvariants, respectively. Every nonzero finitely generated abelian group $A$ has a nonzero finite characteristic quotient $A/pA$ for some prime $p$. Some positive power of $g$ acts trivially on that quotient, contradicting surjectivity of $1-g^r$.
+\end{proof}
+The first assertion removes the bumpiness assumption from the Riemannian conclusion of \cite[Theorem A]{SZ}. See in particular \cite[Remark 1]{SZ} for the role of local homology. The proof below adapts the vanishing method of Bangert and Klingenberg \cite{BK}. We include the vanishing homotopies because a vanishing statement on ordinary free loop homology alone would not justify the lifted argument.
+
+\section{A marked lift of a free loop component}
+
+Use $H^1$ paths and energy $\Ev(x)=\int_0^1 |\dot x|^2\,dt$. For $a\in G$ set
+\[
+ \ip a=\{x:[0,1]\to\Mt:x(1)=a x(0)\}.
+\]
+Evaluation at zero is a fibration over $\Mt$ with fibre homotopy equivalent to $\Omega\Mt$. This is the pullback of the endpoint fibration by $z\mapsto(z,az)$. The usual path arguments work in $H^1$ by using short geodesic connectors, or by comparison to continuous paths via polygonal subdivision on compact families. In particular $\ip a$ is connected. Its projection onto the free loop component of $[a]$ is a covering with deck group $C_G(a)$, obtained by choosing the initial lift with terminal deck transformation $a$. Indeed, changing that lift by $h$ changes the terminal transformation to $hah^{-1}$.
+
+Extend a path by $x(t+1)=ax(t)$. Iteration
+\[
+ I_m:\ip a\longrightarrow\ip{a^m},\qquad I_m x(t)=x(mt)
+\]
+multiplies energy by $m^2$. If $a$ has infinite order, every oriented critical circle lifts to a disjoint union of lines. More explicitly, if the projected loop is a $k$-fold traversal of an oriented prime, tracing one circuit in the critical circle changes the initial lift by some $b$ with $b^k=a$. The stabilizer of the lifted line in $C_G(a)$ is exactly $\langle b\rangle$ by path lifting. The lifted iteration map on such a line maps it homeomorphically to a line. With phase parameter measured in prime periods, it keeps that parameter unchanged.
+
+\section{Homological vanishing on the lift}
+
+All homology groups below are singular homology with integer coefficients. Superscripts $<u$ denote strict energy sublevels.
+
+\begin{lemma}\label{vanish}
+Let $u$ be strictly above the infimum of $\Ev$ on $\ip a$. Given a class
+$z\in H_j(\ip a,(\ip a)^{<u})$ and an integer $D>0$, there exist arbitrarily large $m$ coprime to $D$ such that
+\[
+ (I_m)_* z=0\quad\text{in}\quad H_j(\ip{a^m},(\ip{a^m})^{<m^2 u}).
+\]
+\end{lemma}
+
+\begin{proof}
+Represent the class by a map $f$ from a finite cell pair $(K,A)$, with $f(A)$ below $u$, applied to a relative cycle. Such a presentation follows by taking the finitely many singular simplices with their multiplicities, gluing cancelling faces by the standard identifications and keeping the boundary faces in $A$. One can equivalently work with the finite diagram of all distinct simplex maps and their faces.
+
+First move the vertices outside $A$ to a fixed path below $u$ using connectedness and homotopy extension, relative to $A$. Assume inductively that the boundary of each cell of the next dimension has energy strictly below the current threshold $v$ in $\ip c$, where $c=a^s$ and $v=s^2u$ for the multiplicity $s$ already used. We will iterate the whole map by a large $q$ coprime to $D$, then deform each of these cells relative to its boundary into energy $<q^2 v$.
+
+Regard a closed cell as the unit ball and foliate it by parallel chords. Write $h(t)\in\ip c$, $0\le t\le1$, for the affine parametrization of the mapped chord, suppressing the transverse parameter. A chord of length zero gives a constant family. Put $b(t)=h(t)(0)$. To join $b(t)$ to $b(t')$ choose a continuous family of paths $B(t,t')$ by sampling $b$ on a fixed sufficiently fine equal subdivision of $[t,t']$, then using short minimizing segments on equal time intervals. Compactness and uniform continuity give bounded energy for all connectors, and they are constant if $b$ is constant between the endpoints.
+
+For $0\le\lambda\le1$ put
+\[
+ t_j=(1-\lambda)t+\lambda\min(1,\max(0,qt-j+1)),\qquad 1\le j\le q.
+\]
+Trace $c^{j-1}h(t_j)$ in order, inserting $c^j B(t_j,t_{j+1})$ between successive paths, and ending with $c^q B(t_q,t_1)$. This is a path in $\ip{c^q}$. Allot to the $q$ main paths equal weights $1$ and to each connector weight equal to the square root of its energy, dividing all weights by their sum to obtain durations. A zero weight deletes a constant connector. This prescription is continuous in $H^1$ for fixed $q$. In fact a connector of vanishing weight contributes vanishing energy even after rescaling, and on positive durations continuity follows from continuity of affine reparametrization. At $\lambda=0$ this is $I_q h(t)$. It stays unchanged at chord endpoints and on degenerate chords, so it gives the required relative homotopy.
+
+At $\lambda=1$ at most one main path is from the interior of the chord, and at most three connectors are nonconstant. If $v_0<v$ bounds the energies on the boundary, $V$ bounds all cell energies and $C$ bounds the square roots of connector energies, the resulting energy is at most
+\[
+                 (q+3C)(qv_0+V+3C)<q^2v
+\]
+for large $q$. Take a common $q$ for the finitely many cells. The homotopy extends to the remaining cells relative to $A$ and the lower skeleton. Continuing gives the claim, since each step retains the map on $A$ up to the prescribed iteration. Further iteration preserves the strict final inequality.
+\end{proof}
+\section{Crossing critical levels}
+
+Assume henceforth that there are finitely many prime images. Critical values in any bounded energy range are finite in number. For an isolated positive critical value $w$, consider
+\[
+ H_*\big((\ip a)^{<w+\epsilon}, (\ip a)^{<w}\big)
+ \qquad (\epsilon>0\text{ sufficiently small}).
+ \tag{1}
+\]
+The choice of $\epsilon$ is immaterial by deformation across regular bands. The lower cut can equivalently be any regular cut sufficiently close below $w$, by deformation and passage to the direct limit. We use the following properties of (1) when $a$ has infinite order.
+
+\begin{lemma}\label{local}
+\begin{enumerate}
+\item Group (1) splits over the lifted critical lines at $w$. A summand of index $i$ and full nullity $\nu$ is supported in degrees $[i,i+\nu]$, with $\nu\le 2n$. At the absolute minimum level, the homology of the first nonempty regular sublevel is the homology of the disjoint union of its lifted minimizing lines.
+\item Suppose $x$ and $I_m x$ both have index zero and identical nullities. With the upper cut sufficiently close to $w$ for this fixed $m$, iteration identifies the summand of the line of $x$ isomorphically with that of $I_m x$ at $m^2w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give details of the covering and naturality issues in the classical polygon and local Morse arguments of Gromoll and Meyer \cite{GM,GM2}. For the normal comparison on repeated polygons see also \cite[Appendix A]{CDZ}.
+
+Fix an energy bound $B$ beyond the cuts in question. Subdivide a loop into $N$ equal arcs with $\sqrt{B/N}$ below a uniform convexity radius. On each arc replace a growing concentric subinterval by the short constant-speed minimizing segment. The resulting deformation retracts each sublevel onto short polygons, preserving all lower cuts. It is continuous in $H^1$ by smooth dependence of short segments on endpoints, with the energy on shrinking intervals tending uniformly to zero along an $H^1$-convergent sequence. It lifts to the marked covering. Downstairs the polygon energy $N\sum_j d(x_j,x_{j+1})^2$ is smooth and has compact closed sublevels in this range. The polygon Hessian has the full index and nullity since the missing variations, vanishing at all vertices, are a positive orthogonal complement for the index form. The null vectors are periodic Jacobi fields, determined by at most $2n$ initial data.
+
+Use a descending gradient flow downstairs, with cutoff outside a compact band, and lift it. The usual deformations through regular bands lift. To see the splitting, flow for time one. As the two regular cuts shrink to $w$, the points below the upper cut whose time-one images remain above the lower cut lie in arbitrarily small disjoint tubes of the critical circles. This follows from compactness and strict descent elsewhere. For precision, enlarge the lower open sublevel within the upper one to its time-one preimage. This does not change relative homology, since the flow gives a homotopy inverse on the two lower sets. Excision now restricts the pair to the tubes. The same argument upstairs uses their full preimages, which are disjoint tubes over lines. Shrinking the cuts or the tubes gives the same local groups. All the deformation and excision maps work on each lifted component. One can use the strict lower cut $w$ directly in this argument.
+
+For the index bound make a sufficiently small smooth Morse perturbation downstairs inside the tubes, leaving the two regular cuts unchanged as sets. The time-one argument continues to localize in the same tubes. Near a given circle all resulting indices lie in $[i,i+\nu]$ by continuity of the Hessian. The handles lift to disjoint copies of handles of the same indices. The local bound follows, also for the noncompact lifts, since the relative handle chains use direct sums. At the absolute minimum the closed sublevel at the critical value is the disjoint union of circles downstairs. The usual minimum-level deformation can also be seen by choosing tiny tubes in a first regular sublevel and flowing that sublevel inside the tubes. The tubes retract to the circles within the sublevel, and the flow fixes the circles. This gives the claimed homotopy equivalence after lifting.
+
+The summands are unchanged under a common refinement. Indeed, the old polygons are embedded by subdividing their short edges into equal pieces. The first derivatives in the inserted vertices vanish at those polygons, and the normal quadratic form in these variables is positive definite by short-edge minimality and absence of conjugate points. Thus the energy is locally the old energy plus a positive quadratic form in normal coordinates. Extend the descending field from the old polygons along their subdivision image throughout the band. Near each critical circle use the split coordinates and a contracting normal field. Elsewhere extend locally and combine by a partition of unity, since strict descent is a convex condition. The zero-section comparison in the next paragraph applies with energy factor one. This comparison computes the canonical change of polygon models because both are embedded by parametrized paths in the same path space.
+
+For the iteration statement take $mN$ vertices for the longer loop. For each fixed $m$, increase $N$ by a multiple first so that the short-edge condition holds for both energy ranges, including the longer range up to $m^2 B$. The repeated polygons form the fixed locus of cyclic shift by $N$ vertices. Energy there is $m^2$ times the old energy. With an invariant metric the gradient is tangent along the fixed locus. The normal Hessian is positive definite along the repeated circle, by the two index and nullity hypotheses and the orthogonal splitting under the cyclic action. In tubular coordinates, energy is the restricted energy plus a positive quadratic form in the normal variable. Indeed the first normal derivative vanishes identically there and Taylor's formula with integral remainder gives a smooth positive matrix on a small tube, whose square root gives the change of coordinates. These coordinates lift. The inclusion of the zero section gives the local isomorphism. To verify this directly with the excision description, choose the descending field near that circle to be the horizontal lift of the shorter descending field, with normal field $-v$ in a metric connection, and patch it to a descending field elsewhere. Choose the fields to agree under repetition along the whole shorter energy band. For instance, start with the negative gradient of polygon energy in the product metric downstairs. On the longer space divide that gradient by $m$ so that its restriction to the repetition locus is exactly the shorter field, since both energy and the induced metric are scaled, respectively by $m^2$ and $m$. Replace this field near the chosen circle by the above bundle field using a cutoff. Both fields restrict to the same field on the repetition locus. Corresponding cutoffs in energy keep the fields compatible. For small enough tubes the time-one flow stays in these coordinates on the tubes used for excision. Multiplying $v$ by a number in $[0,1]$ reduces both initial and time-one energies, so it retracts the local pair to the repeated pair.  The shorter critical circle maps bijectively onto the repeated circle, and by the phase description its chosen lifted line maps bijectively onto the target line. The lifted tube in the zero section is therefore exactly the chosen source tube, up to shrinking. Using compatible fields in this comparison makes the isomorphism the map induced by iteration on (1). Iteration also takes the preimage of the lower cut into the corresponding time-one preimage because the fields agree under repetition. This proves the assertion for the indicated summand.
+\end{proof}
+
+Recall that a prime closed geodesic $y$ has a nonnegative mean index $\Delta(y)$ with
+\[
+       |\operatorname{ind}(y^j)-j\Delta(y)|\le n.
+\]
+When $\Delta(y)=0$, every iterate has index zero. These are the standard Bott index estimates \cite{Bott}. For the second statement, a negative periodic direction can be cut off at the ends of a sufficiently long repetition to obtain a negative fixed-endpoint direction, then copied on disjoint intervals to obtain linear growth. For any fixed closed geodesic $x$ there is a positive integer $D$ for which $x^m$ has the same nullity as $x$ whenever $\gcd(m,D)=1$. Take the least common multiple of orders of root-of-unity eigenvalues of the Jacobi return map at $x$. The polynomial $t^m-1$ has only simple roots, so the corresponding fixed subspaces then agree.
+
+\begin{lemma}\label{invisible}
+For every infinite-order $a$, every lifted line in $\ip a$ with mean index zero and energy strictly above the minimum has zero local summand in (1).
+\end{lemma}
+\begin{proof}
+Otherwise choose the largest degree $d$ in which any such line, allowing all infinite-order $a$, has nonzero local homology. The bound $2n$ in Lemma~\ref{local} guarantees existence of a largest degree. Choose a witness $x$ of energy $w$ and a nonzero class in its local summand, and let $z$ be its image in $H_d(\ip a,(\ip a)^{<w})$. Use Lemma~\ref{vanish} with $u=w$ and the nullity integer $D$ of $x$. For arbitrarily large such $m$, $(I_m)_*z=0$ in the full relative group at $m^2 w$.
+
+For each of these $m$ we can first shrink the upper cut in (1) at $w$ to ensure that its iterated upper cut crosses only the level $m^2w$. This represents the same $z$ by regular-band deformation. Lemma~\ref{local} gives a nonzero image at that crossing. It survives in the full relative group. Indeed all higher levels in $\ip{a^m}$ are above the minimum, since even $m^2w$ is above it by iterating a competitor. At higher levels every zero-mean-index summand vanishes in degree $d+1$ by maximality of $d$. Every positive-mean-index summand is supported above degree $d+1$ for sufficiently large $m$, uniformly because there are finitely many primes and the energy is above $m^2 w$. Thus the exact sequences of triples give injections in degree $d$ as the upper cut rises through each higher critical level. Taking the direct limit gives the claimed survival, a contradiction.
+\end{proof}
+\section{The power classes}
+
+Write $L(h)=\inf_z d(z,hz)$, the shortest length in $[h]$, and let
+\[
+ \tau(h)=\lim_{k\to\infty}\frac{d(z,h^kz)}{k}.
+\]
+Subadditivity gives the limit, independent of $z$. It is conjugacy invariant, with $\tau(h^k)=|k|\tau(h)$ and $L(h)\ge\tau(h)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Infinitely many distinct $[g^j]$ have shortest lengths tending to infinity, because only finitely many prime geodesics and their iterates have bounded length. Along a subsequence their minimizers are $y^{k_j}$ for a fixed oriented prime $y$ of length $\ell$ and $k_j\to\infty$. Let $b$ be the deck element of a lift of $y$ starting at $z$. Then
+\[
+ d(z,b^{k_j}z)=k_j\ell
+\]
+by minimality. Hence $\tau(b)=\ell>0$, and conjugacy of each $b^{k_j}$ to a positive power of $g$ implies $\tau(g)>0$.
+
+Fix $r>0$, and let $a=g^{rs}$ with $s$ tending to infinity. The minimum energy on $\ip a$ is at least $(rs\tau(g))^2$. Given any fixed $J\ge1$, all positive-mean-index critical lines in this space have index $>J+1$ when $s$ is large enough. All nonminimum zero-mean-index lines have zero local summands by Lemma~\ref{invisible}. The critical filtration, with Lemma~\ref{local}, now implies that inclusion of the union of lifted minimizing lines induces an isomorphism in homology through degree $J$. Since $\ip a$ is connected, there is just one minimizing line. Its stabilizer must be all of $C_G(a)$, so this group is infinite cyclic. It contains $C_G(g^r)$, which contains $g$. In particular $C_G(g^r)$ is cyclic. As it contains $g$, every member commutes with $g$, proving $C_G(g^r)=C_G(g)$.
+
+Moreover $H_i(\ip a)=0$ for $1\le i\le J$. Evaluation at the start has exact sequence
+\[
+ \cdots\to \pi_{i+1}(\Mt)\xrightarrow{1-a}\pi_{i+1}(\Mt)
+ \longrightarrow\pi_i(\ip a)\longrightarrow
+ \pi_i(\Mt)\xrightarrow{1-a}\pi_i(\Mt)\to\cdots .
+\]
+Indeed the boundary map for the endpoint fibration is the difference of the two endpoint maps up to sign, and we pull back along $(1,a)$. In particular $\pi_1(\ip a)$ is abelian, so it vanishes by the degree-one homology calculation. The Hurewicz theorem then gives $\pi_i(\ip a)=0$ throughout $1\le i\le J$. Taking $J\ge i$ proves that $1-g^{rs}$ is invertible on $\pi_i(M)$ for each fixed $i\ge 2$ and sufficiently large $s$. The commuting factorization
+\[
+              1-g^{rs}=(1-g^r)(1+g^r+\cdots+g^{r(s-1)})
+\]
+proves the assertion for $1-g^r$ itself. Negative $r$ give the same centralizers and invertibility conclusions.
+\end{proof}
+
+\section{A restriction on almost minimizing displacement sets}
+
+The critical filtration used above gives a geometric refinement. Suppose $g$ satisfies the hypotheses of Theorem~\ref{main}. On replacing $g$ by a positive power and choosing a lift of a minimizing geodesic one obtains a $g$-invariant line $\ell$ translated by $L=\tau(g)>0$. Indeed the proof gave an element $b$ with such a line and a power of the original element conjugate to a positive power of $b$. The lifted geodesic minimizes between any two of its points, since a shortcut would also shorten a sufficiently long integral number of periods, contradicting stable length. In this section use $g$ for the element after replacement. Define
+\[
+ D_m(C)=\{z\in\Mt:d(z,g^mz)\le mL+C\}, \qquad C>0.
+\]
+For fixed $m$ and $C$ this set lies in a finite-radius tube around $\ell$. To see this, move each $z$ by a deck transformation $h$ into a compact fundamental set. Proper discontinuity leaves only finitely many possibilities for $hg^mh^{-1}$. For each choice, all possible $h$ differ by right multiplication by $C_G(g^m)$, which contains $\langle g\rangle$ with finite index by Theorem~\ref{main}. Thus only finitely many translates of a compact set are needed modulo $\langle g\rangle$.
+
+\begin{corollary}\label{tube}
+Assume the finite prime hypothesis and suppose $\Mt$ is not contractible. For each $g$ as above there is a fixed $C>0$ with the following property. For each $R>0$ and all sufficiently large integers $m$, the component of $D_m(C)$ containing $\ell$ has a point at distance greater than $R$ from $\ell$.
+\end{corollary}
+
+\begin{proof}
+Choose the least $i\ge 2$ with $\pi_i(\Mt)\ne0$. Such an $i$ exists by Whitehead's theorem. The Hurewicz map identifies $\pi_i(\Mt)$ with $H_i(\Mt)$. Fix a nonzero class $u$ there and a base point $z_0\in\ell$. Represent $u$ in $\pi_{i-1}(\Omega_{z_0}\Mt)$ by a based sphere of loops $f$ with energy bounded by $B$. Concatenate each loop with the segment on $\ell$ from $z_0$ to $g^mz_0$, allotting durations in proportion to $\sqrt B+1$ and $mL$ respectively. This family has square root energy at most $mL+\sqrt B+1$. It lies in the fibre over $z_0$ of $\ip{g^m}$, and represents $u$ under the usual fibre identification, since the segment can be cancelled with its reverse.
+
+Set $C=\sqrt B+2$. For every sufficiently large $m$, the critical filtration in the proof of Theorem~\ref{main} gives vanishing of reduced homology through degree $i-1$ in every regular sublevel above the minimum of $\ip{g^m}$. This follows by stopping the filtration at that cut. In particular the sublevel is path connected and contains the lifted minimizing line. Choose a regular cut between the energy bound just obtained and $(mL+C)^2$. Fill the sphere by a singular $i$-chain in this sublevel. Its initial evaluation gives an $i$-cycle $v_m$ in $\Mt$ supported in the required component of $D_m(C)$, using relative chains modulo $z_0$. Evaluation at the other end gives $g^mv_m$. The prism of the chain under evaluation at all times has boundary the difference of these two chains and the sweep of the original sphere. The latter is $u$ up to sign, since the shared terminal segment contributes no $i$-homology. More formally work relative to the contractible line $\ell$ and identify $H_i(\Mt,\ell)$ with $H_i(\Mt)$. Thus
+\[
+                     u=(1-g^m)v_m
+\]
+after a choice of sign.
+
+For a fixed $R$, a $\langle g\rangle$-invariant subcomplex $Y$ of a lifted finite triangulation contains the closed $R$-tube about $\ell$ and has compact quotient by $\langle g\rangle$. One obtains it by adjoining the $\langle g\rangle$-translates of finitely many simplices covering the closed $R$-neighborhood of one period of $\ell$. Its homology is finitely generated over $S=\Z[t,t^{-1}]$, where $t$ acts by $g$, since this ring is Noetherian and each cellular chain module is finite free. Let $V\subset H_i(\Mt)$ be the sum of its image and $Su$. This is a finitely generated $S$-module. Whenever the asserted escape fails, $v_m\in V$.
+
+We show that $(1-t^m)v_m=u$ with $v_m\in V$ is possible for only finitely many $m$. Let $D\subset S$ be the multiplicative system generated by $1-t^k$ for all $k>0$. By Theorem~\ref{main}, every element of $D$ acts bijectively on $H_i(\Mt)$. In this group form the submodule
+\[
+ W=V\cap (D^{-1}S)u.
+\]
+It is finitely generated over $S$ by Noetherianity. Clearing denominators of finitely many generators gives a single $b\in D$ with $bW\subset Su$. Every $v_m\in V$ belongs to $W$, so that
+\[
+ b=(1-t^m)f_m\pmod{\operatorname{Ann}_S(u)}
+ \qquad\text{for some }f_m\in S.
+\]
+The annihilator misses $D$ since $u\ne0$. Choose a prime ideal containing the annihilator and missing $D$ by taking the inverse image of a maximal ideal after localization. In the fraction field of the resulting domain write $\alpha$ for the image of $t$. It is nonzero and no positive power is one. We have
+\[
+ 0\ne b(\alpha)=(1-\alpha^m)f_m(\alpha).
+\]
+
+If $\alpha$ is transcendental over the prime field, the width (largest minus smallest exponent) of a nonzero Laurent polynomial is additive on products. Thus $m$ is bounded by the width of $b$ after reduction to that field. This also treats every positive characteristic case, since a nonzero algebraic element over a finite field has finite multiplicative order.
+
+Otherwise $\alpha$ is algebraic in characteristic zero. In $\mathbb Q(\alpha)$ choose a finite set of places containing the archimedean ones and all places where $\alpha$ or $b(\alpha)$ is not a unit. Outside these places the factors on the right are integral and their product is a unit, so $1-\alpha^m$ is also a unit there. The unit group for this fixed set of places is finitely generated by the $S$-unit theorem. The equation $x+y=1$ has only finitely many solutions in that group by \cite[Theorem 1.1]{ESS}. Apply this to $(\alpha^m,1-\alpha^m)$, which are distinct for distinct $m$. This proves the required finiteness in all cases.
+\end{proof}
+
+\section{Scope}
+These deductions give no contradiction on their own for an aspherical manifold whose nonidentity elements have cyclic centralizers. Even there, the finite-geodesic hypothesis puts every element of the fundamental group in a conjugate of one of finitely many cyclic subgroups. In the torsion-free case this is the bounded virtually cyclic condition studied in \cite{vPW}. Theorem~\ref{main} also leaves open infinite fundamental groups with finitely many conjugacy classes. No assertion that all finitely presented groups with either of these properties are virtually cyclic is used here.
+
+\begin{thebibliography}{9}
+\bibitem{BK} V. Bangert and W. Klingenberg, Homology generated by iterated closed geodesics, \emph{Topology} 22 (1983), 379--388. \href{https://doi.org/10.1016/0040-9383(83)90033-2}{DOI 10.1016/0040-9383(83)90033-2}.
+\bibitem{Bott} R. Bott, On the iteration of closed geodesics and the Sturm intersection theory, \emph{Comm. Pure Appl. Math.} 9 (1956), 171--206.
+\bibitem{CDZ} Z. Chen, S. Deng and H. Zhang, Infinitely many closed geodesics on manifolds with finite fundamental group, \href{https://arxiv.org/abs/2612.19995v1}{arXiv:2612.19995v1}, 2026.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, Linear equations in variables which lie in a multiplicative group, \emph{Ann. of Math.} 155 (2002), 807--836. \href{https://arxiv.org/abs/math/0409604}{arXiv:math/0409604}.
+\bibitem{GM} D. Gromoll and W. Meyer, On differentiable functions with isolated critical points, \emph{Topology} 8 (1969), 361--369.
+\bibitem{GM2} D. Gromoll and W. Meyer, Periodic geodesics on compact Riemannian manifolds, \emph{J. Differential Geom.} 3 (1969), 493--510.
+\bibitem{SZ} E. Shelukhin and J. Zhang, Remark on non-contractible closed geodesics and homotopy groups, \href{https://arxiv.org/abs/2307.13877v2}{arXiv:2307.13877v2}, 2026 revision.
+\bibitem{vPW} T. von Puttkamer and X. Wu, Linear groups, conjugacy growth, and classifying spaces for families of subgroups, \href{https://arxiv.org/abs/1704.05304v2}{arXiv:1704.05304v2}, 2017.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,150 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,mathtools}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cl}{\operatorname{clip}}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{Parallel chords and conditional variance below two}
+\author{Wentao Li and ChatGPT (OpenAI)}
+\date{December 25, 2026 (working note)}
+\begin{document}
+\maketitle
+
+Let $1<p<2$. Suppose that $F:L_p[0,1]\to X\subset L_p(\Omega,\nu)$
+is uniformly continuous and satisfies
+\[
+ a\norm{x-y}_p-b\le\norm{F(x)-F(y)}_p\le b(1+\norm{x-y}_p)
+\]
+for $a,b>0$. The estimates below give a Hilbert space upper bound for a truncated version of the map on weighted perturbations of a long chord. Its dependence on the perturbations is simultaneous, including for arbitrary subsequent choices of Gaussian mesh laws. They do not resolve uniform rigidity below two.
+
+\section{A common Hilbert space}
+
+Put
+\[
+ L=\lim_{T\to\infty}\sup_{\norm{x-y}_p\ge T}
+ \frac{\norm{F(x)-F(y)}_p}{\norm{x-y}_p}.
+\]
+Then $a\le L\le b$. Constants $C,c>0$ below depend at most on $p,a,b$.
+
+\begin{prop}\label{prop}
+For each $0<\delta<1/2$ there are a unit vector $u\in L_p[0,1]$, a unit vector $v\in L_p(\Omega,\nu)$, a point $x\in L_p[0,1]$, a scale $r\ge\delta^{-1}$ and a bounded interval $I$ with normalized Lebesgue probability $ds_I$ having the following properties.
+Write
+\[
+ d\mu=|u|^p\,dt,\qquad d\lambda=ds_I\,|v|^p\,d\nu,
+ \qquad
+ Y(h)(s)=\frac{F(x+su+r u h)-F(x+su)}{Lr}
+\]
+for $h\in L_2(\mu)$. Set $W(h)=\cl_{1/\delta}(Y(h)/|v|)$ where $\cl_M(t)=\max(-M,\min(t,M))$ and use zero when $v=0$.
+For all $h,k\in L_2(\mu)$,
+\begin{align}
+ \norm{W(h)-W(k)}_{L_2(\lambda)}^2
+ &\le C\left(\norm{h-k}_{L_2(\mu)}^2+
+ \delta^2(1+\norm h_{L_2(\mu)}^2)\right),\label{upper}\\
+ \norm{Y(h)-|v|W(h)}_{L_p(ds_I\,d\nu)}^p
+ &\le C\delta^{2-p}(\norm h_{L_2(\mu)}^2+\delta^2).\label{spill}
+\end{align}
+The measure $\mu$ is nonatomic. In particular the perturbation space is isometric to the usual $L_2[0,1]$ with the corresponding $L_p$ norms preserved.
+\end{prop}
+
+\begin{proof}
+Set $\epsilon=\delta^4$. Choose $D$ so large that $r=\delta D\ge\delta^{-1}$ and
+\begin{equation}\label{affine}
+ \norm{F(z)-F(w)}_p\le L(1+\epsilon)\norm{z-w}_p+L\epsilon D
+\end{equation}
+for all $z,w$. This is possible by first taking a distance threshold above which the multiplicative bound holds and then using the given affine bound below that threshold. Take $A>D/\epsilon$ and a chord $x\pm Au$ with $\norm u_p=1$ satisfying
+\[
+ \norm{F(x+Au)-F(x-Au)}_p\ge 2LA(1-\epsilon).
+\]
+Its existence for some such $A$ follows from the definition of $L$.
+Let $v$ be the normalized image difference oriented from the negative to the positive endpoint, and put $v^*=|v|^{p-2}v$ with value zero off its support. Take $I=[-A+D,A-D]$.
+
+Write $z_s(h)=F(x+su+ruh)$ and define $z_\pm=z_{s\pm D}(h)$, retaining the dependence on $s,h$. Integration over $s$ gives
+\begin{equation}\label{parallel}
+ \int_I \left\langle v^*,\frac{z_+-z_-}{2LD}\right\rangle ds_I
+ \ge 1-C\epsilon(1+\norm h_2).
+\end{equation}
+Indeed the two integrals cancel except on the end intervals $[A-2D,A]$ and $[-A,-A+2D]$. The values on these are within $CL(D+r\norm h_2)$ in norm of their respective unperturbed endpoint values by \eqref{affine}. The normalization of the difference of averages is $1/(2L(A-D))$. Here and below norms on perturbations are with respect to $\mu$.
+
+For real numbers define
+\[
+ B(y,w)=|y|^p-|w|^p-p|w|^{p-2}w(y-w),
+ \quad M_w(t)=\min\{|w|^{p-2}|t|^2,|t|^p\}
+\]
+with $M_0(t)=|t|^p$. The inequality $B(y,w)\ge c_p M_w(y-w)$ follows by scaling to $w=1$, using Taylor expansion at $1$ and strict convexity away from $1$. Also $M_w(t+t')\le 4(M_w(t)+M_w(t'))$ by monotonicity and doubling. Consider
+\[
+ \zeta_+(k)=\frac{z_+-z_s(k)}{LD},\qquad
+ \zeta_-(k)=\frac{z_s(k)-z_-}{LD}.
+\]
+The triangle estimate \eqref{affine}, convexity and the scalar inequality
+$|1+t|^p+|1-t|^p\le 2+C_pt^2$ give
+\[
+ \norm{\zeta_+(k)}_p^p+\norm{\zeta_-(k)}_p^p
+ \le 2+C(\delta^2\norm{h-k}_2^2+\epsilon).
+\]
+For clarity, the two normalized input norms are $\norm{1\pm\delta(h-k)}_p$. For $z\ge0$, $((1+\epsilon)z+\epsilon)^p\le(1+C\epsilon)z^p+C\epsilon$.
+The sum of the linear terms in $B(\zeta_\pm(k),v)$ depends only on the endpoints. Applying \eqref{parallel} gives
+\[
+ \int_I\!\int_\Omega M_v(\zeta_+(k)-v)\,d\nu\,ds_I
+ \le C\big(\delta^2\norm{h-k}_2^2+
+ \epsilon(1+\norm h_2^2)\big).
+\]
+The same bound holds with $k=h$. Taking the difference yields
+\begin{equation}\label{main}
+ \int_I\!\int_\Omega M_v\big(\delta(Y(h)-Y(k))\big)\,d\nu\,ds_I
+ \le C\big(\delta^2\norm{h-k}_2^2+
+ \epsilon(1+\norm h_2^2)\big).
+\end{equation}
+When $|\delta(Y(h)-Y(k))|\le |v|$, the integrand dominates
+$\delta^2|v|^p |W(h)-W(k)|^2$ by contractivity of clipping. Otherwise it dominates one quarter of that quantity by boundedness of clipping. This proves \eqref{upper}. For \eqref{spill} take the base $h=0$ in \eqref{main} and perturbation $k$ arbitrary. On the set where $Y(k)-|v|W(k)$ is nonzero, $M_v(\delta Y(k))=|\delta Y(k)|^p$. Divide by $\delta^p$ and rename $k$ as $h$.
+\end{proof}
+
+\section{A finite tree of independent fields}
+
+Let $N=k^m$ with $k\ge2$ and $m\ge1$. Independently in each slot $j\le N$, choose a finite partition of $([0,1],\mu)$ according to any finitely supported law and then choose independent standard Gaussian coefficients on the cells. Denote the resulting step functions by $Z_j$. Let $\xi_j$ record the partition and the coefficients in slot $j$. Put
+\[
+ H=N^{-1/2}\sum_{j=1}^N Z_j,\qquad U=W(H)\in L_2(\lambda).
+\]
+For a set $B\subseteq\{1,\ldots,N\}$ let
+\[
+ V(B)=\E\norm{U-\E[U\mid(\xi_j)_{j\notin B}]}_{L_2(\lambda)}^2 .
+\]
+\begin{cor}
+If $\delta$ is sufficiently small depending on $N,p,a,b$, then
+\[
+ c|B|/N\le V(B)\le C |B|/N
+\]
+for all nonempty $B$. For the tree of consecutive equal splittings into $k$ children there is a nonleaf node $B$ at which $U$ can be approximated in mean squared Hilbert norm to error at most $C|B|/(mN)$ by a sum of a function of the exterior slots and $k$ functions each depending only on the exterior and a single child.
+\end{cor}
+\begin{proof}
+Resample all slots in $B$, obtaining $H'$ and $U'$. Then $2V(B)=\E\norm{U-U'}_2^2$.
+Pointwise $H-H'$ is normal of variance $2|B|/N$, and both fields have expected squared $L_2(\mu)$ norm one. The upper bound follows from \eqref{upper}. For the lower bound use the coarse lower estimate on $Y(H)-Y(H')$, then \eqref{spill} and the probability space inequality $L_p(\lambda)\le L_2(\lambda)$. This gives
+\[
+ (2V(B))^{1/2}\ge c\sqrt{|B|/N}-C/r-C\delta^{(2-p)/p}.
+\]
+Choose $\delta$ so the errors are less than half the first term for singletons.
+
+Expand $U$ orthogonally in the product of the slots as $\sum_A U_A$, where $U_A$ is obtained by applying identity minus expectation in the coordinates of $A$ and expectation elsewhere. Then $V(B)=\sum_{A\cap B\ne\varnothing}\E\norm{U_A}_2^2$.
+For a node $B$ with children $B_l$, the nonnegative difference
+$\sum_l V(B_l)-V(B)$ dominates the total squared norm of all terms meeting at least two children. These are precisely the terms discarded in the asserted approximation. The differences telescope to $\sum_j V(\{j\})-V(\{1,\ldots,N\})\le C$. Some level therefore costs at most $C/m$ and some node at that level has the asserted bound.
+\end{proof}
+
+\section{Why the conditional statement leaves an issue}
+The functions in the approximation can use all exterior slots. For example, a fixed exterior resolution can supply labels on every coarser partition. Distinct spatial bits for different nodes still permit a common encoding if those bits are taken from a countable family. A single finite index can reserve a label for all of its predecessors.
+
+A simple counting model illustrates the limitation of a bound on average interaction order. Order $N$ indices by resolution. Draw a uniform pivot $i$ and assign all indices $j\le i$ at once. Recurse independently on the suffix $j>i$. For each index count the number of successive pivots up to its assignment. The expected sum $D_N$ of these counts satisfies $D_0=0$ and
+\[
+ D_N=N+N^{-1}\sum_{j=0}^{N-1}D_j=2N-\sum_{j=1}^N j^{-1}.
+\]
+The expected number of pivots up to the final index is $\sum_{j=1}^N j^{-1}$. Thus an unbounded depth at the final index is consistent with bounded mean depth. This is a counting observation only. It provides neither an embedding nor a counterexample to rigidity.
+\end{document}

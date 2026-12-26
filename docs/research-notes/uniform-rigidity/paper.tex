@@ -1,0 +1,409 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Coarse embeddings of Lp and Gaussian partitions}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\overline{\mathbb N}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ulim}{\lim_{i,\U}}
+\newcommand{\vlim}{\lim_{j,\V}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Lp}{L_p}
+\newcommand{\Lq}{L_q}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\dV}{\,d\nu}
+\newcommand{\dm}{\,dm}
+\newcommand{\dP}{\,d\mathbb P}
+\newcommand{\gN}{\boldsymbol n}
+\newcommand{\cd}{\mathcal D}
+\newcommand{\hot}{\mathsf H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\clos}{\overline}
+\title[Gaussian partitions and coarse rigidity]{Gaussian partitions and coarse embeddings\\of $L_p$ above two}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{December 25, 2026 (working draft)}
+\subjclass[2020]{Primary 46B85. Secondary 46B03, 46E30, 60G46}
+\keywords{Coarse embedding, uniform homeomorphism, complemented subspace, Gaussian smoothing, Haar system}
+\begin{document}
+\begin{abstract}
+Let $2<p<\infty$. If the real space $L_p[0,1]$ coarsely embeds into a closed subspace $X$ of $L_p[0,1]$, then $X$ contains a copy of $L_p[0,1]$ complemented in the ambient space. The same conclusion follows from a uniformly continuous map that separates pairs at a single distance. Consequently every Banach space coarsely equivalent or uniformly homeomorphic to $L_p[0,1]$ is linearly isomorphic to it. We smooth a map on normalized sums of Gaussian step functions. An entropy estimate permits averaging over the resolutions. The resulting kernel has a moving atom that supports a complemented Haar system. A correction in finite-dimensional quotients accommodates discontinuous maps.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Write $L_p$ for the real space $L_p[0,1]$. The question of Johnson, Lindenstrauss and Schechtman \cite[\S8]{JLS} asks whether the uniform structure determines $L_p$ up to linear isomorphism. See also \cite[Problem 7]{Kalton} and the uniform and coarse questions in \cite[Problem 22]{BL}. We treat the range above two.
+
+A map between metric spaces is coarse if pairs at bounded distances have images at bounded distances, with a bound depending only on the initial bound. It is a coarse embedding if it is coarse and bounded image distances likewise imply bounded original distances. Two spaces are coarsely equivalent if they admit coarse maps in both directions whose compositions have bounded displacement.
+\begin{main}\label{main}
+Let $2<p<\infty$. A real Banach space coarsely equivalent to $L_p$ is linearly isomorphic to $L_p$. This includes every Banach space uniformly homeomorphic to $L_p$.
+\end{main}
+
+We use Rosendal's expansion and exact compression coefficients \cite[Definition 1]{Ratio}. In our notation, for an arbitrary map $F$ between normed spaces these are
+\[
+  \delta(F)=\inf_{r>0}\ \sup_{\norm{u-v}\le r}\norm{F(u)-F(v)},\qquad
+  \kappa_*(F)=\sup_{t>0}\ \inf_{\norm{u-v}=t}\norm{F(u)-F(v)} .
+\]
+These quantities may be infinite. For a coarse embedding $\delta(F)$ is finite and $\kappa_*(F)$ is infinite. For a uniformly continuous map $\delta(F)=0$.
+\begin{main}\label{embed}
+Let $2<p<\infty$ and let $X$ be a closed subspace of $L_p$. If a map $F:L_p\to X$ satisfies
+\[
+ \kappa_*(F)>2\delta(F),
+\]
+then $X$ contains a copy of $L_p$ complemented in the ambient $L_p$.
+\end{main}
+
+In particular, when $X\subset L_p$ and $p>2$, coarse embeddability of $L_p$ in $X$, uniform embeddability of $L_p$ in $X$, and containment in $X$ of a copy of $L_p$ complemented in the ambient space are equivalent. Indeed both types of embedding imply the hypothesis of Theorem \ref{embed}, and a linear isomorphism onto a subspace gives both embeddings.
+For comparison, Rosendal \cite[Corollary 3]{Ros} showed for $1\le p<\infty$ and general Banach targets $E$ that a uniformly continuous map $L_p\to E$ with $\kappa_*>0$ yields a simultaneous uniform and coarse embedding into a space finitely representable in $L_2(E)$. Our conclusion for $p>2$ and $E\subset L_p$ locates a linear copy in the original target. See also \cite[\S5]{Das} for separation ratio bounds between Lebesgue spaces of different cotypes.
+
+\begin{proof}[Deduction of Theorem \ref{main}]
+Between Banach spaces every coarse map has an affine upper bound on distances, by subdivision of line segments. The same holds for every uniformly continuous map, proving the last assertion once we have the first. A coarse equivalence therefore gives a coarse Lipschitz equivalence in the terminology of \cite[Definition 1.4.1]{BL}. The Banach space $X$ coarsely equivalent to $L_p$ is separable. Indeed the image of a countable dense subset of $L_p$ is within bounded distance of every point in $X$, and one can rescale this countable set toward zero. By \cite[Theorem 3.7.3]{BL}, based on Heinrich--Mankiewicz \cite{HM}, it is isomorphic to a complemented subspace of an ultrapower of $L_p$. This ultrapower is an $L_p(\mu)$ space. Restricting to a separable $L_p$ subspace containing the copy of $X$, then realizing the atoms by conditional expectation on intervals, shows that $X$ embeds complementably into $L_p$. See \cite[\S8.1]{BL}.
+
+The coarse embedding $L_p\to X$ persists under this linear isomorphism, so Theorem \ref{embed} applies. To recall the decomposition argument, write $X\simeq L_p\oplus Y$ and $L_p\simeq X\oplus Z$. Then $L_p\simeq L_p\oplus Y\oplus Z$. Taking countably many copies in $\ell_p$ sum shows $L_p\simeq L_p\oplus\ell_p(Y)\oplus\ell_p(Z)$, which absorbs an extra $Y$.
+\end{proof}
+
+\subsection*{How the proof finds the Haar system}
+The nonlinear map acts on step functions at many resolutions. Varying the Gaussian coefficients on a set $A$ measures how much of its output changes. We need these changes to be visible on a fixed part of the target measure space through arbitrarily fine resolutions. There are two distinct difficulties.
+
+First, for an equal partition into $d$ sets, a typical individual change is of order $d^{-1/p}$. Smoothing at a fixed scale could overwhelm this. Applying a quadratic energy estimate to the signed $p/2$ power allows us to sum the losses over all the cells before choosing the smoothing scale.
+
+Second, the energy in the separate cells could disappear upon averaging. We use $k$ independent resolutions with coefficients $k^{-1/2}$. Changing one resolution has $p$-th power cost $O(k^{-p/2})$. The sum of these costs tends to zero. A truncated entropy argument uses this observation for large changes of density and a quadratic estimate for the small changes. The resulting estimate is uniform in the partition size and in the laws of the resolutions. This uniformity permits us to take genuine weak limits in the original function space.
+
+The limit is a positive kernel from the output space to the input space. If it were diffuse, a random partition into $d$ cells would give mass about $1/d$ in each cell. The lower bound from the embedding rules this out for a single sufficiently large $d$. Before using the atom to choose martingale differences, we arrange that the derivatives lie in arbitrarily deep finite-codimensional subspaces of $X$. The use of weak limits of squares is related to the variance method in Haydon, Odell and Schlumprecht \cite{HOS}.
+
+\subsection*{Conventions}
+Use the fair binary product $S=\{0,1\}^{\N}$ with measure $\mu$ for the domain and a copy $\Omega$ of the unit interval with measure $\nu$ for the range. Dyadic sets in $S$ are finite unions of cylinders. Put $q=p/2$. An expectation refers to auxiliary random variables. Norms of random functions, unless otherwise indicated, integrate both the randomness and the output variable. For a Gaussian gradient its pointwise norm is Euclidean. Every Gaussian vector below has finite dimension at every fixed resolution.
+
+\section{Gaussian input and energy}
+
+Fix numbers $\lambda,\eta,\tau$ with
+\[
+ \kappa_*(F)>\lambda>2\eta+4\tau,\qquad \eta>\delta(F),\qquad \tau>0.
+\]
+Take $t>0$ so all pairs at distance $t$ have images separated by at least $\lambda$. Take $r>0$ so pairs at distance at most $r$ have images at distance at most $\eta$. By subdivision, with $L=\eta/r$,
+\begin{equation}\label{cl}
+ \norm{F(u)-F(v)}\le L\norm{u-v}+\eta .
+\end{equation}
+Assume $F(0)=0$ by translation. The map need not be measurable. Constants denoted by $C,c$ may change from line to line and depend on $p,t,L,\eta,\lambda,\tau$, and later also on the chosen atom.
+
+Choose the smallest integer $M>p$. Precompose with a fixed linear isometry from $L_p(S;\R^M)$ into $L_p$. One such isometry sends $u$ to $(x,z)\mapsto\langle u(x),z\rangle/(\E|z_1|^p)^{1/p}$ on the product with standard Gaussian $z\in\R^M$. Keep the notation $F$ for this restriction.
+
+For a dyadic integer $d$ set
+\begin{equation}\label{R}
+ R=td^{1/p}/2,\qquad \epsilon=\tau/(4LR).
+\end{equation}
+We use only large $d$, so $R\ge1$. Let $H(z)=z/|z|$ on $\R^M\setminus\{0\}$ and choose an odd Borel map $H_\epsilon$ with finite image in the unit sphere and $|H-H_\epsilon|\le\epsilon$ there. One can use the first nearest point of a finite $\epsilon$-net on one representative of each antipodal pair and extend by oddness. Set both maps to zero at zero.
+
+For $k\ge1$ and $\gN=(n_1,\ldots,n_k)$ use independent standard $M$-dimensional Gaussians $g_{i,B}$ indexed by level-$n_i$ cylinders $B$. Use fresh variables for repeated levels. Put
+\[
+ Z_{\gN}(g)=\frac{1}{\sqrt{k}}\sum_{i=1}^k\sum_{B\text{ at level }n_i}g_{i,B}\1_B,
+ \qquad f_{\gN}(g)=R^{-1}F\big(RH_\epsilon(Z_{\gN}(g))\big).
+\]
+Here $H_\epsilon$ acts pointwise, so its output is a step function taking finitely many values. Thus $f_{\gN}$ is Borel and uniformly bounded in $X$. For a dyadic set $A$ resolved at every level, let $g^A$ reverse the signs of all coordinates in the cylinders inside $A$. Write $\Delta_A f=f(g^A)-f(g)$ and $\nabla_A f$ for the gradient in the corresponding coordinates. If $\mu(A)=1/d$, oddness and normalization give input distance exactly $t$ almost surely. Hence
+\begin{equation}\label{rotate}
+ \norm{\Delta_A f_{\gN}}_p\ge \lambda/R .
+\end{equation}
+
+If $z,z'$ are jointly Gaussian standard $M$-dimensional Gaussians with cross-covariance $aI$ for $0\le a\le1$, then
+\begin{equation}\label{angular}
+ \big(\E|H_\epsilon(z)-H_\epsilon(z')|^p\big)^{1/p}
+ \le C_p\sqrt{1-a}+2\epsilon .
+\end{equation}
+Indeed $|H(z)-H(z')|\le 2|z-z'|/|z|$, and $z'=az+\sqrt{1-a^2}\,v$ for an independent standard Gaussian $v$ in the jointly Gaussian case, which is all we use. Now $\E |z|^{-p}<\infty$ by $M>p$.
+
+Write $g'$ for an independent copy of $g$.
+For $0<s<1$ write $\rho_s=(1-s^2)^{1/2}$ and $P_sf(g)=\E_{g'} f(\rho_s g+s g')$. For $f=f_{\gN}$,
+\begin{equation}\label{smooth}
+ \|P_sf-f\|_p\le C_p Ls+(\eta+\tau/2)/R,\qquad
+ \big\||\nabla P_sf|\big\|_p\le C(1+(Rs)^{-1}).
+\end{equation}
+Indeed the Gaussian pair in the input has pointwise cross-covariance $\rho_sI$. Apply \eqref{angular} and \eqref{cl} for the first inequality, using $1-\rho_s\le s^2$. In the formula
+\[
+ \nabla P_sf(g)=\frac{\rho_s}{s}
+ \E_{g'}g'\big(f(\rho_sg+sg')-f(g)\big)
+\]
+use Bessel's inequality for the first Gaussian coordinates followed by $L_2\le L_p$ in the probability variable. These formulas are valid for the Bochner integrals by Gaussian convolution and hold almost everywhere in $\Omega$. The same argument, subtracting $P_s$'s integrand with just the $A$ coordinates of $g'$ independently resampled and using \eqref{angular} with $a=1-s^2$ there, gives
+\begin{equation}\label{rescaled}
+ \big\||\nabla_A P_sf|\big\|_p\le C\big(\mu(A)^{1/p}+(Rs)^{-1}\big).
+\end{equation}
+We will also use the dimension-free bound $\||\nabla P_s u|\|_p\le s^{-1}\|u\|_p$ for arbitrary $u$, obtained without a subtraction.
+
+\begin{lemma}\label{sm}
+There is a constant $s_*>0$ with the following property. For all sufficiently large dyadic integers $d$ one can choose a common $s=s(d)\in[s_*,1)$ so that, with \eqref{R}, every equal dyadic partition $(A_j)_{j=1}^d$ and every resolving tuple with $\min_i n_i$ sufficiently large satisfy
+\begin{equation}\label{ph}
+ \sum_{j=1}^d\E\int_\Omega |\nabla_{A_j}P_s f_{\gN}|^p\dV\ge c .
+\end{equation}
+The positive lower bound is independent of $d$ and $k$.
+\end{lemma}
+\begin{proof}
+For a smooth function $u$ use the rotation $g\cos\theta+g'\sin\theta$ through angle $\pi$ on the coordinates of $A$ only. Along this path the velocity in these coordinates is standard Gaussian and independent of the current argument. Integration gives
+$\|\Delta_A u\|_r\le C_r\||\nabla_A u|\|_r$ for $r\ge1$. In particular, applying the $r=2$ estimate to $v=|u|^{p/2-1}u$ and using $|x-y|^p\le C|v(x)-v(y)|^2$ for the scalar power map yields
+\begin{equation}\label{power}
+ \sum_j\|\Delta_{A_j}u\|_p^p
+ \le C\E\int_\Omega |u|^{p-2}|\nabla u|^2\dV
+ \le C\|u\|_p^{p-2}\big\||\nabla u|\big\|_p^2.
+\end{equation}
+These estimates extend by approximation to functions with the displayed moments.
+
+First smooth $f_{\gN}$ at scale $s_0=\tau/(2C_pLR)$ with $C_p$ as in \eqref{smooth}. This lies in $(0,1)$ for large $d$. By \eqref{rotate} and \eqref{smooth}, each change of $P_{s_0}f_{\gN}$ has norm at least $(\lambda-2\eta-2\tau)/R\ge 2\tau/R$. Their $\ell_p$ sum is therefore at least $4\tau/t$, independently of $d$. Smooth once more at a small constant scale $s_*$ independent of $d$. The resulting function is $P_s f_{\gN}$ with $\rho_s=\rho_{s_*}\rho_{s_0}$. The difference $u$ between the two smoothings has $L_p$ norm at most $C(s_*+1/R)$ by commutation and contraction. Its gradient has norm at most $C$ since $Rs_0=\tau/(2C_pL)$. Choose $s_*$ small and then $d$ large. By \eqref{power} and the triangle inequality in the sum over $j$, the final changes still have sum of $p$-th powers bounded below. Apply the rotation estimate with $r=p$ to each change.
+\end{proof}
+
+\subsection*{A correction in finite-dimensional quotients}
+For an integer $m\ge1$, let $P_m^{\Omega}$ be conditional expectation onto dyadic level $m$ of the target interval. Put
+\[
+ X_m=X\cap\ker P_m^{\Omega},\qquad Q_m:X\to X/X_m .
+\]
+The quotient is finite dimensional and $Q_m$ is contractive. For fixed $R,k,m$,
+\begin{equation}\label{concentration}
+ \limsup_{\min_i n_i\to\infty}
+ \|Q_m f_{\gN}-\E_g Q_m f_{\gN}\|_{L_p(g;X/X_m)}
+ \le 2(\eta+\tau/2)/R.
+\end{equation}
+For $a>0$ let $H^a(z)=z/\max(a,|z|)$, a Lipschitz function with constant at most $2/a$. For fixed $R,k$,
+\[
+ \lim_{a\downarrow0}\sup_{\gN}
+ \E\norm{H^a(Z_{\gN})-H(Z_{\gN})}_p^p=0
+\]
+by the common pointwise Gaussian law. The map $g\mapsto Z_{\gN}(g)$ from Euclidean space to $L_p(S;\R^M)$ has norm at most $2^{-\min_i n_i/p}$, by $\ell_p\le\ell_2$ on each block and Cauchy--Schwarz over the blocks. Given $\zeta>0$, choose $a$ so that $\norm{H^a(Z_{\gN})-H(Z_{\gN})}_p\le\zeta$ except on probability $\zeta$ for all tuples. Cover the bounded range of $Q_m f_{\gN}$ by finitely many balls of radius $\zeta$. One of these has preimage intersected with the good set of probability bounded below, independently of the tuple. Its Euclidean neighborhood of radius $2^{\min_i n_i/(2p)}$ has probability tending to one, by Gaussian concentration. Indeed, the distance to this intersection has variance at most one by Gaussian Poincar\'e and has a positive probability of being zero, so its second moment is bounded. On the good part of this neighborhood the quotient-valued map is within
+\[
+ \zeta+\eta/R+L(2\epsilon+2\zeta+(2/a)2^{-\min_i n_i/(2p)})
+\]
+of the chosen center. The complement has probability at most $\zeta+o(1)$, with the function uniformly bounded. Subtracting the mean at most doubles the $L_p$ estimate. Let $\min_i n_i$ tend to infinity, then $\zeta$ to zero.
+
+Choose a Borel section $B_m:X/X_m\to X$ with $\norm{B_m z}\le2\norm{z}$. For example start with any bounded linear section and add the first term of a countable dense sequence in $X_m$ giving norm at most $2\norm z$ when $z\ne0$. Put $B_m0=0$. For fixed $R,k$, by \eqref{concentration} one can take $m=m(\gN)\to\infty$ sufficiently slowly with $\min_i n_i$ that
+\[
+ e_{\gN}=B_m\big(Q_m f_{\gN}-\E_g Q_m f_{\gN}\big),
+ \qquad \norm{e_{\gN}}_p\le 6(\eta+\tau)/R.
+\]
+We use only tuples with sufficiently large minimum. Put $G_{\gN}=P_s(f_{\gN}-e_{\gN})$. All its derivatives belong to $X_m$ since $Q_m(f_{\gN}-e_{\gN})$ is constant. By the dimension-free derivative bound following \eqref{rescaled},
+\[
+ \big\||\nabla G_{\gN}-\nabla P_s f_{\gN}|\big\|_p\le 6(\eta+\tau)/(s_*R).
+\]
+Thus \eqref{ph} remains valid for $G_{\gN}$ with a reduced constant when $d$ is large, since pointwise $\ell_p\le\ell_2$ over the partition. Also \eqref{rescaled} remains valid with a changed constant for $G_{\gN}$ in place of $P_s f_{\gN}$.
+
+Define the random nonnegative functions $H_j=|\nabla_{A_j}G_{\gN}|$. Changing the $i$th resolution and all its Gaussian coordinates gives $H'_j$.
+\begin{lemma}\label{replace}
+If $R\ge\sqrt k$ and all levels remain sufficiently large and resolve the partition, then
+\[
+ \sum_j \E\int_\Omega |H_j-H'_j|^p\dV\le C k^{-p/2}.
+\]
+Here the other Gaussian coordinates are shared.
+\end{lemma}
+\begin{proof}
+Place both functions on a common Gaussian space with separate coordinates for the two versions of the $i$th summand. Gaussian smoothing commutes with adjoining unused coordinates. The corrected unsmoothed functions differ in $L_p$ by at most $C(k^{-1/2}+R^{-1})$ by \eqref{angular} with $a=1-1/k$, \eqref{cl} and the bounds on both corrections. Apply the dimension-free gradient bound to their difference. In each part the difference of Euclidean lengths is bounded by the length of the difference. The $\ell_p$ norm over the parts is bounded by the $\ell_2$ norm.
+\end{proof}
+
+\section{Averaging and weak limits}
+
+We give the probabilistic step separately. It will apply to arbitrary independent choices of the resolutions, including laws with atoms of very small probability.
+
+\begin{lemma}\label{entropy}
+Let $(B,\xi)$ be a finite measure space, $h$ a nonnegative random function on it, depending on $k$ independent variables, and $h^{(i)}$ the result of independently resampling variable $i$. Suppose
+\[
+ c_0\le \int_B\E h^p\,d\xi\le C_0,\qquad
+ \int_B\E |h-h^{(i)}|^p\,d\xi\le C_0 k^{-p/2}\quad(1\le i\le k).
+\]
+For all sufficiently large $k$,
+\[
+ \int_B(\E h^2)^q\,d\xi\ge c_1>0
+\]
+with $c_1$ and the threshold depending only on $c_0,C_0,p$.
+\end{lemma}
+\begin{proof}
+Locally in this proof let $L\ge2$. Take the convex function $J(0)=0$, $J'(t)=\min(L,\max(0,\log t))$ for $t>0$. For $u,v\ge0$,
+\begin{align}
+ J(u)-J(v)-J'(v)(u-v)
+ &\le C_p v^{1-2/p}|u^{1/p}-v^{1/p}|^2 \notag\\
+ &\quad+C_p L|u^{1/p}-v^{1/p}|^p.\label{bregman}
+\end{align}
+Indeed on $u\le 2v$ with $v>0$ the left-hand side is at most $u\log(u/v)-u+v$, by integration of the clipped derivative. Divide by $v$ and use the bounded ratio of $t\log t-t+1$ to $(t^{1/p}-1)^2$ on $[0,2]$, with its limiting value at $1$. On $u>2v$ use $L(u-v)$.
+
+Pointwise on $B$, let $M_i$ be the conditional expectation of $h^p$ given the first $i$ variables and $m=M_0$. Ignore $m=0$. Apply \eqref{bregman} to $M_i/m,M_{i-1}/m$, multiply by $m$ and take expectations. The linear terms disappear. Conditional reverse triangle in $L_p$ gives
+\[
+ \E|M_i^{1/p}-M_{i-1}^{1/p}|^p\le \E|h-h^{(i)}|^p,
+\]
+since given the first $i$ variables the conditional $p$-moment of $h^{(i)}$ is $M_{i-1}$. Integrate on $B$. By H\"older, the first term costs at most $C_p C_0/k$ at each step. Summation gives
+\[
+ \int_B m\,\E J(h^p/m)\,d\xi\le C_p C_0(1+Lk^{1-p/2}).
+\]
+On $t\ge e^{2L}$ we have $J(t)\ge Lt/2$. Take $L$ and then $k$ large so that the part with $h^p>e^{2L}m$ has integrated $p$-moment at most $c_0/2$. On the rest, $h^p\le (e^{2L}m)^{1-2/p}h^2$. H\"older now gives the claimed lower bound.
+\end{proof}
+
+For a dyadic $A$ put
+\[
+ K_{\gN}(A)(\omega)=\E_g|\nabla_A G_{\gN}(g)(\omega)|^2 .
+\]
+Here and below we need these values only when every level resolves $A$. They are additive in $A$. The bound
+\begin{equation}\label{Kupper}
+ \|K_{\gN}(A)\|_q\le C(\mu(A)^{1/p}+1/R)^2
+\end{equation}
+follows from \eqref{rescaled}. Take $B=\Omega\times\{1,\ldots,d\}$ with counting measure in the second factor and $h(\omega,j)=H_j(\omega)$. The independent variables are now the pairs $(n_i,g_i)$, where the $n_i$ have arbitrary independent, finitely supported laws on resolving levels. By Lemmas \ref{sm} and \ref{replace}, the hypotheses of Lemma \ref{entropy} hold, the upper bound following from \eqref{smooth} and the correction estimate when $R\ge\sqrt k$. These constants are independent of $k,d$. Fix $k$ sufficiently large independently of $d$, then take $d$ sufficiently large that $R$ from \eqref{R} satisfies $R\ge\sqrt k$. We always restrict to sufficiently large levels. We conclude that
+\begin{equation}\label{mazur1}
+ \sum_{j=1}^d\left\|\E_{\gN} K_{\gN}(A_j)\right\|_q^q\ge c_1.
+\end{equation}
+
+Use an iterated weak ultralimit over $n_1,\ldots,n_k$, in that order from outside to inside, along one free ultrafilter. The bounded sets under consideration are relatively weakly compact in $L_q$. Denote the limit by $K(A)$. It is nonnegative and additive, and satisfies \eqref{Kupper}. Crucially,
+\begin{equation}\label{Klower}
+ \sum_{j=1}^d\|K(A_j)\|_q^q\ge c_1
+\end{equation}
+for \emph{every} equal dyadic partition into $d$ sets. Indeed for any fixed partition the tuple of weak limits is a norm limit of averages as in \eqref{mazur1}. Approximate the outermost weak limit in norm by a finite convex combination of its terms, using only sufficiently large levels. Then approximate the second weak limit simultaneously for the finitely many first levels, by one finite convex combination in the corresponding product space. Continue in order. This is the weak closure theorem for convex sets applied $k$ times. Keeping the same combination for all the prefixes at a given step gives independent laws as required.
+
+\section{A moving atom}
+After deletion of a single null set, $K(A)(\omega)$ defines a finite measure $K_\omega$ on $S$. Indeed the dyadic algebra is countable and consists of compact open sets, so finite additivity there gives a premeasure. The extension is a measurable kernel by the monotone class theorem. Put $w=K(S)$ and
+\[
+ m(A)=\int_\Omega w^{q-1} K_\omega(A)\dV(\omega).
+\]
+This defines a finite measure. For nonnegative Borel $u$, H\"older gives
+\begin{equation}\label{positive}
+ \int_\Omega\left(\int_S u\,dK_\omega\right)^q\dV\le\int_S u^q\dm.
+\end{equation}
+In particular $A\mapsto K(A)$ extends continuously in $m$-measure, so \eqref{Kupper} holds for Borel $A$ by dyadic approximation in $\mu+m$.
+
+\begin{lemma}\label{atom}
+For $d$ sufficiently large with $R$ as in \eqref{R}, there are a Borel set $B_0\subset S$ of positive $m$-measure on which $m$ is nonatomic, a measurable $E\subset\Omega$, a measurable map $\pi:E\to B_0$ and a constant $\beta>0$ with
+\begin{align}
+ K_\omega(\{\pi(\omega)\})&\ge\beta\quad(\omega\in E),\label{atom1}\\
+ \beta m(A)&\le \nu(E\cap\pi^{-1}A)\le \beta^{-1}m(A)
+ \quad(A\subset B_0\text{ Borel}).\label{atom2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Remove the countable set $D$ of atoms of $m$. The kernel on it has $\|K(D)\|_q\le C/R^2$ by \eqref{Kupper}. Suppose that the remaining measures $K'_\omega$ are diffuse almost everywhere. Partition a high dyadic level at random into $d$ classes with exactly the same number of cylinders. In each class the expected $K'_\omega$-mass is $K'_\omega(S)/d$ and its variance is at most the sum of the squared cylinder masses, by nonpositive pair covariances. This tends to zero since the largest cylinder mass of a diffuse measure tends to zero by compactness. All the masses are bounded by $w$. Taking expectations and using dominated convergence, the expected sum of the $q$-th powers of the $L_q$ norms for $K'$ tends to $d^{1-q}\|K'(S)\|_q^q$. The contribution from $D$ has sum at most $\|K(D)\|_q^q$ for every partition. By the triangle inequality in $\ell_q(L_q)$ this contradicts \eqref{Klower} as $d$ grows, since $R$ grows with it. This works because $c_1$ and the bound on $\|w\|_q$ are uniform.
+
+Thus a positive measure of outputs have an atom outside $D$ above some fixed threshold $\alpha>0$. Choose the leftmost such atom of $K'_\omega$. This choice is measurable, since a cylinder contains an atom of mass at least $\alpha$ precisely when at every deeper level it contains a descendant of mass at least $\alpha$. The pushforward of the restricted $\nu$ is supported off $D$ and dominated by $\alpha^{-q}m$, since $w\ge\alpha$ on the chosen outputs. Restrict to a positive set $B_0$ on which its Radon--Nikod\'ym derivative is bounded below by a positive constant, restrict the outputs correspondingly, and reduce $\beta$ if necessary.
+\end{proof}
+
+\section{From the kernel to vectors in the subspace}
+
+We next show that the kernel values are variances of actual weakly null sequences in $X$. The distinction between an averaged square and the square of a single vector is important here.
+
+\begin{lemma}\label{variance}
+For every Borel set $A\subset S$ there is a weakly null sequence $x_l\in X$ such that
+\[
+ x_l^2\rightharpoonup K(A)\quad\text{in } L_q,\qquad
+ \|x_l\|_p\le C_p\|K(A)\|_q^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+First take $A$ dyadic. For each resolving tuple and independent standard $M$-dimensional Gaussians $\gamma_{i,B}$, form the $X$-valued random vector
+\[
+ Y_{\gN}=\sum_{i,B\subset A}\sum_{l=1}^M\gamma_{i,B,l}\,\partial_{i,B,l}G_{\gN}(g).
+\]
+The partial derivatives take values in $X$ since $X$ is closed and linear. We have $\E Y_{\gN}^2=K_{\gN}(A)$ and $\E\|Y_{\gN}\|_p^p\le C$ by \eqref{smooth}. For every fixed $\ell\in L_{p'}(\Omega)$, where $p'=p/(p-1)$,
+\begin{equation}\label{scalar}
+ \E|\langle\ell,Y_{\gN}\rangle|^2\longrightarrow0
+ \quad\text{as }\min_i n_i\to\infty .
+\end{equation}
+Indeed $Y_{\gN}\in X_{m(\gN)}$ almost surely, so dyadic simple functionals vanish identically on it for all large levels. Approximate $\ell$ in $L_{p'}$ by those functionals and use the uniform bound on $\E\norm{Y_{\gN}}_p^p$.
+
+For clarity, fix a finite list of bounded tests $b$ for squares and a finite list of continuous linear functionals for vectors. We may suppose $K(A)\ne0$. We can choose independent random vectors $Y_1,\ldots,Y_N$ one after another, each sampled from a finite mixture of the above laws, so that
+\begin{enumerate}
+\item $\|\E Y_i^2-K(A)\|_q$ and all the given scalar second moments are arbitrarily small,
+\item for each $l<i$ and each test $b$, $\E|\int bY_lY_i\dV|^2$ is arbitrarily small.
+\end{enumerate}
+For the first requirement use convex combinations approaching the weak limit in norm with all levels large. For the second apply \eqref{scalar} to $bY_l\in L_{p'}$ for a fixed realization of the earlier vector. Dominated convergence, using the uniform moment bound and independence, allows the additional requirements before taking the convex combinations. Every vector still has a uniformly bounded $p$-moment.
+
+Let $\varepsilon_i$ be independent random signs, independent of the vectors, and put $x=N^{-1/2}\sum_i\varepsilon_iY_i$. The diagonal average $N^{-1}\sum_i Y_i^2$ approaches $K(A)$ in $L_q$ in mean $q$-th power as $N$ grows and the tolerances decrease. Indeed symmetrization and the scalar Khintchine inequality give
+\[
+ \E\left\|\frac1N\sum_i(Y_i^2-\E Y_i^2)\right\|_q^q
+ \le C_q N^{-\min(q-1,q/2)}\sup_i \E\|Y_i\|_p^p .
+\]
+For each $b$ the off-diagonal terms in $\int bx^2\dV$ have small second moment by orthogonality of the sign products and the second requirement. The scalar tests of $x$ also have small second moment. Finally Khintchine gives
+\[
+ \E\|x\|_p^p\le C_p\,\E\left\|\frac1N\sum_i Y_i^2\right\|_q^q
+ \le 2C_p\|K(A)\|_q^q
+\]
+for large enough $N$. Hence some realization satisfies the norm bound with an enlarged constant while meeting the finitely many weak tests to any prescribed accuracy. Take increasing finite subsets of countable dense sets of tests, using bounded functions for the square tests. This proves the dyadic case. Approximation by dyadic sets in $m$-measure, \eqref{positive} and diagonal selection give the Borel case. Use the zero sequence when $K(A)=0$.
+\end{proof}
+
+\section{A complemented Haar system}
+We give the last step to track complementation as well as isomorphic containment. Write $\mathbb E_i$ for conditional expectation onto an increasing sequence of finite sigma fields on $\Omega$ and put $P_i=\mathbb E_{i-1}$. Two elementary estimates for nonnegative adapted $u_i$ will be useful. For $r>1$,
+\begin{align}
+ \left\|\sum_i P_i u_i\right\|_r &\le C_r\left\|\sum_i u_i\right\|_r,\label{stein}\\
+ \E_\nu\left(\sum_i u_i\right)^r
+ &\le C_r\left(\E_\nu\left(\sum_iP_i u_i\right)^r+\sum_i\E_\nu u_i^r\right).\label{positiveR}
+\end{align}
+The first is duality and Doob's maximal inequality, and holds without adaptedness. For the second telescope the powers of the partial sums $U_i$. Bound each increment by $C_r(U_{i-1}^{r-1}u_i+u_i^r)$, condition the first term on the past, and apply H\"older. For $0<r<1$ one has instead
+\begin{equation}\label{concave}
+ \E_\nu\left(\sum_i u_i\right)^r\le C_r \E_\nu\left(\sum_i P_i u_i\right)^r .
+\end{equation}
+Indeed retain the $i$th term if $\sum_{l\le i}P_lu_l\le t$. This choice is predictable, so the expected retained sum is at most $\E_\nu\min(t,\sum_iP_i u_i)$. Markov's inequality bounds $\nu(\sum_i u_i>t)$ by $t^{-1}$ times this quantity plus $\nu(\sum_i P_i u_i>t)$. Integrate against $rt^{r-1}dt$.
+
+Take a binary tree of equal $m$-mass splittings of $B_0$ as in Lemma \ref{atom}, listing its sets $A_i$ with parents first. Write $E_i=E\cap\pi^{-1}A_i$, $K_i=K(A_i)$ and $m_i=m(A_i)$. We have $K_i\ge\beta$ on $E_i$ and $\nu(E_i)\asymp m_i$. Construct martingale differences $d_i$ and vectors $x_i\in X$ so that
+\begin{equation}\label{md}
+ E_i\in\cF_{i-1},\qquad \|P_i(d_i^2)-P_iK_i\|_\infty\le\delta_i,\qquad
+ \|x_i-d_i\|_p\le\delta_i,\qquad \|d_i\|_p\le C m_i^{1/p}.
+\end{equation}
+Here the $\delta_i>0$ may be arbitrarily small. Start with $\cF_0$ resolving $E_1$. Given the past, Lemma \ref{variance} and finite dimensionality give $x_i$ with $\|P_i x_i\|_p$ as small as desired and $P_i(x_i^2)$ arbitrarily close in $L_\infty$ to $P_i K_i$. Approximate $x_i$ by $\mathbb E_i x_i$ in $L_p$ on a sufficiently fine finite refinement, also resolving $E_{i+1}$. Set $d_i=\mathbb E_i x_i-P_i x_i$. This gives \eqref{md}, since $P_i:L_q\to L_\infty$ is bounded for the finite past and $\|K_i\|_q^q\le m_i$ by \eqref{positive}.
+
+For finite scalars $(a_i)$ put $D(a)=(\sum_i a_i^2\1_{A_i})^{1/2}$. By the martingale square function inequality \cite{Burkholder}, \eqref{positiveR}, \eqref{md}, \eqref{stein} and \eqref{positive},
+\begin{align*}
+ \left\|\sum_i a_i d_i\right\|_p^p
+ &\le C\left(\left\|\sum_i a_i^2 P_i(d_i^2)\right\|_q^q+
+                 \sum_i |a_i|^p m_i\right)\\
+ &\le C\left(\left\|\sum_i a_i^2 K_i\right\|_q^q+
+       \left(\sum_i a_i^2\delta_i\right)^q+\sum_i |a_i|^p m_i\right)
+ \le C\|D(a)\|_{L_p(m)}^p .
+\end{align*}
+We take $\sum_i m_i^{-2/p}\delta_i\le1$ and $\delta_i<\beta/2$.
+
+For the reverse bound define
+\[
+ d_i^*=\frac{m_i}{\nu(E_i)}\,\frac{\1_{E_i}d_i}{P_i(d_i^2)}
+\]
+with value zero off $E_i$. The denominator on $E_i$ is at least $\beta/2$. These are martingale differences with $\int d_i^* d_j\dV=m_i\1_{\{i=j\}}$ and $P_i((d_i^*)^2)\le C\1_{E_i}$. Apply the square function estimate and \eqref{concave} with $r=p'/2<1$. For finite scalars $b_i$,
+\[
+ \left\|\sum_i b_i d_i^*\right\|_{p'}^{p'}
+ \le C\int_\Omega\left(\sum_i b_i^2\1_{E_i}\right)^{p'/2}\dV
+ \le C\|D(b)\|_{L_{p'}(m)}^{p'} .
+\]
+
+Here the constants may also depend on the chosen atom and set. Let $h_i$ be the difference of the indicators of the two children of $A_i$. On the sigma field generated by the tree these functions are the unnormalized Haar system, with $\int h_i^2\dm=m_i$. Their closed span is the mean-zero space of a fair binary product with total mass $m(B_0)$. It contains a complemented copy of $L_p$, consisting of functions changing sign under reversal of the first bit. The projection is half the difference between the identity and this reversal. The estimates just proved give bounded synthesis $h_i\mapsto d_i$ and bounded dual synthesis $h_i\mapsto d_i^*$. The adjoint of the latter, identifying the dual of the mean-zero space with mean-zero functions by subtracting the integral average, is a bounded left inverse of the former. Thus the span of the $d_i$ is complemented. Finally $\sum_i \delta_i m_i^{-1/p}$ may be taken so small that replacing $d_i$ by $x_i$ changes the synthesis operator by less than the reciprocal of the norm of its left inverse. This follows by testing the Haar coefficients against $h_i/m_i$. The Neumann series gives a bounded left inverse for the new synthesis into $X$, completing the proof of Theorem \ref{embed}. \hfill$\square$
+
+
+\begin{thebibliography}{9}
+\bibitem{BL}
+F.~P. Baudier and G.~Lancien, \emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions}, \arx{2512.00817}, 2025.
+\bibitem{Burkholder}
+D.~L. Burkholder, \emph{Martingale transforms}, Ann. Math. Statist. \textbf{37} (1966), 1494--1504.
+\bibitem{HOS}
+R.~Haydon, E.~Odell and Th.~Schlumprecht, \emph{Small subspaces of $L_p$}, \arx{0711.3919}, version 2, 2010.
+\bibitem{Das}
+A.~Das, \emph{Coarse embeddability ratios of Banach spaces}, \arx{2606.30909}, 2026.
+\bibitem{HM}
+S.~Heinrich and P.~Mankiewicz, \emph{Applications of ultrapowers to the uniform and Lipschitz classification of Banach spaces}, Studia Math. \textbf{73} (1982), 225--251.
+\bibitem{JLS}
+W.~B. Johnson, J.~Lindenstrauss and G.~Schechtman, \emph{Banach spaces determined by their uniform structures}, Geom. Funct. Anal. \textbf{6} (1996), 430--470, \arx{math/9701203}.
+\bibitem{Kalton}
+N.~J. Kalton, \emph{The nonlinear geometry of Banach spaces}, Rev. Mat. Complut. \textbf{21} (2008), 7--60.
+\bibitem{Ros}
+C.~Rosendal, \emph{On uniform and coarse rigidity of $L^p([0,1])$}, Studia Math. \textbf{268} (2023), 235--240, \arx{2206.01893}.
+\bibitem{Ratio}
+C.~Rosendal, \emph{Separation ratios of maps between Banach spaces}, C. R. Math. Acad. Sci. Paris \textbf{361} (2023), 1663--1672, \doi{10.5802/crmath.522}.
+\end{thebibliography}
+\end{document}
