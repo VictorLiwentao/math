@@ -16,11 +16,19 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 | [Nirenberg problem](https://github.com/VictorLiwentao/nirenberg-problem) | A spectral limit determines whether a prescribed Gauss curvature is attainable on the two-sphere. | [7](https://github.com/VictorLiwentao/nirenberg-problem/blob/c682eb806fbb29182489f14d73d5bf422000a5e3/comparator.json) | [v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000033&version=1) · [`c682eb8`](https://github.com/VictorLiwentao/nirenberg-problem/tree/c682eb806fbb29182489f14d73d5bf422000a5e3) |
 | [Sharp Lieb–Oxford constant](https://github.com/VictorLiwentao/lieb-oxford) | A rational series gives the sharp constant with an explicit error bound and symmetric witnesses. | [6](https://github.com/VictorLiwentao/lieb-oxford/blob/d2512c481841e8ebe75f406085d3b023eaf06854/comparator.json) | [v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000047&version=1) · [`d2512c4`](https://github.com/VictorLiwentao/lieb-oxford/tree/d2512c481841e8ebe75f406085d3b023eaf06854) |
 
-## Other research notes
+## December preprints
 
 **[27–28 December 2026 · 51 working drafts](docs/research-notes/2026-12-27-28/)** · [Revised preprints](docs/research-notes/2026-12-27-28/preprints/) · [PDF index](docs/research-index-2026-12-28.pdf) · [Code and checks](docs/research-notes/2026-12-27-28/#reproducing-the-checks)
 
+| Area | Individual PDFs · written proofs |
+| --- | --- |
+| Geometry and Banach spaces | [Marstrand’s density theorem](docs/research-notes/2026-12-27-28/preprints/marstrand-density/paper.pdf) · [Lipschitz-free dimension](docs/research-notes/2026-12-27-28/preprints/free-space-dimension/paper.pdf) · [Locally flat functions](docs/research-notes/2026-12-27-28/preprints/locally-flat-functions/paper.pdf) · [Numerical indices](docs/research-notes/2026-12-27-28/preprints/numerical-indices/paper.pdf) |
+| Probability and information theory | [Zero-range relaxation](docs/research-notes/2026-12-27-28/preprints/zero-range-relaxation/paper.pdf) · [Polar-code concavity](docs/research-notes/2026-12-27-28/preprints/polar-concavity/paper.pdf) · [Multiqubit product overlap](docs/research-notes/2026-12-27-28/preprints/product-overlap/paper.pdf) |
+| Partial differential equations | [Directional ellipticity](docs/research-notes/2026-12-27-28/preprints/directional-ellipticity/paper.pdf) · [Scalar stretching](docs/research-notes/2026-12-27-28/preprints/scalar-stretching/paper.pdf) · [Parabolic comparison](docs/research-notes/2026-12-27-28/preprints/parabolic-comparison/paper.pdf) |
+
 [Polar codes](docs/research-notes/2026-12-27-28/#polar-codes) · [Probability and combinatorics](docs/research-notes/2026-12-27-28/#probability-and-combinatorics) · [Partial differential equations and analysis](docs/research-notes/2026-12-27-28/#partial-differential-equations-and-analysis) · [Metric geometry and groups](docs/research-notes/2026-12-27-28/#metric-geometry-and-groups) · [Lipschitz-free spaces](docs/research-notes/2026-12-27-28/#lipschitz-free-spaces) · [Functional analysis and quantum information](docs/research-notes/2026-12-27-28/#functional-analysis-and-quantum-information)
+
+## Other research notes
 
 | Question | Main result | Proof |
 | --- | --- | --- |
