@@ -10,6 +10,7 @@ Each TeX file builds on its own. Run `pdflatex -no-shell-escape -halt-on-error p
 
 | Paper | Pages | Materials | Version |
 | --- | ---: | --- | --- |
+| [Factor of iid perfect matchings on one-ended Cayley graphs](one-ended-matchings/paper.pdf) | 8 | [TeX](one-ended-matchings/paper.tex) · [Notes](one-ended-matchings/) · [Draft](../drafts/05-perfect-matchings-on-one-ended-cayley-graphs.md) | [Source draft](../drafts/05-perfect-matchings-on-one-ended-cayley-graphs.md) |
 | [Slowdown of ballistic random walks in random environments in dimensions two and three](ballistic-slowdown/paper.pdf) | 9 | [TeX](ballistic-slowdown/paper.tex) · [Notes](ballistic-slowdown/) · [Draft](../drafts/04-berger-s-slowdown-problem.md) | [Source draft](../drafts/04-berger-s-slowdown-problem.md) |
 | [A logarithmic obstruction to pure power-law scaling of polar codes](polar-power-law/paper.pdf) | 10 | [TeX](polar-power-law/paper.tex) · [Notes](polar-power-law/) · [Draft](../drafts/02-failure-of-a-pure-power-law.md) | [Source draft](../drafts/02-failure-of-a-pure-power-law.md) |
 | [The scaling exponent of polar codes is not universal](polar-universality/paper.pdf) | 12 | [TeX](polar-universality/paper.tex) · [Notes](polar-universality/) · [Draft](../drafts/01-polar-scaling-depends-on-the-channel.md) | [Source draft](../drafts/01-polar-scaling-depends-on-the-channel.md) |
