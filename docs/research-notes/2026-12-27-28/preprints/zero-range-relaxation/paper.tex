@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Sharp relaxation times for zero-range processes with concave rates},pdfsubject={Probability and interacting particle systems}}
 \newtheorem{theorem}{Theorem}[section]
@@ -18,20 +18,15 @@
 \numberwithin{equation}{section}
 \newcommand{\dd}{\mathop{}\!d}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Sharp relaxation times for zero-range processes]{Sharp relaxation times for zero-range processes\\with concave rates}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries Sharp relaxation times for zero-range processes\\with concave rates}
 \author{Wentao Li}
-\date{First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
 
 \newcommand{\E}{\mathbb E}
 \newcommand{\cE}{\mathcal E}
@@ -41,27 +36,29 @@
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\av}{\overline g}
 \begin{document}
-\begin{abstract}
-We determine the relaxation time of the symmetric zero-range process
-with rates $g_\alpha(r)=\int_0^r(1+x)^{-\alpha}\dd x$ for every
-$\alpha\ge0$. On any finite symmetric network it is comparable to the
-inverse gap of the jump kernel multiplied by $(1+\rho)^{\min(\alpha,2)}$, uniformly
-in the size of the network and the particle density $\rho$. This proves
-the conjecture of Hern\'andez-Romero, Jara and Valentim on the cycle.
-For general concave rates we show how the rate increment and a second,
-diffusive term jointly determine the gap. The latter comes from the
-drift of a truncated second moment of all the occupation numbers.
-\end{abstract}
 \maketitle
+\begin{abstract}
+For the symmetric zero-range process with departure rates
+$g_\alpha(r)=\int_0^r(1+x)^{-\alpha}\dd x$, we prove that the relaxation
+time at density $\rho$ is comparable to
+$\lambda^{-1}(1+\rho)^{\min(\alpha,2)}$ for every fixed $\alpha\ge0$,
+where $\lambda$ is the gap of the jump kernel. This proves
+Hern\'andez-Romero, Jara and Valentim's conjecture on the cycle.
+The estimate holds on every finite symmetric network. For general
+concave rates we obtain a lower bound on the gap that remains effective
+even when the rate increments vanish.
+\end{abstract}
 
-\section{The relaxation time}
+\section{Introduction}
 
-In a zero-range process a site containing $r$ particles sends one of
-them to a new site at total rate $g(r)$. Independent particles correspond
-to $g(r)=r$. At the other extreme a site may work at unit rate whenever
-it is occupied. The two systems have very different relaxation times at
-high density. To interpolate between them, Hern\'andez-Romero, Jara and
-Valentim \cite{HJV} considered the family
+A site occupied by $r$ particles sends one of them to a new site at
+total rate $g(r)$. If $g(r)=r$, the particles move independently and
+the relaxation time is independent of their number. If $g(r)=1$ for
+$r\ge1$, the relaxation time grows quadratically in the density
+\cite{Morris,HS}. How does the exponent change between these two
+regimes?
+
+Hern\'andez-Romero, Jara and Valentim \cite{HJV} proposed the family
 \begin{equation}\label{eq:family}
  g_\alpha(r)=\int_0^r(1+x)^{-\alpha}\dd x
  =\begin{cases}
@@ -69,9 +66,15 @@ Valentim \cite{HJV} considered the family
  \log(1+r),&\alpha=1.
  \end{cases}
 \end{equation}
-They predicted that the exponent of the density grows linearly in
-$\alpha$ until it reaches two, although the rates themselves become
-bounded as soon as $\alpha>1$.
+For $\alpha>1$ every rate in this family tends to a positive finite
+limit. Nevertheless their simulations on the cycle suggested a second
+transition at $\alpha=2$. They conjectured that the exponent grows
+linearly with $\alpha$ up to this second transition and stays equal to
+two thereafter \cite[Conjecture 2.2]{HJV}. We prove this for all
+densities, with the dependence on the underlying network given by the
+one-particle spectral gap.
+
+\subsection{The model and the main result}
 
 Let $P$ be a symmetric irreducible stochastic matrix on $n\ge2$ sites,
 and let $\lambda$ be the smallest positive eigenvalue of $I-P$. Write
@@ -99,13 +102,32 @@ in each direction, the relaxation time satisfies
 $W_\alpha(n,k)\asymp_\alpha n^2(1+k/n)^{\min(\alpha,2)}$ for $n\ge3$.
 \end{theorem}
 
-The cycle conclusion is Conjecture 2.2, equations (10)--(11) of
-\cite{HJV}, since $\lambda=1-\cos(2\pi/n)$. Earlier results include the
-gap estimate for rates increasing uniformly at infinity \cite{LSV},
-the constant-rate theorem of Morris \cite{Morris}, and the power rates
-studied by Nagahata \cite{Nagahata}. The geometry of the lower bound
-is handled by the comparison of Hermon and Salez \cite{HS}. We include
-the short comparison argument to fix the normalization.
+Indeed $\lambda=1-\cos(2\pi/n)$ on the cycle, with the normalization
+of \cite[eqs.~(10)--(11)]{HJV}. The constants in \eqref{eq:main}
+apply also when the particle count is small compared with $n$,
+or when the density diverges along an arbitrary sequence of networks.
+
+\subsection{Earlier bounds}
+
+For Lipschitz rates which increase uniformly over intervals of a fixed
+length, Landim, Sethuraman and Varadhan \cite{LSV} obtained a bound
+independent of density on the diffusive scale. Nagahata
+\cite{Nagahata} treated the power rates $g(r)=r^\gamma$,
+$0<\gamma\le1$. In that case the relaxation time on the torus has
+density factor $(1+\rho)^{1-\gamma}$. Sending $\gamma$ to zero in
+this exponent gives one, whereas the constant-rate result of
+Morris \cite{Morris} gives two.
+
+Hermon and Salez \cite[Theorem 2 and Corollary 3]{HS} separated the
+geometry of a network from the particle interaction by comparing
+Dirichlet forms. In particular they obtained the sharp order on general
+networks for unit rates \cite[Corollary 6]{HS}. We use their comparison
+to reduce the lower bound for the gap to a uniform jump kernel.
+The issue that remains is to distinguish bounded rates with different
+approaches to their limit. For instance $g_{3/2}$ and $g_3$ are
+comparable at every positive integer, yet the ratio of their relaxation
+times on the same network is of order $\rho^{-1/2}$ at high density.
+Pointwise comparison of the rates alone loses this distinction.
 
 \subsection{Two contributions to the gap}
 Put $R=\lceil\rho\rceil$, $D(r)=g(r+1)-g(r)$ and
@@ -142,18 +164,43 @@ $B(R)\asymp_\alpha R^{-\min(\alpha,2)}$. Since
 $R\le1+\rho\le2R$, this proves \eqref{eq:main}.
 \end{proof}
 
-\subsection{Proof outline}
-Adding one particle to an eigenfunction produces a family of functions
-on the preceding particle sector. Their energy contains an extra
-potential $D(\eta_i)$ at the site of addition. Bounding this by its
-minimum would lose control at high piles and give zero for constant
-rates. Instead we compare the service rate at that site to the mean
-service rate. A truncated quadratic function of the whole configuration
-provides a lower bound on the deficit of the mean rate even when $D$
-vanishes. The matching upper bound uses the variance of just two sites
-conditioned on their sum.
+\subsection{How the two scales enter the proof}
 
-\section{Reduction to a one-site potential}
+Write $J$ for the uniform jump kernel. On configurations with one
+particle removed, adding a particle at $i$ changes the departure rate
+there by $D(\eta_i)$. Applying this observation to an eigenfunction of
+the process gives the identity \eqref{eq:diff} in Section~\ref{sec:one}.
+It reduces the lower bound for the gap to the single-site estimate
+\[
+ \cE(h)+\E[D(\eta_i)h^2]\ \gtrsim\
+      \left(D(2R)+\frac{g(R)}{R^2}\right)\E h^2,
+\]
+where $\cE$ is the Dirichlet form for $J$ on the smaller sector.
+Replacing $D(\eta_i)$ by its smallest value would involve the total
+particle count in place of the density. It would give zero for unit
+rates as soon as there is a particle on the smaller sector.
+
+To see the difficulty in this last example, suppose initially that
+every site is occupied. A given site then has zero mean drift, and its
+rate increment is zero as well. But the sum of the squares of the
+occupations has positive drift, because arrivals and departures both
+contribute to its second difference. Section~\ref{sec:potential} uses a
+truncated version of that sum. It retains the second difference at
+every site of height at most $2R$ and controls the cost of each jump
+even on configurations with a very tall pile. Combining this drift with
+the drift at the distinguished site yields both terms of the estimate.
+
+For the upper bound on the gap we use the linear observable given by a
+first eigenvector of $I-P$. Its variance reduces to the fluctuations
+of a single site. Conditioning on a pair sum $m$, we find in
+Section~\ref{sec:var} a window of comparable conditional masses of
+width of order $\sqrt{g(m)/B(m)}$. The two contributions to $B$ now
+appear as restrictions on this width, one from the successive mass
+ratios and one from the length of the interval itself.
+Section~\ref{sec:cap} gives a two-site example where the resulting
+upper estimate fails without a hypothesis on the increments.
+
+\section{Reduction to a one-site potential}\label{sec:one}
 
 Write $w(0)=1$, $w(r)=\prod_{j=1}^r g(j)^{-1}$ and let
 \[
@@ -195,7 +242,7 @@ The sum on the left before multiplication by $\gamma$ is positive.
 Otherwise $f$ agrees across every single-particle move and is constant.
 It remains to control the quadratic form on the right uniformly in $i$.
 
-\section{A truncated second moment}
+\section{A truncated second moment}\label{sec:potential}
 
 \begin{lemma}\label{lem:killing}
 For every site $i$ and every real function $h$ on $\Omega_{k-1}$,
@@ -309,7 +356,7 @@ Applying the lemma to \eqref{eq:diff} and using \eqref{eq:comparison}
 proves \eqref{eq:universal}. In particular this lower bound uses no
 doubling hypothesis.
 
-\section{Two-site fluctuations and the upper bound}
+\section{Two-site fluctuations and the upper bound}\label{sec:var}
 
 Assume \eqref{eq:doubling} for the rest of the proof. The constants
 $c,C$ below are positive and may depend only on $b$. Write
@@ -372,8 +419,10 @@ $\E_{\pi_k}g(M)\ge\E_{\pi_k}g(X)=a_k$.
 
 Suppose $\rho\ge1$. Symmetry and unimodality imply that $\mu_m$ gives
 each interval centered at $m/2$ at least its uniform mass, since the
-interval contains the largest atoms. Thus $V_m$ is at most the uniform
-variance $m(m+2)/12$. Substituting $Y=m-X$ gives equivalently
+interval contains the largest atoms. Integrating the resulting tail bound for
+$|X-m/2|$ shows $V_m\le m(m+2)/12$, the uniform variance. Since
+$\E[X^2\mid M=m]=V_m+m^2/4$ and
+$\E[XY\mid M=m]=m^2/4-V_m$, this is precisely
 \[
  \E_{\pi_k}[X(X-1)\mid M=m]\le 2\E_{\pi_k}[XY\mid M=m].
 \]
@@ -399,8 +448,7 @@ Lemma~\ref{lem:var}. The reverse bound follows from
 \eqref{eq:universal} and \eqref{eq:doubling}.
 \end{proof}
 
-\clearpage
-\section{Why control of the increments matters}
+\section{Why control of the increments matters}\label{sec:cap}
 
 The upper estimate cannot hold with a universal constant for all concave
 rates. For an integer $a\ge1$ consider the capped rate $g(r)=\min(r,a)$
@@ -427,6 +475,10 @@ first occupation still has a linear restoring drift.
 Condition \eqref{eq:doubling} prevents this loss of information when
 the estimate at the center of the conditional law is expressed in
 terms of the increment at the full pair sum.
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{HJV26}
 \bibitem[HJV26]{HJV}

@@ -10,7 +10,7 @@ Each TeX file builds on its own. Run `pdflatex -no-shell-escape -halt-on-error p
 
 | Paper | Pages | Materials | Version |
 | --- | ---: | --- | --- |
-| [Sharp relaxation times for zero-range processes with concave rates](zero-range-relaxation/paper.pdf) | 6 | [TeX](zero-range-relaxation/paper.tex) · [Notes](zero-range-relaxation/) · [Draft](../drafts/09-relaxation-times-for-concave-zero-range-rates.md) · [Check](../preprints/zero-range-relaxation/check.py) | [690bf5c](https://github.com/VictorLiwentao/math/commit/690bf5c4e413b14dd466ba5c083af0970bc0af13) |
+| [Sharp relaxation times for zero-range processes with concave rates](zero-range-relaxation/paper.pdf) | 7 | [TeX](zero-range-relaxation/paper.tex) · [Notes](zero-range-relaxation/) · [Draft](../drafts/09-relaxation-times-for-concave-zero-range-rates.md) · [Check](../preprints/zero-range-relaxation/check.py) | [Previous PDF](https://github.com/VictorLiwentao/math/blob/690bf5c4e413b14dd466ba5c083af0970bc0af13/docs/research-notes/2026-12-27-28/preprints/zero-range-relaxation/paper.pdf) |
 | [A counterexample to the Goli–Hassani–Urbanke concavity conjecture](polar-concavity/paper.pdf) | 2 | [TeX](polar-concavity/paper.tex) · [Notes](polar-concavity/) · [Draft](../drafts/03-goli-hassani-urbanke-concavity-conjecture.md) · [Check](../drafts/midpoint.js) | [c59d67a](https://github.com/VictorLiwentao/math/commit/c59d67ad11eddfa3ad274460b4ea01e081a19a67) |
 | [A linear lower bound for the rescaled squared product overlap of multiqubit states](product-overlap/paper.pdf) | 3 | [TeX](product-overlap/paper.tex) · [Notes](product-overlap/) · [Draft](../drafts/48-product-overlaps-of-qubit-states.md) | [ecbee52](https://github.com/VictorLiwentao/math/commit/ecbee5262143eb658f9b7f1aafb5f60e26cd10c5) |
 
