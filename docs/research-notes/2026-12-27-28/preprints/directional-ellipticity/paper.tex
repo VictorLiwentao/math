@@ -1,0 +1,347 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={No uniform modulus of continuity under directional nonlocal ellipticity},pdfsubject={Nonlocal elliptic equations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Directional nonlocal ellipticity]{No uniform modulus of continuity\\under directional nonlocal ellipticity}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\begin{document}
+\begin{abstract}
+We construct smooth, uniformly bounded harmonic functions for nonlocal
+operators whose jump measures are even and satisfy upper and directional
+lower bounds on every scale. Their oscillation on balls shrinking to the
+origin stays bounded below. For fixed dimension at least two the construction
+works at small positive orders, and for each order below two it works in
+sufficiently high dimension. The measures are comparable to a single
+atomic measure. We first prescribe two nearly disjoint stationary laws
+by adjusting symmetric jump rates on a torus. Mixing the rates gives a
+slowly relaxing mode. Two distant pairs of jumps then turn its rescalings
+into exact solutions.
+\end{abstract}
+\maketitle
+\section{The estimate and the counterexample}
+Let $0<\beta=2s<2$. For a nonnegative even measure $K_x$ on
+$\R^n\setminus\{0\}$ with $\int(1\wedge |y|^2)K_x(\dd y)<\infty$, write
+\[
+ L_x U(x)=\tfrac12\int\big(2U(x)-U(x+y)-U(x-y)\big)K_x(\dd y).
+\]
+Consider the following inequalities for $x\in B_1$, $r>0$ and $|e|=1$,
+where balls on the jump side are centered at zero:
+\begin{equation}\label{bounds}
+ r^\beta K_x(B_{2r}\setminus B_r)\le\Lambda,\qquad
+ r^{\beta-2}\int_{B_{\Lambda r}\setminus B_r}|e\cdot y|^2 K_x(\dd y)
+       \ge\lambda .
+\end{equation}
+The lower bound detects every direction but allows all jumps to lie on
+the coordinate axes. For translation-invariant operators such bounds
+give interior regularity. Fern\'andez-Real and Ros-Oton
+\cite[Section 3.6.4, Open question 3.4]{FR} ask whether, for measurable
+dependence on $x$, solutions of $L_x U=0$ in $B_1$ satisfy
+$\|U\|_{C^\gamma(B_{1/2})}\le C\|U\|_{L^\infty(\R^n)}$ for some
+$\gamma>0$ and $C$ depending only on the data.
+
+\begin{theorem}\label{main}
+For every $n\ge2$ and all sufficiently small $\beta>0$, there are
+$\lambda>0$, $\Lambda>1$ and a sequence of operators satisfying
+\eqref{bounds} with classical solutions $U_m\in C_c^\infty(\R^n)$ such that
+\[
+ L^{(m)}_x U_m(x)=0\quad(x\in B_1),\qquad \|U_m\|_\infty\le2,\qquad
+ |U_m(x_m)-U_m(y_m)|\ge1
+\]
+for some $x_m,y_m\to0$. The same holds for every fixed $\beta\in(0,2)$
+and all sufficiently large $n$. For each such pair $(n,\beta)$ all the
+measures are comparable, uniformly in $x,m$, to one fixed even measure.
+Each atomic weight depends smoothly on $x$ in $B_1$.
+\end{theorem}
+
+Thus even a common modulus of continuity fails in this class. The
+positive-volume condition on the large values of the kernel used by
+Schwab and Silvestre \cite{SS} is absent. Symmetry here exchanges the
+two jumps from the same base point. Symmetry under exchange of the
+endpoints of an edge, as in the divergence-form problems of
+\cite{Bis,BC}, is a different condition.
+
+\subsection{Why use two stationary laws?}
+Suppose two probability densities give nearly the same averages to $u$
+and $F$ whenever $(\eta+L)u=\eta F$. If the laws have very little
+overlap we can choose $|F|\le1$ with averages near opposite extremes.
+Then $u$ has large oscillation although $\|Lu\|_\infty\le2\eta$.
+We implement this by mixing two operators with exactly stationary
+Riesz products. Their common small jumps drop out of the error. The
+main difficulty is to make each law stationary using rates bounded
+above and below \emph{independently of the number of factors}.
+
+\section{Stationary products on the circle}
+Work on $\T=\R/\Z$ with probability Haar measure. For an even integer
+$B\ge16$ define, for $j\in\Z$,
+\[
+ N_j=B^{j-1},\qquad h_j=(2N_j)^{-1},\qquad r_j=N_j^\beta,\qquad
+ D_j u(t)=2u(t)-u(t+h_j)-u(t-h_j).
+\]
+We use only $j\ge1$ on the circle. Fix $m\ge1$ and $\sigma\in\{-1,1\}$.
+Put
+\[
+ w_j(t)=1+\tfrac{\sigma}{2}\cos(2\pi N_jt),\quad
+ P_k=\prod_{1\le j\le k}w_j,\quad Q_k=\prod_{k<j\le m}w_j,\quad
+ \rho=P_m .
+\]
+Empty products are one. The largest frequency in any nonempty signed
+sum of distinct $N_j$ exceeds the sum of the smaller frequencies, so
+$\int P_k=1$. Translation by $h_k$ fixes every $w_j$ with $j>k$.
+
+\begin{lemma}\label{stationary}
+For $B$ sufficiently large depending only on $\beta$, there are smooth
+functions $1/3\le b_j\le3$, equal to one for $j>m$, such that
+\[
+  \mathcal L_\sigma u=\sum_{j\ge1}r_j b_j D_j u,\qquad
+  \int_{\T}\rho\,\mathcal L_\sigma u=0\quad(u\in C^\infty(\T)).
+\]
+A single $B$ works for all $0<\beta\le1$.
+\end{lemma}
+\begin{proof}
+Starting with $b_i=1/w_i$ for $i\le m$ removes the factor that changes
+most under the $i$th jump. The factors in $Q_i$ are unchanged, and the
+adjoint error becomes
+\begin{equation}\label{error}
+ \sum_{i\ge1}r_i Q_iD_i P_{\min(i-1,m)}
+   =\sum_{k=1}^m\sum_{i>k}r_i Q_i D_i T_k,\qquad T_k=P_k-P_{k-1}.
+\end{equation}
+The tail converges uniformly for fixed $m$ since
+$\sum_{i>m}r_i h_i^2<\infty$. We will cancel the $k$th inner sum by
+changing the rate of the $k$th jump.
+
+\smallskip\noindent\emph{A relative multiplier estimate.}
+The frequencies $l$ of $T_k$ satisfy
+$\big||l|/N_k-1\big|\le1/(B-1)$. For $i>k$ define $d_{ki}$ on this
+band by
+\[
+ \widehat d_{ki}(l)=
+ \frac{\sin^2(\pi l/(2N_i))}{\sin^2(\pi l/(2N_k))}\widehat T_k(l)
+\]
+and set all other coefficients to zero. Thus $D_kd_{ki}=D_iT_k$.
+The necessary estimate is
+\begin{equation}\label{relative}
+ |d_{ki}(t)|\le C B^{-2(i-k)}P_{k-1}(t).
+\end{equation}
+An absolute error estimate would give no control where the product is
+exponentially small.
+
+To prove \eqref{relative}, let $a=N_k/N_i$ and use the multiplier
+$\chi(\xi)\sin^2(\pi a\xi/2)/\sin^2(\pi\xi/2)$ at $\xi=l/N_k$,
+where $\chi$ is smooth, one on $3/4\le|\xi|\le5/4$ and supported in
+$1/2<|\xi|<3/2$. Its derivatives through order five are $O(a^2)$
+by the double zero of the numerator at $a=0$. Integrating by parts on
+the line and periodizing the rescaled inverse transform bounds its kernel by
+\[
+ C a^2 N_k(1+N_k |z|_{\T})^{-5}.
+\]
+Indeed the periodization has precisely the specified Fourier
+coefficients, and the sum over all translates beyond the nearest one
+is $O(a^2 N_k^{-4})$.
+
+Write $d=|z|_{\T}$. For $j<k$ with $N_jd\le1$, the sum of the changes
+of $\log w_j$ is bounded in absolute value by
+$C\sum_{N_jd\le1} N_jd\le C'$. Each other factor has ratio at most
+three and there are at most $1+\log_B(1+N_kd)$ such factors. Hence
+\[
+ P_{k-1}(t-z)\le C(1+N_k d)^2 P_{k-1}(t).
+\]
+Convolve $|T_k|\le P_{k-1}/2$ against the kernel bound. The integral
+of $N_k(1+N_k d)^{-3}$ is uniformly bounded, proving \eqref{relative}.
+
+\smallskip\noindent\emph{Cancellation and positivity.}
+For $k\le m$ set
+\begin{equation}\label{repair}
+ r_k\rho b_k=r_k P_{k-1} Q_k-\sum_{i>k}r_i Q_i d_{ki}.
+\end{equation}
+Beyond $m$, the factors $Q_i$ are one and the frequency band for
+$d_{ki}$ is fixed, so the sum converges with all derivatives by
+$\beta<2$. Since $Q_i/Q_k\le2^{i-k}$, the correction divided by
+$r_k P_{k-1}Q_k$ is bounded in modulus by
+$C\sum_{l\ge1}(2B^{\beta-2})^l$. Choose $B$ so this is at most $1/2$.
+The bound is uniform for $\beta\le1$ after one such choice at $\beta=1$.
+Since $2/3\le1/w_k\le2$, this proves the rate bounds.
+For $i>k$, $Q_i$ is invariant under both translations by $\pm h_k$.
+Thus $D_k(Q_i d_{ki})=Q_iD_iT_k$. Applying $D_k$ to the correction
+in \eqref{repair} cancels exactly the $k$th inner sum of \eqref{error}.
+Self-adjointness of each $D_k$ gives the assertion.
+\end{proof}
+
+\section{A periodic function with small residual}
+On $\T^n$ let $D_{j,a}$ be the second difference at $\pm h_j e_a$.
+Sum the operators of Lemma~\ref{stationary} over the coordinates to
+obtain $L_\sigma$. Their stationary densities are
+$R_\sigma(x)=\prod_{a=1}^n \rho_\sigma(x_a)$ by Fubini. With $q=15/16$,
+\begin{equation}\label{overlap}
+ \int\min(R_+,R_-)\le\int\sqrt{R_+R_-}
+ \le\left(\int_\T\prod_{j=1}^m
+  \big(1-\tfrac18\cos^2(2\pi N_j t)\big)\dd t\right)^n=q^{mn}.
+\end{equation}
+We used $\sqrt{1-u}\le1-u/2$. The last integral is the product of
+the means since the only nonconstant frequencies are $\pm2N_j$.
+
+Mix the two operators pointwise and define a source by
+\[
+ L=\frac{R_+L_++R_-L_-}{R_++R_-},\qquad F=\frac{R_+-R_-}{R_++R_-}.
+\]
+Write $L=\sum_{a,j\ge1}r_j b_{j,a}(x)D_{j,a}$, with $1\le a\le n$.
+The rate bounds persist and $b_{j,a}=1$ for $j>m$. Put $\theta=B^\beta q^n$.
+For every smooth $u$ and either sign,
+\begin{equation}\label{approx}
+ \left|\int R_\sigma Lu\right|\le C\theta^m\|u\|_\infty .
+\end{equation}
+Indeed, subtract $L_\sigma$ by stationarity. The common tail cancels,
+each difference of $u$ is bounded by $4\|u\|_\infty$, and
+$\sum_{j\le m}r_j\le C_\beta B^{m\beta}$. The remaining density factor
+$R_+R_-/(R_++R_-)$ is bounded by the minimum in \eqref{overlap}.
+
+Choose $\theta<1$. For fixed order one first fixes $B$ and takes $n$
+large. For fixed $n$ use the uniform choice of $B$ in the lemma, then
+take $\beta$ small. Constants below may depend on these choices.
+
+\begin{lemma}\label{res}
+For $\eta=\theta^{m/2}$ the equation $(\eta+L)u=\eta F$ admits a smooth
+solution with $\|u\|_\infty\le1$, $\|Lu\|_\infty\le2\eta$ and, for
+large $m$, $\max u-\min u\ge1$.
+\end{lemma}
+\begin{proof}
+Write $L=D+J$ where $D$ is the constant-coefficient tail $j>m$.
+For $c>0$ the operator $c+D$ is invertible on trigonometric polynomials
+by its positive Fourier symbol. Evaluation at a maximum and a minimum
+bounds the inverse by $1/c$ on real polynomials in supremum norm. Extend
+the inverse to continuous functions by density. Take
+$A\ge 2\sum_{a=1}^n\sum_{j=1}^mr_j\|b_{j,a}\|_\infty$ where the sum includes
+all $n$ coordinates. Then $A-J$ is positive and maps $1$ to $A$. Thus
+\[
+ v\longmapsto(\eta+A+D)^{-1}\big(\eta F+(A-J)v\big)
+\]
+preserves the closed unit ball of $C(\T^n,\R)$ and contracts it by
+$A/(\eta+A)$. Its fixed point solves the equation in Fourier coefficients.
+
+For fixed $m$ the inverse gains $\beta$ derivatives in the Sobolev scale.
+Indeed, at frequency $l$ choose a largest coordinate $|l_a|$ and, for
+$|l|$ sufficiently large, the first $j>m$ with $h_j|l_a|\le1/2$.
+Then $h_j|l_a|>1/(2B)$, so
+$4r_j\sin^2(\pi h_j l_a)\ge c_B |l_a|^\beta$. This term alone gives
+the required lower symbol bound. The finite sum $J$ preserves every
+Sobolev space by smoothness of its coefficients. Iteration from $L^2$
+and Sobolev embedding give smoothness. The equation gives the residual
+bound pointwise.
+
+Finally \eqref{approx} bounds $|\int R_\sigma(u-F)|$ by
+$C\theta^m/\eta$, and \eqref{overlap} gives
+$\int R_\sigma(1-\sigma F)\le2q^{mn}$. The two averages of $u$ thus
+tend to opposite endpoints of $[-1,1]$.
+\end{proof}
+
+\section{From a small residual to exact harmonicity}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\ell$ be the largest nonnegative integer with $B^{\ell\beta}\eta\le1$.
+Then $\ell\to\infty$. Periodically extend $u$ and put $V(x)=u(B^\ell x)$.
+On $\R^n$ take
+\[
+ L^0=\sum_{a=1}^n\sum_{i\in\Z}r_i c_{i,a}(x)D_{i,a},\qquad
+ c_{i,a}(x)=
+ \begin{cases} b_{i-\ell,a}(B^\ell x),&i>\ell,\\1,&i\le\ell.\end{cases}
+\]
+For $i\le\ell$, $B^\ell h_i=B^{\ell+1-i}/2$ is an integer. All these
+jumps therefore vanish on $V$. The other terms give
+$L^0V(x)=B^{\ell\beta}(Lu)(B^\ell x)$, of modulus at most two.
+
+The fixed lengths $h_0=B/2$ and $h_{-1}=B^2/2$ allow corrections of
+either sign using only increases in the rates. Choose $U\in C_c^\infty$
+equal to $V$ on $B_2$, to $2$ on $B_1(\pm h_0 e_1)$ and to $-2$ on
+$B_1(\pm h_{-1}e_1)$ with $\|U\|_\infty\le2$. The five closed balls
+are disjoint, so cutoffs with disjoint supports suffice. In $B_1$ the
+change affects only $i\le0$. Consequently $R=L^0U$ there is bounded
+uniformly in $m$ by $2+8n\sum_{i\le0}r_i$. It is smooth there as well:
+$L^0V$ is smooth and the changed terms have constant coefficients
+with summable rates and bounded derivatives of each order for fixed $m$.
+
+Write $P=4-2U$ and $Q=4+2U$ in $B_1$. Both are at least two. At the two
+specified lengths in direction $e_1$ the second differences equal
+$-P$ and $Q$. For a fixed $H>\sup_m\|R\|_{L^\infty(B_1)}$ add
+\[
+ \frac{H+R}{2P}\quad\text{to the weight at }(0,1),\qquad
+ \frac{H-R}{2Q}\quad\text{to the weight at }(-1,1).
+\]
+The net change is $-(H+R)/2+(H-R)/2=-R$. Both increments are bounded
+and nonnegative, and the two original rates are fixed positive numbers.
+The resulting weights satisfy $c r_i\le a_{i,a}(x)\le C r_i$ uniformly.
+Set
+\[
+ K_x=\sum_{a=1}^n\sum_{i\in\Z}a_{i,a}(x)
+       (\delta_{h_i e_a}+\delta_{-h_i e_a}) .
+\]
+In particular, if $K_*$ is the same sum with weights $r_i$, then
+$cK_*\le K_x\le CK_*$ as measures, even after both corrections.
+The two atoms cancel the factor $1/2$ in the integral definition.
+Thus $L_xU=0$ in $B_1$. For viscosity tests, patching a touching
+function from above into the solution only decreases the operator at
+contact, and patching from below only increases it.
+
+Since $r_i=(2h_i)^{-\beta}$, the series of $r_i(1\wedge h_i^2)$
+converges. An annulus of radius ratio two contains at most one jump
+length, giving the upper bound in \eqref{bounds}. For each $r>0$ take
+$r<h_i\le Br$ and choose $\Lambda>B$ also exceeding that upper-bound
+constant. The second-moment integral is at least
+\[
+  2c r_i h_i^2\sum_{a=1}^n |e\cdot e_a|^2
+  =2^{1-\beta}c h_i^{2-\beta}\ge2^{1-\beta}c r^{2-\beta}.
+\]
+The ellipticity constants can now be fixed before varying $m$. For
+example, the upper annular mass is at most $2^{1-\beta}nC r^{-\beta}$,
+so one can take
+\[
+ \lambda=2^{1-\beta}c,\qquad
+ \Lambda=1+\max\{B,2^{1-\beta}nC\}.
+\]
+Neither constant involves derivatives of the weights.
+
+Finally divide a maximum and a minimum point in the unit period cube
+by $B^\ell$. The resulting points tend to zero and retain the
+oscillation of Lemma~\ref{res}. In particular their distance is at most
+$\sqrt n B^{-\ell}$. For every $0<\gamma<1$ the interior
+$C^\gamma$ seminorm is therefore at least $n^{-\gamma/2}B^{\ell\gamma}$
+for all sufficiently large $m$.
+\end{proof}
+
+\begin{thebibliography}{FR24}
+\bibitem[BC26]{BC} L. Behn, R. Colombo, X. Fern\'andez-Real, F. Grube, H. Prasad and X. Ros-Oton, The coercivity conjecture for nonlocal energies, 2026. \arx{2611.16682}.
+\bibitem[Bi26]{Bis} A. Biswas, Coercivity and regularity for nonlocal divergence-form operators with measurable kernels, 2026. \arx{2610.06408}.
+\bibitem[FR24]{FR} X. Fern\'andez-Real and X. Ros-Oton, \emph{Integro-Differential Elliptic Equations}, Progress in Mathematics 350, Birkh\"auser, 2024. \doi{10.1007/978-3-031-54242-8}. \arx{2411.12455}.
+\bibitem[SS16]{SS} R. W. Schwab and L. Silvestre, Regularity for parabolic integro-differential equations with very irregular kernels, \emph{Anal. PDE} \textbf{9} (2016), 727--772. \doi{10.2140/apde.2016.9.727}.
+\end{thebibliography}
+\end{document}

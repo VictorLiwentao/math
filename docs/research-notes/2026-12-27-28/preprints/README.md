@@ -7,3 +7,4 @@ These revisions expand the arguments in the linked drafts. Each source is a self
 | Paper | Pages | Materials |
 | --- | ---: | --- |
 | [Marstrand’s density theorem for arbitrary norms in every dimension](marstrand-density/paper.pdf) | 5 | [TeX](marstrand-density/paper.tex) · [Scope and formalization](marstrand-density/) · [Draft](../drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) |
+| [No uniform modulus of continuity under directional nonlocal ellipticity](directional-ellipticity/paper.pdf) | 5 | [TeX](directional-ellipticity/paper.tex) · [Scope and formalization](directional-ellipticity/) · [Draft](../drafts/14-directional-nonlocal-ellipticity.md) |
