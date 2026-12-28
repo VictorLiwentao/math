@@ -1,0 +1,309 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Comparison and uniqueness for singular p-Laplacian evolution up to the first eigenvalue},pdfsubject={Nonlinear parabolic equations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Comparison for singular parabolic equations]{Comparison and uniqueness for singular $p$-Laplacian\\evolution up to the first eigenvalue}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\V}{W^{1,p}_0(\Omega)\cap L^2(\Omega)}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\begin{abstract}
+For $1<p<2$ we prove weak comparison for the Dirichlet parabolic
+$p$-Laplacian with a positive homogeneous reaction up to and including
+the first eigenvalue. The sources and initial data are nonnegative and
+ordered. A one-sided entropy cancels the reaction at positive states.
+Its diffusion term splits into two convexity remainders, and a
+two-variable regularization preserves this sign. A separate argument
+on the closed set of extinction times gives comparison for arbitrary
+energy solutions, without a strict positivity assumption.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $\Omega\subset\R^n$ be a bounded connected Lipschitz domain,
+$T>0$, $Q=\Omega\times(0,T)$ and $1<p<2$. Put $A(\xi)=|\xi|^{p-2}\xi$
+with $A(0)=0$, $\Delta_p z=\operatorname{div} A(\nabla z)$, and
+\[
+ \lambda_{1,p}=\inf_{0\ne h\in W^{1,p}_0(\Omega)}
+       \frac{\int_\Omega|\nabla h|^p}{\int_\Omega|h|^p}.
+\]
+We consider the pair with homogeneous Dirichlet conditions
+\begin{equation}\label{eq}
+ \begin{aligned}
+ u_t-\Delta_p u&=\lambda |u|^{p-2}u+f,&\qquad u(0)&=u_0,\\
+ v_t-\Delta_p v&=\lambda |v|^{p-2}v+g,& v(0)&=v_0.
+ \end{aligned}
+\end{equation}
+An energy solution belongs to
+$C([0,T];L^2(\Omega))\cap L^p(0,T;W^{1,p}_0(\Omega))$,
+satisfies its equation in distributions and takes the indicated
+initial value in $L^2$.
+
+Bobkov and Tak\'a\v c \cite[Remark 2.3]{BT} ask whether nonnegative
+ordered data imply weak comparison for $0<\lambda\le\lambda_{1,p}$.
+Their counterexamples in Section 4 explain the restrictions: comparison
+can fail for sign-changing sources, and above the first eigenvalue it
+can fail even with zero source and initial value. A related comparison
+problem for the heat equation with a weighted concave source is studied
+in \cite{LM}. Here the source exponent is tied to the homogeneity of
+the diffusion.
+
+\begin{theorem}\label{main}
+Let $0\le\lambda\le\lambda_{1,p}$, $0\le f\le g$ in $L^\infty(Q)$
+and $u_0,v_0\in\V$ be nonnegative. Every pair of energy solutions
+of \eqref{eq} is nonnegative. With $a=2-p$, the function
+\begin{equation}\label{entropy}
+ \D(t)=\frac12\int_\Omega\big(u(t)^a-v(t)^a\big)_+^{2/a}
+\end{equation}
+is nonincreasing on $[0,T]$. In particular, if $u_0\le v_0$, then
+$u(t)\le v(t)$ almost everywhere in $\Omega$ at every $t$.
+Solutions with identical data are unique.
+\end{theorem}
+
+For a positive solution of the scalar ODE $z'=\lambda z^{p-1}$ the
+quantity $z^a$ grows at the constant rate $a\lambda$. This suggests
+the difference in \eqref{entropy}. The outer exponent restores
+quadratic growth. Two obstacles remain. The nonlinear diffusion
+requires more than convexity of the integrand. Also the derivative
+with respect to the lower state becomes singular at zero. We first
+identify the zero set on almost every time slice, then regularize both
+states together. A final argument on complementary time intervals
+removes the error left by regularization.
+
+\section{Energy tests and zero slices}
+Give $V=\V$ the sum norm and put $p'=p/(p-1)$. The flux belongs to
+$L^{p'}(Q;\R^n)$ and the reaction to $L^{p'}(Q)$, so both time
+derivatives lie in $L^{p'}(0,T;V^*)$. The distributional identity
+extends to $L^p(0,T;V)$ tests by density. For the spatial density
+statement one may first truncate in $V$, approximate in $W^{1,p}_0$
+by compactly supported functions truncated at the same level, and
+mollify. The uniform bound yields convergence in $L^2$.
+
+\subsection{The chain rule}
+For $H\in C^1(\R^2)$ with globally Lipschitz gradient vanishing at zero,
+the time increment of $\int_\Omega H(u,v)$ is the time integral of
+$\langle u_t,H_1(u,v)\rangle+\langle v_t,H_2(u,v)\rangle$.
+Indeed, convolve the pair in time on compact interior intervals.
+For the smoothed pair the identity follows by differentiation in
+$L^2$. The derivatives converge strongly in $L^{p'}(V^*)$, while
+the composed gradients are bounded in $L^p(V)$ by the Lipschitz and
+trace conditions. Their weak limits are identified by strong $L^2$
+convergence. This gives the identity on interior intervals. Continuity
+in $L^2$ and integrability of the pairings give the endpoints.
+The scalar version works also with a compactly supported Lipschitz
+spatial multiplier, in which case the derivative need not vanish at zero.
+
+Testing either equation for $z$ by $-z_-$ now gives
+\[
+ \tfrac12\frac{\dd}{\dd t}\|z_-\|_2^2
+ \le-\|\nabla z_-\|_p^p+\lambda\|z_-\|_p^p\le0 .
+\]
+This proves nonnegativity at every time.
+
+\begin{lemma}\label{zeros}
+For almost every $t$, either $v(t)=0$ almost everywhere or
+$v(t)>0$ almost everywhere in $\Omega$.
+\end{lemma}
+\begin{proof}
+Take $\psi\in C_c^\infty(\Omega)$ nonnegative and test by
+$\psi^p(v+\eps)^{1-p}$. For fixed $\eps>0$ the time primitive
+$B_\eps(z)=((z+\eps)^a-\eps^a)/a$ on $z\ge0$ has a derivative
+admitting a Lipschitz extension. Since the right side of the equation
+is nonnegative, writing $L=\log(v+\eps)$ gives
+\[
+ (p-1)\int_Q\psi^p|\nabla L|^p
+ \le \int_\Omega\psi^p B_\eps(v(T))
+    +p\int_Q\psi^{p-1}|\nabla L|^{p-1}|\nabla\psi| .
+\]
+Use $B_\eps(z)\le z^a/a$ and Young's inequality to bound the left
+side uniformly in $\eps$. For $\eps=1/j$ the integrands increase
+since $|\nabla L|=|\nabla v|/(v+\eps)$. Monotone convergence and
+a countable family of cutoffs therefore give, for almost every time,
+a uniform gradient bound in $L^p$ on each ball of a countable basis
+of relatively compact balls.
+
+If the zero set and some set $\{v\ge c\}$ with $c>0$ both have positive
+measure in such a ball, the averages of $L$ on them differ by at least
+$\log((c+\eps)/\eps)$. Subtracting the ball average and applying
+H\"older and Poincar\'e bounds this difference independently of $\eps$.
+The contradiction gives the dichotomy on each ball. Overlapping balls
+must have the same alternative, so connectedness proves the claim.
+\end{proof}
+
+Let $K=\{t:\|v(t)\|_2=0\}$, a closed set. For almost every $t\in K$,
+\begin{equation}\label{dead}
+ v_t(t)=0\text{ in }V^*,\qquad \nabla v(t)=0,\qquad g(t)=f(t)=0.
+\end{equation}
+Indeed each scalar pairing of $v$ with a member of a countable dense
+subset of $V$ is absolutely continuous and has derivative zero almost
+everywhere on $K$. The spatial assertion holds on each zero slice
+belonging to $V$. The second equation and $0\le f\le g$ give the rest.
+
+\section{The diffusion sign}
+For $r,s\ge0$ set $H(r,s)=\tfrac12(r^a-s^a)_+^{2/a}$. It is convex.
+In fact $\sqrt{2H}=r\varphi(s/r)$ for $r>0$, where
+$\varphi(t)=(1-t^a)_+^{1/a}$ is convex on $[0,\infty)$: its derivative
+$-t^{a-1}(1-t^a)^{1/a-1}$ on $(0,1)$ increases to zero. The perspective
+is convex by Jensen's inequality with weights proportional to the first
+coordinates. Extend continuously to $r=0$ and square the nonnegative
+function.
+
+For a symmetric $2\times2$ matrix $M$ and $X,Y\in\R^n$ define
+\[
+ \B_M(X,Y)=A(X)\cdot(M_{11}X+M_{12}Y)
+          +A(Y)\cdot(M_{21}X+M_{22}Y).
+\]
+This is the diffusion term obtained by testing the equations with the
+components of the gradient of an entropy having Hessian $M$.
+
+\begin{lemma}\label{sign}
+If $r>s>0$ and $M=D^2H(r,s)$, then $\B_M(X,Y)\ge0$ for all $X,Y$.
+\end{lemma}
+\begin{proof}
+Put $S=r^a-s^a$, $\xi=X/r$ and $\eta=Y/s$. We have
+\begin{equation}\label{grad}
+ \nabla H=S^{p/a}(r^{1-p},-s^{1-p}).
+\end{equation}
+Differentiating in direction $(X,Y)$ componentwise and using
+$A(r\xi)=r^{p-1}A(\xi)$ gives
+\[
+\begin{aligned}
+ S^{1-p/a}\B_M(X,Y)
+ &=p(A(\xi)-A(\eta))\cdot(r^a\xi-s^a\eta)
+       -(p-1)S(|\xi|^p-|\eta|^p)\\
+ &=r^a R(\xi,\eta)+s^a R(\eta,\xi),\\
+ R(\xi,\eta)&=|\xi|^p+(p-1)|\eta|^p-p A(\eta)\cdot\xi .
+\end{aligned}
+\]
+Both remainders are nonnegative by the supporting-plane inequality
+for the convex function $|\cdot|^p$.
+\end{proof}
+
+\section{Regularizing the two states together}
+The second component in \eqref{grad} can diverge at $s=0$. For $\delta>0$
+define on the whole plane
+\[
+ H_\delta(P)=\min_{Z=(r,s)\in[0,\infty)^2}
+ \left(H(Z)+\frac{|P-Z|^2}{2\delta}\right),\qquad P=(x,y).
+\]
+The objective is coercive and strictly convex. At its unique minimizer
+$Z$, $(P-Z)/\delta$ is a subgradient of $H$ extended by infinity
+off the quadrant. Monotonicity for a second pair $P',Z'$ gives
+$(P-P')\cdot(Z-Z')\ge |Z-Z'|^2$. Thus both $Z$ and $P-Z$ depend
+nonexpansively on $P$. Evaluating the two minima at each other's
+minimizers bounds each increment by its first-order expression with
+a quadratic error, giving
+\[
+ \nabla H_\delta(P)=(P-Z)/\delta .
+\]
+In particular the gradient is globally Lipschitz and vanishes at zero.
+
+If $0\le x\le y$, then $Z=P$. If $x>y\ge0$, we claim
+\begin{equation}\label{order}
+ 0\le y<s<r<x,\qquad P=Z+\delta\nabla H(Z).
+\end{equation}
+Indeed $r=0$ forces $s=y$ on that face. Increasing $r$ slightly
+decreases the objective because $H(r,y)\le r^2/2$. Once $r>0$, the
+right derivative in $s$ at zero is $-\infty$. A positive minimizer
+with $r\le s$ has $\nabla H=0$, forcing $P=Z$, a contradiction.
+The gradient formula \eqref{grad} yields the remaining inequalities.
+
+At an active pair $x>y\ge0$ put $M=D^2H(Z)$. Since $M$ is positive
+semidefinite, the implicit function theorem and the two-dimensional
+inverse formula give
+\begin{equation}\label{hessian}
+ D^2H_\delta(P)=M(I+\delta M)^{-1}
+              =\frac{M+\delta(\det M)I}{\det(I+\delta M)} .
+\end{equation}
+The numerator is a nonnegative combination of two matrices with
+nonnegative diffusion form, by Lemma~\ref{sign} and
+$\B_I(X,Y)=|X|^p+|Y|^p$. This is why regularization preserves the sign.
+For the composed gradient at $(u,v)$, the Sobolev chain rule applies on
+the active set by \eqref{order}. Off it both components vanish and their
+spatial gradients vanish almost everywhere by locality.
+
+\section{Passing through extinction}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $(b,c)=\nabla H_\delta(x,y)$. On the active set, $c<0$,
+$b+c\le0$ and $0<b=S^{p/a}r^{1-p}\le r\le x$ by \eqref{grad}.
+Consequently $bf+cg\le0$. Test the equations with $b(u,v),c(u,v)$
+and sum. The chain rule and \eqref{hessian} yield
+\begin{equation}\label{ineq}
+ \left[\int_\Omega H_\delta(u,v)\right]_{t_1}^{t_2}
+ \le\lambda\int_{t_1}^{t_2}\!\int_\Omega(bu^{p-1}+cv^{p-1})
+\end{equation}
+for $0\le t_1\le t_2\le T$. At an active pair the reaction integrand is
+\[
+ S^{p/a}\left((x/r)^{p-1}-(y/s)^{p-1}\right).
+\]
+It is nonnegative by \eqref{order} and at most $x^p$ by the bounds
+on $b,c$. As $\delta\downarrow0$, $Z\to P$ because
+$|Z-P|^2\le2\delta H(P)$. The integrand tends to zero if $y>0$
+and to $x^p$ if $y=0$. On the inactive set it is zero.
+Also $H_\delta(P)\to H(P)$ by continuity and
+$H(Z)\le H_\delta(P)\le H(P)\le x^2/2$. Dominated convergence
+and Lemma~\ref{zeros} turn \eqref{ineq} into
+\begin{equation}\label{error}
+ \D(t_2)-\D(t_1)\le
+    \lambda\int_{[t_1,t_2]\cap K}\|u(t)\|_p^p\dd t .
+\end{equation}
+
+The right side need not vanish. On $K$ use instead
+$\D(t)=J(t):=\|u(t)\|_2^2/2$. This function $J$ is absolutely
+continuous and by \eqref{dead} has
+\[
+ J'(t)=-\|\nabla u(t)\|_p^p+\lambda\|u(t)\|_p^p\le0
+                      \quad\text{for almost every }t\in K .
+\]
+For $a_0<b_0$ in $K$, decompose $(a_0,b_0)\setminus K$ into disjoint
+open intervals $(l_i,r_i)$. Their endpoints belong to $K$, so
+\eqref{error} gives $J(r_i)-J(l_i)=\D(r_i)-\D(l_i)\le0$.
+Absolute integrability of $J'$ justifies the sum in
+\[
+ \D(b_0)-\D(a_0)=
+ \int_{[a_0,b_0]\cap K}J'(t)\dd t+
+       \sum_i\big(J(r_i)-J(l_i)\big)\le0 .
+\]
+For arbitrary endpoints use \eqref{error} up to the first and after
+the last time in $K$, or on the entire interval if it misses $K$.
+Thus $\D$ is nonincreasing. Ordered initial data give $\D(0)=0$,
+and comparison in both directions gives uniqueness.
+\end{proof}
+
+\begin{thebibliography}{BT19}
+\bibitem[BT19]{BT} V. Bobkov and P. Tak\'a\v c, On maximum and comparison principles for parabolic problems with the $p$-Laplacian, \emph{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat.} \textbf{113} (2019), 1141--1158. \doi{10.1007/s13398-018-0536-6}. \arx{1803.09562}.
+\bibitem[LM26]{LM} M. Loayza and M. Majdoub, Uniqueness and comparison for a singular parabolic equation with a concave nonlinearity, 2026. \arx{2611.31119}.
+\end{thebibliography}
+\end{document}
