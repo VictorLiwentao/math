@@ -6,6 +6,7 @@ These revisions expand the arguments in the linked drafts. Each source is a self
 
 | Paper | Pages | Materials |
 | --- | ---: | --- |
+| [A linear lower bound for the rescaled squared product overlap of multiqubit states](product-overlap/paper.pdf) | 3 | [TeX](product-overlap/paper.tex) · [Scope and formalization](product-overlap/) · [Draft](../drafts/48-product-overlaps-of-qubit-states.md) |
 | [Marstrand’s density theorem for arbitrary norms in every dimension](marstrand-density/paper.pdf) | 5 | [TeX](marstrand-density/paper.tex) · [Scope and formalization](marstrand-density/) · [Draft](../drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) |
 | [No uniform modulus of continuity under directional nonlocal ellipticity](directional-ellipticity/paper.pdf) | 5 | [TeX](directional-ellipticity/paper.tex) · [Scope and formalization](directional-ellipticity/) · [Draft](../drafts/14-directional-nonlocal-ellipticity.md) |
 | [Global regularity and relaxation for positive periodic scalar stretching](scalar-stretching/paper.pdf) | 3 | [TeX](scalar-stretching/paper.tex) · [Scope and formalization](scalar-stretching/) · [Draft](../drafts/17-positive-periodic-stretching.md) |
