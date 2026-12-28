@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Linear embeddings of Lipschitz-free spaces determine Euclidean dimension},pdfsubject={Banach spaces and harmonic analysis}}
 \newtheorem{theorem}{Theorem}[section]
@@ -24,54 +24,61 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Linear embeddings of Euclidean Lipschitz-free spaces]{Linear embeddings of Lipschitz-free spaces\\determine Euclidean dimension}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries Linear embeddings of Lipschitz-free spaces\\determine Euclidean dimension}
 \author{Wentao Li}
-\date{First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
 
 \newcommand{\F}{\mathcal F}
 \newcommand{\Om}{\Omega}
 \newcommand{\Sph}{\mathbb S}
 \newcommand{\U}{\mathcal U}
 \begin{document}
-\begin{abstract}
-For finite-dimensional real normed spaces $E$ and $F$, the Lipschitz-free
-space of $E$ embeds linearly and isomorphically into that of $F$ if and
-only if $\dim E\le\dim F$. In the opposite dimension order every bounded
-operator collapses a concrete sequence of oscillating measures on a cube,
-for almost every direction of oscillation. We represent the action of
-the adjoint on gradients by a matrix of measures on a product. Commutation
-of mixed derivatives controls the components transverse to the oscillation.
-Localization in both variables allows the rank of the matrix to control
-the last component as well.
-\end{abstract}
 \maketitle
+\begin{abstract}
+We show that the Lipschitz-free space of $\R^n$ embeds isomorphically
+into the Lipschitz-free space of $\R^m$ precisely when $n\le m$.
+For $n>m$, every bounded operator from the free space of the unit
+$n$-cube to that of $\R^m$ sends a sequence of oscillating measures
+to zero in norm, for almost every direction of oscillation.
+The proof localizes a differential constraint on the adjoint to the
+product of the two underlying spaces.
+\end{abstract}
 
 \section{Introduction}
 
-Does the Banach space $\mathcal F(\R^2)$ determine the dimension of the
-plane? More generally, can $\F(\R^m)$ and $\F(\R^n)$ be isomorphic
-for different $m,n\ge2$? These questions appear in Aliaga's surveys
-\cite[\S3.2]{Aliaga} and \cite[\S1, after Theorem 1.5]{Iso}. We prove
-that even an isomorphic embedding forces the dimensions to be ordered.
+A basepoint-preserving Lipschitz map induces a linear operator on free
+spaces that sends point evaluations to point evaluations. An arbitrary
+bounded operator has much more freedom. For instance, the operator
+$z\mapsto z(f)v$ sends $\delta_x$ to any prescribed vector $v$
+when $f$ is a pointed Lipschitz function with $f(x)=1$. This leaves open a basic
+question about the information retained by linearization. Does the
+isomorphism class of the free space distinguish the plane from
+three-dimensional Euclidean space? Aliaga poses this question, and its
+analogue for all pairs of dimensions at least two, in
+\cite[\S3.2]{Aliaga} and \cite[\S1, after Theorem 1.5]{Iso}.
 
-For a pointed metric space $M$, write $\Lip_0(M)$ for the real Lipschitz
-functions vanishing at the basepoint, with the Lipschitz norm. Its dual
-contains the evaluations $\delta_x\colon f\mapsto f(x)$. The closed
-linear span of these evaluations is the Lipschitz-free space $\F(M)$.
-One has $\norm{\delta_x-\delta_y}=d(x,y)$ and $\F(M)^*=\Lip_0(M)$
-isometrically, by evaluating a functional at the $\delta_x$.
-We use the origin as basepoint whenever possible. An embedding of Banach
-spaces means a bounded linear map which is bounded below.
+For a pointed metric space $(M,d,o)$, let $\Lip_0(M)$ be the real
+Lipschitz functions vanishing at $o$, with the Lipschitz norm. Write
+$\delta_x(f)=f(x)$. The Lipschitz-free space is
+\[
+ \F(M)=\overline{\operatorname{span}}\{\delta_x:x\in M\}
+             \subset\Lip_0(M)^* .
+\]
+One has $\norm{\delta_x-\delta_y}=d(x,y)$ by testing on
+$z\mapsto d(z,y)-d(o,y)$. Consequently restriction to the evaluations
+identifies $\F(M)^*$ isometrically with $\Lip_0(M)$. We take the origin
+as basepoint in Euclidean spaces and cubes. All Banach spaces and
+operators are real, and an embedding is a bounded linear operator
+which is bounded below.
+
+\subsection{The dimension theorem}
 
 \begin{theorem}\label{thm:dim}
 For finite-dimensional real normed spaces $E,F$, the following are equivalent.
@@ -84,15 +91,25 @@ Consequently $\F(E)$ and $\F(F)$ are isomorphic exactly when
 $\dim E=\dim F$.
 \end{theorem}
 
-The case of a one-dimensional target follows from the identification
-of $\F(\R)$ with $L_1(\R)$ and the lower bounds of Naor and Schechtman
-for planar transportation cost \cite{Godard,NS}. See also Gartland and
-Ostrovskii \cite{GO} for quantitative results on finite metrics.
-For surjective linear isometries, Sun and Sun \cite{SS} recover the
-linear isometry class of the underlying Banach space. The obstruction
-below applies to a single operator without a projection onto its range.
+For a one-dimensional target, $\F(\R)$ identifies with $L_1(\R)$
+\cite{Godard}. The lower bounds of Naor and Schechtman \cite{NS}
+for planar transportation cost already exclude embeddings into this
+space. Indeed the free spaces of finer and finer planar grids embed
+isometrically in $\F(\R^2)$, whereas their distortion in $L_1$ is
+unbounded. See also \cite{GO}. This argument distinguishes dimension
+one from all higher dimensions. It does not order the latter among
+themselves.
 
-\subsection{An explicit sequence}
+Two related results help delineate the question. Kaufmann's theorem
+\cite{Kaufmann,Iso} identifies $\F(\R^n)$, up to isomorphism, with
+the free space over the closed unit ball. Thus boundedness of the
+underlying set can disappear on linearization. In a different direction,
+Sun and Sun \cite{SS} recover the linear isometry class of a Banach
+space from the linear isometry class of its free space. In
+Theorem~\ref{thm:dim} the operator can distort norms by any finite
+factor and need not have complemented range.
+
+\subsection{Oscillating measures on a cube}
 Fix $n>m\ge1$ and put $Q=[0,1]^n$, $\Om=(0,1)^n$, $Y=\R^m$, all with
 Euclidean metrics. For $\theta\in\Sph^{n-1}$, $k\in\N$ positive and
 $0\le\varphi\in C_c^\infty(\Om)$ put
@@ -116,14 +133,21 @@ $\theta\in\Sph^{n-1}$, and for every $\varphi$ as above,
 \end{equation}
 \end{theorem}
 
-The second limit holds for every direction. Indeed,
-\[
+The second limit holds for every direction. In fact,
+\begin{equation}\label{eq:norm}
  \norm{v_{k,\theta}}=\int_\Om\varphi(x)|\cos(k\theta\cdot x)|\dd x .
+\end{equation}
+The upper bound follows from the Lipschitz norm. For the reverse bound
+take the $1$-Lipschitz function
+\[
+ f_k(x)=\int_0^{\theta\cdot x}\operatorname{sgn}(\cos(kt))\dd t .
 \]
-The upper bound follows from the Lipschitz norm, and equality follows by
-testing on $x\mapsto\int_0^{\theta\cdot x}\operatorname{sgn}(\cos(kt))\dd t$.
-Since $|\cos t|-2/\pi$ has a bounded periodic primitive, integration by
-parts in direction $\theta$ gives the limit with error $O_\varphi(k^{-1})$.
+Its derivative in the $\theta$ direction agrees almost everywhere with
+the sign of the oscillatory factor. Finally $|\cos t|-2/\pi$ has a
+bounded periodic primitive $H$. The difference between the right side
+of \eqref{eq:norm} and its asserted limit is
+$-k^{-1}\int_\Om H(k\theta\cdot x)\,\partial_\theta\varphi(x)\dd x$,
+which tends to zero uniformly in $\theta$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:dim} from Theorem~\ref{thm:osc}]
 A pointed Lipschitz map $h$ induces a bounded operator
@@ -137,19 +161,39 @@ an embedding to this copy contradicts \eqref{eq:limits} with
 $\varphi\ne0$. If $F=\{0\}$ the assertion is immediate.
 \end{proof}
 
-\subsection{The argument}
-Weak convergence only tests one Lipschitz function at a time. To prove
-norm convergence, the function on $Y$ must be allowed to change with
-$k$. We represent the gradient of its image under $T^*$ by a matrix
-$A(x,y)$ with $m$ columns. Commuting derivatives forces cancellation
-against every direction perpendicular to $\theta$. A rank argument
-could finish the proof if this cancellation could be localized at each
-pair $(x,y)$. Averaging first in $y$ would lose the rank constraint,
-since the column space can vary with $y$. Section~\ref{sec:trans} shows
-how to insert a test function of $y$ before averaging. The resulting
-error involves a compact family of coefficients on a fixed compact set.
+\subsection{Why cancellation must be localized twice}
 
-\section{A matrix of measures}
+For every fixed Lipschitz test function the oscillation in \eqref{eq:v}
+already forces convergence to zero. The test $f_k$ attaining
+\eqref{eq:norm} illustrates why that observation says little about the
+norm. We need cancellation for an entire family of functions $T^*u$,
+where $u$ is allowed to depend on $k$.
+
+The argument has a simple model. Suppose $T$ is induced by a smooth
+map $h\colon Q\to Y$. Then
+\[
+ \nabla (u\circ h)(x)=Dh(x)^{\mathsf T}\nabla u(h(x)).
+\]
+At each $x$ the gradients lie in a space of dimension at most $m$.
+On the other hand, commutation of mixed derivatives forces the
+oscillatory averages of gradients to vanish in all directions
+perpendicular to $\theta$. For a typical $\theta$, the only vector in
+the column space of $Dh(x)^{\mathsf T}$ parallel to $\theta$ is zero
+at almost every $x$.
+
+For an arbitrary $T$ the matrix in this description becomes a field
+$A(x,y)$ integrated against a measure on $\Om\times Y$
+(Section~\ref{sec:rep}). Even for $m=1$, the lines spanned by the
+columns at different values of $y$ could together span all of $\R^n$.
+An identity after integration in $y$ would therefore be insufficient.
+Section~\ref{sec:trans} applies the mixed derivative identity to
+$T^*(\psi u)$ for a cutoff $\psi$ on $Y$. The error contains $u$
+itself in place of its gradient, which yields compactness on the
+support of the cutoff. Section~\ref{sec:rank} then uses a finite
+partition to finish the rank argument without a uniform bound on
+the angle to the column space.
+
+\section{A matrix of measures}\label{sec:rep}
 
 Write $P u=T^*(u-u(0))$ for a Lipschitz function $u$ on $Y$. We use
 the following representation only for smooth inputs. In particular we
@@ -267,7 +311,7 @@ costs at most $|r|\norm{A}_\infty\norm{h-h'}_{L_1(\rho)}$ uniformly
 in $u,k$. This proves the lemma.
 \end{proof}
 
-\section{Recovering the last component}
+\section{Recovering the last component}\label{sec:rank}
 
 \begin{proof}[Proof of Theorem~\ref{thm:osc}]
 At each $(x,y)$ the range of $A(x,y)$ has dimension at most $m<n$,
@@ -313,7 +357,7 @@ first limit in \eqref{eq:limits}. The exceptional directions were
 discarded in \eqref{eq:rank}, independently of $\varphi$.
 \end{proof}
 
-\section{Consequences and scope}
+\section{Direct sums and weak-star continuous quotients}
 
 \begin{cor}
 Suppose $n\ge2$, $S$ is a Banach space with the Schur property, and
@@ -360,6 +404,10 @@ abstract isomorphism question for the Lipschitz spaces themselves
 and the corresponding question for free spaces over integer lattices
 in \cite{Iso} remain outside this argument.
 
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
+
 \begin{thebibliography}{Ali26b}
 \bibitem[Ali26a]{Aliaga}
 R.~J. Aliaga, \emph{Lipschitz-free spaces and purely $1$-unrectifiable
@@ -379,6 +427,11 @@ Proc. Amer. Math. Soc. \textbf{138} (2010), 4311--4320.
 G. Godefroy and N.~J. Kalton, \emph{Lipschitz-free Banach spaces},
 Studia Math. \textbf{159} (2003), 121--141.
 \doi{10.4064/sm159-1-6}.
+\bibitem[Kau15]{Kaufmann}
+P.~L. Kaufmann, \emph{Products of Lipschitz-free spaces and applications},
+Studia Math. \textbf{226} (2015), 213--227.
+\doi{10.4064/sm226-3-2}.
+
 \bibitem[NS07]{NS}
 A. Naor and G. Schechtman, \emph{Planar earthmover is not in $L_1$},
 SIAM J. Comput. \textbf{37} (2007), 804--826.

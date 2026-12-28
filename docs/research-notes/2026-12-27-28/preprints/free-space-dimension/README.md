@@ -1,6 +1,6 @@
 # Linear embeddings of Lipschitz-free spaces determine Euclidean dimension
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Original draft](../../drafts/34-linear-embeddings-detect-dimension.md) · [Preprint index](../)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/6715432ea385b6f400c3dc1a6ac210830a69548e/docs/research-notes/2026-12-27-28/preprints/free-space-dimension/paper.pdf) · [Original draft](../../drafts/34-linear-embeddings-detect-dimension.md) · [Preprint index](../)
 
 [Aliaga’s first survey, §3.2](https://arxiv.org/abs/2606.02918) and [second survey, §1](https://arxiv.org/abs/2612.39652) ask whether different Euclidean dimensions give isomorphic free spaces. Theorem 1.1 addresses arbitrary bounded linear embeddings and includes the [earlier complemented case](../../drafts/35-dimension-as-an-isomorphic-invariant.md). Abstract isomorphisms of the dual Lipschitz spaces and the integer-lattice questions are separate.
 
