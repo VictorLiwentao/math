@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Comparison and uniqueness for singular p-Laplacian evolution up to the first eigenvalue},pdfsubject={Nonlinear parabolic equations}}
 \newtheorem{theorem}{Theorem}[section]
@@ -21,25 +21,21 @@
 \newcommand{\dd}{\mathop{}\!d}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Comparison for singular parabolic equations]{Comparison and uniqueness for singular $p$-Laplacian\\evolution up to the first eigenvalue}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries Comparison and uniqueness for singular $p$-Laplacian\\evolution up to the first eigenvalue}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \newcommand{\V}{W^{1,p}_0(\Omega)\cap L^2(\Omega)}
 \newcommand{\B}{\mathcal B}
 \newcommand{\D}{\mathcal D}
 \begin{document}
+\maketitle
 \begin{abstract}
 For $1<p<2$ we prove weak comparison for the Dirichlet parabolic
 $p$-Laplacian with a positive homogeneous reaction up to and including
@@ -50,8 +46,23 @@ two-variable regularization preserves this sign. A separate argument
 on the closed set of extinction times gives comparison for arbitrary
 energy solutions, without a strict positivity assumption.
 \end{abstract}
-\maketitle
+
 \section{Introduction}
+The weak maximum principle compares a solution with zero. The weak
+comparison principle orders two solutions, and for singular diffusion
+the passage from one principle to the other is delicate. Consider a
+reaction of the form $\lambda u^{p-1}$ with $1<p<2$ and $\lambda>0$.
+Even in the absence of diffusion, the initial condition $z(0)=0$
+admits every delayed solution
+\[
+ z(t)=\big((2-p)\lambda(t-\tau)_+\big)^{1/(2-p)},\qquad \tau\ge0 .
+\]
+On a bounded domain the Dirichlet boundary condition changes the
+picture. We show that diffusion enforces order for nonnegative data
+all the way to the first eigenvalue.
+
+\subsection{The comparison problem}
+
 Let $\Omega\subset\R^n$ be a bounded connected Lipschitz domain,
 $T>0$, $Q=\Omega\times(0,T)$ and $1<p<2$. Put $A(\xi)=|\xi|^{p-2}\xi$
 with $A(0)=0$, $\Delta_p z=\operatorname{div} A(\nabla z)$, and
@@ -71,14 +82,24 @@ $C([0,T];L^2(\Omega))\cap L^p(0,T;W^{1,p}_0(\Omega))$,
 satisfies its equation in distributions and takes the indicated
 initial value in $L^2$.
 
-Bobkov and Tak\'a\v c \cite[Remark 2.3]{BT} ask whether nonnegative
-ordered data imply weak comparison for $0<\lambda\le\lambda_{1,p}$.
-Their counterexamples in Section 4 explain the restrictions: comparison
-can fail for sign-changing sources, and above the first eigenvalue it
-can fail even with zero source and initial value. A related comparison
-problem for the heat equation with a weighted concave source is studied
-in \cite{LM}. Here the source exponent is tied to the homogeneity of
-the diffusion.
+Bobkov and Tak\'a\v c \cite[Remark 2.3]{BT} record the maximum
+principle in this range and ask whether comparison holds for
+nonnegative data. The familiar test by $(u-v)_+$ encounters a
+specific obstruction. The reaction contributes
+$\lambda(u^{p-1}-v^{p-1})(u-v)$ on $\{u>v\}$. Already at $v=0$ its
+ratio to $(u-v)^2$ is $\lambda u^{p-2}$, which is unbounded at the
+origin. Thus a direct Gronwall estimate loses control precisely where
+solutions can vanish.
+
+The restrictions on the data and on $\lambda$ have independent roles.
+The examples in \cite[Section 4]{BT} exhibit failure of comparison
+for sign-changing sources, and for $\lambda>\lambda_{1,p}$ even with
+zero source and zero initial data. In a related whole-space problem
+with linear diffusion and a weighted concave reaction, Loayza and
+Majdoub \cite{LM} obtain comparison under a lower bound by a positive
+profile. Here we allow either solution to vanish on entire time slices.
+
+\subsection{Main result}
 
 \begin{theorem}\label{main}
 Let $0\le\lambda\le\lambda_{1,p}$, $0\le f\le g$ in $L^\infty(Q)$
@@ -92,15 +113,29 @@ $u(t)\le v(t)$ almost everywhere in $\Omega$ at every $t$.
 Solutions with identical data are unique.
 \end{theorem}
 
-For a positive solution of the scalar ODE $z'=\lambda z^{p-1}$ the
-quantity $z^a$ grows at the constant rate $a\lambda$. This suggests
-the difference in \eqref{entropy}. The outer exponent restores
-quadratic growth. Two obstacles remain. The nonlinear diffusion
-requires more than convexity of the integrand. Also the derivative
-with respect to the lower state becomes singular at zero. We first
-identify the zero set on almost every time slice, then regularize both
-states together. A final argument on complementary time intervals
-removes the error left by regularization.
+\subsection{Choosing a test that survives extinction}
+For positive solutions of $z'=\lambda z^{p-1}$ the coordinate $z^a$
+travels at the constant speed $a\lambda$. Taking a difference in this
+coordinate cancels the reaction. Raising its positive part to the
+power $2/a$ restores the quadratic growth required by the $L^2$
+energy space. This determines the integrand $H$ in \eqref{entropy}.
+
+There are two further difficulties. First, the fluxes in the two
+equations depend nonlinearly on the gradients, so convexity of $H$
+alone cannot give the diffusion sign. Section~3 writes the resulting
+expression as a weighted sum of two convexity remainders for
+$|\cdot|^p$. Moreover, the derivative of $H$ in its second argument
+is singular at zero. Section~4 regularizes the two states jointly.
+In two state variables the regularized Hessian is a positive multiple
+of the original Hessian at a nearby point plus a nonnegative
+multiple of the identity. Both terms retain the diffusion sign.
+
+Second, as the regularization is removed, an error survives wherever
+$v=0$. The logarithmic test in Section~2 localizes it to the closed
+set of times at which the entire slice vanishes. On that set the
+entropy agrees with the usual energy of $u$. Section~5 combines the
+two estimates even when the set of such times has positive measure
+and infinitely many complementary intervals.
 
 \section{Energy tests and zero slices}
 Give $V=\V$ the sum norm and put $p'=p/(p-1)$. The flux belongs to
@@ -174,7 +209,7 @@ belonging to $V$. The second equation and $0\le f\le g$ give the rest.
 \section{The diffusion sign}
 For $r,s\ge0$ set $H(r,s)=\tfrac12(r^a-s^a)_+^{2/a}$. It is convex.
 In fact $\sqrt{2H}=r\varphi(s/r)$ for $r>0$, where
-$\varphi(t)=(1-t^a)_+^{1/a}$ is convex on $[0,\infty)$: its derivative
+$\varphi(t)=(1-t^a)_+^{1/a}$ is convex on $[0,\infty)$. Its derivative
 $-t^{a-1}(1-t^a)^{1/a-1}$ on $(0,1)$ increases to zero. The perspective
 is convex by Jensen's inequality with weights proportional to the first
 coordinates. Extend continuously to $r=0$ and square the nonnegative
@@ -187,6 +222,15 @@ For a symmetric $2\times2$ matrix $M$ and $X,Y\in\R^n$ define
 \]
 This is the diffusion term obtained by testing the equations with the
 components of the gradient of an entropy having Hessian $M$.
+
+To see why a positive semidefinite Hessian alone would be
+insufficient, take the rank-one matrix $M=bb^\top$ with
+$b=(1,-2)^\top$. For a unit vector $Y$ and $X=kY$ one obtains
+\[
+ \B_M(kY,Y)=(k-2)(k^{p-1}-2)<0
+ \quad\text{whenever}\quad 2<k<2^{1/(p-1)} .
+\]
+The calculation below uses the particular powers in $H$.
 
 \begin{lemma}\label{sign}
 If $r>s>0$ and $M=D^2H(r,s)$, then $\B_M(X,Y)\ge0$ for all $X,Y$.
@@ -301,6 +345,10 @@ the last time in $K$, or on the entire interval if it misses $K$.
 Thus $\D$ is nonincreasing. Ordered initial data give $\D(0)=0$,
 and comparison in both directions gives uniqueness.
 \end{proof}
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{BT19}
 \bibitem[BT19]{BT} V. Bobkov and P. Tak\'a\v c, On maximum and comparison principles for parabolic problems with the $p$-Laplacian, \emph{Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat.} \textbf{113} (2019), 1141--1158. \doi{10.1007/s13398-018-0536-6}. \arx{1803.09562}.

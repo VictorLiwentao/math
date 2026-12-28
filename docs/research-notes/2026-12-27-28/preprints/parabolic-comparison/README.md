@@ -1,6 +1,6 @@
 # Comparison and uniqueness for singular p-Laplacian evolution up to the first eigenvalue
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Original draft](../../drafts/18-singular-parabolic-p-laplacian.md) · [Preprint index](../)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/bc4d545dbad1f0717b07150d1c4c359b8c5a2d52/docs/research-notes/2026-12-27-28/preprints/parabolic-comparison/paper.pdf) · [Original draft](../../drafts/18-singular-parabolic-p-laplacian.md) · [Preprint index](../)
 
 [Bobkov and Takáč, problem (P) and Remark 2.3](https://arxiv.org/abs/1803.09562) ask about weak comparison with nonnegative data and zero lateral trace. The result includes the eigenvalue endpoint. It makes no assertion of strong comparison or of comparison for sign-changing sources.
 
