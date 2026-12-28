@@ -25,7 +25,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 | 06 | [Constant-rate zero-range processes](drafts/06-constant-rate-zero-range-processes.md) | Proposes the cutoff location at fixed positive density on lattice tori and reflecting boxes in dimensions two and higher. |
 | 07 | [Exclusion on networks with unequal reservoirs](drafts/07-exclusion-on-networks-with-unequal-reservoirs.md) | Derives a cutoff criterion when the reservoir densities stay bounded away from zero and one. |
 | 08 | [Exclusion on a segment](drafts/08-exclusion-on-a-segment.md) | Treats the mixing time and cutoff window uniformly over the two reservoir densities, including extreme values. |
-| 09 | [Relaxation times for concave zero-range rates](drafts/09-relaxation-times-for-concave-zero-range-rates.md) | Compares the inverse spectral gap to the one-particle relaxation time with an explicit density correction. |
+| 09 | [Relaxation times for concave zero-range rates](drafts/09-relaxation-times-for-concave-zero-range-rates.md) · [PDF](preprints/zero-range-relaxation/paper.pdf) · [TeX](preprints/zero-range-relaxation/paper.tex) | The revised paper treats [Conjecture 2.2](https://doi.org/10.1007/s40324-025-00389-5) for all α ≥ 0, including saturation above 2. [Exact finite checks](preprints/zero-range-relaxation/check.py) |
 | 10 | [Propagation of chaos in relative entropy](drafts/10-propagation-of-chaos-in-relative-entropy.md) | **Related prior work.** Extends the proposed uniform (k/n)² rate to a nonlinear drift setting. Kaiwen Jin treated the convex case. |
 | 11 | [Propagation of chaos in Wasserstein distance](drafts/11-propagation-of-chaos-in-wasserstein-distance.md) | **Earlier answer.** Gives a path-space counterexample to propagation from initial transport bounds. Kaiwen Jin also gave a negative answer. |
 | 12 | [Critical random-cluster interfaces](papers/fk-boundary/paper.pdf) · [TeX](papers/fk-boundary/paper.tex) · [Notes](papers/fk-boundary/README.md) · [Check](papers/fk-boundary/check_square.py) | **ProofAtlas 120 · Partial.** Examines endpoint access and boundary assumptions. The scaling-limit argument uses another preprint and leaves the full conformal-invariance problem open. |
@@ -98,13 +98,14 @@ Run from this directory with Python 3 and a Node.js version supporting BigInt.
 ```sh
 node drafts/polar.js
 node drafts/midpoint.js
+python3 preprints/zero-range-relaxation/check.py
 for test in papers/*/check*.py
 do
     (cd "$(dirname "$test")" && python3 "$(basename "$test")") || exit 1
 done
 ```
 
-The two JavaScript files reproduce the listings in notes 1 and 3. The first tests 14,080 transfer intervals and 9,728 interior intervals. The second tests the concavity inequality at iteration 19. The other ten scripts accompany the linked PDFs.
+The two JavaScript files reproduce the listings in notes 1 and 3. The first tests 14,080 transfer intervals and 9,728 interior intervals. The second tests the concavity inequality at iteration 19. The zero-range script checks the drift and squared jumps of a potential against the exact generator for 53,753 cases. The other ten scripts accompany the original PDFs.
 
 ## Other questions considered
 

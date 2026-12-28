@@ -1,0 +1,454 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Sharp relaxation times for zero-range processes with concave rates},pdfsubject={Probability and interacting particle systems}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Sharp relaxation times for zero-range processes]{Sharp relaxation times for zero-range processes\\with concave rates}
+\author{Wentao Li}
+\date{First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\av}{\overline g}
+\begin{document}
+\begin{abstract}
+We determine the relaxation time of the symmetric zero-range process
+with rates $g_\alpha(r)=\int_0^r(1+x)^{-\alpha}\dd x$ for every
+$\alpha\ge0$. On any finite symmetric network it is comparable to the
+inverse gap of the jump kernel multiplied by $(1+\rho)^{\min(\alpha,2)}$, uniformly
+in the size of the network and the particle density $\rho$. This proves
+the conjecture of Hern\'andez-Romero, Jara and Valentim on the cycle.
+For general concave rates we show how the rate increment and a second,
+diffusive term jointly determine the gap. The latter comes from the
+drift of a truncated second moment of all the occupation numbers.
+\end{abstract}
+\maketitle
+
+\section{The relaxation time}
+
+In a zero-range process a site containing $r$ particles sends one of
+them to a new site at total rate $g(r)$. Independent particles correspond
+to $g(r)=r$. At the other extreme a site may work at unit rate whenever
+it is occupied. The two systems have very different relaxation times at
+high density. To interpolate between them, Hern\'andez-Romero, Jara and
+Valentim \cite{HJV} considered the family
+\begin{equation}\label{eq:family}
+ g_\alpha(r)=\int_0^r(1+x)^{-\alpha}\dd x
+ =\begin{cases}
+ \big((1+r)^{1-\alpha}-1\big)/(1-\alpha),&\alpha\ne1,\\
+ \log(1+r),&\alpha=1.
+ \end{cases}
+\end{equation}
+They predicted that the exponent of the density grows linearly in
+$\alpha$ until it reaches two, although the rates themselves become
+bounded as soon as $\alpha>1$.
+
+Let $P$ be a symmetric irreducible stochastic matrix on $n\ge2$ sites,
+and let $\lambda$ be the smallest positive eigenvalue of $I-P$. Write
+$\Omega_k=\{\eta\in\mathbb{Z}_{\ge0}^n:\sum_i\eta_i=k\}$ and consider
+the generator
+\[
+ \cL_{P,k}f(\eta)=
+ \sum_{i:\eta_i>0}\sum_j g(\eta_i)P_{ij}
+       \big(f(\eta-e_i+e_j)-f(\eta)\big).
+\]
+Set $g(0)=0$, $g(1)>0$ and assume throughout that $g$ is nondecreasing
+and concave on the nonnegative integers. For $k\ge1$ let
+$\gap(P,k;g)$ be the smallest positive eigenvalue of $-\cL_{P,k}$ and
+$\rho=k/n$. The symbol $\asymp_b$ allows positive comparison constants
+depending only on $b$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $\alpha\ge0$, uniformly in $P,n,k$,
+\begin{equation}\label{eq:main}
+ \gap(P,k;g_\alpha)^{-1}
+ \asymp_\alpha \lambda^{-1}(1+\rho)^{\min(\alpha,2)}.
+\end{equation}
+In particular, for the nearest-neighbor cycle with probability $1/2$
+in each direction, the relaxation time satisfies
+$W_\alpha(n,k)\asymp_\alpha n^2(1+k/n)^{\min(\alpha,2)}$ for $n\ge3$.
+\end{theorem}
+
+The cycle conclusion is Conjecture 2.2, equations (10)--(11) of
+\cite{HJV}, since $\lambda=1-\cos(2\pi/n)$. Earlier results include the
+gap estimate for rates increasing uniformly at infinity \cite{LSV},
+the constant-rate theorem of Morris \cite{Morris}, and the power rates
+studied by Nagahata \cite{Nagahata}. The geometry of the lower bound
+is handled by the comparison of Hermon and Salez \cite{HS}. We include
+the short comparison argument to fix the normalization.
+
+\subsection{Two contributions to the gap}
+Put $R=\lceil\rho\rceil$, $D(r)=g(r+1)-g(r)$ and
+\[
+ B(r)=D(r)+\frac{g(r)}{r^2}\qquad (r\ge1).
+\]
+The first term measures how much faster a site works after receiving
+one more particle. The second is the rate of fluctuations on the scale
+of the occupation itself. Both appear in a single finite-volume bound.
+
+\begin{theorem}\label{thm:general}
+For every rate as above,
+\begin{equation}\label{eq:universal}
+ \gap(P,k;g)\ \ge\ \frac{\lambda}{4800}
+                \left(D(2R)+\frac{g(R)}{R^2}\right).
+\end{equation}
+If there exists $b\in(0,1]$ such that
+\begin{equation}\label{eq:doubling}
+ D(2r)\ge b D(r)\qquad\text{for every integer }r\ge1,
+\end{equation}
+then $\gap(P,k;g)\asymp_b\lambda B(R)$.
+\end{theorem}
+
+Condition \eqref{eq:doubling} allows $D(r)=0$ for every $r\ge1$.
+In particular the theorem includes the constant-rate process.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:general}]
+The increment of \eqref{eq:family} lies between $(r+2)^{-\alpha}$
+and $(r+1)^{-\alpha}$, so \eqref{eq:doubling} holds with $b=2^{-\alpha}$.
+For $0\le\alpha<1$ we have $g_\alpha(R)\lesssim_\alpha R^{1-\alpha}$,
+for $\alpha=1$ we have $\log(1+R)\le R$, and for $\alpha>1$ the rate
+at $R\ge1$ lies between $g_\alpha(1)$ and $1/(\alpha-1)$. Thus
+$B(R)\asymp_\alpha R^{-\min(\alpha,2)}$. Since
+$R\le1+\rho\le2R$, this proves \eqref{eq:main}.
+\end{proof}
+
+\subsection{Proof outline}
+Adding one particle to an eigenfunction produces a family of functions
+on the preceding particle sector. Their energy contains an extra
+potential $D(\eta_i)$ at the site of addition. Bounding this by its
+minimum would lose control at high piles and give zero for constant
+rates. Instead we compare the service rate at that site to the mean
+service rate. A truncated quadratic function of the whole configuration
+provides a lower bound on the deficit of the mean rate even when $D$
+vanishes. The matching upper bound uses the variance of just two sites
+conditioned on their sum.
+
+\section{Reduction to a one-site potential}
+
+Write $w(0)=1$, $w(r)=\prod_{j=1}^r g(j)^{-1}$ and let
+\[
+ \pi_k(\eta)=Z_k^{-1}\prod_i w(\eta_i),\qquad
+ a_k=Z_{k-1}/Z_k ,
+\]
+where $Z_k$ normalizes the measure on $\Omega_k$. The identity
+\begin{equation}\label{eq:delete}
+ \pi_k(\xi+e_i)g(\xi_i+1)=a_k\pi_{k-1}(\xi)
+\end{equation}
+gives detailed balance and $\E_{\pi_k}g(\eta_i)=a_k$. Denote the
+Dirichlet form by $\cE_{P,k}(f)=-\E_{\pi_k}f\cL_{P,k}f$.
+For $F_i(\xi)=f(\xi+e_i)$, \eqref{eq:delete} gives
+\begin{equation}\label{eq:comparison}
+ \cE_{P,k}(f)=\frac{a_k}2\E_{\pi_{k-1}}
+         \sum_{i,j}P_{ij}(F_i-F_j)^2
+ \ \ge\ \lambda\cE_{J,k}(f),
+\end{equation}
+where $J_{ij}=1/n$. The inequality is the one-particle Poincar\'e
+inequality at each $\xi$, as in \cite[Corollary 3]{HS}.
+
+For the rest of Sections 2 and 3 use the uniform kernel $J$ and write
+$L=\cL_{J,k-1}$, $\cE=\cE_{J,k-1}$ and $\E=\E_{\pi_{k-1}}$. When
+$k=1$ this is the one-state process with zero generator.
+Let $\cL_{J,k}f=-\gamma f$ for a nonconstant eigenfunction. Put
+$\bar F=n^{-1}\sum_iF_i$ and $G_i=F_i-\bar F$. The only change in the
+rates upon adding a particle at $i$ is an extra departure rate
+$D(\xi_i)$, whose new destination is uniform. Therefore
+\[
+ -\gamma F_i=LF_i-D(\xi_i)G_i.
+\]
+Multiply by $G_i$, sum over $i$ and integrate. Since $\sum_iG_i=0$,
+the terms involving $\bar F$ and $L\bar F$ cancel, giving
+\begin{equation}\label{eq:diff}
+ \gamma\sum_i\E G_i^2
+ =\sum_i\big(\cE(G_i)+\E[D(\xi_i)G_i^2]\big).
+\end{equation}
+The sum on the left before multiplication by $\gamma$ is positive.
+Otherwise $f$ agrees across every single-particle move and is constant.
+It remains to control the quadratic form on the right uniformly in $i$.
+
+\section{A truncated second moment}
+
+\begin{lemma}\label{lem:killing}
+For every site $i$ and every real function $h$ on $\Omega_{k-1}$,
+\[
+ \cE(h)+\E[D(\xi_i)h^2]\ \ge\
+ \frac1{4800}\left(D(2R)+\frac{g(R)}{R^2}\right)\E h^2 .
+\]
+\end{lemma}
+
+We prove this lemma by two pointwise estimates. At a configuration
+$\xi$ write
+\[
+ r_j=\xi_j,\quad g_j=g(r_j),\quad \av=\frac1n\sum_jg_j,\quad G=g(R),
+ \quad \Delta=g(2R)-\av,\quad X_j=(g_j-g(2R))_+.
+\]
+Use linear interpolation for concavity on the real half-line. Since
+the mean height is at most $R$, Jensen's inequality gives $\av\le G$.
+Consequently
+\begin{equation}\label{eq:deficit}
+ \Delta\ge R D(2R),\qquad
+ \frac1n\sum_j X_j\le D(2R)\frac1n\sum_j(r_j-2R)_+\le\Delta .
+\end{equation}
+In particular the mean of $(g(2R)-g_j)_+$ is at most $2\Delta$.
+
+\subsection{A bound from the whole configuration}
+Set $t(r)=\min(r,2R)$ for $r\ge0$ and define
+\[
+ \Phi(r)=\sum_{\ell=0}^{r-1}t(\ell),\qquad
+ F(\xi)=\frac1n\sum_j\Phi(r_j).
+\]
+We claim that
+\begin{equation}\label{eq:F}
+ LF\ \ge\ \tfrac14G-5R\Delta .
+\end{equation}
+The upward and downward rates at $j$ are $\av-g_j/n$ and
+$(1-1/n)g_j$, respectively. Thus
+\[
+ LF=\frac1n\sum_j(\av-g_j)t(r_j)
+      +\left(1-\frac1n\right)\frac1n
+          \sum_{j:r_j\le2R} g_j.
+\]
+Here $t(r)-t(r-1)=1$ for $1\le r\le2R$ and $g(0)=0$.
+By subtracting the constant $2R$ from $t$, the first term becomes
+$n^{-1}\sum_j(g_j-\av)(2R-t(r_j))$. It is bounded below by
+$-2R$ times the mean of $(g(2R)-g_j)_+$, hence by $-4R\Delta$.
+At least half the sites have height at most $2R$. On those sites,
+replacing $g_j$ by $g(2R)$ costs at most $2\Delta$ after division by
+$n$. The second term is therefore at least
+$g(2R)/4-\Delta$, proving \eqref{eq:F}.
+
+The role of truncation is twofold. The second differences of $\Phi$
+count jumps on a set containing at least half the sites, while the
+first differences stay bounded even if a single site holds nearly
+all the particles.
+
+\subsection{A bound at the distinguished site}
+Write $q(\xi,\zeta)$ for the jump rates of $L$ and define
+\[
+ \Gamma U(\xi)=\sum_\zeta q(\xi,\zeta)(U(\zeta)-U(\xi))^2 .
+\]
+Use the functions
+\[
+ U=\frac{6r_i}{R}-\frac{F}{R^2},\qquad
+ H=\frac{G}{4R^2}+\frac{\Delta}{R}+\frac{6X_i}{R}.
+\]
+We claim
+\begin{equation}\label{eq:UH}
+ -LU\ge H-12D(r_i),\qquad \Gamma U\le600H .
+\end{equation}
+Indeed $Lr_i=\av-g_i$. If $r_i<2R$, then
+$g(2R)-g_i\le 2R D(r_i)$ by monotonicity of the increments. If
+$r_i\ge2R$, then $g_i=g(2R)+X_i$. In both cases
+\[
+ g_i-\av\ge\Delta+X_i-2R D(r_i).
+\]
+Together with \eqref{eq:F} this gives the drift inequality. The coefficient
+six leaves one copy of $\Delta/R$ after paying for the loss in
+\eqref{eq:F}.
+
+A jump changes $F$ by at most $2R/n$, since the change is a difference
+of two numbers in $[0,2R]$ divided by $n$. Jumps that change $r_i$
+have total rate at most $g_i+\av\le3G+X_i$, using $g(2R)\le2G$.
+Each changes $U$ by at most $7/R$. The remaining jumps have total
+rate at most $nG$ and change $U$ by at most $2/(nR)$. Hence
+\[
+ \Gamma U\le \frac{49(3G+X_i)+4G/n}{R^2}
+       \le\frac{150(G+X_i)}{R^2}\le600H.
+\]
+This proves \eqref{eq:UH}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:killing}]
+For every $\delta>0$, reversibility gives
+\begin{equation}\label{eq:young}
+ \E[h^2(-LU)]\le\frac{\cE(h)}{2\delta}
+                     +\delta\,\E[h^2\Gamma U].
+\end{equation}
+Indeed, expand the left side as half the sum with weights
+$\pi_{k-1}(\xi)q(\xi,\zeta)$ of
+$(h(\xi)-h(\zeta))(h(\xi)+h(\zeta))(U(\xi)-U(\zeta))$.
+Use Young's inequality and $(h(\xi)+h(\zeta))^2\le
+2(h(\xi)^2+h(\zeta)^2)$, then interchange the endpoints in one term.
+Substitute \eqref{eq:UH} into \eqref{eq:young} with $\delta=1/1200$.
+It follows that
+\[
+ \E[h^2H]\le1200\cE(h)+24\E[D(r_i)h^2].
+\]
+By \eqref{eq:deficit}, $H\ge G/(4R^2)+D(2R)$. This proves the lemma.
+\end{proof}
+
+Applying the lemma to \eqref{eq:diff} and using \eqref{eq:comparison}
+proves \eqref{eq:universal}. In particular this lower bound uses no
+doubling hypothesis.
+
+\section{Two-site fluctuations and the upper bound}
+
+Assume \eqref{eq:doubling} for the rest of the proof. The constants
+$c,C$ below are positive and may depend only on $b$. Write
+$X=\eta_1$, $Y=\eta_2$ under $\pi_k$. Given $X+Y=m$, the conditional law
+of $X$ is
+\[
+ \mu_m(j)=\frac{w(j)w(m-j)}{\sum_{\ell=0}^m w(\ell)w(m-\ell)},
+       \qquad 0\le j\le m .
+\]
+We first give an estimate for this law alone.
+
+\begin{lemma}\label{lem:pair}
+For $m\ge1$, the variance $V_m$ of $\mu_m$ satisfies
+\[
+ V_m\ge c\,\frac{g(m)}{B(m)} .
+\]
+\end{lemma}
+\begin{proof}
+Let $\ell_m^2=g(m)/B(m)$. Since $mD(m)\le g(m)$,
+\[
+ \sqrt{m/2}\le\ell_m\le m .
+\]
+The law is symmetric, with a mode at $\lfloor m/2\rfloor$, because
+\begin{equation}\label{eq:ratio}
+ \frac{\mu_m(j+1)}{\mu_m(j)}=\frac{g(m-j)}{g(j+1)} .
+\end{equation}
+For integer arguments $u,v\in[m/4,3m/4]$, concavity gives
+$\min(g(u),g(v))\ge g(m)/4$ and \eqref{eq:doubling} gives
+$D(\min(u,v))\le b^{-2}D(m)$. It follows that whenever both arguments
+in \eqref{eq:ratio} lie in that interval,
+\[
+ \left|\log\frac{\mu_m(j+1)}{\mu_m(j)}\right|
+ \le C(1+|j-m/2|)\frac{D(m)}{g(m)}
+ \le C\frac{1+|j-m/2|}{\ell_m^2}.
+\]
+For $m\ge16$ sum this inequality from the mode out to distance
+$\lfloor\ell_m/8\rfloor$. All arguments stay in the stated interval,
+and the cost is bounded by a constant. Hence at least $c\ell_m$
+points have mass at least a fixed multiple of the maximum, so the
+maximum mass is at most $C/\ell_m$. For sufficiently large $\ell_m$
+an interval of radius $\ell_m/(8C)$ about the mean has mass at most
+$1/2$, yielding the desired variance bound.
+
+For bounded $\ell_m$ it suffices to bound $V_m$ below by a positive
+constant. If $m$ is odd the mean is a half-integer. If $m$ is even and
+positive, each neighbor of the central mode has at least half its mass
+by concavity and \eqref{eq:ratio}. Thus the central atom has mass at
+most $1/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:var}
+One has $\Var_{\pi_k} X\ge c\,a_k/B(R)$.
+\end{lemma}
+\begin{proof}
+Write $M=X+Y$. Conditional variance gives $\Var X\ge\E_{\pi_k}V_M$,
+where $V_0=0$. The function $B$ is nonincreasing since $D$ and
+$g(r)/r$ are nonincreasing. If $\rho\le1$, apply Lemma~\ref{lem:pair}
+on $M\ge1$ and use $R=1$ and
+$\E_{\pi_k}g(M)\ge\E_{\pi_k}g(X)=a_k$.
+
+Suppose $\rho\ge1$. Symmetry and unimodality imply that $\mu_m$ gives
+each interval centered at $m/2$ at least its uniform mass, since the
+interval contains the largest atoms. Thus $V_m$ is at most the uniform
+variance $m(m+2)/12$. Substituting $Y=m-X$ gives equivalently
+\[
+ \E_{\pi_k}[X(X-1)\mid M=m]\le 2\E_{\pi_k}[XY\mid M=m].
+\]
+Exchangeability and the fixed total give
+$\Cov(X,Y)=-\Var(X)/(n-1)$. Consequently
+$\E_{\pi_k}X^2\le 2\rho^2+\rho$ and
+$\E_{\pi_k}M^2\le8\rho^2+4\rho$. Since $\E_{\pi_k}M=2\rho$,
+Cauchy--Schwarz on $M\mathbf1_{\{M\ge\rho\}}$ yields
+$\Pr(M\ge R)\ge1/12$. On this event Lemma~\ref{lem:pair} gives
+$V_M\ge c g(R)/B(R)$. Finally $a_k\le g(R)$ by Jensen's inequality.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:general}]
+Choose a real unit eigenvector $v$ for $\lambda$ orthogonal to the
+constants, and put $f(\eta)=\sum_i v_i\eta_i$.
+By \eqref{eq:comparison} and exchangeability,
+\[
+ \cE_{P,k}(f)=a_k\lambda,\qquad
+ \Var_{\pi_k}f=\frac n{n-1}\Var_{\pi_k} X.
+\]
+The Rayleigh quotient is at most $C\lambda B(R)$ by
+Lemma~\ref{lem:var}. The reverse bound follows from
+\eqref{eq:universal} and \eqref{eq:doubling}.
+\end{proof}
+
+\clearpage
+\section{Why control of the increments matters}
+
+The upper estimate cannot hold with a universal constant for all concave
+rates. For an integer $a\ge1$ consider the capped rate $g(r)=\min(r,a)$
+on two sites, with $P_{12}=P_{21}=1$ and $k=2a$. Here $R=a$,
+$D(R)=0$ and $B(R)=1/a$, yet the gap equals one for every $a$.
+
+Indeed, the first occupation number $j$ evolves on $\{0,\ldots,2a\}$
+with birth rate $p_j=g(2a-j)$ and death rate $q_j=g(j)$.
+Since $p_j-q_j=a-j$, the function $j-a$ is an eigenfunction with
+eigenvalue $-1$. Conversely, if $\cL f=-\gamma f$ for a nonconstant
+eigenfunction, subtract the equations at $j+1$ and $j$. For
+$u_j=f(j+1)-f(j)$ this gives
+\[
+ -\gamma u_j=p_{j+1}(u_{j+1}-u_j)+q_j(u_{j-1}-u_j)-u_j ,
+ \qquad 0\le j<2a ,
+\]
+where terms with zero coefficient are omitted. The last term is exactly
+$-u_j$ because the drift decreases by one at each step. Change the sign
+if necessary and take a positive maximum of $u$ to get $\gamma\ge1$.
+Thus the ratio of the actual gap to $\lambda B(R)$ equals $a/2$.
+
+In this example the increments vanish abruptly at the mean, although the
+first occupation still has a linear restoring drift.
+Condition \eqref{eq:doubling} prevents this loss of information when
+the estimate at the center of the conditional law is expressed in
+terms of the increment at the full pair sum.
+
+\begin{thebibliography}{HJV26}
+\bibitem[HJV26]{HJV}
+F. Hern\'andez-Romero, M. Jara and F. Valentim,
+\emph{Relaxation time for a parametric family of zero-range processes},
+SeMA J. \textbf{83} (2026), 613--626. First published online in 2025.
+\doi{10.1007/s40324-025-00389-5}.
+\bibitem[HS19]{HS}
+J. Hermon and J. Salez, \emph{A version of Aldous' spectral-gap
+conjecture for the zero range process}, Ann. Appl. Probab.
+\textbf{29} (2019), 2217--2229. \doi{10.1214/18-AAP1449}.
+\bibitem[LSV96]{LSV}
+C. Landim, S. Sethuraman and S. Varadhan, \emph{Spectral gap for
+zero-range dynamics}, Ann. Probab. \textbf{24} (1996), 1871--1902.
+\doi{10.1214/aop/1041903209}.
+\bibitem[Mor06]{Morris}
+B. Morris, \emph{Spectral gap for the zero range process with constant
+rate}, Ann. Probab. \textbf{34} (2006), 1645--1664.
+\doi{10.1214/009117906000000304}.
+\bibitem[Nag10]{Nagahata}
+Y. Nagahata, \emph{Spectral gap for zero-range processes with jump
+rate $g(x)=x^\gamma$}, Stochastic Process. Appl. \textbf{120}
+(2010), 949--958. \doi{10.1016/j.spa.2010.01.019}.
+\end{thebibliography}
+\end{document}
