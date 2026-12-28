@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A counterexample to the Goli--Hassani--Urbanke concavity conjecture},pdfsubject={Information theory}}
 \newtheorem{theorem}{Theorem}[section]
@@ -16,23 +16,20 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!d}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[A counterexample to concavity under polarization]{A counterexample to the Goli--Hassani--Urbanke\\concavity conjecture}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries A counterexample to the Goli--Hassani--Urbanke\\concavity conjecture}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \begin{document}
+\maketitle
 \begin{abstract}
 The nineteenth iterate of the binary erasure polarization operator
 applied to $x(1-x)$ violates concavity at a rational midpoint. The
@@ -41,24 +38,42 @@ its sign by a finite integer recursion. A Lipschitz estimate bounds
 the error linearly in the depth even though the recursion doubles
 the degree at every step.
 \end{abstract}
-\maketitle
 
-\section{The conjecture}
-For a binary erasure channel with erasure probability $x$, the two
-channels obtained by one step of Ar{\i}kan's polarization transform
-\cite{A} have erasure probabilities
-$T_0(x)=x^2$ and $T_1(x)=2x-x^2$. Following Goli, Hassani and Urbanke
+
+\section{Introduction}
+The binary erasure channel plays an extremal role in the study of
+polar codes. Among binary memoryless symmetric channels of fixed
+entropy, it gives the widest separation of the two child entropies
+after one step of polarization. An argument of Goli, Hassani and
+Urbanke \cite{GHU} exploits this extremality at several steps by
+testing the child entropies against a concave function. They asked
+whether the functions used in their argument remain concave at
+every depth. We exhibit a strict violation at depth nineteen.
+
+\subsection{The recursion}
+For an erasure probability $x\in[0,1]$, one step of Ar{\i}kan's
+transform \cite{A} gives erasure probabilities
+$T_0(x)=x^2$ and $T_1(x)=2x-x^2$. Following
 \cite[Eq.~(20)]{GHU}, set
 \[
  f_0(x)=x(1-x),\qquad
  f_{k+1}(x)=\tfrac12\big(f_k(T_0(x))+f_k(T_1(x))\big).
 \]
-For a general binary memoryless symmetric channel the two child
-entropies have the same mean as the parent entropy and lie between
-the erasure-channel extremes. Concavity of $f_k$ therefore gives a
-comparison of the averages at the two pairs of children.
-Goli, Hassani and Urbanke verified concavity up to $k=8$ and
+Thus $f_k(x)$ is the expected value of $X_k(1-X_k)$ along a uniformly
+random branch of the erasure process starting at $X_0=x$.
+
+To see where concavity enters, let $u\le v$ be the child entropies of
+a general binary memoryless symmetric channel with entropy $x$. Then
+$T_0(x)\le u\le v\le T_1(x)$ and $u+v=2x$
+\cite[Eqs.~(10)--(11)]{GHU}. Hence $(u,v)$ is a convex combination
+of $(T_0(x),T_1(x))$ and its reversal. If $f_k$ is concave, we obtain
+\[
+ \tfrac12\big(f_k(u)+f_k(v)\big)\ge f_{k+1}(x).
+\]
+Goli, Hassani and Urbanke verified concavity through $k=8$ and
 conjectured it for every $k$ \cite[Remark 5]{GHU}.
+
+\subsection{A rational midpoint}
 
 \begin{theorem}\label{main}
 For $x=1029/20000$ and $h=1/20000$,
@@ -68,15 +83,31 @@ For $x=1029/20000$ and $h=1/20000$,
 Consequently $f_{19}$ is not concave on $[0,1]$.
 \end{theorem}
 
-A single failure disproves the conjecture. The
-argument makes no claim about the first failing index. All bounds in
-\cite{GHU} based on the verified finite range retain their hypotheses.
-The exact scaling exponent is a separate problem.
+The inequality has the opposite sign to the midpoint inequality for
+a concave function. The theorem leaves open the first depth at which
+concavity fails. It also leaves intact the bounds in \cite{GHU}
+obtained from the verified range. The comparison for pairs of
+entropies realized by channels is a more restricted assertion, and
+the exact scaling exponent is a separate question.
+
+\subsection{Certifying the sign}
+The small size of the difference matters because it is obtained by
+subtracting nearly equal values. Expanding the recursion at depth
+nineteen gives a polynomial of degree $2^{20}$. We avoid expanding
+it by rounding the two arguments at each node to a grid with mesh
+$1/B$ and evaluating the resulting recursion with integers.
+
+A naive stability estimate loses a factor of two at each step since
+each $T_i$ has Lipschitz constant two. The relevant quantity is the
+\emph{average} displacement of the two children. Monotonicity and
+preservation of the mean make this exactly the displacement of the
+parent. Section~2 uses this observation to bound the accumulated
+error by $k/B$. Section~3 certifies the three rounded values and
+deducts the entire error allowance before comparing with zero.
 
 \section{Rounding the two children}
-A direct expansion would produce a polynomial of degree $2^{20}$.
-Instead we round both children to a common grid, with equal and
-opposite errors. Let $B$ be a positive integer and define, for
+We round the smaller child down and choose the larger one to
+preserve the mean. Let $B$ be a positive integer and define, for
 $0\le j\le B$ integral,
 \begin{equation}\label{rec}
  A_0(j)=j(B-j),\qquad
@@ -107,7 +138,7 @@ average. This proves the second assertion by induction.
 
 \section{An integer certificate}
 \begin{proof}[Proof of Theorem~\ref{main}]
-Take $B=10^{18}$ and $j_i=iB/20000$. They are integers. Recursion
+Take $B=10^{18}$. Since $20000$ divides $B$, the inputs have exact grid indices $j_i=iB/20000$. Recursion
 \eqref{rec} gives the following values.
 \[
 \begin{array}{c@{\qquad}r}
@@ -122,9 +153,12 @@ twice the second. Thus $G=8761662848094407452562989021700$.
 The sum of the absolute midpoint coefficients is four, so
 Lemma~\ref{error} bounds the reverse midpoint difference from below by
 \[
- \frac{G}{2^{19}B^2}-\frac{76}{B}>\frac{167}{10^{13}} .
+ \frac{G}{2^{19}B^2}-\frac{76}{B}>\frac{167}{10^{13}} .\qedhere
 \]
-For reproducibility, the following complete Python 3 calculation
+\end{proof}
+
+\subsection{Reproducing the certificate}
+The following Python 3 calculation
 evaluates the recursion and checks the last comparison by clearing
 denominators. Each call at depth $k$ has $2^k$ leaves.
 \begin{small}
@@ -142,8 +176,23 @@ assert G == 8761662848094407452562989021700
 assert (G - 76 * 2**19 * B) * 10**13 > 167 * 2**19 * B**2
 \end{verbatim}
 \end{small}
-No floating-point evaluation or polynomial root isolation is required.
-\end{proof}
+
+\subsection{Positive curvature}
+The small difference in Theorem~\ref{main} also has a curvature
+interpretation. For every twice continuously differentiable $f$,
+\[
+ f(x-h)+f(x+h)-2f(x)=
+   \int_{-h}^{h}(h-|s|)f''(x+s)\dd s .
+\]
+Indeed, integrating by parts on the two half intervals cancels the
+terms in $f'(x)$. The weight has integral $h^2$. Consequently there
+is a point $\xi$ between $1028/20000$ and $1030/20000$ with
+$f_{19}''(\xi)>167/25000$. The certificate locates positive curvature
+without having to isolate any root of the derivative.
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{GHU12}
 \bibitem[Ari09]{A} E. Ar{\i}kan, Channel polarization: A method for constructing capacity-achieving codes for symmetric binary-input memoryless channels, \emph{IEEE Trans. Inform. Theory} \textbf{55} (2009), 3051--3073. \arx{0807.3917}.

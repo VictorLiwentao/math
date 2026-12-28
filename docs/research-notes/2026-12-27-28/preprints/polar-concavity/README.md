@@ -1,6 +1,6 @@
 # A counterexample to the Goli–Hassani–Urbanke concavity conjecture
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Original draft](../../drafts/03-goli-hassani-urbanke-concavity-conjecture.md) · [Preprint index](../)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/c59d67ad11eddfa3ad274460b4ea01e081a19a67/docs/research-notes/2026-12-27-28/preprints/polar-concavity/paper.pdf) · [Original draft](../../drafts/03-goli-hassani-urbanke-concavity-conjecture.md) · [Preprint index](../)
 
 [Goli, Hassani and Urbanke, equation (20) and Remark 5](https://arxiv.org/abs/1205.2876) conjectured concavity at all iterations. The counterexample uses three rational inputs at depth 19. The Python listing in the paper and the [original JavaScript certificate](../../drafts/midpoint.js) compute the same integer difference. This does not determine the exact scaling exponent.
 
