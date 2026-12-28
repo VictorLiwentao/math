@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={Global regularity and relaxation for positive periodic scalar stretching},pdfsubject={Nonlinear partial differential equations}}
 \newtheorem{theorem}{Theorem}[section]
@@ -23,22 +23,18 @@
 \newcommand{\dd}{\mathop{}\!d}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Positive periodic scalar stretching]{Global regularity and relaxation for\\positive periodic scalar stretching}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries Global regularity and relaxation for\\positive periodic scalar stretching}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \begin{document}
+\maketitle
 \begin{abstract}
 We prove global smoothness for the scalar equation
 $\partial_t\omega=\omega R_1^2\omega$ on the two-dimensional torus
@@ -51,9 +47,17 @@ The corresponding error is controlled by the dissipation of the
 first derivative energy, before a uniform lower bound on the solution
 is available.
 \end{abstract}
-\maketitle
+
 \section{Introduction}
-Consider the scalar stretching equation on $\T^2=(\R/2\pi\Z)^2$,
+Can a strictly positive solution of a scalar stretching equation
+become singular? The distinction between positive and nonnegative
+data is important here. At a point where the datum vanishes, the
+solution vanishes for as long as it is smooth. At every other point
+one can divide by the solution and study its logarithm. The question
+is whether this change of variables gives estimates strong enough to
+preclude blow-up.
+
+We study the equation on $\T^2=(\R/2\pi\Z)^2$,
 \begin{equation}\label{eq}
  \partial_t\omega=\omega R_1^2\omega,\qquad
  \omega(0)=\omega_0,\qquad
@@ -66,12 +70,22 @@ Consider the scalar stretching equation on $\T^2=(\R/2\pi\Z)^2$,
 Constantin and Sun \cite[Section 6]{CS} introduced a class of such
 models in their study of complex fluids. Their Proposition 6.1 gives
 a periodic global result under symmetry and a Fourier dominance
-condition on the constant mode. Bianchini and Elgindi
+condition on the constant mode.
+
+Bianchini and Elgindi
 \cite[Theorem 3.1]{BE} exhibited finite-time blow-up on $\R^2$ for
 smooth nonnegative compactly supported data. They asked in
 \cite[Section 3.4]{BE} whether positive solutions on $\T^2$ can
 develop a singularity. We answer this question for strictly positive
 smooth data and determine the long-time profile.
+
+\subsection{Main result}
+Every smooth function of $x_2$ is stationary. The mean of
+$\log\omega$ along each horizontal circle is conserved, since
+$R_1^2$ annihilates the modes $(0,k_2)$. Thus if a positive solution
+relaxes to a positive stationary state, its profile is already
+determined by the initial data. The theorem gives both the required
+bounds and convergence to this profile.
 
 \begin{theorem}\label{main}
 If $\omega_0\in C^\infty(\T^2)$ and $\min\omega_0>0$, then
@@ -90,11 +104,32 @@ $C_{k,N}(\omega_0)$ such that
 \]
 \end{theorem}
 
-The multiplier vanishes on every mode $(0,k_2)$. After taking a
-logarithm, those modes are conserved. Even off the kernel there is no
-uniform spectral gap, as the multiplier on $(1,k_2)$ tends to zero
-as $|k_2|\to\infty$. We obtain decay from an entire scale of uniform
-regularity estimates.
+\subsection{The critical estimate}
+For $f=\log\omega$, Bianchini and Elgindi observed that
+$\|\nabla f\|_2^2$ decreases at a rate twice the squared $L^2$ norm
+of $h=\sqrt{\omega}\,\partial_1 f$. In two dimensions this estimate
+falls exactly at the endpoint where the Sobolev embedding into
+$L^\infty$ fails. Moreover, recovering $\partial_1 f$ from $h$ at
+this stage would require a lower bound for $\omega$.
+
+The key step in Section~2 is to keep the weight inside the derivative.
+The two factors in the Hessian energy identity can be written as
+$\nabla h\pm\frac12 h\nabla f$. Their product gives a coercive square
+and a single error term. Two-dimensional interpolation bounds this
+error by a small multiple of the square plus
+\[
+ C\|\nabla f\|_2^2\|h\|_2^2\|D^2 f\|_2^2 .
+\]
+The coefficient of the Hessian energy is integrable by the original
+first-order identity. This closes the argument before any uniform
+pointwise control of $\omega$ is available.
+
+Section~3 propagates the estimates through every Sobolev order.
+This extra regularity also addresses a second difficulty. The
+multiplier on $(1,k_2)$ tends to zero as $|k_2|\to\infty$, so even
+off its kernel there is no uniform spectral gap. In Section~4 we
+interpolate the dissipation against the higher norms to obtain an
+arbitrary power of decay.
 
 \section{Controlling the logarithm}
 The right side of \eqref{eq} is locally Lipschitz in $H^s$ for $s>1$
@@ -145,7 +180,7 @@ with an absolute constant for the fixed torus.
 Differentiate \eqref{log} once in each spatial direction, test by the
 corresponding derivative of $f$ and sum. Integration by parts gives
 $\tfrac12Y'=-\int\nabla w\cdot\nabla(\omega w)$. Splitting the weight
-equally between the two factors gives opposite correction terms:
+equally between the two factors gives opposite correction terms,
 \[
  \sqrt\omega\,\nabla w=\nabla h-\tfrac12 h\nabla f,\qquad
  \omega^{-1/2}\nabla(\omega w)=\nabla h+\tfrac12 h\nabla f.
@@ -163,6 +198,18 @@ $\|v\|_4^2\le C\|v\|_2\|\nabla v\|_2$ for mean-zero functions gives
  \le C\|h\|_2\|\nabla h\|_2 E^{1/2}Y^{1/2}.
 \]
 Absorb half of the dissipation in \eqref{identity} by Young's inequality.
+For completeness, the interpolation used here follows by applying
+the fundamental theorem of calculus to $|v|^2$ along a horizontal
+circle and averaging the starting point. This gives
+\[
+ |v(x_1,x_2)|^2\le
+ \int_0^{2\pi}\left(\tfrac1{2\pi}|v|^2+
+                     2|v\,\partial_1v|\right)(s,x_2)\dd s .
+\]
+Multiply by the analogous bound in the other variable and integrate.
+The two factors separate, so Cauchy--Schwarz gives
+$\|v\|_4^4\le C(\|v\|_2^2+\|v\|_2\|\nabla v\|_2)^2$.
+Poincar\'e's inequality for mean-zero $v$ gives the desired estimate.
 \end{proof}
 
 The coefficient on the right of \eqref{second} is integrable with
@@ -254,6 +301,10 @@ Finally use
 $\omega-\omega_\infty=\omega_\infty F\int_0^1 e^{aF}\dd a$ and
 the uniform $C^k$ bounds on the integral.
 \end{proof}
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{BE25}
 \bibitem[BE25]{BE} R. Bianchini and T. M. Elgindi, Finite-time singularity formation for scalar stretching equations, \emph{Nonlinearity} \textbf{38} (2025), 075003. \doi{10.1088/1361-6544/addcae}. \arx{2407.16450}.
