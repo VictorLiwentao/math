@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A real Banach space with distinct Lipschitz and linear numerical indices},pdfsubject={Functional analysis and Banach space geometry}}
 \newtheorem{theorem}{Theorem}[section]
@@ -22,26 +22,23 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
 \DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Lipschitz and linear numerical indices]{A real Banach space with distinct\\Lipschitz and linear numerical indices}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries A real Banach space with distinct\\Lipschitz and linear numerical indices}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \newcommand{\e}{\mathrm i}
 \newcommand{\vL}{v_{\mathrm L}}
 \newcommand{\nL}{n_{\mathrm L}}
 \newcommand{\ind}{\mathbf 1}
 \begin{document}
+\maketitle
 \begin{abstract}
 We construct a real Banach space $X$ with Lipschitz numerical index
 zero and linear numerical index at least $1/20$. A Lipschitz section of
@@ -51,9 +48,18 @@ annihilates all but countably many unit vectors. By testing the sums
 and differences of pairs of plane coordinates, we turn this restriction
 into a lower bound for the numerical radius of every linear operator.
 \end{abstract}
-\maketitle
 
-\section{Two numerical indices}
+
+\section{Introduction}
+A quarter turn of the real Euclidean plane has norm one and numerical
+radius zero. Every unit vector is sent into its tangent line. Since
+the quarter turn is linear, allowing arbitrary Lipschitz maps makes
+no difference to the infimum of the numerical radius on this space.
+We construct a real Banach space on which a sequence of Lipschitz
+maps comes arbitrarily close to the same tangency condition, whereas
+every linear operator of norm one misses it by a fixed amount.
+
+\subsection{The real numerical index problem}
 
 Let $X$ be a real Banach space. For $h\ne0$ write
 $J(h)=\{x^*\in X^*:\norm{x^*}=1,\ x^*(h)=\norm h\}$.
@@ -74,11 +80,16 @@ operators of norm one gives the respective indices
 \]
 In particular $\nL(X)\le n(X)$.
 
-Wang, Huang and Tan asked whether strict inequality can occur
-\cite[Problem 4.13 in the preprint]{WHT}. The scalar field matters.
-On the real side P\'erez-Hern\'andez \cite[Theorems 2.1 and 3.1]{PH}
-proved equality for all separable spaces and all dual spaces.
-We give a real example in which only one of the two indices vanishes.
+Wang, Huang and Tan \cite[Problem 4.13 in the preprint]{WHT} asked whether the
+inequality can be strict. Over the complex field it can already be
+strict on the Hilbert space $\C^2$, where a real-linear map may
+compete against complex-linear operators \cite[Introduction]{PH}.
+For real spaces, Wang, Huang and Tan \cite[Theorem 3.4]{WHT} proved equality for separable real spaces with the
+Radon--Nikod\'ym property. P\'erez-Hern\'andez
+\cite[Theorems 2.1 and 3.1]{PH} established it for all separable
+real spaces and all real dual spaces, and discussed the conjecture
+that it holds for every real Banach space. We give a counterexample
+to this real conjecture.
 
 \begin{theorem}\label{thm:main}
 There is a real Banach space $X$ such that
@@ -86,6 +97,8 @@ There is a real Banach space $X$ such that
                    \nL(X)=0,\qquad n(X)\ge 1/20 .
 \]
 \end{theorem}
+
+\subsection{How to distinguish the two classes of maps}
 
 The construction begins with a quotient $q\colon Z\to c_0(\Gamma)$
 having a Lipschitz right inverse. We pair each quotient coordinate with
@@ -100,6 +113,13 @@ radius must approximate a rotation generator on each such test. Every
 coordinate has a partner on which the linear lifting vanishes. Applying
 both tests with that partner forces the original coordinate to have
 small output.
+The order of these choices matters. For each fixed linear operator,
+the set of coordinates that it can lift is countable. The partner
+can therefore be chosen \emph{after} specifying both the operator and
+the coordinate to be estimated. In contrast, the norm, defined in
+Section~2, includes all partners from the start. Section~3 gives the
+Lipschitz maps, and Section~4 proves the uniform lower bound, allowing
+arbitrary interactions between the blocks.
 
 \section{The quotient and the norm}
 
@@ -171,6 +191,31 @@ Our example is the Banach space
 Its norm is the supremum of the block norms, which tend to zero along
 each vector. We also use $g_\gamma$ and $L_{\alpha\beta}^\sigma$ on
 $X$ by projecting first onto the block in question.
+
+\subsection{Why one coordinate at a time would fail}
+Consider the simpler block norm
+\[
+ \norm{(z,y)}_{\rm one}=
+ \max\{\norm z_\infty,\sup_{\gamma}|g_\gamma(z,y)|\}.
+\]
+Although a linear right inverse to $q$ is impossible, a single
+coordinate admits a norm-one lift. For any $\alpha$ define
+\[
+ T_\alpha(z,y)=\left(-R^{-1}y_\alpha\ind_{A_\alpha},
+                      R(qz)_\alpha e_\alpha\right).
+\]
+The output in plane $\alpha$ is $\e g_\alpha(z,y)$ and all other
+plane outputs vanish. Thus $\norm{T_\alpha}=1$ in the simpler norm,
+with equality witnessed by $(0,e_\alpha)$. For real $t$,
+\[
+ \norm{I+tT_\alpha}_{\rm one}
+ \le\max\{1+|t|/R,\sqrt{1+t^2}\}.
+\]
+Applying a norming functional at a unit vector and letting $t$ approach
+zero from both sides gives $v(T_\alpha)\le1/R$. Extending by zero on
+the other blocks would therefore make the linear index of the
+resulting sum zero. The pair tests in \eqref{eq:norm} prevent this
+local rotation while allowing a simultaneous rotation of all planes.
 
 \section{Simultaneous Lipschitz rotations}
 
@@ -293,6 +338,10 @@ The uncountable index set is used after $T$ is fixed, when choosing
 a partner outside $D_R$. The Lipschitz rotations act on every column.
 The lower bound for the linear index requires only one unused partner
 for each column tested. The estimate does not give the exact value of $n(X)$.
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{WHT14}
 \bibitem[AL78]{AL}

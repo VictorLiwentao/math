@@ -1,8 +1,8 @@
 # A real Banach space with distinct Lipschitz and linear numerical indices
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Original draft](../../drafts/44-lipschitz-and-linear-numerical-indices.md) · [Preprint index](../)
+[Preprint](paper.pdf) · [LaTeX](paper.tex) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/90c80bbc9d1b7bf2750a71c7b75bba057f93a966/docs/research-notes/2026-12-27-28/preprints/numerical-indices/paper.pdf) · [Original draft](../../drafts/44-lipschitz-and-linear-numerical-indices.md) · [Preprint index](../)
 
-[Wang, Huang and Tan, Problem 4.13 in the preprint](https://arxiv.org/abs/1211.5753) ask whether strict inequality can occur. [Pérez-Hernández](https://arxiv.org/abs/2507.18208) proves equality for separable real spaces and real dual spaces. This example is a nonseparable real space. The proof gives a lower bound of 1/20 for the classical index without computing its exact value.
+[Wang, Huang and Tan, Problem 4.13 in the preprint](https://arxiv.org/abs/1211.5753) ask whether strict inequality can occur. The complex case already has a two-dimensional example. [Pérez-Hernández](https://arxiv.org/abs/2507.18208) proves equality for separable real spaces and real dual spaces. This example is a nonseparable real space. The proof gives a lower bound of 1/20 for the classical index without computing its exact value.
 
 ## Formalization target
 
