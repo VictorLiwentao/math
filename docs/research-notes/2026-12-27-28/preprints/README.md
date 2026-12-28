@@ -1,0 +1,9 @@
+# Research preprints · December 2026
+
+[Full working collection](../) · [Machine-readable index](../index.json)
+
+These revisions expand the arguments in the linked drafts. Each source is a self-contained pdfLaTeX file. The notes identify the original questions, the scope of the results and the statements to formalize. These are written proofs without a Lean verification claim.
+
+| Paper | Pages | Materials |
+| --- | ---: | --- |
+| [Marstrand’s density theorem for arbitrary norms in every dimension](marstrand-density/paper.pdf) | 5 | [TeX](marstrand-density/paper.tex) · [Scope and formalization](marstrand-density/) · [Draft](../drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) |

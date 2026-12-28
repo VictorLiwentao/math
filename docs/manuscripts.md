@@ -4,7 +4,7 @@ This index lists 325 catalogue papers, two expositions and 32 supplementary rese
 
 [209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [34 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
-The [27–28 December collection](research-notes/2026-12-27-28/) adds 51 working drafts outside this edition, with a [separate PDF index](research-index-2026-12-28.pdf).
+The [27–28 December collection](research-notes/2026-12-27-28/) adds 51 working drafts outside this edition, with a [separate PDF index](research-index-2026-12-28.pdf). [Revised preprints](research-notes/2026-12-27-28/preprints/).
 
 ## Reading the proofs
 

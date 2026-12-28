@@ -1,0 +1,428 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Marstrand's density theorem for arbitrary norms in every dimension},pdfsubject={Geometric measure theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Density in finite-dimensional normed spaces]{Marstrand's density theorem for\\arbitrary norms in every dimension}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\bN}{B_N}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\begin{abstract}
+A nonzero Radon measure on a finite-dimensional normed space can have
+positive finite $s$-density almost everywhere only for integral $s$.
+At almost every point it has a flat tangent. We prove a quantitative
+version in which the gap between upper and lower densities is uniform
+over all norms of fixed dimension, for exponents bounded away from the
+integers in a compact interval. The proof constructs a matrix of trace
+one whose rows are divergence-free with respect to a uniform measure.
+On a tangent with a maximal space of translation symmetries, a second
+trace formula recovers the dimension of that space. A reduction of the
+ambient dimension justifies differentiating the norm even when its unit
+ball has faces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In the Euclidean density theorem of Marstrand \cite{Mar}, the exponent
+is forced to be an integer by a hypothesis involving only the masses of
+small balls. Replacing the Euclidean ball by a fixed symmetric convex
+body changes the hypothesis. Equivalence of norms compares the upper
+and lower densities, but gives no equality between them. The question
+whether integrality survives this change appears in
+\cite{Ch,DL}. Lorent \cite{Lor} treated polytope norms for exponents
+between one and two. Del Nin and Merlo \cite[Theorem 1.1]{DM} proved
+integrality for every norm on the plane.
+
+Fix a norm $N$ on $\R^n$ and put $\bN(x,r)=\{y:N(y-x)<r\}$.
+All measures are positive Radon measures unless specified. Write
+$D_{x,r}(y)=(y-x)/r$ and use vague convergence, tested on continuous
+functions of compact support. For a linear subspace $W$ of dimension $k$
+write
+\[
+ \lambda_W=\frac{\HH^k\!\restriction W}{\HH^k(W\cap\bN(0,1))}.
+\]
+Here $\HH^k$ is Euclidean Hausdorff measure. The normalizing ratio
+removes the dependence on the auxiliary scalar product.
+
+\begin{theorem}\label{thm:main}
+Suppose $\mu\ne0$, $s>0$, and at $\mu$-almost every $x$ the limit
+\[
+ \theta(x)=\lim_{r\downarrow0}\frac{\mu(\bN(x,r))}{r^s}
+\]
+exists in $(0,\infty)$. Then $s$ is an integer. At $\mu$-almost every
+$x$ there are an $s$-plane $W$ and radii $r_j\downarrow0$ such that
+\[
+  \frac{(D_{x,r_j})_\#\mu}{\theta(x)\,r_j^s}
+       \ \longrightarrow\ \lambda_W .
+\]
+\end{theorem}
+
+The first assertion answers \cite[Conjecture 10.9]{DL}. The second
+asserts existence along a sequence. The argument does not establish
+uniqueness of tangents or the analogue for arbitrary norms of Preiss's
+Euclidean rectifiability theorem \cite{Pre}.
+
+\begin{theorem}\label{thm:gap}
+Let $J\subset(0,\infty)$ be compact and disjoint from the integers.
+There is $\delta>0$ depending only on $n$ and $J$ such that, for every
+norm $N$, every $s\in J$ and every $\mu$, one has
+\[
+ \limsup_{r\downarrow0}\frac{\mu(\bN(x,r))}{r^s}
+ \ \ge\ (1+\delta)\liminf_{r\downarrow0}\frac{\mu(\bN(x,r))}{r^s}
+\]
+at $\mu$-almost every point with positive finite lower density.
+\end{theorem}
+
+\subsection{The two traces}
+The central case is a measure $\nu$ for which every ball centered on its
+support has mass $r^s$. We allow changes of center and scale, and take
+limits. Among these measures choose one with the smallest possible
+ambient span. Within that class maximize the dimension $k$ of a space
+$W$ of translation symmetries.
+
+A radial potential is constant on the support. Its first variation
+vanishes by the minimality of the span. Pairing this identity at two
+points gives a matrix field $M$ with divergence-free rows relative to
+$\nu$. The decisive identities, with $P_W$ orthogonal projection, are
+\begin{equation}\label{eq:intro}
+        \tr M=1,\qquad \tr(MP_W)=k/s .
+\end{equation}
+Homogeneity gives the first identity. Translation along $W$ gives the
+second. At a differentiation point of $M$, each row becomes a constant
+direction of translation symmetry of a tangent. Maximality forces all
+the rows into $W$, so the two traces coincide. This use of the row
+space requires neither positivity nor symmetry of $M$.
+
+\section{Choice of a uniform measure}
+Call $\nu$ normalized $s$-uniform if $0\in\supp\nu$ and
+$\nu(\bN(y,t))=t^s$ for every $y\in\supp\nu$ and $t>0$. Set
+\[
+ \mathcal D_{y,t}\nu=t^{-s}(D_{y,t})_\#\nu .
+\]
+We prove the following statement for a family, since a flat measure
+obtained from an arbitrary uniform measure need not a priori be a
+tangent at the point of interest.
+
+\begin{prop}\label{prop:flat}
+Let $\CC$ be a nonempty vaguely closed family of normalized $s$-uniform
+measures, $s>0$. Suppose $\mathcal D_{y,t}\nu\in\CC$ whenever
+$\nu\in\CC$, $y\in\supp\nu$ and $t>0$. Then $\CC$ contains a measure
+$\lambda_W$ with $\dim W=s$.
+\end{prop}
+
+Uniform mass bounds on compact sets give sequential compactness of
+$\CC$. Choose $\nu$ as in the introduction and write
+$L=\operatorname{span}(\supp\nu)$, $m=\dim L$. More precisely, minimize
+$m$ first, then maximize $\dim W$ among pairs $(\nu,W)$ of that minimal
+span dimension for which $\nu$ is invariant under every translation by
+a vector in $W$. Both choices are among integers in $[0,n]$. Since
+$s>0$, $m\ge1$. Since the support lies in $L$, so does $W$.
+
+Every limit of $\mathcal D_{y_j,t_j}\nu$ with centers on the support
+is supported in $L$, spans $L$ by minimality, and is invariant under
+$W$. For the last claim, translation by $w$ after rescaling corresponds
+to translation by $t_jw$ before rescaling. These facts apply also when
+the centers vary. From here through Section~\ref{sec:matrix} we
+differentiate within $L$ and restrict $N$ to $L$.
+
+\begin{lemma}\label{lem:convex}
+Every finite convex function on $L$ is differentiable $\nu$-almost
+everywhere.
+\end{lemma}
+\begin{proof}
+Let $h$ be such a function. If the assertion fails, there is a compact
+ball in which the set of points where $\partial h$ has diameter at least
+$a>0$ has positive measure. Indeed a finite convex function on all of
+$L$ is locally Lipschitz and differentiability is equivalent to having
+a unique subgradient. Its subgradients over this ball are bounded and
+their graph is closed.
+
+Cover the possible subgradients by finitely many closed balls of radius
+$\eps<a/4$. There is a positive-measure set $E$ on which $\partial h$
+meets the same two balls, centered at $p,q$ with $|p-q|\ge a-2\eps$.
+The sets in question are measurable by compactness of the restricted
+graph. For $x,y\in E$, monotonicity of the subdifferential, first using
+a subgradient near $p$ at $x$ and one near $q$ at $y$, then reversing
+the choices, gives
+\[
+        |(p-q)\cdot(x-y)|\le 2\eps |x-y|.
+\]
+Take a Euclidean density point $x\in E\cap\supp\nu$ for $\nu$ and a
+limit of $\mathcal D_{x,t}\nu$ as $t\downarrow0$ along a sequence.
+For each $R<\infty$ the rescaled mass from $E^c$ in the Euclidean ball
+of radius $R$ tends to zero, since $\nu(B(x,Rt))=O_R(t^s)$. Thus the
+limit is supported on the closed cone
+$|(p-q)\cdot z|\le 2\eps|z|$.
+
+Now let $\eps\downarrow0$, taking a convergent subsequence both of these
+measures in $\CC$ and of the unit normals $(p-q)/|p-q|$. Every compact
+set disjoint from the limiting hyperplane misses the cones eventually.
+The resulting measure is supported on a proper hyperplane of $L$,
+contrary to minimality.
+\end{proof}
+
+The lemma applies separately to each translate of the norm. No
+exceptional set common to uncountably many translates is needed.
+
+\section{A divergence equation and its traces}\label{sec:matrix}
+Fix $0\le\varphi\in C_c^\infty((1,2))$, not identically zero, and put
+$\psi(t)=\int_t^\infty\varphi(u)\dd u$. Denote the gradient of $N$
+by $g$ where it exists and set $g=0$ elsewhere. This is a bounded
+Borel odd vector field.
+
+\begin{lemma}\label{lem:stat}
+For every $x\in\supp\nu$ and $r>0$,
+\begin{equation}\label{eq:stat}
+ \int\varphi(N(x-y)/r)g(x-y)\dd\nu(y)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The potential $F_r(x)=\int\psi(N(x-y)/r)\dd\nu(y)$ is constant on
+$\supp\nu$ by integration over balls. For each fixed $x$,
+Lemma~\ref{lem:convex} applied in $y$ shows that the integrand is
+differentiable in $x$ for almost every $y$. For increments of length
+at most one, the first-order remainder divided by the increment length
+is bounded by a constant depending on $r$ times the indicator of a
+bounded set. Thus $F_r$ is differentiable at $x$, and the left side
+of \eqref{eq:stat} is $-r\nabla F_r(x)$.
+
+For $x$ on the support and bounded $z$ with $x+tz\in\supp\nu$, we
+have $\nabla F_r(x)\cdot z=o(1)$ uniformly as $t\downarrow0$.
+Consequently any tangent at $x$ has support perpendicular to that
+gradient. Such a tangent spans $L$, proving the claim.
+\end{proof}
+
+Put $C_s=s\int_0^\infty t^s\varphi(t)\dd t$ and, with $z=x-y$, set
+\[
+ M_r(x)=\frac{1}{C_s r^{s+1}}
+     \int\varphi(N(z)/r)\,g(z)\otimes z\dd\nu(y),
+ \qquad (a\otimes b)_{ij}=a_i b_j .
+\]
+These matrices are uniformly bounded on $\supp\nu$, since $|z|=O(r)$
+on the annulus and its mass is at most $(2r)^s$.
+
+\begin{lemma}\label{lem:trace}
+For every $x\in\supp\nu$ and $r>0$,
+\[
+ \tr M_r(x)=1,\qquad v^{\mathsf T}M_r(x)v=1/s
+                 \quad(v\in W,\ |v|=1).
+\]
+\end{lemma}
+\begin{proof}
+The radial variable $N(x-y)$ has image measure $s t^{s-1}\dd t$.
+Euler's identity $g(z)\cdot z=N(z)$ holds almost everywhere in $y$
+by Lemma~\ref{lem:convex}. Thus the trace numerator is $C_s r^{s+1}$.
+
+For a unit $v\in W$ the integral of
+$(v\cdot(z-hv))\psi(N(z-hv)/r)$ is constant in $h$ by invariance of
+$\nu$. Differentiate at zero as in Lemma~\ref{lem:stat}. This gives
+\[
+ \int(v\cdot z)(v\cdot g(z))\varphi(N(z)/r)\dd\nu(y)
+   =r\int\psi(N(z)/r)\dd\nu(y)
+   =r^{s+1}\int_0^\infty u^s\varphi(u)\dd u .
+\]
+The last equality follows by interchanging the two integrals.
+\end{proof}
+
+Pass along $r\downarrow0$ to a weak-star limit $M$ in
+$L^\infty(\nu)$. This is sequential on bounded sets since $L^1(\nu)$
+is separable. Summing over a fixed orthonormal basis of $W$ gives
+\eqref{eq:intro} almost everywhere.
+
+\begin{lemma}\label{lem:div}
+For every $A\in C_c^\infty(L,L)$ one has
+$\int M:DA\dd\nu=0$, with $M:DA=\sum_{i,j}M_{ij}\partial_j A_i$.
+\end{lemma}
+\begin{proof}
+Pair \eqref{eq:stat} with $A(x)$, integrate in $x$ and exchange the
+variables in a second copy. Oddness gives
+\[
+ \iint\varphi(N(z)/r)\,g(z)\cdot(A(x)-A(y))\dd\nu(y)\dd\nu(x)=0 .
+\]
+For $r\le1$ the contributing pairs lie in a fixed compact set.
+Replacing the difference by $DA(x)z$ costs $O(r^2)$ per pair and
+$O(r^{s+2})$ in total. Division by $C_s r^{s+1}$ gives
+$\int M_r:DA\dd\nu=O(r)$. Pass to the weak-star limit.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:flat}]
+Choose $x\in\supp\nu$ where \eqref{eq:intro} holds and every entry
+of $M$ has a Lebesgue value relative to $\nu$. Take
+$\nu_j=\mathcal D_{x,t_j}\nu\to\lambda$ with $t_j\downarrow0$.
+For each finite $R$,
+\[
+ \int_{B(0,R)}|M(x+t_jz)-M(x)|\dd\nu_j(z)\longrightarrow0
+\]
+by differentiation and the local growth bound. Apply
+Lemma~\ref{lem:div} to $y\mapsto t_j A((y-x)/t_j)$ and divide by
+$t_j^s$. The preceding estimate allows us to freeze the matrix before
+passing to the vague limit. Thus $\int M(x):DA\dd\lambda=0$.
+
+For a row $w$ of $M(x)$ this gives
+$\int w\cdot\nabla f\dd\lambda=0$ for all smooth compactly supported
+$f$. Applying it also to translates of $f$ shows that
+$h\mapsto\int f(z+hw)\dd\lambda(z)$ has zero derivative everywhere.
+Hence $\lambda$ is invariant under $W+\R w$. It belongs to $\CC$ and
+spans $L$, so maximality forces $w\in W$. This holds for every row.
+Now $M(x)P_W=M(x)$, and \eqref{eq:intro} gives $1=k/s$.
+
+Finally, $W$-invariance gives $\nu=(\HH^k\!\restriction W)\otimes\sigma$
+in $L=W\oplus W^\perp$ for a Radon measure $\sigma$. Indeed, fixing a
+bounded Borel set in $W^\perp$ gives a translation-invariant measure
+on $W$, and its multiple of Lebesgue measure is read off on a unit
+cube. Since $0\in\supp\nu$ and $s=k$,
+\[
+ 1=r^{-k}\nu(\bN(0,r))=\int V(v/r)\dd\sigma(v),\qquad
+ V(a)=\HH^k\{w\in W:N(w+a)<1\}.
+\]
+The bounded function $V$ vanishes outside a bounded set and is
+positive near zero. Dominated convergence as $r\downarrow0$ yields
+$V(0)\sigma(\{0\})=1$. This atom exhausts the integral at every
+radius. Letting the radius grow shows $\sigma$ has no other mass,
+so $\nu=\lambda_W$.
+\end{proof}
+
+\section{Returning to the original measure}
+We give the recentering argument to ensure the flat measure belongs
+to the tangent family at the original point. See also \cite{Pre,DL}
+for the general tangent-measure method.
+
+\begin{lemma}\label{lem:center}
+Under the assumptions of Theorem~\ref{thm:main}, for almost every $x$
+the limit points of $\mathcal D_{x,r}\mu/\theta(x)$ as $r\downarrow0$
+form a family as in Proposition~\ref{prop:flat}.
+\end{lemma}
+\begin{proof}
+Use first the unnormalized rescalings $\mathcal D_{x,r}\mu$. Finite
+upper density gives relative compactness at small scales. The limit
+family at $x$ is nonempty and closed. For a limit $\tau$, comparison
+at radii $t-\eps$ and $t+\eps$, followed by $\eps\downarrow0$, gives
+$\tau(\bN(0,t))=\theta(x)t^s$ for every $t>0$.
+
+Take a countable base of open sets $O$ for the metrizable vague
+topology on positive Radon measures and set
+\[
+ E_{O,m}=\{x:\mathcal D_{x,r}\mu\notin O
+                         \text{ for all }0<r<1/m\},\quad m\in\N,\ m\ge1 .
+\]
+These are measurable since rational radii suffice by continuity.
+Outside a common null set each $x$ is a density point of every such
+set containing it.
+
+Fix such an $x$ with positive finite density. Let
+$\mathcal D_{x,r_j}\mu\to\tau$ and $y\in\supp\tau$. If
+$\mathcal D_{y,1}\tau$ is absent from the limit family, take a basic
+neighborhood $O$ of this measure whose closure misses the family.
+Relative compactness gives $x\in E_{O,m}$ for some $m$. On bounded
+sets the rescaled mass from the complement of $E_{O,m}$ vanishes,
+whereas every neighborhood of $y$ has positive lower limiting mass.
+By taking successively smaller neighborhoods we obtain $x_j\in E_{O,m}$
+with $(x_j-x)/r_j\to y$. Then
+$\mathcal D_{x_j,r_j}\mu\to\mathcal D_{y,1}\tau$, contradicting
+avoidance of $O$.
+
+Dilation by a fixed factor just changes the sequence of radii.
+Recentering therefore gives the same ball formula at every support
+point. Division by $\theta(x)$ proves the lemma.
+\end{proof}
+
+Theorem~\ref{thm:main} follows by applying Proposition~\ref{prop:flat}
+to this family.
+
+\section{Uniformity over norms}
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Suppose the assertion fails. For $j\ge1$ choose a norm $N_j$, an exponent $s_j\in J$ and a measure $\mu_j$ with
+upper-to-lower density ratio less than $b_j=1+1/j$ on a positive-measure
+set of points with positive finite lower density.
+
+A change of basis gives
+$|z|/\sqrt n\le N_j(z)\le\sqrt n\,|z|$. Indeed choose $n$ vectors
+in the unit ball maximizing the absolute determinant. The coordinates
+of every point in the ball in this basis have modulus at most one by
+column replacement, and the ball contains the coordinate cross-polytope.
+Transporting the measure preserves the ball ratios. Thus along a
+subsequence $N_j\to N$ locally uniformly and $s_j\to s\in J$.
+
+Choose $a_j,\rho_j>0$ and a set $E_j$ of positive measure such that
+for all $x\in E_j$ and $0<r<\rho_j$,
+\[
+ a_j r^{s_j}\le\mu_j(B_{N_j}(x,r))\le b_j^4 a_j r^{s_j}.
+\]
+To see this, group lower densities into intervals $[b_j^l,b_j^{l+1})$,
+$l\in\Z$, and take $a_j=b_j^{l-1}$. The strict slack on both sides
+allows a common cutoff radius on a positive-measure subset by countable
+exhaustion. It suffices to test rational radii from below.
+
+At a density point $x_j\in E_j$ take a limit $\nu_j$ of the blow-ups
+$(D_{x_j,t})_\#\mu_j/(a_j t^{s_j})$ as $t\downarrow0$. For each
+$y\in\supp\nu_j$ we can approximate $y$ by rescaled centers from
+$E_j$ as in Lemma~\ref{lem:center}. Applying the two bounds there at
+radii $(r\pm\eps)t$ and passing to the limit gives
+\[
+ r^{s_j}\le\nu_j(B_{N_j}(y,r))\le b_j^4 r^{s_j}.
+\]
+The same holds at zero directly, so $0\in\supp\nu_j$.
+
+Uniform equivalence of the norms and compactness of $J$ give local
+mass bounds independent of $j$. Take a vague limit $\nu$. At each
+$y\in\supp\nu$ choose $y_j\in\supp\nu_j$ tending to $y$. For a fixed
+$r$ the closed $N$-ball of radius $r-\eps$ at $y$ is eventually
+contained in $B_{N_j}(y_j,r)$, which itself lies inside the open
+$N$-ball of radius $r+\eps$. The open- and closed-set inequalities for vague convergence give
+\[
+ \nu(B_N(y,r-\eps))\le\liminf_j\nu_j(B_{N_j}(y_j,r))
+ \le\limsup_j\nu_j(B_{N_j}(y_j,r))\le\nu(\overline B_N(y,r+\eps)).
+\]
+The two middle quantities equal $r^s$. Apply this sandwich with
+$r$ replaced by $r+\eps$ and $r-2\eps$, then let $\eps\downarrow0$.
+This gives $\nu(B_N(y,r))=r^s$ without a prior assumption about spheres.
+The centered bounds again ensure
+$0\in\supp\nu$. The same argument for a fixed norm and exponent
+shows that the family of all normalized $s$-uniform measures is closed.
+It is stable under recentering and dilation, so
+Proposition~\ref{prop:flat} contradicts $s\in J$.
+\end{proof}
+
+\begin{thebibliography}{DM25}
+\bibitem[Ch02]{Ch} M. Chleb\'ik, Geometric measure theory: selected concepts, results and problems, in \emph{Handbook of Measure Theory}, North-Holland, 2002, 1011--1036.
+\bibitem[DL08]{DL} C. De Lellis, \emph{Rectifiable Sets, Densities, and Tangent Measures}, Z\"urich Lectures in Advanced Mathematics, EMS, 2008. \href{https://www.math.ias.edu/delellis/sites/math.ias.edu.delellis/files/Delellis_note136_corrected.pdf}{Lecture notes, Conjecture 10.9}.
+\bibitem[DM25]{DM} G. Del Nin and A. Merlo, Marstrand's density theorem for arbitrary norms in the plane, 2025. \arx{2508.15400}.
+\bibitem[Lo07]{Lor} A. Lorent, A Marstrand theorem for measures with polytope density, \emph{Math. Ann.} \textbf{338} (2007), 451--474.
+\bibitem[Ma64]{Mar} J. M. Marstrand, The $(\phi,s)$ regular subsets of $n$-space, \emph{Trans. Amer. Math. Soc.} \textbf{113} (1964), 369--392.
+\bibitem[Pr87]{Pre} D. Preiss, Geometry of measures in $\R^n$: distribution, rectifiability, and densities, \emph{Ann. of Math.} (2) \textbf{125} (1987), 537--643.
+\end{thebibliography}
+\end{document}

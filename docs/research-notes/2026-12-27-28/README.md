@@ -1,8 +1,8 @@
 # Research notes · 27–28 December 2026
 
-Wentao Li and Codex (OpenAI) · [Index PDF](../../research-index-2026-12-28.pdf) · [Machine-readable index](index.json) · [Checks](#reproducing-the-checks) · [Significance estimates](estimates.md)
+Wentao Li and Codex (OpenAI) · [Revised preprints](preprints/) · [Index PDF](../../research-index-2026-12-28.pdf) · [Machine-readable index](index.json) · [Checks](#reproducing-the-checks) · [Significance estimates](estimates.md)
 
-The 51 documents below include 39 Markdown manuscripts and 12 papers with PDF and LaTeX sources. They include companion arguments, partial answers and cases with prior work. The summaries describe the claims in the drafts. None of these manuscripts has a Lean verification in this collection.
+The original collection contains 39 Markdown manuscripts and 12 papers with PDF and LaTeX sources. Links to later preprints appear alongside the original drafts. They include companion arguments, partial answers and cases with prior work. The summaries describe the claims in the drafts. None of these manuscripts has a Lean verification in this collection.
 
 The polar-code papers address the universality and form of the scaling law. The [exact exponent question](https://www.proofatlas.ai/open-problems/#problem-scaling-exponent-for-polar-codes-on-binary-memoryless-symmetric-channels) remains open. The [random-cluster paper](papers/fk-boundary/) explains which scaling conclusions require external inputs. ProofAtlas ranks refer to the [December 24 list](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json). AIM numbers refer to [M. Colbrook’s problem collection](https://github.com/MColbrook/AIM).
 
@@ -48,7 +48,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
-| 22 | [Marstrand’s density theorem for arbitrary norms](drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) | Argues that positive finite density almost everywhere forces an integer exponent in every finite-dimensional real normed space. |
+| 22 | [Marstrand’s density theorem for arbitrary norms](drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) · [PDF](preprints/marstrand-density/paper.pdf) · [TeX](preprints/marstrand-density/paper.tex) | Argues that positive finite density almost everywhere forces an integer exponent in every finite-dimensional real normed space. |
 | 23 | [A non-Hilbertian tangent plane](drafts/23-a-non-hilbertian-tangent-plane.md) | Constructs an infinitesimally Hilbertian space satisfying a Poincaré inequality with a maximum-norm plane as a tangent almost everywhere. |
 | 24 | [Weighted graphs approximating Euclidean space](drafts/24-weighted-graphs-approximating-euclidean-space.md) | Builds bounded-degree weighted lattice graphs with uniformly bounded additive error in every finite dimension. |
 | 25 | [Separation modulus of normed spaces](drafts/25-separation-modulus-of-normed-spaces.md) | **Priority unclear.** Relates random partitions to Dirichlet eigenvalues and Gaussian contractions. See also Su, Sun and Xiong on the isomorphic reverse isoperimetry conjecture and the [earlier projection body formula](../metric-geometry-and-degrees/separation-modulus/). |
@@ -91,7 +91,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 
 ## Reproducing the checks
 
-Each paper folder contains the TeX source and its own notes. Compile `paper.tex` twice with pdfLaTeX in that folder. The Lipschitz dimension paper uses `enumitem`. The scripts below test finite calculations and examples. The analytic arguments are in the manuscripts.
+Each paper folder contains the TeX source and its own notes. For the revised papers, see the [preprint index](preprints/README.md). Compile `paper.tex` twice with pdfLaTeX in that folder. The Lipschitz dimension paper uses `enumitem`. The scripts below test finite calculations and examples. The analytic arguments are in the manuscripts.
 
 Run from this directory with Python 3 and a Node.js version supporting BigInt.
 
