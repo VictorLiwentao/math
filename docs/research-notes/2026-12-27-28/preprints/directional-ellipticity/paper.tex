@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={No uniform modulus of continuity under directional nonlocal ellipticity},pdfsubject={Nonlocal elliptic equations}}
 \newtheorem{theorem}{Theorem}[section]
@@ -22,36 +22,46 @@
 \newcommand{\dd}{\mathop{}\!d}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Directional nonlocal ellipticity]{No uniform modulus of continuity\\under directional nonlocal ellipticity}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries No uniform modulus of continuity\\under directional nonlocal ellipticity}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \begin{document}
-\begin{abstract}
-We construct smooth, uniformly bounded harmonic functions for nonlocal
-operators whose jump measures are even and satisfy upper and directional
-lower bounds on every scale. Their oscillation on balls shrinking to the
-origin stays bounded below. For fixed dimension at least two the construction
-works at small positive orders, and for each order below two it works in
-sufficiently high dimension. The measures are comparable to a single
-atomic measure. We first prescribe two nearly disjoint stationary laws
-by adjusting symmetric jump rates on a torus. Mixing the rates gives a
-slowly relaxing mode. Two distant pairs of jumps then turn its rescalings
-into exact solutions.
-\end{abstract}
 \maketitle
-\section{The estimate and the counterexample}
+\begin{abstract}
+We construct smooth compactly supported solutions of nonlocal equations
+with a uniform global bound and no common interior modulus of continuity.
+The jump measures are even, satisfy the directional ellipticity bounds of
+Fern\'andez-Real and Ros-Oton, and are uniformly comparable to one
+fixed atomic measure. The construction works at small positive orders
+in each dimension at least two, and in sufficiently high dimension for
+each fixed order below two.
+\end{abstract}
+
+\section{Introduction}
+
+An even jump measure can be supported on the coordinate axes and still
+have a nondegenerate second moment in every direction. For a
+translation-invariant equation, such directional bounds on annuli,
+together with an upper bound on the mass of the jumps, suffice for
+interior regularity \cite[Chapter 2]{FR}. What happens if the weights
+of the jumps are allowed to vary from point to point?
+
+Fern\'andez-Real and Ros-Oton \cite[\S3.6.4, Open question 3.4]{FR}
+ask for a uniform interior H\"older estimate in this setting.
+We show that the oscillation can stay bounded away from zero on balls
+shrinking to a point. In our examples the locations of all jumps are
+fixed. Only their weights change, and each weight is a smooth function
+of the starting point.
+
+\subsection{Ellipticity and the counterexample}
+
 Let $0<\beta=2s<2$. For a nonnegative even measure $K_x$ on
 $\R^n\setminus\{0\}$ with $\int(1\wedge |y|^2)K_x(\dd y)<\infty$, write
 \[
@@ -64,13 +74,13 @@ where balls on the jump side are centered at zero:
  r^{\beta-2}\int_{B_{\Lambda r}\setminus B_r}|e\cdot y|^2 K_x(\dd y)
        \ge\lambda .
 \end{equation}
-The lower bound detects every direction but allows all jumps to lie on
-the coordinate axes. For translation-invariant operators such bounds
-give interior regularity. Fern\'andez-Real and Ros-Oton
-\cite[Section 3.6.4, Open question 3.4]{FR} ask whether, for measurable
-dependence on $x$, solutions of $L_x U=0$ in $B_1$ satisfy
-$\|U\|_{C^\gamma(B_{1/2})}\le C\|U\|_{L^\infty(\R^n)}$ for some
-$\gamma>0$ and $C$ depending only on the data.
+The proposed estimate for solutions of $L_x U=0$ in $B_1$ is
+\[
+ \|U\|_{C^\gamma(B_{1/2})}\le C\|U\|_{L^\infty(\R^n)},
+\]
+with $\gamma>0$ and $C$ depending only on $n,\beta,\lambda,\Lambda$.
+In particular no modulus of continuity of $x\mapsto K_x$ enters the
+estimate.
 
 \begin{theorem}\label{main}
 For every $n\ge2$ and all sufficiently small $\beta>0$, there are
@@ -86,24 +96,55 @@ measures are comparable, uniformly in $x,m$, to one fixed even measure.
 Each atomic weight depends smoothly on $x$ in $B_1$.
 \end{theorem}
 
-Thus even a common modulus of continuity fails in this class. The
-positive-volume condition on the large values of the kernel used by
-Schwab and Silvestre \cite{SS} is absent. Symmetry here exchanges the
-two jumps from the same base point. Symmetry under exchange of the
-endpoints of an edge, as in the divergence-form problems of
-\cite{Bis,BC}, is a different condition.
+\subsection{Which assumptions fail to give regularity?}
 
-\subsection{Why use two stationary laws?}
-Suppose two probability densities give nearly the same averages to $u$
-and $F$ whenever $(\eta+L)u=\eta F$. If the laws have very little
-overlap we can choose $|F|\le1$ with averages near opposite extremes.
-Then $u$ has large oscillation although $\|Lu\|_\infty\le2\eta$.
-We implement this by mixing two operators with exactly stationary
-Riesz products. Their common small jumps drop out of the error. The
-main difficulty is to make each law stationary using rates bounded
-above and below \emph{independently of the number of factors}.
+The condition on the second moment in \eqref{bounds} tests a direction
+$e$ at a time. For instance, equal masses at $\pm he_a$ on the
+coordinate axes give a contribution proportional to
+$h^2\sum_a|e\cdot e_a|^2=h^2$ for every unit $e$. At the same time
+these atoms occupy zero Lebesgue volume in any annulus. This distinction
+places the example outside the positive-volume hypothesis of Schwab
+and Silvestre \cite{SS}. The construction also allows arbitrarily
+rapid variation of the coefficients. Interior estimates under a
+small-oscillation hypothesis are proved in \cite{Cordes}.
 
-\section{Stationary products on the circle}
+There are two different symmetry conditions for a variable jump
+kernel. Evenness in our problem equates the rates from $x$ to $x+y$
+and from $x$ to $x-y$. In divergence form, symmetry equates the rates
+from $x$ to $x+y$ and from $x+y$ to $x$. The counterexamples of
+Biswas \cite{Bis} and Behn et al.\ \cite{BC} concern this latter
+condition. In the construction below the freedom to choose the reverse
+rate independently is used to prescribe a stationary density.
+
+\subsection{From stationary laws to oscillation}
+
+An operator on a torus with two invariant probability measures of
+disjoint support has a simple obstruction to rapid relaxation.
+For a function $F$ equal to $1$ on one support and $-1$ on the other,
+a solution of $(\eta+L)u=\eta F$ has average $1$ under the first law
+and $-1$ under the second, for every $\eta>0$. Moreover, if
+$\|u\|_\infty\le1$ and $|F|\le1$, then $\|Lu\|_\infty\le2\eta$.
+Our operators have a pair of \emph{approximately} stationary laws.
+To exploit the same calculation, their stationarity errors must be
+small compared with $\eta$.
+
+We first construct two operators separately. In
+Section~\ref{sec:products} their invariant densities are Riesz
+products with $m$ factors. The hard estimate is relative to the
+product at the point in question. A small absolute error in the
+stationary equation could require an arbitrarily large change in a
+jump rate where the density is small.
+
+Section~\ref{sec:periodic} mixes the two operators using these densities.
+Their overlap costs at most $(15/16)^{mn}$, while the largest relevant
+jump rate grows like $B^{m\beta}$ for a frequency ratio $B$.
+The inequality $B^\beta(15/16)^n<1$ explains the two parameter ranges
+in Theorem~\ref{main}. Finally, Section~\ref{sec:harmonic} rescales
+the oscillation to a small ball. The rescaled error is bounded, so
+two pairs of long jumps with prescribed exterior values can cancel
+it exactly by \emph{increasing} their rates.
+
+\section{Stationary products on the circle}\label{sec:products}
 Work on $\T=\R/\Z$ with probability Haar measure. For an even integer
 $B\ge16$ define, for $j\in\Z$,
 \[
@@ -142,7 +183,7 @@ The tail converges uniformly for fixed $m$ since
 $\sum_{i>m}r_i h_i^2<\infty$. We will cancel the $k$th inner sum by
 changing the rate of the $k$th jump.
 
-\smallskip\noindent\emph{A relative multiplier estimate.}
+\smallskip\noindent\textit{The relative multiplier estimate.}
 The frequencies $l$ of $T_k$ satisfy
 $\big||l|/N_k-1\big|\le1/(B-1)$. For $i>k$ define $d_{ki}$ on this
 band by
@@ -199,7 +240,7 @@ in \eqref{repair} cancels exactly the $k$th inner sum of \eqref{error}.
 Self-adjointness of each $D_k$ gives the assertion.
 \end{proof}
 
-\section{A periodic function with small residual}
+\section{A periodic function with small residual}\label{sec:periodic}
 On $\T^n$ let $D_{j,a}$ be the second difference at $\pm h_j e_a$.
 Sum the operators of Lemma~\ref{stationary} over the coordinates to
 obtain $L_\sigma$. Their stationary densities are
@@ -227,8 +268,7 @@ each difference of $u$ is bounded by $4\|u\|_\infty$, and
 $\sum_{j\le m}r_j\le C_\beta B^{m\beta}$. The remaining density factor
 $R_+R_-/(R_++R_-)$ is bounded by the minimum in \eqref{overlap}.
 
-Choose $\theta<1$. For fixed order one first fixes $B$ and takes $n$
-large. For fixed $n$ use the uniform choice of $B$ in the lemma, then
+Choose $\theta<1$. For fixed order first choose $B$ as in Lemma~\ref{stationary} and then increase $n$. For fixed $n$ use the uniform choice of $B$ in the lemma, then
 take $\beta$ small. Constants below may depend on these choices.
 
 \begin{lemma}\label{res}
@@ -266,7 +306,7 @@ $\int R_\sigma(1-\sigma F)\le2q^{mn}$. The two averages of $u$ thus
 tend to opposite endpoints of $[-1,1]$.
 \end{proof}
 
-\section{From a small residual to exact harmonicity}
+\section{From a small residual to exact harmonicity}\label{sec:harmonic}
 \begin{proof}[Proof of Theorem~\ref{main}]
 Let $\ell$ be the largest nonnegative integer with $B^{\ell\beta}\eta\le1$.
 Then $\ell\to\infty$. Periodically extend $u$ and put $V(x)=u(B^\ell x)$.
@@ -338,10 +378,19 @@ $C^\gamma$ seminorm is therefore at least $n^{-\gamma/2}B^{\ell\gamma}$
 for all sufficiently large $m$.
 \end{proof}
 
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
+
 \begin{thebibliography}{FR24}
 \bibitem[BC26]{BC} L. Behn, R. Colombo, X. Fern\'andez-Real, F. Grube, H. Prasad and X. Ros-Oton, The coercivity conjecture for nonlocal energies, 2026. \arx{2611.16682}.
 \bibitem[Bi26]{Bis} A. Biswas, Coercivity and regularity for nonlocal divergence-form operators with measurable kernels, 2026. \arx{2610.06408}.
-\bibitem[FR24]{FR} X. Fern\'andez-Real and X. Ros-Oton, \emph{Integro-Differential Elliptic Equations}, Progress in Mathematics 350, Birkh\"auser, 2024. \doi{10.1007/978-3-031-54242-8}. \arx{2411.12455}.
+\bibitem[FR24a]{FR} X. Fern\'andez-Real and X. Ros-Oton, \emph{Integro-Differential Elliptic Equations}, Progress in Mathematics 350, Birkh\"auser, 2024. \doi{10.1007/978-3-031-54242-8}. \arx{2411.12455}.
+\bibitem[FR24b]{Cordes} X. Fern\'andez-Real and X. Ros-Oton,
+Schauder and Cordes--Nirenberg estimates for nonlocal elliptic equations
+with singular kernels, \emph{Proc. Lond. Math. Soc.} (3) \textbf{129}
+(2024), e12629. \doi{10.1112/plms.12629}.
+
 \bibitem[SS16]{SS} R. W. Schwab and L. Silvestre, Regularity for parabolic integro-differential equations with very irregular kernels, \emph{Anal. PDE} \textbf{9} (2016), 727--772. \doi{10.2140/apde.2016.9.727}.
 \end{thebibliography}
 \end{document}
