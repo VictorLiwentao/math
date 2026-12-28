@@ -20,7 +20,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
-| 04 | [Berger’s slowdown problem](drafts/04-berger-s-slowdown-problem.md) | **AIM 973.** For ballistic random walks under the stated hypotheses, the argument covers dimensions two and three and all positive exponents below the dimension. The endpoint is excluded. |
+| 04 | [Berger’s slowdown problem](drafts/04-berger-s-slowdown-problem.md) · [PDF](preprints/ballistic-slowdown/paper.pdf) · [TeX](preprints/ballistic-slowdown/paper.tex) | **AIM 973.** For ballistic random walks under the stated hypotheses, the argument covers dimensions two and three and all positive exponents below the dimension. The endpoint is excluded. |
 | 05 | [Perfect matchings on one-ended Cayley graphs](drafts/05-perfect-matchings-on-one-ended-cayley-graphs.md) | Constructs a perfect matching as an equivariant function of independent random labels. |
 | 06 | [Constant-rate zero-range processes](drafts/06-constant-rate-zero-range-processes.md) | Proposes the cutoff location at fixed positive density on lattice tori and reflecting boxes in dimensions two and higher. |
 | 07 | [Exclusion on networks with unequal reservoirs](drafts/07-exclusion-on-networks-with-unequal-reservoirs.md) | Derives a cutoff criterion when the reservoir densities stay bounded away from zero and one. |
