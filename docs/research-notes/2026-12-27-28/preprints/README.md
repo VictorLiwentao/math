@@ -6,6 +6,7 @@ These revisions expand the arguments in the linked drafts. Each source is a self
 
 | Paper | Pages | Materials |
 | --- | ---: | --- |
+| [A real Banach space with distinct Lipschitz and linear numerical indices](numerical-indices/paper.pdf) | 4 | [TeX](numerical-indices/paper.tex) · [Scope and formalization](numerical-indices/) · [Draft](../drafts/44-lipschitz-and-linear-numerical-indices.md) |
 | [A linear lower bound for the rescaled squared product overlap of multiqubit states](product-overlap/paper.pdf) | 3 | [TeX](product-overlap/paper.tex) · [Scope and formalization](product-overlap/) · [Draft](../drafts/48-product-overlaps-of-qubit-states.md) |
 | [Linear embeddings of Lipschitz-free spaces determine Euclidean dimension](free-space-dimension/paper.pdf) | 5 | [TeX](free-space-dimension/paper.tex) · [Scope and formalization](free-space-dimension/) · [Draft](../drafts/34-linear-embeddings-detect-dimension.md) |
 | [A purely 1-unrectifiable space with no nonconstant locally flat functions](locally-flat-functions/paper.pdf) | 3 | [TeX](locally-flat-functions/paper.tex) · [Scope and formalization](locally-flat-functions/) · [Draft](../drafts/41-locally-flat-functions.md) |

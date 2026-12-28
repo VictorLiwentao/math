@@ -1,0 +1,312 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A real Banach space with distinct Lipschitz and linear numerical indices},pdfsubject={Functional analysis and Banach space geometry}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Lipschitz and linear numerical indices]{A real Banach space with distinct\\Lipschitz and linear numerical indices}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\e}{\mathrm i}
+\newcommand{\vL}{v_{\mathrm L}}
+\newcommand{\nL}{n_{\mathrm L}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+We construct a real Banach space $X$ with Lipschitz numerical index
+zero and linear numerical index at least $1/20$. A Lipschitz section of
+a quotient $Z\to c_0(\Gamma)$ lifts simultaneous rotations of all the
+quotient coordinates. Every bounded linear map $c_0(\Gamma)\to Z$
+annihilates all but countably many unit vectors. By testing the sums
+and differences of pairs of plane coordinates, we turn this restriction
+into a lower bound for the numerical radius of every linear operator.
+\end{abstract}
+\maketitle
+
+\section{Two numerical indices}
+
+Let $X$ be a real Banach space. For $h\ne0$ write
+$J(h)=\{x^*\in X^*:\norm{x^*}=1,\ x^*(h)=\norm h\}$.
+For a Lipschitz map $F\colon X\to X$ fixing zero, its Lipschitz
+numerical radius is
+\[
+ \vL(F)=\sup_{x\ne y}\ \sup_{x^*\in J(x-y)}
+           \frac{|x^*(F(x)-F(y))|}{\norm{x-y}}.
+\]
+When $F=T$ is linear this is the usual numerical radius
+$v(T)=\sup_{\norm x=1}\sup_{x^*\in J(x)}|x^*(Tx)|$. Taking infima
+over Lipschitz maps of Lipschitz constant one and bounded linear
+operators of norm one gives the respective indices
+\[
+ \nL(X)=\inf_{\Lip(F)=1}\vL(F)
+ \quad\text{and}\quad
+ n(X)=\inf_{\norm T=1}v(T).
+\]
+In particular $\nL(X)\le n(X)$.
+
+Wang, Huang and Tan asked whether strict inequality can occur
+\cite[Problem 4.13 in the preprint]{WHT}. The scalar field matters.
+On the real side P\'erez-Hern\'andez \cite[Theorems 2.1 and 3.1]{PH}
+proved equality for all separable spaces and all dual spaces.
+We give a real example in which only one of the two indices vanishes.
+
+\begin{theorem}\label{thm:main}
+There is a real Banach space $X$ such that
+\[
+                   \nL(X)=0,\qquad n(X)\ge 1/20 .
+\]
+\end{theorem}
+
+The construction begins with a quotient $q\colon Z\to c_0(\Gamma)$
+having a Lipschitz right inverse. We pair each quotient coordinate with
+a second real coordinate to form a plane. On every plane the same
+quarter turn has numerical radius zero, and the Lipschitz right inverse
+lets us lift all these turns simultaneously at small cost.
+
+The difficulty is to exclude a linear operator which rotates even a
+single plane. For this reason the norm tests the sum and the difference
+of \emph{every pair} of plane coordinates. An operator of small numerical
+radius must approximate a rotation generator on each such test. Every
+coordinate has a partner on which the linear lifting vanishes. Applying
+both tests with that partner forces the original coordinate to have
+small output.
+
+\section{The quotient and the norm}
+
+We use the almost disjoint family underlying the construction of
+Aharoni and Lindenstrauss \cite{AL}. Let $\Gamma=\{0,1\}^{\N}$ and
+enumerate the finite binary strings by $\N$. For $\gamma\in\Gamma$
+let $A_\gamma$ be the infinite set of indices of its finite prefixes.
+Two distinct such sets have finite intersection. In the real space
+$\ell_\infty(\N)$ put
+\[
+ Z=\overline{\operatorname{span}}\big(c_0(\N)\cup
+       \{\ind_{A_\gamma}:\gamma\in\Gamma\}\big),\qquad E=c_0(\Gamma).
+\]
+A vector of $E$ has only finitely many coordinates of absolute value
+above each positive threshold. Denote its coordinate vectors by $e_\gamma$.
+
+\begin{lemma}\label{lem:lifting}
+There are a linear contraction $q\colon Z\to E$ and a map $s\colon E\to Z$
+with $s(0)=0$, $\Lip(s)\le2$ and $qs=I_E$. For every bounded linear
+$A\colon E\to Z$, the set $\{\gamma:Ae_\gamma\ne0\}$ is countable.
+\end{lemma}
+\begin{proof}
+On the algebraic span defining $Z$ set
+\[
+ (qz)_\gamma=\lim_{\substack{j\to\infty\\ j\in A_\gamma}}z(j).
+\]
+The limits exist and form a finitely supported vector by almost
+disjointness. In particular $q\ind_{A_\gamma}=e_\gamma$.
+The map is contractive and extends to the closure, where the limit
+formula still holds by uniform approximation.
+
+For $y\in E$ let
+\[
+ s(y)(j)=\sup\big(\{0\}\cup\{y_\gamma:j\in A_\gamma\}\big)
+         -\sup\big(\{0\}\cup\{-y_\gamma:j\in A_\gamma\}\big).
+\]
+Each supremum is $1$-Lipschitz. For finitely supported $y$, this
+sequence agrees with $\sum_\gamma y_\gamma\ind_{A_\gamma}$ except on
+the finite union of the pairwise intersections belonging to the support.
+Hence $s(y)\in Z$ and $qs(y)=y$. Both assertions pass to the limit.
+
+Finally, for each $j$ the map $y\mapsto (Ay)(j)$ is a bounded linear
+functional on $E$. Testing on finite signed sums of unit vectors gives
+$\sum_{\gamma\in B}|(Ae_\gamma)(j)|\le\norm A$ for every finite
+$B\subset\Gamma$. Thus at most countably many columns are nonzero at
+$j$. Take the union over $j\in\N$.
+\end{proof}
+
+\subsection{Pair tests}
+We write the Euclidean plane as $\C$, using only its real vector space
+structure. For each integer $R\ge2$ and $u=(z,y)\in Z\times E$ let
+\[
+ g_\gamma(u)=R(qz)_\gamma+\e y_\gamma,\qquad
+ L_{\alpha\beta}^{\sigma}(u)=g_\alpha(u)+\sigma g_\beta(u)
+ \quad(\alpha\ne\beta,\ \sigma=\pm1).
+\]
+Denote by $X_R$ the space $Z\times E$ with norm
+\begin{equation}\label{eq:norm}
+ \norm u_R=\max\Big\{\norm z_\infty,\
+    \sup_{\alpha\ne\beta,\ \sigma=\pm1}|L_{\alpha\beta}^{\sigma}(u)|\Big\}.
+\end{equation}
+Every $g_\alpha$ is the average of the two tests with any fixed partner.
+Thus $\norm u_R$ dominates $\norm y_\infty$ and $R\norm{qz}_\infty$.
+It is at most $2R\norm z_\infty+2\norm y_\infty$, so $X_R$ is complete.
+Our example is the Banach space
+\[
+                 X=\left(\bigoplus_{R\ge2}X_R\right)_{c_0}.
+\]
+Its norm is the supremum of the block norms, which tend to zero along
+each vector. We also use $g_\gamma$ and $L_{\alpha\beta}^\sigma$ on
+$X$ by projecting first onto the block in question.
+
+\section{Simultaneous Lipschitz rotations}
+
+\begin{prop}\label{prop:rotation}
+For every $R\ge2$ there is a map $F_R\colon X\to X$ fixing zero with
+$\Lip(F_R)=1$ and $\vL(F_R)\le 2/R$.
+\end{prop}
+\begin{proof}
+Act on the $R$th block by
+\[
+                    (z,y)\longmapsto(-s(y)/R,Rqz)
+\]
+and set all other outputs to zero. If $h=u-v$ and $k=F_R(u)-F_R(v)$,
+then the $Z$ component of $k$ has norm at most $2\norm h/R$. Since
+$qs=I_E$, every plane satisfies $g_\gamma(k)=\e g_\gamma(h)$ on
+this block. Hence $L(k)=\e L(h)$ for every pair test there.
+Equation \eqref{eq:norm} gives $\norm k\le\norm h$. Equality holds
+for $v=0$ and $u$ supported on block $R$ with value $(0,e_\gamma)$.
+
+For real $t$ we consequently have
+\[
+ \norm{h+tk}\le
+      \max\{1+2|t|/R,\sqrt{1+t^2}\}\,\norm h .
+\]
+For $h\ne0$, apply any $x^*\in J(h)$ to $h+tk$ and take one-sided
+limits of the difference quotient at zero from both sides. This gives
+$|x^*(k)|\le2\norm h/R$ even if several terms in the norm are tied.
+\end{proof}
+
+\section{Rigidity of the linear tests}
+
+Fix a bounded real linear operator $T$ on $X$ and put $\nu=v(T)$.
+The estimates below hold for $T$ on the entire sum, including inputs
+from blocks other than the one being tested.
+
+\begin{lemma}\label{lem:rigid}
+For each pair test $L$ there exists $a\in\R$ such that
+\begin{equation}\label{eq:rigid}
+ |L(Tu)-\e a L(u)|\le 5\nu\norm u\qquad(u\in X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $L=L_{\alpha\beta}^{\sigma}$ in block $R$. Define
+$S\colon\C\to X$ supported on this block by
+\[
+ Sw=\left(
+   \frac{\operatorname{Re}w}{2R}
+      (\ind_{A_\alpha}+\sigma\ind_{A_\beta}),
+   \frac{\operatorname{Im}w}{2}(e_\alpha+\sigma e_\beta)
+ \right).
+\]
+The only possibly nonzero plane coordinates are $w/2$ and
+$\sigma w/2$, so $LSw=w$. For $|w|=1$ the first component has norm at
+most $1/R$, including at intersections of the prefix sets.
+Every test other than $L$ or $-L$ has modulus at most $1/2$ on $Sw$.
+Indeed, tests on the same two coordinates with the opposite relative
+sign vanish, and every other pair uses at most one of the two.
+Thus $S$ is isometric and, more precisely,
+\begin{equation}\label{eq:face}
+ \norm{Sw\pm h/2}=1
+ \quad\text{whenever } |w|=1,\quad Lh=0,\quad\norm h\le1.
+\end{equation}
+
+The functional $x\mapsto\operatorname{Re}(\overline w Lx)$ norms
+both vectors in \eqref{eq:face}. Taking the difference of its values
+on their images under $T$ gives
+$|\operatorname{Re}(\overline w LTh)|\le 2\nu$.
+As $w$ ranges over the unit circle, this gives
+$\norm{LT|_{\ker L}}\le 2\nu$.
+
+Now $B=LTS$ is a real linear operator on the Euclidean plane.
+The same functional applied at $Sw$ gives
+$|\operatorname{Re}(\overline w Bw)|\le\nu$ for $|w|=1$.
+The symmetric part of $B$ has norm at most $\nu$ by the spectral
+theorem, and its skew-symmetric part is multiplication by $\e a$
+for some real $a$. Since $u-SLu\in\ker L$,
+\[
+ |LTu-\e aLu|\le2\nu\norm{u-SLu}+\nu|Lu|\le5\nu\norm u .
+ \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:rotation} gives $\nL(X)=0$ by letting $R$ tend
+to infinity. Fix a block $R$. Insert $(0,y)$ into this block, apply $T$
+and read the $Z$ component of the same block. This gives a bounded
+linear map $A_R\colon E\to Z$. By Lemma~\ref{lem:lifting} the set
+$D_R=\{\gamma:A_Re_\gamma\ne0\}$ is countable.
+
+Given \emph{any} $\alpha\in\Gamma$, choose
+$\beta\notin D_R\cup\{\alpha\}$. Write $b$ for the unit vector with
+$(0,e_\beta)$ in the chosen block and zero elsewhere. For each of
+$L=L_{\alpha\beta}^\pm$ we have
+\[
+ Lb=\pm\e,\qquad \operatorname{Re}LTb=0.
+\]
+In particular, taking real parts in \eqref{eq:rigid} at $b$ forces
+$|a|\le5\nu$ for that test. A second application at arbitrary $u$
+gives $|LTu|\le10\nu\norm u$. Averaging the two signs bounds
+$|g_\alpha(Tu)|$ by the same quantity. This holds even for
+$\alpha\in D_R$. Returning to arbitrary pairs therefore yields
+\begin{equation}\label{eq:pairs}
+ \sup_{\alpha\ne\beta,\ \sigma=\pm1}
+      |L_{\alpha\beta}^\sigma(Tu)|\le20\nu\norm u .
+\end{equation}
+
+It remains to control $\norm z_\infty$ in \eqref{eq:norm}. Let $p_j$
+read the $j$th integer coordinate of $z$ in block $R$, and take $u$
+in the unit ball. Replacing $p_j(u)$ by $1$ and by $-1$ produces
+vectors $u_+,u_-$ still in the unit ball, since a change on a singleton
+does not affect $q$. They are normed by $p_j$ and $-p_j$, respectively.
+Thus $|p_j(Tu_\pm)|\le\nu$. The original vector is a convex combination
+of $u_+$ and $u_-$, giving $|p_j(Tu)|\le\nu$.
+
+Combining this with \eqref{eq:pairs} and taking the supremum over all
+blocks gives $\norm T\le20v(T)$. Hence $n(X)\ge1/20$.
+\end{proof}
+
+The uncountable index set is used after $T$ is fixed, when choosing
+a partner outside $D_R$. The Lipschitz rotations act on every column.
+The lower bound for the linear index requires only one unused partner
+for each column tested. The estimate does not give the exact value of $n(X)$.
+
+\begin{thebibliography}{WHT14}
+\bibitem[AL78]{AL}
+I. Aharoni and J. Lindenstrauss, \emph{Uniform equivalence between
+Banach spaces}, Bull. Amer. Math. Soc. \textbf{84} (1978), 281--283.
+\doi{10.1090/S0002-9904-1978-14475-9}.
+\bibitem[PH26]{PH}
+A. P\'erez-Hern\'andez, \emph{Lipschitz vs linear numerical index in
+certain Banach spaces}, Mediterr. J. Math. \textbf{23} (2026),
+article 46. \doi{10.1007/s00009-025-03044-5}. \arx{2507.18208}.
+\bibitem[WHT14]{WHT}
+R. Wang, X. Huang and D. Tan, \emph{On the numerical radius of
+Lipschitz operators in Banach spaces}, J. Math. Anal. Appl.
+\textbf{411} (2014), 1--18. \doi{10.1016/j.jmaa.2013.08.054}.
+\arx{1211.5753}.
+\end{thebibliography}
+\end{document}

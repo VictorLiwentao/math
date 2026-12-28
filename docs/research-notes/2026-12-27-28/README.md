@@ -80,7 +80,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
-| 44 | [Lipschitz and linear numerical indices](drafts/44-lipschitz-and-linear-numerical-indices.md) | Constructs a real Banach space with zero Lipschitz numerical index and classical numerical index at least 1/20. |
+| 44 | [Lipschitz and linear numerical indices](drafts/44-lipschitz-and-linear-numerical-indices.md) · [PDF](preprints/numerical-indices/paper.pdf) · [TeX](preprints/numerical-indices/paper.tex) | Constructs a real Banach space with zero Lipschitz numerical index and classical numerical index at least 1/20. |
 | 45 | [Diameter-two renormings](drafts/45-diameter-two-renormings.md) | Relates the failure of the Radon–Nikodým property to equivalent norms whose unit-ball slices all have diameter two. |
 | 46 | [Symmetric strong diameter two property](drafts/46-symmetric-strong-diameter-two-property.md) | Builds a weakly sequentially complete example with this property and no isomorphic copy of c₀. |
 | 47 | [Mixed sequence spaces in Lebesgue spaces](drafts/47-mixed-sequence-spaces-in-lebesgue-spaces.md) | Classifies uniform and coarse embeddings for finite Banach exponents, including the question of Naor and Schechtman. |
