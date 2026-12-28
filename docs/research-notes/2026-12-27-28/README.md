@@ -66,7 +66,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
 | 34 | [Linear embeddings detect dimension](drafts/34-linear-embeddings-detect-dimension.md) | Proposes that one finite-dimensional normed space’s free space embeds into another precisely when the underlying dimensions are ordered. |
-| 35 | [Dimension as an isomorphic invariant](drafts/35-dimension-as-an-isomorphic-invariant.md) | **Earlier argument.** The proof via complemented embeddings predates the stronger linear embedding argument in note 34, which also implies this statement. |
+| 35 | [Dimension as an isomorphic invariant](drafts/35-dimension-as-an-isomorphic-invariant.md) | **Earlier argument.** The proof via complemented embeddings predates the stronger [linear embedding argument in note 34](preprints/free-space-dimension/paper.pdf), which also implies this statement. |
 | 36 | [Rectifiable pieces under embeddings](drafts/36-rectifiable-pieces-under-embeddings.md) | **Extension.** Extends the dimension argument to metric spaces with rectifiable pieces under additional measure hypotheses. |
 | 37 | [Complementation in the bidual](drafts/37-complementation-in-the-bidual.md) | Characterizes when the free space over a real Banach space is complemented in its bidual and gives a formula for the projection constant. |
 | 38 | [Metric approximation property](drafts/38-metric-approximation-property.md) | **AIM 894.** Obtains approximation constant one for the free spaces of arbitrary subsets of finite-dimensional Euclidean space. |

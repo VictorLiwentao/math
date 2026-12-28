@@ -7,6 +7,7 @@ These revisions expand the arguments in the linked drafts. Each source is a self
 | Paper | Pages | Materials |
 | --- | ---: | --- |
 | [A linear lower bound for the rescaled squared product overlap of multiqubit states](product-overlap/paper.pdf) | 3 | [TeX](product-overlap/paper.tex) · [Scope and formalization](product-overlap/) · [Draft](../drafts/48-product-overlaps-of-qubit-states.md) |
+| [Linear embeddings of Lipschitz-free spaces determine Euclidean dimension](free-space-dimension/paper.pdf) | 5 | [TeX](free-space-dimension/paper.tex) · [Scope and formalization](free-space-dimension/) · [Draft](../drafts/34-linear-embeddings-detect-dimension.md) |
 | [A purely 1-unrectifiable space with no nonconstant locally flat functions](locally-flat-functions/paper.pdf) | 3 | [TeX](locally-flat-functions/paper.tex) · [Scope and formalization](locally-flat-functions/) · [Draft](../drafts/41-locally-flat-functions.md) |
 | [Marstrand’s density theorem for arbitrary norms in every dimension](marstrand-density/paper.pdf) | 5 | [TeX](marstrand-density/paper.tex) · [Scope and formalization](marstrand-density/) · [Draft](../drafts/22-marstrand-s-density-theorem-for-arbitrary-norms.md) |
 | [No uniform modulus of continuity under directional nonlocal ellipticity](directional-ellipticity/paper.pdf) | 5 | [TeX](directional-ellipticity/paper.tex) · [Scope and formalization](directional-ellipticity/) · [Draft](../drafts/14-directional-nonlocal-ellipticity.md) |

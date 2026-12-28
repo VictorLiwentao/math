@@ -1,0 +1,390 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Linear embeddings of Lipschitz-free spaces determine Euclidean dimension},pdfsubject={Banach spaces and harmonic analysis}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Linear embeddings of Euclidean Lipschitz-free spaces]{Linear embeddings of Lipschitz-free spaces\\determine Euclidean dimension}
+\author{Wentao Li}
+\date{First draft December 27, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\Om}{\Omega}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+\begin{abstract}
+For finite-dimensional real normed spaces $E$ and $F$, the Lipschitz-free
+space of $E$ embeds linearly and isomorphically into that of $F$ if and
+only if $\dim E\le\dim F$. In the opposite dimension order every bounded
+operator collapses a concrete sequence of oscillating measures on a cube,
+for almost every direction of oscillation. We represent the action of
+the adjoint on gradients by a matrix of measures on a product. Commutation
+of mixed derivatives controls the components transverse to the oscillation.
+Localization in both variables allows the rank of the matrix to control
+the last component as well.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Does the Banach space $\mathcal F(\R^2)$ determine the dimension of the
+plane? More generally, can $\F(\R^m)$ and $\F(\R^n)$ be isomorphic
+for different $m,n\ge2$? These questions appear in Aliaga's surveys
+\cite[\S3.2]{Aliaga} and \cite[\S1, after Theorem 1.5]{Iso}. We prove
+that even an isomorphic embedding forces the dimensions to be ordered.
+
+For a pointed metric space $M$, write $\Lip_0(M)$ for the real Lipschitz
+functions vanishing at the basepoint, with the Lipschitz norm. Its dual
+contains the evaluations $\delta_x\colon f\mapsto f(x)$. The closed
+linear span of these evaluations is the Lipschitz-free space $\F(M)$.
+One has $\norm{\delta_x-\delta_y}=d(x,y)$ and $\F(M)^*=\Lip_0(M)$
+isometrically, by evaluating a functional at the $\delta_x$.
+We use the origin as basepoint whenever possible. An embedding of Banach
+spaces means a bounded linear map which is bounded below.
+
+\begin{theorem}\label{thm:dim}
+For finite-dimensional real normed spaces $E,F$, the following are equivalent.
+\begin{enumerate}
+\item[\rm(i)] $\dim E\le\dim F$.
+\item[\rm(ii)] $\F(E)$ embeds as a complemented subspace of $\F(F)$.
+\item[\rm(iii)] $\F(E)$ embeds into $\F(F)$.
+\end{enumerate}
+Consequently $\F(E)$ and $\F(F)$ are isomorphic exactly when
+$\dim E=\dim F$.
+\end{theorem}
+
+The case of a one-dimensional target follows from the identification
+of $\F(\R)$ with $L_1(\R)$ and the lower bounds of Naor and Schechtman
+for planar transportation cost \cite{Godard,NS}. See also Gartland and
+Ostrovskii \cite{GO} for quantitative results on finite metrics.
+For surjective linear isometries, Sun and Sun \cite{SS} recover the
+linear isometry class of the underlying Banach space. The obstruction
+below applies to a single operator without a projection onto its range.
+
+\subsection{An explicit sequence}
+Fix $n>m\ge1$ and put $Q=[0,1]^n$, $\Om=(0,1)^n$, $Y=\R^m$, all with
+Euclidean metrics. For $\theta\in\Sph^{n-1}$, $k\in\N$ positive and
+$0\le\varphi\in C_c^\infty(\Om)$ put
+\begin{equation}\label{eq:v}
+ v_{k,\theta}(f)=\int_\Om \varphi(x)\cos(k\theta\cdot x)
+                        \,\partial_\theta f(x)\dd x .
+\end{equation}
+We suppress $\varphi$ in the notation. Integration by parts identifies
+this functional with the signed measure of density
+$-\partial_\theta(\varphi\cos(k\theta\cdot x))$. It belongs to $\F(Q)$
+by integration of the continuous map $x\mapsto\delta_x$ against that
+measure. The Riemann--Lebesgue lemma applied to
+$\varphi\partial_\theta f$ gives $v_{k,\theta}\rightharpoonup0$.
+
+\begin{theorem}\label{thm:osc}
+For each bounded linear $T\colon\F(Q)\to\F(Y)$, for surface-almost every
+$\theta\in\Sph^{n-1}$, and for every $\varphi$ as above,
+\begin{equation}\label{eq:limits}
+ \lim_{k\to\infty}\norm{Tv_{k,\theta}}=0,\qquad
+ \lim_{k\to\infty}\norm{v_{k,\theta}}=\frac2\pi\int_\Om\varphi(x)\dd x .
+\end{equation}
+\end{theorem}
+
+The second limit holds for every direction. Indeed,
+\[
+ \norm{v_{k,\theta}}=\int_\Om\varphi(x)|\cos(k\theta\cdot x)|\dd x .
+\]
+The upper bound follows from the Lipschitz norm, and equality follows by
+testing on $x\mapsto\int_0^{\theta\cdot x}\operatorname{sgn}(\cos(kt))\dd t$.
+Since $|\cos t|-2/\pi$ has a bounded periodic primitive, integration by
+parts in direction $\theta$ gives the limit with error $O_\varphi(k^{-1})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dim} from Theorem~\ref{thm:osc}]
+A pointed Lipschitz map $h$ induces a bounded operator
+$\delta_x\mapsto\delta_{h(x)}$ by duality with composition
+\cite{GK}. Thus changing to equivalent Euclidean norms preserves the
+isomorphism classes. Coordinate inclusion and projection give
+(i) $\Rightarrow$ (ii), and (ii) implies (iii).
+Conversely, $\F(Q)$ embeds isometrically in $\F(\R^n)$ by the real
+Lipschitz extension theorem. If $n=\dim E>m=\dim F\ge1$, restricting
+an embedding to this copy contradicts \eqref{eq:limits} with
+$\varphi\ne0$. If $F=\{0\}$ the assertion is immediate.
+\end{proof}
+
+\subsection{The argument}
+Weak convergence only tests one Lipschitz function at a time. To prove
+norm convergence, the function on $Y$ must be allowed to change with
+$k$. We represent the gradient of its image under $T^*$ by a matrix
+$A(x,y)$ with $m$ columns. Commuting derivatives forces cancellation
+against every direction perpendicular to $\theta$. A rank argument
+could finish the proof if this cancellation could be localized at each
+pair $(x,y)$. Averaging first in $y$ would lose the rank constraint,
+since the column space can vary with $y$. Section~\ref{sec:trans} shows
+how to insert a test function of $y$ before averaging. The resulting
+error involves a compact family of coefficients on a fixed compact set.
+
+\section{A matrix of measures}
+
+Write $P u=T^*(u-u(0))$ for a Lipschitz function $u$ on $Y$. We use
+the following representation only for smooth inputs. In particular we
+will never evaluate an almost everywhere defined gradient of $u$ against
+a measure that could be singular in $y$.
+
+\begin{lemma}\label{lem:rep}
+There exist a finite positive Radon measure $\rho$ on $\Om\times Y$
+and a bounded measurable matrix $A\colon\Om\times Y\to\R^{n\times m}$
+such that
+\begin{equation}\label{eq:rep}
+ \int_\Om a(x)\cdot\nabla Pu(x)\dd x
+ =\int_{\Om\times Y}a(x)\cdot A(x,y)\nabla u(y)\dd\rho(x,y)
+\end{equation}
+for $a\in C_c^\infty(\Om,\R^n)$ and $u\in C_c^\infty(Y)$. The first
+marginal of $\rho$ is dominated by $nm\norm T\dd x$.
+\end{lemma}
+\begin{proof}
+Let $H\subset C_0(Y,\R^m)$ consist of the gradients of $C_c^\infty(Y)$
+functions. For $1\le i\le n$ the linear map
+$B_i\colon\nabla u\mapsto\partial_i Pu$ takes values in $L_\infty(\Om)$
+and has norm at most $\norm T$, since
+$\Lip(u)=\norm{\nabla u}_\infty$. The derivative is understood almost
+everywhere by Rademacher's theorem.
+
+For a simple function $h=\sum_\ell\mathbf1_{E_\ell}h_\ell$ with
+disjoint measurable pieces in $\Om$ and $h_\ell\in H$, put
+\[
+ \Lambda_i(h)=\sum_\ell\int_{E_\ell} B_i(h_\ell)(x)\dd x,\qquad
+ |\Lambda_i(h)|\le\norm T\int_\Om\norm{h(x)}_\infty\dd x .
+\]
+Hahn--Banach extends this functional with the same bound to
+$L_1(\Om,C_0(Y,\R^m))$. On $C_0(\Om\times Y,\R^m)$ it is bounded in
+the supremum norm since $|\Om|=1$. Riesz representation gives a row of
+finite signed measures $(\mu_{ij})_{j=1}^m$.
+
+For $0\le w\in C_c(\Om)$, apply the bound to $w(x)b(x,y)e_j$ with
+$b\in C_c(\Om\times Y)$ and $|b|\le1$. Taking the supremum yields
+\[
+ \int w(x)\dd|\mu_{ij}|(x,y)\le\norm T\int_\Om w(x)\dd x.
+\]
+Set $\rho=\sum_{i,j}|\mu_{ij}|$ and $A_{ij}=\dd\mu_{ij}/\dd\rho$,
+choosing bounded Borel versions. This proves the marginal bound.
+Applying the representation to $a_i(x)\nabla u(y)$ gives
+\eqref{eq:rep} after summing in $i$, since simple approximations of
+$a_i$ in $L_1$ recover the original functional.
+\end{proof}
+
+\begin{lemma}\label{lem:norm}
+For $\U=\{u\in C_c^\infty(Y):u(0)=0,\ \Lip(u)\le1\}$ there is a
+constant $C$ such that
+$\norm z\le C\sup_{u\in\U}|z(u)|$ for every $z\in\F(Y)$.
+\end{lemma}
+\begin{proof}
+Given $g\in\Lip_0(Y)$ of norm at most one, convolve with a smooth
+probability kernel supported in the ball of radius $1/j$ and subtract
+the value at zero. The resulting $g_j$ are $1$-Lipschitz and satisfy
+$|g_j(y)|\le |y|$. Multiply by $\chi(y/j)$, where $0\le\chi\le1$ is
+smooth, is one on the unit ball and vanishes outside the ball of radius
+two. The products converge pointwise to $g$ and have Lipschitz norms at
+most $C=1+2\norm{\nabla\chi}_\infty$. Pairings converge first for
+finite sums of evaluations and then for all $z\in\F(Y)$ by density and
+the uniform bound. Take the supremum over $g$.
+\end{proof}
+
+\section{Transverse cancellation on the product}\label{sec:trans}
+
+Fix a unit vector $\theta$ and abbreviate $c_k(x)=\cos(k\theta\cdot x)$,
+$s_k(x)=\sin(k\theta\cdot x)$. For $r\perp\theta$ and
+$a\in C_c^\infty(\Om)$, commuting mixed derivatives of a Lipschitz
+function $U$ in distributions and testing against $a s_k$ gives
+\begin{equation}\label{eq:curl}
+ k\int_\Om a c_k\,\partial_r U\dd x
+ =\int_\Om s_k\big((\partial_r a)\partial_\theta U
+                  -(\partial_\theta a)\partial_r U\big)\dd x .
+\end{equation}
+Thus the integral on the left, without $k$, vanishes in the limit
+uniformly over sets of bounded Lipschitz norm. Our next step is to
+localize this conclusion with respect to $y$.
+
+\begin{lemma}\label{lem:trans}
+For every $r\in\theta^\perp$ and $h\in L_1(\rho)$,
+\begin{equation}\label{eq:trans}
+ \lim_{k\to\infty}\sup_{u\in\U}
+ \left|\int h(x,y)c_k(x)\,r\cdot A(x,y)\nabla u(y)\dd\rho(x,y)\right|=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $h(x,y)=a(x)\psi(y)$, where $\psi\in C_c^\infty(Y)$.
+Apply \eqref{eq:curl} to $U=P(\psi u)$. Its Lipschitz norm is uniformly
+bounded for $u\in\U$, since $|u(y)|\le |y|$ on the support of $\nabla\psi$.
+By \eqref{eq:rep} and the product rule, the integral in \eqref{eq:trans}
+equals
+\begin{equation}\label{eq:error}
+ O_{a,\psi,r,T}(k^{-1})
+ -\int c_k(x)a(x)\,u(y)\, r\cdot A(x,y)\nabla\psi(y)\dd\rho(x,y).
+\end{equation}
+The second term has no derivative of $u$. This permits a uniform
+Riemann--Lebesgue argument.
+
+Indeed, put $K=\supp\nabla\psi$. For any fixed $b\in C(K)$, replacing
+$u|_K$ by $b$ in the last integral gives the cosine transform of a
+finite signed measure on $\Om$. The measure is the $x$-projection of
+$a(x)b(y)\,r\cdot A(x,y)\nabla\psi(y)\dd\rho$ restricted to $\Om\times K$.
+It has an $L_1$ density by the marginal estimate in Lemma~\ref{lem:rep}.
+Thus the transform tends to zero. These transforms, as functionals of
+$b$, have norms bounded independently of $k$. The restrictions of
+$\U$ to $K$ are relatively compact in $C(K)$ by Arzel\`a--Ascoli.
+A finite uniform $\eps$-net therefore gives convergence uniformly in
+$u$. This proves \eqref{eq:trans} for products.
+
+Finite sums of such products are dense in $C_0(\Om\times Y)$ by
+Stone--Weierstrass and hence in $L_1(\rho)$. Replacing $h$ by $h'$
+costs at most $|r|\norm{A}_\infty\norm{h-h'}_{L_1(\rho)}$ uniformly
+in $u,k$. This proves the lemma.
+\end{proof}
+
+\section{Recovering the last component}
+
+\begin{proof}[Proof of Theorem~\ref{thm:osc}]
+At each $(x,y)$ the range of $A(x,y)$ has dimension at most $m<n$,
+so its intersection with $\Sph^{n-1}$ has surface measure zero.
+Membership of $\theta$ in this range is measurable by comparing the
+ranks of $A$ and $[A\ \theta]$. Fubini's theorem gives a set of
+directions of full surface measure for which
+\begin{equation}\label{eq:rank}
+ \theta\notin\operatorname{ran}A(x,y)
+              \qquad\text{for $\rho$-almost every }(x,y).
+\end{equation}
+Fix any such direction. At each point where \eqref{eq:rank} holds,
+there is a vector $r\perp\theta$ with $A^{\mathsf T}r=A^{\mathsf T}\theta$.
+Indeed the orthogonal projection $q$ of $\theta$ onto
+$\ker A^{\mathsf T}$ is nonzero, and one can take
+$r=\theta-q/|q|^2$ since $\theta\cdot q=|q|^2$.
+
+This formula may be unbounded as the angle to the range tends to zero.
+We need only a finite choice of transverse vectors at a time. Take
+a dense sequence $r_1=0,r_2,\ldots$ in $\theta^\perp$ and let
+\[
+ e_J(x,y)=\min_{1\le j\le J}
+       |A(x,y)^{\mathsf T}(\theta-r_j)|.
+\]
+Then $e_J\to0$ almost everywhere and $e_J\le\norm A_\infty$, so
+$\int e_J\dd\rho\to0$. Partition the product into the measurable sets
+$E_j$ on which $j$ is the first minimizing index for this fixed $J$.
+
+By \eqref{eq:v} and \eqref{eq:rep}, for $u\in\U$,
+\[
+ \begin{aligned}
+ (Tv_{k,\theta})(u)
+  &=\int \varphi(x)c_k(x)\,\theta\cdot A(x,y)\nabla u(y)\dd\rho\\
+  &=\sum_{j=1}^J\int_{E_j}\varphi(x)c_k(x)\,
+       r_j\cdot A(x,y)\nabla u(y)\dd\rho+R_{k,J}(u),\\
+ |R_{k,J}(u)|&\le\norm\varphi_\infty\int e_J\dd\rho .
+ \end{aligned}
+\]
+For fixed $J$ each summand tends to zero uniformly in $u$ by
+Lemma~\ref{lem:trans} with $h=\mathbf1_{E_j}\varphi$. Take the upper
+limit in $k$, then let $J\to\infty$. Lemma~\ref{lem:norm} gives the
+first limit in \eqref{eq:limits}. The exceptional directions were
+discarded in \eqref{eq:rank}, independently of $\varphi$.
+\end{proof}
+
+\section{Consequences and scope}
+
+\begin{cor}
+Suppose $n\ge2$, $S$ is a Banach space with the Schur property, and
+$M_j$ are pointed subsets of Euclidean spaces of dimension at most
+$n-1$. Then $\F([0,1]^n)$ does not embed into
+\[
+ S\oplus_1\left(\bigoplus_{j\ge1}\F(M_j)\right)_{\ell_1}.
+\]
+\end{cor}
+\begin{proof}
+Include each $\F(M_j)$ isometrically in $\F(\R^{n-1})$ by translating
+the basepoint to zero and using Lipschitz extension. For any proposed
+embedding, apply Theorem~\ref{thm:osc} to its countably many free-space
+coordinates. Choose one direction outside the union of the exceptional
+sets and fix $\varphi\ne0$. The image sequence is weakly null, and
+every coordinate tends to zero in norm, including the $S$ coordinate
+by the Schur property.
+
+Such a sequence in an $\ell_1$ sum tends to zero in norm. Otherwise
+take a subsequence of norms at least $\eps>0$. By passing to a further
+subsequence choose successive disjoint finite coordinate blocks so
+that each vector has norm less than $\eps/4$ off its block. This uses
+convergence on each finite head and the summability of each individual
+tail. Norming functionals for the block restrictions combine to one
+bounded functional taking values at least $\eps/2$ on the subsequence,
+contrary to weak convergence. The result now follows from the second
+limit in \eqref{eq:limits}.
+\end{proof}
+
+\begin{cor}
+If $n>m\ge1$, there is no weak-star continuous bounded linear
+surjection $\Lip_0(\R^m)\to\Lip_0(\R^n)$ for the canonical preduals.
+\end{cor}
+\begin{proof}
+Such a surjection is the adjoint of an operator
+$\F(\R^n)\to\F(\R^m)$, which would be bounded below by the open mapping
+theorem. This contradicts Theorem~\ref{thm:dim}.
+\end{proof}
+
+The predual enters essentially in Lemma~\ref{lem:norm}. Pointwise
+approximation with a uniform Lipschitz bound tests the closed span of
+evaluations. It need not test the full dual of $\Lip_0(Y)$. The
+abstract isomorphism question for the Lipschitz spaces themselves
+and the corresponding question for free spaces over integer lattices
+in \cite{Iso} remain outside this argument.
+
+\begin{thebibliography}{Ali26b}
+\bibitem[Ali26a]{Aliaga}
+R.~J. Aliaga, \emph{Lipschitz-free spaces and purely $1$-unrectifiable
+metric spaces}, 2026. \arx{2606.02918}.
+\bibitem[Ali26b]{Iso}
+R.~J. Aliaga, \emph{Isomorphisms between Lipschitz and Lipschitz-free
+spaces}, 2026. \arx{2612.39652}.
+\bibitem[GO26]{GO}
+C. Gartland and M. Ostrovskii, \emph{Lower estimates for $L_1$-distortion
+of transportation cost spaces}, Proc. 58th Annual ACM Symposium on
+Theory of Computing (2026), 698--709. \doi{10.1145/3798129.3800785}.
+\bibitem[God10]{Godard}
+A. Godard, \emph{Tree metrics and their Lipschitz-free spaces},
+Proc. Amer. Math. Soc. \textbf{138} (2010), 4311--4320.
+\doi{10.1090/S0002-9939-2010-10421-5}.
+\bibitem[GK03]{GK}
+G. Godefroy and N.~J. Kalton, \emph{Lipschitz-free Banach spaces},
+Studia Math. \textbf{159} (2003), 121--141.
+\doi{10.4064/sm159-1-6}.
+\bibitem[NS07]{NS}
+A. Naor and G. Schechtman, \emph{Planar earthmover is not in $L_1$},
+SIAM J. Comput. \textbf{37} (2007), 804--826.
+\doi{10.1137/05064206X}.
+\bibitem[SS26]{SS}
+L. Sun and Y. Sun, \emph{Geometric rigidity of Lipschitz-free spaces
+over Banach spaces}, 2026. \arx{2612.20322}.
+\end{thebibliography}
+\end{document}
