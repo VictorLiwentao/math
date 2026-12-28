@@ -1,0 +1,871 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\KG}{K_{\mathrm G}}
+\newcommand{\sph}{\mathbb S^{d-1}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\src}{\operatorname{Sym}}
+\newcommand{\rd}{\operatorname{rank}}
+
+\DeclareMathOperator{\Impart}{Im}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\s}{\mathbb S}
+\newcommand{\ck}{\mathcal C}
+\newcommand{\ka}{\mathcal K}
+\newcommand{\Ug}{\mathbb U}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\comp}{\mathop{\rm comp}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\tens}{\mathbin{\otimes}}
+\DeclareMathOperator{\proj}{proj}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Finite-rank gaps in the real and complex Grothendieck inequalities}}
+\title[Finite-rank gaps in Grothendieck inequalities]{Finite-rank gaps in the real and complex\\ Grothendieck inequalities}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Let $V_d(M)$ be the bilinear optimum for unit vectors of dimension $d$
+and $V_\infty(M)$ the unrestricted optimum. We prove that, for each
+fixed $k$, the supremum of $V_d(M)/V_k(M)$ over arbitrary rectangular
+matrices is strictly smaller than that of $V_\infty(M)/V_k(M)$ for
+every finite $d$. This holds over both the real and the complex field.
+The real scalar case is proved in a companion paper. Here we treat
+all cases in which the lower-dimensional vectors have at least two
+real components. Equality forces collinearity of a vector response
+across all choices of the transverse Gaussian coefficients. We show
+that two independent Fourier directions then determine their two
+longitudinal frequencies separately. This reduces the problem to
+one coordinate, where a rank-two integral inequality suffices even
+for complex phases.
+\end{abstract}
+\maketitle
+\section{The comparison of ranks}
+Fix $\F=\R$ or $\C$, with inner product linear in the first argument.
+For a finite nonzero matrix $M$ over $\F$, write
+\[
+ V_d(M)=\max_{u_i,v_j\in \s(\F^d)}
+             \Big|\sum_{i,j}M_{ij}\langle u_i,v_j\rangle\Big|,
+ \qquad V_\infty(M)=\sup_{d\ge1} V_d(M).
+\]
+The unit spheres may equivalently be replaced by unit balls, by
+convexity in the individual variables. Let
+\[
+   K_\F(d\to k)=\sup_{M\ne0}\frac{V_d(M)}{V_k(M)}
+           \qquad(1\le k\le d\le\infty,\ k<\infty).
+\]
+By Grothendieck's inequality these constants are finite.
+Bri\"et, Buhrman and Toner \cite{BBT} introduced the real
+two-rank comparison in the study of dimension witnesses. They
+showed $K_\R(d\to k)>1$ for $d>k$. For a fixed lower rank
+one can ask whether the full loss ever occurs at a finite upper rank.
+
+\begin{main}\label{th:main}
+For $\F=\C$ and every $1\le k\le d<\infty$, and for $\F=\R$
+and every $2\le k\le d<\infty$,
+\[
+                 K_\F(d\to k)<K_\F(\infty\to k).
+\]
+\end{main}
+Together with the real scalar case in \cite{LC} this covers all
+finite lower ranks. The case $\F=\C$, $k=1$ concerns the usual
+complex Grothendieck constant. It gives a gap even as both matrix
+sizes tend to infinity. It also implies nonattainment of this constant
+by every nonzero finite matrix. Related finite-rank problems for
+semidefinite programming appear in \cite{BOV}. For a sharp result
+at a particular complex order see \cite{BV}. Our theorem concerns
+the comparison with the unrestricted optimum. Strict increase between
+successive upper ranks would be a stronger conclusion.
+
+\subsection*{Why collinearity helps}
+Suppose equality holds. There is an operator on the sphere which
+is extremal for the rank comparison. We feed a Gaussian rounding
+into this operator and look at the output $L$ at one point of the
+sphere, called the pole. Separate the randomness into the values
+$x$ of the Gaussian fields at the pole and all remaining coefficients
+$y$. Equality in the pointwise best response gives
+\begin{equation}\label{eq:wedge0}
+          L(x,y)\wedge L(x,y')=0.
+\end{equation}
+The exterior product is over the reals, even for a complex-valued
+output. In particular, the phases of any two nonzero scalar complex
+responses at the same $x$ must agree.
+
+With one real output \eqref{eq:wedge0} is vacuous. In \cite{LC} we
+instead split a scalar response into its positive and negative parts
+and use the small cost of Gaussian noise to control the split.
+Equation~\eqref{eq:wedge0} avoids differentiation of a sign. It has
+a further advantage. We can work with the full Fourier support of the
+Gaussian fields, including coefficients of every degree. A single
+nonzero higher-degree row can determine the missing pole frequencies
+for \emph{every} row. We will prove that either the entire output is
+confined to a real line or the rounding depends on just one ordinary
+Gaussian coordinate. We need to exclude both alternatives.
+
+\section{Rounding at the unrestricted constant}\label{sec:round}
+Write
+\[
+                 \beta=1/K_\F(\infty\to k).
+\]
+It satisfies $0<\beta<1$. For strictness take the operator projecting
+onto linear functions on the unit sphere of $\F^{k+1}$ with probability
+area measure. Its vector optimum is one, achieved by the identity
+map, while its rank-$k$ optimum is strictly below one. Indeed the
+latter is the supremum of the squared $L^2$ norm of the projection
+over pointwise contractive $\F^k$-valued maps. This supremum is
+attained by weak compactness and finite rank. Equality would give a
+linear isometry $\F^{k+1}\to\F^k$, since a linear map of norm one
+at almost every point of the sphere has that norm everywhere on it.
+Approximating the continuous projection kernel uniformly by kernels
+constant on pairs of cells gives the same strict gap for some finite
+matrix. For a cell kernel taking cell averages reduces each vector
+optimum to the finite one over unit balls.
+
+\subsection{The Gaussian coordinates}
+For $\F=\R$ take independent standard real Gaussian coordinates of
+positive integer grades $r_a$. A scalar phase $-1$ acts on coordinate
+$a$ by $(-1)^{r_a}$. For $\F=\C$ coordinate $a$ has in addition a
+weight $l_a$ with $0\le l_a\le r_a$ and $r_a-l_a$ even. A zero-weight
+coordinate is a standard real Gaussian and one of positive weight
+is a standard complex Gaussian of density $\pi^{-1}e^{-|z|^2}$.
+A phase $\omega\in\Ug_\C=\{\omega:|\omega|=1\}$ acts by
+$\omega^{l_a}$. Denote the action in either case by $R_\omega$,
+writing $\Ug_\R=\{1,-1\}$, and let $W_a$ be the one-coordinate
+space. All coordinates together form a countable product with law
+$\gamma$. We can pad by unused coordinates of each kind.
+
+Gaussian functions here take values in $\F^k$ and are bounded in
+norm by one. Call a function equivariant if
+$f(R_\omega z)=\omega f(z)$ in $L^2$ for all phases. Hermite
+products have grade equal to the sum of the ordinary degrees in the
+respective real or complex coordinate planes, multiplied by the
+grades there. Denote the projections by $\Pi_j$. For an equivariant
+pair define
+\[
+          c_j=\int\langle \Pi_j f,\Pi_j g\rangle\,\dd\gamma .
+\]
+Only odd grades occur and $\sum |c_j|\le1$. On the complex side the
+components in the orthogonal expansion have total weight one.
+In a complex coordinate the Hermite polynomials of bidegree $(b,c)$
+have ordinary degree $b+c$ and transform by $\omega^{l_a(b-c)}$.
+They can be defined by the coefficients of
+$\exp(sz+t\bar z-st)$, followed by normalization.
+
+\begin{lemma}\label{lem:repr}
+There is a probability law on coefficient sequences realized by
+equivariant pairs for which
+\[
+                     \E c_j=\beta\,\mathbf1_{\{j=1\}} .
+\]
+\end{lemma}
+\begin{proof}
+We give the extension of the scalar representation of
+\cite[Lemma 3.5]{HJM} and \cite[Appendix A]{Ganz}.
+For any finite lists of unit vectors the matrix
+$(\beta\langle u_i,v_j\rangle)$ is in the real convex hull of
+$(\langle x_i,y_j\rangle)$ for $x_i,y_j$ in the unit ball of
+$\F^k$. Otherwise a separating real linear functional contradicts
+the definition of $\beta$, since the maximum of the real part equals
+the maximum modulus. Apply this to a fine net of the unit sphere in
+$\F^n$ and extend to nearest cells. We get random pairs of functions
+bounded by one whose mean correlation is within $1/n$ of
+$\beta\langle u,v\rangle$ uniformly. Project each function separately
+onto equivariance by averaging $\bar\omega f(\omega u)$ over the
+scalar group. The bound and the correlation error persist by averaging
+over independent phases.
+
+Apply these functions to normalized Gaussian vectors in $\F^n$.
+For two standard vectors with independent pairs of entries of real
+correlation $t\in(-1,1)$, the mean inner product of their normalizations
+tends to $t$ by the law of large numbers. Thus the resulting random
+functions on ordinary grade-one Gaussian space have
+$\E\sum_j c_j t^j\to\beta t$, by the Hermite identity.
+Extract a weak limit of the laws in the compact product topology
+on $\{\sum |c_j|\le1\}$. The power series is continuous on this
+space for $|t|<1$, so the stated expectations follow by uniqueness
+of coefficients.
+
+We detail why limits retain equivariance. For any coordinatewise
+convergent sequence of such finite-dimensional pairs, use the
+graded Hilbert space construction of \cite[Appendix A.2--A.3]{Ganz}
+on the underlying \emph{real} Gaussian spaces. In that construction
+the degree-$r$ space $H_r$ consists of bounded sequences in the
+$r$th real Hermite chaos modulo sequences tending to zero in
+$L^2$ along a fixed free ultrafilter. The generator space $P_r$
+is the orthogonal complement of the closed span of top products of
+lower positive degrees summing to $r$. Orthonormal bases of the
+$P_r$ furnish independent real Gaussian coordinates of grade $r$.
+Their graded Hermite products identify $H_r$ with the grade-$r$
+space. These assertions are the Gaussian moment and basis arguments
+in \cite[pp.~14--16]{Ganz}. Briefly, every nontrivial flattening
+of a generator tensor has vanishing operator norm in the limit,
+by orthogonality to top products. In the Gaussian moment expansion
+this kills every pairing that splits a generator among several
+factors. Whole-factor pairings give the independent Gaussian moments,
+and induction using top products gives the basis.
+
+For complex inputs the rotations by scalar phases act orthogonally
+on each $H_r$ and preserve $P_r$, since they commute with products and
+projections. On the complexification of $H_r$ the only weights are
+$-r,-r+2,\ldots,r$. Indeed the ordinary degree-$r$ chaos in every
+dimension has exactly this list of possible weights, so the
+decomposition passes to bounded sequences by the finitely many
+weight projections. Choose the real generators in trivial lines
+and orthogonal rotating planes in $P_r$, grouping a plane as
+$(X+\iii Y)/\sqrt2$ with the orientation of positive weight.
+The resulting isometry is equivariant on generators and therefore on
+all Hermite products. For real inputs the grading already gives the
+required action.
+
+Apply the isometry componentwise to the degree projections of the
+two functions. The squared norms sum to at most one, giving
+equivariant $L^2$ limits with the desired inner products. Only
+countably many generators and their rotation partners occur.
+The pointwise unit bound follows by testing against any vector
+polynomial $P$ in finitely many generators. For the corresponding
+polynomials $P_n$ in representatives, the ordinary degree is bounded,
+so passage to the ultralimit gives
+\[
+ \left|\int\langle f,P\rangle\,\dd\gamma\right|
+    =\left|\lim_{\mathcal U}\E\langle f_n,P_n\rangle\right|
+    \le\lim_{\mathcal U}\E|P_n|=\int |P|\,\dd\gamma.
+\]
+The last equality uses convergence of the finite generator lists
+in law and the uniform second moment bound. Density gives $|f|\le1$
+almost everywhere, and likewise for $g$. This proves realizability
+on the closure supporting the limiting law.
+\end{proof}
+
+\subsection{A test that rules out one coordinate}
+Call a function ordinary if it uses only grade-one coordinates. A
+one-coordinate function below depends on one real or complex linear
+combination of ordinary coordinates.
+
+\begin{lemma}\label{lem:scalar}
+For an equivariant pair let
+\[
+ \Lambda(c)=
+ \begin{cases}
+  \Ree(c_1-\tfrac45 c_3),&\F=\C,\ k=1,\\
+  \Ree c_1,&\text{otherwise}.
+ \end{cases}
+\]
+In the cases of Theorem~\ref{th:main}, if $g$ is a one-coordinate
+function, then $\Lambda(c)\le b_{\F,k}<\beta$, where
+\[
+ b_{\R,k}=2/\pi,\qquad b_{\C,1}=9\pi/40,\qquad
+ b_{\C,k}=\pi/4\quad(k\ge2).
+\]
+For real outputs the same conclusion holds whenever $g$ takes values
+in a fixed line, regardless of the number of input coordinates.
+\end{lemma}
+
+\begin{proof}
+For a one-coordinate function rotate that ordinary coordinate to
+the first position and average $f$ over the remaining variables.
+The pairing is unchanged, as conditional expectation commutes with
+the grade projections. The norm of a first coefficient is at most
+$\E |Z|$, which equals $\sqrt{2/\pi}$ over $\R$ and
+$\sqrt\pi/2$ over $\C$. In the complex case equivariance excludes
+the conjugate-linear coefficient. For real $g$ with range in a line,
+project $f$ onto that line. In arbitrary dimension the Euclidean norm
+of the vector of ordinary linear coefficients of a bounded real scalar
+is at most $\sqrt{2/\pi}$ by testing in a unit direction.
+
+For a complex scalar, write the two functions as
+$(z/|z|)a(|z|^2)$ and $(z/|z|)b(|z|^2)$, with $|a|,|b|\le1$.
+The relevant orthonormal polynomials are $z$ and
+$z(2-|z|^2)/\sqrt2$. With
+\[
+      \dd\mu(t)=\frac{2}{\sqrt\pi}t^{1/2}e^{-t}\,\dd t\quad(t>0),
+       \qquad X(t)=2-t ,
+\]
+the quantity $c_1-\frac45c_3$ is $\pi/4$ times the pairing of
+$a,b$ with kernel
+\[
+      D(t,s)=1-\tfrac25 X(t)X(s)
+\]
+on $\mu\times\mu$. Its row sum is $w=1-X/5\ge3/5$ because
+$\E_\mu X=1/2$. On $L^2(w\dd\mu)$ the operator
+$h\mapsto w^{-1}\int D(\cdot,s)h(s)\,\dd\mu(s)$ is self-adjoint
+of rank two with eigenvalue one on constants. Its other eigenvalue,
+by subtracting one from the trace, is
+\[
+       -\frac{2}{5}\int\frac{X(X-1/2)}w\,\dd\mu
+       =-\frac49\int\frac{(X-1/2)^2}w\,\dd\mu .
+\]
+This has absolute value less than one. In fact
+$\int(X-1/2)^2\,\dd\mu=3/2$ and the contribution from $0<t<1$
+is at most
+\[
+  \frac{2}{\sqrt\pi}\int_0^1(3/2-t)^2 t^{1/2}\,\dd t
+       =\frac{41}{35\sqrt\pi}<\frac{7}{10}.
+\]
+Using $w\ge4/5$ on $t\ge1$ gives the integral with denominator $w$
+at most $(5/4)(3/2)+(5/3-5/4)(7/10)<9/4$.
+The pairing is bounded by $\int w\,\dd\mu=9/10$, as claimed.
+
+It remains to compare the bounds with $\beta$. Haagerup's estimate
+\cite{Haa,FLZ} gives $K_\C(\infty\to1)<\sqrt2$ and
+$9\pi/40<1/\sqrt2$. On real matrices the complex scalar optimum
+is the real two-dimensional optimum and the unrestricted optima
+coincide, by taking real parts after a common phase adjustment.
+Thus $\beta>1/\sqrt2>2/\pi$ also for real $k\ge2$.
+
+We include a short rounding estimate for complex $k\ge2$.
+Send each unit vector to its projection by a two-row standard complex
+Gaussian matrix and normalize. For inputs of inner product $t$ the
+expected output inner product is
+\[
+ h(t)=\sum_{j\ge0}b_j t|t|^{2j},\qquad b_j\ge0,\qquad
+ \sum b_j=1,\qquad
+ (b_0,b_1,b_2)=\frac{9\pi}{32}(1,1/12,3/128).
+\]
+Indeed the $b_j$ are squared Hermite projection norms of $z/|z|$ for
+$z\in\C^2$, by equivariance. For the first three, project onto the
+mutually orthogonal vector polynomials
+$z,\ z(3-s),\ z(s^2-8s+12)$ with $s=|z|^2$, of density $s e^{-s}$.
+These give the entire respective projections by unitary equivariance.
+An equivariant polynomial vector at $z\ne0$ is parallel to $z$ by
+the stabilizer and its coefficient is a polynomial in $s$, as seen
+on $(z_1,0)$. Integrating the three scalar moments gives the displayed
+values.
+
+First change $t$ to $P(t)=ut-at|t|^2$, where
+$a=3/50$ and $u=1-a$. This is realized by the direct sum of the
+original vectors and their tensor powers $z\otimes z\otimes\bar z$
+with weights $\sqrt u,\sqrt a$ and a minus sign on one side of the
+second summand. The series for $h(P(t))$ has absolute coefficient
+sum at most one before cancellations. At degree three the terms are
+$-ab_0,u^3b_1$. At degree five they are $-3u^2ab_1,u^5b_2$.
+In both cases the positive term is larger. Thus the absolute sum
+is at most $1-2ab_0-6u^2ab_1$. Applying the rounded strategy to an
+unrestricted optimizer, each higher monomial costs at most $V_\infty(M)$
+by its tensor representation. The linear coefficient is $ub_0$, so
+\[
+        V_2(M)\ge (2b_0-1+6u^2ab_1)V_\infty(M)
+                   >\tfrac{\pi}{4} V_\infty(M).
+\]
+This proves all the strict comparisons.
+\end{proof}
+
+\section{Equality on the sphere}\label{sec:eq}
+Suppose equality holds in Theorem~\ref{th:main}. Increase $d$ to
+at least three if needed. Write $S=\s(\F^d)$, with its probability
+area measure, and $e=e_1$. The scalar product in function spaces is
+also linear in the first argument.
+
+\begin{lemma}\label{lem:top}
+There is a bounded self-adjoint operator $T$ on $L^2(S;\F)$ commuting
+with the orthogonal or unitary group, equal to the identity on linear
+functions, supported on the equivariant subspace in the sense
+$T=P T P$, where $P$ is projection to $h(\omega u)=\omega h(u)$,
+and satisfying
+\[
+        |\langle F,TG\rangle|\le\beta\quad
+        (F,G:S\to\F^k,\ |F|,|G|\le1)
+\]
+with $T$ acting componentwise. The distribution
+$\ka(\varphi)=(T\varphi)(e)$ on smooth functions has in its support
+a point $v$ with $v_2\ne0$.
+\end{lemma}
+\begin{proof}
+Normalize a sequence of matrices and strategies in dimension $d$ so
+that $\sum M_{ij}\langle u_i,v_j\rangle=1$ and $V_k(M)\to\beta$.
+Take the weak operator limit along a subsequence of the forms
+\[
+          \sum_{ij}M_{ij}\int F(Ru_i)\overline{G(Rv_j)}\,\dd R
+\]
+on scalar functions, with Haar probability measure. Their operator
+norms are at most $V_\infty(M)$ by using the translates as Hilbert
+vectors, and this is at most $V_k(M)/\beta$. The limiting form
+has the required vector bound by the definition of $V_k(M)$.
+Taking the self-adjoint part and projecting onto equivariance
+on both sides preserves the bounds. The coordinate functions have
+sum of pairings one and sum of squared norms one, so a contraction
+must fix each of them.
+
+The operator maps smooth functions continuously to smooth functions,
+by differentiating along rotations and using Sobolev embedding.
+The distribution $\ka$ is invariant under the stabilizer of the pole
+and obeys
+\begin{equation}\label{eq:char}
+         \ka(v\mapsto\varphi(\omega v))=\omega\ka(\varphi).
+\end{equation}
+If its support were contained in the phase orbit of $e$, then on
+equivariant functions $T$ would be local on projective space.
+In a smooth local choice of representatives, equivariant functions
+are scalar functions of the local coordinates. Evaluation of their
+image would be a distribution supported at a single point, hence
+a finite jet there. Transporting that jet by smooth local rotations
+gives a differential operator with smooth coefficients. Positive
+order is impossible by $L^2$ boundedness, by testing localized plane
+waves in a chart. Order zero gives multiplication by a constant
+by transitivity, necessarily one because of the linear functions.
+An equivariant function of modulus one, such as the phase of the
+first coordinate, then contradicts $\beta<1$. Invariance under the
+stabilizer gives the assertion.
+\end{proof}
+
+\subsection{Realizing the coordinates}
+For each row $a$ choose a Gaussian tensor giving a random function
+$v\mapsto P_{a,v}A_a$ with values in $W_a$. We specify the model
+since some coordinates on the complex side are real.
+\begin{itemize}
+\item Over $\R$ use the real symmetric power of degree $r_a$ and a
+standard real Gaussian tensor, evaluated on $v^{\otimes r_a}$.
+\item Over $\C$ set $p=(r_a+l_a)/2$ and $q=(r_a-l_a)/2$.
+Use the tensor space
+$\src^p\C^d\otimes\src^q\overline{\C^d}$
+and its coordinate polynomials of bidegree $(p,q)$. For positive
+weight take standard complex Gaussian coefficients and evaluate the
+polynomial at $v$, linearly in the coefficients.
+For weight zero, take the real form of the tensor space fixed by
+conjugation and interchange of the factors. Evaluation is real on
+this space. Use a standard real Gaussian in an orthonormal basis.
+\end{itemize}
+All symmetric powers have their induced Hilbert norms and all
+tensors are independent. In particular the rows of positive weight
+are proper complex Gaussians. With $Z_a(v)=P_{a,v}A_a$ and
+$t=\langle u,v\rangle$, each row has unit variance and
+\[
+ \E Z_a(u)\overline{Z_a(v)}=
+ \begin{cases}
+ t^{r_a},&\F=\R,\\
+ t^p\bar t^{q},&\F=\C .
+ \end{cases}
+\]
+For weight zero this follows because the evaluation tensors lie in
+the real form. Throughout, Lebesgue measure and Fourier transform on
+a complex space mean the ordinary real ones. In particular $P_{a,v}$
+is a coisometry of real spaces with their standard Euclidean metrics.
+
+Write $F_A(u)=f(Z(u))$, $G_A(u)=g(Z(u))$. The fields are equivariant.
+The Hermite formula and weight one give
+\[
+     \E\langle F_A(u),G_A(v)\rangle
+        =\sum_{j\ {\rm odd}}c_j t|t|^{j-1}.
+\]
+Indeed if $t=s\omega$ with $s\ge0$ and $|\omega|=1$, the joint
+law is obtained by rotating the first array by $R_\omega$ in the
+coupling with real row correlations $s^{r_a}$. The same argument
+uses signs in the real case. Hence, writing
+\[
+       m_j=\overline{\ka(v\mapsto v_1|v_1|^{j-1})},
+\]
+we have
+\begin{equation}\label{eq:score}
+ \E_A\langle F_A,TG_A\rangle=\sum_{j\ {\rm odd}}c_j m_j.
+\end{equation}
+The moments $m_j$ have modulus at most one. Indeed, up to conjugation
+they are sums of $L^2$ pairings of the coordinates of the tensor map
+$v\mapsto v^{\otimes (j+1)/2}\otimes\bar v^{\otimes(j-1)/2}$
+against their images under $T$. This follows by rotation invariance
+and evaluation at $e$. The coordinate functions have total squared
+norm one. Formula~\eqref{eq:score} first follows for polynomial pairs
+by applying $T$ to their polynomial kernels, and then by $L^2$
+approximation, since the coefficient map is continuous into $\ell_1$.
+
+\subsection{Choosing one pair}
+The real part of \eqref{eq:score} is at most $\beta$ and its expectation
+under Lemma~\ref{lem:repr} is $\beta$, since $m_1=1$. The mean of
+$\Lambda(c)$ in Lemma~\ref{lem:scalar} is also $\beta$. Choose a
+coefficient sequence and realizing pair with
+\begin{equation}\label{eq:choose}
+ \Ree \E_A\langle F_A,TG_A\rangle=\beta,\qquad
+              \Lambda(c)>b_{\F,k}.
+\end{equation}
+In particular we need no measurable choice of realizing pairs.
+
+Put $L(A)=(TG_A)(e)$. This is defined in $L^2$ of the Gaussian
+array by approximating $g$ by finite Hermite polynomials. The
+expected squared norm at the pole for such inputs equals the mean
+integrated squared norm by rotation invariance, hence is bounded
+by the squared norm of the input. At any rotated pole the variable
+is obtained by the corresponding transformation of $A$. This agrees
+with the image under $T$ for almost every $(A,u)$ by the same
+approximation. Optimality in \eqref{eq:choose} gives
+\[
+     \beta=\Ree\E\langle f(Z(e)),L\rangle
+             \le\E|L|=\E_A\norm{TG_A}_1\le\beta .
+\]
+In particular $L$ is a nonnegative multiple of $f(Z(e))$ almost
+surely. Regard all outputs as vectors in $\R^D$, where
+$D=k\dim_\R\F\ge2$.
+
+\section{Fourier support and the missing coordinates}\label{sec:fourier}
+For the first $n$ rows write $A^{(n)}=(A_1,\ldots,A_n)$, let
+$P_v=\bigoplus_{a\le n}P_{a,v}$, and decompose the coefficients as
+\[
+      A^{(n)}=P_e^* x+y,\qquad x=P_e A^{(n)},\qquad y\in\ker P_e .
+\]
+These are orthogonal coordinates in the underlying real spaces.
+Use $(\eta,\xi)$ for their dual coordinates. We call $\eta$ the
+pole frequencies and $\xi$ the transverse frequencies. Define
+\[
+  \Phi_n(v,\tau)=P_v^*\tau,\qquad
+  \ck_n=\{\Phi_n(v,\tau):v\in S,\ \tau\in\textstyle\bigoplus_{a\le n}W_a\}.
+\]
+This set is closed since $|P_v^*\tau|=|\tau|$. We use the Fourier
+transform with kernel $\exp(-\iii\langle\cdot,\cdot\rangle_\R)$.
+
+Let $L_n=\E[L\mid A^{(n)}]$, and let $g_n$ denote $g$ averaged over
+its Gaussian inputs past row $n$. Fourier transforms of real vector
+functions are understood componentwise, with values in the
+complexification. We also use the usual complex components in
+\eqref{eq:push} below, which are linear combinations of the transforms
+of the real components.
+
+\begin{lemma}\label{lem:fourier}
+For each $n$ the following hold.
+\begin{enumerate}
+\item In scalar components over $\F$, with a nonzero constant depending
+on conventions,
+\begin{equation}\label{eq:push}
+            \widehat L_n=\mathrm{const}\,
+                    (\Phi_n)_*(\ka\otimes\widehat g_n).
+\end{equation}
+For any $v\in\supp\ka$ and any nonzero
+$\tau\in\supp\widehat g_n$, the point $\Phi_n(v,\tau)$ belongs to
+$\supp\widehat L_n$.
+\item For almost every fixed tail $A^{>n}$ the function of $A^{(n)}$
+given by $L$ is square integrable with a weight
+$(1+|A^{(n)}|)^{-b_n}$ for some finite $b_n$. Its Fourier transform
+annihilates every compact smooth test vanishing on $\ck_n$, including
+in real components.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First note the estimate
+\[
+     \int_{|A^{(n)}|\le R}\E_{A^{>n}} |L|^2\,\dd A^{(n)}
+                   \le C_n R^{\dim_\R A^{(n)}}\qquad (R\ge1),
+\]
+where the exponent denotes the real dimension of the coefficient
+space. Dilate the Gaussian law of the first $n$ rows by $R$. The
+array law is still invariant under changes of input frame, so
+the expected second moment at the pole is at most one. To justify
+the identity under the changed law, first truncate its density
+relative to the original one by a constant. This rotation-invariant
+weight permits passage to the $L^2$ limit defining evaluation at the
+pole, and $\norm{TG_A}_2\le1$. Then use monotone convergence.
+The Lebesgue density of the dilated finite block is bounded below by
+a constant times $R^{-\dim_\R A^{(n)}}$ on the ball. Summing on
+dyadic shells gives the weighted bound, also in expectation over
+the tail.
+
+For a Schwartz test $\psi$ on the first $n$ rows,
+\[
+ \langle L_n,\psi\rangle=
+   \ka\left(v\mapsto
+       \int \psi(A^{(n)})g_n(P_v A^{(n)})\,\dd A^{(n)}\right).
+\]
+Here the pairing with a test is bilinear. For a compact test first
+integrate in $L^2(S)$ against the test divided by the finite-block
+Gaussian density. On both sides the resulting functions of the pole
+are smooth because rotations can be moved to the test and the tail
+has invariant law. Evaluation at $e$ is therefore legitimate.
+The weighted bound and the same rotation argument for derivatives
+give the identity for Schwartz tests. Fourier transformation in the
+orthogonal coordinates of $P_v$ gives \eqref{eq:push}, since the
+transform in $\ker P_v$ is a point mass. The pullback of a Schwartz
+test under $\Phi_n$ is smooth with Schwartz bounds in $\tau$.
+
+To prove the support assertion, work off $\tau=0$. A nonzero row of
+$P_v^*\tau$ determines the line $\F v$, since the tensor is a scalar
+multiple of a product of copies of $v$ and, in the complex case,
+$\bar v$. More explicitly one can recover the rank-one projection
+onto the line from a one-slot partial trace of the normalized outer
+product of that row, conjugating if necessary. This recovery is smooth
+near any nonzero row. Choosing a smooth local unit representative of
+the line then recovers $\tau$ by applying $P_v$. Thus the quotient
+by
+\[
+              (v,\tau)\longmapsto(\omega v,R_\omega\tau)
+\]
+is smoothly embedded off the origin. The map on this quotient is
+proper there, by equality of norms. The product distribution in
+\eqref{eq:push} is invariant under the displayed action.
+Indeed \eqref{eq:char} gives the factor $\omega$ and equivariance
+of $g_n$ gives the factor $\bar\omega$ on tests composed with
+$R_\omega$. If a test near a preimage gives nonzero pairing,
+average it over the phases. The pairing stays unchanged. The
+averaged test descends to the embedded image and extends to a
+smooth ambient test, using local coordinates and a cutoff. This
+proves the claimed inclusion without cancellation along the fibers.
+
+Finally \eqref{eq:push} annihilates every test vanishing on the
+image, including tests whose normal derivatives may be nonzero.
+The same is true for real components by symmetry of $\ck_n$ under
+negation. To pass from conditional expectations to fixed tails,
+test the first $n$ rows and multiply by an arbitrary Schwartz test on
+rows $n+1,\ldots,m$. The projection of $\ck_m$ to the first block
+lies in $\ck_n$, so the pairing vanishes for every $m$. In particular
+one can test against smooth compactly supported functions of the
+added rows times their Gaussian density in physical variables.
+Conditional expectation onto these increasing blocks and the
+weighted bound give the assertion almost surely. A countable dense
+family of tests vanishing on $\ck_n$ on each compact ball suffices
+to get a single exceptional null set.
+\end{proof}
+
+\subsection{When two pole frequencies can be recovered}
+For a pair of points in $\ck_n$ consider the map
+\[
+    \mathcal P:(\eta,\xi;\eta',\xi')\longmapsto
+                       (\eta+\eta',\xi,\xi').
+\]
+There are two regions in which we can invert this map. The same
+inversion must still work after adjoining any finite number of rows.
+
+\emph{A higher-grade row.}
+Suppose one row of the first point has grade $r\ge2$ and its component
+at the pure second-coordinate monomial is nonzero. This component
+belongs to $\xi$. Over $\R$ the monomial is $v_2^r$, and comparing
+with $v_1v_2^{r-1}$ recovers $v_1/v_2$. Over $\C$ compare
+$v_2^p\bar v_2^q$ and $v_1v_2^{p-1}\bar v_2^q$.
+The dual components in a complex coefficient are
+$\tau_a$ times the conjugates of these monomials. At weight zero the
+second comparison uses the two real directions given by the real and
+imaginary parts of the mixed monomial. All these directions vanish at
+$e$. Thus the complex ratio is recovered also in this case.
+The polynomials are used as coefficient directions, so no normalization
+of a monomial basis is required.
+
+Knowing $v_1/v_2$ determines every pole frequency of the first point
+from the corresponding pure second-coordinate component by homogeneity.
+Indeed the pole direction is the pure first-coordinate monomial.
+Subtraction recovers $\eta'$. These are smooth formulas wherever the
+selected denominator is nonzero. They work for all added rows.
+
+\emph{Ordinary rows only.}
+If both functions use only grade-one rows we discard all other rows.
+At the two points, the transverse column dual to the second input
+coordinate is respectively $a=\bar v_2\tau$ and
+$a'=\bar v'_2\tau'$, with conjugation immaterial over $\R$.
+When $a,a'$ are independent over $\F$, we recover $\eta,\eta'$
+from their sum as multiples of $a,a'$. This is just the two-column
+left inverse $(B^*B)^{-1}B^*$ for $B=[a\ a']$. Independence on
+the first $n$ rows implies independence after adding further rows.
+
+\section{Collinearity on frequency space}\label{sec:inverse}
+\begin{proposition}\label{prop:wedge}
+Take two smooth compact frequency tests $\phi,\psi$ on the first $n$
+rows whose product of supports is contained in either of the inversion
+regions just described. In the second case assume $g$ uses only
+ordinary rows and work on those rows. Then
+\[
+         \langle\widehat L_n,\phi\rangle
+            \wedge\langle\widehat L_n,\psi\rangle=0
+\]
+in the complexification of $\bigwedge^2\R^D$, using real components.
+\end{proposition}
+\begin{proof}
+First fix a block of $m\ge n$ rows and an almost sure tail as in
+Lemma~\ref{lem:fourier}. Write $H(x,y)$ for the response on this
+slice. Equation~\eqref{eq:wedge0} holds almost everywhere in
+$(x,y,y')$, since the pole values in the tail are the same. We claim
+that the tensor distribution
+\begin{equation}\label{eq:alt}
+          \widehat H_i\otimes\widehat H_j-
+          \widehat H_j\otimes\widehat H_i
+\end{equation}
+vanishes on the stated region for every pair of real components.
+
+The Fourier transform of
+$H_i(x,y)H_j(x,y')-H_j(x,y)H_i(x,y')$ adds just the two pole
+frequencies. For smooth functions with compact Fourier distributions
+it is a constant multiple of the pushforward of \eqref{eq:alt}
+under $\mathcal P$, by the exponential product formula.
+For the present functions first multiply their transforms by smooth
+compact cutoffs equal to one near zero, dilated to radius $R$. The
+regularized functions converge in the weighted $L^2$ space of
+Lemma~\ref{lem:fourier}, since Schwartz approximate identities
+converge there by polynomial bounds on translations. The products
+with independent $y,y'$ converge in tempered distributions by
+Cauchy--Schwarz, using rapid decrease of the test in both variables
+and then integrating over $x$. Thus these pushforwards tend to zero.
+
+On either inversion region the preimage of a compact target set
+within $\ck_m\times\ck_m$ is compact by the explicit inverse formulas.
+Pairing with a compact test there therefore stabilizes as $R$ grows.
+For any compact source test in the region, evaluate it on the
+reconstructed pole frequencies and multiply by a compact target cutoff
+equal to one near the image of its support. Pulling this test back
+agrees with the original on $\ck_m\times\ck_m$. This is enough for
+\eqref{eq:alt}, since each factor annihilates tests vanishing on
+$\ck_m$. For the corresponding statement on the product first
+pair in one variable, then the other. This step uses the vanishing
+property in Lemma~\ref{lem:fourier}, beyond ordinary support inclusion.
+It proves the claim.
+
+Finally pair with $\phi,\psi$ on the initial block, using as further
+physical-variable tests the Gaussian densities of the $m-n$ added
+rows. Their transforms can be cut off and then restored by Schwartz
+convergence, since the initial block already ensures the inversion.
+For each test the resulting vector is the conditional expectation
+given the tail after $m$ of the integral of $L$ against the corresponding
+physical test on the first $n$ rows with Lebesgue measure.
+These integrals are in $L^1$ by the growth estimate. As $m\to\infty$
+both conditional expectations tend in $L^1$ to their unconditional
+means by the reverse martingale theorem and tail triviality.
+Pass to a common almost surely convergent subsequence. Their exterior
+product vanishes at each stage, proving the assertion.
+\end{proof}
+
+\subsection{Consequences for the range and the input}
+Call a response line-valued if it takes values in a fixed real line
+of $\R^D$ almost everywhere. We explain why $L_n$ cannot
+be nonzero and line-valued for a block of sufficiently large size
+when its line is forced by a fixed nonzero test on an earlier block.
+
+More precisely, if all $L_n$ from some point on lie in the same
+line, so does $L$. Over $\C$ this is impossible since rotating the
+rows by their weights rotates the value of $L$ by any scalar phase
+and preserves the law. Here $L$ is nonzero since $\E|L|=\beta$.
+Over $\R$ apply \eqref{eq:push} and its support assertion to every
+component perpendicular to this line. Each such component of $g_n$
+has Fourier support contained in the origin. It is a bounded polynomial,
+hence constant, and oddness forces zero. Thus $g$ is line-valued,
+contrary to Lemma~\ref{lem:scalar} and \eqref{eq:choose}.
+
+We now eliminate higher grades. If $\widehat g_n$ has a support point
+with a nonzero component of grade at least two, choose $v\in\supp\ka$
+with $v_2\ne0$. By Lemma~\ref{lem:fourier}, some real component
+of $\widehat L_n$ has a support point in the first inversion region.
+Take a compact test there giving a nonzero vector $a$.
+Proposition~\ref{prop:wedge} pairs this test with every other test.
+Thus $\widehat L_n$ takes values in the complex span of $a$.
+This is a real line after inverse transformation, since $L_n$
+is real in our component convention and nonzero. The same test
+on a larger block, with the Gaussian densities on the added rows,
+gives the same nonzero vector up to normalization. It pairs with
+arbitrary tests on the larger block, by cutoff and passage to the
+limit as before. Hence all subsequent $L_m$ use that very line,
+a contradiction.
+
+It follows that every $\widehat g_n$ is supported on the subspace
+with only grade-one frequencies. Consequently $g_n$ depends only
+on the ordinary rows. We use here the elementary fact that a bounded
+function with Fourier support in a subspace is constant along its
+orthogonal complement up to null sets. Indeed, after a compact smooth
+Fourier cutoff it is polynomial in the transverse spatial variables
+by the structure theorem for compactly supported distributions
+on a subspace. It is still bounded, so those polynomials are constant.
+Now let the cutoffs tend to one. Taking conditional expectations to
+the limit shows that $g$ uses only grade-one rows. The same is true
+of $L$ by its definition. We can henceforth enumerate those rows alone.
+Equation~\eqref{eq:wedge0} still holds for that array. For example,
+fix the same values of the unused variables for both factors and
+apply Fubini's theorem.
+
+We finish with the ordinary inversion region. Suppose there are
+two independent vectors $\tau,\tau'$ over $\F$ in
+$\supp\widehat g_n$. Use again a point of $\supp\ka$ with $v_2\ne0$.
+Choose two compact tests near the resulting lifted frequencies
+giving nonzero vectors $a,b$. Their second-coordinate columns
+remain independent on the product of the supports, so $a,b$ are
+proportional by Proposition~\ref{prop:wedge}.
+
+We now work in each enlarged ordinary block. Lift the two original
+tests by the extra Gaussian densities. After compact Fourier cutoffs
+their responses converge to the original two nonzero proportional
+vectors. For each sufficiently large cutoff the two responses are
+nonzero, and their second-column directions on the two compact supports
+lie in disjoint compact sets of projective space, by the disjoint
+initial projections. A nonzero column is independent of every
+column in at least one of these two compact sets of directions.
+This remains true in a neighborhood of that column.
+Proposition~\ref{prop:wedge} forces all responses
+on the open set of nonzero columns in this block into a single line,
+using a partition of unity on the test support. This line is independent
+of the cutoff since the distribution there is nonzero. Taking the
+limit shows that it is the original line.
+
+In the complex case this conclusion on the open set alone is impossible.
+Rotation by a common phase preserves the nonzero-column region.
+The complex line spanned by the responses on this open set is
+stable under conjugation, since the region is stable under negation
+and the transforms of real components have conjugate symmetry.
+It is therefore the complexification of a real line.
+That real line
+would have to be invariant under all phase rotations of the output.
+No such nonzero real line exists.
+
+In the real case, project the output orthogonally to this line.
+The projected response has zero Fourier transform on the nonzero-column
+region in every enlarged block. By \eqref{eq:push} and its support
+assertion, any nonzero frequency of the projected $g_m$ would be
+detected in that region using $v_2\ne0$. Hence all these projected
+inputs are constant and thus zero by oddness. This would again make
+$g$ line-valued.
+
+We conclude that $\supp\widehat g_n$ lies in a single $\F$-line for
+each ordinary block. The bounded-function observation above applies
+also to a complex line viewed as a real plane. Therefore $g_n$ uses
+at most one ordinary $\F$-coordinate. Apply Lemma~\ref{lem:scalar}
+to $g_n$ and the corresponding conditional expectation of $f$.
+The directions of these coordinates need not be the same for
+different $n$. As $n\to\infty$ the coefficients of grades one and
+three converge to the required pairings with $g$, since $g$ uses
+only the ordinary rows. This contradicts \eqref{eq:choose} and proves
+Theorem~\ref{th:main}.\hfill$\square$
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed
+the proof and prepared the manuscript. Section~\ref{sec:round}
+builds on the Gaussian representation of Heilman, Jones and
+Malavolta and the graded construction in Ganz.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BV} E. Bene and T. V\'ertesi, \emph{The exact value of
+the complex Grothendieck constant of order two},
+\href{https://hexagonmath.org/abs/2612.04502v1}{Hexagon 2612.04502v1} (2026).
+\bibitem{BBT} J. Bri\"et, H. Buhrman and B. Toner,
+\emph{A generalized Grothendieck inequality and nonlocal correlations
+that require high entanglement}, Comm. Math. Phys. \textbf{305}
+(2011), 827--843. \href{https://arxiv.org/abs/0901.2009}{arXiv:0901.2009}.
+\bibitem{BOV} J. Bri\"et, F. M. de Oliveira Filho and F. Vallentin,
+\emph{Grothendieck inequalities for semidefinite programs with
+rank constraint}, Theory Comput. \textbf{10} (2014), 77--105.
+\href{https://arxiv.org/abs/1011.1754}{arXiv:1011.1754}.
+\bibitem{FLZ} S. Friedland, L.-H. Lim and J. Zhang, \emph{An elementary
+and unified proof of Grothendieck's inequality},
+\href{https://arxiv.org/abs/1711.10595v3}{arXiv:1711.10595v3} (2018).
+\bibitem{Ganz} D. Ganz, \emph{A bounded-degree gap for the real
+Grothendieck constant},
+\href{https://hexagonmath.org/abs/2612.09267v1}{Hexagon 2612.09267v1} (2026).
+\bibitem{Haa} U. Haagerup,
+\href{https://doi.org/10.1007/BF02790792}{\emph{A new upper bound for
+the complex Grothendieck constant}}, Israel J. Math. \textbf{60}
+(1987), 199--224.
+\bibitem{HJM} S. Heilman, C. Jones and G. Malavolta,
+\emph{Primal/Dual Method for the Grothendieck Constant},
+\href{https://arxiv.org/abs/2610.10477v2}{arXiv:2610.10477v2} (2026).
+\bibitem{LC} W. Li and Codex (OpenAI),
+\emph{No finite dimension attains the real Grothendieck constant},
+companion manuscript, December 27, 2026.
+\end{thebibliography}
+\end{document}

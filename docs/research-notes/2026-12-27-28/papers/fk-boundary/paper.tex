@@ -1,0 +1,1040 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.85in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124967}
+\definecolor{gold}{HTML}{9D450C}
+\definecolor{fog}{HTML}{E3F1F4}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dlt}{\delta_n}
+\newcommand{\s}{\mathrm{SLE}}
+\newcommand{\fk}{\mathrm{FK}}
+\newcommand{\sd}{p_{\mathrm{sd}}}
+\newcommand{\fr}{d_{\mathrm{curv}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\secmark}[1]{\smallskip\noindent\textbf{#1.}\enspace}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Endpoint access and the scaling limit of random-cluster interfaces}}
+\title[Endpoint access for random-cluster interfaces]{Endpoint access and the scaling limit\\ of random-cluster interfaces}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+We determine which marked kernel approximations to a bounded Jordan
+domain preserve the chordal scaling limit of the square-lattice random-cluster
+interface. The two ends must be accessible from the interior by paths
+of vanishing diameter near the marks. No global control of boundary
+excursions is needed. For $1\le q\le4$ we prove a coupling theorem using
+only FK comparison and bulk crossing estimates. For $0<q<1$ we localize
+the four-change test in conformal coordinates, including for non-Jordan
+kernels. With the scaling and observable results of two OpenAI preprints
+as inputs, the limit at the self-dual point is $\s_{4\pi/\arccos(-\sqrt q/2)}$.
+This includes the two offset grids of Rohde and Schramm. Kernel convergence
+alone fails even for approximations inside a square.
+\end{abstract}
+\maketitle
+\section{The boundary question}
+Can one change the entire boundary of a discrete domain, leaving its
+interior conformal limit unchanged, without changing the limit of its
+exploration? For a long thin region at a marked end, the answer is no.
+The exploration has to traverse that region. Away from its ends the
+exploration has a choice. The main issue is that even regions it never
+visits can change its law through the weight of the clusters they connect.
+
+Fix $0<q\le 4$ and set
+\[
+ \sd=\frac{\sqrt q}{1+\sqrt q},\qquad
+ \kappa=\frac{4\pi}{\arccos(-\sqrt q/2)} .
+\]
+Let $D_n$ be the interior of a simple lattice polygon of mesh $\dlt\to0$,
+all in a fixed bounded set. Take all vertices and edges of the square
+lattice contained in $\overline{D_n}$. Mark two distinct boundary
+vertices $a_n,b_n$. Wire the arc from $b_n$ to $a_n$ counterclockwise,
+including both endpoints. Give an edge set $A$ weight proportional to
+\[
+       \big(\sqrt q\big)^{|A|}\,q^{k(A)}
+\]
+with $k$ counting all connected components after wiring. Draw the wired
+boundary edges open. Let $\gamma_n$ be the oriented medial exploration
+from $a_n$ to $b_n$ between the wired primal and complementary dual
+clusters. Interchanging the arcs amounts to changing the convention for
+orientation. We compare curves modulo increasing reparametrization
+and pauses, with the distance
+\[
+  \fr(\gamma,\eta)=\inf_\lambda
+       \sup_{0\le t\le1} |\gamma(t)-\eta(\lambda(t))|
+\]
+over increasing homeomorphisms $\lambda$ of $[0,1]$, identifying curves at
+zero distance. The local medial drawings in \cite[Lemma 11.1]{Oplus}
+and \cite[Lemma 10.5]{Ominus} agree to $O(\dlt)$ in this metric.
+
+Let $D$ be a bounded Jordan domain. Fix $z_0\in D$ and Riemann maps
+$F_n:\D\to D_n$, $F:\D\to D$ sending $0$ to $z_0$, with positive
+derivative there. Assume \emph{marked kernel convergence}
+\begin{equation}\label{kernel}
+ F_n\longrightarrow F\ \text{locally uniformly},\qquad
+ F_n^{-1}(a_n)\to\alpha,\qquad F_n^{-1}(b_n)\to\beta
+ \quad(\alpha\ne\beta).
+\end{equation}
+Write $a=F(\alpha), b=F(\beta)$. For a boundary mark $a_n$ define
+\begin{equation}\label{access}
+ \lim_{r\uparrow1}\limsup_{n\to\infty}
+ \inf_{\pi:a_n\rightsquigarrow F(r\alpha)}\
+                    \max_{z\in\pi}|z-a|=0,
+\end{equation}
+where the path after its first point lies in $D_n$. The endpoint in the
+infimum is a fixed interior point for each $r<1$. Use the same condition at
+$b_n$. We call \eqref{access} local access. This is the Jordan-domain
+version of close approximation in Karrila \cite[\S4.3]{K}.
+
+\begin{main}[Trimming]\label{trim}
+Suppose $1\le q\le4$ and \eqref{kernel} holds with local access at both
+ends. There are deterministic lattice Jordan subdomains $D'_n\subseteq
+D_n$ with the same mesh and marks whose marked boundaries converge
+uniformly, up to parametrization, to $(\partial D,a,b)$. The two
+Dobrushin laws can be coupled so that, with probability tending to one,
+their explorations agree up to $O(\dlt)$ in $\fr$.
+\end{main}
+
+\begin{main}[Below unit weight]\label{below}
+Let $0<q<1$. Under \eqref{kernel}, the rounded explorations in their
+normalized disk charts converge to chordal $\s_\kappa$ from $\alpha$
+to $\beta$. This assertion allows any bounded simply connected kernel
+and marks given by prime ends. It uses the finite-domain estimates of
+\cite{Ominus} specified in Section~\ref{neg}. With close approximations
+at both ends in the sense of \cite{K}, the limit also holds in physical
+coordinates.
+\end{main}
+
+\begin{main}[Sharp criterion]\label{main}
+Under \eqref{kernel} with a Jordan limit, the physical curves converge
+in law to chordal $\s_\kappa$ in $D$ from $a$ to $b$ if and only if
+\eqref{access} holds at both ends. For sufficiency we use
+\cite[Theorem 1.1(i)]{Oplus} for $1\le q\le4$ and the inputs of
+Theorem~\ref{below} for $0<q<1$.
+\end{main}
+
+\secmark{Scope and dependence}
+Rohde and Schramm \cite[Conjecture 9.7]{RS} and Schramm
+\cite[Problem 2.6]{S} ask about the self-dual parameter. For $q\ge1$
+it is critical \cite{BD}. Below one we make no identification of an
+infinite-volume threshold. The endpoint $q=0$ requires a separate
+spanning-tree law. The square in \cite{RS} has corners and a particular
+two-grid definition of the interface. We treat that definition directly
+in Section~\ref{square}.
+
+The distinction between the two topologies matters for the formulation
+in \cite[\S6 and Conjecture 3]{DC}. Karrila already points out the
+problem with narrow approaches and proves a general transfer from the
+disk under crossing estimates and close approximation \cite{K}.
+The results here concern the FK law itself. Theorem~\ref{trim} transfers
+\emph{any} uniform-Jordan limit. Its proof does not use interface
+convergence, an arm exponent or a partial differential equation. Applying it
+to identify the limit uses a substantial input from \cite{Oplus}. Jardine \cite[Finding 1]{J} challenges the corresponding mixed-difference
+estimate in an earlier manuscript. Pei \cite[\S1.1]{Pei} discusses the
+objection for (9.7) of \cite{Oplus} in the $q<4$ argument and disputes
+it. The controversy concerns the localization of the two marked steps
+after taking differences. We do not rely on either audit to certify
+that estimate. The two cited OpenAI manuscripts are preprints.
+Our claims using their inputs have exactly that dependence.
+
+The proof of Theorem~\ref{trim} has two steps. First we surround pieces
+of the boundary by squares and remove the portions beyond the squares.
+Changing the FK law there costs at most the probability of an actual
+connection in the opposite color. Second we bound this probability
+without counting the number of removed regions. Each excursion crosses
+a sequence of cuts. At the first scale at which one of these cuts is wide,
+we can count it by length. All its immediate predecessors are narrow.
+They are \emph{determined} by the counted cut, so we pay the counting
+cost only once and multiply as many conditional arm estimates as needed.
+
+For $q<1$ the order comparison used in the first step is unavailable.
+Here the hypothesis in \cite[Theorem 1.1]{Ominus} is uniform marked
+approximation of a smooth Jordan domain. The estimates on stopped tests
+are considerably more general. We will isolate the extra pair of
+boundary changes in a half-disk in the initial chart. The probability
+needed for comparison of the exterior laws is small in this half-disk
+even when the physical diameter of the inserted wire stays large.
+
+\section{Access to the marks}\label{marks}
+We give some elementary facts about kernel convergence. All boundary
+incidences in a cut domain are taken on the prime-end circle.
+\begin{lemma}\label{facts}
+For the bounded disks in \eqref{kernel} the following assertions hold.
+\begin{enumerate}
+\item[(i)] A connected path of physical diameter $o(1)$ has diameter
+$o(1)$ in the normalized disk chart, uniformly over such paths.
+\item[(ii)] For a Jordan limit, in every open interval of angles one can choose rays,
+possibly depending on $n$, whose images up to the boundary follow the
+limiting radial arcs uniformly, with their chosen angles tending to any
+specified interior angle.
+\item[(iii)] For a Jordan limit, if $E_n$ is
+connected in $\overline D_n$ with
+$\inf_{z\in E_n}|z-F(F_n^{-1}(z))|\ge d>0$, then
+$\diam F_n^{-1}(E_n)\to0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), near the basepoint use interior conformal distortion.
+Otherwise Brownian motion from the basepoint hits a ball of vanishing
+radius about the path before leaving a fixed enclosing ball with
+probability tending to zero. This follows by the annulus formula.
+In the disk a continuum of diameter at least $e>0$ has hitting
+probability bounded below in terms of $e$. For a continuum near the
+circle, use its angular projection and the event of crossing the
+outer band in a smaller angular interval. For one reaching an interior
+compact set, use a Brownian loop in a small annulus around an interior
+point of the continuum. The continuum must cross the annulus. For
+boundary portions first approximate the path from the inside in the
+given incidence. This is also the argument of \cite[Lemma 10.1]{Ominus}.
+
+For (ii), writing $\ell_n(t,\theta)$ for the image length on radii
+$1-t\le r<1$, we have, for $0<t<1/2$,
+\[
+     \int_0^{2\pi}\ell_n(t,\theta)^2\,\dd\theta
+        \le 2t\int_{\D}|F_n'|^2\,\dd A\le Ct .
+\]
+Take shrinking angular windows, with $t$ much smaller than their widths,
+then use compact convergence and a diagonal choice. For (ii) we use the
+continuous boundary extension of the limiting Jordan map. Without this
+extension one still has the short terminal segments in each fixed
+window. For (iii), $F_n^{-1}(E_n)$ is in a boundary annulus of width
+$o(1)$. If it has nonvanishing diameter, its angles contain a fixed
+interval on a subsequence. Part (ii) in that interval contradicts the
+assumed discrepancy.
+\end{proof}
+
+At a mark, condition \eqref{access} gives an approach arc with a
+prescribed endpoint, in place of the freely chosen rays in (ii).
+Indeed, follow the fixed limiting radial arc up to a point $F(r\alpha)$,
+then take a small path to the mark. The fixed compact portion belongs
+to $D_n$ for large $n$. Use a simple polygonal terminal path and cut
+off loops at its last intersection with the initial arc. As $r\uparrow1$,
+only a vanishing tail can be lost, by injectivity of the limiting
+boundary map. Part (i) also gives convergence of these terminal
+approaches in chart coordinates. One can make finitely many such
+choices simultaneously between a fixed inner circle and the boundary.
+The limiting closed radial segments are disjoint, so the chosen arcs
+are disjoint for all sufficiently large $n$.
+
+For comparison with \cite[\S4.3]{K}, fix a small circle about $a$.
+In the component next to $a$ inside this circle, a sufficiently late
+point of the limiting radius can be joined to the interior of the
+separating circular crosscut, staying inside the circle up to the last
+point. This follows by the crosscut decomposition, or by following the
+radius on its way out of the component and moving the exit into the
+open circular arc. The connecting path is compact in $D$ and eventually
+available in $D_n$. Thus \eqref{access} gives close approximation.
+Conversely one can use that crosscut at an arbitrarily small radius,
+join to a fixed late radial point on the $a$ side, and then follow any
+fixed additional portion of the radius. This proves \eqref{access}.
+For sufficiency it is enough to use successively smaller radii and
+fixed interior paths.
+
+\begin{proposition}\label{nec}
+If the physical exploration laws converge to the law in
+Theorem~\ref{main}, both marks have local access.
+\end{proposition}
+\begin{proof}
+Endpoint evaluation gives $a_n\to a$, $b_n\to b$. Fix $\eps>0$.
+There is a disk neighborhood $U$ of $\alpha$ such that
+$F(U\cap\D)\subset B(a,\eps/2)$ and this image contains every point of
+$D$ sufficiently near $a$. This uses the homeomorphism of the closures.
+The limiting path visits the interior arbitrarily near its start and
+arbitrarily near its finish. For example, in half-plane coordinates
+a positive-capacity initial segment must enter the open half-plane.
+A terminal interval confined to the real boundary cannot strictly
+increase the capacity after the last interior visit. These properties
+also follow from chordal reversibility in the present range.
+
+Some fixed open ball $J$ with closure in $F(U\cap\D)$ is therefore
+visited with positive probability before leaving $B(a,\eps/2)$, by a
+countable cover. This is an open condition with strict margins in the
+curve metric. For every sufficiently large $n$ there exists a sample
+path with this property. Its prefix can be moved into $D_n$, apart from
+its starting point, within $O(\dlt)$ by following its incident faces
+and pushing any boundary contacts slightly inside. Use a slightly larger
+ball around $J$ still compact in $F(U\cap\D)$. For each fixed $r$ close
+enough to one that $r\alpha\in U$, join that ball to $F(r\alpha)$ by
+a compact path in $F(U\cap\D)$. All these fixed compact sets are in
+$D_n$ eventually. This gives \eqref{access}. Use the terminal segment for
+$b_n$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\filldraw[fill=fog,draw=ink,very thick] (0,0) -- (8,0) -- (8,1.05)
+ -- (2.22,1.05)--(2.22,1.32)--(6.35,1.32)--(6.35,2.27)
+ -- (2,2.27)--(2,2.03)--(6.10,2.03)--(6.10,1.56)--(2,1.56)
+ -- (2,1.05)--(0,1.05)--cycle;
+\draw[ink,dashed] (0,1.05)--(0,2.35)--(8,2.35)--(8,1.05);
+\draw[gold,thick,-{Stealth[length=2mm]}] (2.04,2.16)--(6.22,2.16)
+ -- (6.22,1.44) -- (2.11,1.44) -- (2.11,.63);
+\fill[gold] (2,2.16) circle (.047) node[left]{$a_n$};
+\node[above] at (2,2.37) {$a$};
+\node[above] at (6.1,2.37) {$c$};
+\node[below] at (4,0) {$b_n=b$};
+\fill[ink] (4,0) circle (.047);
+\node[ink] at (4,.55) {$D_n$};
+\end{tikzpicture}
+\caption{A forced excursion. The vertical scale of the boundary layer
+is exaggerated. Both the position and the prime end of $a_n$ converge,
+but any path to the main rectangle has to go to $c$ first.}
+\label{fold}
+\end{figure}
+
+\secmark{Why kernel convergence alone fails}
+Take $D=(0,1)^2$, $a=(1/4,1)$, $b=(1/2,0)$ and
+$c=(3/4,1)$. For mesh $\delta=1/(4n)$ take the interior of the union of
+the closed rectangle $[0,1]\times[0,1-10\delta]$ and the following
+four rectangles in order, writing $s=1/4,t=3/4$,
+\[
+\begin{array}{cc}
+ [s,s+2\delta]\times[1-10\delta,1-6\delta],&
+ [s,t+2\delta]\times[1-7\delta,1-5\delta],\\
+ {}[t,t+2\delta]\times[1-5\delta,1-2\delta],&
+ [s,t+2\delta]\times[1-2\delta,1].
+\end{array}
+\]
+Set $a_n=(s,1-\delta)$ and $b_n=b$. The kernel is the square.
+The entrance to the folded strip is a crosscut of diameter $2\delta$
+tending to $a$. Its ends converge to $\alpha$ in the chart by (i) and
+the short vertical approach from the main rectangle. The entire strip
+is on the side away from the basepoint, hence maps into the vanishing
+cap at $\alpha$. Thus \eqref{kernel} holds. Local access fails at $a$,
+as shown in Figure~\ref{fold}. This obstruction works for any laws
+supported on explorations of these domains.
+
+\section{A comparison using only bulk crossings}\label{comp}
+Throughout Sections~\ref{comp} and~\ref{gates} assume $1\le q\le4$.
+In addition to the FK domain Markov property and monotonicity under
+wiring, we use the bulk box-crossing estimate
+\cite{DST,DLM}. We record its consequence in the precise setting needed
+here.
+
+\secmark{Two colors}
+Draw an interior dual vertex at the center of each square and a separate
+exterior dual terminal at each boundary edge. Join the terminals along
+the primal free arc by a single dual wire. Those beside the primal
+wired arc are separate leaves and can be discarded when that boundary
+is fixed open. An open dual edge crosses each closed primal edge. The
+dual law on the retained graph is again FK at $\sd$ with this dual wire.
+One way to see the boundary convention is to put a local exterior tree
+joining the primal wired vertices in their boundary order. The ordinary
+planar dual then has a single outer face incident to the free arc and
+one leaf face per wired boundary edge. Euler's formula gives the new
+edge odds $q/\sqrt q=\sqrt q$.
+
+Links of the wires do not count as actual open paths. A path to a wire
+stops at its first contact with any of its vertices. The exploration
+uses only switches with an incident primal site reached from the primal
+wire and an incident dual site reached from the dual wire. Indeed, along
+an open tile the primal bank follows the open edge and along a closed
+turn it stays at one vertex. At the boundary a bank can continue along
+its own wire. The same argument with the two colors interchanged gives
+the second assertion. These are finite local statements, valid also in
+a corridor one square wide.
+
+\begin{lemma}[Bulk arm bound]\label{bulk}
+Fix a ball of radius $R$ and a concentric ball of radius $r<R/8$.
+Consider an actual path of one specified color crossing the annulus,
+restricted to a portion of the graph with no accessible wire and no
+attachments through its sides. More precisely, in the intervening
+annulus its random-edge components can acquire boundary ties from the
+rest of the graph only at the two rims. Then the conditional probability
+of such a crossing, given arbitrary states off the portion, is at most
+\begin{equation}\label{arm}
+       C\big((r+\dlt)/R\big)^\lambda
+\end{equation}
+for some $\lambda=\lambda(q)>0$. Mesh-size collars at both rims are
+harmless. Bounds multiply for a prescribed finite list of disjoint
+buffered tests with these properties.
+\end{lemma}
+\begin{proof}
+Wire the two rims together, fill in all missing lattice edges in the
+annulus, and identify any split copies of the same physical vertex.
+These operations dominate the original law for actual connections,
+by the FK lattice condition and domain Markov property. For a dual
+terminal on an actual wire we stop at that terminal, so in a portion
+away from the wire the relevant dual edges are ordinary square-lattice
+edges. A dangling leaf gives no path between rims.
+
+On each of a geometric sequence of well-spaced intermediate annuli a
+circuit of the opposite color blocks any actual crossing. Its conditional
+probability in the filled annulus is bounded below by a fixed positive
+constant, even conditioning outside its buffer. Use buffered rectangle
+crossings and positive association in that color. Multiplication over
+the annuli gives \eqref{arm}, enlarging $C$ at lattice scales. For
+several disjoint tests apply the conditional bound successively.
+\end{proof}
+
+The simultaneous bound is on the union of all relevant components in
+one ball. A union bound over separate strands inside that ball is
+unnecessary. Below we verify the condition about side attachments by
+using components of the \emph{original} graph in the test annulus.
+There is no need to impose free conditions along an artificial slit.
+
+\begin{lemma}[Removal of boundary regions]\label{delete}
+Cut off finitely many regions of a lattice polygon along interior
+lattice crosscuts joining two points of its free boundary arc. Each cut
+and the subarc it replaces enclose a disk, with disjoint interiors for
+the removed disks. Retain the cut as new free boundary. Suppose the
+retained region is a lattice polygon with the same marks. One can
+couple its exploration with the original one at cost at most the
+probability in the original law that the primal wire cluster meets a
+cut. Cost means probability of failure to agree up to a common
+$O(\dlt)$ error.
+
+The corresponding assertion on the wired arc uses the probability
+that an actual dual path from the free-arc terminals reaches a face
+incident to a cut edge on either side.
+\end{lemma}
+\begin{proof}
+For free cuts force closed the edges in the removed regions except the
+cut edges. Isolated discarded vertices give only a constant factor.
+Explore the union of the original open clusters of all cut vertices,
+coupling each revealed edge monotonically with the same edge of the
+weaker law. Include all identifications in following the clusters.
+The remaining edges in the discarded regions can be revealed as well.
+The closed frontier of the larger clusters is closed in both laws.
+The conditional laws in the unexposed retained graph now agree since
+the modifications are behind the frontier. Couple those edges identically.
+If the explored clusters missed the wire, its open cluster and all
+incident edge states agree. The bank description shows that the strand
+is unchanged, including its order of turns.
+
+For wired cuts, force open the removed primal regions and the cut edges.
+This wires the cut into the old wire and induces precisely the desired
+law on the remaining graph. In the dual description this deletes the
+crossing dual edges. Use the preceding coupling from both endpoints of
+each such cut edge. Every approach from the retained part to the
+removed part passes through a cut edge. The dual wire lies on the other
+arc, so no new external dual tie is introduced. If its cluster misses
+the tested faces, the dual bank argument gives the result. If cuts
+share an endpoint, the same proof uses the union of the starting sets.
+\end{proof}
+
+\section{Trimming many boundary excursions}\label{gates}
+Fix a small physical tolerance $h>0$. We will first take $n\to\infty$
+at this fixed tolerance. We use squares in the sup norm and write
+$Q(c,t)=\{z:\|z-c\|_\infty<t\}$.
+
+\subsection{Sectors and cuts}
+Choose a finite subdivision of the prime-end circle, with $\alpha,\beta$
+among the division points, so fine that the image of each closed
+interval has diameter less than $h/100$. Choose $r_*<1$ so close to one
+that the same bound with $h/50$ holds on each corresponding closed
+annular sector $r_*\le |z|\le1$. In $D_n$ use $F_n(r_*\partial\D)$ as
+inner boundary. Draw disjoint spokes to the boundary as in
+Lemma~\ref{facts} and the discussion after it, using the two prescribed
+marks. For the marked spokes start with the image under $F_n$ of a
+fixed radial portion, then join to the fixed terminal approach within
+a vanishing neighborhood of its inner end. Compact convergence permits
+these joins. Equivalently one can use $F(r_*\partial\D)$ as inner
+boundary and start all the spokes on it.
+
+Each remaining outer sector $U_n$ is a Jordan disk with a base $B_n$
+consisting of two spokes and the joining inner arc, and with outer arc
+$L_n\subset\partial D_n$ of just one boundary type. For a fixed point
+$c$ on the corresponding limiting boundary arc, we have, for large $n$,
+\begin{equation}\label{sector}
+ B_n\subset Q(c,h/8),\qquad
+ F(F_n^{-1}(\overline{U_n}))\subset Q(c,h/8).
+\end{equation}
+For the second inclusion use compact convergence on the inner arcs and
+the initial parts of the spokes and Lemma~\ref{facts}(i) on their short
+terminal parts. In chart coordinates the resulting curves converge to
+the sides of the chosen circular sector, with the correct boundary
+interval by cyclic order. The inclusion follows by uniform continuity
+of $F$. We will also use the following consequence of the construction.
+Apart from arbitrarily short terminal portions of vanishing physical
+diameter at the two outer ends, the base is in fixed compact subsets of
+$D$ up to arbitrarily small errors. More precisely, any sequence on the
+bases whose chart moduli tend to one approaches one of the two
+limiting spoke ends in both coordinates.
+
+Enclose $Q(c,h)$ by a lattice square with sides at distance $h+O(\dlt)$
+from $c$. In the sector, keep the component on the base side of its
+boundary. That is, retain the component inside the square adjacent to
+$B_n$ and replace each excised portion of $L_n$ by the corresponding
+crosscut of the square boundary. These cuts use lattice edges. To see
+this directly, the open portions of the square boundary in $U_n$ are
+disjoint simple arcs with endpoints on $L_n$, since the whole base is
+strictly inside. A closed component is impossible since both ends of
+the base lie on the outer boundary inside the square. From this finite
+family keep only cuts incident to the base component. Their discarded
+open intervals on $L_n$ are disjoint. Shared endpoints cause no
+difficulty since only the side facing the base is retained. Portions
+coinciding with lattice boundary edges are treated as boundary, not
+interior crosscuts. If necessary, one can perform the cuts one at a
+time, always taking the base component. The old arc portions and
+substituted crosscuts give a simple polygonal arc between the spoke
+ends. Cuts in different sectors cannot cross, since they stay off
+the bases.
+
+The new trace in each sector is within $2h$ of $c$. Parametrize it
+over the corresponding interval in the given order. This gives uniform
+boundary error at most $3h$ in the sup norm with the marks fixed.
+It remains to show that the simultaneous cost in Lemma~\ref{delete}
+tends to zero for every fixed $h$.
+
+\subsection{Paths through a sector}
+Test primal paths in a free sector and dual paths in a wired sector.
+A path starting at a cut and reaching the wire of the tested color has
+to leave the sector through $B_n$, possibly at an end of the base.
+There is no tested wire in the interior of $L_n$. For a dual path we
+can add the initial half-step from the cut edge to the incident face
+and stop when the path reaches the complementary boundary. All
+remaining steps are actual open edges. This convention changes the
+diameter of the end pieces by $O(\dlt)$.
+
+We prove the following estimate inside one sector. It is uniform if
+regions in other sectors have already been removed, provided the
+tested wire is still outside the sector except possibly at its two
+base ends. In this assertion the sector and the conformal chart always
+refer to the original polygon.
+
+\begin{lemma}\label{wide}
+Let $J_n\subset\overline{U_n}$ be any deterministic connected arc
+in the band $h/3\le \|z-c\|_\infty\le 7h/8$. The probability of
+an actual tested-color connection from the wire to $J_n$ tends to
+zero, uniformly in the choice of the arc. Contact can be along an
+edge traversing the arc.
+\end{lemma}
+\begin{proof}
+Take any such sequence. By \eqref{sector} and Lemma~\ref{facts}(iii),
+along a subsequence its chart image lies in a disk of radius
+$\eta_n\downarrow0$ about a boundary point $\zeta$. More explicitly,
+one first extracts a limit of one chart point and then increases
+$\eta_n$ to contain the entire image. The point $p=F(\zeta)$ is within
+$h/8$ of $c$ in sup norm. There is a circular crosscut of $\D$
+centered at $\zeta$, of radius between $2\eta_n$ and $\sqrt{\eta_n}$,
+whose image $C_n$ has length $o(1)$. Indeed the integral of squared
+image lengths against $\dd r/r$ is at most $2\pi$ times the area
+bound by Cauchy--Schwarz. We may let $\eta_n$ decrease so slowly that
+the inner radial points on all these circles have images tending to
+$p$, by compact convergence. Thus $C_n$ lies in a vanishing ball
+about $p$.
+
+Let $V_n$ be the component on the $J_n$ side of $C_n$. The portion
+of $B_n$ in $\overline{V_n}$ is also in a vanishing ball about $p$,
+by the last property of the spokes. This observation handles the case
+$\zeta=\alpha$ or $\beta$ even if the opposite boundary arc has its
+own long excursion. Outside a ball of radius $\rho_n\to0$ about $p$,
+enlarged by $10\dlt$, a path from $J_n$ within $V_n\cap U_n$ can leave
+that region only by first entering the ball. Indeed the artificial
+boundaries are $C_n$ and $B_n$, and the remaining wall belongs to
+$L_n$ and has no tested wire there. The statement includes boundary
+contacts, with the outer terminals of dual edges interpreted as above.
+In particular the components accessible from $J_n$ in the annulus
+about $p$ from $\rho_n$ to $h/10$ have attachments only at its rims.
+Any successful connection crosses this annulus. Lemma~\ref{bulk} gives
+$o(1)$ along the subsequence. The subsequence argument proves the
+uniform assertion.
+\end{proof}
+
+\subsection{The count over all cuts}
+A separate application of Lemma~\ref{wide} to every cut would lose
+control when the number of cuts grows. Instead use increasing levels
+\[
+       t_j=h\big(\tfrac34-\tfrac14 2^{-j/2}\big),\qquad j\ge1.
+\]
+For each $n$ we can perturb these levels by less than
+$10^{-3}h2^{-j/2}$ to avoid all lattice vertices and coincident sides.
+The separations of consecutive levels are comparable to $h2^{-j/2}$.
+At level $j$ call a crosscut of $\partial Q(c,t_j)$ in $U_n$ a
+\emph{gate} if incident to the component next to $B_n$ in
+$U_n\cap Q(c,t_j)$. The crosscuts have both ends on $L_n$.
+
+Every point $y$ on a cut to be excised has one gate $G_j(y)$ facing
+it at each level. Namely the component containing $y$ behind the
+boundary of the base component attaches to the latter through just
+one such gate. This follows by cutting a disk along disjoint crosscuts.
+Equivalently, the adjacency graph of the resulting pieces is a tree,
+as one sees by adding one crosscut at a time. At a generic level there
+are no contacts of two gates at a boundary vertex. Thus any path from
+$y$ to $B_n$ in the closed sector meets the closure of $G_j(y)$.
+The base components increase with $j$. In consequence, for $i<j$,
+$G_i(y)$ is determined by $G_j(y)$ alone. The later gate is connected
+and disjoint from the earlier square, and the earlier base component
+lies on its base side. These facts identify its unique predecessor.
+See Figure~\ref{tree}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[fill=fog,draw=ink,thick] (0,0) -- (7,0)--(7,.43)--(3.15,.43)--(3.15,.67)
+--(7.9,.67)--(7.9,1.13)--(4.9,1.13)--(4.9,1.38)--(7.6,1.38)
+--(7.6,1.84)--(2.02,1.84)--(2.02,2.05)--(6.85,2.05)--(6.85,2.58)--(0,2.58)--cycle;
+\draw[ink,line width=2pt] (0,0)--(0,2.58) node[midway,left]{$B_n$};
+\foreach \x/\lab in {1/{j-3},2.7/{j-2},4.2/{j-1},5.8/j}{
+ \draw[gray,dashed] (\x,-.1)--(\x,2.76) node[above]{$t_{\lab}$};}
+\draw[gold,line width=2pt] (1,0)--(1,2.58) (2.7,0)--(2.7,1.84) (4.2,.67)--(4.2,1.84) (5.8,.67)--(5.8,1.13);
+\draw[ink,line width=1.5pt] (2.7,2.05)--(2.7,2.58)
+ (4.2,0)--(4.2,.43) (4.2,2.05)--(4.2,2.58)
+ (5.8,0)--(5.8,.43) (5.8,1.38)--(5.8,1.84) (5.8,2.05)--(5.8,2.58);
+\fill[gold] (7.82,.9) circle (.06) node[right]{$y$};
+\end{tikzpicture}
+\caption{A portion of a sector, with the square levels drawn locally
+as vertical lines. The highlighted gate at $t_j$ determines all the
+highlighted gates to its left. The other cuts incur no counting cost
+for paths through this gate.}
+\label{tree}
+\end{figure}
+
+Assign a gate $G$ at level $j$ the size
+\[
+     w(G)=\max\{\operatorname{length}(G),\,\dlt\}.
+\]
+At most $C_h2^j$ gates have $w(G)\ge h2^{-j}$. For the length part
+use disjointness on the square perimeter. When the mesh exceeds the
+threshold use the $O(1+h/\dlt)$ possible lattice intersections instead.
+For each $y$ there is a first index $j$ at which $w(G_j(y))\ge h2^{-j}$,
+since the mesh is positive. If $j$ is bounded, there are only boundedly
+many candidate gates, and Lemma~\ref{wide} applies.
+
+For an unbounded index we use the preceding $m$ gates, where $m$ is
+a fixed integer. Each has size at most $h2^{m-j}$, including the
+mesh. They have mutually disjoint neighborhoods of radius
+$c_0 h2^{-j/2}$ with $c_0$ an absolute small constant, since they are
+on different levels. A path from $y$ to the base has to cross all the
+annuli about these gates, with inner radii $5h2^{m-j}$ and the
+indicated outer radii. For $j$ sufficiently large depending on $m$,
+these annuli stay clear of the base and have room for the mesh buffers.
+The graph components incident to the gates within the balls cannot
+reach a tested wire in those balls. The only way to leave the sector
+is through the distant base, so the hypothesis on attachments in
+Lemma~\ref{bulk} holds. It follows that the probability charged to
+one specified gate at the first index $j$ is at most
+\[
+   \big(C_m2^{-\lambda j/2}\big)^m .
+\]
+There is no independence assumption. The conditional estimate is
+used on disjoint balls, and all their centers can be chosen before
+sampling once the gate at $j$ is named. The sum for $j>J$ is at most
+\begin{equation}\label{sum}
+    C_{m,h}\sum_{j>J} 2^{j(1-m\lambda/2)} .
+\end{equation}
+Choose $m>2/\lambda$. First take the mesh limit for the finitely many
+levels up to $J$, then let $J$ tend to infinity. No lower bound on
+$\lambda$ beyond positivity was needed.
+
+\begin{proof}[Proof of Theorem~\ref{trim}]
+Remove the free sectors' outer regions first. Lemma~\ref{delete} and
+the gate estimate, summed over a fixed finite number of sectors,
+give a coupling with vanishing cost. Next remove the corresponding
+regions in the wired sectors. Their bases and interiors are untouched,
+and the relocated dual wire is still outside them. The proof in those
+sectors applies in the intermediate law. Composing the couplings gives
+cost $o(1)$ at fixed $h$. Choose $h$ decreasing to zero sufficiently
+slowly. The boundary parametrizations constructed above then converge
+uniformly. The two stages can each remove all their regions at once,
+so the local drawing error stays $O(\dlt)$.
+\end{proof}
+
+\section{Below one, a test in the initial chart}\label{neg}
+Fix $0<q<1$. In this section the kernel need only be bounded and
+simply connected. All conformal boundary points are prime ends.
+The new point is how to compare the ordinary law with a test law
+when the physical locations of four marked points give no separation.
+We give the details of the comparison and its use, making the
+probabilistic inputs explicit.
+
+\subsection{Inputs and normalization}
+Use the tiled disk $V_n$ and the rounded chord of
+\cite[Lemma 10.5]{Ominus}. Each boundary edge carries its own exterior
+triangular tab. No distinct boundary incidences are glued. The disk
+has injectively embedded interior, with a separate incidence on either
+side of a slit. The drawing is simple, agrees in order with the medial
+drawing up to $O(\dlt)$, and can be kept identical away from inserted
+boundary changes. Only these local parts of that lemma are needed.
+
+We spell out why the normalization passes to $V_n$. It contains
+$D_n$ and its boundary traces the old boundary with detours of diameter
+$O(\dlt)$. The pointed kernels agree, since every old boundary point
+has a new boundary point within $O(\dlt)$ and conversely. Interior
+normalized charts therefore agree asymptotically on compact subsets
+of $D$. For an angular window of fixed positive width, the length
+estimate of Lemma~\ref{facts}(ii) in $D_n$ gives a radial image with
+arbitrarily short final part, starting at a fixed radius close to one.
+This part can be continued to the corresponding tab boundary within
+$O(\dlt)$. By Lemma~\ref{facts}(i) in $V_n$, the new chart angle of
+this endpoint is arbitrarily close to the old angle. Bracket each
+mark by such windows and use cyclic order. This proves convergence
+of the two new angles, including when several prime ends have the
+same impression. The bounded-area and local-access conditions of
+\cite{K}, when imposed, persist because the old domain is contained
+in the new one and the marked transversal joins the old access within
+$O(\dlt)$.
+
+Choose half-plane charts $\phi_n:V_n\to\HH$ sending the two original
+marks to $0,\infty$ and with $|\phi_n(z_0)|=1$. These converge with
+their inverses on interior compact sets. Take the color free on the
+positive half-line. The finite-domain inputs from \cite{Ominus} are
+as follows.
+\begin{enumerate}
+\item[(a)] The uniform unforced-crossing estimate in Theorem 10.8
+gives Condition C2 for the rounded chords in the disk. Its estimate
+is for arbitrary compatible histories and avoidable quadrilaterals.
+We use only the crossing estimate here. It and \cite{KS,K} give
+joint subsequential limits of the chart curves and drivers, with the
+curve generated by its driver, all the way to the target.
+\item[(b)] Write $\rho=\pi^{-1}\arccos(\sqrt q/2)$ and $h=1-2\rho$.
+For the four-open-change pairing probability let $f$ be the function
+in (10.1) of \cite{Ominus}. The deterministic separate-wire
+probability is
+\[
+     g(v)=\frac{f(v)}{f(v)+\sqrt q\,(1-f(v))},\qquad
+     f(v)\sim c_q v^h\quad(v\downarrow0),\qquad c_q>0 ,
+\]
+by Lemmas 10.5 and 10.9 there. Theorem 10.2 gives the separate-wire
+limit $g(\chi)$ in arbitrary tiled disks of bounded physical range
+with a fixed interior ball and four separated chart marks of limiting
+cross-ratio $\chi$. Proposition 10.7 gives the open-test conditional
+probability $f(\chi)+o(1)$ uniformly in stopped slit disks under
+these same bounds. In both statements separation is required in the
+normalized chart, and the error is taken at fixed separation.
+\item[(c)] In a planar network with two separated boundary intervals
+$S,W$, write $Z_X$ for the partition function with a noncrossing
+partition $X$ on $S$, and $F_W$ for the tie of all tested sites of $W$.
+If $p$ is the probability of connection with $S,W$ fully but
+separately wired, then, for $t=1/q$ and $tp<1$,
+\begin{equation}\label{density}
+ 1\le \frac{Z_X Z_{F_W}}{Z_{X,F_W}Z}
+      \le 1+\frac{(t-1)p}{1-tp}.
+\end{equation}
+This is \cite[Lemma 4.9]{Ominus}.
+\end{enumerate}
+In particular the driver identification for a smooth initial domain
+is not being invoked on rough domains. We replace the physical
+separation argument of \cite[pp.~186--188]{Ominus}.
+
+\begin{lemma}[A half-disk test]\label{cap}
+Fix $x>0$ and $0<r<x/2$. Insert a wire $W_n$ on the free interval
+with endpoints approaching $x,x+u$ in the initial chart, with
+$0<u<r/4$. There is a tiled cap $H_n$ whose true boundary contains
+$W_n$ and whose other side is a tile-edge cut $S_n$. Its chart image
+lies in $B(x,2r)$. For the ordinary and the inserted-wire laws the
+total variation distance between the configurations exterior to $H_n$
+tends to zero as first $n\to\infty$, then $u\downarrow0$.
+\end{lemma}
+\begin{proof}
+Pull the semicircle $|z-x|=r$ back by $\phi_n$. Each tile has
+vanishing diameter in disk coordinates by Lemma~\ref{facts}(i).
+Use a chain of tiles traversed by the arc and follow their edges,
+erasing loops. At any passage through a vertex take its incident fan
+in the given sector. This gives a walk from the boundary near $x-r$
+to the boundary near $x+r$, within $o(1)$ of the semicircle in chart
+coordinates. Indeed each traversed tile meets the original arc or an
+incident tile, and the compact chart neighborhood under consideration
+is away from infinity. A small perturbation at fixed $n$ may be used
+to make the initial arc transverse with finitely many tile crossings,
+using a polygonal approximation in the closed disk topology. All
+boundary contacts of the walk are near its two ends in the chart.
+Take the portion from the last contact near the first end before the
+first contact near the other end, and erase loops. This gives a simple
+tile-edge crosscut. Its ends are distinct and its middle travels
+through the indicated thin annulus.
+
+Let $H_n$ be the disk on the side containing the interval $W_n$.
+Its chart image $A_n$ contains the open upper half-disk of radius
+$r-o(1)$ and is contained in the one of radius $r+o(1)$. In particular
+$\phi_n^{-1}(x+ir/2)$ has a fixed physical ball in $H_n$, by compact
+convergence and interior distortion. We claim that the four marks of
+$W_n,S_n$ in a normalized chart of $H_n$ converge to the four
+corresponding marks of the half-disk, at fixed $u$. On the straight
+side away from its ends this follows by reflection, or by the short
+radial access estimate. At either corner choose a small circular arc
+about the corner from the real segment to the first hit of the
+approximating cut. Its near side contains the corresponding cut end,
+and its diameter is at most twice the chosen radius. More explicitly,
+start at a point on the straight side inside the half-disk and follow
+the circle in the upper half-plane towards the outside of the
+half-disk. It must hit the cut before reaching the real axis again.
+The part up to the first hit separates the near endpoint from the
+basepoint, by the cyclic order of the endpoints of the crosscut.
+Lemma~\ref{facts}(i) in $A_n$, followed by convergence at the chosen
+point on the straight side, gives the claim on letting the radius
+decrease. Rounding a terminal to the first or last eligible slot
+does not change the limits, by the same small-path estimate.
+
+Now use (b) on the physical cap. With $S_n,W_n$ separately wired,
+its connection probability tends to $g(\chi_u)$ where $\chi_u$ is
+the half-disk cross-ratio in the convention of (b). Since only the
+two endpoints of $W_n$ coalesce as $u\downarrow0$, we have
+$\chi_u\to0$. For any fixed exterior configuration its partition on
+$S_n$ is noncrossing. The original cap wall there has no other ties.
+Changing the law multiplies its exterior weight by $Z_{X,F_W}/Z_X$.
+By \eqref{density}, this factor divided by $Z_{F_W}/Z$ tends to one
+uniformly in the exterior in the iterated limit. Normalization proves
+the total variation assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{below}]
+Here are the details identifying the driver from this test. Work
+in half-plane capacity time, so $\partial_t g_t(z)=2/(g_t(z)-W_t)$.
+Fix $T,R$ and stop at $\tau=T\wedge\inf\{t:|W_t|\ge R\}$. Take
+$x>2R+1$ and $r$ so small that $B(x,3r)$ stays to the right of
+$R$. No stopped hull enters $B(x,3r)$, since solutions there have
+increasing real part and imaginary part bounded below by its initial
+value times a positive constant on $[0,T]$. Thus all tiles of the cap
+and all changed local drawing pieces are avoided before the stop.
+A point at fixed sufficiently large height has a neighborhood
+untouched by the hull, since its height is at most $2\sqrt T$.
+By compact convergence this gives a fixed physical basepoint disk
+for the slit domains. For fixed $u$, the four transformed marks
+\[
+          W_t,\quad g_t(x),\quad g_t(x+u),\quad\infty
+\]
+remain separated in a chart normalized there. Indeed $g_t(x)-W_t\ge
+x-R$, $g_t(x)-x\le 2T/(x-R)$ and $g_t'(z)\ge
+\exp(-2T/(x-R)^2)$ on the real ray $z\ge x$. The high point stays in
+a compact part of $\HH$. These bounds absorb vanishing changes of
+the initial marked positions.
+
+In the four-open-change law the conditional probability of the
+exceptional pairing is a bounded martingale. At any stop up to $\tau$
+its value is, by (b),
+\[
+      f\left(\frac{g_t(x+u)-g_t(x)}{g_t(x+u)-W_t}\right)+o_n(1;u).
+\]
+Divide by its initial value, tending to $f(u/(x+u))>0$ at fixed $u$.
+The ODE gives a uniform Taylor estimate in $u$ in the protected
+neighborhood. The quotient is therefore, in the iterated limit,
+uniformly approximated by the bounded positive process
+\begin{equation}\label{mx}
+              M_t(x)=\left(\frac{xg'_t(x)}{g_t(x)-W_t}\right)^h ,
+                  \qquad t\le\tau .
+\end{equation}
+Here and below the bounds above and away from zero may depend on
+$x,R,T$. Separate deterministic closure changes the open law by a
+bounded density constant on each pairing. Its total variation cost
+is $O_q(f(u/(x+u)))+o_n(1;u)$, since that is the order of the smaller
+pairing probability. Lemma~\ref{cap} transfers the stopped history
+from separate closure to the ordinary law. It is essential that both
+transfers are on bounded tests of \eqref{mx}, after the approximation
+of the normalized martingale. No cost is divided by a vanishing pairing
+probability.
+
+Take any subsequential joint limit from (a). For a continuity level
+$R$ of stopping, bounded continuous functions of the driver history
+and the stopped ODE pass to the limit. Such levels have full measure
+by monotonicity of hitting times in the level and Fubini's theorem.
+Testing the preceding martingale increments against all bounded
+continuous past functions and sending $u\downarrow0$ proves that
+\eqref{mx} is a martingale of the limiting stopped driver.
+Solving for $W_t$ in \eqref{mx} makes it a continuous semimartingale
+since $g_t(x),g_t'(x)$ are of finite variation. If $B$ denotes its
+finite-variation part and $Y_t=g_t(x)-W_t$, It\^o's formula gives
+\[
+             Y_t\,\dd B_t -4\,\dd t +\tfrac{1+h}{2}\,\dd[W]_t=0 .
+\]
+Use two distinct $x$ in the protected ray and subtract. Their images
+stay strictly ordered, hence $\dd B_t=0$ and $\dd[W]_t=8\,\dd t/(1+h)$.
+Exhaust time and levels. L\'evy's characterization gives
+$W=\sqrt\kappa\,B^{\rm std}$ with $B^{\rm std}$ standard Brownian
+motion. By (a) this determines the entire ordered chart curve.
+For physical convergence use \cite[Theorem 4.2]{K} with the same
+crossing bound, bounded area, marked kernel convergence and close
+approximations. Finally undo the $O(\dlt)$ local rounding.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Proposition~\ref{nec} for necessity. For $1\le q\le4$ apply
+\cite[Theorem 1.1(i)]{Oplus} to the trimmed sequence of
+Theorem~\ref{trim} and then its coupling. For $0<q<1$ use
+Theorem~\ref{below} and the access criterion of Section~\ref{marks}.
+\end{proof}
+
+\section{The square and its distance interface}\label{square}
+In Figure 9.3 of \cite{RS} the two grids are offset by half a mesh.
+We normalize their common bounding square to have side one. Before
+rescaling it is $[0,N+1/2]^2$. The primal vertices are
+$(i+1/2,j)$ and the dual vertices are $(i,j+1/2)$, $0\le i,j\le N$.
+Include the bottom and right primal wire and the top and left dual
+wire as actual segments. The $N$-edge wire sides then have length
+$N/(N+1/2)$ after rescaling. This convention keeps both wires in
+the comparison square. The marks where the boundary type changes
+are at the southwest and northeast, up to one mesh.
+
+\begin{corollary}\label{rs}
+For every fixed $0<q\le4$ the equidistance interface between the
+two wired components at $\sd$ converges to the trace of chordal
+$\s_\kappa$ across the square, with the order of traversal retained.
+The inputs for identifying the limit are those of Theorem~\ref{main}.
+\end{corollary}
+
+\begin{proof}
+The primal squares have uniform marked boundary convergence and
+satisfy \eqref{access}. After deleting their wired boundary edges
+from the random choices, every remaining primal edge crosses one
+dual edge, and the outer dual endpoints along the free arc are
+connected by the dual wire. This is the two-grid law of \cite{RS}.
+It remains to verify that using Euclidean distance to the two
+embedded components does not change the limit. We give the
+deterministic verification since even a small Hausdorff error would
+not by itself preserve order.
+
+Work before rescaling. Denote the two closed connected graphs by
+$P,Q$. Each pair of crossing bonds forms a diamond, split along the
+selected open bond. Along each of the two wires include the
+triangle on each unit wire bond facing the nearest vertex of the
+other color. These triangles tile the square except for the two
+right triangles with legs $1/2$ at the change corners. A tile triangle
+has a unit base and two short incidence sides. Call it mixed if the
+base belongs to one wired component and the apex to the other. Across
+a short side the mixed condition propagates, since the two endpoints
+belong to $P$ and $Q$ and the base edge of the adjacent triangle is
+open. Connecting short-side midpoints in mixed triangles gives a single
+chain. The only two unpaired sides are beside the two change corners.
+A cycle would be a simple closed curve separating the $P$ and $Q$
+endpoints of an incidence side, yet both have paths in their own
+graphs to the outer boundary. This is impossible. The chain has
+exactly the turns of the medial exploration, including its caps at
+the two wires.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.75, font=\small, line join=round]
+\begin{scope}
+\foreach \x in {0,1,2,3,4}{
+ \draw[ink!55] (\x+.5,0)--(\x+.5,4);
+ \draw[ink!55] (.5,\x)--(4.5,\x);
+ \draw[gold!60] (\x,.5)--(\x,4.5);
+ \draw[gold!60] (0,.5+\x)--(4,.5+\x);
+}
+\draw[ink,line width=2.4pt] (.5,0)--(4.5,0)--(4.5,4);
+\draw[gold,line width=2.4pt] (0,.5)--(0,4.5)--(4,4.5);
+\draw[black] (0,.5)--(.5,0) (4,4.5)--(4.5,4);
+\node[below,ink] at (2.5,-.03) {primal wire};
+\node[above,gold] at (2,4.5) {dual wire};
+\end{scope}
+\begin{scope}[shift={(7,.55)},scale=6]
+\filldraw[fill=fog,draw=black!65] (0,0)--(.5,.5)--(1,0)--cycle;
+\draw[ink,very thick] (0,0)--(1,0);
+\draw[gold,very thick] (.5,.5)--(.99,.5);
+\draw[densely dashed] (.25,.25)--(.75,.25);
+\draw[black,thick,domain=-.20710678:0,samples=30] plot ({.5+\x},{.25+\x*\x});
+\draw[black,thick] (.50,.25)--(.75,.25);
+\fill[gold] (.5,.5) circle(.012);
+\node[above,gold] at (.5,.51) {$C$};
+\node[below,ink] at (.5,0) {$AB\subset P$};
+\node[above left] at (.285,.295) {$y=\tfrac14+x^2$};
+\node[above right] at (.75,.245) {$y=\tfrac14$};
+\end{scope}
+\end{tikzpicture}
+\caption{The offset grids and a mixed triangle, before rescaling.
+With a horizontal dual continuation only on the right, a parabolic
+piece and a straight piece meet above the midpoint of the base.}
+\label{eqtri}
+\end{figure}
+
+No other face of the complement can contain an equidistant point.
+Here is a topological justification. On the sphere two disjoint
+connected finite graphs have just one complementary face incident to
+both. Indeed each face of one graph except for the face containing
+the other survives unchanged, and Euler's formula leaves exactly one
+further face. Inside the square the mixed triangles, joined across
+their short sides and continued into the change corners, constitute
+the part of this common face there. Their long sides are in $P\cup Q$,
+and the only openings to the exterior are the two change corners.
+Every other face has its entire frontier in one component, so a segment
+from a point there to the other component hits the first one strictly
+earlier.
+
+In a mixed triangle put the base $AB\subset P$ at
+$[-1/2,1/2]\times\{0\}$ and the apex $C\in Q$ at $(0,1/2)$.
+The distance to $P$ is $y$, since $y\le1/2-|x|$. Only $C$ and
+horizontal edges through it can compete at distance at most $y$.
+Indeed the downward dual edge is absent, other vertical lines are
+at least $1-|x|$ away, and the next lower horizontal line is at
+distance $1/2+y$. Hence in either half the equidistance locus is
+\[
+  y=\begin{cases}
+       1/4,&\text{if the horizontal continuation from $C$ on this side is open},\\
+       1/4+x^2,&\text{otherwise}.
+     \end{cases}
+\]
+Restrict each graph to the triangle. They meet at $x=0$ and the two
+outer ends are the unique equality points on the short sides. The
+other color order is identical. In the southwest corner triangle $x,y\ge0$, $x+y\le1/2$, exactly
+one of the vertical primal and horizontal dual bonds next to the
+corner is selected. If the vertical bond is selected the two
+distances are $1/2-x$ and $\sqrt{x^2+(1/2-y)^2}$. Equality gives
+$x=y-y^2$. Otherwise equality gives $y=x-x^2$. Either arc runs
+from the corner to the unique equality point on the short side.
+Rotation and color exchange give the northeast calculation.
+Thus the arcs match in order. Matching each with its medial segment
+costs a bounded distance before rescaling and $O(1/N)$ afterwards.
+The result follows.
+\end{proof}
+
+\section*{Contributions}
+Wentao Li initiated the project. Codex (OpenAI) developed the arguments,
+prepared the manuscript and wrote the finite checks. The identification
+of the FK scaling limit uses the mathematical inputs specified above.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{BD} V. Beffara and H. Duminil-Copin.
+\href{https://doi.org/10.1007/s00440-011-0353-8}{The self-dual point of the two-dimensional random-cluster model is critical for $q\ge1$}.
+\emph{Probab. Theory Related Fields} \textbf{153} (2012), 511--542.
+\bibitem{DC} H. Duminil-Copin.
+\href{https://arxiv.org/abs/1707.00520v1}{Lectures on the Ising and Potts models on the hypercubic lattice}.
+In \emph{Random Graphs, Phase Transitions, and the Gaussian Free Field},
+Springer, 2020. References to the numbering of arXiv:1707.00520v1.
+\bibitem{DLM} H. Duminil-Copin, J.-H. Li and I. Manolescu.
+\href{https://doi.org/10.1214/18-EJP223}{Universality for the random-cluster model on isoradial graphs}.
+\emph{Electron. J. Probab.} \textbf{23} (2018), 1--70.
+\bibitem{DST} H. Duminil-Copin, V. Sidoravicius and V. Tassion.
+\href{https://doi.org/10.1007/s00220-016-2759-8}{Continuity of the phase transition for planar random-cluster and Potts models with $1\le q\le4$}.
+\emph{Comm. Math. Phys.} \textbf{349} (2017), 47--107.
+\bibitem{J} J. Jardine.
+\href{https://doi.org/10.5281/zenodo.23748731}{Independent audit of OpenAI's math release (openai/math)}.
+Report, version 3, October 2026.
+\href{https://github.com/JJardine919/openai-math-audit}{Audit materials}.
+\bibitem{K} A. M. Karrila.
+\href{https://arxiv.org/abs/1810.05608v3}{Limits of conformal images and conformal images of limits for planar random curves}.
+arXiv:1810.05608v3, 2023.
+\bibitem{KS} A. Kemppainen and S. Smirnov.
+\href{https://arxiv.org/abs/1212.6215}{Random curves, scaling limits and Loewner evolutions}.
+\emph{Ann. Probab.} \textbf{45} (2017), 698--779.
+\bibitem{Ominus} OpenAI.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Self-dual-random-cluster-interfaces-below-one-September-23-2026/paper.pdf}{Self-dual random-cluster interfaces below one}.
+Preprint, September 23, 2026. Sections 4, 6 and 10.
+\bibitem{Oplus} OpenAI.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Conformal-Limits-of-Critical-Square-Lattice-Random-Cluster-Interfaces-October-5-2026/paper.pdf}{Conformal limits of critical square-lattice random-cluster interfaces}.
+Preprint, October 5, 2026. Theorem 1.1(i) and Lemma 11.1.
+\bibitem{Pei} Y. R. Pei.
+\href{https://hexagonmath.org/2612.06859v1}{Critical random-cluster loops with free boundary conditions converge to nested CLE in Jordan domains}.
+Hexagon 2612.06859v1, December 2026.
+\bibitem{RS} S. Rohde and O. Schramm.
+\href{https://doi.org/10.4007/annals.2005.161.883}{Basic properties of SLE}.
+\emph{Ann. of Math.} \textbf{161} (2005), 883--924.
+\bibitem{S} O. Schramm.
+\href{https://doi.org/10.4171/022-1/20}{Conformally invariant scaling limits, an overview and a collection of problems}.
+In \emph{Proceedings of the International Congress of Mathematicians, Madrid 2006},
+vol.~I, EMS, 2007, 513--543.
+\end{thebibliography}
+\end{document}

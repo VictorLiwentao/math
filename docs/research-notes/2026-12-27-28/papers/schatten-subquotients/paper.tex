@@ -1,0 +1,400 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Hs}{\mathcal H}
+\newcommand{\sa}{\mathsf A}
+\newcommand{\Ga}{\mathcal G}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\vr}{\operatorname{vr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm F}
+\newcommand{\id}{\mathrm I}
+\newcommand{\sq}{\mathrm{sq}}
+\newcommand{\pfrac}{\frac{p}{2}}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Volume ratios of Schatten subquotients above the Hilbert exponent}}
+\title[Volume ratios of Schatten subquotients]{Volume ratios of Schatten subquotients\\above the Hilbert exponent}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+We determine, up to an absolute factor, the largest volume ratio of
+an $r$-dimensional subquotient of a prescribed $\ell_p$ sum of
+rectangular Schatten classes, for $2\le p\le\infty$.
+Orient each matrix along its shorter side and distribute $r$ units of
+mass as evenly as the real row lengths permit. When $r$ exceeds the number of
+rows, the answer is $\exp((1/2-1/p)H)$, where $H$ is the entropy of
+the normalized row masses. In smaller dimensions it is
+$r^{1/2-1/p}$. The upper estimate has constant one. A single
+coordinate pattern realizes the lower estimate both as a section
+and as a quotient. The proof uses a determinant maximization on the
+quotient and an outer ellipsoid whose leading axes describe the
+optimal allocation.
+\end{abstract}
+\maketitle
+
+\section{The profile}
+For two matrices with the same number of rows, it matters how their
+columns are distributed between the matrices. This is already visible
+when each matrix has one row. For an $\ell_p$ sum of two Euclidean
+spaces, the unit ball for $p=\infty$ is a product of balls. Its volume
+ratio approaches one if one factor has fixed dimension and the other
+grows. With many factors, the dependence on the distribution can be
+arbitrarily large. A further difficulty arises when we ask for the
+largest volume ratio in a given dimension. A quotient of a section
+can mix every entry of every matrix. The answer below only requires
+a list of row lengths.
+
+Let $Y_p$ consist of a finite list of rectangular matrices, over
+$\R$ or $\C$ separately in each block. By transposing as necessary
+write $u_j\times v_j$ for the sizes, with $u_j\le v_j$. Put
+\[
+ \|A\|_p=\Big(\sum_j\tr(A_j A_j^*)^{p/2}\Big)^{1/p},
+ \qquad \|A\|_\infty=\max_j\|A_j\|_{\op}.
+\]
+Here and below powers inside a trace apply to the matrix. Arbitrary
+positive weights can be absorbed by a blockwise linear isometry.
+All dimensions and subspaces are real. Let
+\[
+ c_j=v_j\dim_{\R}\mathbb F_j,\qquad k=\sum_j u_j,\qquad
+ N=\sum_j u_jc_j,\qquad \alpha=\frac12-\frac1p .
+\]
+The row lengths are $c_j$, each repeated $u_j$ times.
+For an $r$-dimensional normed space $X$ we write
+$\vr(X)=(|B_X|/|J_X|)^{1/r}$, where $J_X$ is a largest ellipsoid
+contained in the unit ball. A subquotient means $X=U/V$ with
+$V\subset U\subset Y_p$, with its quotient norm.
+
+For $1\le r\le N$, set
+\begin{equation}\label{allocation}
+ d_j=\min(c_j,\lambda),\qquad \sum_j u_j d_j=r,\qquad
+ H_r=\sum_j u_j\frac{d_j}{r}\log\frac{r}{d_j}.
+\end{equation}
+At $r=N$ take $\lambda=\max_j c_j$. The $d_j$ are unique.
+They maximize entropy subject to the row capacities. In fact, if
+two masses are unequal and the smaller can be increased, transferring
+a sufficiently small amount from the larger increases entropy.
+Define
+\[
+ L_r=\min\{\log r,H_r\}=
+ \begin{cases}
+ \log r,&r\le k,\\
+ H_r,&r\ge k .
+ \end{cases}
+\]
+For $r\le k$, each row receives $r/k$. For $r\ge k$, each receives
+at least one.
+
+\begin{main}\label{main}
+For every list of blocks, $1\le r\le N$ and $2\le p\le\infty$,
+\begin{equation}\label{profile}
+ c\,e^{\alpha L_r}\ \le\
+ \sup_{\substack{X\text{ a subquotient of }Y_p\\\dim X=r}}
+ \vr(X)\ \le\ e^{\alpha L_r},
+\end{equation}
+where $c>0$ is numerical. The lower bound holds separately for
+coordinate subspaces and coordinate quotients. Their coordinates may
+be chosen identically and independently of $p$.
+\end{main}
+
+This answers Ercan's Question~18.1 \cite{Er}. Ercan's
+Theorem~8.1 treats $1\le p\le 2$, while his Theorem~8.5 computes
+the full-dimensional volume ratio for Hilbert blocks and identifies
+the role of entropy. Theorem~\ref{main} recovers that order for
+$u_j=1$, $r=N$. For a single block the answer is
+$\min\{u_1,r\}^\alpha$ up to constants. Multiple blocks exhibit
+a different behavior. For instance, take $h$ scalar blocks and a
+Euclidean block of dimension $h^2$. From $r=h+1$ to $r=h+h^2$ the
+upper bound changes from $(h+1)^\alpha$ to $1+o(1)$, since
+\[
+ H_r=\frac{h}{r}\log r+\frac{r-h}{r}\log\frac{r}{r-h}.
+\]
+The worst Euclidean distortion, by contrast, stays at $(h+1)^\alpha$
+throughout this range (Corollary~\ref{bm}).
+
+\subsection*{Proof outline}
+For $r\ge k$ choose an ellipsoid containing the entire ambient ball.
+A projection of any section has volume bounded by its $r$ longest
+axes. With the choice in \eqref{allocation}, every strictly longer
+axis comes from a block that is used in full. All remaining axes
+tie, so their product counts the allocation exactly.
+This estimate loses a factor $(k/r)^\alpha$ for $r<k$. We recover
+that factor by optimizing a Hilbert norm \emph{after} taking the
+quotient. Its derivative sees only $r$ orthogonal lifts, regardless
+of the dimension of the kernel.
+
+The lower estimate presents a different issue. Choosing $d_j$ entries
+per row controls the Euclidean size of each row, but concentrating
+those entries in the same columns could give a large singular value.
+We distribute them among small rectangles of bounded overlap. A
+Gaussian supported on the chosen entries then has a suitable operator
+norm with probability at least $2^{-r}$.
+
+\section{An ellipsoid for the entire space}
+
+Give $Y_p$ its usual real Frobenius inner product. Let $B_2$ be its
+Euclidean unit ball. Define the block-scalar linear map $T$ by
+\[
+ (TA)_j=s_j A_j,\qquad s_j=(r/d_j)^\alpha .
+\]
+We have
+\begin{equation}\label{sand}
+ B_2\ \subset\ B_{Y_p}\ \subset\ TB_2.
+\end{equation}
+The first inclusion follows from $\ell_p$ comparison on singular
+values. To prove the second, write $\sigma_{ji}$ for the singular
+values of $A_j$, including zeros up to $u_j$. By H\"older's inequality,
+\[
+ \|T^{-1} A\|_2^2
+ =\sum_{j,i}(d_j/r)^{1-2/p}\sigma_{ji}^2
+ \le \Big(\sum_{j,i}d_j/r\Big)^{1-2/p}\|A\|_p^2=\|A\|_p^2.
+\]
+The endpoint estimates use the ordinary sum and maximum conventions.
+
+For $X=U/V$ identify $X$ with $E=U\cap V^\perp$ by orthogonal
+projection $P_E$. Its ball becomes $P_E(B_{Y_p}\cap U)$. Thus it
+contains $B_2\cap E$ and is contained in $P_ETB_2$. The volume of
+this last ellipsoid divided by $|B_2\cap E|$ is at most the product
+of the $r$ largest axes of $T$. Indeed its squared axes are the
+eigenvalues of the compression of $T^2$ to $E$, which are bounded
+term by term by the leading eigenvalues of $T^2$ by the minimax
+principle.
+
+Every block with $c_j<\lambda$ contributes all $u_jc_j$ of its
+axes to this product. All other axes have the common length
+$(r/\lambda)^\alpha$ and the remaining number needed is
+$\sum_{c_j\ge\lambda}u_j\lambda$. Consequently
+\begin{equation}\label{axes}
+ \vr(X)^r\le\prod_j s_j^{u_jd_j}=\exp(\alpha r H_r).
+\end{equation}
+This proves the upper bound for $r\ge k$. For $r<k$ it gives
+$k^\alpha$.
+
+\section{An ellipsoid that sees only the quotient}\label{ellsec}
+
+We give the dimension estimate in detail for arbitrary real
+subquotients. The determinant argument is in the spirit of Lewis's
+position for subspaces of $L_p$ \cite{Le}. Here the minimizing
+representatives change with the matrix weight.
+
+\begin{lemma}\label{ell}
+Every $r$-dimensional subquotient $X=U/V$ of $Y_p$ satisfies
+$d_{\mathrm{BM}}(X,\ell_2^r)\le r^\alpha$.
+Here $d_{\mathrm{BM}}$ is the infimum of $\|S\|\|S^{-1}\|$ over
+linear isomorphisms between the two spaces.
+\end{lemma}
+
+\begin{proof}
+For $p=2$ there is nothing to prove. Suppose $2<p<\infty$. Set
+$t=p/2$ and $q=t/(t-1)$. Use block diagonal notation for $A$ and
+write $\tr$ for the sum of block traces. For $\delta>0$ and a
+positive semidefinite block weight $D$ of block sizes $u_j$, define
+\[
+ h_D(x)=\min_{A\in x}\tr((D+\delta\id)AA^*),\qquad
+ x\in U/V,\qquad \|D\|_{S_q}\le 1 .
+\]
+This is a positive definite quadratic form. Each coset has a unique
+minimizer, obtained by weighted orthogonal projection off $V$.
+The resulting lift is linear in $x$ and smooth in $D$ near the
+admissible set, by inversion of the positive definite Gram matrix
+on $V$. Trace H\"older gives
+\begin{equation}\label{one}
+ h_D(x)\le(1+\delta k^{1/q})\|x\|_X^2 .
+\end{equation}
+
+Maximize the determinant of $h_D$ in a fixed basis of $X$ over
+the compact convex set of admissible weights. At a maximizer $D$,
+take an $h_D$-orthonormal basis $x_1,\ldots,x_r$, let $A_i$ be
+the minimizing lifts, and put $S=\sum_i A_i A_i^*$. For any admissible
+$D'$,
+\begin{equation}\label{derivative}
+ 0\ \ge\ \left.\frac{\mathrm d}{\mathrm ds}\right|_{s=0+}
+ \log\det h_{D+s(D'-D)}
+ =\tr((D'-D)S).
+\end{equation}
+Indeed the logarithmic derivative is the sum of the diagonal
+derivatives in the new basis, since its Gram matrix at $s=0$ is
+the identity. Differentiating a lift contributes zero to each
+diagonal derivative. Its velocity lies in $V$, orthogonal to that
+lift in the minimizing inner product.
+
+Thus $D$ norms $S$ under trace duality. Since $S\ne0$ and
+$1<q<\infty$, the unique maximizing weight is
+\begin{equation}\label{norms}
+ D=\frac{S^{t-1}}{\|S\|_{S_t}^{t-1}},
+ \qquad \|S\|_{S_t}=\tr DS\le\tr((D+\delta\id)S)=r .
+\end{equation}
+For completeness, diagonalizing $S$ reduces the maximization to
+scalar H\"older, since taking the diagonal of $D$ can only decrease
+$\tr D^q$ by convexity. Equality forces each basis vector to be an
+eigenvector of $D$ by strict convexity, and scalar equality gives
+the displayed weight.
+
+If $h_D(x)=1$, its lift $A=\sum_i z_iA_i$ has $\sum_i z_i^2=1$,
+so $0\le AA^*\le S$ by Cauchy--Schwarz. We need the trace inequality
+\begin{equation}\label{order}
+ 0\le B\le S\quad\Longrightarrow\quad \tr B^t\le\tr(S^{t-1}B).
+\end{equation}
+For a unit eigenvector $w$ of $B$ of eigenvalue $b>0$, we have
+$bww^*\le S$. On the support of $S$ this implies
+$\langle S^{-1}w,w\rangle\le b^{-1}$. Jensen's inequality for
+$z\mapsto z^{1-t}$ gives
+$\langle S^{t-1}w,w\rangle\ge b^{t-1}$. Multiply by $b$ and sum.
+This argument works for all $t>1$, including powers outside the
+operator-monotone range.
+
+Applying \eqref{order} and \eqref{norms} yields
+\[
+ \|x\|_X^p\le\tr(AA^*)^t
+ \le\tr(S^{t-1}AA^*)\le r^{t-1}\tr(DAA^*)\le r^{t-1}.
+\]
+Together with \eqref{one}, the distortion is at most
+$r^\alpha(1+\delta k^{1/q})^{1/2}$. Let $\delta\downarrow0$.
+For $p=\infty$ pass to the limit from finite exponents, using
+$\|A\|_\infty\le\|A\|_p\le k^{1/p}\|A\|_\infty$ also on quotients.
+\end{proof}
+
+The volume ratio is at most the Euclidean distortion, by sandwiching
+the ball between homothetic ellipsoids. This proves the remaining
+upper bound in Theorem~\ref{main}.
+
+\begin{corollary}\label{bm}
+The largest Euclidean distortion of an $r$-dimensional subquotient
+of $Y_p$ is exactly $\min\{r,k\}^\alpha$.
+\end{corollary}
+\begin{proof}
+The upper bound follows from Lemma~\ref{ell} and
+$\|A\|_p\le\|A\|_2\le k^\alpha\|A\|_p$.
+A coordinate section can contain $m=\min\{r,k\}$ real diagonal
+entries spanning $\ell_p^m$. If a Hilbert norm $h$ there satisfies
+$\|\cdot\|_p\le h\le D\|\cdot\|_p$, then averaging $h^2$ over sign
+vectors gives $\sum_i h(e_i)^2\ge m$, while each squared value is
+at most $D^2m^{2/p}$. This gives $D\ge m^\alpha$.
+\end{proof}
+
+\section{Coordinate sections and quotients}
+
+A coordinate is the real or imaginary part of a single entry. For
+any choice of $r$ coordinates consider the section supported on them
+and the quotient obtained by keeping their values and forgetting
+the other coordinates. Denote the corresponding unit balls in
+$\R^r$ by $K$ and $L$. Then
+\[
+ B_2^r\subset K\subset L\subset[-1,1]^r,
+\]
+since an entry is bounded by the operator norm. Both John ellipsoids
+have the volume of $B_2^r$. In fact, an ellipsoid inside the cube
+has the form $a+TB_2^r$ with every row of $T$ of norm at most one,
+so $|\det T|\le1$. It therefore suffices to bound $|K|$ below.
+
+For $r\le k$ use real diagonal entries, giving $K=B_{\ell_p^r}$.
+This contains $r^{-1/p}[-1,1]^r$. Together with
+$|B_2^r|^{1/r}\le\sqrt{2\pi e/r}$ this proves the assertion.
+We assume $r\ge k$ below.
+
+\subsection{Distributing the coordinates}
+Give each row $i$ of block $j$ an integer $m_{ji}$ equal to
+$\lfloor d_j\rfloor$ or $\lceil d_j\rceil$, with $\sum_{ji}m_{ji}=r$.
+This is possible by rounding up the required number of fractional
+rows. All fractional rows have the same $d_j=\lambda$, whence
+\begin{equation}\label{cancel}
+ \sum_{ji}m_{ji}\log d_j=\sum_j u_j d_j\log d_j .
+\end{equation}
+For a complex block write $A=B+\mathrm i C$ and lay the entries
+out as the real matrix $[B\ \ C]$ of width $c_j$. We have
+\begin{equation}\label{complex}
+ \|A\|_{\op}\le 2\|[B\ \ C]\|_{\op}.
+\end{equation}
+Here a real matrix has the same operator norm on real and complex
+vectors. Use the original matrix for a real block.
+
+Set $D=\lceil d_j\rceil$ within one block. Partition the rows of
+the real layout consecutively into groups of $D$, with the last
+group possibly shorter. Give group $l$ the $D$ columns
+$(l-1)D+1,\ldots,lD$, shifting the last group left just far enough
+to keep it in the matrix if necessary. This is possible since
+$D\le c_j$ and $u_j\le c_j$. Only the last two groups can overlap
+in columns. Select the first $m_{ji}$ coordinates of the assigned
+interval in each row. If the norms of the resulting rectangular
+pieces are bounded by $M$, the layout has norm at most $\sqrt2 M$.
+Indeed for any input vector the squared norms of its restrictions
+to the assigned intervals sum to at most twice its squared norm.
+
+\subsection{A Gaussian volume estimate}
+On the chosen coordinates take independent centered real Gaussians
+with standard deviations
+\[
+ \sigma_j=r^{-1/p}d_j^{-\alpha}.
+\]
+For a rectangular piece $R$ of at most $D$ rows and $D$ columns
+with these independent entries on its support and zeros elsewhere,
+\begin{equation}\label{piece}
+ \mathbb P\{\|R\|_{\op}\le 10\sigma_j\sqrt D\}\ge 1/2.
+\end{equation}
+Indeed the two unit spheres have $1/4$-nets of sizes at most $9^D$
+by packing disjoint $1/8$-balls. The norm is at most twice the
+maximum absolute bilinear form over the nets. Each such form has
+variance at most $\sigma_j^2$, giving a failure probability at most
+$2\cdot 9^{2D}e^{-25D/2}<1/2$.
+
+There are at most $r$ pieces and they use disjoint coordinates.
+Thus with probability at least $2^{-r}$ all of \eqref{piece} hold.
+By the overlap bound, \eqref{complex} and $D\le2d_j$, this gives
+\[
+ \|A_j\|_{\op}\le 40\sigma_j\sqrt{d_j}=40(d_j/r)^{1/p}
+ \quad\text{for every }j.
+\]
+Since there are at most $u_j$ singular values in each block and
+$\sum_j u_j d_j=r$, the random vector then belongs to $40 K$,
+also for $p=\infty$.
+
+The maximum of the joint Gaussian density occurs at zero, hence
+\[
+ 2^{-r}\le 40^r|K|(2\pi)^{-r/2}
+ \prod_{ji}\sigma_j^{-m_{ji}}.
+\]
+Taking $r$-th roots, using the Euclidean volume bound and applying
+\eqref{cancel}, we obtain
+\[
+ \left(\frac{|K|}{|B_2^r|}\right)^{1/r}
+ \ge \frac{\sqrt r}{80\sqrt e}\prod_{ji}\sigma_j^{m_{ji}/r}
+ =\frac{1}{80\sqrt e}\exp\!\left(
+ \alpha\sum_j\frac{u_jd_j}{r}\log\frac{r}{d_j}\right).
+\]
+This proves Theorem~\ref{main}, with $c=1/(80\sqrt e)$ valid
+throughout.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed
+the argument and wrote the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Er} E. Ercan, \emph{Sharp Schatten subquotient geometry and
+centrally symmetric semidefinite lifts}, 2026,
+\href{https://hexagonmath.org/pdf/2612.03700v1}{Hexagon 2612.03700v1},
+Theorems 8.1 and 8.5, Corollary 8.7 and Question 18.1.
+\bibitem{Le} D. R. Lewis, \emph{Finite dimensional subspaces of $L_p$},
+Studia Math. \textbf{63} (1978), 207--212.
+\href{https://doi.org/10.4064/sm-63-2-207-212}{doi:10.4064/sm-63-2-207-212}.
+\end{thebibliography}
+\end{document}

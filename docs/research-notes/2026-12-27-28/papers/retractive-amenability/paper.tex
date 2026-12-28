@@ -1,0 +1,395 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\diam}{\operatorname{diam}}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Retractive amenability and concentration for nonexpansive actions}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vp}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\RA}{\mathrm{RA}}
+\title[Retractive amenability]{Retractive amenability and concentration\\ for nonexpansive actions}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+A discrete semigroup is retractively amenable if and only if it is left amenable.
+Thus the class of retractively amenable groups introduced by Borzdy\'nski
+is exactly the class of amenable groups. The retraction onto the domain
+of the action may fail to be weak-star continuous. We apply Wi\'snicki's
+variance argument to means on all bounded functions and use
+weak-star compactness only after the variance has vanished.
+We also give a finite construction. For any finite set of translations
+we build an almost invariant law on the domain under which every
+real $1$-Lipschitz function has subgaussian fluctuations. The construction
+allows arbitrary nonexpansive actions on bounded metric spaces admitting
+small contractions towards the identity.
+\end{abstract}
+\maketitle
+
+\section{The fixed point problem}
+
+Let $S$ be a nonempty discrete semigroup. A representation on a metric
+space $D$ is a family of maps $T_s:D\to D$ satisfying $T_sT_t=T_{st}$.
+We allow the image of an identity element to be an idempotent.
+A map is \emph{nonexpansive} if it is $1$-Lipschitz. A nonempty
+subset $D$ of $C$ is a nonexpansive retract if a nonexpansive map
+$R:C\to D$ fixes every point of $D$.
+
+Borzdy\'nski \cite[Definition 3.1 and \S3.3]{B} calls $S$ \emph{retractively
+amenable} if the following holds for every nonempty weak-star compact
+convex subset $C$ of a dual Banach space. Whenever $D$ is a weak-star
+closed nonexpansive retract of $C$ and $S$ acts on $D$ by weak-star
+continuous nonexpansive maps, the set
+\[
+             \Fix(T)=\{x\in D:T_sx=x\text{ for every }s\in S\}
+\]
+is a nonempty nonexpansive retract of $C$. Distances are measured in the
+dual norm. Neither retraction is required to be weak-star continuous.
+
+\begin{main}\label{th:main}
+A discrete semigroup is retractively amenable if and only if
+it is left amenable. For a discrete amenable group the retraction
+$P:C\to\Fix(T)$ can be chosen so that $P(T_s x)=P(x)$ for every
+$x\in D$ and every group element $s$.
+\end{main}
+
+In particular $\RA$ coincides with the amenable groups. This answers
+Questions 1 and 3 in \cite[\S3.3]{B}. Both inclusions in
+\[
+   \{\text{elementary amenable}\}\ \subsetneq\
+   \{\text{subexponentially amenable}\}\ \subsetneq\ \RA
+\]
+are strict. The first Grigorchuk group witnesses the first separation
+\cite{Ch,G} and the Basilica group the second
+\cite[Proposition 13]{GZ}, \cite{BV}.
+
+\subsection*{What changes on a retract}
+For $D=C$ the fixed point assertion is the discrete case of Lau's
+conjecture, proved by Wi\'snicki \cite[Theorem A]{W}, who treats
+jointly continuous actions of left amenable semitopological semigroups.
+Borzdy\'nski had established the conclusion for retracts for elementary
+amenable groups and finite left amenable semigroups
+\cite[Theorems 3.4 and 3.9]{B}.
+
+One might try to extend the action to $C$ by using $T_sR$.
+The semigroup law survives this extension, but weak-star continuity need
+not. A related difficulty arises in the proof of \cite[Theorem 2.1]{W}.
+There a small homothety contracts an invariant measure, after which
+averaging restores invariance. On $D$ the natural substitute is
+\begin{equation}\label{eq:h}
+        h_t(x)=R\big((1-t)x+ta\big),\qquad a\in D,\quad 0<t\le1.
+\end{equation}
+A pushforward of a Radon measure by this map would require a measurability
+argument. We instead use the left invariant mean on \emph{all} bounded
+functions on $S$. This lets us keep the contraction and averaging
+steps entirely metric. Continuity of the action is used at the end,
+when we pass from a multiplicative mean to a point.
+
+Section~\ref{sec:proof} proves Theorem~\ref{th:main} and an equivariant
+extension result. Section~\ref{sec:quant} replaces the means by finite
+distributions and gives a concentration inequality. Throughout the paper
+the acting semigroups are discrete. For the fixed point assertion we
+retain weak-star continuity of each $T_s$, an assumption absent from
+Borzdy\'nski's Question~4 on Bruck's problem.
+
+\section{A metric argument and its consequences}\label{sec:proof}
+For a set $A$, a mean on $\ell_\infty(A;\R)$ is a positive linear functional
+taking the constant $1$ to $1$. Left amenability of $S$ means the existence
+of such a mean $m$ satisfying
+$m(s\mapsto f(ts))=m(f)$ for all $t\in S$. A mean $\mu$ on functions on
+$D$ is invariant if $\mu(f\circ T_s)=\mu(f)$ for all $s\in S$.
+
+\begin{lemma}\label{lem:metric}
+Suppose a left amenable semigroup acts by nonexpansive maps on a nonempty
+bounded metric space $(D,d)$. Suppose there are maps $h:D\to D$ with
+$\Lip(h)\le q<1$ for which
+\begin{equation}\label{eq:criterion}
+             \frac{\sup_{x\in D}d(hx,x)^2}{1-q^2}
+             \quad\text{is arbitrarily small}.
+\end{equation}
+Then there is an invariant mean on $\ell_\infty(D;\R)$ which is
+multiplicative on bounded uniformly continuous functions.
+\end{lemma}
+
+\begin{proof}
+The invariant means form a weak-star compact set by Banach--Alaoglu
+and the closedness of their defining conditions. It is nonempty by
+averaging evaluation at any orbit using $m$. On this compact set minimize
+\[
+        V(\mu)=\sup_{\Lip(f)\le1}\vp_\mu(f),\qquad
+        \vp_\mu(f)=\mu(f^2)-\mu(f)^2 ,
+\]
+where $f$ is real-valued. The supremum is lower semicontinuous and
+bounded by $(\diam D)^2$. Fix a minimizer $\mu$ and write $v=V(\mu)$.
+
+For one of the maps in \eqref{eq:criterion}, set
+$\delta=\sup_x d(hx,x)$ and define a new invariant mean
+\[
+          \nu(f)= m\big(s\mapsto \mu(f\circ T_s\circ h)\big).
+\]
+Indeed precomposing $f$ by $T_t$ replaces $s$ by $ts$. If $\Lip(f)\le1$
+and $g_s=f\circ T_s\circ h$, then $\vp_\mu(g_s)\le q^2v$ and
+\[
+       |\mu(g_s)-\mu(f)|
+       =|\mu(g_s)-\mu(f\circ T_s)|\le\delta .
+\]
+The crucial point in Wi\'snicki's argument is to use the same center
+$\mu(f)$ for every translate. The cost of changing centers is then
+quadratic in $\delta$. Indeed,
+\begin{align*}
+ \vp_\nu(f)
+ &\le \nu\big((f-\mu(f))^2\big)\\
+ &=m\big(s\mapsto \vp_\mu(g_s)+(\mu(g_s)-\mu(f))^2\big)
+ \le q^2v+\delta^2.
+\end{align*}
+Consequently $v\le V(\nu)\le q^2v+\delta^2$, which forces $v=0$.
+
+Every bounded uniformly continuous $f$ is a uniform limit of Lipschitz
+functions, for example $x\mapsto\inf_y(f(y)+k d(x,y))$ as $k\to\infty$.
+Thus $\vp_\mu(f)=0$ for these functions. Applying the variance identity to
+$f+g$ gives $\mu(fg)=\mu(f)\mu(g)$.
+\end{proof}
+
+For group actions by uniform automorphisms, this last property has a
+classical dynamical interpretation. It gives a fixed point in the Samuel
+compactification of $D$, equivalently the concentration property of
+Pestov \cite[Proposition 2.1]{P}. The next step identifies a fixed point
+in $D$ itself using a compact topology.
+
+\begin{lemma}\label{lem:point}
+In Lemma~\ref{lem:metric}, suppose $D$ has a compact Hausdorff topology
+in which every $T_s$ is continuous and the real continuous functions
+that are $d$-Lipschitz separate points. Then the action has a common
+fixed point.
+\end{lemma}
+\begin{proof}
+For any finite collection $f_1,\ldots,f_k$ of continuous Lipschitz
+functions, the nonnegative continuous function
+$\sum_i(f_i-\mu(f_i))^2$ has mean zero. By compactness its minimum is
+zero. The finite intersection property now gives a point $x$ with
+$f(x)=\mu(f)$ simultaneously for all such $f$. The class includes
+$f\circ T_s$, so $f(T_s x)=f(x)$ for every $s$. Separation gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+First assume that $S$ is left amenable. The set $C$ is norm bounded by
+uniform boundedness. The maps \eqref{eq:h} have Lipschitz constants at most
+$1-t$ and displace each point of $D$ by at most $t\diam D$.
+Thus \eqref{eq:criterion} holds. The weak-star topology on $D$ is compact
+and the real parts of evaluations at predual vectors separate its points.
+Lemma~\ref{lem:point} gives $\Fix(T)\ne\varnothing$.
+
+For the retraction we use the same argument on a space of maps. Set
+\[
+ \mathcal E=\{F:D\to D:\Lip(F)\le1,\ F|_{\Fix(T)}=\mathrm{id}\}.
+\]
+This space contains the identity $I$ and has finite diameter in the
+supremum metric. In the pointwise weak-star topology it is compact.
+Indeed it is closed in $D^D$ by weak-star lower semicontinuity of the
+norm. Evaluation at one point followed by a real predual functional
+gives a separating family of continuous Lipschitz functions. We have
+contractions of $\mathcal E$ given by
+\[
+        F\longmapsto R\circ((1-t)F+tI).
+\]
+They satisfy \eqref{eq:criterion} since they have Lipschitz constants
+at most $1-t$ and displacements at most $t\diam D$. The action by
+postcomposition $F\mapsto T_s F$ is continuous and nonexpansive.
+A common fixed point $F$ provided by Lemma~\ref{lem:point} maps into
+$\Fix(T)$ and fixes it pointwise. Thus $P=FR$ works.
+
+In the group case adjoin a new unit $1'$ to $S$ and put $T_{1'}=I$.
+The enlarged semigroup $S^1$ is both left and right amenable, by
+restricting functions to $S$ and using the respective means there.
+The product $S^1\times (S^1)^{\mathrm{op}}$ is left amenable by iterating
+these means. Apply Lemma~\ref{lem:point} on $\mathcal E$ to its action
+$(s,t)F=T_s F T_t$. Precomposition is continuous in the pointwise
+topology and nonexpansive for the supremum metric. The two subactions
+give $T_sF=F=FT_s$, as required.
+
+Conversely, let $C$ be the weak-star compact convex set of all means on
+$\ell_\infty(S;\R)$ and take $D=C$. The action
+$(T_s\mu)(f)=\mu(t\mapsto f(st))$ is weak-star continuous and nonexpansive.
+Its common fixed points are exactly the left invariant means.
+\end{proof}
+
+There is also a relative version of the argument. It extends the
+amenable direction of \cite[Theorem C]{W} for discrete groups to the
+retracts considered here.
+
+\begin{corollary}
+Let an amenable group $G$ act by isometries on a metric space $X$ and
+by weak-star continuous isometries on $D$ as in Theorem~\ref{th:main}.
+Suppose the actions are unital, $A\subseteq X$ is invariant, and
+$f:A\to D$ is equivariant. If $f$ has an $L$-Lipschitz extension to $X$,
+it has an equivariant $L$-Lipschitz extension to $X$.
+\end{corollary}
+\begin{proof}
+Let $H$ be an extension with the stated bound. The space of all such
+extensions is compact in the pointwise weak-star topology as before.
+It admits the contractions $F\mapsto R\circ((1-t)F+tH)$, since
+$F$ and $H$ agree on $A$. The action $(gF)(x)=T_g(F(g^{-1}x))$
+preserves this space by equivariance on $A$. It is continuous and
+isometric for the respective topology and metric, so we may apply
+Lemma~\ref{lem:point}.
+\end{proof}
+
+\section{Finite laws with small fluctuations}\label{sec:quant}
+
+One can extract concentration from Lemma~\ref{lem:metric} by
+approximation. A direct construction gives some additional information.
+Once $N$ finite translation laws have been chosen, one random sample
+from each law suffices. We specify the laws in reverse order. The
+accuracy required at a given step depends on the possible translations
+at the next step.
+
+For probability laws on a set write
+$\|\nu-\nu'\|_{\TV}=\sup_A|\nu(A)-\nu'(A)|$.
+For a probability law $\lambda$ on $S$ let $s\lambda$ be the pushforward
+under $u\mapsto su$.
+
+\begin{main}\label{th:finite}
+Let $S$ be left amenable and $D$ a nonempty metric space of diameter at
+most $L$, where $0<L<\infty$. Assume that $S$ acts on $D$ by nonexpansive
+maps and $D$ admits maps $h_t$ such that
+\[
+       \Lip(h_t)\le 1-t,\qquad
+       \sup_{x\in D}d(h_tx,x)\le tL\qquad (0<t\le1).
+\]
+For each finite $E\subseteq S$, $\eta,\kappa>0$ and integer $N\ge1$
+there is a finitely supported probability law $\nu$ on $D$ such that
+\begin{align}
+   \|(T_s)_*\nu-\nu\|_{\TV}&\le\eta \qquad (s\in E),\label{eq:TV}\\
+   \E_\nu e^{u(f-\E_\nu f)}
+   &\le\exp\left(\frac{(1+\kappa)^2 L^2 u^2}{2N}\right)
+   \qquad (u\in\R,\ \Lip(f)\le1).\label{eq:MGF}
+\end{align}
+Here $f$ ranges over real functions. No compact topology on $D$ is needed.
+\end{main}
+
+\begin{proof}
+For every finite $F\subset S$ and $\eps>0$ there is a finitely
+supported law $\lambda$ on $S$ with
+$\|s\lambda-\lambda\|_{\TV}\le\eps$ for every $s\in F$.
+Indeed, the convex set of tuples $(s\lambda-\lambda)_{s\in F}$ in the
+finite product of copies of $\ell_1(S)$ has zero in its norm closure.
+Otherwise strict separation and testing on point masses would give
+bounded real functions $a_s$ and $c>0$ such that
+$\sum_{s\in F}(a_s(sv)-a_s(v))\ge c$ for every $v\in S$.
+Applying a left invariant mean in $v$ gives a contradiction.
+
+Choose $\lambda_N$ with accuracy $\eta$ for $E$. For $j=N-1,\ldots,1$
+choose $\lambda_j$ with accuracy $\kappa/N$ for
+$\supp\lambda_{j+1}$. Independently sample $s_j$ from $\lambda_j$.
+Starting from any $X_0\in D$, form
+\[
+             X_j=T_{s_j}h_{1/j}(X_{j-1}),\qquad j=1,\ldots,N.
+\]
+Write $\nu_j$ for its law. By independence, replacing $s_j$ by $ss_j$
+changes $\nu_j$ to $(T_s)_*\nu_j$ at total variation cost at most
+$\|s\lambda_j-\lambda_j\|_{\TV}$. This proves \eqref{eq:TV} for $\nu_N$.
+
+Set $K=(1+\kappa)L$. We prove \eqref{eq:MGF} for $\nu_j$ with $N$
+replaced by $j$. We use the bound $\E e^{u(Z-\E Z)}\le e^{u^2 b^2/8}$
+when $Z$ lies in an interval of length $b$ \cite{H}. Indeed the second
+derivative of the log moment generating function is a variance under
+an exponential tilt, at most $b^2/4$ by comparison to the midpoint.
+This already gives the desired estimate for $j=1$.
+
+For $j\ge2$ and $s\in\supp\lambda_j$ let
+$b_s=\E f(T_s h_{1/j}(X_{j-1}))$. Then
+\begin{equation}\label{eq:range}
+       |b_s-\E f(X_{j-1})|
+       \le L/j+L\kappa/N\le K/j.
+\end{equation}
+The first cost removes $h_{1/j}$ by nonexpansiveness. The second
+removes $T_s$ by the translation accuracy of $\nu_{j-1}$ and the
+oscillation bound $L$ for $f$. This is where the reverse choice of
+the laws is needed.
+
+Conditionally on $s_j=s$, the observable on $X_{j-1}$ is
+$(1-1/j)$-Lipschitz. By induction,
+\[
+ \E\big[e^{u(f(X_j)-b_s)}\mid s_j=s\big]
+ \le\exp\left(\frac{u^2 K^2(j-1)}{2j^2}\right).
+\]
+The range of $b_{s_j}$ has length at most $2K/j$ by \eqref{eq:range}.
+Averaging over $s_j$ and applying the interval estimate to $b_{s_j}$
+therefore gives a further factor $\exp(u^2K^2/(2j^2))$ after centering
+at $\E f(X_j)$. The exponents add to $u^2K^2/(2j)$. This proves
+the induction and concludes the proof.
+\end{proof}
+
+In particular, given $m\ge1$ real $1$-Lipschitz functions
+$f_i$, a nonempty finite $E$, and $r>0$, there is $x\in D$ with
+\[
+         |f_i(T_sx)-f_i(x)|\le 2r
+         \quad (1\le i\le m,\ s\in E).
+\]
+Indeed applying Markov's inequality to \eqref{eq:MGF} with both signs
+and optimizing gives
+$\nu\{|f_i-\E_\nu f_i|>r\}\le 2e^{-Nr^2/(2K^2)}$
+with $K=(1+\kappa)L$. By \eqref{eq:TV} the probability that any required
+value at $x$ or $T_sx$ misses its interval is at most
+$2m(1+|E|)e^{-Nr^2/(2K^2)}+m|E|\eta$, which can be made less than one.
+
+The finiteness of the list of tests matters. There are two commuting
+isometric embeddings $U,V$ of the order interval $0\le f\le1$ in
+$L_1[0,1]$ satisfying $\|Uf-Vf\|_1=1$ everywhere \cite[Theorem 1.1]{BX}.
+This is an action of the amenable semigroup $\mathbb N_0^2$ on a
+bounded convex set, so Theorem~\ref{th:finite} applies. Yet one of
+$\|Uf-f\|_1,\|Vf-f\|_1$ is always at least $1/2$.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+arguments and prepared the manuscript. The variance method in
+Section~\ref{sec:proof} is due to Wi\'snicki \cite{W}.
+
+\begin{thebibliography}{10}
+\bibitem{BV} L. Bartholdi and B. Vir\'ag,
+\emph{Amenability via random walks},
+Duke Math. J. \textbf{130} (2005), 39--56.
+\bibitem{B} S. Borzdy\'nski, \emph{Lau's fixed point problem for elementary
+amenable groups and finite left amenable semigroups},
+\href{https://arxiv.org/abs/2611.19666v1}{arXiv:2611.19666v1} (2026).
+\bibitem{BX} S. Borzdy\'nski,
+\emph{Commuting nonexpansive maps in $L^1$ without common approximate fixed points},
+\href{https://hexagonmath.org/abs/2612.08582v1}{Hexagon 2612.08582v1} (2026).
+\bibitem{Ch} C. Chou, \emph{Elementary amenable groups},
+Illinois J. Math. \textbf{24} (1980), 396--407.
+\bibitem{G} R. I. Grigorchuk,
+\emph{Degrees of growth of finitely generated groups, and the theory of invariant means},
+Math. USSR-Izv. \textbf{25} (1985), 259--300.
+\bibitem{GZ} R. I. Grigorchuk and A. \.{Z}uk,
+\emph{On a torsion-free weakly branch group defined by a three state automaton},
+Internat. J. Algebra Comput. \textbf{12} (2002), 223--246.
+\bibitem{H} W. Hoeffding, \emph{Probability inequalities for sums of bounded
+random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{P} V. G. Pestov, \emph{Amenable representations and dynamics of the
+unit sphere in an infinite-dimensional Hilbert space},
+\href{https://arxiv.org/abs/math/9903085v2}{arXiv:math/9903085v2} (1999).
+\bibitem{W} A. Wi\'snicki, \emph{Minimizing the variance: from invariant measures to fixed points},
+\href{https://arxiv.org/abs/2612.23513v1}{arXiv:2612.23513v1} (2026).
+\end{thebibliography}
+\end{document}

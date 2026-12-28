@@ -1,0 +1,539 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Prescribing the diameter needed for asymptotic dimension one}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\barc}{\operatorname{bar}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\B}{\mathbb B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ars}{\asymp}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ad}{\operatorname{asdim}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\direct}{\bigoplus}
+\title[Diameter control for asymptotic dimension one]{Prescribing the diameter needed for\\ asymptotic dimension one}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+We construct a finitely generated group of asymptotic dimension one
+on which every exponential bound on the diameters of monochromatic
+$r$-components forces the number of colors to grow exponentially in $r$. More generally, for any increasing unbounded function
+$F$ we can prescribe $rF(r)$, up to constants and rescaling, as the
+diameter needed for two colors. Allowing even $\exp(cr)$ colors leaves
+the same order of growth. The group is locally finite-by-cyclic.
+A cursor moving a distance $O(r)$ can change $\Theta(r)$ lamps in a
+product of finite expanders. We prove exponential growth under this
+single sweep for sets whose diameter is below the prescribed bound.
+\end{abstract}
+\maketitle
+
+\section{What a diameter bound costs}
+
+For $r>0$, the $r$-components of a set are its equivalence classes
+under chains in the set with successive distances at most $r$. For a
+metric space $X$ and $m\ge1$, write
+\[
+ D_m(X,r)=\inf_{\chi:X\to\{1,\ldots,m\}}\ 
+ \sup\{\diam U: U\text{ is an }r\text{-component of a color class of }\chi\}.
+\]
+Thus $\ad X\le 1$ means that $D_2(X,r)$ is finite at every $r$.
+The definition leaves open how large these diameters may have to be
+and how far additional colors can reduce them.
+
+\begin{main}\label{main}
+There are absolute constants $c>0$, $C>1$ with the following property.
+For every nondecreasing unbounded function
+$F\colon\N_{\ge1}\to[1,\infty)$ there is a finitely generated group
+$G$, equipped with a word metric of uniformly bounded valence, such that
+for all sufficiently large integers $r$,
+\begin{equation}\label{profile}
+ c r F(\lfloor r/C\rfloor)
+ \ \le\ D_{\lfloor \exp(cr)\rfloor}(G,r)
+ \ \le\ D_2(G,r)
+ \ \le\ C r F(\lceil Cr\rceil).
+\end{equation}
+The group fits into an exact sequence
+$1\to N\to G\to\Z\to1$ with $N$ locally finite, and $\ad G=1$.
+\end{main}
+
+The rescaling in~\eqref{profile} matters for functions with large
+jumps. For $F(r)=r^\alpha$ and any $\alpha>0$, for example, all
+color budgets between $2$ and $\exp(cr)$ give order $r^{1+\alpha}$.
+For a single group one can instead take $F(r)=\exp(r^2)$.
+
+\begin{corollary}\label{cor}
+There is an elementary amenable finitely generated group of asymptotic
+dimension one such that for every $a,b>0$ the minimum number of
+colors with component diameters at most $a\exp(br)$ grows
+exponentially in $r$.
+\end{corollary}
+
+\begin{proof}
+The last choice of $F$ gives the lower bound, first at integral
+scales and then for all $r$ by using $\lfloor r\rfloor$ for the
+scale and $a\exp(b(\lfloor r\rfloor+1))$ for the allowed diameter.
+A proper coloring of the graph joining distinct points at distance
+at most $r$ gives the exponential upper bound, since word balls have
+at most exponential size. Locally finite groups and their extensions
+by $\Z$ are elementary amenable.
+\end{proof}
+
+Dranishnikov and Sapir asked whether some exponential diameter
+control always detects the asymptotic dimension of a finitely generated
+group, and whether exponential growth under exponential control can
+coexist with finite asymptotic dimension
+\cite[Questions 1.7 and 1.8]{DS}. Corollary~\ref{cor} answers the
+first question negatively and the second affirmatively. In their
+notation $(r,D)$-dimension is the minimum color count minus one.
+Changing the finite generating set only rescales the two distances by
+fixed factors. One can likewise exceed any preassigned nondecreasing
+finite diameter budget $B(r)$ by taking
+$F(n)=n+1+B(n^2)$.
+
+\subsection*{Construction and proof strategy}
+We use a diagonal product of lamplighter groups as in Brieussel and
+Zheng~\cite[\S2]{BZ}. Their construction allows the speed,
+isoperimetry and compression of groups of asymptotic dimension one to
+vary widely. Le Coz~\cite{LC} used such groups to prescribe
+Poincar\'e profiles. We choose the positions of the switches and the
+sizes of the finite lamp groups to control the entire range of color
+budgets in~\eqref{profile}.
+
+The main issue is the lower bound. A set with small total diameter
+can still fill some individual lamps. We count the set with
+multiplicities over each lamp and expand it in one coordinate where
+the mass is concentrated in a small ball. Each expansion costs one
+unit of total radius, so the argument can be repeated on fresh
+coordinates a linear number of times. The order of coordinates depends
+on the set. Fortunately, in the relevant quotient the switches can
+be reordered, allowing \emph{all} the expansions to be realized in
+one trip of the cursor. This gives a counting argument on a finite
+subgroup. For the upper bound we sweep through short intervals of
+cursor positions and correct one factor at a time.
+
+\section{Expansion in many coordinates}\label{sec:expansion}
+
+We first specify the finite groups used as lamps. The only outside
+input needed for their construction is Kazhdan's property~(T) for
+$\SL_3(\Z)$ and its permanence under finite extensions~\cite{BHV}.
+
+\begin{lemma}\label{lamp}
+There are fixed finite groups $A,B$, constants $a,b,\delta>0$,
+and finite groups $Q_L$ for all integers $L\ge1$ with the following
+properties.
+\begin{enumerate}
+\item $Q_L$ is generated by copies of $A$ and $B$ and maps onto
+$A\times B$ by the standard inclusions on these copies.
+\item With the symmetric generating set $S=A\cup B$ including the
+identity, $\log |Q_L|\ge aL$, $\diam Q_L\le bL$, and
+\begin{equation}\label{expand}
+ |U S|\ge(1+\delta)|U|\qquad (U\subseteq Q_L,\ |U|\le |Q_L|/2).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the determinant-one signed permutation matrices in
+$\SL_3(\Z)$, and put $d=\operatorname{diag}(-1,1,-1)$.
+Let $B$ be generated by the involution $(I+E_{12})d$,
+where $E_{ij}$ is the matrix unit. The two groups generate
+$\SL_3(\Z)$, since their products include $I+E_{12}$, and
+conjugating by $A$ and taking powers supplies all elementary integral
+matrices. In $\SL_3(\Z)\times A\times B$ let $\Lambda$ be generated
+by $(a',a',1)$ and $(b',1,b')$ for $a'\in A$, $b'\in B$.
+Its projection to $\SL_3(\Z)$ has finite kernel and is onto, so
+$\Lambda$ has property~(T).
+
+Reduce the first matrix coordinate modulo $2^L$ and call the image
+of $\Lambda$ in this product $Q_L$. The last two coordinates give
+the specified quotient. The first coordinate contains the $2^L$
+distinct powers of the image of $I+E_{12}$, and $|Q_L|\le
+2^{9L}|A||B|$.
+
+For clarity, property~(T) gives a number $\kappa>0$ such that
+on the mean-zero part of $\ell_2(Q_L)$ some right translation
+by $s\in S$ moves any given vector by at least $\kappa$ times its norm.
+Indeed these representations pull back to $\Lambda$ without
+invariant vectors. Apply this to $\mathbf1_U-|U|/|Q_L|$ with
+counting measure. Its squared norm is at least $|U|/2$, while the
+squared displacement equals $|Us\triangle U|$ for a suitable $s$.
+This proves~\eqref{expand} with $\delta=\kappa^2/4$.
+The radius needed for a ball to exceed half the group is
+$O(\log |Q_L|)$ by iteration. Any two such balls meet, giving the
+diameter bound.
+\end{proof}
+
+For the rest of this section use the sum of the $m$ word metrics on
+$Q_L^m$. Write $S^{\times m}$ for the Cartesian product, so a single
+move by this set can change all $m$ coordinates.
+
+\begin{lemma}[Parallel expansion]\label{parallel}
+There are $\eta,\gamma>0$ and $L_0$ such that for $L\ge L_0$,
+$m\ge2$, every finite group $H$ with a homomorphism
+$\pi\colon H\to Q_L^m$ and every set $W\subset H$ with
+$\pi(W)\supset S^{\times m}$ have the following property.
+If $\pi(E)$ lies in a ball of radius $\eta m L$ for $E\subseteq H$,
+then
+\[
+ |EW|\ge\exp(\gamma m)|E|.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\beta>0$ so small that any radius-$\beta L$ ball in $Q_L$
+has size at most $|Q_L|/4$ for $L\ge L_0$. This follows from the
+bounded degree and the lower bound on $\log |Q_L|$.
+Take $\eta=\beta/32$ and enlarge $L_0$ so that $1\le\beta L_0/16$.
+
+Start with the function $f(z)=|E\cap\pi^{-1}(z)|$ on $Q_L^m$.
+We may assume it is nonzero. For a coordinate $j$ define
+\[
+ (T_j f)(z)=\max_{s\in S} f(z_1,\ldots,z_j s^{-1},\ldots,z_m).
+\]
+These operators commute and are extensive on nonnegative functions.
+After $t$ distinct applications, write $g$ for the resulting function
+and $u$ for the original center. Its support satisfies
+\[
+ \sum_{j=1}^m d(z_j,u_j)\le \eta mL+t.
+\]
+If $0\le t<\lfloor m/2\rfloor$, normalize $g$ to a probability
+and average over the unused coordinates. For some unused $j$,
+\[
+ \mathbb E_g d(z_j,u_j)
+ \le\frac{\eta mL+t}{m-t}\le2\eta L+1\le\beta L/8.
+\]
+For this $j$ let $p(v)=\sum_{z:z_j=v}g(z)$, write $M=\sum g$ and
+$U_h=\{v:p(v)>h\}$. At most $M/8$ of the marginal lies outside
+$B(u_j,\beta L)$. Every $U_h$ of size greater than $|Q_L|/2$
+has at least half its vertices outside this ball. Consequently
+\[
+ \int_{\{|U_h|>|Q_L|/2\}} |U_h|\,dh
+ \le 2\int_0^\infty |U_h\setminus B(u_j,\beta L)|\,dh
+ \le M/4 ,
+\]
+where all thresholds are nonnegative. Bounding each sum of maxima below by
+the maximum of the sums and using~\eqref{expand}, we get
+\[
+ \sum T_jg\ \ge\ \sum_{v\in Q_L}\max_{s\in S}p(vs^{-1})
+ =\int_0^\infty |U_h S|\,dh\ \ge\ (1+3\delta/4)M.
+\]
+Thus at least $\lfloor m/2\rfloor$ applications give this gain,
+and applying all remaining operators cannot decrease the mass.
+
+Finally for every $w\in S^{\times m}$ choose a lift in $W$.
+Right multiplication by that lift injects the fiber of $E$ over
+$zw^{-1}$ into the fiber of $EW$ over $z$. The latter fiber has
+size at least $(T_1\cdots T_m f)(z)$. Summation proves the lemma
+with $\gamma=\frac13\log(1+3\delta/4)$.
+\end{proof}
+
+\section{Two switches and a moving cursor}
+
+Take an increasing sequence of positive integers $k_s$ with
+$k_{s+1}\ge4k_s$ and positive integral parameters $L_s$, for $s\ge1$.
+The restricted wreath product $Q_{L_s}\wr\Z$ consists of finitely
+supported configurations $f\colon\Z\to Q_{L_s}$, trivial off their
+support, with a cursor $p\in\Z$. Its multiplication is
+\[
+ (f,p)(g,q)=(f(\cdot)g(\cdot-p),p+q).
+\]
+In the direct product over $s$, generate $G$ by the simultaneous shift
+$\tau$ and two families of switches, along with inverses.
+Right multiplication by $\tau$ increases the common cursor by one.
+With the cursor at $p$, a switch from $A$ multiplies lamp $p$
+on the right in every configuration, and a switch from $B$ multiplies
+lamp $p-k_s$ in factor $s$. This is the diagonal product
+of~\cite[\S2.1]{BZ} with the offset reflected. The word distance is
+$d(g,h)=|g^{-1}h|$.
+
+Let $N$ be the kernel of the cursor homomorphism. Write $A_i$ for
+the subgroup of switches from $A$ made at cursor $i$ and $B_i$ for
+the corresponding subgroup for $B$, with cursor returned to zero.
+In particular $A_i=\tau^i A_0\tau^{-i}$. For a finite interval
+$J\subset\Z$ let
+\[
+ H(J)=\langle A_i,B_i:i\in J\rangle \le N.
+\]
+This group is finite. Indeed, in factors with $k_s\ge |J|$ the two
+families have disjoint supports. Their effect is then completely
+specified by the separate ordered products of the $A$ and $B$
+switches at each $i\in J$. In the remaining finitely many factors
+only finitely many lamps can be affected. The separate products
+are well defined on $H(J)$, as seen in any sufficiently large factor.
+Every word of cursor displacement zero is a product of conjugated
+switches over a finite interval. This proves that $N$ is locally finite.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.64cm,y=.61cm,font=\small,>=stealth]
+\definecolor{ochre}{HTML}{A24D18}
+\draw[gray](-.6,0)--(13.6,0);
+\draw[gray](-.6,2.75)--(13.6,2.75);
+\foreach \i in {0,...,13} {
+  \draw[gray](\i,2.67)--(\i,2.83);
+  \draw[gray](\i,-.08)--(\i,.08);}
+\foreach \i in {0,...,5} {
+  \draw[ochre!68,->] (\i+8,2.57)--(\i+.15,.17);
+  \fill[ochre](\i+8,2.75)circle(2.15pt);}
+\foreach \i in {0,...,5} {
+  \draw[ink,->](\i,2.58)--(\i,.21);
+  \fill[ink](\i,2.75)circle(2.15pt);
+  \fill[white](\i,0)circle(2.55pt);
+  \draw[ink,thick](\i,0)circle(2.65pt);}
+\node[anchor=east]at(-.78,2.75){cursor};
+\node[anchor=east]at(-.78,0){factor $s$};
+\node[ink]at(2.5,3.48){$A$ switches};
+\node[ochre]at(10.5,3.48){$B$ switches};
+\node[anchor=north]at(0,-.16){$0$};
+\node[anchor=north]at(5,-.16){$m-1$};
+\node[anchor=north]at(8,-.16){$k_s$};
+\node[anchor=north]at(13,-.16){$k_s+m-1$};
+\end{tikzpicture}
+\caption{At lamp $i$ in factor $s$ the cursor can choose either
+the $A$ switch at $i$ or the $B$ switch at $i+k_s$. The drawing
+separates the two intervals. The same trip works when they overlap.}
+\label{fig:trip}
+\end{figure}
+
+\subsection{The cost of using few colors}
+
+\begin{proposition}\label{lower}
+Suppose $m\ge2$, $L_s\ge L_0$ and $k_s\le m$.
+At scale $10m$, any coloring of $G$ with monochromatic components of
+diameter at most $\eta m L_s$ requires at least $\exp(\gamma m)$ colors.
+\end{proposition}
+
+\begin{proof}
+Take $J=[0,k_s+m-1]\cap\Z$ and $H=H(J)$. Evaluation in factor $s$
+on the first $m$ sites gives a homomorphism $\pi:H\to Q_{L_s}^m$.
+For $g,h\in H$ we have
+\begin{equation}\label{lip}
+ \sum_{i=0}^{m-1} d_{Q_{L_s}}(\pi(g)_i,\pi(h)_i)\le d(g,h).
+\end{equation}
+Indeed a shortest word from $g$ to $h$ may move its cursor anywhere,
+but each letter changes at most one of the specified lamps by at
+most one step.
+
+Let $W=H\cap B_G(1,5m)$. Given a tuple in $S^{\times m}$, choose
+one switch per site as in Figure~\ref{fig:trip}. Walk from $0$ to
+$k_s+m-1$ and back, operating the selected switches on the outward
+trip. The length is at most $2(k_s+m-1)+m\le5m$. If two operations
+are scheduled at the same cursor position, they affect distinct
+lamps in the chosen factor. The other factors are unrestricted.
+This proves $\pi(W)\supseteq S^{\times m}$.
+
+Intersect each monochromatic component with $H$, discarding empty
+intersections. For every resulting set $E$, inequality~\eqref{lip}
+and Lemma~\ref{parallel} give $|EW|\ge\exp(\gamma m)|E|$.
+For one color these enlarged sets are disjoint subsets of $H$.
+An intersection would put points of two different components of
+that color at distance at most $10m$. Thus each color occupies at
+most $\exp(-\gamma m)|H|$ points of $H$, as claimed.
+\end{proof}
+
+The same argument bounds the multiplicity of arbitrary covers.
+If the mesh is at most $\eta mL_s$ and every radius-$5m$ ball is
+contained in a member, assign each $x\in H$ to such a member.
+For each nonempty assigned set $E$, the enlargement $EW$ is still
+in its member. Summing $|EW|$ shows that some point of $H$ belongs
+to at least $\exp(\gamma m)$ members.
+
+\subsection{Returning to two colors}
+
+We next bound the word cost of a sequence of switches whose cursor
+remains in an interval. Here the other factors have to be restored
+exactly. The quotient in Lemma~\ref{lamp} lets us do this in short
+blocks.
+
+\begin{lemma}\label{upper}
+There is an absolute $C_0$ such that for integer $r\ge1$,
+\begin{equation}\label{up}
+ D_2(G,r)\le C_0 r\left(1+\sum_{k_s\le 3r} L_s\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Color by the parity of $\lfloor p/r\rfloor$, where $p$ is the
+cursor. Every monochromatic $r$-chain keeps its cursor in a single
+block of $r$ integers, since distinct blocks of the same parity are
+at distance at least $r+1$. Concatenating shortest words for its
+steps gives a walk from the first to the last element with the
+cursor in the block enlarged by $r$ on both sides. Translate the
+starting cursor to zero and call the enlarged interval $J$, of
+cardinality $3r$.
+
+A walk in $J$ has switch product $u\in H(J)$ followed by its final
+shift. The shift costs at most $3r$. In one round trip through $J$
+we may first reproduce the separate $A$ and $B$ totals of $u$ at
+each cursor site. This gives an element $w$ at cost $O(r)$.
+The residual element $v=w^{-1}u$ has trivial separate totals. For factor $s$ its only possible
+nontrivial lamps have indices
+\[
+ I_s=\{i:i,i+k_s\in J\},
+\]
+and each such lamp belongs to the kernel of $Q_{L_s}\to A\times B$.
+In particular $I_s$ is empty if $k_s\ge3r$.
+
+Fix $s$ with $I_s$ nonempty. For each $i\in I_s$ choose a word
+giving the desired lamp value in $Q_{L_s}$. By Lemma~\ref{lamp},
+we can write it, padding by identities, as
+\[
+ a_{i,1}b_{i,1}\cdots a_{i,h}b_{i,h},\qquad
+ h\le\lceil bL_s\rceil,\quad a_{i,j}\in A,\ b_{i,j}\in B.
+\]
+The ordered product of the $a_{i,j}$ is trivial and so is that
+of the $b_{i,j}$, by the kernel condition.
+
+Partition $I_s$ into consecutive blocks of size at most
+$\max(1,\lfloor k_s/2\rfloor)$, using full blocks except possibly
+the last. For a block $P$, at round $j$ make the $a_{i,j}$ switches
+at $i\in P$, then the $b_{i,j}$ switches at $i+k_s$, and return to
+the start of the block. The cost per round is $O(k_s)$.
+In factor $s$ this spells the desired words in parallel.
+In factor $t\ne s$ the two sets of affected sites are
+\[
+ P \quad\text{and}\quad P+k_s-k_t .
+\]
+They are disjoint since $|k_s-k_t|\ge3k_s/4>\diam P$.
+Each site therefore receives only one type of switch, with trivial
+total. The entire block operation has no effect in factor $t$.
+
+Visit the blocks in order and return to zero after completing this
+factor. There are $O(r/k_s)$ blocks, with $O(r)$ additional travel,
+so the cost for factor $s$ is $O(rL_s)$. Concatenating these corrections
+produces $v$ exactly and proves~\eqref{up}.
+\end{proof}
+
+\section{Selecting the scales}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $k_1=1$. Given $k_s$, take $k_{s+1}$ to be the first power of
+four larger than $k_s$ with
+$F(k_{s+1})\ge2F(k_s)$. Such a power exists by monotonicity and
+unboundedness. Choose $L_s=\lceil F(k_s)\rceil$.
+
+For the last $k_t\le3r$, the doubling of the selected values gives
+\[
+ \sum_{s\le t} L_s\le 2\sum_{s\le t}F(k_s)
+ \le4F(k_t)\le4F(3r).
+\]
+Lemma~\ref{upper} proves the upper estimate. It also gives
+$\ad G\le1$. The line of shifts is isometric to $\Z$, so
+$\ad G=1$.
+
+For the lower estimate take $m=\lfloor r/10\rfloor$ and choose
+$s$ last with $k_s\le m$. For $m\ge4$ let $q$ be the largest power
+of four at most $m$. By the choice of the next scale,
+\[
+ L_s\ge F(k_s)\ge \tfrac12 F(q)
+       \ge \tfrac12 F(\lfloor m/4\rfloor).
+\]
+In particular $L_s\ge L_0$ for all sufficiently large $r$.
+By Proposition~\ref{lower}, even at the smaller scale $10m$,
+fewer than $\exp(\gamma m)$ colors cannot attain diameter
+$\eta mL_s$. Now $m\ge r/20$ for $r\ge20$, and
+$\lfloor m/4\rfloor=\lfloor r/40\rfloor$.
+Taking $c$ sufficiently small and $C$ sufficiently large yields
+the claimed bounds in~\eqref{profile}.
+\end{proof}
+
+\subsection*{Comparison with ordinary isoperimetry}
+The negative answer to Question~1.7 alone can already be deduced
+from the isoperimetric profiles of Brieussel and Zheng.
+We give the deduction to distinguish it from the exponential lower
+bound in Question~1.8.
+
+In~\cite[Theorem 1.1]{BZ} take $f(x)=x/\sqrt{1+\log x}$ on
+$[1,\infty)$. Both $f(x)$ and $x/f(x)$ are nondecreasing, $f(1)=1$
+and $f(x)/x\to0$. Their group $P$ is amenable of asymptotic dimension
+one. For a fixed finite set $T$ containing the identity and the
+support of their walk, the $\ell_1$-profile applied to the indicator of
+a nonempty finite set gives, for large $V$,
+\[
+ |UT|\ge \left(1+\frac{c_1}{\sqrt{1+\log\log V}}\right)|U|
+ \qquad (|U|\le V).
+\]
+Indeed the normalized boundary averaged over steps of the walk
+is at most $|UT\setminus U|/|U|$.
+
+Fix $a,b>0$, and let $U$ be any subset of a component of diameter
+$\le a\exp(br)$. If $M\ge1$ bounds the word lengths in $T$ and
+$h=\lfloor r/(2M)\rfloor$, then every $UT^j$, $0\le j\le h$, has
+size bounded by the volume $V$ of a ball of radius $a\exp(br)+r$.
+Since $\log\log V=O(r)$, iteration gives
+$|UT^h|\ge\exp(c_2\sqrt r)|U|$ for large $r$.
+Take a nonempty finite F\o lner set $K$ with $|KT^h|\le2|K|$.
+Intersecting the components with $K$ and summing within each color,
+as in Proposition~\ref{lower}, forces at least
+$\tfrac12\exp(c_2\sqrt r)$ colors. This rules out bounded color
+counts. To get a fixed positive exponential rate, our proof uses
+many coordinates in a single excursion of the cursor.
+
+\subsection*{Scope}
+The diameter constraint is essential to the conclusion.
+At any fixed scale the group has a two-coloring once the
+diameter is allowed to be sufficiently large. Thus the example
+does not address the question of exponential \emph{uncontrolled}
+dimension growth for groups with property~A
+\cite[Question 2.13]{DS}. The result concerns the two-parameter
+dimension function, also used in the Borel setting
+by Greb\'ik, Marks, Rozho\v n and Shinko~\cite{GMRS}.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed
+the arguments and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BHV} B. Bekka, P. de la Harpe and A. Valette,
+\href{https://doi.org/10.1017/CBO9780511542749}{\emph{Kazhdan's Property (T)}},
+New Mathematical Monographs \textbf{11}, Cambridge University Press, 2008.
+
+\bibitem{BZ} J. Brieussel and T. Zheng,
+\href{https://doi.org/10.4007/annals.2021.193.1.1}{Speed of random walks, isoperimetry and compression of finitely generated groups},
+\emph{Ann. of Math.} (2) \textbf{193} (2021), 1--105.
+\href{https://arxiv.org/abs/1510.08040}{arXiv:1510.08040}.
+
+\bibitem{DS} A. Dranishnikov and M. Sapir,
+\href{https://doi.org/10.1016/j.jalgebra.2011.09.004}{On the dimension growth of groups},
+\emph{J. Algebra} \textbf{347} (2011), 23--39.
+\href{https://doi.org/10.1016/j.jalgebra.2012.07.048}{Corrigendum},
+\emph{ibid.} \textbf{370} (2012), 407--409.
+We use the definitions and numbering of the revised
+\href{https://arxiv.org/pdf/1008.3868v4\#page=4}{arXiv:1008.3868v4}.
+
+\bibitem{GMRS} J. Greb\'ik, A. S. Marks, V. Rozho\v n and F. Shinko,
+\href{https://arxiv.org/abs/2608.22565}{Borel dimension growth and hyperfiniteness},
+preprint, arXiv:2608.22565 (2026).
+
+\bibitem{LC} C. Le Coz,
+\href{https://arxiv.org/abs/2007.04709}{Poincar\'e profiles of lamplighter diagonal products},
+arXiv:2007.04709v2 (2021).
+\end{thebibliography}
+\end{document}

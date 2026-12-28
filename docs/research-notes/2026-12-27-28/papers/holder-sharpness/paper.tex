@@ -1,0 +1,538 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={A logarithmic improvement for Holder extension into Hilbert space}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\barc}{\operatorname{bar}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\B}{\mathbb B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\W}{\mathcal W}
+\newcommand{\la}{\lambda}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\title[H\"older extension into Hilbert space]{A logarithmic improvement for H\"older\\ extension into Hilbert space}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+
+\linespread{1.045}
+\begin{document}
+\begin{abstract}
+Fix $1/2<\alpha<1$. Every $\alpha$-H\"older map from a subset of
+an arbitrary metric space into $n$-dimensional Hilbert space extends
+with loss at most $C_\alpha n^{\alpha-1/2}/(\log(2+n))^{\alpha/2}$.
+For maps with $N$ distinct values in a Hilbert space, one can replace
+$n$ by $\log(2+N)$. These estimates answer two questions of Naor
+and Rabani in the negative. We use a reversible walk with extra
+stopping probabilities that depend on a length $h$. The short steps
+are estimated by cancellation, while the long steps are charged
+their full length. Averaging in $h$ saves a logarithmic factor because
+the two costs decay on opposite sides of the cutoff.
+\end{abstract}
+\maketitle
+
+\section{The two extension questions}
+
+For metric spaces $X,Y$, denote by $e^\alpha(X,Y)$ the least extension
+loss for $\alpha$-H\"older maps on arbitrary subsets of $X$. That is,
+a map satisfying
+\[
+        d_Y(f(a),f(b))\le d_X(a,b)^\alpha\qquad(a,b\in A\subseteq X)
+\]
+must extend to all of $X$ with the right side multiplied by that loss.
+As usual, we take an infimum. In $e^\alpha_N(X,Y)$ only sets $A$
+of cardinality at most $N$ are considered. All Banach spaces are real.
+
+\begin{main}\label{main}
+Let $1/2<\alpha<1$. For every metric space $X$ and every $n,N\ge2$,
+\begin{align}
+ e^\alpha(X,\ell_2^n)&\le C_\alpha
+       \frac{n^{\alpha-1/2}}{(\log(2+n))^{\alpha/2}},\label{dimension}\\
+ e^\alpha_N(X,\ell_2)&\le C_\alpha
+       \frac{(\log(2+N))^{\alpha-1/2}}{(\log(2+\log(2+N)))^{\alpha/2}}.
+       \label{number}
+\end{align}
+In \eqref{number} it suffices to bound the cardinality of the image
+of the given map.
+\end{main}
+
+Minty's theorem \cite{Minty} gives loss one at $\alpha=1/2$.
+At $\alpha=1$, extending coordinates separately costs at most
+$\sqrt n$. Kalton \cite[Problem~11.3 and the paragraph following it]{Kalton}
+proposed the interpolated upper bound $O(n^{\alpha-1/2})$.
+Naor and Rabani \cite[Questions~2 and~3]{NR} asked whether the matching
+lower bound holds for $X=\ell_\infty$, and whether
+$(\log N)^{\alpha-1/2}$ is a lower bound up to constants in the
+finite-set problem. For every fixed exponent strictly between the
+endpoints, both ratios tend to zero by Theorem~\ref{main}. We do
+not determine the optimal asymptotic orders. The constants in our
+proof deteriorate at both endpoints.
+
+For example, let $\alpha=3/4$. Then the upper bound in dimension $n$
+is $O(n^{1/4}/(\log(2+n))^{3/8})$, while the twisted hypercube
+construction in \cite[Theorem~4]{NR} gives a lower bound of order
+$n^{1/6}$. For general $\alpha$ that construction gives the exponent
+$(2\alpha-1)/(4\alpha)$. Its gap from $\alpha-1/2$ is positive for
+every $\alpha$ considered here. In particular, a logarithmic saving
+does not contradict that example.
+
+\subsection{How the gain arises}
+Write $p=2\alpha$. Suppose for the moment that we are given approximate
+data $g$ on a finite space, with
+$\|g(x)-g(y)\|\le(d(x,y)+r)^\alpha$. The parameter $r>0$ allows the
+data to jump. By convex separation, the task of replacing $g$ by a
+H\"older map close to it reduces to one quadratic minimization for
+each choice of edge weights $c_{xy}$ and point weights $b_x$.
+
+Add a leaf at each vertex and impose the value $g(x)$ at its leaf.
+The minimum energy is given by squared differences of the values
+at the two ends of excursions from leaf to leaf. Increasing the
+weights on the leaves gives an upper bound on this minimum and
+lets us shorten the excursions. We make this change separately for
+each cutoff $h$. It guarantees that, from \emph{every} vertex, the
+expected remaining sum of $p$th powers of step lengths is at most
+$nh^p$. In particular the expected remaining length in steps longer
+than $h$ is at most $nh$.
+
+For steps shorter than $h$, we test displacements in an exponential
+number of directions. Reversibility turns the signed sum of the short
+increments into a difference of martingales, even though deleting
+the long increments destroys telescoping. The cost in this estimate
+is $O(n)$ times the sum of squares of the short lengths. At a
+displacement threshold $T=nh/\sqrt{\log n}$, that quadratic cost
+enters the $p$th moment with the factor $T^{p-2}$. The extra leaf
+weights enter it with the factor $T^p$. Balancing these two terms
+and averaging over order $\log n$ cutoffs gives the gain in
+\eqref{dimension}. In the finite-image case, one scalar test per
+pair of values suffices in place of the exponential net.
+
+\subsection{A version for other targets}
+We use the approach to extension introduced by Ball \cite{Ball}.
+For $q\ge2$, let $N_q(Y)$ denote the metric Markov cotype $q$
+constant of $Y$ \cite[Definition~1.2]{MN}. For every finite transition
+matrix $P$ reversible with respect to a probability vector $\pi$,
+every positive integer $t$ and every family $(z_i)$ in $Y$, one
+requires points $(y_i)$ satisfying
+\begin{equation}\label{mmc}
+\begin{split}
+  &\sum_i\pi_i\|z_i-y_i\|^q
+  + t\sum_{i,j}\pi_iP_{ij}\|y_i-y_j\|^q\\
+  &\hspace{14mm}\le N_q(Y)^q\sum_{i,j}\pi_i
+     \left(\frac1t\sum_{s=1}^t P^s\right)_{ij}\|z_i-z_j\|^q .
+\end{split}
+\end{equation}
+An arbitrarily small increase of the constant is understood.
+
+\begin{main}\label{general}
+Let $Y$ be a reflexive Banach space with $N_q(Y)<\infty$, and let
+$1<p=\alpha q<2$. Suppose $f:A\to Y$ has $\alpha$-H\"older seminorm
+at most one and that $D\ge1$ real $1$-Lipschitz functions on $f(A)$
+separate distances up to a factor of two. In other words,
+\[
+   \|u-v\|\le 2\max_{1\le j\le D}|\phi_j(u)-\phi_j(v)|
+                 \qquad (u,v\in f(A)).
+\]
+With $m=\max\{2,\log D\}$, there is an extension to $X$ with seminorm
+at most
+\begin{equation}\label{constant}
+        C_{p,q} N_q(Y)\,\frac{m^{\alpha-1/q}}
+                               {(\log m)^{\alpha/2}} .
+\end{equation}
+\end{main}
+
+For a Hilbert target and $q=2$ we will use the energy identity directly,
+so Theorem~\ref{main} needs no Markov cotype theorem. On a Hilbert
+space of dimension $n$ use the linear functionals in directions from
+a $1/2$-net of the unit sphere of size at most $5^n$, obtained by
+packing disjoint balls of radius $1/4$. On a set of $N$ points the
+$N$ distance functions already work, with factor one. We may repeat
+functions to use the indicated cardinalities. Substituting in
+\eqref{constant} proves Theorem~\ref{main} once the estimates below
+are established.
+
+\section{Excursions and energy}\label{walks}
+
+Let $V$ be finite, $c_{xy}=c_{yx}\ge0$ with $c_{xx}=0$, and
+$\lambda_x>0$. In sums over $x,y$ each ordered pair is counted.
+Attach a new leaf $x'$ to $x$ with conductance $\lambda_x$.
+At each vertex the walk chooses an incident edge with probability
+proportional to its conductance. Start it at $x'$ with mass
+$\lambda_x$, and stop at the next visit to any leaf. Let $\nu$
+be this finite measure on paths, and denote the internal vertices
+next to the starting and ending leaves by $a$ and $b$. A return
+to the initial leaf is allowed.
+
+\begin{lemma}\label{counts}
+The measure $\nu$ is invariant under path reversal. The integral
+of the number of traversals of $x\to y$ is $c_{xy}$.
+\end{lemma}
+\begin{proof}
+Put $d_x=\lambda_x+\sum_y c_{xy}$ and $Q_{xy}=c_{xy}/d_x$.
+The mass of the path with internal list $x_0,\ldots,x_k$ is
+\[
+       \frac{\lambda_{x_0}\lambda_{x_k}
+         \prod_{j=1}^{k} c_{x_{j-1}x_j}}{\prod_{j=0}^k d_{x_j}} .
+\]
+For the second assertion the row vector of total expected visits is
+$\lambda^\top(I-Q)^{-1}=d^\top$, since $d^\top(I-Q)=\lambda^\top$.
+Every row sum of $Q$ is strictly below one. Multiplying the visits
+at $x$ by $Q_{xy}$ gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{energy}
+For $g:V\to Y$ there exists $G:V\to Y$ such that
+\begin{equation}\label{ineqe}
+ \sum_x\lambda_x\|G(x)-g(x)\|^q+
+ \sum_{x,y}c_{xy}\|G(x)-G(y)\|^q
+ \le C N_q(Y)^q \int\|g(a)-g(b)\|^q\,\dd\nu .
+\end{equation}
+For a Hilbert space and $q=2$, the factor on the right can be
+taken to be one.
+\end{lemma}
+\begin{proof}
+Write $B=\operatorname{diag}(\lambda)$ and
+$L=\operatorname{diag}(\sum_y c_{xy})-c$. The matrix of transition
+probabilities from one leaf to the next is
+\[
+             R=(I-Q)^{-1}\operatorname{diag}(\lambda_x/d_x)
+               =(B+L)^{-1}B .
+\]
+In a Hilbert space take $G=Rg$. Expanding the squares and using
+$(B+L)G=Bg$ gives
+\[
+   \sum_x\lambda_x\|G(x)-g(x)\|^2
+      +\tfrac12\sum_{x,y}c_{xy}\|G(x)-G(y)\|^2
+   =\tfrac12\int\|g(a)-g(b)\|^2\,\dd\nu .
+\]
+Here $BR$ is symmetric with row sums $\lambda_x$, and the
+integral counts each orientation. This gives
+\eqref{ineqe} in the Hilbert case.
+
+For \eqref{mmc}, choose an integer $t\ge1$ large enough that
+$P=I-t^{-1}B^{-1}L$ is stochastic. It is reversible for weights
+$\lambda_x$. Entrywise,
+\[
+ R=\frac1{1+t}\sum_{j=0}^\infty
+           \left(\frac{t}{1+t}\right)^jP^j
+     \ \ge\ \frac1{2e t}\sum_{j=1}^t P^j .
+\]
+Apply \eqref{mmc} to $g$ with the normalized weights and multiply
+by their sum. The off-diagonal weights on the left become $c_{xy}$.
+The right side is bounded using the displayed comparison.
+\end{proof}
+
+\section{Two estimates for one excursion}
+
+We need cancellation for a sum of increments indexed by a subset of the
+edges. The following forward and backward martingale argument is a
+stopped version of the method used in \cite{NPSS}. The increments need
+only change sign under reversal.
+
+\begin{lemma}\label{mart}
+Let $u(x,y)=-u(y,x)\in\R^D$ on internal edges, and give the leaf
+edges increment zero. Write $S_u$ for the sum of the increments
+along the excursion. Then
+\begin{equation}\label{forward}
+          \int \|S_u\|_\infty^2\,\dd\nu
+          \le C m\sum_{x,y} c_{xy}\|u(x,y)\|_\infty^2 ,
+          \qquad m=\max\{2,\log D\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a vertex $x$ let $b(x)$ be the mean increment for a step out of
+$x$, including the possibility of moving to the leaf. Thus $b$
+vanishes at all leaves. Subtract $b$ at the initial vertex of each
+step and sum the centered increments to obtain $M$. This is a
+stopped martingale sum after normalizing $\nu$ by its mass.
+On the reversed path the corresponding sum $M^*$ has the same law.
+All internal vertices occur with the same multiplicities as initial
+vertices in the two sums, and the remaining terms in $b$ vanish.
+Hence $2S_u=M-M^*$.
+
+For $s=m\ge2$ the martingale second moment in $\ell_s^D$ is at most
+$s-1$ times the sum of the second moments of the differences. Indeed,
+the second derivative of $\|x+ty\|_s^2$ is at most $2(s-1)\|y\|_s^2$.
+Away from zero, drop the nonpositive term from the outer power $2/s$
+and apply H\"older's inequality to
+$\sum_j|x_j+ty_j|^{s-2}|y_j|^2$. At a zero of the vector the
+restriction is a quadratic. Integration and conditional centering
+give the assertion. For the stopped sum apply it first to a bounded
+number of steps and then use Fatou's lemma.
+
+Centering costs at most a factor four in the second moment by Jensen's
+inequality. Now use $\|v\|_\infty\le\|v\|_s\le e\|v\|_\infty$
+and Lemma~\ref{counts} to sum the uncentered moments. Reversal
+and convexity give \eqref{forward}.
+\end{proof}
+
+Write $\ell_{xy}=d(x,y)$ for the lengths in a metric on $V$. For
+a cutoff $h>0$, call steps of length greater than $h$ long.
+Let $J$ be the sum of the lengths of the long steps of the excursion.
+All leaf steps have length zero.
+\begin{lemma}\label{long}
+Suppose $1<p<2$ and
+\begin{equation}\label{killing}
+      \sum_y c_{xy}\ell_{xy}^p\le m h^p\lambda_x\qquad(x\in V).
+\end{equation}
+Then
+\begin{equation}\label{longdisplay}
+       \int J^p\,\dd\nu
+       \le p\sum_{\ell_{xy}>h}c_{xy}
+                \left(\ell_{xy}^p+(mh)^{p-1}\ell_{xy}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start at any internal vertex and stop on reaching a leaf. The expected
+sum of $\ell^p$ up to stopping is at most $mh^p$. In fact, its vector
+of values is $(I-Q)^{-1}v$ where
+$v_x=d_x^{-1}\sum_y c_{xy}\ell_{xy}^p$. By \eqref{killing},
+$v\le mh^p(I-Q)\mathbf 1$ and the inverse has nonnegative entries.
+Since $\ell\le h^{1-p}\ell^p$ on long steps, the expected remaining
+long length is at most $mh$ from any vertex.
+
+For an individual path let $a_i$ be the length of its $i$th step if
+long and zero otherwise, and $J_i=\sum_{j>i}a_j$. Telescoping the
+$p$th powers of the remaining sums gives
+\[
+          J^p\le p\sum_i a_i(a_i+J_i)^{p-1}
+              \le p\sum_i (a_i^p+a_iJ_i^{p-1}).
+\]
+Condition just after step $i$ and use the preceding bound with
+concavity of $t^{p-1}$. Lemma~\ref{counts} now gives \eqref{longdisplay}.
+\end{proof}
+
+\section{Averaging the cutoff}
+
+Suppose $g:V\to Y$ has scalar separating functions as in
+Theorem~\ref{general}, and for some $r>0$ satisfies
+\begin{equation}\label{coarse}
+                \|g(x)-g(y)\|\le (d(x,y)+r)^\alpha .
+\end{equation}
+Denote $\|g(a)-g(b)\|$ by $D_g$ on a path.
+
+\begin{lemma}\label{one}
+For $T\ge r$ and every $h>0$,
+\begin{equation}\label{oneestimate}
+   \int D_g^q\,\dd\nu
+       \le C_{p,q}\left[T^p\sum_x\lambda_x+
+       \int J^p\,\dd\nu+
+       m T^{p-2}\sum_{\ell_{xy}\le h}c_{xy}\ell_{xy}^2\right] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $R\ge T$ form the scalar functions
+\[
+ u_{j,R}(x)=\min_{y\in V}
+    \left(\phi_j(g(y))+R^{\alpha-1}d(x,y)\right).
+\]
+They have Lipschitz constant at most $R^{\alpha-1}$ and differ
+from $\phi_j\circ g$ by at most $2R^\alpha$. This follows from
+\eqref{coarse}, since $r^\alpha\le R^\alpha$ and
+$t^\alpha\le R^\alpha+R^{\alpha-1}t$ for $t\ge0$. Write $u_R$
+for the vector of these functions.
+
+If $D_g>12R^\alpha$, some coordinate changes by more than $6R^\alpha$
+before the approximation, hence by more than $2R^\alpha$ afterwards.
+On $\{J\le R\}$, the sum of the long increments of $u_R$ has maximum
+norm at most $R^\alpha$. The short increments must therefore have
+sum of maximum norm greater than $R^\alpha$. Apply Lemma~\ref{mart}
+to the antisymmetric increments
+\[
+             \mathbf 1_{\{\ell_{xy}\le h\}}
+                         \big(u_R(y)-u_R(x)\big).
+\]
+Chebyshev's inequality gives
+\begin{equation}\label{prob}
+ \nu\{D_g>12 R^\alpha\}\le
+    \nu\{J>R\}+C m R^{-2}\sum_{\ell_{xy}\le h}c_{xy}\ell_{xy}^2.
+\end{equation}
+Sum \eqref{prob} with weights $R^p$ over $R=2^jT$, $j\ge0$.
+The initial range costs at most $C_q T^p\sum_x\lambda_x$.
+The long terms sum to at most $C_p\int J^p\,\dd\nu$.
+The short terms form a geometric series with ratio $2^{p-2}<1$.
+This proves \eqref{oneestimate}, since $\alpha q=p$.
+\end{proof}
+
+\begin{proposition}\label{layer}
+If $Y$ is as in Theorem~\ref{general} and $g$ satisfies the hypotheses
+of this section, then there exists $G:V\to Y$ such that
+\begin{align}
+     \|G(x)-g(x)\| &\le B r^\alpha,\label{near}\\
+     \|G(x)-G(y)\| &\le B d(x,y)^\alpha,\label{regular}
+\end{align}
+where $B=C_{p,q} N_q(Y)m^{(p-1)/q}/(\log m)^{p/(2q)}$.
+In the Hilbert case $q=2$ the factor $N_q(Y)$ can be omitted.
+\end{proposition}
+\begin{proof}
+First suppose $m$ is large enough in terms of $p$. Put
+\[
+              L=\log m,\qquad K=\frac{m^{p-1}}{L^{p/2}} .
+\]
+Fix arbitrary positive weights $b_x$ and arbitrary nonnegative
+symmetric edge weights $c_{xy}$. Write
+$E_x=\sum_y c_{xy}\ell_{xy}^p$ and $E=\sum_x E_x$.
+For each cutoff choose
+\begin{equation}\label{choice}
+ \lambda_x=b_x+\frac{E_x}{mh^p},\qquad
+ T=\frac{mh}{\sqrt L},\qquad
+             \frac{r\sqrt L}{m}\le h\le\frac{r}{m^{1/p}} .
+\end{equation}
+These parameters give \eqref{killing} and $T\ge r$. Most importantly,
+\[
+        T^p\sum_x\lambda_x\le K\left(r^p\sum_x b_x+E\right).
+\]
+By Lemmas~\ref{energy}, \ref{long} and \ref{one}, for each such $h$
+there is a map whose energy
+\begin{equation}\label{functional}
+ \mathcal E(G)=\sum_x b_x\|G(x)-g(x)\|^q
+        +\sum_{x,y}c_{xy}\|G(x)-G(y)\|^q
+\end{equation}
+is bounded by $C_{p,q}N_q(Y)^q$ times
+\begin{align}
+ &K\left(r^p\sum_x b_x+E\right)+ E\notag\\
+ &\quad +m^{p-1}\sum_{\ell_{xy}>h}c_{xy}\ell_{xy}^p
+                       \left(\frac{h}{\ell_{xy}}\right)^{p-1}
+       + m^{p-1} L^{(2-p)/2}
+          \sum_{0<\ell_{xy}\le h}c_{xy}\ell_{xy}^p
+                       \left(\frac{\ell_{xy}}{h}\right)^{2-p}.
+                                                   \label{twoerrors}
+\end{align}
+Indeed $b_x\le\lambda_x$, so the energy on the left is independent
+of $h$ even though the excursion measure on the right changes.
+
+Take consecutive dyadic multiples of $r\sqrt L/m$ in
+\eqref{choice}. Their number is at least $c_pL$ because the ratio
+of the extremes is $m^{1-1/p}/\sqrt L$. For each fixed positive
+length $\ell$, the sums of $(h/\ell)^{p-1}$ over $h<\ell$ and of
+$(\ell/h)^{2-p}$ over $h\ge\ell$ are bounded by constants depending
+only on $p$. Thus the average of the last two terms is at most
+\[
+       C_p m^{p-1}(L^{-1}+L^{-p/2})E\le C_p K E .
+\]
+For bounded $m$ the same conclusion with an adjusted constant follows
+by using $h=T=r$ in Lemmas~\ref{long} and \ref{one}, with the same
+formula for $\lambda$. In this case $K$ is bounded below by a
+positive constant depending on $p$.
+
+It follows that for all these weights some map has
+\[
+      \mathcal E(G)\le C_{p,q}N_q(Y)^q K
+                      \left(r^p\sum_x b_x+E\right).
+\]
+To pass to one map for every constraint, consider the set of vectors
+of upper bounds for the individual $q$th powers in
+\eqref{functional}, with one coordinate per vertex and unordered
+pair. It is convex by convexity of the $q$th power of the norm. It is
+closed since bounds on the vertex coordinates bound all values of
+$G$, and closed balls in a reflexive space are weakly compact.
+The norm is weakly lower semicontinuous. A strict separating functional
+for the claimed bounds would have nonnegative coefficients by upward
+closure. This would contradict the weighted estimate, allowing
+zero vertex weights by adding a positive constant and sending it to
+zero. Taking $q$th roots proves the proposition. For the Hilbert case
+use the last assertion of Lemma~\ref{energy} throughout.
+\end{proof}
+
+\section{From approximate data to an extension}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{general}]
+First assume $X$ is finite and $A$ is nonempty. Write
+$\delta(x)=d(x,A)$ and choose $a_x\in A$ at distance $\delta(x)$
+from $x$. Put $g(x)=f(a_x)$. For integers $j$ set
+\[
+       V_j=\{x\in X:0<\delta(x)\le 2^{j+2}\}.
+\]
+On $V_j$ the map $g$ satisfies \eqref{coarse} with $r=2^{j+3}$.
+The same separating functions work on every $V_j$. Use
+Proposition~\ref{layer} to obtain $G_j$ there. We may increase $B$
+by an absolute factor so that $B\ge1$.
+
+Define $\eta_j(t)=(1-|\log_2 t-j|)_+$ for $t>0$. The sum of the
+$\eta_j(t)$ is one. Set $F=f$ on $A$, and on the complement set
+\[
+             F(x)=\sum_{j:\,\eta_j(\delta(x))>0}
+                                \eta_j(\delta(x))G_j(x).
+\]
+At most two terms occur, and $2^j$ is comparable to $\delta(x)$
+for each of them. Thus $\|F(x)-g(x)\|\le C B\delta(x)^\alpha$.
+
+Let $x,y$ be distinct, with $\delta(x)\le\delta(y)$, and put
+$d_0=d(x,y)$. If $d_0\ge\delta(x)/2$, both distances to $A$ are
+at most $3d_0$. The estimate just proved and
+$d(a_x,a_y)\le\delta(x)+d_0+\delta(y)$ give the desired bound.
+Otherwise both points belong to $V_j$ for each index active at either
+point. First change $G_j(x)$ to $G_j(y)$ at fixed coefficients,
+at cost at most $B d_0^\alpha$. In the remaining sum of coefficient
+differences subtract $g(y)$ from every $G_j(y)$. Each coefficient
+changes by at most $C d_0/\delta(x)$, and each remaining vector has
+norm at most $C B\delta(x)^\alpha$. The total change is at most
+$C B d_0^\alpha$.
+
+For general $X$ fix a point $a_0\in A$. At every $x$ restrict the
+prospective value to the closed ball about $f(a_0)$ with radius
+$C B d(x,a_0)^\alpha$. The product of these balls is compact in
+the product of their weak topologies. The prescribed values and
+pairwise bounds give closed conditions, and each finite family can be
+met by the finite result applied with $a_0$ included. The finite
+intersection property concludes the proof. Empty data allow a
+constant extension.
+\end{proof}
+
+\subsection*{The two restrictions on the exponent}
+The short-step estimate uses the second moment of a martingale
+followed by a sum of tails. At $p=2$ the series in
+Lemma~\ref{one} no longer converges. At $p=1$ the estimate for
+long steps no longer decays as the cutoff decreases, and the interval
+in \eqref{choice} ceases to contain a logarithmic number of scales.
+Both restrictions are needed for this proof of a strict gain.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+proof and wrote the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ball} K. Ball,
+\href{https://doi.org/10.1007/BF01896971}{Markov chains, Riesz transforms and Lipschitz maps},
+\emph{Geom. Funct. Anal.} \textbf{2} (1992), 137--172.
+\bibitem{Kalton} N.~J. Kalton,
+\href{https://kaltonmemorial.missouri.edu/assets/docs/collect2004.pdf}{Spaces of Lipschitz and H\"older functions and their applications},
+\emph{Collect. Math.} \textbf{55} (2004), 171--217.
+\bibitem{MN} M. Mendel and A. Naor,
+\href{https://doi.org/10.2478/agms-2013-0003}{Spectral calculus and Lipschitz extension for barycentric metric spaces},
+\emph{Anal. Geom. Metr. Spaces} \textbf{1} (2013), 163--199.
+Numbering follows \href{https://arxiv.org/abs/1301.3963v2}{arXiv:1301.3963v2}.
+\bibitem{Minty} G.~J. Minty,
+\href{https://doi.org/10.1090/S0002-9904-1970-12466-1}{On the extension of Lipschitz, Lipschitz-H\"older continuous, and monotone functions},
+\emph{Bull. Amer. Math. Soc.} \textbf{76} (1970), 334--339.
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm, and S. Sheffield,
+\href{https://doi.org/10.1215/S0012-7094-06-13415-4}{Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces},
+\emph{Duke Math. J.} \textbf{134} (2006), 165--197.
+\bibitem{NR} A. Naor and Y. Rabani,
+\href{https://doi.org/10.1007/s11856-017-1475-1}{On Lipschitz extension from finite subsets},
+\emph{Israel J. Math.} \textbf{219} (2017), 115--161.
+Numbering follows \href{https://arxiv.org/abs/1506.04398v1}{arXiv:1506.04398v1}.
+\end{thebibliography}
+\end{document}

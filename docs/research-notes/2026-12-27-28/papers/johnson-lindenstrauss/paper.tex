@@ -1,0 +1,563 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={The dimension bound for Lipschitz extension from Lp}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\barc}{\operatorname{bar}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\B}{\mathbb B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ars}{\asymp}
+\title[Lipschitz extension from $L_p$]{The sharp dimension bound for Lipschitz\\ extension from $L_p$ to Hilbert space}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+
+\begin{abstract}
+For $1<p<2$, every Lipschitz map from a subset of $L_p$ into
+$n$-dimensional Hilbert space extends with loss at most
+$C_p n^{1/p-1/2}$. This gives the estimate asked for by Johnson and
+Lindenstrauss in 1984. Its dimension dependence is optimal already
+for linear data on subspaces. More generally, for a $p$-smooth source
+and an $n$-dimensional target with $q'$-smooth dual, the loss for
+$\alpha$-H\"older extension is at most $C n^{\alpha/p-1/q}$
+when $p/q\le\alpha\le1$. We construct a scalar function on the
+product of the source and the target dual. An infimum over finite
+binary trees keeps the cost of large terminal values under control.
+Averaging the vertical gradient then turns a mixed difference estimate
+into the dimension factor.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For metric spaces $M,Y$ and $0<\alpha\le1$, let $e^\alpha(M,Y)$ be
+the infimum of the constants $K$ such that, for every $A\subseteq M$,
+each $f:A\to Y$ satisfying
+\[
+                   d_Y(f(a),f(b))\le d_M(a,b)^\alpha
+                   \qquad(a,b\in A)
+\]
+extends to $F:M\to Y$ with $d_Y(F(x),F(y))\le Kd_M(x,y)^\alpha$.
+We write $e=e^1$. All spaces in what follows are real.
+
+\begin{main}\label{JL}
+For $1<p<2$ and all $n\ge1$,
+\[
+       c\,n^{1/p-1/2}\le e(\ell_p,\ell_2^n)\le C_p\, n^{1/p-1/2}.
+\]
+The upper bound holds with an arbitrary $L_p(\mu)$ as the source.
+\end{main}
+
+The upper estimate is the conjecture of Johnson and Lindenstrauss
+\cite[Problem~1]{JL} as stated in \cite[(9)]{NR}. Dimension here is
+the dimension of the \emph{range}. No restriction is made on the number
+of prescribed values, on the diameter of the data, or on the dimension
+of their domain. In contrast, the Marcus--Pisier estimate \cite{MP}
+controls extension into Hilbert space from a set of at most $N$ points
+by $C_p(\log(2N))^{1/p-1/2}$. The latter follows from
+Theorem~\ref{JL} by dimension reduction on the image of those points.
+We recall the argument in Section~\ref{applications}.
+
+\subsection{The general estimate}
+For a Banach space $V$ and $1<t\le2$ we say that $V$ is $t$-smooth with
+constant $S$ if
+\begin{equation}\label{smooth}
+  \frac{\|u+v\|^t+\|u-v\|^t}{2}
+             \le\|u\|^t+S^t\|v\|^t\qquad(u,v\in V).
+\end{equation}
+This is the normalization of \cite[(6)]{NPSS}. To distinguish the roles of
+the two spaces, put $Z=Y^*$ and use $|\cdot|$ for the norm of $Z$.
+
+\begin{main}\label{big}
+Suppose $1<p\le2\le q<\infty$, $r=q/(q-1)$, and $p/q\le\alpha\le1$.
+Let $X$ be $p$-smooth with constant $S$. Let $Y$ be an $n$-dimensional
+normed space whose dual is $r$-smooth with constant $T$. Then
+\begin{equation}\label{mainbound}
+              e^\alpha(X,Y)\le C(p,q,S,T)\, n^{\alpha/p-1/q}.
+\end{equation}
+The constant is uniform in $\alpha$ throughout the indicated interval.
+\end{main}
+
+For $X=\ell_u$, $Y=\ell_v^n$, $1<u,v<\infty$, one may take
+$p=\min\{u,2\}$ and $q=\max\{v,2\}$. This proves the family of bounds
+in \cite[(13)]{NR}. The broader question there, formulated for metric
+Markov type and cotype, has different hypotheses. Our proof uses
+translations and symmetric increments in the source.
+
+\subsection{Where the exponent comes from}
+Extension by a scalar function on a product goes back in this setting
+to the formula of Azagra, Le Gruyer and Mudarra \cite{ALM}.
+Related insertion arguments appear in Azagra and Mudarra \cite{AM}.
+For the quadratic case, Li \cite[Section~2]{Li} gives a particularly
+direct envelope proof of the nonlinear Maurey extension bound.
+In that case one can differentiate the envelope in the vertical
+variable at zero. Below the quadratic smoothness threshold the same
+operation can give too little regularity in the horizontal variable.
+
+We instead build a function $H(x,z)$ on $X\times Z$ and average
+its vertical gradient over a ball in $Z$. The choice of radius is
+local. If $d(x,A)$ is comparable to $R$, take radius $R^{p-\alpha}$.
+After rescaling $R$ to one, the two ingredients are as follows.
+\begin{enumerate}
+\item The scalar function has second differences bounded by
+$C(\|h\|^p+|k|^r)$ for horizontal and vertical increments $h,k$
+in the region of interest. Taking differences along the two diagonals
+of a rectangle and then lengthening its shorter side gives
+\[
+ |H(x,z)-H(x,w)-H(y,z)+H(y,w)|
+ \le C\|x-y\|^\alpha |z-w|^\beta,
+ \qquad \beta=r(1-\alpha/p).
+\]
+\item Integrating a directional derivative over the dual ball costs
+only the difference between the two values at the ends of each
+parallel chord. The mean chord length in every unit direction is
+at least $c n^{-1/r}$. Concavity of $t^\beta$ now gives the loss
+$n^{(1-\beta)/r}=n^{\alpha/p-1/q}$.
+\end{enumerate}
+The mixed estimate needs control only near the ball of integration.
+This distinction matters for unbounded data. A global vertical cost
+of degree $r$ need not dominate the pairing with distant values of
+$f$. The tree construction below uses the larger degree
+$s=p/(p-\alpha)$ at its leaves, and controls the $s$-moment of the
+terminal vertical variable before taking a second difference.
+
+In the proof of Theorem~\ref{big}, constants denoted by $C$ may
+depend on $p,q,S,T$ alone. We may increase $S,T$ to be at least one.
+The exponent $s$ varies in the compact interval $[r,p/(p-1)]$.
+
+\section{A scalar envelope with a terminal cost}\label{env}
+
+Take a nonempty $A\subset X$ and a map $f:A\to Y$ of
+$\alpha$-H\"older seminorm at most one. Passing to the closure
+by continuity, assume $A$ is closed. We identify $Y$ with $Z^*$,
+writing $z(f(a))$ for the pairing.
+
+A tree rooted at $x$ starts with $X_0=x$ and makes finitely many
+steps
+\[
+             X_j=X_{j-1}+\varepsilon_j h_j,\qquad 1\le j\le N ,
+\]
+where the $\varepsilon_j$ are independent uniform signs and $h_j$
+depends only on earlier signs. At each leaf choose a point $a\in A$
+and a vector $W\in Z$. The leaf choices may depend on the entire
+path. For a given $z\in Z$ impose just the constraint $\EE W=z$.
+Define
+\[
+ \mathcal C=\EE\left[\sum_{j=1}^N\|h_j\|^p+\|X_N-a\|^p+|W|^s\right],
+ \qquad D=10S^p ,
+\]
+and set
+\begin{equation}\label{H}
+ H(x,z)=\inf\{\EE[W(f(a))]+D\mathcal C\}
+\end{equation}
+over all these trees, including depth zero. One may append zero
+increments and repeat leaf labels to equalize the depths of two trees.
+
+\begin{lemma}\label{coercive}
+For every $b\in A$ one has
+\begin{equation}\label{barrier}
+ |H(x,z)-z(f(b))|\le D\big(\|x-b\|^p+|z|^s\big).
+\end{equation}
+If a tree has objective at most $H(x,z)+\eta$, then
+\begin{equation}\label{mom}
+       \mathcal C\le C(\|x-b\|^p+|z|^s+\eta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The tree of depth zero with $a=b$, $W=z$ gives the upper bound.
+Conditioning successively and using \eqref{smooth} for $X$ gives
+\[
+     \EE\|X_N-x\|^p\le S^p\sum_{j=1}^N\EE\|h_j\|^p.
+\]
+Since $s$ is conjugate to $p/\alpha$, Young's inequality yields
+\begin{align*}
+ |\EE[W(f(a))]-z(f(b))|
+ &\le\EE\big[|W|\,\|a-b\|^\alpha\big]\\
+ &\le\EE |W|^s+\EE\|a-b\|^p\\
+ &\le 3S^p\mathcal C+3\|x-b\|^p .
+\end{align*}
+For the last line, split $a-b$ at $X_N$ and at $x$, and use
+$3^{p-1}\le3$. Subtracting this estimate from the positive cost gives
+the lower bound in \eqref{barrier}, with at least $(D/2)\mathcal C$
+to spare. Comparing to the depth-zero upper bound gives \eqref{mom}.
+\end{proof}
+
+We record a consequence of \eqref{smooth} on $Z$. For $u,v\in Z$,
+\begin{equation}\label{raising}
+ |u+v|^s+|u-v|^s-2|u|^s
+       \le C(|u|+|v|)^{s-r}|v|^r .
+\end{equation}
+For $s=r$ the power on the right is interpreted as one. If $|v|\ge
+|u|/2$, the triangle inequality suffices. Otherwise normalize $|u|=1$
+and apply Taylor's theorem to $t^{s/r}$ at $t=1$ with
+$t=|u\pm v|^r$. The linear terms sum to at most $C|v|^r$ by
+\eqref{smooth}. The remainders are at most $C|v|^2$ since both
+arguments belong to $[2^{-r},(3/2)^r]$ and differ from one by
+$O(|v|)$. Rescaling gives \eqref{raising}.
+
+\begin{lemma}\label{second}
+Let $d_A(x)=\inf_{a\in A}\|x-a\|$. For all $x,h\in X$, $z,k\in Z$,
+write
+\[
+ \Delta^2_{h,k}H(x,z)=H(x+h,z+k)+H(x-h,z-k)-2H(x,z).
+\]
+Then
+\begin{equation}\label{seconds}
+ -2D\|h\|^p\le\Delta^2_{h,k}H(x,z)
+ \le C\left(\|h\|^p+(d_A(x)^{p-\alpha}+|z|+|k|)^{s-r}|k|^r\right).
+\end{equation}
+In particular $H(x,\cdot)$ is convex and locally Lipschitz.
+\end{lemma}
+
+\begin{proof}
+For the lower bound, start with a step $\pm h$ and attach near-optimal
+trees for $(x+h,z+k)$ and $(x-h,z-k)$. The mean of the new vertical
+labels is $z$. The extra cost is exactly $D\|h\|^p$. Let the errors
+tend to zero.
+
+For the upper bound take a single $\eta$-optimal tree at $(x,z)$.
+Translate all its horizontal locations by $h$, keep the same $a$ at
+each leaf, and replace $W$ by $W+k$. Do the same with $-h,-k$.
+In the sum of the two comparisons, the increments have unchanged
+cost and the linear terms in $k$ cancel. Applying \eqref{smooth} at
+$X_N-a$ and \eqref{raising} at $W$ gives
+\[
+ \Delta^2_{h,k}H(x,z)
+ \le 2\eta+C\|h\|^p+C|k|^r\EE (|W|+|k|)^{s-r}.
+\]
+By the power mean inequality the last expectation is bounded by
+$C((\EE|W|^s)^{1/s}+|k|)^{s-r}$. Apply \eqref{mom}, let $\eta$
+decrease to zero, and take the infimum over $b\in A$. Since
+$p/s=p-\alpha$, this proves \eqref{seconds}. With $h=0$ the lower
+bound is midpoint convexity in $z$. Local boundedness from
+\eqref{barrier} implies convexity and local Lipschitz continuity.
+\end{proof}
+
+\section{The mixed difference}\label{mixedsec}
+
+The next estimate is the step that uses both smoothness exponents.
+Let
+\[
+                 \beta=r(1-\alpha/p).
+\]
+Our assumptions give $0<\beta\le1$, and $\alpha/p+\beta/r=1$.
+
+\begin{lemma}\label{mixed}
+If $d_A(x)\le 8R$, $\|x-y\|\le R$ and $|z|,|w|\le R^{p-\alpha}$,
+then
+\begin{equation}\label{mix}
+ \big|H(x,z)-H(x,w)-H(y,z)+H(y,w)\big|
+ \le C R^p
+        \left(\frac{\|x-y\|}{R}\right)^\alpha
+        \left(\frac{|z-w|}{R^{p-\alpha}}\right)^\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Rescale by replacing $H(u,v)$ by $R^{-p}H(Ru,R^{p-\alpha}v)$
+and $A$ by $R^{-1}A$. Inequality \eqref{seconds} retains its form
+since $(p-\alpha)s=p$. Work with $R=1$. Put $a=\|x-y\|$ and
+$b=|z-w|$, and assume $a,b>0$. Denote the alternating sum in
+\eqref{mix} by $M$. It is the difference between the two symmetric
+second differences about
+$((x+y)/2,(z+w)/2)$ with increments
+$((x-y)/2,\pm(z-w)/2)$. Hence
+\begin{equation}\label{crude}
+                        |M|\le C(a^p+b^r).
+\end{equation}
+This estimate also holds for the enlarged rectangles below, all
+of whose horizontal vertices have distance at most $20$ from $A$
+and vertical vertices have norm at most $20$.
+
+First suppose $a^p\le b^r$. Keep $x,z,w$ fixed, replace $y$
+by $x+2^j(y-x)$, and call the new sum $M_j$. Stop at the first
+$J\ge0$ such that $2^J a\ge b^{r/p}$. Recovering $M_j$ from the
+longer rectangle costs two horizontal second differences, one at
+each vertical endpoint. In particular
+\[
+               |M_{j+1}-2M_j|\le C(2^j a)^p .
+\]
+By \eqref{crude}, $|M_J|\le C b^r$. Telescoping downwards gives
+\[
+ |M|\le C2^{-J} b^r+C a^p\sum_{j=0}^{J-1}2^{j(p-1)}
+       \le C a b^{r(1-1/p)} .
+\]
+Here $p>1$ makes the sum geometric. Since $a\le b^{r/p}$, the
+last quantity is at most $C a^\alpha b^\beta$.
+
+If $b^r\le a^p$, lengthen the vertical side instead, replacing
+$w$ by $z+2^j(w-z)$ up to the first $J$ with $2^J b\ge a^{p/r}$.
+Now $|M_{j+1}-2M_j|\le C(2^j b)^r$ by \eqref{seconds}.
+The same telescoping with $r>1$ bounds $|M|$ by
+$C b a^{p(1-1/r)}\le C a^\alpha b^\beta$, since $b\le a^{p/r}$
+and $\beta\le1$. For the asserted bounds on the locations, the
+final side lengths are at most $2b^{r/p}\le8$ in the first case
+and $2a^{p/r}\le2$ in the second. This proves \eqref{mix}.
+\end{proof}
+
+\section{Averaging in the dual ball}
+
+Let $B=\{z\in Z:|z|\le1\}$. Fix $v\in Z$ with $|v|=1$.
+Choose any complementary hyperplane $V$ and use coordinates $u+tv$
+for $u\in V$. Normalize Lebesgue measure $\dd u$ on $V$ so that
+$\dd z=\dd u\,\dd t$. Write $P$ for the projection of $B$ onto $V$
+along $v$. For $u\in P$ the corresponding chord of $B$ has length
+$\lambda(u)$ in this $t$ coordinate.
+
+\begin{lemma}\label{chords}
+Uniformly in unit vectors $v$ one has
+\begin{equation}\label{ratio}
+                  \frac{\vol(P)}{\vol(B)}\le C n^{1/r}.
+\end{equation}
+For a function $g$ locally Lipschitz on a neighborhood of $B$,
+suppose $|g(z)-g(w)|\le L|z-w|^\theta$ on $B$, $0<\theta\le1$.
+Then
+\begin{equation}\label{avg}
+ \left\|\frac{1}{\vol(B)}\int_B Dg(z)\,\dd z\right\|_Y
+                  \le C L n^{(1-\theta)/r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\rho=1-1/(2n)$. For $u\in\rho P$ let $w=u+t_0v$ minimize the
+norm on that line. Then $|w|\le\rho$. Since $|w-tv|\ge |w|$,
+\eqref{smooth} gives
+\[
+           |w+tv|^r\le |w|^r+2T^r|t|^r
+                    \le 1-1/(2n)+2T^r|t|^r .
+\]
+Consequently the chord length is at least $2(4n)^{-1/r}/T$ throughout
+$\rho P$. Its projection has measure $\rho^{n-1}\vol(P)\ge\vol(P)/2$.
+Integrating the lengths proves \eqref{ratio}. This includes $n=1$
+with zero-dimensional measure of a point equal to one.
+
+By Rademacher's theorem $Dg$ exists almost everywhere. Evaluate the
+integral in \eqref{avg} on $v$ and integrate first along the chords.
+On almost every chord the inner integral is the difference of the
+two endpoint values of $g$, by absolute continuity. Therefore the
+absolute value after normalization is at most
+\[
+ \frac{L}{\vol(B)}\int_P\lambda(u)^\theta\,\dd u
+ \le L\left(\frac{\vol(P)}{\vol(B)}\right)^{1-\theta},
+\]
+where we used concavity and $\int_P\lambda=\vol(B)$. Take the
+supremum over $v$ and apply \eqref{ratio}.
+\end{proof}
+
+\begin{proposition}\label{scale}
+For each $R>0$ there is a map $F_R:X\to Y$ satisfying
+\begin{align}
+ \|F_R(x)-f(a)\|_Y&\le C R^\alpha
+           &&(\|x-a\|\le 8R,\ a\in A), \label{prox}\\
+ \|F_R(x)-F_R(y)\|_Y&\le C n^{\alpha/p-1/q}\|x-y\|^\alpha
+           &&(d_A(x)\le 8R,\ \|x-y\|\le R). \label{mod}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For $x\in X$ put $g_x(z)=R^{-p}H(x,R^{p-\alpha}z)$, and define
+\[
+                   F_R(x)=\frac{R^\alpha}{\vol(B)}
+                                 \int_B Dg_x(z)\,\dd z .
+\]
+This integral is in the finite-dimensional space $Z^*=Y$. For
+$\|x-a\|\le8R$, the convex function $g_x(z)-R^{-\alpha}z(f(a))$
+is bounded in absolute value by a constant on $2B$, by \eqref{barrier}.
+Its Lipschitz constant on $B$ is at most twice this constant, by
+comparing difference quotients on each line with those extending
+one unit farther. The resulting uniform bound on its derivative
+gives \eqref{prox}.
+
+Under the hypotheses of \eqref{mod}, Lemma~\ref{mixed} gives $g_x-g_y$
+a $\beta$-H\"older seminorm on $B$ at most $C(\|x-y\|/R)^\alpha$.
+Apply \eqref{avg} to this difference and multiply by $R^\alpha$.
+Since $(1-\beta)/r=\alpha/p-1/q$, we obtain \eqref{mod}.
+\end{proof}
+
+\section{Assembling the extension}
+
+\begin{proof}[Proof of Theorem~\ref{big}]
+For $x\notin A$ define
+\[
+ \tau_j(x)=(1-|\log_2 d_A(x)-j|)_+,\qquad
+ F(x)=\sum_{j\in\mathbb Z}\tau_j(x) F_{2^j}(x).
+\]
+Only two adjacent weights can be positive and the weights sum to one.
+On $A$ let $F=f$. When $\tau_j(x)>0$, the scale $R=2^j$ lies
+between $d_A(x)/2$ and $2d_A(x)$. In particular if $a_x\in A$
+satisfies $\|x-a_x\|\le 2d_A(x)$ then \eqref{prox} gives
+\begin{equation}\label{neara}
+                         \|F(x)-f(a_x)\|_Y\le C d_A(x)^\alpha.
+\end{equation}
+For $x\in A$ use $a_x=x$.
+
+Consider distinct $x,y$ and write $h=\|x-y\|$ and $d=d_A(x)$.
+If $h\ge d/4$, then $d_A(y)\le d+h\le5h$. Inequality \eqref{neara}
+at both points and the original bound between $a_x,a_y$ give
+$\|F(x)-F(y)\|_Y\le C h^\alpha$.
+
+Otherwise $3d/4<d_A(y)<5d/4$. Each scale active at either point
+lies in $[3d/8,5d/2]$. In particular $h\le R$ and
+$\|y-a_x\|\le h+2d\le 8R$ at all these scales. Write
+\begin{align*}
+ F(x)-F(y)
+ &= \sum_j\tau_j(x)\big(F_{2^j}(x)-F_{2^j}(y)\big)\\
+ &\quad+\sum_j(\tau_j(x)-\tau_j(y))\big(F_{2^j}(y)-f(a_x)\big).
+\end{align*}
+The first sum is bounded by \eqref{mod}. In the second, at most
+four terms occur, $|\tau_j(x)-\tau_j(y)|\le C h/d$, and the
+remaining factor has norm at most $C d^\alpha$ by \eqref{prox}.
+Thus the second sum has norm at most $C h d^{\alpha-1}\le C h^\alpha$.
+This proves \eqref{mainbound}. The case $A=\varnothing$ follows by
+taking a constant map.
+\end{proof}
+
+\section{Consequences for classical spaces}\label{applications}
+
+\begin{corollary}\label{pqs}
+For every $1<u,v<\infty$, put $p=\min\{u,2\}$ and $q=\max\{v,2\}$.
+If $p/q\le\alpha\le1$, then
+\[
+                e^\alpha(L_u(\mu),\ell_v^n)
+                   \le C_{u,v} n^{\alpha/p-1/q}.
+\]
+\end{corollary}
+
+\begin{proof}
+For $1<u\le2$ the scalar estimate
+\[
+ \frac{|a+b|^u+|a-b|^u}{2}
+       \le (|a|^2+|b|^2)^{u/2}\le |a|^u+|b|^u
+\]
+integrates to \eqref{smooth}. For $u>2$ the space $L_u$ is $2$-smooth
+with constant $\sqrt{u-1}$ \cite[Section~2]{NPSS}. To see the bound
+directly on simple functions, differentiate
+$t\mapsto\|f+tg\|_u^2$. Where $w=f+tg\ne0$, its second derivative is
+bounded above by
+\[
+       2(u-1)\|w\|_u^{2-u}\int|w|^{u-2}|g|^2\,\dd\mu
+          \le 2(u-1)\|g\|_u^2 .
+\]
+The discarded term is nonpositive. Continuity of the first derivative
+at a possible zero of $w$ gives the midpoint bound, and approximation
+gives the assertion for all $f,g$. Applying these two facts to the
+dual $\ell_{v/(v-1)}^n$ gives smoothness exponent $q/(q-1)$.
+Theorem~\ref{big} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{JL}]
+Corollary~\ref{pqs} gives the upper bound. We include the standard
+linear obstruction to record the optimality of the power. Use the
+proportional-dimensional Euclidean section theorem of Ka\v{s}in
+\cite{Kashin}. There exist $m$ with $n\le m\le Cn$ and a linear map
+$U:\ell_2^n\to\R^m$ such that
+\begin{equation}\label{kash}
+          \frac1m\sum_{i=1}^m |(Uz)_i|\ge c\|z\|_2,
+       \qquad \frac1m\sum_{i=1}^m |(Uz)_i|^2=\|z\|_2^2 .
+\end{equation}
+Here $U$ is $\sqrt m$ times a Euclidean isometry onto the section.
+Endow $\R^m$ with the norm
+$|w|_{p,m}=(m^{-1}\sum_i|w_i|^p)^{1/p}$, an isometric copy of a
+coordinate subspace of $\ell_p$. The data $Uz\mapsto z$ have
+Lipschitz constant at most $1/c$ by \eqref{kash}.
+
+Suppose these data extend with Lipschitz constant $L$ to $\R^m$.
+Convolution against a fixed smooth compactly supported probability
+density gives a smooth $G$ with the same Lipschitz bound and
+$\sup_z\|G(Uz)-z\|_2<\infty$. If $u_i$ denotes the $i$th row of
+$U$, then for every $w\in\R^m$,
+\begin{align*}
+ \operatorname{tr}(DG(w)U)
+    &=\sum_{i=1}^m\langle u_i,DG(w)e_i\rangle\\
+    &\le L m^{-1/p}\sum_i\|u_i\|_2
+     \le L m^{1-1/p}\sqrt n .
+\end{align*}
+The last step uses $\sum_i\|u_i\|_2^2=mn$.
+Averaging the trace at $w=Uz$ over Euclidean balls in $\R^n$
+with radius tending to infinity gives $n$. Indeed, the integral
+of the divergence of $G(Uz)-z$ is bounded in absolute value by its
+uniform bound times the surface area, and the area-to-volume ratio
+tends to zero. Consequently $L\ge\sqrt n\,m^{1/p-1}$, proving the
+lower bound up to a numerical factor.
+\end{proof}
+
+\begin{corollary}\label{finite}
+If $A\subset L_p(\mu)$ has $N\ge2$ points, $1<p\le2$, and
+$p/2\le\alpha\le1$, every $\alpha$-H\"older map $f:A\to H$ into a
+Hilbert space extends with loss at most $C_p(\log(2N))^{\alpha/p-1/2}$.
+\end{corollary}
+
+\begin{proof}
+By the Johnson--Lindenstrauss lemma \cite{JL} take a contraction
+$f(A)\to\ell_2^m$ with $3$-Lipschitz inverse on its image and
+$m\le C\log(2N)$. Apply Corollary~\ref{pqs} to the compressed data.
+By Kirszbraun's theorem the inverse extends to all of $\ell_2^m$ with
+the same Lipschitz constant. Composition proves the claim, as in
+\cite[(3)]{NR}.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+arguments and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{ALM} D. Azagra, E. Le Gruyer, and C. Mudarra,
+\href{https://doi.org/10.4153/S0008439520000314}{Kirszbraun's theorem via an explicit formula},
+\emph{Canad. Math. Bull.} \textbf{64} (2021), 142--153.
+
+\bibitem{AM} D. Azagra and C. Mudarra,
+\href{https://doi.org/10.1016/j.aim.2021.107928}{$C^{1,\omega}$ extension formulas for $1$-jets on Hilbert spaces},
+\emph{Adv. Math.} \textbf{389} (2021), 107928.
+
+\bibitem{JL} W.~B. Johnson and J. Lindenstrauss,
+\href{https://doi.org/10.1090/conm/026/737400}{Extensions of Lipschitz mappings into a Hilbert space},
+\emph{Contemp. Math.} \textbf{26} (1984), 189--206.
+
+\bibitem{Kashin} B.~S. Ka\v{s}in,
+\href{https://doi.org/10.1070/IM1977v011n02ABEH001719}{Diameters of some finite-dimensional sets and classes of smooth functions},
+\emph{Math. USSR-Izv.} \textbf{11} (1977), 317--333.
+
+\bibitem{Li} S. Li, \href{https://hexagonmath.org/pdf/2612.04589v2}{The sharp universal constant in nonlinear Maurey extension},
+Hexagon 2612.04589v2 (2026).
+
+\bibitem{MP} M.~B. Marcus and G. Pisier,
+\href{https://doi.org/10.1007/BF02392199}{Characterizations of almost surely continuous $p$-stable random Fourier series and strongly stationary processes},
+\emph{Acta Math.} \textbf{152} (1984), 245--301.
+
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm, and S. Sheffield,
+\href{https://doi.org/10.1215/S0012-7094-06-13415-4}{Markov chains in smooth Banach spaces and Gromov-hyperbolic metric spaces},
+\emph{Duke Math. J.} \textbf{134} (2006), 165--197.
+Numbering follows \href{https://arxiv.org/abs/math/0410422v1}{arXiv:math/0410422v1}.
+
+\bibitem{NR} A. Naor and Y. Rabani,
+\href{https://doi.org/10.1007/s11856-017-1475-1}{On Lipschitz extension from finite subsets},
+\emph{Israel J. Math.} \textbf{219} (2017), 115--161.
+Numbering follows \href{https://arxiv.org/abs/1506.04398v1}{arXiv:1506.04398v1}.
+\end{thebibliography}
+\end{document}

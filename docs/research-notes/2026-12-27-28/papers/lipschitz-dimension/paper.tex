@@ -1,0 +1,572 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[10pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\definecolor{sea}{HTML}{097C75}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Nagata dimension one and infinite Lipschitz dimension}}
+\usepackage{enumitem}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{peach}{HTML}{B95525}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\dN}{\dim_{\mathrm N}}
+\newcommand{\dL}{\dim_{\mathrm L}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\OO}{\mathsf O}
+\newcommand{\EE}{\mathsf E}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\TTB}{\TT\BB}
+\newcommand{\WE}{\WW\EE}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sg}[1]{\textcolor{ink}{\textsf{\bfseries #1}}}
+\title[Nagata dimension one and infinite Lipschitz dimension]{Nagata dimension one and infinite Lipschitz dimension}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\linespread{1.121}
+\begin{document}
+\begin{abstract}
+For every $Q>1$ we construct a compact geodesic Ahlfors $Q$-regular
+space of Nagata dimension one and infinite Lipschitz dimension,
+answering a question of Guy C.~David. The space embeds bi-Lipschitzly
+in $L_1$ with distortion at most $73$. In contrast, every Lipschitz
+map to a Banach space with the Radon--Nikod\'ym property sends some
+isometric intervals to sets of arbitrarily small relative diameter.
+The construction puts an interval of midpoints in every cell. A small
+slice of the closed convex hull of the vertical slopes forces all the
+midpoints in a suitable cell to have nearly the same image.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A map can send many points to the same place and still preserve the
+diameter of every connected set up to a fixed factor. Lipschitz dimension
+asks how few Euclidean coordinates suffice for a quantitative version of
+this property. Nagata dimension asks for covers with controlled overlap,
+chosen separately at each scale. The two dimensions agree in dimension
+zero. We show that at the next integer the gap can already be infinite.
+
+\begin{theorem}\label{thm}
+For every $Q>1$ there is a compact geodesic Ahlfors $Q$-regular
+metric space $X$ such that
+\[
+             \dN X=1,\qquad \dL X=\infty.
+\]
+In fact, for every Lipschitz map $f:X\to Y$ into a Banach space
+with the Radon--Nikod\'ym property,
+\begin{equation}\label{eq:collapse}
+ \inf_I\frac{\diam f(I)}{\diam I}=0,
+\end{equation}
+where $I$ ranges over isometric copies of nondegenerate compact real
+intervals in $X$. There is a map $F:X\to L_1$ satisfying
+\begin{equation}\label{eq:l1}
+             d(x,y)/73\le \|F(x)-F(y)\|_1\le d(x,y)
+             \qquad(x,y\in X).
+\end{equation}
+\end{theorem}
+
+Here $\dN X\le n$ means that for each $s>0$ there is a cover by sets
+of diameter at most $Cs$ such that every set of diameter at most $s$
+meets at most $n+1$ members. An $s$-chain is a finite sequence with
+successive distances at most $s$. A Lipschitz map is \emph{Lipschitz
+light} if, for some $C$, the points of every $s$-chain whose image
+has diameter at most $s$ have diameter at most $Cs$. In the terminology
+of Cheeger and Kleiner~\cite{CK}, $\dL X$ is the least $n$ for which
+there is such a map to $\R^n$, with value $\infty$ if there is none.
+Every interval is $s$-chain connected for every $s>0$.
+Thus~\eqref{eq:collapse} rules out all these maps.
+
+David proved $\dN X\le\dL X$ and asked whether a compact space can
+have $\dN X=1<\dL X$~\cite[Question~6.4 in the preprint]{Da}.
+His examples of nonabelian Carnot groups with infinite Lipschitz
+dimension have higher Nagata dimension. By his subsequent snowflake
+theorem~\cite[Theorem~1.5]{Snow}, the space in Theorem~\ref{thm}
+has Lipschitz dimension one for the metric $d^\alpha$ for every
+$0<\alpha<1$. Cheeger and Kleiner proved that a Lipschitz light
+map to the line suffices for a bi-Lipschitz embedding into $L_1$
+\cite[Theorem~1.7 in the preprint]{CK}. Our example separates the
+embedding conclusion from that hypothesis even for geodesic spaces
+with Nagata dimension one.
+
+\subsection*{The idea}
+In an iterated diamond, opposite vertices have two midpoints. An
+almost maximally stretched diamond forces these midpoints to approach
+one another in a Hilbert target. This alone is consistent with a
+Lipschitz light map, which may identify isolated points in a fibre.
+Our replacement has a whole \emph{interval} of midpoints. Two smaller
+copies laid side by side generate the interval, and short vertical
+connections keep every one of its points on a geodesic between the poles.
+The proof in Section~\ref{sec:slice} applies the same argument to a
+nearly extremal linear functional on a set of slopes. It is related to
+the obstruction from thick families of geodesics~\cite{Gart,Ost}.
+Here the connected set of midpoints is essential to the conclusion.
+
+For the $L_1$ embedding we construct a random cut. At each step a cut
+can pass across both smaller copies, or leave one of them entirely
+on one side. The second option keeps distances across the common
+midpoint from collapsing. We give the conditional probabilities in
+Section~\ref{sec:cuts}.
+
+\section{A cell with two pairs of terminals}\label{sec:cell}
+
+Start with four points $\TT,\BB,\WW,\EE$. The pole distance
+$d(\TT,\BB)$ is $1$ and the other five distances are $1/2$.
+A copy of this metric multiplied by $r$ is called a cell of size $r$.
+Initially it is convenient to realize these distances by a weighted
+complete graph, using just its vertex set. We specify a subdivision of a
+unit cell. All instructions scale by similarity.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,line join=round,line cap=round]
+\tikzset{arm/.style={ink,line width=1.25pt},rail/.style={sea,line width=1.55pt},body/.style={draw=ink!72,line width=.75pt,fill=ink!5}}
+\begin{scope}[xshift=-4.0cm,scale=.95]
+\draw[body] (0,2.5)--(1.35,0)--(0,-2.5)--(-1.35,0)--cycle;
+\draw[ink!58,dashed] (0,2.5)--(0,-2.5);
+\draw[rail] (-1.35,0)--(1.35,0);
+\foreach \x/\y/\lab/\dir in {0/2.5/\TT/above,0/-2.5/\BB/below,-1.35/0/\WW/left,1.35/0/\EE/right}{
+\fill[ink] (\x,\y) circle (1.65pt) node[\dir] {$\lab$};}
+\node[left=1pt,ink] at (0,1.32){$1$};
+\node[below,sea] at (.59,0){$1/2$};
+\end{scope}
+\draw[gray,-{Stealth[length=3mm]},semithick] (-1.65,0)--(-.44,0);
+\begin{scope}[xshift=2.75cm,scale=.95]
+\draw[body] (-2.7,0)--(-1.35,1.25)--(0,0)--(-1.35,-1.25)--cycle;
+\draw[body] (2.7,0)--(1.35,1.25)--(0,0)--(1.35,-1.25)--cycle;
+\draw[arm] (0,2.5)--(0,1.88)--(-1.35,1.25) (0,1.88)--(1.35,1.25)
+(0,-2.5)--(0,-1.88)--(-1.35,-1.25) (0,-1.88)--(1.35,-1.25);
+\draw[rail] (-2.7,0)--(2.7,0);
+\foreach \x/\y/\lab/\dir in {0/2.5/\TT/above,0/-2.5/\BB/below,-2.7/0/\WW/left,2.7/0/\EE/right,0/1.88/a/left,0/-1.88/b/left,-1.35/1.25/T_1/left,1.35/1.25/T_2/right,-1.35/-1.25/B_1/left,1.35/-1.25/B_2/right}{
+\fill[ink] (\x,\y) circle (1.65pt) node[\dir] {$\lab$};}
+\fill[peach] (0,0) circle(2.2pt) node[below=2pt,peach] {$\OO$};
+\node[right,ink] at (0,2.22){\scriptsize $1/8$};
+\node[above right,ink] at (.65,1.58){\scriptsize $1/8$};
+\node[above,sea] at (-1.35,0){\footnotesize $1/4$};
+\node[above,sea] at (1.35,0){\footnotesize $1/4$};
+\end{scope}
+\end{tikzpicture}
+\caption{The four terminals and the first subdivision. Each shaded
+diamond represents the full four-point metric at its own scale.
+The six dark links have length $1/8$ each. Repeated subdivision
+of the horizontal pair produces the interval of midpoints.}
+\label{fig}
+\end{figure}
+
+\subsection{The rule}
+Place two half-size cells $D_1,D_2$ side by side. Their pole pairs are
+$(T_i,B_i)$ and their horizontal pairs are $(\WW,\OO)$ and
+$(\OO,\EE)$, respectively. Add junctions $a,b$ and the six links
+\begin{equation}\label{links}
+    \TT a,\quad a T_1,\quad a T_2,\quad B_1 b,\quad B_2 b,\quad b\BB,
+\end{equation}
+each of length $1/8$. See Figure~\ref{fig}. In the simplest version
+each link is a cell of size $1/8$ attached by its poles. Its two
+horizontal terminals are private to it. This gives eight children.
+
+For the choice of $Q$ we allow a link to be made of several cells.
+Take a finite list of positive lengths $\ell_j$ summing to $1/8$
+and positive integer multiplicities $m_j$, with $m_1=m_{\rm last}=1$.
+Replace the link by a chain of consecutive segments of lengths $\ell_j$.
+In the $j$th segment put $m_j$ copies of a cell of size $\ell_j$
+in parallel, sharing their two poles and no other points. We use the
+same prescription on all six links. Orient the poles of the children
+from top to bottom. In every case an old terminal belongs to just one
+child. No identifications other than those specified are made.
+
+\begin{lemma}\label{lem:sub}
+The subdivision preserves the distances of the old terminals and
+of each child's terminals. Every new vertex is on a shortest path
+from $\TT$ to $\BB$.
+\end{lemma}
+\begin{proof}
+Assign height $0$ to $\TT$ and $1$ to $\BB$. The heights of
+$a,T_i,B_i,b$ are $1/8,1/4,3/4,7/8$, respectively.
+The three horizontal vertices have height $1/2$.
+Use linear height along the links and midpoint height for the
+horizontal terminals of each link cell. Height is $1$-Lipschitz on
+each child, hence on the graph. Following the increasing paths gives
+all required distances between terminals of unequal height and puts
+every vertex on a shortest pole-to-pole path.
+
+For a second $1$-Lipschitz coordinate put $\WW,\OO,\EE$ at
+$-1/4,0,1/4$, put $T_i,B_i$ at $-1/8$ on the left and $1/8$ on
+the right, and put $\TT,a,b,\BB$ at $0$. Interpolate along the
+links as before. This certifies the horizontal distances
+$1/4,1/4,1/2$ on $\{\WW,\OO,\EE\}$. In a link cell any excursion
+outside must leave and return through its poles. It cannot shorten
+a path since height already certifies their distance.
+\end{proof}
+
+Let $V_n$ be the vertex set after $n$ simultaneous subdivisions.
+Replacing each child in a path by travel between its old terminals
+shows inductively that $V_n$ sits isometrically in $V_{n+1}$. At every
+generation, all travel from the interior of a cell to its exterior
+goes through its four terminals. Since an exterior detour between
+terminals costs at least their distance inside, each cell with all
+its descendants is isometric to the corresponding scaled construction
+in isolation. Let $X$ be the completion of $\bigcup_n V_n$ and use
+the term cell also for the closure of such a copy in $X$.
+
+\begin{lemma}\label{lem:compact}
+The space $X$ is compact and geodesic. Each cell of size $r$ has
+diameter $r$. Every point in it lies on a geodesic between its poles,
+and it contains an isometric interval of length $r/2$ joining its
+horizontal terminals. This interval is exactly the set at height
+$r/2$ above its top pole within the cell.
+\end{lemma}
+\begin{proof}
+At every finite stage each vertex lies on a shortest pole-to-pole
+path. Two vertices in a unit cell of heights $h,h'$ are therefore
+at distance at most $\min(h+h',2-h-h')\le1$. The mesh tends to zero
+since the largest child has half the parent's size. This gives
+compactness. Given two old vertices, a shortest path can be refined
+without increasing its length into paths of arbitrarily small mesh.
+Thus approximate midpoints exist on the dense union, and compactness
+gives exact midpoints in $X$. Repeated bisection gives geodesics.
+The sum of the distances to the two poles equals the size of the
+cell by continuity, giving the assertion through each point.
+In particular the height $h$ in the unit cell is distance from $\TT$.
+
+The horizontal pair subdivides into two pairs of half the distance.
+Their successive subdivision yields an isometric dyadic grid, since
+any shortcut would shorten the distance between its endpoints.
+The grid completes to an interval $I$. A point at height $1/2$
+must lie in a half-size cell at its own middle height. Repeating
+this observation puts it in cells of diameter tending to zero with
+horizontal terminals in $I$. The converse holds by continuity.
+\end{proof}
+
+\section{Dimension and regularity}\label{sec:nag}
+
+Write $\eta>0$ for the smallest child size in the unit cell.
+At a scale $0<r<1$, subdivide until a cell first has size at most
+$r$ and stop that branch. This gives a finite cover $\cC_r$ by cells
+of sizes in $(\eta r,r]$. Let $P_r$ be the collection of their terminals.
+The following facts will be used twice.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=3pt]
+\item Distinct points of $P_r$ are more than $\eta r/2$ apart.
+\item A bounded number of cells of $\cC_r$ meet at any terminal,
+with a bound depending only on the subdivision rule.
+\item For points in distinct cells, their distance is at least the
+sum of their distances to $P_r$.
+\end{enumerate}
+Indeed, on the stopping graph every edge between distinct terminals
+has length greater than $\eta r/2$. The graph embeds isometrically
+by Lemma~\ref{lem:sub}. A new vertex is incident to boundedly many
+children when it first occurs. In each such child it survives in
+exactly one subcell, by the single end segments of the links. Finally
+a path between distinct cells must visit a terminal of the first and
+one of the second, possibly the same point. Passage to the completion
+preserves this inequality.
+
+\begin{proposition}\label{prop:nag}
+For every choice of the links, $\dN X=1$.
+\end{proposition}
+\begin{proof}
+Given $s>0$, put $r=12s/\eta$. If $r\ge1$ use the single set $X$.
+Otherwise take closed balls of radius $2s$ about $P_r$ and a second
+family consisting of
+\[
+         \{x\in D:\dist(x,P_r)\ge2s\},\qquad D\in\cC_r.
+\]
+The balls are pairwise more than $s$ apart by (i) and distinct
+members of the second family are at least $4s$ apart by (iii).
+The diameters are at most $\max(4s,r)$. This proves the upper bound.
+A nondegenerate interval excludes dimension zero since at each
+scale its points can be joined by chains of that scale.
+\end{proof}
+
+\begin{proposition}\label{prop:q}
+For each $Q>1$ the links can be chosen so that there is a Borel
+probability $\mu$ on $X$ with $\mu(B(x,r))\asymp r^Q$
+for $x\in X$ and $0<r\le1$.
+\end{proposition}
+\begin{proof}
+The equation for the child masses to sum to one is
+\begin{equation}\label{eq:q}
+              2^{1-Q}+6\sum_j m_j\ell_j^Q=1.
+\end{equation}
+Choose an even integer $N$ sufficiently large that
+$6\cdot8^{-Q}N^{1-Q}<1-2^{1-Q}$. Put $N/2$ single segments
+on each side of a central segment of length $t$ and multiplicity $M$.
+Each single segment has length $(1/8-t)/N$. At $t=0$ the left side of
+\eqref{eq:q} is below one. With $M$ sufficiently large it is above
+one at $t=1/16$, so a positive intermediate $t$ works.
+
+Choose children independently down the tree with probabilities equal
+to the $Q$th powers of their relative sizes. The nested sequence
+determines a point, and $\mu$ is its law. A prescribed prefix ending
+in a cell of size $u$ has probability $u^Q$. For the lower bound,
+a stopping cell at scale $r/2$ containing $x$ lies in $B(x,r)$.
+For the upper bound when $r<\eta/8$, stop at scale $R=8r/\eta$.
+The ball meets at most one terminal of $P_R$. If it reaches two
+different stopping cells, geodesics from $x$ to their points inside
+the ball show that all cells met must be incident to that one
+terminal. Thus by (ii) the relevant prefixes number at most a fixed
+constant, and each has probability at most $R^Q$. For larger $r$
+the upper bound follows from $\mu(X)=1$.
+\end{proof}
+
+\section{An interval of nearly constant image}\label{sec:slice}
+
+Let $f:X\to Y$ be Lipschitz. For a cell $D$ of size $r_D$,
+let $T_D,B_D$ denote its poles. Form the bounded closed convex set
+\[
+    K=\overline{\operatorname{conv}}
+    \left\{v_D=\frac{f(B_D)-f(T_D)}{r_D}:\ D\text{ a cell}\right\}.
+\]
+The restriction to this particular set of slopes makes the argument
+independent of the Lipschitz constant in the horizontal direction.
+
+\begin{lemma}\label{lem:slopes}
+For every $z$ in the horizontal interval $I_D$ of $D$,
+both
+\[
+      u_z=\frac{2(f(z)-f(T_D))}{r_D}
+      \quad\text{and}\quad
+      w_z=\frac{2(f(B_D)-f(z))}{r_D}
+\]
+belong to $K$.
+\end{lemma}
+\begin{proof}
+Follow the half-size children containing $z$, choosing either child
+at a tie. Their top poles tend to $z$. From the current top pole to
+the next, use the top stem and the appropriate upper branch, traversing
+one cell from each serial segment of those links. Each increment of
+$f$ is a cell slope times the corresponding length. The lengths for
+the entire route sum to
+$r_D(1/4+1/8+\cdots)=r_D/2$. Thus $u_z$ is a countable convex
+combination of the slopes, which belongs to $K$ by boundedness and
+closedness. The route from below gives $w_z$ with the same orientation.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:collapse}]
+A Banach space with the Radon--Nikod\'ym property has arbitrarily
+small slices in every nonempty bounded closed convex set
+\cite{DP}. Given $\eps>0$, choose a real continuous linear functional
+$\phi$ and $\delta>0$ such that
+\[
+     \{v\in K:\phi(v)>M-\delta\},
+     \qquad M=\sup_{v\in K}\phi(v),
+\]
+has diameter less than $\eps$. Since the cell slopes generate $K$,
+some $D$ satisfies $\phi(v_D)>M-\delta/2$.
+For every $z\in I_D$ we have $2v_D=u_z+w_z$, and both summands
+have $\phi$-value at most $M$ by Lemma~\ref{lem:slopes}.
+Thus \emph{all} the $u_z$ belong to the same small slice.
+Consequently
+\[
+        \diam f(I_D)\le(r_D/2)\eps=\eps\diam I_D.
+\]
+This also proves $\dL X=\infty$, since finite-dimensional spaces
+have the Radon--Nikod\'ym property.
+\end{proof}
+
+For a direct Euclidean proof, let $L=\sup_D\|v_D\|_2$.
+The parallelogram identity applied to $u_z,w_z$ gives
+$\|u_z-v_D\|_2^2\le L^2-\|v_D\|_2^2$. Choosing slopes tending
+in norm to $L$ gives the same conclusion uniformly in $z$.
+
+\section{A random cut and the embedding into \texorpdfstring{$L_1$}{L1}}\label{sec:cuts}
+
+We construct a random $\{0,1\}$-label $\xi$ on the countable set
+of subdivision vertices. Put
+\[
+       \rho(x,y)=\pr\{\xi(x)\ne \xi(y)\}.
+\]
+A cell is \emph{active} when its poles have labels $0,1$ in order.
+Otherwise both poles and the whole cell have the same label. Our rule
+ensures that each cell of size $r$ is active with probability $r$.
+Conditional on activity, its horizontal labels are independent fair
+bits, and its law inside is a copy of the rule in the unit cell.
+We give the coupling explicitly since the two half-size cells share
+a vertex.
+
+\subsection{The law in an active cell}
+Start with the whole cell active. With probability $1/8$ each, put
+the transition in the top stem $\TT a$ or in the bottom stem
+$b\BB$. In the former case all other links and both half-size cells
+are constant $1$, and in the latter they are constant $0$.
+In the remaining cases set $\xi(a)=0$, $\xi(b)=1$ and choose
+the triple of labels
+\begin{equation}\label{triples}
+ (\xi(\WW),\xi(\OO),\xi(\EE))\in
+      \{000,111,001,011,100,110\},
+\end{equation}
+each displayed triple having unconditional probability $1/8$
+within the active parent.
+
+For each side $i=1,2$, inspect its horizontal pair in the triple.
+\begin{itemize}[leftmargin=1.35em,topsep=3pt,itemsep=2pt]
+\item Different labels force $D_i$ to be active.
+\item Equal labels $j,j$ give an independent fair choice between
+an active $D_i$ and a constant $D_i$ of value $j$. When it is
+constant, the transition on this side goes into the upper branch
+if $j=1$, and into the lower branch if $j=0$.
+\end{itemize}
+When $D_i$ is active the upper and lower branches are constant
+$0$ and $1$, respectively. In any link carrying a transition,
+choose segment $j$ with probability $8\ell_j$. Give all parallel
+cells of that segment a transition, and label preceding and following
+segments constantly $0$ and $1$, respectively.
+
+The horizontal pair of the active parent has each of the four values
+with probability $1/4$, including the two stem cases in the count.
+Thus if this pair has already been prescribed, use the rule conditional
+on that pair. Descend independently in the active children given
+the labels already prescribed. In the parallel cells the horizontal
+pairs are fresh independent fair pairs. This defines consistent labels
+at every depth by using a sequence of independent random choices.
+
+\begin{lemma}\label{lem:self}
+The law has the stated activity and conditional copy properties.
+The pseudometric $\rho$ extends continuously to $X$, is at most
+$d$, and on each cell of size $r$ it is $r$ times the pseudometric
+in the unit cell. Moreover,
+\begin{equation}\label{heights}
+   \rho(\TT,x)=h(x),\qquad \rho(x,\BB)=1-h(x),\qquad
+   \rho(z,z')=d(z,z')\quad(z,z'\in I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For either half, a prescribed unequal pair occurs in one triple of
+\eqref{triples}, and a prescribed equal pair occurs in two of the
+six triples, with activity in half of each. Thus each pair together
+with activity has probability $1/8$. This gives activity probability
+$1/2$ and the uniform conditional law. Each of the six links has a
+transition with probability $1/8$, so each link cell of size $\ell_j$
+has activity probability $\ell_j$. Iteration proves both assertions
+about the law, hence the scaling of $\rho$.
+
+The four corner labels in the active cell separate each pair with
+probability equal to its specified distance. Therefore $\rho\le d$
+by the triangle inequality on every finite subdivision graph.
+The continuous extension preserves this inequality. Equality on the
+pole pair forces equality on the two parts of every pole geodesic.
+Likewise equality on the horizontal pair forces equality throughout
+the horizontal interval. This proves~\eqref{heights}.
+\end{proof}
+
+\begin{lemma}\label{lem:same}
+If $h(x)=h(y)$ then $\rho(x,y)\ge d(x,y)/36$.
+\end{lemma}
+\begin{proof}
+We first bound distances to the horizontal interval. For each $x$
+there is $z\in I$ with
+\[
+                  d(x,z)\le4|h(x)-1/2|.
+\]
+Indeed, descend through half-size children as long as they contain
+$x$. If this continues indefinitely then $x\in I$. On first
+stopping, the height difference from the middle of the current cell
+is at least a quarter of its size, and that cell's horizontal interval
+lies in $I$. Use any point of this interval.
+Consequently for $z'\in I$, by~\eqref{heights},
+\begin{equation}\label{eq:toI}
+ d(x,z')\le d(x,z)+\rho(z,z')
+          \le 2d(x,z)+\rho(x,z')\le9\rho(x,z').
+\end{equation}
+
+We can assume $x\ne y$. Descend to a smallest common cell, rescaling
+at each step by Lemma~\ref{lem:self}. This stops since diameters tend
+to zero, and equal heights remain equal. It suffices to treat the
+unit cell with the points in distinct children.
+
+\emph{The two halves.}
+Suppose $x\in D_1$, $y\in D_2$. Conditional on activity of $D_1$
+and its horizontal pair, $D_2$ has probability at least $1/4$ to
+be constant with label $\xi(\OO)$. For an unequal left pair the
+probability is $1/2$. For an equal pair, one of the two equally likely
+triples is constant, followed by a fair choice on the right. These
+probabilities remain valid given the choices inside $D_1$.
+Consequently the event that $x$ differs from $\OO$ while $D_2$ is
+constant has probability at least $\rho(x,\OO)/4$. This argument
+applies first to vertices and then by continuity. The event obtained
+by interchanging the halves is disjoint from the first. Thus
+\[
+ \rho(x,y)\ge\tfrac14\bigl(\rho(x,\OO)+\rho(y,\OO)\bigr)
+             \ge d(x,y)/36
+\]
+by~\eqref{eq:toI}.
+
+\emph{Distinct branches on the same side of the middle height.}
+For $x$ in the left upper branch and $y$ in the right upper branch,
+write $s=h(x)-1/8=h(y)-1/8$. If the left upper branch has a transition,
+the right upper branch is constant $0$ with probability at least
+$1/2$, independently of the subdivision inside the left branch.
+Indeed the left pair is $11$, and the right side is either forced
+active or has a fair choice. Since $a$ precedes $x$ on a pole geodesic,
+the probability that $x$ differs from $a$ is $s$. The indicated event
+then gives $\rho(x,y)\ge s/2\ge d(x,y)/4$, using the path through $a$.
+The lower branches follow by reversing height and labels.
+
+\emph{One link.}
+The only remaining possibility at equal height is a pair in parallel
+copies of a segment, allowing either incident piece at a junction.
+For segment length $\ell$ and relative height $t$, activity of that
+segment has probability $\ell$. Conditional on activity, the labels in
+the two copies are independent with mean $t$ by~\eqref{heights}.
+Their separation probability is $2\ell t(1-t)$, while the distance
+via the nearer pole is at most $2\ell\min(t,1-t)$.
+These cases exhaust the height ranges of the links and halves.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm}]
+For arbitrary $x,y$, move $y$ along a pole geodesic through it to
+a point $y'$ at height $h(x)$. Then
+\[
+ d(y,y')=|h(y)-h(x)|\le\rho(x,y),\qquad
+ \rho(x,y')\le2\rho(x,y).
+\]
+Lemma~\ref{lem:same} gives
+$d(x,y)\le36\rho(x,y')+d(y',y)\le73\rho(x,y)$.
+On the subdivision vertices the map $F(x)=\xi(x)$ into the $L_1$
+space of the random choices realizes $\rho$. Its continuous extension
+therefore proves~\eqref{eq:l1}. Propositions~\ref{prop:nag}
+and~\ref{prop:q} and Section~\ref{sec:slice} supply the other claims.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+construction and proofs and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{CK} J. Cheeger and B. Kleiner,
+\href{https://doi.org/10.1007/s00039-012-0201-8}{Realization of metric spaces as inverse limits, and bilipschitz embedding in $L_1$},
+\emph{Geom. Funct. Anal.} \textbf{23} (2013), 96--133.
+\href{https://arxiv.org/abs/1110.2406}{arXiv:1110.2406}.
+\bibitem{Da} G. C. David,
+\href{https://doi.org/10.4064/fm776-8-2020}{On the Lipschitz dimension of Cheeger--Kleiner},
+\emph{Fund. Math.} \textbf{253} (2021), 317--358.
+\href{https://arxiv.org/pdf/1908.04421v1\#page=28}{arXiv:1908.04421v1, p.~28}.
+\bibitem{Snow} G. C. David,
+\href{https://doi.org/10.1007/s12220-023-01503-7}{A non-injective Assouad-type theorem with sharp dimension},
+\emph{J. Geom. Anal.} \textbf{34} (2024), Paper No.~45.
+\href{https://arxiv.org/abs/2301.06467}{arXiv:2301.06467}.
+\bibitem{DP} W. J. Davis and R. R. Phelps,
+\href{https://doi.org/10.1090/S0002-9939-1974-0344852-7}{The Radon--Nikodym property and dentable sets in Banach spaces},
+\emph{Proc. Amer. Math. Soc.} \textbf{45} (1974), 119--122.
+\bibitem{Gart} C. Gartland,
+\href{https://doi.org/10.1007/s11854-021-0175-2}{Thick families of geodesics and differentiation},
+\emph{J. Anal. Math.} \textbf{145} (2021), 129--175.
+\bibitem{Ost} M. I. Ostrovskii,
+\href{https://doi.org/10.4064/fm227-1-6}{Metric spaces nonembeddable into Banach spaces with the Radon--Nikod\'ym property and thick families of geodesics},
+\emph{Fund. Math.} \textbf{227} (2014), 85--95.
+\end{thebibliography}
+\end{document}

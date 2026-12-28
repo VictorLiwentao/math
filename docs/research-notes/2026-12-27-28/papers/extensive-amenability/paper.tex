@@ -1,0 +1,505 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\barc}{\operatorname{bar}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\B}{\mathbb B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ars}{\asymp}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ad}{\operatorname{asdim}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\direct}{\bigoplus}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={The sharp volume threshold for extensive amenability of Schreier actions}}
+\newcommand{\EL}{\operatorname{EL}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pf}{\mathcal P_{\!f}}
+\newcommand{\h}{\mathcal H}
+\newcommand{\Db}{\mathsf D}
+\newcommand{\g}{\mathcal G}
+\title[The volume threshold for extensive amenability]{The sharp volume threshold for extensive\\ amenability of Schreier actions}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Let $V$ be a positive nondecreasing function on the positive integers.
+Every transitive action of a finitely generated group with Schreier
+ball growth $O(V(r))$ from a fixed vertex is extensively amenable
+if and only if $\sum_{r\ge1} r/V(r)$ diverges.
+In the convergent case we construct a counterexample and, for doubling
+$V$, arrange volume comparable to $V$.
+In particular there are amenable actions of polynomial growth of
+every degree greater than two that fail extensive amenability.
+The examples are chains of overlapping finite projective planes.
+Two applications of Kazhdan's property~\textup{(T)} give a summable
+bound on local symmetry defects. Comparing the density of a random
+finite set across the overlaps then contradicts concentration at the root.
+\end{abstract}
+\maketitle
+
+\section{The volume question}
+An action $G\curvearrowright X$ is \emph{extensively amenable} if
+there is a $G$-invariant mean on the set $\Pf(X)$ of finite subsets
+of $X$ that gives mass one to $\{F:A\subseteq F\}$ for each
+finite $A\subset X$. A mean is a finitely additive probability measure
+defined on all subsets. Ordinary amenability of the action asks for
+an invariant mean on $X$ itself.
+
+Let $S$ be a finite symmetric generating set of $G$ and let the action
+be transitive. Write $B(o,r)$ for a ball in the Schreier graph with
+edges from $x$ to $s x$ for $s\in S$. Juschenko, Matte Bon, Monod
+and de la Salle \cite[Question~1.11]{JMMS} asked if polynomial growth
+of the Schreier graph implies extensive amenability. We use growth
+from a fixed vertex $o$, as for the usual volume growth of a connected
+graph. A polynomial upper bound in this sense holds at each fixed
+vertex, with constants allowed to depend on the vertex.
+
+\begin{main}\label{th:A}
+Let $V:\N_{\ge1}\to(0,\infty)$ be nondecreasing. The following are
+equivalent.
+\begin{enumerate}
+\item Every transitive action of a finitely generated group admitting
+a finite symmetric generating set and a vertex $o$ with
+$|B(o,r)|\le C V(r)$ for all $r\ge1$ is extensively amenable.
+\item $\displaystyle\sum_{r=1}^\infty\frac{r}{V(r)}=\infty$.
+\end{enumerate}
+If the sum converges and $V(2r)\le C' V(r)$, the counterexample
+can be chosen with $|B(o,r)|\asymp V(r)$.
+\end{main}
+
+\begin{corollary}\label{cor:examples}
+For every real $D>2$ there is a transitive amenable action with
+$|B(o,r)|\asymp r^D$ which is not extensively amenable.
+The same holds with $r^D$ replaced by
+$r^2\log r\,(\log\log r)^{1+\eps}$ at large $r$ for any $\eps>0$.
+At $\eps=0$ that volume bound forces extensive amenability.
+\end{corollary}
+
+The negative answer for fixed-vertex growth leaves a separate
+geometric question. In the examples the sizes of balls of a given
+radius can be exponentially large in the radius if their centers
+are allowed to vary. Thus the argument does not decide the version
+with a polynomial bound \emph{uniform in the center}, the wobbling
+group question for $\Z^d$ \cite{Gar}, or amenability of the interval
+exchange group. We verify the failure of uniform growth in
+Section~\ref{sec:volume}.
+
+\subsection*{Why the series occurs}
+The divergent direction is the usual recurrence criterion followed
+by the recurrent-action theorem of Juschenko, Nekrashevych and
+de la Salle \cite{JNS}. We give a short direct proof. In the other
+direction imagine blocks in a chain, consecutive blocks meeting
+in $a_i$ points. On each block, a permutation group transitive on
+ordered pairs makes the empirical densities on the two overlaps
+close, with mean-square discrepancy of order $1/a_i+1/a_{i-1}$.
+For a perfectly symmetric law the expected discrepancy is zero.
+For an approximately symmetric law, Cauchy--Schwarz bounds the
+sum of the discrepancies by the square root of $\sum 1/a_i$
+times a total symmetry error, plus a quadratic error.
+
+Two issues remain. A finite list of generators must control the
+\emph{sum} of the local errors on an arbitrary number of blocks.
+Moreover the overlaps must be large enough for $\sum 1/a_i$ to
+converge while fitting inside the volume budget. Sections~\ref{sec:gap}
+and~\ref{sec:planes} solve the first issue. Section~\ref{sec:volume}
+constructs the overlap sizes for general $V$.
+
+\section{Finite subsets and the divergent direction}
+On $\h=\ell^2(\Pf(X))$ let $U_g$ act by permuting the finite sets,
+and write $N_x$ for multiplication by $\mathbf1_{\{F:x\in F\}}$.
+Thus $U_g N_x U_g^{-1}=N_{g x}$.
+
+\begin{lemma}\label{le:pin}
+For a transitive action with finite symmetric generating set $S$,
+extensive amenability is equivalent to the existence of finitely
+supported unit vectors $u_j$ in $\h$ with
+\[
+         N_o u_j=u_j,\qquad \max_{s\in S}\norm{U_s u_j-u_j}\to0 .
+\]
+\end{lemma}
+\begin{proof}
+If such vectors exist, take a weak-star limit point of the probabilities
+$|u_j|^2$ as means. The $\ell^1$ change under a generator is bounded
+by twice the corresponding $\ell^2$ change of the vectors. The limit
+is invariant, contains $o$ almost surely and hence contains each
+prescribed finite set almost surely by transitivity and finite additivity.
+
+Conversely take the convex set of tuples $(s\mu-\mu)_{s\in S}$ for
+finitely supported probabilities on finite sets containing $o$.
+If its norm closure in the finite sum of $\ell^1$ spaces missed zero,
+separation would give bounded functions $b_s$ with
+$\sum_s (b_s(sF)-b_s(F))$ bounded below by a positive constant for
+every $F$ containing $o$. Integrating against the given mean contradicts
+invariance. Choose probabilities with these differences tending
+to zero and take square roots, using
+$(\sqrt a-\sqrt b)^2\le |a-b|$.
+\end{proof}
+
+\begin{proof}[Proof of the divergent direction of Theorem~\ref{th:A}]
+A finite action is immediate. Otherwise put $m_i$ equal to the
+number of undirected edges between the spheres of radii $i$ and
+$i+1$ from $o$, counting multiplicities. By bounded degree,
+\[
+ \sum_{i=2^k}^{2^{k+1}-1} \frac1{m_i}
+ \ \ge\ \frac{4^k}{\sum_{i=2^k}^{2^{k+1}-1}m_i}
+ \ \ge\ c\,\frac{4^k}{V(2^{k+1})}.
+\]
+Monotonicity and dyadic summation give $\sum_i 1/m_i=\infty$.
+Choose a radial angle $\theta_R$ starting at $\pi/2$ at $o$ and
+dropping to zero at radius $R$, with successive drops proportional
+to $1/m_i$ for $0\le i<R$. Keep it zero beyond that radius. Its
+sum of squared differences over edges tends to zero, since it equals
+$(\pi/2)^2/\sum_{i<R}1/m_i$.
+
+Take the square root of the product law which includes $x$
+independently with probability $\sin^2\theta_R(x)$. This gives a
+finitely supported unit vector containing the root. Its inner product
+with its translate by $s$ is
+$\prod_x\cos(\theta_R(x)-\theta_R(s^{-1}x))$.
+All factors lie in $[0,1]$, and the sum of their deficits tends to
+zero by $1-\cos t\le t^2/2$. Apply Lemma~\ref{le:pin}.
+\end{proof}
+
+\section{From two symmetries to a total error bound}\label{sec:gap}
+Write $X=\bigcup_{i\ge1} B_i$ as a chain of finite sets, where
+$B_i\cap B_j=\varnothing$ if $|i-j|\ge2$ and
+$A_i=B_i\cap B_{i+1}$ is nonempty for all $i\ge1$. Choose
+$o\in B_1\setminus B_2$ and put $A_0=\{o\}$, $a_i=|A_i|$.
+On each $B_i$ let a finite group $H_i$ act doubly transitively,
+fixing the rest of $X$. We will realize the action of each parity
+of blocks by a finitely generated group, without needing the individual
+$H_i$ to be subgroups of $G$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.94cm,y=1cm,thick]
+\foreach \i/\x in {1/0,3/5.6}{
+ \draw[rounded corners=7pt,ink,fill=ink!6] (\x,-.35) rectangle ++(3.6,1.12);
+ \node[ink] at (\x+1.8,.46) {$B_{\i}$};
+}
+\foreach \i/\x in {2/2.8,4/8.4}{
+ \draw[rounded corners=7pt,orange!65!black,fill=orange!11,fill opacity=.7] (\x,-.77) rectangle ++(3.6,1.12);
+ \node[orange!50!black] at (\x+1.8,-.46) {$B_{\i}$};
+}
+\foreach \i/\x in {1/3.2,2/6,3/8.8}{
+ \node at (\x,0) {$A_{\i}$};
+}
+\fill[ink] (.55,0) circle (1.7pt);
+\node[ink,right] at (.58,0) {$o$};
+\node at (12.4,0) {$\cdots$};
+\end{tikzpicture}
+\caption{A chain with two families of disjoint blocks. A density
+difference in $B_i$ compares $A_{i-1}$ to $A_i$.}
+\label{fig:chain}
+\end{figure}
+
+Let $P_i$ be the orthogonal projection on $\h$ obtained by averaging
+over $H_i$, and let $P$ and $Q$ be the products of the odd and even
+projections, respectively. These are well defined. On a finitely
+supported vector only finitely many blocks of one parity can matter,
+and the projections of that parity commute. The products extend by
+continuity and project onto the respective common fixed spaces.
+
+\begin{proposition}\label{pr:gap}
+Suppose $\sum_{i\ge1}1/a_i<\infty$. There is no sequence of finitely
+supported unit vectors $u$ in $\h$ satisfying
+\[
+              N_o u=u,\qquad \norm{u-Pu}+\norm{u-Qu}\longrightarrow0 .
+\]
+\end{proposition}
+\begin{proof}
+We first make a single estimate control an arbitrarily long chain.
+Let $v=Pu$, $w=Qv$ and
+$E_i=\norm{(\id-P_i)w}^2$. Then
+\begin{equation}\label{eq:DL}
+         E:=\sum_{i\ge1}E_i\ \le\ 2\norm{v-Qv}^2.
+\end{equation}
+This is a two-layer projection estimate of the type used in the
+detectability lemma \cite{AAV}. To see it directly, decompose
+$v=\sum_D v_D$ into orthogonal pieces indexed by finite sets $D$
+of even indices, according to exactly which of the even projections
+annihilate each piece. In particular $v_\varnothing=w$.
+For odd $i$ write $J_i$ for its even neighbors. The product of all
+even projections outside $J_i$ commutes with $P_i$ and $P_i v=v$.
+Applying that product gives
+\[
+          (\id-P_i)\left(w+\sum_{\varnothing\ne D\subseteq J_i}v_D\right)=0 .
+\]
+Thus $E_i\le\sum_{\varnothing\ne D\subseteq J_i}\norm{v_D}^2$.
+Every nonempty $D$ can occur for at most two $i$, and $E_i=0$
+for even $i$. This proves \eqref{eq:DL}.
+
+For a finite nonempty $A$ put $N_A=|A|^{-1}\sum_{x\in A}N_x$ and
+$\Db_i=N_{A_{i-1}}-N_{A_i}$. These self-adjoint multiplication
+operators have norm at most one. We claim
+\begin{equation}\label{eq:variance}
+ P_i\Db_i P_i=0,\qquad
+ \norm{\Db_i P_i z}^2\le
+         (a_{i-1}^{-1}+a_i^{-1})\norm{P_i z}^2 .
+\end{equation}
+Indeed write $\Db_i=\sum_{x\in B_i} c_x N_x$. The coefficients
+sum to zero and their squared sum is $1/a_{i-1}+1/a_i$.
+In the law $|P_i z|^2$ normalized to mass one, the expectations
+of $N_x$ on the block all equal a number $p$, while the expectations
+of $N_x N_y$ for distinct $x,y$ all equal a number $q$.
+The first moment of $\Db_i$ vanishes and its second moment is
+$(p-q)\sum c_x^2$. This proves both assertions by polarization
+for the first and $0\le p-q\le1$ for the second.
+
+We compare the density of $w$ on consecutive overlaps. Expand
+$w=P_i w+(\id-P_i)w$ in the quadratic form of $\Db_i$.
+By \eqref{eq:variance} and $\norm w\le1$,
+\[
+       |\langle w,\Db_i w\rangle|
+       \le 2(a_{i-1}^{-1}+a_i^{-1})^{1/2} E_i^{1/2}+E_i .
+\]
+The vector $w$ is finitely supported, so its density is zero
+sufficiently far along the chain. Telescoping from $A_0$ and
+applying Cauchy--Schwarz gives
+\begin{equation}\label{eq:root}
+     \norm{N_o w}^2 \le
+         2\left(1+2\sum_{i\ge1}a_i^{-1}\right)^{1/2}\sqrt E + E .
+\end{equation}
+For the proposed sequence, $v,w$ both approach $u$ in norm and
+\eqref{eq:DL} implies $E\to0$. The left side tends to one.
+\end{proof}
+
+The error term $E_i$ without a factor $1/a_i$ in this argument is
+important. A uniform estimate on each block separately would not
+give the required estimate over an unbounded number of blocks.
+
+\section{Realizing the independent block symmetries}\label{sec:planes}
+We use one standard input. For a finitely generated associative ring
+$R$ with identity, the group $\EL_3(R)$ generated by elementary
+matrices has Kazhdan's property~\textup{(T)}
+\cite[Theorem~1.1]{EJ}. We take
+\[
+         R=\Z[X,Y],\qquad \g=\EL_3(R).
+\]
+Fix a finite symmetric generating set $S_0$ containing the elementary
+matrix $e_{12}(1)$. For completeness one can use the elementary
+matrices with off-diagonal entries $1,X,Y$ and their inverses. The
+elementary commutator relation
+$[e_{ik}(a),e_{kj}(b)]=e_{ij}(ab)$ for distinct indices, together
+with addition of entries, generates all elementary matrices.
+There is a constant $\kappa>0$ such that in every unitary
+representation $\pi$ of $\g$ with fixed-space projection $\Pi$,
+\begin{equation}\label{eq:T}
+       \max_{s\in S_0}\norm{\pi(s)z-z}\ge\kappa\norm{z-\Pi z}.
+\end{equation}
+
+\begin{lemma}\label{le:realize}
+Let $m_i$ be integers with $m_i\ge i$ for $i\ge1$. There are
+finite sets $B_i$ of cardinalities between $9m_i$ and $100m_i$
+and doubly transitive actions $H_i$ on $B_i$ with the following
+properties.
+\begin{enumerate}
+\item For any finite index set $I$, the diagonal homomorphism
+$\g\to\prod_{i\in I}H_i$ induced by the actions is onto.
+\item In each block there is a point moved by $e_{12}(1)$,
+and the diameter for $S_0$ is $O(\log |B_i|)$ with an absolute
+constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose a prime $p_i$ between $\lceil3\sqrt{m_i}\rceil$ and
+$2\lceil3\sqrt{m_i}\rceil$ by Bertrand's postulate. Map $R$ to
+$\ff_{p_i}$ by reduction and evaluation at a pair in $\ff_{p_i}^2$.
+Choose the evaluations in order with distinct kernels. There are
+$p_i^2\ge9i$ choices for the current prime and fewer than $i$
+used so far. The kernels are distinct maximal ideals.
+The Chinese remainder theorem gives simultaneous surjectivity onto
+any finite product of the residue fields. Applying it to elementary
+entries and using elementary elimination over each field gives
+surjectivity onto the corresponding product of $\SL_3(\ff_{p_i})$.
+
+Let $B_i$ be a copy of the projective plane over $\ff_{p_i}$ and
+$H_i$ the permutation image. Its degree $p_i^2+p_i+1$ satisfies the
+claimed bounds. Any ordered pair of distinct lines in $\ff_{p_i}^3$
+can be sent to any other. Extend chosen representatives to bases
+and adjust the third vector to ensure determinant one. The element
+$e_{12}(1)$ sends $[0:1:0]$ to $[1:1:0]$.
+
+For any $A\subset B_i$ of size at most half the block, the squared
+distance of its indicator from the constants is at least $|A|/2$.
+By \eqref{eq:T} there is a generator with
+$|sA\setminus A|\ge\kappa^2 |A|/4$. Balls thus grow by a fixed
+factor up to half the block. Two balls of more than half its size
+must meet, which gives the diameter bound.
+\end{proof}
+
+Now take any chain as in Figure~\ref{fig:chain} with the block sizes
+just constructed. Label the points in each block independently.
+Use two copies of $\g$, one acting simultaneously on all odd blocks
+and fixing the other points, one acting on all even blocks and fixing
+the other points. This makes sense because blocks of each parity are
+disjoint. Let $G$ be the permutation group generated by these two
+images and $S$ the union of the two images of $S_0$. The action is
+transitive by transitivity within each block and the nonempty overlaps.
+
+In the representation on $\h$ the fixed-space projection for the odd
+copy is exactly $P$ of Section~\ref{sec:gap}. Indeed, any prescribed
+permutation from a single $H_i$ on an odd block, acting trivially
+on all other blocks of that parity, is the pointwise limit of elements
+of the odd copy. This follows from finite simultaneous surjectivity.
+The convergence on $\Pf(X)$ gives strong operator convergence on
+$\h$ by checking the basis vectors first. Conversely the diagonal
+action is a pointwise limit of finite products of single-block actions.
+The same holds for the even copy with projection $Q$.
+By \eqref{eq:T}, almost invariance under $S$ implies simultaneous
+closeness to both fixed spaces. Proposition~\ref{pr:gap} and
+Lemma~\ref{le:pin} therefore rule out extensive amenability whenever
+$\sum_{i\ge1}1/a_i$ converges.
+
+\section{Fitting the symmetries into the volume budget}\label{sec:volume}
+\begin{lemma}\label{le:budget}
+If $V$ is nondecreasing with $\sum_{r\ge1}r/V(r)<\infty$, there
+exist nondecreasing positive integers $a_i\ge i$ such that
+\[
+              \sum_{i\ge1} a_i^{-1}<\infty,\qquad
+              \sum_{i\le r}a_i\le C V(r).
+\]
+\end{lemma}
+\begin{proof}
+Multiplying $V$ by a fixed constant, we may assume $V(j)\ge j^2$
+for every $j$. Indeed the sum over $\lceil j/2\rceil\le i\le j$
+of $i/V(i)$ is at least $j^2/(4V(j))$. Put
+\[
+      b_i=i^{1/2}\inf_{j\ge i}\frac{V(j)}{j^{3/2}},
+                      \qquad a_i=\lceil b_i\rceil.
+\]
+Then $b_i$ is nondecreasing and at least $i$. Testing the infimum
+at $j=r$ shows $\sum_{i\le r}a_i\le2V(r)$.
+If $2^k\le i<2^{k+1}$, then
+\[
+       b_i^{-1}\le 2^{-k/2}
+             \sum_{\ell\ge k}\frac{2^{3(\ell+1)/2}}{V(2^\ell)} .
+\]
+Sum first over $i$ in the indicated range, then over $k$.
+Interchanging the two positive sums gives
+\[
+       \sum_i b_i^{-1}\le C\sum_{\ell\ge0}
+              \frac{4^\ell}{V(2^\ell)}<\infty
+\]
+by the same half-interval estimate.
+\end{proof}
+
+\begin{proof}[Proof of the convergent direction of Theorem~\ref{th:A}]
+Choose the $a_i$ of Lemma~\ref{le:budget}. We also allow larger
+blocks at powers of two to attain the prescribed volume when $V$
+is doubling. Put
+\[
+ m_i=a_i+
+ \begin{cases}
+ \lceil V(2^k)-V(2^{k-1})\rceil, & i=2^k,\ k\ge1,\\
+ 0, & \text{otherwise}.
+ \end{cases}
+\]
+Then $\sum_{i\le r}m_i\le C V(r)$ by telescoping and $V(r)\ge c r^2$.
+Use Lemma~\ref{le:realize}. In block $i$ reserve disjoint incoming
+and outgoing sets of sizes $a_{i-1}$ and $a_i$, taking $a_0=1$.
+There is ample room since $|B_i|\ge9m_i$. Identify the outgoing set
+with the incoming set of the next block by a bijection. There are
+no other identifications. Select one point $x_i$ of each overlap
+and let $x_0=o$ be the first incoming point. Label block $i$ so that
+$e_{12}(1)$ sends $x_{i-1}$ to $x_i$. Thus $x_i$ is within distance
+$i$ of $o$.
+
+Use the generators of Section~\ref{sec:planes}. Every edge lies inside
+a block, and after $r\ge1$ steps from $o$ one is still in the union
+of the first $r$ blocks. Consequently
+\[
+            |B(o,r)|\le\sum_{i\le r}|B_i|\le C V(r).
+\]
+The action fails extensive amenability by Section~\ref{sec:planes}.
+
+If $V$ is doubling, it is bounded above by a polynomial. Thus every
+block up to index $\lfloor r/2\rfloor$ lies in $B(o,r)$ for large
+$r$, by the access points $x_i$ and the logarithmic diameter bound.
+No point is counted more than twice. Summing the added sizes at powers
+of two up to $\lfloor r/2\rfloor$ and using doubling yields
+$|B(o,r)|\ge c V(r)$ for large $r$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:examples}]
+Apply Theorem~\ref{th:A} and the integral test, modifying the growth
+functions on any bounded initial interval. The actions in the
+counterexamples are amenable since the balls have subexponential
+growth. Indeed there is a sequence $r_j\to\infty$ with
+$|B(o,r_j+1)|/|B(o,r_j)|\to1$. The uniform probabilities on
+$B(o,r_j)$ then have invariant weak-star limit points.
+\end{proof}
+
+\subsection*{The role of the center}
+Given any radius $r$, choose a block with more than
+$2(1+|S|)^r$ points. Inside it, balls of radii up to $r$ for the
+single copy of $\g$ are smaller than half the block. The expansion
+argument in Lemma~\ref{le:realize} makes the radius-$r$ ball have
+at least $(1+\kappa^2/4)^r$ points. These balls are contained in
+the corresponding Schreier balls for $G$. This explains exactly
+where the construction uses the fixed-center convention. The
+wobbling group of a space of uniform subexponential growth also
+has a separate restriction on property~\textup{(T)} subgroups
+\cite[Theorem~4.1]{JS}.
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+proof and prepared the manuscript.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AAV} A. Anshu, I. Arad and T. Vidick,
+\emph{Simple proof of the detectability lemma and spectral gap
+amplification}, Phys. Rev. B \textbf{93} (2016), 205142.
+\href{https://arxiv.org/abs/1602.01210}{arXiv:1602.01210}.
+\bibitem{EJ} M. Ershov and A. Jaikin-Zapirain,
+\emph{Property (T) for noncommutative universal lattices},
+Invent. Math. \textbf{179} (2010), 303--347.
+\href{https://arxiv.org/abs/0809.4095v2}{arXiv:0809.4095v2}.
+\bibitem{Gar} C. Garban,
+\emph{Inverted orbits of exclusion processes, diffuse-extensive-amenability,
+and (non-?)amenability of the interval exchanges},
+Groups Geom. Dyn. \textbf{14} (2020), 871--897.
+\href{https://arxiv.org/abs/1804.01981v4}{arXiv:1804.01981v4}.
+\bibitem{JS} K. Juschenko and M. de la Salle,
+\emph{Invariant means for the wobbling group},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{22} (2015), 281--290.
+\href{https://arxiv.org/abs/1301.4736v4}{arXiv:1301.4736v4}.
+\bibitem{JMMS} K. Juschenko, N. Matte Bon, N. Monod and M. de la Salle,
+\emph{Extensive amenability and an application to interval exchanges},
+Ergodic Theory Dynam. Systems \textbf{38} (2018), 195--219.
+\href{https://arxiv.org/pdf/1503.04977v1\#page=6}{arXiv:1503.04977v1, p.~6}.
+\bibitem{JNS} K. Juschenko, V. Nekrashevych and M. de la Salle,
+\emph{Extensions of amenable groups by recurrent groupoids},
+Invent. Math. \textbf{206} (2016), 837--867.
+\href{https://arxiv.org/abs/1305.2637v2}{arXiv:1305.2637v2}.
+\end{thebibliography}
+\end{document}

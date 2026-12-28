@@ -4,6 +4,8 @@ This index lists 325 catalogue papers, two expositions and 32 supplementary rese
 
 [209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [34 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
 
+The [27–28 December collection](research-notes/2026-12-27-28/) adds 51 working drafts outside this edition, with a [separate PDF index](research-index-2026-12-28.pdf).
+
 ## Reading the proofs
 
 The December 6 edition introduces the mechanism of each argument near its statement. In the Tukey-depth paper, two cuts through a triangle centroid have masses $1/2$ and $4/9$. The figure explains why changing a median cut can be invisible to depth. The localized perturbation lemma then constructs one density change compatible with all directions at once. [Tukey-depth paper](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf)

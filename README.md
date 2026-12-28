@@ -18,6 +18,10 @@ Proposed proofs and counterexamples to open questions in mathematics and theoret
 
 ## Other research notes
 
+**[27–28 December 2026 · 51 working drafts](docs/research-notes/2026-12-27-28/)** · [PDF index](docs/research-index-2026-12-28.pdf) · [Code and checks](docs/research-notes/2026-12-27-28/#reproducing-the-checks)
+
+[Polar codes](docs/research-notes/2026-12-27-28/#polar-codes) · [Probability and combinatorics](docs/research-notes/2026-12-27-28/#probability-and-combinatorics) · [Partial differential equations and analysis](docs/research-notes/2026-12-27-28/#partial-differential-equations-and-analysis) · [Metric geometry and groups](docs/research-notes/2026-12-27-28/#metric-geometry-and-groups) · [Lipschitz-free spaces](docs/research-notes/2026-12-27-28/#lipschitz-free-spaces) · [Functional analysis and quantum information](docs/research-notes/2026-12-27-28/#functional-analysis-and-quantum-information)
+
 | Question | Main result | Proof |
 | --- | --- | --- |
 | [Chang–Naor–Ren, Question 74](docs/research-notes/average-distortion-and-operator-ideals/average/) | **Proposed proof.** The sharp order of average distortion into the line for all ℓ<sub>q</sub>ⁿ with q ≥ 2 and all finite moment orders p ≥ 1. For p = 2 and q = ∞ it grows logarithmically in n. | [Paper](docs/research-notes/average-distortion-and-operator-ideals/average/paper.pdf) · [Source](docs/research-notes/average-distortion-and-operator-ideals/average/paper.tex) · [Checks](docs/research-notes/average-distortion-and-operator-ideals/average/CHECKS.md) |

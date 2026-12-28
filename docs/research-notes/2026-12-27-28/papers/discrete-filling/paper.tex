@@ -1,0 +1,320 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[10pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,tikz}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\definecolor{sea}{HTML}{097C75}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={A strict lower bound for the discrete filling constant of cycles}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\supp}{\operatorname{supp}}
+\title[The discrete filling constant of cycles]{A strict lower bound for the discrete\\ filling constant of cycles}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\linespread{1.085}
+\begin{document}
+\begin{abstract}
+We show that a triangulation filling a cycle of length $n$, with all
+boundary distances preserved up to a lower factor $\delta$, has at least
+$(331/2646)(\delta n)^2-O(\delta n+1)$ vertices. This gives a positive
+answer to Briggs and Wells's question whether the limiting vertex
+constant is strictly larger than $1/8$. The proof uses integer distance
+coordinates. A single planar projection controls the number of triangles
+we need to count, apart from those incident to excess vertices.
+Seven evenly spaced anchors give a strict gain when we count a pair
+of narrow strips twice. The argument allows arbitrary topology and
+uses only a mod-two filling.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Give every edge of the cycle $C_n$ length one. How many vertices does it
+take to fill the cycle with triangles without creating a shortcut between
+boundary vertices? For a lower bound that is stable under small shortcuts,
+Briggs and Wells~\cite{BW} impose
+\begin{equation}\label{eq:boundary}
+ d_K(u,v)\ \ge\ \delta d_{C_n}(u,v)
+ \qquad (u,v\in V(C_n)), \qquad 0<\delta\le 1,
+\end{equation}
+where $d_K$ is graph distance in the one-skeleton of the filling.
+Their abstract triangulations are finite two-dimensional simplicial
+complexes with one or two triangles incident to each edge and with
+the singly incident edges forming $C_n$. No condition on vertex links
+is required.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a finite simple graph containing $C_n$ and satisfying
+\eqref{eq:boundary} with $d_K=d_G$. Suppose that the edges of $C_n$
+are the mod-two sum of the boundaries of triangles in $G$. Then
+\[
+ |V(G)|\ \ge\
+ \left(\frac18+\frac{1}{10584}\right)(\delta n)^2-C(\delta n+1)
+\]
+for an absolute constant $C$.
+\end{theorem}
+
+For an abstract triangulation we may sum all its faces. The theorem
+therefore applies to the quantity $D(n;\eps)$ of~\cite{BW}, the minimum
+vertex count with $\delta=1-\eps$.
+
+\begin{corollary}\label{cor:main}
+The answer to Question~4.2 of~\cite{BW} is yes. In fact
+\[
+ D^*=\liminf_{\eps\downarrow 0}\liminf_{n\to\infty}
+             \frac{D(n;\eps)}{n^2}
+ \ \ge\ \frac{331}{2646}>\frac18 .
+\]
+The same lower bound holds if $\eps=0$ throughout.
+\end{corollary}
+
+\begin{proof}
+First divide Theorem~\ref{thm:main} by $n^2$ at fixed $\delta$ and
+let $n\to\infty$ along a lower-limit sequence. Then let $\delta\uparrow1$.
+For the last assertion take $\delta=1$ from the start.
+\end{proof}
+
+Briggs and Wells proved $D^*\ge 1/8$ by a disjoint-path argument.
+He's construction~\cite{He} gives $D^*\le 1/6$. These endpoints leave a
+gap, which our result narrows at the lower end. The question comes from
+Gromov's filling area problem~\cite{Gro}. The present theorem concerns the
+number of vertices in the graph metric. It leaves the sharp Riemannian
+area problem open, as well as the value of $D^*$. For other discrete
+models, including square cells and walls, see Cossarini~\cite{Cos}.
+
+\subsection*{Where the strict gain comes from}
+Write $L=\delta n/2$. The two distances on a circle of length $2L$
+to points a quarter turn apart describe a diamond of area $L^2/2$.
+Integer extensions force nearly every lattice point in this diamond
+to occur as the image of a vertex. This recovers $1/8$. To go beyond
+it, choose one representative per occupied point in the diamond.
+A minimal mod-two filling has at most two triangles on any four
+vertices. Consequently each grid square can account for at most two
+triangles of representatives. Every remaining triangle touches an
+extra vertex, and the entire star of such a vertex costs bounded
+\emph{image area} in every other projection, regardless of its degree.
+
+We now count the areas required by all pairs of seven coordinates spaced
+by $L/7$ on a half-circle. On a triangle each nonconstant coordinate
+selects one of the three vertices, the one whose value differs from
+the other two. Two coordinates contribute area precisely when their
+choices differ. The largest possible total occurs for multiplicities
+$3,2,2$. This first count exactly matches the diamond bound.
+Yet near an endpoint of the first coordinate, the other six projections
+involving that coordinate all demand the same area as the reference
+projection there. A triangle contributing to all six must have a
+singleton color. It cannot achieve $3,2,2$. Counting this region twice
+turns the incompatibility into a uniform gap.
+
+\section{Distance coordinates and their images}\label{sec:coord}
+Work in the connected component of $C_n$, with its cyclic vertices
+identified in order with $0,\delta,\ldots,(n-1)\delta$ on the circle
+$S=\R/(2L\Z)$. For every anchor $t\in S$ put
+\begin{equation}\label{eq:int}
+ f_t(v)=\left\lfloor \min_{b\in V(C_n)}
+               \big(d_G(v,b)+d_S(b,t)\big)\right\rfloor .
+\end{equation}
+This is the integer part of the extremal Lipschitz extension
+of the boundary distances~\cite{McS}. Indeed, \eqref{eq:boundary}
+and the triangle inequality on $S$ show that the expression inside
+the floor equals $d_S(v,t)$ at each boundary vertex $v$. The minimum
+changes by at most one across each edge, and taking the floor preserves
+this bound. Extend the functions affinely across the triangles in
+a mod-two filling $\mathcal T$. We take $\mathcal T$ of minimum
+cardinality among all such collections of graph triangles.
+
+For $s,t\in S$ with $0<d=d_S(s,t)<L$, let $P_d$ be the closed region
+bounded by the polygon traced by $b\mapsto(d_S(b,s),d_S(b,t))$.
+In cyclic order its four vertices are
+\[
+ (0,d),\quad(d,0),\quad(L,L-d),\quad(L-d,L).
+\]
+Thus $\area(P_d)=2d(L-d)$. For $a\le\min(d,L-d)$ put
+\[
+ H_a=\{(x,y):x\le a\ \text{or}\ x\ge L-a\}.
+\]
+The two end triangles in $P_d\cap H_a$ each have area $a^2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.56]
+\foreach \d/\xx/\name in {3.5/0/{d=L/2},2/10/{d=2L/7}}{
+\begin{scope}[shift={(\xx,0)}]
+\draw[black!27] (0,0) rectangle (7,7);
+\begin{scope}
+\clip (0,\d)--(\d,0)--(7,{7-\d})--({7-\d},7)--cycle;
+\fill[ink!7] (0,0) rectangle (7,7);
+\fill[sea!35] (0,0) rectangle (1,7);
+\fill[sea!35] (6,0) rectangle (7,7);
+\end{scope}
+\draw[thick,ink] (0,\d)--(\d,0)--(7,{7-\d})--({7-\d},7)--cycle;
+\draw[sea,densely dashed] (1,0)--(1,7) (6,0)--(6,7);
+\node[below] at (1,0) {\small $a$};
+\node[below] at (6,0) {\small $L-a$};
+\node[below] at (3.5,-.56) {\small $\name$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Two distance images. With $a=L/7$, each shaded end has
+area $a^2$ in both projections.}\label{fig:diamonds}
+\end{figure}
+
+\begin{lemma}\label{lem:cover}
+Let $I_{s,t}$ be the union of the closed images of the triangles
+of $\mathcal T$ under $(f_s,f_t)$. Every point of $P_d$ at distance
+greater than $3$ from its boundary lies in $I_{s,t}$. In particular,
+up to an error bounded by $C(L+1)$, the union covers the area of $P_d$
+and that of $P_d\cap H_a$. Every lattice point of $I_{s,t}$ is the
+image of a vertex.
+\end{lemma}
+\begin{proof}
+Parametrize the boundary edges by the corresponding intervals of
+length $\delta$ in $S$. The polygonal map obtained from \eqref{eq:int}
+differs from the exact distance curve by at most $1+\delta$ per
+coordinate, hence by less than $3$ in Euclidean norm. A straight-line
+homotopy therefore preserves its odd winding about any point as in
+the statement. If such a point were missed, the projected triangles
+would give a mod-two bounding chain for that polygonal loop in the
+punctured plane, contradicting the odd winding. This uses only the
+boundary identity for $\mathcal T$. The boundary strip has area
+$O(L+1)$ by covering the four sides by fixed-width rectangles and
+endpoint disks.
+
+On each triangle both integer coordinates vary by at most one.
+Its image lies in a closed lattice unit square. A lattice point in
+that square is a corner, so it can belong to the triangle image only
+as the image of a vertex.
+\end{proof}
+
+\section{Counting vertices with one reference projection}
+Fix $a=L/7$ henceforth. In the reference projection $(f_0,f_{L/2})$,
+choose one vertex over every occupied lattice point of $P_{L/2}$.
+Call the chosen vertices representatives and write $e$ for the number
+of all other vertices. Write $\mathcal R$ for the triangles of
+$\mathcal T$ with three representatives and $\mathcal R_0$ for those
+in $\mathcal R$ whose range of $f_0$ meets $(-\infty,a]\cup[L-a,\infty)$.
+
+\begin{lemma}\label{lem:reference}
+With absolute constants, we have
+\begin{align}
+ |V(G)| &\ge \tfrac12L^2+e-O(L+1),\label{eq:sites}\\
+ |\mathcal R|&\le L^2+O(L+1),&
+ |\mathcal R_0|&\le 4a^2+O(L+1).\label{eq:small}
+\end{align}
+For any $s,t$, the union of the $(f_s,f_t)$-images of all triangles
+in $\mathcal T\setminus\mathcal R$ has area at most $4e$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:cover} accounts for every lattice point of the diamond
+outside a fixed-width boundary strip. The number of such points is
+at least $L^2/2-O(L+1)$, by surrounding them by unit squares centered
+at the points and allowing one more unit of boundary width. This
+gives \eqref{eq:sites}.
+
+Each triangle of $\mathcal R$ projects onto half of a unique
+lattice square, since its three images are distinct corners. At most
+two such triangles can use the same square. Indeed, the representatives
+are unique. Three distinct triangles on four vertices force all
+six graph edges to be present. Adding the four faces of that tetrahedron
+modulo two would preserve the boundary and reduce the size of
+$\mathcal T$, contrary to minimality. This replacement is allowed
+because we took the minimum over graph triangles.
+
+The squares so used have disjoint interiors and lie in a fixed-width
+neighborhood of $P_{L/2}$. Those used by $\mathcal R_0$ lie within
+fixed distance of $P_{L/2}\cap H_a$, since some vertex lands in the
+strip. The respective counts are therefore at most
+$L^2/2+O(L+1)$ and $2a^2+O(L+1)$. Multiplying by two gives
+\eqref{eq:small}.
+
+For the last assertion, a triangle outside $\mathcal R$ has a vertex
+among the $e$ others. The entire projected triangle lies in the square of side
+two centered at the image of that vertex, by the edge bounds.
+The union of the $e$ squares has area at most $4e$.
+\end{proof}
+
+\section{The seven-coordinate inequality}
+Take the anchors $t_i=ia$ for $0\le i\le 6$. For a triangle $\sigma$
+write $A_{ij}(\sigma)$ for the area of its image under
+$(f_{t_i},f_{t_j})$ and $B_{0j}(\sigma)$ for the portion of this image
+area in $H_a$. Our weighted count uses
+\[
+ W(\sigma)=\sum_{0\le i<j\le6} A_{ij}(\sigma)
+                     +\sum_{j=1}^6 B_{0j}(\sigma).
+\]
+
+\begin{lemma}\label{lem:color}
+For each $\sigma\in\mathcal R$,
+\[
+ W(\sigma)\le 8+\tfrac52\,\mathbf 1_{\{\sigma\in\mathcal R_0\}}.
+\]
+\end{lemma}
+\begin{proof}
+Color each nonconstant coordinate by the vertex on which it takes
+its exceptional value. Give constant coordinates arbitrary colors.
+Equal colors force image area zero, and different colors give at most
+$1/2$. Indeed, up to translation and sign, each nonconstant coordinate
+is the affine function with values $1,0,0$ at the three vertices,
+in some order.
+
+With three colors the most unequal-color pairs among seven labels
+occur at class sizes $3,2,2$, giving $16$. In this case at most five
+of the six pairs involving label zero are unequal-color pairs. In
+all other cases there are at most $15$ unequal-color pairs, and at
+most six involving zero. Thus the first sum is always at most $8$,
+and when the strips are counted we still have
+$W(\sigma)\le\max(16+5,15+6)/2=21/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In the 21 projections, the areas demanded by the boundary add to
+\[
+ \sum_{k=1}^{6}(7-k)\,2ka(7-k)a=392a^2=8L^2.
+\]
+Each of the six projections involving label zero demands a further
+$2a^2$ in the two strips when these are counted twice. Lemma~\ref{lem:cover}
+loses only $O(L+1)$ in these 27 terms. In each term the union of images
+of triangles outside $\mathcal R$ costs at most $4e$ by
+Lemma~\ref{lem:reference}. Subadditivity of area now gives
+\begin{align*}
+ 8L^2+12a^2
+ &\le \sum_{\sigma\in\mathcal R} W(\sigma)+108e+O(L+1)\\
+ &\le 8|\mathcal R|+\tfrac52|\mathcal R_0|+108e+O(L+1)\\
+ &\le 8L^2+10a^2+108e+O(L+1).
+\end{align*}
+Here we used Lemma~\ref{lem:color} and then \eqref{eq:small}.
+The difference $2a^2$ forces $e\ge a^2/54-O(L+1)$. Substitution in
+\eqref{eq:sites} and $a=\delta n/14$ give the result.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed the
+proof and wrote the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BW} J. Briggs and C. Wells,
+\href{https://arxiv.org/abs/2602.17859v1}{A discrete view of Gromov's filling area conjecture},
+arXiv:2602.17859v1 (2026), \S\S1--2 and Question~4.2.
+\bibitem{Cos} M. Cossarini,
+\href{https://arxiv.org/abs/2009.02415}{Discrete surfaces with length and area and minimal fillings of the circle},
+arXiv:2009.02415 (2020).
+\bibitem{Gro} M. Gromov,
+\href{https://doi.org/10.4310/jdg/1214509283}{Filling Riemannian manifolds},
+\emph{J. Differential Geom.} \textbf{18} (1983), 1--147.
+\bibitem{He} R. He,
+\href{https://arxiv.org/abs/2605.08909v1}{An upper bound for discrete isometric filling of cycles},
+arXiv:2605.08909v1 (2026), Theorem~1.
+\bibitem{McS} E. J. McShane,
+\href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{Extension of range of functions},
+\emph{Bull. Amer. Math. Soc.} \textbf{40} (1934), 837--842.
+\end{thebibliography}
+\end{document}

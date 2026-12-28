@@ -1,0 +1,828 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\KG}{K_{\mathrm G}}
+\newcommand{\sph}{\mathbb S^{d-1}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\src}{\operatorname{Sym}}
+\newcommand{\rd}{\operatorname{rank}}
+
+\DeclareMathOperator{\Impart}{Im}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={No finite dimension attains the real Grothendieck constant}}
+\title[Dimension and the real Grothendieck constant]{No finite dimension attains\\ the real Grothendieck constant}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+We prove that the real Grothendieck constant of order $d$ is strictly
+smaller than the unrestricted real Grothendieck constant for every finite
+$d$, answering a question of Brunner, Pironio, Ac\'in, Gisin, M\'ethot
+and Scarani. The gap is uniform over the two matrix sizes. Equality would give
+a rotation-invariant operator on the sphere for which almost every
+realization of an optimal Gaussian rounding attains the sign optimum.
+We show that the positive and negative parts of its output satisfy the
+same system of differential equations as the output itself. The Fourier
+transforms of these two parts must then use parallel directions. This
+forces a one-dimensional restriction on the rounding, in contradiction
+with the one-dimensional inequality of K\"onig and Tomczak-Jaegermann
+and the strict improvement of Krivine's bound. We also show that
+the entanglement of formation must diverge for any sequence of quantum
+correlation strategies approaching the universal ratio.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a real $m$-by-$n$ matrix $M$ let
+\[
+ S(M)=\max_{\varepsilon_i,\delta_j\in\{-1,1\}}
+        \Big|\sum_{i,j}M_{ij}\varepsilon_i\delta_j\Big|,
+ \qquad
+ V_d(M)=\max_{u_i,v_j\in\sph}
+        \Big|\sum_{i,j}M_{ij}\langle u_i,v_j\rangle\Big|.
+\]
+The real Grothendieck constant of order $d$ is
+$\KG(d)=\sup_{M\ne0} V_d(M)/S(M)$, where the matrix sizes are
+unrestricted. Grothendieck's inequality \cite{Gro,Pis} says that
+$\KG=\sup_d\KG(d)$ is finite.
+
+\begin{main}\label{th:gap}
+For every positive integer $d$ there is a number $\delta_d>0$ such that
+\[
+        V_d(M)\le(\KG-\delta_d)\,S(M)
+\]
+for every finite real matrix $M$.
+\end{main}
+
+Brunner, Pironio, Ac\'in, Gisin, M\'ethot and Scarani \cite[p.~4]{Bru}
+asked in 2008 whether $\KG(N)<\KG$ for all finite $N$, in connection
+with testing the dimension of a quantum system. Theorem~\ref{th:gap}
+proves this strict inequality. The existence of dimension witnesses
+with binary outcomes, which motivated the question, was established
+by Bri\"et, Buhrman and Toner \cite{BBT} by comparing two vector
+dimensions directly. We give a consequence for entanglement in
+Section~\ref{sec:quantum}.
+
+Thus any sequence of vector strategies whose ratios tend to $\KG$
+must use unbounded dimension, even along every subsequence.
+The theorem gives no estimate on $\delta_d$. Whether there is a
+strict increase at \emph{every} consecutive pair of orders is a
+separate question.
+
+The distinction between the size of an inequality and the dimension
+of a strategy matters here. Ganz \cite[Theorem 1.1]{Ganz} proved a
+uniform gap when the number of nonzero entries in every row and column
+is bounded. He identified bounded vector dimension with unrestricted
+matrix size as a different problem \cite[p.~2]{Ganz}. In the latter
+setting there is no bound on the number of terms entering an individual
+sign decision. Indeed the limiting operator in our proof may have a
+distributional kernel. Quantitative bounds on individual orders and
+applications to Bell inequalities appear in \cite{DVP}.
+
+\subsection*{The argument}
+Suppose a fixed order $d$ suffices. Averaging near-extremal matrices over
+rotations gives a single operator $T$ on the sphere with sign optimum
+$\beta=1/\KG$ and eigenvalue one on linear functions. We use the exact
+Gaussian rounding representation of Heilman, Jones and Malavolta
+\cite{HJM}, also proved in coefficient form by Ganz \cite{Ganz}.
+As in \cite{Ganz}, equality forces pointwise optimality of a sign
+decision. We use the rate at which this optimality is lost when the
+Gaussian input is perturbed.
+
+Here is the mechanism in the case of ordinary Gaussian coordinates.
+Let $A$ have independent standard Gaussian entries. For a suitable pair
+of signs $f,g$ the function $u\mapsto f(Au)$ is almost surely a best
+response to $u\mapsto g(Au)$. At the north pole $e_1$ the response
+uses only $x=Ae_1$. Call the value of $T[g(A\,\cdot\,)]$ there $L$.
+It may depend on all columns, including $y=Ae_2$. It satisfies
+\[
+    (\partial_{x_i}\partial_{y_j}-\partial_{x_j}\partial_{y_i})L=0.
+\]
+These are the ultrahyperbolic equations familiar from John's work on
+integral geometry \cite{John}. The reason for the equations is that
+the coefficients of $x$ and $y$ in $Au$ are the scalars $u_1$ and $u_2$.
+
+The difficult step is to keep these equations after separating the
+positive and negative parts of $L$. Formally a derivative of $f(x)$
+appears on their common boundary. The sign $f$ is merely measurable.
+We regularize it by Gaussian noise and use a quadratic bound for the
+loss in the sign decision to make the boundary term tend to zero.
+This is the content of Section~\ref{sec:sign}.
+
+We can now exploit that the two parts are disjoint for the same $x$
+even with \emph{independent} choices of $y$ and the remaining columns.
+On taking Fourier transforms, only the frequencies dual to $x$ are
+added. John's equations specify the line containing each summand.
+If the two lines differ, the sum determines both summands. This
+contradicts disjointness. Sections~\ref{sec:separate}
+and~\ref{sec:recover} make this argument for distributions, recover
+the original Gaussian sign from the spherical operator, and treat
+the higher grades in the Gaussian representation. The final
+contradiction uses two theorems of Braverman, Makarychev, Makarychev
+and Naor \cite{BMMN}.
+
+\section{Two witnesses for equality}\label{sec:witness}
+
+\subsection{The spherical operator}
+Assume $\KG(d)=\KG$. By increasing $d$ if necessary we take $d\ge3$.
+Write $\sigma$ for probability area measure on $\sph$ and use the real
+$L^2$ pairing.
+
+\begin{lemma}\label{lem:T}
+There is a rotation-invariant self-adjoint contraction $T$ on
+$L^2(\sigma)$ which annihilates even functions, is the identity on
+linear functions and satisfies
+\begin{equation}\label{eq:opt}
+     |\langle F,TG\rangle|\le\beta
+     \qquad (|F|,|G|\le 1).
+\end{equation}
+The functional $K(\varphi)=(T\varphi)(e_1)$ on smooth functions is
+an odd distribution. Some $v\in\supp K$ has $v_2\ne0$.
+\end{lemma}
+\begin{proof}
+Take matrices and vectors with
+$\sum M_{ij}\langle u_i,v_j\rangle=1$ and $S(M)\to\beta$.
+On averaging over normalized Haar measure on the orthogonal group,
+the forms
+\[
+    B_M(F,G)=\sum M_{ij}\int F(Ru_i) G(Rv_j)\,\dd R
+\]
+have sign norms at most $S(M)$ and $L^2$ operator norms at most
+$\KG S(M)$. For the latter apply Grothendieck's inequality to
+the vectors $R\mapsto F(Ru_i)$ and $R\mapsto G(Rv_j)$, of norms
+$\norm F_2,\norm G_2$. Pass to a weak operator limit and project
+both arguments onto their odd parts. This preserves the bounds.
+The form is symmetric since each pair of unit vectors can be interchanged
+by an orthogonal transformation. For the coordinate functions $p_j$,
+$\sum_j\langle p_j,Tp_j\rangle=1=\sum_j\norm{p_j}_2^2$.
+Equality for a contraction gives $Tp_j=p_j$.
+
+Commutation with rotations implies commutation with the spherical
+Laplacian, by differentiating group orbits on smooth vectors.
+Consequently $T$ is bounded on every Sobolev space, so maps smooth
+functions continuously to smooth functions. This defines $K$.
+It is invariant under the stabilizer of $e_1$ and odd. If it were
+supported at the poles, $T$ on odd smooth functions would be a local
+differential operator. Indeed a distribution supported at a point is
+a finite sum of derivatives of point masses, and rotation of these
+jets by a smooth local choice of frame gives smooth coefficients.
+A positive order term would contradict $L^2$ boundedness by testing
+on a smooth cutoff times plane waves in a chart and extending oddly
+to the antipodal chart. The order-zero coefficient would be constant
+by rotation invariance and equal to one by the linear functions.
+An odd sign would then give $1\le\beta$, which is false since the
+two-by-two Hadamard matrix gives $\KG\ge\sqrt2$.
+Rotation around $e_1$ now gives the last assertion.
+\end{proof}
+
+\subsection{Graded signs}
+Fix independent standard Gaussian coordinates $Z_a$, indexed by the
+positive integers, with countably many coordinates of each grade
+$r_a=1,2,\ldots$. Write $\gamma$ for their joint law.
+The involution $\iota$ multiplies $Z_a$ by $(-1)^{r_a}$. Oddness of
+a Gaussian function means oddness under $\iota$. The normalized
+product Hermite polynomial with multi-index $\alpha$ has grade
+$\sum_a r_a\alpha_a$. Let $\Pi_j$ be the orthogonal projection
+onto grade $j$. For odd signs $f,g$ put
+\[
+       c_j=\langle\Pi_j f,\Pi_j g\rangle,\qquad
+       H_c(t)=\sum_{j\ge1}c_jt^j.
+\]
+By Cauchy--Schwarz $\sum_j|c_j|\le1$, so evaluation at $t=\iii$ is
+allowed. We use the following representation theorem.
+\begin{theorem}[{\cite[Lemma 3.5(ii)]{HJM}, \cite[Proposition 2.1]{Ganz}}]\label{th:round}
+There is a probability law on coefficient sequences $c$, supported
+on sequences realized by pairs of graded odd signs, with
+$\E c_j=\beta\,\mathbf1_{\{j=1\}}$.
+\end{theorem}
+
+For a fixed realizing pair take independent standard Gaussian tensors
+$A_a$ in the finite-dimensional Euclidean spaces
+$E_a=\src^{r_a}\R^d$ with the induced tensor inner product. Set
+\[
+ Z_a(u)=\langle A_a,u^{\otimes r_a}\rangle,\qquad
+ F_A(u)=f(Z(u)),\qquad G_A(u)=g(Z(u)).
+\]
+At each $u$ the array $Z(u)$ has law $\gamma$. Since
+$\E Z_a(u)Z_a(v)=\langle u,v\rangle^{r_a}$, the Hermite identity gives
+\[
+        \E_A F_A(u)G_A(v)=H_c(\langle u,v\rangle).
+\]
+For $0<\rho<1$ let $P_\rho$ act as multiplication by $\rho^j$
+on grade $j$. Equivalently replace each input $z_a$ by
+$\rho^{r_a}z_a+\sqrt{1-\rho^{2r_a}}\,Z'_a$ and average over a fresh
+standard Gaussian vector $Z'$.
+
+Set $m_j=K(v\mapsto v_1^j)$. Equivalently $m_j$ is the sum of the
+pairings $\langle h,T h\rangle$ over the coordinate functions of
+$u\mapsto u^{\otimes j}$, by rotation invariance. In particular
+$m_1=1$ and $|m_j|\le1$. We have
+\begin{equation}\label{eq:payoff}
+   \E_A\langle (P_\rho f)(Z(\cdot)),T G_A\rangle
+         =\sum_{j\ge1}m_j\rho^j c_j\qquad (0<\rho\le 1).
+\end{equation}
+To justify this for a distributional $K$, first use finite Hermite
+polynomials. Their expected products are polynomials, to which $K$
+applies directly. Pass to the limit on the left by Cauchy--Schwarz
+and on the right by the continuity of the coefficient map from
+$L^2\times L^2$ to $\ell_1$.
+
+\begin{lemma}\label{lem:pair}
+There are graded odd signs $f,g$ and $\rho_k\uparrow1$ such that
+\begin{align}
+ \Impart H_c(\iii)&>\frac{2}{\pi}\log(1+\sqrt2),\label{eq:strict}\\
+ D_\rho:=\beta-\sum m_j\rho^j c_j&=O(1-\rho)
+                   \qquad(\rho=\rho_k).\label{eq:loss}
+\end{align}
+For this pair $D_1=0$.
+\end{lemma}
+\begin{proof}
+Under Theorem~\ref{th:round}, $D_\rho$ is nonnegative by
+\eqref{eq:opt} and \eqref{eq:payoff} and has expectation
+$\beta(1-\rho)$. By Fatou's lemma along $\rho=1-1/n$ the lower
+limit of $D_\rho/(1-\rho)$ is finite almost surely. On the other hand
+$\E\Impart H_c(\iii)=\beta>(2/\pi)\log(1+\sqrt2)$ by the strict
+improvement of Krivine's bound \cite[Theorem 1.1]{BMMN}. Choose one
+sequence having both properties, pass to a subsequence and fix any
+realization of that sequence. Continuity gives $D_1=0$.
+\end{proof}
+
+\section{Splitting an optimal response}\label{sec:sign}
+
+Write $e=e_1$ and $z=Z(e)$. We use $L(A)=(TG_A)(e)$ in the following
+precise sense. Approximate $g$ in $L^2(\gamma)$ by finite Hermite
+polynomials $p$. For these polynomials evaluation after applying $T$
+is well defined and
+\begin{equation}\label{eq:L2}
+  \E_A |(T[p(Z(\cdot))])(e)|^2
+   =\E_A\norm{T[p(Z(\cdot))]}_2^2\le\norm p_2^2,
+\end{equation}
+by rotation invariance. Thus the evaluations converge in $L^2$ of the
+tensor array, defining $L$. All expectations involving the value at
+$e$ below agree with those obtained by integrating the pole against
+$\sigma$ and using an ordinary $L^2$ representative of $TG_A$.
+For instance this follows for the first absolute moment by
+\eqref{eq:L2}. From \eqref{eq:opt} and $D_1=0$ we obtain
+\[
+    \beta=\E f(z)L\le \E |L|=\E_A\norm{TG_A}_1\le\beta.
+\]
+Consequently $f(z)L=|L|$ almost surely. In particular,
+\begin{equation}\label{eq:cost}
+    \E\big[|L|\,|f(z)-P_\rho f(z)|\big]=D_\rho .
+\end{equation}
+
+\subsection{Coordinates and growth}
+Write $A^{(n)}=(A_1,\ldots,A_n)$ and $A^{>n}$ for the remaining array.
+For a tensor in $E_a$, identify it with its homogeneous polynomial of
+degree $r_a$ on $\R^d$. Choose two basis vectors $U_a,V_a$ whose
+polynomials on the sphere are
+\begin{equation}\label{eq:XY}
+ (U_a(v),V_a(v))=
+ \begin{cases}
+   (v_1,v_2),&r_a\text{ odd},\\
+   (v_1^2,v_1v_2),&r_a\text{ even}.
+ \end{cases}
+\end{equation}
+To obtain the homogeneous polynomials, multiply the expressions by
+the appropriate power of $\sum_j v_j^2$. Complete $V_a$ to a basis
+of the polynomials vanishing at $e$, and adjoin $U_a$. Write
+$A_a=x_a U_a+y_a V_a+B_a$ in these coordinates. Thus $x_a=z_a$
+and $B_a$ lies in the remaining coordinate space. No independence of
+$x_a,y_a,B_a$ within a row is assumed.
+
+We will take Fourier transforms of finite blocks with a fixed tail.
+For this purpose, for every $n$ and $R\ge1$,
+\begin{equation}\label{eq:growth}
+    \int_{\norm{A^{(n)}}\le R}\E_{A^{>n}} |L(A)|^2\,\dd A^{(n)}
+           \le C_n R^{N_n},\qquad N_n=\sum_{a\le n}\dim E_a ,
+\end{equation}
+where the integral uses Lebesgue measure. To see this, dilate the
+Gaussian law on the first $n$ tensors by $R$. The law remains invariant
+under simultaneous rotations of the input sphere. Under this law the
+second moment of $L$ is at most one. Indeed, first truncate the new
+density relative to the original law by a constant. This bounded
+rotation-invariant weight allows the passage to the limit in
+\eqref{eq:L2}, and $\norm{TG_A}_2\le1$ almost surely. Monotone
+convergence removes the truncation. The dilated Lebesgue density on
+the ball is bounded below by $c_n R^{-N_n}$. This proves
+\eqref{eq:growth}. In particular for almost every tail each finite
+slice belongs to $L^2$ with a weight $(1+\norm{A^{(n)}})^{-b_n}$
+for some finite $b_n$, by summing over dyadic shells.
+
+\subsection{The differential equations}
+Define $L_+=\max(L,0)$, $L_-=\max(-L,0)$.
+
+\begin{proposition}\label{prop:john}
+For every $n$ and almost every fixed tail, each of $L,L_+,L_-$ satisfies
+on the first $n$ tensors, in distributions,
+\begin{equation}\label{eq:john}
+       J_{ab}H:=(\partial_{x_a}\partial_{y_b}
+                  -\partial_{x_b}\partial_{y_a})H=0
+       \qquad(1\le a,b\le n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For polynomial inputs this is the chain rule. At each $v$ the
+coefficient $U_a(v)V_b(v)-U_b(v)V_a(v)$ vanishes by
+\eqref{eq:XY}. Applying $T$ and evaluating at $e$ preserves the
+identity. Approximation as in \eqref{eq:L2} gives the equations for
+$L$. More explicitly, one can pass to a subsequence converging in
+$L^2$ on the first block with its Gaussian law for almost every
+tail. This implies local $L^2$ convergence with Lebesgue measure.
+
+We show next that $f(z)L$ satisfies the same equations. For each
+fixed $a$ we have
+\begin{equation}\label{eq:der}
+     \E\big[|L|\,|\partial_{x_a}P_\rho f(z)|\big]
+       \longrightarrow0\qquad (\rho=\rho_k\uparrow1).
+\end{equation}
+In fact, write $z'$ for the input with components
+$\rho^{r_j} z_j+\sqrt{1-\rho^{2r_j}}\,Z'_j$ in the definition of
+$P_\rho$. Differentiation of the one-dimensional Gaussian density gives
+\[
+ \partial_{x_a}P_\rho f(z)=
+    \frac{\rho^{r_a}}{\sqrt{1-\rho^{2r_a}}}
+    \E_{Z'}\big[ Z'_a(f(z')-f(z))\big].
+\]
+Since $f(z)$ is a sign, the average of $|f(z')-f(z)|$ over $Z'$
+equals $|P_\rho f(z)-f(z)|$. Under the measure with density $|L|$,
+H\"older's inequality with exponents $4$ and $4/3$ therefore bounds the
+left side of \eqref{eq:der} by
+\[
+ C(1-\rho)^{-1/2}\big(\E |L|\big)^{1/4}D_\rho^{3/4}
+       =O((1-\rho)^{1/4}).
+\]
+Here $Z'$ is independent of $A$ and we used \eqref{eq:cost}
+and \eqref{eq:loss}.
+
+On every finite block $P_\rho f$ has a version smooth in the $x$
+coordinates, by Gaussian convolution, and is independent of $y,B$.
+The distributional product rule on that block gives
+\[
+ J_{ab}\big((P_\rho f)L\big)
+  =\partial_{y_b}\big((\partial_{x_a}P_\rho f)L\big)
+   -\partial_{y_a}\big((\partial_{x_b}P_\rho f)L\big).
+\]
+The quantities inside these two derivatives tend to zero in $L^1$
+by \eqref{eq:der}, and $(P_\rho f)L\to fL$ in $L^1$ by
+\eqref{eq:cost}. As before, take a subsequence on which these
+convergences hold locally in the first block for almost every tail.
+This proves \eqref{eq:john} for $|L|=fL$, and hence for both parts.
+\end{proof}
+
+\section{Disjointness forces parallel frequencies}\label{sec:separate}
+
+The following lemma contains the geometric part of the proof. Use the
+Fourier transform with kernel $\exp(-\iii\langle x,\xi\rangle)$. All
+supports of distributions below are distributional supports.
+\begin{lemma}\label{lem:parallel}
+Let $U,V$ be functions of $(x,y,b)\in\R^n\times\R^n\times\R^q$,
+both square integrable with a weight $(1+|(x,y,b)|)^{-a}$ for some
+finite $a$. Suppose that both satisfy \eqref{eq:john} and that
+\begin{equation}\label{eq:disjoint}
+           U(x,y,b)V(x,y',b')=0\qquad\text{almost everywhere}.
+\end{equation}
+If $(\eta,\xi,\zeta)\in\supp\widehat U$ and
+$(\eta',\xi',\zeta')\in\supp\widehat V$, then $\xi,\xi'$ are linearly
+dependent.
+\end{lemma}
+
+\begin{proof}
+The equations imply
+$(\eta_i\xi_j-\eta_j\xi_i)\widehat U=0$ for all $i,j$, and similarly
+for $\widehat V$. On $\xi\ne0$ we may therefore use
+\begin{equation}\label{eq:recon}
+             \eta=\lambda\xi,\qquad
+             \lambda=\frac{\langle\eta,\xi\rangle}{|\xi|^2}
+\end{equation}
+inside smooth test functions paired with $\widehat U$. This is
+stronger than a statement about support. Each component of
+$\eta-\lambda\xi$ is a smooth combination of the minors annihilating
+$\widehat U$. A smooth function vanishing on \eqref{eq:recon}
+is locally a sum of these components times smooth functions,
+by integrating its first derivatives along the segment to $\lambda\xi$.
+This accounts for possible derivatives in a distribution.
+
+The Fourier transform of the left side of \eqref{eq:disjoint} combines
+the two frequency triples by the map
+\[
+ \mathcal P:(\eta,\xi,\zeta;\eta',\xi',\zeta')
+        \longmapsto(\eta+\eta',\xi,\zeta,\xi',\zeta').
+\]
+Work on the open region where $\xi,\xi'$ are linearly independent.
+On the support allowed by \eqref{eq:recon} and its primed analogue,
+$\mathcal P$ has a smooth inverse onto its image. Indeed, with $B$
+the matrix with columns $\xi,\xi'$, we recover
+\[
+       \binom{\lambda}{\lambda'}=
+       (B^{\mathsf T} B)^{-1}B^{\mathsf T}(\eta+\eta').
+\]
+This also proves that on these supports the inverse image of a
+compact subset of the region is compact.
+
+For precision, multiply both Fourier transforms by smooth compact
+cutoffs equal to one near zero, dilated to radius $R$, obtaining
+$U_R,V_R$ after inverse transformation. The product with independent
+$(y,b)$ and $(y',b')$ has transform, up to a fixed nonzero factor,
+$\mathcal P_*(\widehat U_R\otimes\widehat V_R)$. This is the ordinary
+product formula for compactly supported Fourier distributions.
+It follows as well by applying those distributions to the product of
+the two exponentials. The regularizations converge in the original
+weighted $L^2$ spaces. Indeed translation by $h$ there has norm at most
+$(1+|h|)^{a/2}$ for $a\ge0$, and the regularizing kernels are Schwartz
+approximate identities. The products converge to zero in tempered
+distributions by Cauchy--Schwarz. To see the latter estimate, one may
+first integrate a Schwartz test function against the two factors in
+the independent variables with polynomial weights, then apply
+Cauchy--Schwarz in $x$.
+
+For any smooth test compactly supported in the independent region,
+the pairing with the pushforward stabilizes for large $R$ by the
+compactness just proved. It is thus zero. Conversely, any compact
+test on the source in that region can be evaluated on the reconstructed
+variables $\lambda\xi,\lambda'\xi'$ and multiplied by a compact cutoff
+on the target which equals one near the image of its support.
+The pullback agrees with the original test on the two constraints.
+Their difference is annihilated by the tensor product, by the
+minor equations as explained above. Hence
+$\widehat U\otimes\widehat V$ vanishes on the independent region.
+The support of a tensor product of nonzero distributions is the product
+of their supports, proving the lemma.
+\end{proof}
+
+\subsection{From random tails to one direction}
+For $n\ge1$ let $\oo_n=\{a\le n:r_a\text{ odd}\}$ and write
+$\xi_{\oo_n}$ for the coordinates dual to the corresponding $y_a$.
+For $H=L,L_+,L_-$ put $H^{[n]}=\E[H\mid A^{(n)}]$.
+
+\begin{proposition}\label{prop:one}
+For each $n$, all the vectors $\xi_{\oo_n}$ arising from
+$\supp\widehat{L^{[n]}}$ lie in a common subspace of dimension at most
+one.
+\end{proposition}
+\begin{proof}
+Fix $n$. First take one vector from
+$\supp\widehat{L_+^{[n]}}$ and one from
+$\supp\widehat{L_-^{[n]}}$. If their indicated projections were
+independent, choose tests with compact frequency supports in small
+neighborhoods of the two points, nonzero on the respective
+distributions, so that all pairs of projections remain independent.
+In physical variables this gives Schwartz functions $\phi_+,\phi_-$
+on the first $n$ tensors. The random variables
+\[
+     W_\pm(A^{>n})
+       =\int L_\pm(A)\phi_\pm(A^{(n)})\,\dd A^{(n)}
+\]
+are integrable by \eqref{eq:growth}, with nonzero expectations.
+For $m\to\infty$, the conditional expectations
+$\E[W_\pm\mid A^{>m}]$ converge in $L^1$ to these constants by
+the reverse martingale theorem and the triviality of the independent
+tail. Thus for some $m\ge n$ there is a set of positive probability
+of tails beyond $m$ on which both integrals, now averaged also over
+rows $n+1,\ldots,m$, are nonzero.
+
+Fix such a tail satisfying \eqref{eq:growth} in its weighted $L^2$
+consequence and Proposition~\ref{prop:john}. The two tests on the
+first $m$ rows are the original tests times the Gaussian densities of
+the added rows. Their Fourier supports retain the restriction on the
+first $n$ rows. On the other hand, for a common $x$ the sign $f(z)$
+is fixed even when $y$ and the complementary tensor coordinates vary
+independently in the two factors. Thus $L_+,L_-$ on these rows satisfy
+\eqref{eq:disjoint} by Fubini's theorem. Lemma~\ref{lem:parallel}
+contradicts the nonzero pairings. For tests with unbounded frequency
+support in the extra rows one may first apply compact cutoffs there
+and use convergence in Schwartz space.
+
+Finally, reflecting the input sphere across $v_1=0$ changes $L$ to
+$-L$ because $G_A$ is odd and $T$ commutes with all orthogonal
+transformations. It exchanges the conditional positive and negative
+parts as the tail has invariant law. On every odd row this reflection
+fixes the tensor $V_a$, whose polynomial on the sphere is $v_2$.
+The two projected supports therefore coincide. Pairwise dependence
+between them implies the claim, since $L^{[n]}=L_+^{[n]}-L_-^{[n]}$.
+\end{proof}
+
+\section{Recovering the Gaussian sign}\label{sec:recover}
+
+Let $g_n$ denote the function of $n$ independent Gaussian variables
+obtained by averaging $g$ over the remaining variables. Thus
+$|g_n|\le1$ and $g_n(\iota z)=-g_n(z)$.
+
+\begin{lemma}\label{lem:recover}
+For each $n$, the function $g_n$ depends almost everywhere on the
+even-grade variables and at most one real linear combination of the
+odd-grade variables.
+\end{lemma}
+\begin{proof}
+The two operations of evaluating at $e$ after applying $T$ and of
+averaging over the tail commute here. More precisely, for any Schwartz
+test $\psi$ on the first $n$ tensors,
+\begin{equation}\label{eq:K}
+ \langle L^{[n]},\psi\rangle=
+ K\left(v\mapsto\int \psi(A^{(n)})
+      g_n\big((\langle A_a,v^{\otimes r_a}\rangle)_{a\le n}\big)
+       \,\dd A^{(n)}\right).
+\end{equation}
+For smooth compact tests one can first weight the Gaussian law by
+the test divided by its positive density. The resulting bounded
+weight allows one to average the $L^2$ equality on the sphere over
+the tensors. Evaluation at $e$ is justified by smoothing the test in
+the rotation variable. Explicitly, for each $u=Re$ the value to use
+for $TG_A(u)$ is $L(R^{-1}A)$, where rotations act on all tensor
+slots. This agrees with $TG_A$ in the product $L^2$ space by the
+polynomial approximation in \eqref{eq:L2}. After integration against
+the test it depends smoothly on $u$, since rotation can be moved to
+the test and the tail law is invariant. The same is true of the
+function inside $K$, and $T$ maps smooth functions to smooth
+functions. Their equality after applying $T$, initially almost
+everywhere, thus holds at $e$. Approximation by compact tests gives
+\eqref{eq:K} for Schwartz tests by \eqref{eq:growth}. Rotation
+derivatives of all orders on the right can still be moved to the test.
+
+Define the map into the dual tensor space
+\[
+  \Phi(v,\tau)=(\tau_a v^{\otimes r_a})_{a\le n},
+          \qquad v\in\sph,\quad \tau\in\R^n,
+\]
+using the Euclidean inner products to identify tensors with covectors.
+Formula \eqref{eq:K} gives, with a nonzero normalization constant,
+\begin{equation}\label{eq:push}
+            \widehat{L^{[n]}}=\mathrm{const}\,
+                         \Phi_*(K\otimes\widehat g_n).
+\end{equation}
+Indeed the Fourier transform in a tensor $A_a$ of a function of
+$\langle A_a,v^{\otimes r_a}\rangle$ is supported on the line through
+$v^{\otimes r_a}$ and is the one-variable transform along that line
+times a transverse point mass. This follows by orthogonal coordinates,
+since $|v^{\otimes r_a}|=1$. Applying the joint formula against a
+Schwartz test and then applying $K$ proves \eqref{eq:push}.
+The restriction of the test along $\Phi$ is smooth in $v$ with
+Schwartz bounds in $\tau$.
+
+We record why the pushforward cannot hide a nonzero frequency.
+Off $\tau=0$ the map is a proper two-to-one immersion onto its image
+away from the origin, with the two inputs related by
+$(v,\tau)\mapsto(-v,\iota\tau)$. In fact any nonzero row determines
+the line $\R v$ and then all coefficients are determined after the
+choice of sign of $v$. The differential in a tangent direction to
+the sphere is perpendicular in each row to $v^{\otimes r_a}$ and
+is nonzero in a nonzero row for a nonzero tangent vector. Properness
+follows from $|\Phi|=|\tau|$. Both factors of the distribution in
+\eqref{eq:push} change sign under their respective involutions.
+Thus the two sheets add. More explicitly, a test supported near
+one preimage can be copied to the second by the involution. The
+result descends to the local embedded image, where a smooth test
+extends to an ambient smooth test by local coordinates and a cutoff.
+So for every $v\in\supp K$ and $0\ne\tau\in\supp\widehat g_n$,
+\begin{equation}\label{eq:detect}
+                 \Phi(v,\tau)\in\supp\widehat{L^{[n]}} .
+\end{equation}
+
+Fix $v$ as in Lemma~\ref{lem:T} with $v_2\ne0$. The coordinates of
+$\Phi(v,\tau)$ dual to $y_a$ at the odd grades are exactly
+$v_2\tau_a$ by \eqref{eq:XY}. Hence Proposition~\ref{prop:one}
+places the odd projection of $\supp\widehat g_n$ in a subspace of
+dimension at most one. A bounded function with Fourier support in
+a linear subspace is constant along the perpendicular directions
+up to null sets. For example, convolve with a Schwartz approximate
+identity having compact Fourier support. The resulting smooth
+function is polynomial in the perpendicular variables by the
+structure theorem for distributions supported on a subspace, and
+boundedness makes it constant in these variables. Pass to the limit
+in distributions. This proves the lemma.
+\end{proof}
+
+\subsection{The last inequality}
+We spell out the one-dimensional input with its normalization. If
+$h,k$ are odd real functions bounded by one under standard Gaussian
+measure on $\R$ and $h_j,k_j$ their normalized Hermite coefficients,
+then
+\begin{equation}\label{eq:ktj}
+      \left|\Impart\sum_{j\ge0}\iii^j h_j k_j\right|
+             \le\frac{2}{\pi}\log(1+\sqrt2).
+\end{equation}
+Indeed the imaginary part on the left before taking absolute values
+is
+\[
+    \frac1{\sqrt2\,\pi}\int_{\R^2}
+    h(\sqrt2\,x)k(\sqrt2\,y)e^{-(x^2+y^2)/2}\sin(xy)\,\dd x\,\dd y
+\]
+by Mehler's formula at $\iii$. One can first evaluate at $\iii r$
+for $0<r<1$ by analytic continuation and let $r\uparrow1$.
+The kernels are bounded by a common integrable Gaussian near this
+limit and the coefficient series converges absolutely.
+Inequality \eqref{eq:ktj} is therefore Theorem 1.3 of \cite{BMMN},
+which proves the one-dimensional result announced by K\"onig and
+Tomczak-Jaegermann. The sign version implies the bounded version
+by averaging independent threshold signs.
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Take $f,g$ from Lemma~\ref{lem:pair}. For the first $n$ coordinates
+let $f_n,g_n$ be their conditional expectations. We apply the multiplier
+$\iii^j$ on grade $j$ to $g_n$. This multiplier factors into reflections
+of the coordinates and a multiplier on the odd-grade variables alone.
+Indeed reflect coordinate $a$ by the sign $(-1)^{\lfloor r_a/2\rfloor}$.
+Then multiply each Hermite product by $\iii^\ell$, where $\ell$ is
+its \emph{ordinary} total Hermite degree in the odd-grade coordinates.
+The product of the two factors is precisely
+$\iii^{\sum r_a\alpha_a}$.
+
+Fix the even coordinates. The reflected $g_n$ depends on at most one
+unit Gaussian linear coordinate in the odd variables by
+Lemma~\ref{lem:recover}. If it is independent of them, oddness makes
+it zero. Otherwise rotate to this coordinate, which preserves ordinary
+Hermite degree. Averaging $f_n$ over the remaining odd variables reduces
+the pairing to \eqref{eq:ktj}. Both functions in the resulting scalar
+pairing are odd and bounded by one. Integrating over the even
+coordinates gives
+\[
+   \left|\Impart\sum_j\iii^j\langle\Pi_j f_n,\Pi_j g_n\rangle\right|
+          \le\frac{2}{\pi}\log(1+\sqrt2).
+\]
+Since $f_n\to f$ and $g_n\to g$ in $L^2$, the limit contradicts
+\eqref{eq:strict}. This rules out $\KG(d)=\KG$ for every finite $d$.
+\end{proof}
+
+\begin{corollary}
+If $M$ has matrix rank at most $d\ge1$, then
+$\sup_k V_k(M)\le \KG(d)S(M)$. In particular, near equality in the
+unrestricted real inequality requires matrix rank tending to infinity.
+\end{corollary}
+\begin{proof}
+With $v_j$ fixed, an optimal $u_i$ is parallel to
+$\sum_j M_{ij}v_j$ when the latter is nonzero. These sums span a space
+of dimension at most $d$. Choose all $u_i$ in this space, with the
+zero-objective case immediate. Then optimize the $v_j$ within the
+same space by the identical argument.
+\end{proof}
+
+
+\section{Entanglement near the extremal ratio}\label{sec:quantum}
+
+For a finite real matrix normalized by $S(M)=1$, a bipartite quantum
+strategy with two outcomes per measurement has score
+\[
+ b=\left|\sum_{ij} M_{ij}\operatorname{Tr}
+            (\rho(A_i\otimes B_j))\right|.
+\]
+Here $\rho$ is a state on a finite-dimensional bipartite space and
+the observables are Hermitian contractions. Tsirelson's correspondence
+\cite{Ts} identifies the unrestricted optimum with $V(M)=\sup_d V_d(M)$.
+Thus the supremum of $b$ over all such matrices and strategies is
+$\KG$. For a pure state let $p_1\ge p_2\ge\cdots$ denote the eigenvalues
+of either reduced state, padded by zeros. These are the \emph{squares}
+of the Schmidt coefficients.
+
+\begin{main}\label{th:ent}
+If $p_1\ge\eta>0$, set $N=\lceil 2/\eta\rceil$ and
+$h=\eta/(4N)$. Then
+\begin{equation}\label{eq:ent}
+   1-\frac{b}{\KG}\ \ge\
+      \frac{\eta}{1+4/h^2}\left(1-\frac{\KG(N^2)}{\KG}\right)>0.
+\end{equation}
+Consequently the largest Schmidt weight tends to zero along every
+sequence of pure strategies whose scores tend to $\KG$. For arbitrary
+mixed states achieving such scores the entanglement of formation
+tends to infinity.
+\end{main}
+
+The issue here is uniformity over the games. There are specific
+families of XOR games forcing large entanglement for exact and
+approximate strategies \cite{Slo,OV}. Theorem~\ref{th:ent} applies
+to \emph{any} family approaching the universal ratio. A rank
+lower bound alone would allow most of the state to remain in one
+Schmidt coefficient.
+
+\begin{proof}
+We use probabilities $r_i,s_j$ for which
+\begin{equation}\label{eq:weight}
+ \Big|\sum M_{ij}\langle u_i,v_j\rangle\Big|
+   \le V(M)\left(\sum r_i|u_i|^2\right)^{1/2}
+             \left(\sum s_j|v_j|^2\right)^{1/2}
+\end{equation}
+for all real Hilbert vectors. For completeness the Gram matrix
+semidefinite program for $V(M)$ has diagonal one and objective
+matrix $\tfrac12\left(\begin{smallmatrix}0&M\\M^{\mathsf T}&0\end{smallmatrix}\right)$.
+By strict feasibility its dual gives diagonal weights $a_i,c_j$
+of total sum $V(M)$ whose diagonal matrix dominates the objective
+matrix. They are nonnegative. Rescaling $a,c$ by reciprocal positive
+factors preserves feasibility by congruence, so each sum is $V(M)/2$.
+Normalize them to probabilities and apply the dual inequality after
+rescaling the two families of vectors by reciprocal factors. Optimizing
+the scaling gives \eqref{eq:weight}.
+
+Restrict the observables to the Schmidt supports and work in Schmidt
+bases. In the real Hilbert space of Hermitian matrices with the
+Hilbert--Schmidt inner product use the vectors
+\[
+ (U_i)_{kl}=(p_kp_l)^{1/4}(A_i)_{kl},\qquad
+ (W_j)_{kl}=(p_kp_l)^{1/4}\overline{(B_j)_{kl}}.
+\]
+Their inner products are the pure-state correlators. Since the rows
+and columns of a contraction have squared norm at most one,
+\[
+ \norm{U_i}_{\rm HS}^2+
+ \frac12\sum_{k,l}(\sqrt{p_k}-\sqrt{p_l})^2|(A_i)_{kl}|^2
+     =\sum_{k,l}\frac{p_k+p_l}{2}|(A_i)_{kl}|^2\le1,
+\]
+and likewise for $W_j$. If $\delta=1-b/\KG$, \eqref{eq:weight}
+and $V(M)\le\KG$ imply that each weighted average of squared vector
+norms is at least $(1-\delta)^2$. The average of each displayed loss
+term is therefore at most $2\delta$.
+
+As $p_{N+1}\le1/(N+1)<\eta/2$, some $k\le N$ satisfies
+$p_k-p_{k+1}\ge\eta/(2N)$. Across the partition after $k$, the
+square roots differ by at least $h$. Thus the off-diagonal blocks
+together have average squared Hilbert--Schmidt norm at most
+$4\delta/h^2$ on each side. Their contribution to the score is
+at most $4\KG\delta/h^2$ by \eqref{eq:weight}.
+
+Let $P=\sum_{j\le k}p_j$. By the same arithmetic--geometric mean
+estimate within each diagonal block, the first blocks have squared
+norm at most $P$ and the remaining ones at most $1-P$. The first
+blocks live in real dimension $k^2$. The sum of the three bounds is
+\[
+       (1-\delta)\KG \le P\KG(N^2)+(1-P)\KG+4\KG\delta/h^2 .
+\]
+Use $P\ge\eta$ and Theorem~\ref{th:gap} to obtain \eqref{eq:ent}.
+
+For a mixed strategy let $c_\eta$ be the positive right side of
+\eqref{eq:ent}. In every pure-state decomposition the total weight
+of components with $p_1\ge\eta$ is at most $\delta/c_\eta$, by the
+triangle inequality. All other components have entropy at least
+$\log_2(1/\eta)$ bits. Taking the infimum of average entropies over
+decompositions gives a lower bound
+$(1-\delta/c_\eta)\log_2(1/\eta)$ on the entanglement of formation.
+First let $\delta\to0$, then $\eta\downarrow0$.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed
+the argument and prepared the manuscript. The Gaussian representation
+and the strict numerical comparison used in the proof are prior
+theorems, as specified in Sections~\ref{sec:witness}
+and~\ref{sec:recover}.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BMMN} M. Braverman, K. Makarychev, Y. Makarychev and A. Naor,
+\emph{The Grothendieck constant is strictly smaller than Krivine's bound},
+Forum Math. Pi \textbf{1} (2013), e4.
+\href{https://arxiv.org/abs/1103.6161v3}{arXiv:1103.6161v3}.
+\bibitem{BBT} J. Bri\"et, H. Buhrman and B. Toner,
+\emph{A generalized Grothendieck inequality and nonlocal correlations
+that require high entanglement}, Comm. Math. Phys. \textbf{305}
+(2011), 827--843. \href{https://arxiv.org/abs/0901.2009}{arXiv:0901.2009}.
+\bibitem{Bru} N. Brunner, S. Pironio, A. Ac\'in, N. Gisin,
+A. A. M\'ethot and V. Scarani, \emph{Testing the dimension of Hilbert spaces},
+Phys. Rev. Lett. \textbf{100} (2008), 210503.
+\href{https://arxiv.org/abs/0802.0760v2}{arXiv:0802.0760v2}.
+\bibitem{DVP} S. Designolle, T. V\'ertesi and S. Pokutta,
+\emph{Better bounds on finite-order Grothendieck constants},
+\href{https://arxiv.org/abs/2409.03739v4}{arXiv:2409.03739v4} (2026).
+\bibitem{Ganz} D. Ganz, \emph{A bounded-degree gap for the real
+Grothendieck constant},
+\href{https://hexagonmath.org/abs/2612.09267v1}{Hexagon 2612.09267v1} (2026).
+\bibitem{Gro} A. Grothendieck, \emph{R\'esum\'e de la th\'eorie
+m\'etrique des produits tensoriels topologiques}, Bol. Soc. Mat.
+S\~ao Paulo \textbf{8} (1953), 1--79.
+\bibitem{HJM} S. Heilman, C. Jones and G. Malavolta,
+\emph{Primal/Dual Method for the Grothendieck Constant},
+\href{https://arxiv.org/abs/2610.10477v2}{arXiv:2610.10477v2} (2026).
+\bibitem{John} F. John, \emph{The ultrahyperbolic differential equation
+with four independent variables}, Duke Math. J. \textbf{4} (1938),
+300--322.
+\bibitem{OV} D. Ostrev and T. Vidick, \emph{Entanglement of approximate
+quantum strategies in XOR games}, Quantum Inf. Comput. \textbf{18}
+(2018), 617--631. \href{https://arxiv.org/abs/1609.01652}{arXiv:1609.01652}.
+\bibitem{Pis} G. Pisier, \emph{Grothendieck's theorem, past and present},
+Bull. Amer. Math. Soc. \textbf{49} (2012), 237--323.
+\bibitem{Slo} W. Slofstra, \emph{Lower bounds on the entanglement
+needed to play XOR non-local games}, J. Math. Phys. \textbf{52}
+(2011), 102202. \href{https://arxiv.org/abs/1007.2248}{arXiv:1007.2248}.
+\bibitem{Ts} B. S. Tsirelson, \emph{Quantum analogues of the Bell
+inequalities. The case of two spatially separated domains},
+J. Soviet Math. \textbf{36} (1987), 557--570.
+\end{thebibliography}
+\end{document}

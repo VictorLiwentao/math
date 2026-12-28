@@ -1,0 +1,502 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{134966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and Codex (OpenAI)},pdftitle={Kalton's Holder extension conjecture}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\barc}{\operatorname{bar}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Fr}{\mathcal F}
+\newcommand{\B}{\mathbb B}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title[Kalton's H\"older extension conjecture]{Kalton's H\"older extension conjecture}
+\author{Wentao Li}
+\author{Codex (OpenAI)}
+\date{December 27, 2026}
+\begin{document}
+\begin{abstract}
+Every $\alpha$-H\"older map from a subset of an arbitrary metric space into
+$n$-dimensional Hilbert space extends with loss at most
+$C n^{\alpha-1/2}$ for $1/2\le\alpha\le1$. This proves the upper bound
+conjectured by Kalton. The extension at a point is the centroid of an
+intersection of balls about the prescribed values. As the point moves, we
+compare these intersections in two ways. Concentration of linear functionals
+controls large changes, while comparison of their positive and negative
+parts controls small changes. For targets with modulus of convexity of
+power type $q$, the same argument gives loss $C n^{\max\{\alpha-1/q,0\}}$,
+with $C$ depending only on the convexity estimate.
+\end{abstract}
+\maketitle
+
+\section{The extension and its modulus}
+
+If $A$ is a subset of a metric space $(M,d)$ and $Z$ is a normed space,
+write
+\[
+ [f]_{\alpha,A}=\sup_{\substack{a,b\in A\\a\ne b}}
+             \frac{\|f(a)-f(b)\|_Z}{d(a,b)^\alpha}
+ \qquad (f:A\to Z,\quad 0<\alpha\le1).
+\]
+A constant map has seminorm zero. All vector spaces are real.
+
+\begin{main}\label{hilbert}
+Let $1/2\le\alpha\le1$ and $n\ge1$. For every $A\subseteq M$ and
+every $\alpha$-H\"older map $f:A\to\ell_2^n$ there exists an extension
+$F:M\to\ell_2^n$ satisfying
+\[
+                  [F]_{\alpha,M}\le C n^{\alpha-1/2}[f]_{\alpha,A}
+\]
+for a numerical constant $C$.
+\end{main}
+
+Kalton conjectured this estimate after Problem~11.3 of \cite{Kalton}.
+We use the formulation of Naor and Rabani \cite[(2) and footnote~1]{NR},
+who noted that the exponent in the two displays of Problem~11.3 was
+printed on the wrong side. The endpoint $\alpha=1/2$ has loss one by
+Minty's theorem \cite{Minty}. At $\alpha=1$ one can extend the $n$
+coordinates separately with no loss in each and then take their Euclidean
+norm. The problem is to interpolate these bounds when the prescribed
+data have only the intermediate regularity. Theorem~\ref{hilbert} proves
+the conjectured upper bound. The question of a matching lower bound
+is asked separately in \cite[Question~2]{NR}.
+
+We give one formula for all dimensions and exponents. Normalize
+$[f]_{\alpha,A}=1$ and assume $A$ is closed and nonempty. Write $B$
+for the closed unit ball of the target. At every $x\notin A$ take
+\begin{equation}\label{formula}
+ K_x=\bigcap_{a\in A} \big(f(a)+8d(x,a)^\alpha B\big),
+ \qquad
+ F(x)=\barc K_x=\frac{1}{|K_x|}\int_{K_x} z\,\dd z ,
+\end{equation}
+where $|\cdot|$ denotes Lebesgue measure. Set $F=f$ on $A$. The factor
+eight leaves room in every ball around the value at a nearby data point.
+The intersection therefore has nonempty interior, and the position of
+its centroid relative to each prescribed value is immediate.
+
+The difficulty is to compare two centroids well inside $M\setminus A$.
+Put $\delta=d(x,A)$ and $h=d(x,y)/\delta$. In units of $\delta^\alpha$
+the two bodies have bounded radii and differ by dilations of size $1+O(h)$
+about a common point. Volume comparison alone costs a factor $n$ when
+$h$ is small. A linear functional of norm one, however, typically fluctuates
+by only $O(1/\sqrt n)$ on either body. We center the functional before
+comparing volumes, which replaces $nh$ by $\sqrt n\,h$. For $nh\ge1$
+we estimate the mass of one body beyond a median of the other. This gives
+$\sqrt h$ irrespective of the dimension. The two estimates meet at
+$h=1/n$, precisely where the ratio to $h^\alpha$ is largest.
+
+\subsection{Power-type convexity}
+We use the following convention for the modulus of convexity. For
+$q\ge2$ and $\kappa>0$ assume
+\begin{equation}\label{conv}
+ \left\|\frac{u+v}{2}\right\|\le 1-\kappa\|u-v\|^q
+ \qquad (u,v\in B).
+\end{equation}
+The parallelogram law gives \eqref{conv} with $q=2$ and $\kappa=1/8$
+in Hilbert space. Indeed the square of the norm on the left is at most
+$1-\|u-v\|^2/4$.
+
+\begin{main}\label{general}
+Suppose the $n$-dimensional space $Z$ satisfies \eqref{conv}, and let
+$0<\alpha\le1$. Every $\alpha$-H\"older map $f:A\to Z$ has an extension
+to $M$ satisfying
+\begin{equation}\label{bound}
+ [F]_{\alpha,M}\le C(q,\kappa)\,
+       n^{\max\{\alpha-1/q,0\}}[f]_{\alpha,A}.
+\end{equation}
+After normalization and extension to the closure, \eqref{formula}
+gives such an extension.
+\end{main}
+
+In particular this proves the estimates for $\ell_r^n$, $1<r<\infty$,
+in \cite[(12)]{NR}. We verify this consequence in Section~\ref{examples},
+along with the logarithmic bound for extending maps from finite sets
+into Hilbert space. The last section gives Kalton's application to the
+geometry of Lipschitz-free spaces.
+
+\section{Stability of centroids}\label{centroids}
+
+For a convex body $K$ let $\mu_K$ be normalized Lebesgue measure on
+$K$ and write $\Ex_K$ for integration against $\mu_K$. Suppose for now
+that $K\subset RB$ contains the origin and that for some $b>0$,
+\begin{equation}\label{pinch}
+ u,v\in K \quad\Longrightarrow\quad
+ \frac{u+v}{2}+ b\|u-v\|^q B\ \subset K.
+\end{equation}
+The Minkowski sum on the left is a ball about the midpoint. We will
+apply this condition only with $R$ fixed and $b$ independent of $n$.
+Throughout this section $C,c>0$ may depend on $R,b,q$.
+
+\begin{lemma}\label{tail}
+Let $\ell\in Z^*$ have norm one and let $m$ be a median of $\ell$
+under $\mu_K$. Then, for $t>0$,
+\[
+  \mu_K\{|\ell-m|\ge t\}\le 4\exp(-2bnt^q/R),
+  \qquad
+  \Ex_K|\ell-m|\le C n^{-1/q}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take $D=K\cap\{\ell\le m\}$ and $E=K\cap\{\ell\ge m+t\}$.
+Assume $|E|>0$. Every pair from $D\times E$ has distance at least $t$.
+For $z\in (D+E)/2$, condition \eqref{pinch} gives $z+bt^q B\subseteq K$.
+Writing $h_K(\phi)=\sup_{w\in K}\phi(w)$, we obtain for every $\phi\in Z^*$
+\[
+ \phi(z)\le h_K(\phi)-bt^q\|\phi\|_*
+            \le(1-bt^q/R)h_K(\phi).
+\]
+The inserted ball has radius at most $R$. Hence separation by linear
+functionals puts $(D+E)/2$ inside $(1-bt^q/R)K$.
+By the Brunn--Minkowski inequality \cite{Gardner},
+\[
+  \sqrt{|D|\,|E|}\le |(D+E)/2|
+        \le (1-bt^q/R)^n |K|.
+\]
+Since $|D|\ge |K|/2$, the upper tail has probability at most
+$2\exp(-2bnt^q/R)$. Applying the same argument to $-\ell$ controls
+the lower tail. Integrating in $t$ proves the second assertion.
+\end{proof}
+
+\begin{proposition}\label{stability}
+Suppose $K,L\subseteq RB$ are convex bodies containing the origin.
+Assume $K$ satisfies \eqref{pinch} and that $0<\eps\le1/2$ satisfies
+\[
+                 (1-\eps)K\subseteq L,\qquad
+                 (1-\eps)L\subseteq K .
+\]
+Then
+\[
+ \|\barc K-\barc L\|\le
+ C\min\{n^{1-1/q}\eps,\ \eps^{1/q}\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a norm-one functional $\ell$, and take the median $m$ from
+Lemma~\ref{tail} for $K$. Write $\rho=1-\eps$ and $D=\rho^{-2n}$.
+If $U$ is uniform on $L$, the law of $\rho U$ is supported in $K$
+and has density at most $D$ relative to $\mu_K$. Indeed its density on
+$\rho L$ is $|K|/(\rho^n|L|)$ and $|L|\ge\rho^n|K|$. The same comparison
+holds with $K,L$ interchanged. Also,
+$|\ell(\rho u)-\ell(u)|\le R\eps$ for $u\in RB$.
+
+\smallskip\noindent
+\emph{Small movements.}
+Suppose $n\eps\le1$. The two nonnegative functions
+$g_+=(\ell-m)_+$ and $g_-=(m-\ell)_+$ are $1$-Lipschitz. The density
+comparisons give
+\[
+ \Ex_L g_+ \le D\Ex_K g_+ +R\eps,\qquad
+ \Ex_K g_- \le D\Ex_L g_- +R\eps.
+\]
+The second comparison is made in the reverse direction because $g_-$
+is subtracted when the mean is reconstructed. Together they give
+\begin{align*}
+ \Ex_L\ell-\Ex_K\ell
+ &\le (D-1)\Ex_K g_+ + (1-D^{-1})\Ex_K g_- +2R\eps\\
+ &\le (D-1)\Ex_K|\ell-m|+2R\eps .
+\end{align*}
+Now $D\le\exp(4n\eps)$, so $D-1\le C n\eps$. Lemma~\ref{tail}
+bounds the last display by $C n^{1-1/q}\eps$. Using $-\ell$ gives
+the opposite inequality. Centering before the comparison is essential
+here, since the median itself can be of order one.
+
+\smallskip\noindent
+\emph{Larger movements.}
+If $n\eps\ge1$, the same domination and Lemma~\ref{tail} give
+\[
+ \mu_L\{|\ell-m|\ge R\eps+t\}
+ \le\min\{1,\ 4\exp(4n\eps-2bnt^q/R)\}.
+\]
+For $t\ge (4R\eps/b)^{1/q}$ the second term is at most
+$4\exp(-bnt^q/R)$. Integrating the two ranges separately gives
+\[
+  \Ex_L|\ell-m|
+   \le R\eps+(4R\eps/b)^{1/q}+C n^{-1/q}\le C\eps^{1/q}.
+\]
+The same final bound for $\Ex_K|\ell-m|$ follows from
+Lemma~\ref{tail}. Taking the supremum over $\ell$ proves the claim.
+\end{proof}
+
+\section{The intersections of balls}
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+The empty set and constant maps allow constant extensions. By continuity
+and completeness we may first extend to $\overline A$ with the same
+seminorm, then divide by that seminorm. In these normalized units
+\begin{equation}\label{point}
+                      \|f(s)-f(a)\|\le d(s,a)^\alpha
+                      \quad (s,a\in A).
+\end{equation}
+If $M=A$, there is nothing more to do. Fix $x\notin A$, set
+$\delta=d(x,A)>0$, and choose $a\in A$ with $d(x,a)\le2\delta$.
+
+\smallskip\noindent
+\emph{Local geometry.}
+Consider any $y$ with $h=d(x,y)/\delta\le1/8$. Divide the metric
+by $\delta$, translate the target by $-f(a)$ and divide target
+coordinates by $\delta^\alpha$. In these coordinates $\delta=1$,
+$f(a)=0$, and \eqref{point} still holds. For $w=x,y$ and $s\in A$
+write $r_w(s)=8d(w,s)^\alpha$. We have
+\[
+ r_w(s)\ge 7,\quad r_w(a)\le24,\qquad
+ \|f(s)\|\le d(w,s)^\alpha+d(w,a)^\alpha\le r_w(s)/8+3.
+\]
+Here $d(y,A)\ge7/8$ and we used subadditivity of the power $\alpha$.
+Consequently $\|f(s)\|\le (5/8)r_w(s)$ and
+\begin{equation}\label{inner}
+                     B\subset K_w\subset 24B .
+\end{equation}
+The first inclusion uses the slack in every constraint. The second
+uses just the ball indexed by $a$. In particular \eqref{formula} is
+well defined, even for unbounded $A$ with no nearest point to $x$.
+
+The ratios of the two radii at $s$ lie between $1-h$ and $1+h$
+when $r_x(s)$ is the denominator. Both $r_y(s)/r_x(s)$ and its
+reciprocal are at least $1-h$. For $u\in K_x$ we thus have
+\[
+ \|(1-4h)u-f(s)\|
+    \le (1-4h)r_x(s)+4h\|f(s)\|
+    \le (1-3h/2)r_x(s)\le r_y(s).
+\]
+The same computation in reverse gives
+\begin{equation}\label{mutual}
+               (1-4h)K_x\subset K_y,\qquad
+               (1-4h)K_y\subset K_x .
+\end{equation}
+
+\smallskip\noindent
+\emph{A uniform midpoint estimate.}
+The radii in the intersection need not be bounded. We check that
+nevertheless \eqref{pinch} holds with
+\[
+       R=24,\qquad b=\min\{\kappa\,64^{1-q},48^{-q}\}.
+\]
+Let $u,v\in K_x$ and write $r=r_x(s)$. If $r\le64$, apply
+\eqref{conv} to $(u-f(s))/r$ and $(v-f(s))/r$ to obtain
+\[
+   \left\|\frac{u+v}{2}-f(s)\right\|
+      \le r-\kappa r^{1-q}\|u-v\|^q\le r-b\|u-v\|^q.
+\]
+If $r>64$, the left side is at most $24+r/8+3\le r-1$ by
+\eqref{inner}, and $b\|u-v\|^q\le1$. Thus every defining ball
+contains the same smaller ball around the midpoint.
+
+\smallskip\noindent
+\emph{Returning to the original metric.}
+The centroid commutes with translation and dilation. Applying
+Proposition~\ref{stability} to \eqref{mutual} and undoing the
+normalization proves that, for $0<h\le1/8$,
+\begin{equation}\label{master}
+ \|F(x)-F(y)\|\le C(q,\kappa)\delta^\alpha
+                   \min\{n^{1-1/q}h,\ h^{1/q}\}.
+\end{equation}
+If $\alpha\ge 1/q$, use the first term when $h\le1/n$ and the
+second when $h\ge1/n$. In both cases the minimum is at most
+$n^{\alpha-1/q}h^\alpha$. If $\alpha\le1/q$, use $h^{1/q}\le h^\alpha$.
+
+Finally, the centroid of a convex body belongs to that body.
+Thus for every $z\in M$, including $z\in A$, one has
+$\|F(z)-f(s)\|\le 8d(z,s)^\alpha$ for each $s\in A$.
+This covers pairs meeting $A$. For $d(x,y)>\delta/8$ the point
+$a$ chosen above has $d(x,a)\le16d(x,y)$ and $d(y,a)\le17d(x,y)$.
+Comparison through $f(a)$ proves \eqref{bound} in this remaining
+case. Multiplying by the original seminorm completes the proof.
+\end{proof}
+
+Theorem~\ref{hilbert} follows by taking $q=2$ and $\kappa=1/8$.
+
+\section{Examples and finite data}\label{examples}
+
+\begin{corollary}\label{lr}
+For $1<r<\infty$ put $q=\max\{r,2\}$. Every $\alpha$-H\"older
+map $f:A\to\ell_r^n$, $0<\alpha\le1$, admits an extension to $M$
+with loss at most $C_r n^{\max\{\alpha-1/q,0\}}$.
+\end{corollary}
+
+\begin{proof}
+For $r\ge2$, the scalar inequality
+\[
+ \left|\frac{s+t}{2}\right|^r+\left|\frac{s-t}{2}\right|^r
+ \le \left(\frac{s^2+t^2}{2}\right)^{r/2}
+ \le \frac{|s|^r+|t|^r}{2}
+\]
+follows from the comparison of the $\ell_r$ and $\ell_2$ norms
+on two coordinates and convexity. Summing over coordinates and
+using $(1-u)^{1/r}\le1-u/r$ gives \eqref{conv} with $\kappa=2^{-r}/r$.
+
+For $1<r<2$, consider $H(t)=\|z+tw\|_r^2$. At points where the
+nontrivial coordinates of $v=z+tw$ are nonzero, differentiation gives
+\[
+ H''(t)\ge2(r-1)\|v\|_r^{2-r}\sum_i |v_i|^{r-2}w_i^2
+         \ge 2(r-1)\|w\|_r^2 .
+\]
+For the first inequality the discarded term is a nonnegative square
+times a nonnegative coefficient. For the second, apply H\"older's
+inequality with exponents $2/r$ and $2/(2-r)$ to
+$|w_i|^r=(|v_i|^{r-2}w_i^2)^{r/2}|v_i|^{(2-r)r/2}$.
+Identically zero coordinates may be omitted. Since $H$ is $C^1$,
+$H(t)-(r-1)t^2\|w\|_r^2$ is convex across the finitely many remaining
+exceptional points as well. Its midpoint inequality on $[0,1]$ gives
+\[
+ \left\|\frac{u+v}{2}\right\|_r^2
+ \le\frac{\|u\|_r^2+\|v\|_r^2}{2}-\frac{r-1}{4}\|u-v\|_r^2 .
+\]
+Thus \eqref{conv} holds with $q=2$ and $\kappa=(r-1)/8$. Apply
+Theorem~\ref{general}.
+\end{proof}
+
+\begin{corollary}\label{finite}
+If $A\subset M$ has $N\ge2$ points and $f:A\to H$ takes values
+in a Hilbert space, there is an extension with
+\[
+ [F]_{\alpha,M}\le C(\log(2N))^{\alpha-1/2}[f]_{\alpha,A}
+             \qquad (1/2\le\alpha\le1).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the dimension reduction in \cite{JL}, as in \cite[(3)]{NR}.
+There is a contraction $J:f(A)\to\ell_2^m$ with $m\le C\log(2N)$
+whose inverse on its image is $3$-Lipschitz. Extend $J\circ f$ to
+$M$ by Theorem~\ref{hilbert}. Extend the inverse of $J$ to
+$\ell_2^m$ by Kirszbraun's theorem \cite{Kirszbraun}, preserving its
+Lipschitz constant, and compose.
+\end{proof}
+
+\section{The application to convex sets}\label{free}
+
+We give the application proposed by Kalton in the remark following
+\cite[Theorem~8.5]{Kalton}. The key comparison is between the
+exponents $\alpha/2$ and $\alpha-1/2$. They remain strictly separated
+for every $\alpha<1$.
+
+For a pointed metric space $(K,d,o)$ write $\Lip_0^\alpha(K)$ for
+the real-valued $\alpha$-H\"older functions vanishing at $o$, with
+the seminorm above as norm. Write $\Fr_\alpha(K)$ for the closed
+linear span in its dual of the point evaluations $\delta_z$.
+Thus $\Fr_\alpha(K)^*=\Lip_0^\alpha(K)$ and
+$\|\delta_z-\delta_w\|=d(z,w)^\alpha$. A map $g:K\to\ell_2^m$
+induces a bounded linear operator $T:\Fr_\alpha(K)\to\ell_2^m$
+by $T\delta_z=g(z)-g(o)$, of norm $[g]_{\alpha,K}$. Indeed, pairing
+with unit vectors reduces the norm upper bound to the defining
+duality, and testing differences of evaluations gives the reverse.
+
+\begin{corollary}\label{application}
+Let $K$ be a closed bounded convex subset of a Banach space with
+infinite-dimensional affine span. If $0<\alpha<1$, then
+$\Fr_\alpha(K)$ is not an $\mathcal L_1$-space and
+$\Lip_0^\alpha(K)$ is not isomorphic to $\ell_\infty$. If $K$ is
+compact, its little H\"older space is not isomorphic to $c_0$.
+\end{corollary}
+
+\begin{proof}
+For each $m\ge2$, choose a simplex in $K$ of sufficiently large
+dimension. By Dvoretzky's theorem applied to the linear space parallel
+to its affine hull, there exist $p\in K$, $s>0$, and a linear map $U$
+with
+\[
+       p+U B_2^m\subset K,\qquad
+       s|v|_2\le\|Uv\|\le2s|v|_2\quad (v\in\R^m).
+\]
+Indeed one may take $p$ in the relative interior of the simplex
+and scale the almost Euclidean ball to fit. On $p+U B_2^m$ the
+map $p+Uv\mapsto v$ has seminorm at most $2^{1-\alpha}s^{-\alpha}$.
+By Theorem~\ref{general} it extends to $K$. The induced operator $T$
+therefore satisfies
+\begin{equation}\label{tops}
+ \|T\|\le C s^{-\alpha}m^{\max\{\alpha-1/2,0\}},\qquad
+ T(\delta_{p+Uu}-\delta_{p-Uu})=2u\quad (u\in S^{m-1}).
+\end{equation}
+
+The absolutely $2$-summing norm $\pi_2(T)$ is the least $P$ such that
+\[
+ \sum_i \|Tv_i\|^2\le P^2
+       \sup_{\varphi\in B_{\Fr_\alpha(K)^*}}\sum_i|\varphi(v_i)|^2
+\]
+for every finite list of vectors $v_i$. Test this inequality on
+$v(u)=\delta_{p+Uu}-\delta_{p-Uu}$ with $u$ uniform on $S^{m-1}$.
+Finite weighted sums follow by multiplying each vector by the square
+root of its weight. They pass to the integral since $v$ is uniformly
+continuous on the sphere and the functions $|\varphi(v(\cdot))|^2$
+are uniformly equicontinuous over the dual unit ball.
+
+For such a $\varphi$ the scalar function $\varphi(v(u))$ is odd
+and has H\"older seminorm at most $2(2s)^\alpha$. Its median is
+zero. Concentration on the Euclidean sphere \cite[Theorem~2.7]{Kalton}
+therefore gives, for every $t>0$,
+\[
+ \Pr\{|\varphi(v(u))|> 2(2s)^\alpha t^\alpha\}
+                      \le C\exp(-cmt^2).
+\]
+Indeed each of the two sign sets has measure at least one half, and
+the corresponding tail stays at distance at least $t$ from the
+opposite sign set. Integration bounds the second moment by
+$C s^{2\alpha}m^{-\alpha}$. By \eqref{tops} the second moment on the
+left of the summing inequality is four, so
+\[
+ \frac{\pi_2(T)}{\|T\|}\ge
+ c\,m^{\alpha/2-\max\{\alpha-1/2,0\}}
+      = c\, m^{\min\{\alpha,1-\alpha\}/2}.
+\]
+This diverges. Grothendieck's theorem gives a uniform bound on this
+ratio for a fixed $\mathcal L_1$ domain \cite[Theorem~2.6 and
+Section~8]{Kalton}. The same bound would hold if the dual were
+isomorphic to $\ell_\infty$, by applying the theorem to $T^{**}$
+on the bidual, then restricting to the original space. Here we use
+that $\ell_\infty^*$ is an abstract $L_1$ space. Finally, in the
+compact case the space of functions whose H\"older quotients tend
+uniformly to zero at small scales has bidual $\Lip_0^\alpha(K)$
+\cite[Theorem~6.1]{Kalton}. Its being isomorphic to $c_0$ would
+contradict the assertion just proved.
+\end{proof}
+
+\subsection*{Contributions}
+Wentao Li initiated the investigation. Codex (OpenAI) developed
+the arguments and wrote the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Gardner} R.~J. Gardner,
+\href{https://doi.org/10.1090/S0273-0979-02-00941-2}{The Brunn--Minkowski inequality},
+\emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{39} (2002), 355--406.
+
+\bibitem{JL} W.~B. Johnson and J. Lindenstrauss,
+\href{https://doi.org/10.1090/conm/026/737400}{Extensions of Lipschitz mappings into a Hilbert space},
+\emph{Contemp. Math.} \textbf{26} (1984), 189--206.
+
+\bibitem{Kalton} N.~J. Kalton,
+\href{https://kaltonmemorial.missouri.edu/assets/docs/collect2004.pdf}{Spaces of Lipschitz and H\"older functions and their applications},
+\emph{Collect. Math.} \textbf{55} (2004), 171--217.
+
+\bibitem{Kirszbraun} M.~D. Kirszbraun,
+\href{https://doi.org/10.4064/fm-22-1-77-108}{\"Uber die zusammenziehende und Lipschitzsche Transformationen},
+\emph{Fund. Math.} \textbf{22} (1934), 77--108.
+
+\bibitem{Minty} G.~J. Minty,
+\href{https://doi.org/10.1090/S0002-9904-1970-12466-1}{On the extension of Lipschitz, Lipschitz-H\"older continuous, and monotone functions},
+\emph{Bull. Amer. Math. Soc.} \textbf{76} (1970), 334--339.
+
+\bibitem{NR} A. Naor and Y. Rabani,
+\href{https://doi.org/10.1007/s11856-017-1475-1}{On Lipschitz extension from finite subsets},
+\emph{Israel J. Math.} \textbf{219} (2017), 115--161.
+Numbering follows \href{https://arxiv.org/abs/1506.04398v1}{arXiv:1506.04398v1}.
+
+\end{thebibliography}
+\end{document}
