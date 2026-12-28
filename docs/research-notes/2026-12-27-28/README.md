@@ -13,7 +13,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
 | 01 | [Polar scaling depends on the channel](drafts/01-polar-scaling-depends-on-the-channel.md) · [PDF](preprints/polar-universality/paper.pdf) · [TeX](preprints/polar-universality/paper.tex) · [Check](drafts/polar.js) | **ProofAtlas 487 · Partial.** The proposed bounds separate erasure channels from other nontrivial symmetric channels at fixed error. Exact exponents remain undetermined. |
-| 02 | [Failure of a pure power law](drafts/02-failure-of-a-pure-power-law.md) | **ProofAtlas 487 · Partial.** For some fixed erasure channels, the gap exceeds the predicted power law by a positive power of the logarithm along a subsequence. |
+| 02 | [Failure of a pure power law](drafts/02-failure-of-a-pure-power-law.md) · [PDF](preprints/polar-power-law/paper.pdf) · [TeX](preprints/polar-power-law/paper.tex) | **ProofAtlas 487 · Partial.** For some fixed erasure channels, the gap exceeds the predicted power law by a positive power of the logarithm along a subsequence. |
 | 03 | [Goli–Hassani–Urbanke concavity conjecture](drafts/03-goli-hassani-urbanke-concavity-conjecture.md) · [PDF](preprints/polar-concavity/paper.pdf) · [TeX](preprints/polar-concavity/paper.tex) · [Check](drafts/midpoint.js) | **Separate question.** An integer calculation gives a reverse midpoint inequality at the 19th iterate. This concerns a separate conjecture about all iterates. |
 
 ## Probability and combinatorics
