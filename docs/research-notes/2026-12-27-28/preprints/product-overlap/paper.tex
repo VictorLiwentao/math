@@ -1,10 +1,10 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
-\definecolor{ink}{HTML}{104D69}
+\usepackage{lmodern,mathtools,amssymb,amsthm,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.10in,footskip=29pt,centering]{geometry}
+\definecolor{ink}{HTML}{16435E}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \hypersetup{pdfauthor={Wentao Li},pdftitle={A linear lower bound for the rescaled squared product overlap of multiqubit states},pdfsubject={Quantum information and Banach space theory}}
 \newtheorem{theorem}{Theorem}[section]
@@ -20,50 +20,53 @@
 \newcommand{\C}{\mathbb C}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\dist}{dist}
-\DeclareMathOperator{\Lip}{Lip}
 \setlength{\emergencystretch}{1.2em}
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \raggedbottom
-\title[Product overlap of multiqubit states]{A linear lower bound for the rescaled\\squared product overlap of multiqubit states}
+\setlength{\parindent}{1.45em}
+\title{\vspace{-2.8em}\Large\bfseries A linear lower bound for the rescaled\\squared product overlap of multiqubit states}
 \author{Wentao Li}
-\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
-\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
-
+\date{\normalsize December 28, 2026 \enspace$\cdot$\enspace Revised version}
 
 \newcommand{\HH}{\mathcal H}
 \begin{document}
+\maketitle
 \begin{abstract}
 Every pure state of $N$ qubits has squared overlap greater than
 $(N+1)/(e\,2^N)$ with a product state. In particular the least possible
 squared overlap, multiplied by $2^N$, cannot stay bounded. The proof
 aligns the one-coordinate perturbations of a product basis vector
 and uses a common phase to isolate their contribution. It gives a
-witness from any product basis using $N+1$ phase evaluations. We
+witness from any fixed choice of local bases using $N+1$ phase evaluations. We
 also treat unequal local dimensions and determine the leading term
 of the logarithmic deficit in maximal geometric entanglement.
 \end{abstract}
-\maketitle
+
 
 \section{Introduction}
-Given a unit vector $\psi$ in $(\C^2)^{\otimes N}$, let
-$\Lambda(\psi)$ be its largest absolute inner product with a unit
-product vector. A single coordinate in any orthonormal product basis
-gives $\Lambda(\psi)\ge 2^{-N/2}$. Can one choose $\psi$ separately for
-each $N$ so as to keep $\Lambda(\psi)\le C2^{-N/2}$ with an absolute
-constant $C$?
+How small can the largest product coefficient of an $N$-qubit state
+be made if the local bases may be chosen \emph{after} the state is
+specified? In any one orthonormal product basis the $2^N$ squared
+coefficients sum to one. Some coefficient therefore has modulus at
+least $2^{-N/2}$, with equality for the largest coefficient when they
+all have the same modulus. Allowing the basis to vary changes the scale
+of this lower bound.
 
-This is the complex qubit case of the question following
-Lemma 4.3 of Aubrun and M\"uller-Hermes \cite{AM}, who refer to
-Aubrun and Szarek \cite[Problem 8.27]{AS}. The distinction between
-fields is essential. For real tensors tested on real vectors a constant
-factor is possible \cite[Lemma 4.4]{real}. In the complex setting the
-problem also asks how close the maximal logarithmic geometric
-entanglement can come to $N$ bits, a question discussed in \cite{WG}.
+Let $\Lambda(\psi)$ denote the maximum absolute inner product of a
+unit vector $\psi$ with a unit product vector. In tensor terminology
+this is the injective norm of a Hilbert--Schmidt unit tensor.
+Aubrun and M\"uller-Hermes \cite[Section 4.1]{AM}, referring to
+Aubrun and Szarek \cite[Problem 8.27]{AS}, ask whether one can
+achieve $\Lambda(\psi)\le C2^{-N/2}$ with $C$ independent of $N$.
+The answer for real tensors tested on real vectors is positive
+\cite[Lemma 4.4]{real}. For complex qubits the probabilistic argument
+of \cite[Lemma 4.3]{AM} supplies an upper bound with
+$C$ of order $\sqrt{N\log N}$. We show that a factor of order at
+least $\sqrt{N}$ is necessary.
+
+\subsection{Main result}
 
 Let the local spaces be $\C^{d_i}$, $1\le i\le N$, with $N,d_i\ge1$,
 and put
@@ -88,13 +91,32 @@ In particular for $N$ qubits,
 \end{equation}
 \end{theorem}
 
-A perturbation in a single factor can use the coefficients on one
-coordinate line. The issue is to gain from all $S$ neighbors
-simultaneously without losing the gain to terms involving changes
-of several coordinates. We align the first-order terms within each
-factor, and then rotate all the perturbations by the same phase.
-The higher-order terms now have distinct degrees from the linear
-term and cannot cancel it in the mean square.
+The estimate also has an interpretation in quantum information.
+For a pure state, the logarithmic geometric entanglement is
+$-\log_2\Lambda(\psi)^2$ \cite{WG}. If $E_N$ is its largest value on
+$N$ qubits, the question above asks whether $N-E_N$ stays bounded.
+Combining \eqref{qubits} with a net argument, we obtain
+\[
+ N-E_N=\log_2 N+O(\log\log N)
+ \quad\text{as }N\longrightarrow\infty .
+\]
+Section~3 gives the estimates on both sides. A logarithmic factor
+remains between the two bounds on the least squared overlap.
+
+\subsection{One phase for all factors}
+A product basis vector has $S$ neighbors obtained by changing a
+single letter. Averaged over the choice of the vector, the squared
+mass of these neighbors is $S/D$. We choose a center with a large
+weighted sum of its own mass and the neighboring mass. At this center
+the neighboring coefficients determine a tangent direction in the
+product manifold. Perturbing in that direction makes the linear term
+of the overlap as large as the square root of the neighboring mass.
+
+The issue is that a perturbation large enough to see this gain also
+produces terms of every higher degree. A common complex phase
+separates the degrees in the mean square. Only $N+1$ choices of phase
+are needed, and the normalization cost is the same for each of them.
+Section~2 makes this construction explicit.
 
 \section{A deterministic product vector}
 Fix orthonormal bases $e_j^{(i)}$ and write
@@ -162,6 +184,22 @@ complex. Averaging only over two signs would keep the cross terms
 between degrees one and three.
 \end{remark}
 
+\subsection{The real obstruction}
+The contrast with real scalars is visible in the following elementary
+example of the phenomenon in \cite[Lemma 4.4]{real}. Consider the
+real multilinear form on $N$ copies of $\R^2$ given by
+\[
+ B(x_1,\ldots,x_N)=
+    \operatorname{Re}\prod_{j=1}^N(x_{j,1}+\mathrm i x_{j,2}).
+\]
+Its absolute value is at most one on unit vectors and equals one when
+each vector is $(1,0)$. Exactly the $2^{N-1}$ words with an even
+number of second coordinates have nonzero coefficients, each equal to
+$1$ or $-1$. The normalized coefficient tensor therefore has largest
+real product overlap $2^{(1-N)/2}$. Its rescaled squared overlap is
+always two. The complex phases in \eqref{phase} are precisely the
+extra freedom unavailable in this real problem.
+
 \section{The deficit in geometric entanglement}
 For qubits put $m_N=\min_{\|\psi\|=1}\Lambda(\psi)^2$ and
 $E_N=-\log_2 m_N$. The extrema exist by compactness. For completeness
@@ -188,8 +226,7 @@ has norm at most $\eps$ and all other factors have norm one. Thus
 \[
  \Lambda(\psi)\le 2\max_{v\in\mathcal V}|\langle\psi,v\rangle|.
 \]
-The factor $\Lambda(\psi)$ in the replacement error is essential:
-an additive error of order $N\eps$ alone would exceed the scale
+The factor $\Lambda(\psi)$ in the replacement error is essential. An additive error of order $N\eps$ alone would exceed the scale
 of the desired bound.
 
 For a uniform unit vector $\psi$ in $\C^D$, $D=2^N$, and any fixed
@@ -215,6 +252,10 @@ Dividing by $\log_2 N$ and passing to the limit proves the assertion.
 The lower bound rules out a bounded numerator on the scale $2^{-N}$.
 The bounds leave a factor of order $\log N$ between the two estimates
 for $m_N$.
+
+\medskip
+\noindent\textbf{Contributions.} Wentao Li initiated the project. Codex (OpenAI)
+developed the argument and prepared the manuscript.
 
 \begin{thebibliography}{AM26}
 \bibitem[AM23]{real} G. Aubrun and A. M\"uller-Hermes, Annihilating entanglement between cones, \emph{Comm. Math. Phys.} \textbf{400} (2023), 931--976.
