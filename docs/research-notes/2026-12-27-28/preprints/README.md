@@ -2,14 +2,15 @@
 
 [Original collection](../) · [Machine-readable index](../index.json) · [Reproducible checks](../#reproducing-the-checks)
 
-These manuscripts develop ten of the December 27–28 working drafts. Each title opens a PDF. The notes describe the original question, the scope of the argument and what a Lean formalization would need to prove. The papers contain written proofs. None of these ten has a Lean verification in this collection.
+These manuscripts develop selected papers from the December 27–28 working drafts. Each title opens a PDF. The notes describe the original question, the scope of the argument and what a Lean formalization would need to prove. The papers contain written proofs. None of these ten has a Lean verification in this collection.
 
-Each TeX file builds on its own. Run `pdflatex -no-shell-escape -halt-on-error paper.tex` twice in the paper directory. Each version column links to the current commit and the previous PDF.
+Each TeX file builds on its own. Run `pdflatex -no-shell-escape -halt-on-error paper.tex` twice in the paper directory. Version links identify the current commit and earlier editions where available.
 
 ## Probability and information theory
 
 | Paper | Pages | Materials | Version |
 | --- | ---: | --- | --- |
+| [The scaling exponent of polar codes is not universal](polar-universality/paper.pdf) | 12 | [TeX](polar-universality/paper.tex) · [Notes](polar-universality/) · [Draft](../drafts/01-polar-scaling-depends-on-the-channel.md) | [Source draft](../drafts/01-polar-scaling-depends-on-the-channel.md) |
 | [Sharp relaxation times for zero-range processes with concave rates](zero-range-relaxation/paper.pdf) | 7 | [TeX](zero-range-relaxation/paper.tex) · [Notes](zero-range-relaxation/) · [Draft](../drafts/09-relaxation-times-for-concave-zero-range-rates.md) · [Check](../preprints/zero-range-relaxation/check.py) | [0555d33](https://github.com/VictorLiwentao/math/commit/0555d33243ea1c8bffd3a0c84cd0c50b87258984) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/690bf5c4e413b14dd466ba5c083af0970bc0af13/docs/research-notes/2026-12-27-28/preprints/zero-range-relaxation/paper.pdf) |
 | [A counterexample to the Goli–Hassani–Urbanke concavity conjecture](polar-concavity/paper.pdf) | 3 | [TeX](polar-concavity/paper.tex) · [Notes](polar-concavity/) · [Draft](../drafts/03-goli-hassani-urbanke-concavity-conjecture.md) · [Check](../drafts/midpoint.js) | [553d471](https://github.com/VictorLiwentao/math/commit/553d4716808ffaf8e83515b7a57717bf30bfbaa8) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/c59d67ad11eddfa3ad274460b4ea01e081a19a67/docs/research-notes/2026-12-27-28/preprints/polar-concavity/paper.pdf) |
 | [A linear lower bound for the rescaled squared product overlap of multiqubit states](product-overlap/paper.pdf) | 4 | [TeX](product-overlap/paper.tex) · [Notes](product-overlap/) · [Draft](../drafts/48-product-overlaps-of-qubit-states.md) | [b548662](https://github.com/VictorLiwentao/math/commit/b548662f5d46c750a01fdcd114d749a7381f7543) · [Previous PDF](https://github.com/VictorLiwentao/math/blob/ecbee5262143eb658f9b7f1aafb5f60e26cd10c5/docs/research-notes/2026-12-27-28/preprints/product-overlap/paper.pdf) |
