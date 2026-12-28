@@ -1,0 +1,271 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A purely 1-unrectifiable space with no nonconstant locally flat functions},pdfsubject={Metric geometry and Banach spaces}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Locally flat functions on a purely unrectifiable space]{A purely 1-unrectifiable space with no\\nonconstant locally flat functions}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\newcommand{\hh}{\mathcal H}
+\newcommand{\lf}{\operatorname{lip}}
+\newcommand{\slope}{\operatorname{Lip}^{+}}
+\begin{document}
+\begin{abstract}
+We construct a closed, bounded, connected subset of $\ell_1$ which is purely
+$1$-unrectifiable and on which every locally flat Lipschitz function is
+constant. This answers a question of Aliaga. In fact, for continuous maps
+into any metric space, the upper pointwise Lipschitz constants away from
+one distinguished point control the distance to the value at that point.
+The construction uses a divergent series to give a direction of descent
+at every positive height, while retaining only two possible values in each
+coordinate after a local change of variables.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A metric space $M$ is \emph{purely $1$-unrectifiable} if
+$\hh^1(g(D))=0$ for every Lipschitz map $g\colon D\to M$ defined on a
+subset $D$ of the real line. A real Lipschitz function $f$ is
+\emph{locally flat} if $\Lip(f|_{B(x,r)})\to0$ as $r\downarrow0$ at
+each $x\in M$. Write $\lf(M)$ for the space of these functions, with
+the normalization $f(o)=0$ when a basepoint $o$ is specified.
+
+On a compact purely $1$-unrectifiable space one recovers the metric from
+locally flat functions. More precisely,
+\[
+ d(x,y)=\sup\{f(y)-f(x):f\in\lf(M),\ \Lip(f)\le1\}.
+\]
+This is Theorem A of Aliaga, Gartland, Petitjean and Proch\'azka
+\cite{AGPP}, building on work of Bate \cite{Bate}.
+Aliaga \cite[Question 2.7]{Aliaga} asks whether this identity holds in
+general. It can fail at every pair of distinct points, even for a
+complete, bounded, separable space.
+
+For a map $f\colon M\to Y$ between metric spaces put
+\[
+ \slope f(x)=\limsup_{y\to x,\ y\ne x}
+       \frac{d_Y(f(y),f(x))}{d(x,y)},
+\]
+with value zero at isolated points. Local flatness implies that this
+quantity vanishes everywhere.
+
+\begin{theorem}\label{thm:main}
+There is a closed, bounded, connected, purely $1$-unrectifiable subset
+$M$ of $\ell_1$ containing $o=0$ and a point of norm one such that the
+following holds. If $f\colon M\to Y$ is continuous and
+$\slope f(x)\le L$ for every $x\ne o$, where $L\ge0$, then
+\begin{equation}\label{eq:main}
+ d_Y(f(x),f(o))\le 2L\norm{x}_1\qquad (x\in M).
+\end{equation}
+In particular every continuous map of zero upper pointwise Lipschitz
+constant off $o$ is constant, and $\lf(M)=\{0\}$.
+\end{theorem}
+
+The two requirements on $M$ pull in different directions. To prevent
+curve fragments we represent each point by a subset of $\N$, encoded by
+a sequence with two choices per coordinate. To force flat functions to
+be constant we need arbitrarily short steps of controlled total cost
+toward $o$. Multiplying the sequence by its remaining mass gives each
+step a definite decrease in height. A variational argument converts
+these local decreases into \eqref{eq:main} without requiring any
+uniformity in the radii at which $f$ is nearly flat.
+
+\section{A space of subseries}
+
+For $A\subset\N=\{1,2,\ldots\}$ let
+\[
+ h(A)=\sum_{j\in A}\frac1j,\qquad
+ u_A=(\mathbf1_A(j)/j)_{j\ge1}.
+\]
+When $h(A)<1$, set $s_A=1-h(A)$ and define
+\begin{equation}\label{eq:space}
+ x_A=(s_A,s_Au_A),\qquad
+ M=\{x_A:h(A)<1\}\cup\{o\}\subset\R\oplus_1\ell_1=\ell_1.
+\end{equation}
+Write $s(x)$ for the first coordinate. Away from $o$, division of the
+second component by the first recovers $u_A$. In particular $x_A$
+determines $A$. We have
+\begin{equation}\label{eq:norm}
+ \norm{x_A}_1=s_A(2-s_A),\qquad \norm{x_\varnothing}_1=1.
+\end{equation}
+
+\begin{lemma}\label{lem:slices}
+The space $M$ is closed and noncompact. Each set
+$M_t=\{x\in M:s(x)\ge t\}$, $0<t\le1$, is bi-Lipschitz equivalent to
+the set of vectors $u_A$ with $\norm{u_A}_1\le1-t$.
+\end{lemma}
+\begin{proof}
+Since $|s_A-s_B|\le\norm{u_A-u_B}_1$ and $\norm{u_B}_1<1$, we have
+\[
+ s_A\norm{u_A-u_B}_1
+ \le \norm{s_Au_A-s_Bu_B}_1+|s_A-s_B|
+ = \norm{x_A-x_B}_1\le 3\norm{u_A-u_B}_1.
+\]
+The set of vectors on the right side of the asserted correspondence
+is closed in $\ell_1$ by the coordinate restrictions and the norm
+bound. Hence each $M_t$ is complete. A convergent sequence in $M$ with
+positive limiting first coordinate eventually lies in such a slice.
+If its first coordinate tends to zero, \eqref{eq:norm} gives convergence
+to $o$.
+
+For noncompactness, choose successive disjoint finite blocks of indices
+with harmonic sums in $[1/3,1/2]$. Starting after index $6$, stop each
+block when its sum first reaches $1/3$. Divergence ensures that this is
+always possible. The resulting vectors $u_A$ are pairwise at distance
+at least $2/3$ and their images in $M_{1/2}$ are at distance at least
+$1/3$.
+\end{proof}
+
+\begin{lemma}\label{lem:binary}
+If each coordinate on $E\subset\ell_1$ takes at most two values, then
+$E$ is purely $1$-unrectifiable.
+\end{lemma}
+\begin{proof}
+Let $g\colon D\to E$ be $K$-Lipschitz. By countable subadditivity take
+$D$ bounded and nonempty. Extend $g$ continuously to $F=\overline D$,
+interpolate linearly on bounded complementary intervals, and extend
+constantly on the two rays. This gives a $K$-Lipschitz map
+$G\colon\R\to\ell_1$. Indeed, for points in different gaps, split the
+distance estimate at the gap endpoints between them. The coordinate
+restrictions persist on $F$.
+
+Each $G_j$ is absolutely continuous on bounded intervals. At points of
+simultaneous differentiability,
+$\sum_{j=1}^m|G'_j|\le K$ for all $m$, by passage to the limit in
+finite sums of absolute difference quotients. Thus
+$b=\sum_{j\ge1}|G'_j|$ is bounded by $K$ almost everywhere, and we set
+$b=0$ on the exceptional null set. A differentiable real function has
+derivative zero at a nonisolated point of any of its level sets.
+Each coordinate takes just finitely many values on $F$, so $b=0$
+almost everywhere there. By absolute continuity and Tonelli's theorem,
+\[
+ \norm{G(v)-G(u)}_1\le\int_u^v b(t)\dd t\qquad(u<v).
+\]
+For $\eta>0$ take a bounded open neighborhood of $F$ on which the
+integral of $b$ is less than $\eta$. The images of its component
+intervals cover $G(F)$ and have total diameter less than $\eta$.
+Letting $\eta\downarrow0$ proves the assertion.
+\end{proof}
+
+Pure $1$-unrectifiability passes to bi-Lipschitz images and countable
+unions, in the latter case by restricting a map to the preimage of
+each piece. The two lemmas therefore apply to
+$M=\{o\}\cup\bigcup_{m\ge1}M_{1/m}$.
+
+\section{Control by descent}
+
+The key identity concerns the cost of adding a single unused index.
+If $j\notin A$ and $\delta=1/j<s_A$, put $B=A\cup\{j\}$. Then
+\begin{equation}\label{eq:step}
+ s_A-s_B=\delta,\qquad
+ \norm{x_A-x_B}_1=\delta+\delta h(A)+(s_A-\delta)\delta
+                   =\delta(2-\delta).
+\end{equation}
+The three summands are the change in height, the rescaling of the old
+coordinates and the new coordinate. Such steps exist at arbitrarily
+small scales since the complement of $A$ has divergent harmonic sum.
+
+We record the elementary form of Ekeland's variational principle
+\cite{Ekeland} used to turn \eqref{eq:step} into a global estimate.
+\begin{lemma}\label{lem:ek}
+On a nonempty complete metric space $X$, let $V\colon X\to\R$ be
+continuous and bounded below. Given $a\in X$ and $\alpha>0$, there
+is $z\in X$ with $V(z)\le V(a)$ and
+\[
+ V(y)+\alpha d(y,z)>V(z)\qquad(y\ne z).
+\]
+\end{lemma}
+\begin{proof}
+Set $S(x)=\{y:V(y)+\alpha d(x,y)\le V(x)\}$. These sets are closed,
+contain their defining points, and satisfy $S(y)\subset S(x)$ for
+$y\in S(x)$. Starting at $x_0=a$, choose $x_{n+1}\in S(x_n)$ with
+$V(x_{n+1})\le\inf_{S(x_n)}V+2^{-n}$. The sum of the step lengths is
+at most $(V(a)-\inf_X V)/\alpha$. Thus $x_n$ converges to a point $z$
+in every $S(x_n)$. For $y\in S(z)$ the choice of $x_{n+1}$ gives
+$V(z)\le V(y)$ on passing to the limit. Hence $y=z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $a\in M$, take $\lambda>2L$, and choose $0<\alpha<\lambda/2-L$.
+Apply Lemma~\ref{lem:ek} to
+\[
+ V(x)=d_Y(f(x),f(a))+\lambda s(x).
+\]
+If $z=x_A\ne o$, take steps $y=x_B$ from \eqref{eq:step} with
+$\delta\downarrow0$. By the triangle inequality,
+\[
+ \limsup_{\delta\downarrow0}
+     \frac{V(y)-V(z)}{\norm{y-z}_1}
+ \le L-\lim_{\delta\downarrow0}\frac{\lambda}{2-\delta}
+ = L-\lambda/2<-\alpha.
+\]
+This contradicts the choice of $z$. Hence $z=o$, and $V(o)\le V(a)$
+gives $d_Y(f(o),f(a))\le\lambda s(a)$. Let $\lambda\downarrow2L$
+and use $s(a)\le\norm{a}_1$. Finally, a nontrivial clopen subset
+would have a nonconstant continuous indicator with zero pointwise
+Lipschitz constant everywhere. This proves connectedness. The
+remaining assertions follow from Section~2.
+\end{proof}
+
+\begin{cor}
+The Lipschitz-free space $\mathcal F(M)$ has the Schur and
+Radon--Nikod\'ym properties, although the locally flat subspace of
+its pointed Lipschitz dual is zero.
+\end{cor}
+\begin{proof}
+The first two properties follow from completeness and pure
+$1$-unrectifiability by \cite[Theorem C]{AGPP}. The last assertion
+follows from Theorem~\ref{thm:main} with $L=0$.
+\end{proof}
+
+\begin{thebibliography}{AGPP22}
+\bibitem[Ali26]{Aliaga}
+R.~J. Aliaga, \emph{Lipschitz-free spaces and purely $1$-unrectifiable
+metric spaces}, 2026. \arx{2606.02918}.
+\bibitem[AGPP22]{AGPP}
+R.~J. Aliaga, C. Gartland, C. Petitjean and A. Proch\'azka,
+\emph{Purely $1$-unrectifiable metric spaces and locally flat Lipschitz
+functions}, Trans. Amer. Math. Soc. \textbf{375} (2022), 3529--3567.
+\doi{10.1090/tran/8591}.
+\bibitem[Bat20]{Bate}
+D. Bate, \emph{Purely unrectifiable metric spaces and perturbations
+of Lipschitz functions}, Acta Math. \textbf{224} (2020), 1--65.
+\doi{10.4310/ACTA.2020.v224.n1.a1}.
+\bibitem[Eke74]{Ekeland}
+I. Ekeland, \emph{On the variational principle},
+J. Math. Anal. Appl. \textbf{47} (1974), 324--353.
+\doi{10.1016/0022-247X(74)90025-0}.
+\end{thebibliography}
+\end{document}
