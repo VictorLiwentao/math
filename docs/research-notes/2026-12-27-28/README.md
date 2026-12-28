@@ -34,7 +34,7 @@ The polar-code papers address the universality and form of the scaling law. The 
 
 | No. | Manuscript | Claim and scope |
 | ---: | --- | --- |
-| 13 | [Dimension of measures satisfying linear PDEs](drafts/13-dimension-of-measures-satisfying-linear-pdes.md) | **AIM 944.** Derives a lower Hausdorff dimension bound from the common kernels of the principal symbol of a constant-coefficient operator. |
+| 13 | [Dimension of measures satisfying linear PDEs](drafts/13-dimension-of-measures-satisfying-linear-pdes.md) · [PDF](preprints/pde-measure-dimension/paper.pdf) · [TeX](preprints/pde-measure-dimension/paper.tex) | **AIM 944.** Derives a lower Hausdorff dimension bound from the common kernels of the principal symbol of a constant-coefficient operator. |
 | 14 | [Directional nonlocal ellipticity](drafts/14-directional-nonlocal-ellipticity.md) · [PDF](preprints/directional-ellipticity/paper.pdf) · [TeX](preprints/directional-ellipticity/paper.tex) | **AIM 464.** Constructs smooth bounded solutions with no common modulus of continuity under the specified directional ellipticity bounds. |
 | 15 | [Subcritical semilinear heat equation](drafts/15-subcritical-semilinear-heat-equation.md) | **AIM 965.** Argues that every global finite-energy solution decays to zero in energy norm, including sign-changing solutions. |
 | 16 | [Nonuniqueness for the local Vicsek–BGK equation](drafts/16-nonuniqueness-for-the-local-vicsek-bgk-equation.md) | **AIM 1053.** Constructs initial data on the two-dimensional torus with a continuum of distinct finite-entropy mild solutions. |
