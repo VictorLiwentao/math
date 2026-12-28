@@ -1,0 +1,152 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={A counterexample to the Goli--Hassani--Urbanke concavity conjecture},pdfsubject={Information theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[A counterexample to concavity under polarization]{A counterexample to the Goli--Hassani--Urbanke\\concavity conjecture}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\begin{document}
+\begin{abstract}
+The nineteenth iterate of the binary erasure polarization operator
+applied to $x(1-x)$ violates concavity at a rational midpoint. The
+reverse midpoint difference exceeds $1.67\cdot10^{-11}$. We certify
+its sign by a finite integer recursion. A Lipschitz estimate bounds
+the error linearly in the depth even though the recursion doubles
+the degree at every step.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+For a binary erasure channel with erasure probability $x$, the two
+channels obtained by one step of Ar{\i}kan's polarization transform
+\cite{A} have erasure probabilities
+$T_0(x)=x^2$ and $T_1(x)=2x-x^2$. Following Goli, Hassani and Urbanke
+\cite[Eq.~(20)]{GHU}, set
+\[
+ f_0(x)=x(1-x),\qquad
+ f_{k+1}(x)=\tfrac12\big(f_k(T_0(x))+f_k(T_1(x))\big).
+\]
+For a general binary memoryless symmetric channel the two child
+entropies have the same mean as the parent entropy and lie between
+the erasure-channel extremes. Concavity of $f_k$ therefore gives a
+comparison of the averages at the two pairs of children.
+Goli, Hassani and Urbanke verified concavity up to $k=8$ and
+conjectured it for every $k$ \cite[Remark 5]{GHU}.
+
+\begin{theorem}\label{main}
+For $x=1029/20000$ and $h=1/20000$,
+\[
+ f_{19}(x-h)+f_{19}(x+h)-2f_{19}(x)>\frac{167}{10^{13}} .
+\]
+Consequently $f_{19}$ is not concave on $[0,1]$.
+\end{theorem}
+
+A single failure disproves the conjecture. The
+argument makes no claim about the first failing index. All bounds in
+\cite{GHU} based on the verified finite range retain their hypotheses.
+The exact scaling exponent is a separate problem.
+
+\section{Rounding the two children}
+A direct expansion would produce a polynomial of degree $2^{20}$.
+Instead we round both children to a common grid, with equal and
+opposite errors. Let $B$ be a positive integer and define, for
+$0\le j\le B$ integral,
+\begin{equation}\label{rec}
+ A_0(j)=j(B-j),\qquad
+ A_{k+1}(j)=A_k(a)+A_k(2j-a),\qquad a=\lfloor j^2/B\rfloor .
+\end{equation}
+Since $2j-B\le j^2/B\le j$ and the two endpoints are integers, both
+children are valid indices and their mean is $j$.
+
+\begin{lemma}\label{error}
+Each $f_k$ is $1$-Lipschitz on $[0,1]$. At every grid point,
+\[
+ \left|\frac{A_k(j)}{2^kB^2}-f_k(j/B)\right|\le\frac{k}{B}.
+\]
+\end{lemma}
+\begin{proof}
+The initial Lipschitz bound follows from $|1-2x|\le1$. Both maps
+$T_i$ are nondecreasing and $T_0+T_1=2\,\mathrm{id}$. For $x\le y$
+the average of the two child distances is therefore exactly $y-x$.
+Averaging the two Lipschitz estimates at level $k$ proves the estimate
+at level $k+1$.
+
+There is no rounding error at depth zero. The arguments $a/B$ and
+$(2j-a)/B$ differ from $T_0(j/B)$ and $T_1(j/B)$ by less than $1/B$.
+The normalized recursion averages the previous errors, each bounded
+by $k/B$, and the Lipschitz estimate adds at most $1/B$ to that
+average. This proves the second assertion by induction.
+\end{proof}
+
+\section{An integer certificate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $B=10^{18}$ and $j_i=iB/20000$. They are integers. Recursion
+\eqref{rec} gives the following values.
+\[
+\begin{array}{c@{\qquad}r}
+ i&A_{19}(j_i)\\ \hline
+ 1028&932649253464227067834187281259720825772\\
+ 1029&933241578134169259401898739695195434372\\
+ 1030&933833911565774299064017650693659064672
+\end{array}
+\]
+Let $G$ be the first plus the third entry in the right column minus
+twice the second. Thus $G=8761662848094407452562989021700$.
+The sum of the absolute midpoint coefficients is four, so
+Lemma~\ref{error} bounds the reverse midpoint difference from below by
+\[
+ \frac{G}{2^{19}B^2}-\frac{76}{B}>\frac{167}{10^{13}} .
+\]
+For reproducibility, the following complete Python 3 calculation
+evaluates the recursion and checks the last comparison by clearing
+denominators. Each call at depth $k$ has $2^k$ leaves.
+\begin{small}
+\begin{verbatim}
+B = 10**18
+def A(k, j):
+    if k == 0:
+        return j * (B - j)
+    a = (j * j) // B
+    return A(k - 1, a) + A(k - 1, 2*j - a)
+
+L, M, R = (A(19, i * (B // 20000)) for i in (1028, 1029, 1030))
+G = L + R - 2*M
+assert G == 8761662848094407452562989021700
+assert (G - 76 * 2**19 * B) * 10**13 > 167 * 2**19 * B**2
+\end{verbatim}
+\end{small}
+No floating-point evaluation or polynomial root isolation is required.
+\end{proof}
+
+\begin{thebibliography}{GHU12}
+\bibitem[Ari09]{A} E. Ar{\i}kan, Channel polarization: A method for constructing capacity-achieving codes for symmetric binary-input memoryless channels, \emph{IEEE Trans. Inform. Theory} \textbf{55} (2009), 3051--3073. \arx{0807.3917}.
+\bibitem[GHU12]{GHU} A. Goli, S. H. Hassani and R. Urbanke, Universal bounds on the scaling behavior of polar codes, \emph{Proc. IEEE Int. Symp. Inform. Theory}, 2012, 1957--1961. \href{https://ieeexplore.ieee.org/document/6283641}{IEEE 6283641}. \arx{1205.2876}.
+\end{thebibliography}
+\end{document}
