@@ -22,6 +22,7 @@ Each TeX file builds on its own. Run `pdflatex -no-shell-escape -halt-on-error p
 
 | Paper | Pages | Materials | Version |
 | --- | ---: | --- | --- |
+| [No finite dimension attains the real Grothendieck constant](grothendieck-gap/paper.pdf) | 12 | [TeX](grothendieck-gap/paper.tex) · [Notes](grothendieck-gap/) · [Draft](../papers/grothendieck-dimension/paper.pdf) | [Source draft](../papers/grothendieck-dimension/paper.pdf) |
 | [A Lipschitz-free space with pairwise nonisomorphic finite powers](free-space-powers/paper.pdf) | 8 | [TeX](free-space-powers/paper.tex) · [Notes](free-space-powers/) · [Draft](../drafts/40-pairwise-nonisomorphic-finite-powers.md) | [Source draft](../drafts/40-pairwise-nonisomorphic-finite-powers.md) |
 | [Uniform and coarse embeddings of mixed sequence spaces into Lₚ](mixed-embeddings/paper.pdf) | 8 | [TeX](mixed-embeddings/paper.tex) · [Notes](mixed-embeddings/) · [Draft](../drafts/47-mixed-sequence-spaces-in-lebesgue-spaces.md) | [Source draft](../drafts/47-mixed-sequence-spaces-in-lebesgue-spaces.md) |
 | [When is a Lipschitz-free space over a Banach space complemented in its bidual?](free-space-bidual/paper.pdf) | 9 | [TeX](free-space-bidual/paper.tex) · [Notes](free-space-bidual/) · [Draft](../drafts/37-complementation-in-the-bidual.md) | [Source draft](../drafts/37-complementation-in-the-bidual.md) |
