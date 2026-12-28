@@ -1,0 +1,262 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.08in,headheight=14pt,headsep=16pt,centering]{geometry}
+\definecolor{ink}{HTML}{104D69}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Global regularity and relaxation for positive periodic scalar stretching},pdfsubject={Nonlinear partial differential equations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Positive periodic scalar stretching]{Global regularity and relaxation for\\positive periodic scalar stretching}
+\author{Wentao Li}
+\date{First draft December 28, 2026 \enspace$\cdot$\enspace Revised December 28, 2026}
+\thanks{Wentao Li initiated the project. Codex (OpenAI) developed the argument and prepared the manuscript.}
+
+
+\begin{document}
+\begin{abstract}
+We prove global smoothness for the scalar equation
+$\partial_t\omega=\omega R_1^2\omega$ on the two-dimensional torus
+for arbitrary smooth strictly positive data. The solution stays
+uniformly bounded above and away from zero and converges in every
+smooth norm, faster than each inverse power of time, to the geometric
+mean of the datum in the first variable. The key estimate is a
+completion of squares for the Hessian energy of $\log\omega$.
+The corresponding error is controlled by the dissipation of the
+first derivative energy, before a uniform lower bound on the solution
+is available.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Consider the scalar stretching equation on $\T^2=(\R/2\pi\Z)^2$,
+\begin{equation}\label{eq}
+ \partial_t\omega=\omega R_1^2\omega,\qquad
+ \omega(0)=\omega_0,\qquad
+ \widehat{R_1^2 u}(k)=
+ \begin{cases}
+ -k_1^2|k|^{-2}\widehat u(k),&k\ne0,\\
+ 0,&k=0.
+ \end{cases}
+\end{equation}
+Constantin and Sun \cite[Section 6]{CS} introduced a class of such
+models in their study of complex fluids. Their Proposition 6.1 gives
+a periodic global result under symmetry and a Fourier dominance
+condition on the constant mode. Bianchini and Elgindi
+\cite[Theorem 3.1]{BE} exhibited finite-time blow-up on $\R^2$ for
+smooth nonnegative compactly supported data. They asked in
+\cite[Section 3.4]{BE} whether positive solutions on $\T^2$ can
+develop a singularity. We answer this question for strictly positive
+smooth data and determine the long-time profile.
+
+\begin{theorem}\label{main}
+If $\omega_0\in C^\infty(\T^2)$ and $\min\omega_0>0$, then
+\eqref{eq} has a unique global smooth solution. There are constants
+$0<m\le M<\infty$ depending only on $\omega_0$ such that
+$m\le\omega(t,x)\le M$ for all $t\ge0$. Define
+\[
+ \omega_\infty(x_2)=\exp\left(\frac1{2\pi}\int_0^{2\pi}
+                \log\omega_0(a,x_2)\dd a\right).
+\]
+For every pair of integers $k,N\ge0$ there is a constant
+$C_{k,N}(\omega_0)$ such that
+\[
+ \|\omega(t)-\omega_\infty\|_{C^k(\T^2)}
+          \le C_{k,N}(\omega_0)(1+t)^{-N}.
+\]
+\end{theorem}
+
+The multiplier vanishes on every mode $(0,k_2)$. After taking a
+logarithm, those modes are conserved. Even off the kernel there is no
+uniform spectral gap, as the multiplier on $(1,k_2)$ tends to zero
+as $|k_2|\to\infty$. We obtain decay from an entire scale of uniform
+regularity estimates.
+
+\section{Controlling the logarithm}
+The right side of \eqref{eq} is locally Lipschitz in $H^s$ for $s>1$
+by the algebra property and the multiplier bound. We first work on a
+smooth lifespan. It is enough for continuation to bound the $H^2$ norm
+of $\omega$. Indeed, for $s\ge2$,
+\[
+ \|\omega R_1^2\omega\|_{H^s}\le C_s\|\omega\|_{H^2}\|\omega\|_{H^s}.
+\]
+To see this, assign the Fourier weight of the output to each input in
+turn using $\langle k+l\rangle^s\le C_s(\langle k\rangle^s+
+\langle l\rangle^s)$. The unweighted sequence has $\ell^1$ norm
+controlled by $H^2$ since $\sum_{k\in\Z^2}\langle k\rangle^{-4}<\infty$.
+Young's convolution inequality gives the claim. Uniqueness on the $H^2$
+lifespan and Gronwall's inequality now propagate every higher norm over
+each compact subinterval of that lifespan.
+
+On any such interval the scalar ODE at fixed $x$ gives
+$\omega(t,x)=\omega_0(x)\exp(\int_0^t R_1^2\omega(a,x)\dd a)>0$.
+Set
+\[
+ f=\log\omega,\qquad w=\partial_1 f,\qquad
+ h=\sqrt{\omega}\,w=2\partial_1\sqrt\omega .
+\]
+Then
+\begin{equation}\label{log}
+ f_t=R_1^2 e^f,\qquad -\Delta f_t=\partial_{11}\omega
+                         =\partial_1(\omega w).
+\end{equation}
+The mean of $f$ in the first coordinate is conserved for every $x_2$.
+All norms below are spatial. With $E=\|\nabla f\|_2^2$, testing the
+second identity by $f$ gives the dissipation of \cite[Section 3.4]{BE},
+\begin{equation}\label{first}
+ \tfrac12 E'=-\int_{\T^2}\omega w^2=-\|h\|_2^2.
+\end{equation}
+This bounds $\nabla f$ at the critical exponent in two dimensions.
+The next estimate gains one full derivative.
+
+\begin{lemma}\label{square}
+Write $Y=\|D^2f\|_2^2$ with the Hilbert--Schmidt norm on the Hessian.
+Then
+\begin{equation}\label{second}
+ Y'+\|\nabla h\|_2^2\le C E\|h\|_2^2Y
+\end{equation}
+with an absolute constant for the fixed torus.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{log} once in each spatial direction, test by the
+corresponding derivative of $f$ and sum. Integration by parts gives
+$\tfrac12Y'=-\int\nabla w\cdot\nabla(\omega w)$. Splitting the weight
+equally between the two factors gives opposite correction terms:
+\[
+ \sqrt\omega\,\nabla w=\nabla h-\tfrac12 h\nabla f,\qquad
+ \omega^{-1/2}\nabla(\omega w)=\nabla h+\tfrac12 h\nabla f.
+\]
+Consequently
+\begin{equation}\label{identity}
+ \tfrac12 Y'+\|\nabla h\|_2^2=\tfrac14\int h^2|\nabla f|^2 .
+\end{equation}
+Both $h$ and the components of $\nabla f$ are derivatives of periodic
+functions. The two-dimensional interpolation inequality
+$\|v\|_4^2\le C\|v\|_2\|\nabla v\|_2$ for mean-zero functions gives
+\[
+ \int h^2|\nabla f|^2
+ \le\|h\|_4^2\|\nabla f\|_4^2
+ \le C\|h\|_2\|\nabla h\|_2 E^{1/2}Y^{1/2}.
+\]
+Absorb half of the dissipation in \eqref{identity} by Young's inequality.
+\end{proof}
+
+The coefficient on the right of \eqref{second} is integrable with
+an explicit bound. By \eqref{first},
+\[
+  \int_0^t E(a)\|h(a)\|_2^2\dd a
+    =\tfrac14\big(E(0)^2-E(t)^2\big).
+\]
+Hence $Y(t)\le Y(0)\exp(CE(0)^2)$. Integrate \eqref{second} once
+more and use the fixed mean of $f$ to conclude that
+\begin{equation}\label{base}
+ \sup_{0\le a\le t}\|f(a)\|_{H^2}^2+
+       \int_0^t\|h(a)\|_{H^1}^2\dd a\le C(\omega_0).
+\end{equation}
+The embedding $H^2\hookrightarrow L^\infty$ gives the two pointwise
+bounds in Theorem~\ref{main}. Smooth composition bounds $e^f$ in
+$H^2$, giving global existence by the continuation argument above.
+The lower bound on $\omega$ is thus a consequence of the estimate,
+which is essential for the induction below.
+
+\section{Uniform estimates of higher order}
+\begin{prop}\label{higher}
+For every integer $j\ge1$,
+\[
+ \sup_{t\ge0}\|f(t)\|_{H^{j+1}}^2+
+          \int_0^\infty\|w(t)\|_{H^j}^2\dd t\le C_j(\omega_0).
+\]
+\end{prop}
+\begin{proof}
+For $j=1$ use $w=e^{-f/2}h$ in \eqref{base}. Multiplication by an
+$H^2$ function is bounded on $H^1$ by the product rule and the
+embeddings $H^2\hookrightarrow L^\infty$, $H^1\hookrightarrow L^4$.
+
+Let $j\ge2$ and assume the result at $j-1$. In particular $\omega$
+is uniformly bounded in $H^j$. For $|\alpha|=j$ put
+$R_\alpha=\partial^\alpha(\omega w)-\omega\partial^\alpha w$.
+As in Lemma~\ref{square},
+\begin{equation}\label{comm}
+ \tfrac12\frac{\dd}{\dd t}\|\nabla\partial^\alpha f\|_2^2
+ =-\int\omega|\partial^\alpha w|^2-\int\partial^\alpha w\,R_\alpha .
+\end{equation}
+At $j=2$ the induction hypothesis does not control $w$ in $L^\infty$.
+Instead, using $H^{3/2}\hookrightarrow L^\infty$ and
+$H^{1/2}\hookrightarrow L^4$ in two dimensions, we have
+\[
+ \begin{aligned}
+ \|R_\alpha\|_2
+ &\le C\big(\|D^2\omega\|_2\|w\|_\infty+
+                    \|\nabla\omega\|_4\|\nabla w\|_4\big)\\
+ &\le C(\omega_0)\|w\|_{H^1}^{1/2}\|w\|_{H^2}^{1/2}.
+ \end{aligned}
+\]
+Thus $\sum_{|\alpha|=2}\|R_\alpha\|_2^2\le
+\eps\|D^2w\|_2^2+C_\eps(\omega_0)\|w\|_{H^1}^2$ for any $\eps>0$.
+
+For $j\ge3$ each product distributes at most $j-1$ derivatives between
+$\nabla\omega$ and $w$, both in $H^{j-1}$. If one factor has at least
+two derivatives left, place it in $L^\infty$ and the other in $L^2$.
+Otherwise both have one derivative left and we use $L^4$ twice. Hence
+$\|R_\alpha\|_2\le C_j\|\nabla\omega\|_{H^{j-1}}\|w\|_{H^{j-1}}$.
+Sum \eqref{comm}, using $\omega\ge m$ and choosing $\eps$ small
+depending on $m$, to obtain
+\[
+ \frac{\dd}{\dd t}\sum_{|\alpha|=j}\|\nabla\partial^\alpha f\|_2^2
+   +c_j\|D^j w\|_2^2\le C_j(\omega_0)\|w\|_{H^{j-1}}^2 .
+\]
+The right side is integrable by induction. This proves the proposition.
+\end{proof}
+
+\section{Selection of the equilibrium}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Let $F=f-\log\omega_\infty$. This function has zero mean along each
+horizontal circle. In particular $\nabla F$ is orthogonal in $L^2$ to
+$\nabla\log\omega_\infty$. By \eqref{first} and the one-dimensional
+Poincar\'e inequality, $Z=\|\nabla F\|_2^2$ satisfies
+\[
+ Z'=-2\|h\|_2^2\le-2m\|\partial_1 F\|_2^2\le-2m\|F\|_2^2.
+\]
+For any integer $s>1$, Proposition~\ref{higher} and interpolation give
+$Z\le C_s(\omega_0)\|F\|_2^{2(1-1/s)}$. Therefore
+\[
+ Z'\le-c_s Z^{1+1/(s-1)},\qquad Z(t)\le C_s(1+t)^{-(s-1)}.
+\]
+The second bound follows by integrating the first while $Z>0$.
+If $Z$ reaches zero it remains zero. Since $s$ is arbitrary,
+$\|F\|_{H^1}$ decays faster than every inverse power. Interpolate with
+the uniform bound in $H^{2k+4}$ and embed $H^{k+2}$ into $C^k$.
+Finally use
+$\omega-\omega_\infty=\omega_\infty F\int_0^1 e^{aF}\dd a$ and
+the uniform $C^k$ bounds on the integral.
+\end{proof}
+
+\begin{thebibliography}{BE25}
+\bibitem[BE25]{BE} R. Bianchini and T. M. Elgindi, Finite-time singularity formation for scalar stretching equations, \emph{Nonlinearity} \textbf{38} (2025), 075003. \doi{10.1088/1361-6544/addcae}. \arx{2407.16450}.
+\bibitem[CS12]{CS} P. Constantin and W. Sun, Remarks on Oldroyd-B and related complex fluid models, \emph{Commun. Math. Sci.} \textbf{10} (2012), 33--73. \href{https://archive.intlpress.com/site/pub/files/_fulltext/journals/cms/2012/0010/0001/CMS-2012-0010-0001-a003.pdf}{Section 6, Proposition 6.1}.
+\end{thebibliography}
+\end{document}
