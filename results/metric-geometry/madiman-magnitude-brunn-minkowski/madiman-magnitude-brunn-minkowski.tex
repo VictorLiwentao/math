@@ -9,7 +9,7 @@
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Perpendicular rectangles disprove the magnitude Brunn--Minkowski conjecture},
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Perpendicular rectangles disprove the magnitude Brunn--Minkowski conjecture},
  pdfsubject={Metric geometry},pdfkeywords={Magnitude, diversity, convex bodies, projections, normed planes}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
@@ -48,14 +48,15 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/e3779399bea640d211de37ccaac903b89b086f40}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/MadimanAllExponents.lean\#L#1}{\texttt{#2}}}
+\newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries Perpendicular rectangles disprove the\\[3pt]magnitude Brunn--Minkowski conjecture\par}
 \vspace{10pt}
-{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+{\large Wentao Li\par}
 \vspace{5pt}
 {\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{November 30, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
 \end{center}
@@ -135,6 +136,17 @@ step uses the second-moment obstruction in \cite{li}. A positive
 semidefinite comparison then transports the deficit to the exponential
 kernel at a specified scale, as in the distance-energy estimate of
 \cite{pend}.
+
+\subsection{Why a projection deficit matters}
+If we optimized independently on every line we would obtain the
+upper bound two for the distance energy of the square, exactly
+the limiting value suggested by the long sides. Such a bound
+cannot separate the three bodies. The missing constraint is that
+\emph{one} signed measure must generate all the projected measures.
+We use only one consequence of this consistency, the quadratic
+dependence of a second moment on direction. Section~3 turns it into
+a positive deficit without needing an optimizer. Section~4 calculates
+a deficit large enough to select a scale before the measure is known.
 
 \section{Two energy comparisons}\label{comparison}
 For a compact set $K$ let $\nu$ range over finitely supported signed
@@ -318,33 +330,72 @@ measures in \eqref{real} is
  \frac{H_p''(v)}{H_2''(v)}
  =(p-1)|v|^{p-2}(1+|v|^p)^{1/p-2}(1+v^2)^{3/2}.
 \]
-Put $a=|v|/\sqrt{1+v^2}$, $b=1/\sqrt{1+v^2}$. Dividing the ratio
-by $p-1$ gives
+Here is a direct proof that this ratio is at least $p-1$.
+The ratio is even and invariant under $v\mapsto1/v$, so put
+$r=|v|\in(0,1]$ and $\alpha=(2-p)/2$. The identity
 \[
- (ab)^{p-2}(a^p+b^p)^{1/p-2}
- \ \ge\ 2^{2-p}(2^{1-p/2})^{1/p-2}
- =2^{1/p-1/2}\ge1 .
+  1+r^2-r^\alpha(1+r^p)
+       =(1-r^\alpha)(1-r^{\alpha+p})\ge0
 \]
-Indeed $ab\le1/2$ and concavity gives $a^p+b^p\le2^{1-p/2}$.
+uses $2\alpha+p=2$. Raising the resulting inequality to
+the power $-3/2$ reverses it. Since $1/p-2\ge-3/2$,
+\[
+  r^{p-2}(1+r^p)^{1/p-2}
+  \ge r^{p-2+3\alpha/2}(1+r^2)^{-3/2}
+  \ge (1+r^2)^{-3/2},
+\]
+where $p-2+3\alpha/2=(p-2)/4\le0$.
 Since $c=0$ for the Euclidean norm, pushing the measures forward gives
 $\lambda_p\ge(p-1)\lambda_2$. Applying \eqref{explicitloss} proves
 Theorem~\ref{lp}. At $p=1$ the coordinate representation uses just two
 axes, on which $h^2$ agrees with a quadratic form.
-\section{Formalization and checks}
-The Lean 4 theorem
-\href{\arch/lean/SolvedProblems/MadimanEuclidean.lean\#L124}{\texttt{euclidean\_counterexample}}
-gives the midpoint identity and rational separation from the geometric
-mean for both functionals. Its lower bound uses positive corner weights.
-The signed energy estimate is
-\href{\arch/lean/SolvedProblems/MadimanSquare.lean\#L109}{\texttt{square\_energy}}.
-The declaration \decl{65}{all\_exponents} proves the existence of
-counterexamples for each real $1<p\le2$, using
-\href{\arch/lean/SolvedProblems/MadimanLpEnergy.lean\#L72}{\texttt{lp\_gap}}.
+\section{Formal verification}
+The Lean proofs establish Theorem~\ref{eucl} and the full
+$\ell_p$ assertion of Theorem~\ref{lp} with the displayed parameters.
+They compare the square with \emph{each} rectangle. This is stronger
+than the strict geometric-mean comparison needed in \eqref{question}.
 
-The comparison with each rectangle separately, the particular scale
-rule in Theorem~\ref{lp} and the extension to all strictly convex normed
-planes are written arguments. The script \texttt{verify.py} checks the
-rational constants and the positive margin in Section~\ref{explicit}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Estimate & Lean declaration\\
+\midrule
+Euclidean signed energy & \formalref{MadimanSquare}{109}{square\_energy}\\
+Four-corner probability test & \formalref{MadimanEuclidean}{87}{corner\_lower}\\
+Theorem~\ref{eucl}, rational bounds & \formalref{MadimanExplicit}{14}{euclidean\_min}\\
+Profile curvature with coefficient $p-1$ & \formalref{MadimanProfiles}{45}{curvature\_gap}\\
+Signed energy in $\ell_p^2$ & \formalref{MadimanLpEnergy}{72}{lp\_gap}\\
+$\ell_p$ scales in Theorem~\ref{lp} & \formalref{MadimanExplicit}{65}{explicit\_lp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A finite substitute for the interval.}
+Lean uses four equally weighted corners in the Euclidean case.
+At general $p$ it uses only the two endpoints of a long axis.
+To see why two suffice, put $a=2-\varepsilon$, $\beta=p-1$ and
+$M=2-\beta/48$. The energy of that probability is
+$(1+e^{-2at})/2$. Since $2atM\le 8\beta/1000<a-M$,
+\[
+ \frac{1+e^{-2at}}2\le\frac{1+(1+2at)^{-1}}2
+       < 1-tM \le e^{-tM}.
+\]
+Taking reciprocals proves the strict bound against the square.
+This route avoids discretizing a continuous interval measure.
+
+The proof for arbitrary strictly convex norms uses the distributional
+representation in Section~5 and remains a written argument.
+The script \texttt{verify.py} checks the rational margin in
+Theorem~\ref{eucl}. To check the formal statements in
+\href{\arch/lean/lean-toolchain}{Lean~4.35.0}, run
+\texttt{lake build SolvedProblems.MadimanExplicit} in the Lean project.
+
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. The
+\href{https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{earlier edition} credits Wentao Li and
+GPT-6.2 Astra (OpenAI). OpenAI Codex developed the additional
+arguments, extended the Lean verification and revised the manuscript.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{aish} G. Aishwarya. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Some information-theoretic notions of size in the metric setting}. Ph.D. dissertation, University of Delaware (2021), pp.~12, 83, 102 and reference 38, crediting M. Madiman (May 2015).
