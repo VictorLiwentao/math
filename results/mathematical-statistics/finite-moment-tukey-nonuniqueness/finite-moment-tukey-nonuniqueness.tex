@@ -9,7 +9,7 @@
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Halfspace depth does not characterize distributions with finite moments of any prescribed order},
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Halfspace depth does not characterize distributions with finite moments of any prescribed order},
  pdfsubject={Mathematical statistics},pdfkeywords={Halfspace depth, Tukey depth, Radon transform, multivariate moments, identifiability}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
@@ -47,14 +47,15 @@
 \newcommand{\TV}{\operatorname{TV}}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/1602aba5623cac294d1e3e94d7913f62645611ee}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean\#L#1}{\texttt{#2}}}
+\newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries Halfspace depth does not characterize distributions\\[3pt]with finite moments of any prescribed order\par}
 \vspace{10pt}
-{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+{\large Wentao Li\par}
 \vspace{5pt}
 {\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{November 29, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
 \end{center}
@@ -119,6 +120,15 @@ from the depth, another question in \cite[Problem~1]{update}.
 Taking $d=2$ and varying only the first coordinate gives
 Theorem~\ref{interval}. The densities depend on $k$. No single family
 with moments of every order is asserted.
+
+\paragraph{Which information is lost?}
+Knowing all the halfspace probabilities would determine the law by
+the Cram\'er--Wold theorem. Depth retains only a lower envelope of
+those probabilities. The difficulty is to change some of the discarded
+values while keeping the entire collection consistent with a single
+positive density. Theorem~\ref{cube} does this in any prescribed
+relative neighborhood of a suitable baseline. The baseline may
+depend both on the halfspace and on the moment order.
 
 \paragraph{The geometric idea.}
 If the maximum possible depth is less than $1/2$, a cut dividing the mass
@@ -318,7 +328,9 @@ unchanged, including the total mass.
 The same domination gives $\norm{f_z-f}_1\le\delta<\eta$ and permits
 termwise integration over halfspaces. Every change is confined to
 \eqref{patch}, so Lemma~\ref{inactive} gives $D_{f_z}=D_f$.
-By \eqref{coordinate} we have
+The same separation that makes these changes invisible to depth
+makes them individually detectable by halfspace probabilities.
+Indeed the absolute sum is integrable, so \eqref{coordinate} gives
 \[
  C_{f_z}(u_m,s_0)=C_f(u_m,s_0)+r_m z_m\qquad(m\ge1).
 \]
@@ -339,20 +351,69 @@ polynomial integrates to zero against it. Polynomial approximation then
 forces that projection to vanish. Fourier uniqueness forces the original
 perturbation to vanish as well. This argument applies to the bounded
 offset construction and leaves other forms of nonuniqueness open.
-\section{Formalization and checks}
-The Lean 4 theorem \decl{1487}{finite\_moment\_nonuniqueness} proves
-Theorem~\ref{interval}, including integrability, equality of the depth
-at every point, and injectivity at the level of laws. Its planar
-baseline \decl{1323}{smooth\_baseline\_exists} uses three smooth patches
-of mass $7/24$ and a positive tail of mass $1/8$. The declarations
-\decl{1414}{inactive\_rectangle} and \decl{831}{localized\_patch}
-give the margin and localized perturbation.
+\section{Formal verification}
+The formal theorem uses $\R^2\times\R^{d-2}$, parameter indices
+starting at zero, and an arbitrary nonzero linear functional in the
+definition of the prescribed cut. Its conclusion is a family of
+densities with the properties in Theorem~\ref{cube}. In particular the
+embedding is for the norm on $L^1$, so identification of densities
+that agree almost everywhere is taken into account.
 
-Theorem~\ref{cube}, including simultaneous variation in countably many
-directions and the prescribed halfspace, is a written extension. The
-script \texttt{check\_geometry.py} checks the simplex volume ratios and
-the rational slack in Lemma~\ref{base}. The Fourier and convergence
-arguments are independent of these finite calculations.
+\paragraph{Why the passage from the plane works.}
+The formal proof builds the perturbations in the plane first.
+Multiplying the planar densities by a common density in the new
+coordinates would preserve the desired moments. There is a difficulty
+with depth. An oblique cut averages planar cuts at different offsets,
+and a change in one such cut could affect a minimizing halfspace.
+For this reason the baseline and the perturbation use \emph{different}
+factors. Write them as $f(x)a(y)$ and $h_z(x)b(y)$, respectively.
+Here $a$ is an even positive product density and $b$ is a smooth
+probability bump supported in a sufficiently small ball.
+
+For the planar baseline three patches have mass $7/24$ each, with a
+positive tail of mass $1/8$. Cylindrical cuts bound the depth by
+$5/12$. A unit functional $u$ with $u(e_1)+u(e_2)=0$ bisects the
+baseline at offset zero by symmetry. Compactness gives $\rho>0$
+such that the masses are at least $5/12+2/48$ whenever
+\[
+ |u(e_1)+u(e_2)|\le\rho,\qquad |s|\le\rho .
+\]
+The norm here is the dual of the product norm used in the code.
+The planar localization uses half this tolerance. On the support of
+$b$ the shift $|u(0,y)|$ is at most $\rho/2$, so every cut that
+changes lies in the displayed region. Bounding each change by
+$1/48$ preserves the lower envelope. The factor $b/a$ is bounded
+on its compact support, allowing the prescribed relative error.
+A volume-preserving affine map takes the distinguished cut to $H$.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{interval} & \decl{1487}{finite\_moment\_nonuniqueness}\\
+Planar Hilbert cube & \formalref{FiniteMomentTransport}{245}{planar\_cube}\\
+Uniform separation of cuts & \formalref{FiniteMomentCylinder}{124}{uniform\_margin}\\
+Control of oblique cuts & \formalref{FiniteMomentExtend}{71}{joint\_control}\\
+Density properties and topology & \formalref{FiniteMomentAll}{49}{Family}\\
+Theorem~\ref{cube}, every $d\ge2$ & \formalref{FiniteMomentTheoremB}{58}{theorem\_B}\\
+Moments and depth of the laws & \formalref{FiniteMomentTheoremB}{96}{law\_moments}, \formalref{FiniteMomentTheoremB}{130}{law\_depth}\\
+Prescribed mass and distinct laws & \formalref{FiniteMomentTheoremB}{134}{law\_readout}, \formalref{FiniteMomentTheoremB}{138}{law\_injective}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{lake build SolvedProblems.FiniteMomentTheoremB} in the
+\href{\arch/lean/lean-toolchain}{Lean project}. The script
+\texttt{check\_geometry.py} checks the simplex volume ratios and
+rational slack in Lemma~\ref{base} of the direct proof.
+
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. The
+\href{https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{earlier edition} credits Wentao Li and
+GPT-6.2 Astra (OpenAI). OpenAI Codex developed the additional
+arguments, extended the Lean verification and revised the manuscript.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{gems} S. Nagy. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{GeMS project: Some open problems}. Problem 1, finite expectation (2019).
