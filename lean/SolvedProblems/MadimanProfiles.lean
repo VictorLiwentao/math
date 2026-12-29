@@ -13,7 +13,7 @@ open Set Real
 def profile (p r : ℝ) := (1+r^p)^(1/p)
 def gradient (p r : ℝ) := r^(p-1)*(1+r^p)^(1/p-1)
 def curvature (p r : ℝ) := (p-1)*r^(p-2)*(1+r^p)^(1/p-2)
-def coefficient (p : ℝ) := (p-1)/4
+def coefficient (p : ℝ) := p-1
 def residual (p r : ℝ) := profile p r-coefficient p*profile 2 r
 
 theorem profile_deriv {p r : ℝ} (hp : 1<p) (hr : 0≤r) : HasDerivAt (profile p) (gradient p r) r := by
@@ -44,24 +44,30 @@ theorem gradient_deriv {p r : ℝ} (hp : 1<p) (hr : 0<r) : HasDerivAt (gradient 
 
 theorem curvature_gap {p r : ℝ} (hp : 1<p) (hp' : p≤2) (hr : r∈Ioo 0 1) :
     0≤curvature p r-coefficient p*curvature 2 r := by
-  have rp := Real.rpow_nonneg hr.1.le p
-  have ru := Real.rpow_le_one hr.1.le hr.2.le (by linarith : 0≤p)
-  have lowerRad := Real.one_le_rpow_of_pos_of_le_one_of_nonpos hr.1 hr.2.le (by linarith : p-2≤0)
-  have ap : 0<1+r^p := by positivity
-  have ae := Real.rpow_le_rpow_of_exponent_le (x:=1+r^p) (by linarith) (show (-2:ℝ)≤1/p-2 by linarith [show 0≤1/p by positivity])
-  have lb : (1/4:ℝ)≤(1+r^p)^(-2:ℝ) := by
-    rw [Real.rpow_neg ap.le,show (2:ℝ)=(2:ℕ) by norm_num,Real.rpow_natCast,inv_eq_one_div]
-    apply one_div_le_one_div_of_le (by positivity)
-    nlinarith only [mul_self_le_mul_self ap.le (show 1+r^p≤2 by linarith)]
-  have a := (lb.trans ae)
-  have lead : (p-1)/4≤curvature p r := by
-    unfold curvature
-    nlinarith only [mul_le_mul_of_nonneg_left (mul_le_mul lowerRad a (by norm_num) (Real.rpow_nonneg hr.1.le _)) (sub_nonneg.mpr hp.le)]
-  have upper : curvature 2 r≤1 := by
-    simp only [curvature,show (2:ℝ)-2=0 by norm_num,Real.rpow_zero,mul_one,show (2:ℝ)-1=1 by norm_num,one_mul]
-    exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith [Real.rpow_nonneg hr.1.le (2:ℝ)]) (by norm_num)
-  unfold coefficient
-  nlinarith only [lead,mul_le_mul_of_nonneg_left upper (show 0≤(p-1)/4 by linarith)]
+  have h := hr.1
+  have h1 := hr.2.le
+  have pp : 0 < p := by linarith
+  let a := (2-p)/2
+  -- The two numbers r^a and r^(a+p) are at most one; their product is r².
+  have ua := Real.rpow_le_one h.le h1 (show 0 ≤ a by unfold a; linarith)
+  have ub := Real.rpow_le_one h.le h1 (show 0 ≤ a+p by unfold a; linarith)
+  have pair : r^a * (1 + r^p) ≤ 1 + r^(2:ℝ) := by
+    rw [mul_add, mul_one, ← Real.rpow_add h]
+    have he : r^a * r^(a+p) = r^(2:ℝ) := by
+      rw [← Real.rpow_add h, show a + (a+p) = 2 by unfold a; ring]
+    nlinarith only [he, mul_nonneg (sub_nonneg.mpr ua) (sub_nonneg.mpr ub)]
+  have u : 0 < 1 + r^p := by positivity
+  have hb := Real.rpow_le_rpow_of_nonpos (mul_pos (Real.rpow_pos_of_pos h a) u) pair
+    (show (1:ℝ)/2-2 ≤ 0 by norm_num)
+  rw [Real.mul_rpow (Real.rpow_nonneg h.le _) u.le, ←Real.rpow_mul h.le] at hb
+  have x := Real.rpow_le_rpow_of_exponent_ge h h1 (show p-2 ≤ a*(1/2-2) by unfold a; linarith)
+  have y := Real.rpow_le_rpow_of_exponent_le (show 1 ≤ 1+r^p by linarith [Real.rpow_nonneg h.le p])
+    (show 1/2-2 ≤ 1/p-2 by linarith [one_div_le_one_div_of_le pp hp'])
+  have z := hb.trans (mul_le_mul x y (by positivity) (by positivity))
+  simp only [curvature, coefficient, show (2:ℝ)-2=0 by norm_num, Real.rpow_zero, mul_one,
+    show (2:ℝ)-1=1 by norm_num, one_mul]
+  rw [mul_assoc]
+  exact sub_nonneg.mpr (mul_le_mul_of_nonneg_left z (sub_nonneg.mpr hp.le))
 
 theorem residual_convex {p : ℝ} (hp : 1<p) (hp' : p≤2) : ConvexOn ℝ (Icc 0 1) (residual p) := by
   have d {r} (hr : 0≤r) := (profile_deriv hp hr).sub ((profile_deriv (by norm_num : (1:ℝ)<2) hr).const_mul (coefficient p))
