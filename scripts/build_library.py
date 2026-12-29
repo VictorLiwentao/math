@@ -43,7 +43,7 @@ TITLES = {
 }
 PROJECTS = {
     "interlaced-mixing": ("Theorem A, finite patterns and consecutive sums", "interlaced-mixing"),
-    "lp-separation": ("Partial. Sharpness and conditional reduction", "lp-coarse-embeddings"),
+    "lp-separation": ("Theorem A and sequence targets in Theorem B", "lp-coarse-embeddings"),
     "ballier-stein-domino": ("Counterexample", "ballier-stein-domino"),
     "borel-unified": ("Euclidean theorem", "borel-equidecomposition"),
     "first-passage-shapes": ("Shape criterion", "fpp-limit-shapes"),
