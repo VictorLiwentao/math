@@ -82,55 +82,46 @@ def readme_results(summaries, sources, proofs, checks):
 
     main_count = sum(label == "✓ Main" for label, _ in proofs.values())
     sections = [
-        f"**{len(sources)} drafts** across **{len(by_field)} fields** · "
-        f"**{main_count}** with a main theorem in Lean · **{len(proofs) - main_count}** with partial Lean coverage · "
-        f"**{len(checks)}** with a Python check", "",
-        " · ".join(f"[{field.name.replace('-', ' ').capitalize()}](#{field.name})" for field in by_field), "",
-        "Scores are [significance estimates out of 100](docs/scores-and-sources.md). "
-        "Within each field, read down the left column, then the right. "
-        "[Lean coverage](lean/README.md#checked-declarations) · ✓ Main = a main theorem · "
-        "◐ Partial = a supporting result · — = no Lean proof listed.", "",
+        f"The scored catalogue contains **{len(sources)} drafts** in **{len(by_field)} fields**. "
+        f"Lean covers a main theorem in {main_count} and a supporting result in {len(proofs) - main_count}. "
+        f"{len(checks)} include a Python check.", "",
+        "[Alphabetical index](results/README.md) · [Search by author or topic](results/search.csv) · "
+        "[Scores and original sources](docs/scores-and-sources.md) · [Lean declarations](lean/README.md#checked-declarations)", "",
+        "Expand a field to see the papers. Scores estimate significance on a 100-point scale, assuming the argument holds. "
+        "The Lean column distinguishes a main theorem (✓), a supporting result (◐) and no formalization listed (—).", "",
     ]
-    for field, folders in by_field.items():
-        entries = []
-        for folder in sorted(folders, key=lambda f: -max(int(s) for s in sources[f][1].split(" / "))):
-            slug = Path(folder).name
-            links, _, score = summaries[folder]
-            links = links.replace(f"]({slug}/", f"]({folder}/")
-            paper, _, source = links.partition("<br>")
-            title, separator, pdf = paper.partition(" · [PDF]")
-            resources = [source] if source else []
-            if separator:
-                resources.append(f"[PDF]{pdf}")
-            if folder in checks:
-                resources.append(f"[Check]({folder}/verify.py)")
-            score = score.replace("<br>", " / ")
-            problem = f"**{score}** · {title}<br>{' · '.join(resources)}"
-            coverage = lean_cell(proofs, folder) if folder in proofs else "—"
-            entries.append((problem, coverage))
-
-        midpoint = (len(entries) + 1) // 2
-        rows = []
-        for i, (problem, coverage) in enumerate(entries[:midpoint]):
-            right = i + midpoint
-            other_problem, other_coverage = entries[right] if right < len(entries) else ("", "")
-            rows.append(f"| {problem} | {coverage} | {other_problem} | {other_coverage} |")
+    for field, folders in sorted(by_field.items()):
         name = field.name.replace("-", " ").capitalize()
-        count_label = "1 draft" if len(entries) == 1 else f"{len(entries)} drafts"
+        total = sum(proofs.get(folder, ("",))[0] == "✓ Main" for folder in folders)
         for anchor in [field.name, *LEGACY_FIELD_ANCHORS.get(field.name, [])]:
             sections.append(f'<a name="{anchor}"></a>')
         sections.extend([
-            "", "<details open>", f"<summary><strong>{name}</strong> · {count_label}</summary>", "",
-            "| Problem | Lean | Problem | Lean |",
-            "| :--- | :---: | :--- | :---: |", *rows, "",
-            f"[Read the {name.lower()} result summaries]({field}/README.md) · [Back to the archive](#problem-archive)", "",
-            "</details>", "",
+            "", "<details>",
+            f"<summary><strong>{name}</strong> · {len(folders)} drafts · {total} with a main theorem in Lean</summary>", "",
+            f"[Read summaries]({field}/README.md) · [Back to fields](#results)", "",
+            "| Score | Problem and original source | Files | Lean |",
+            "| ---: | :--- | :--- | :--- |",
         ])
+        for folder in sorted(folders, key=lambda f: -max(map(int, sources[f][1].split(" / ")))):
+            links, _, score = summaries[folder]
+            links = links.replace(f"]({Path(folder).name}/", f"]({folder}/")
+            paper, _, source = links.partition("<br>")
+            title, separator, pdf = paper.partition(" · [PDF]")
+            resources = [f"[PDF]{pdf}"] if separator else []
+            if folder in checks:
+                resources.append(f"[Check]({folder}/verify.py)")
+            score = score.replace("<br>", " / ")
+            coverage = lean_cell(proofs, folder) if folder in proofs else "—"
+            sections.append(f"| {score} | {title}<br>{source} | {' · '.join(resources)} | {coverage} |")
+        sections.extend(["", f"[Back to fields](#results)", "", "</details>", ""])
     return "\n".join(sections)
 
 
 def build():
     folders = {str(p.parent.relative_to(ROOT)) for p in (ROOT / "results").glob("*/*/README.md")}
+    # The book Ramsey construction has a separate proof and colorings. It has
+    # no significance score or bibliography entry in the original catalogue.
+    folders.discard("results/graph-theory/book-ramsey-103-183")
     summaries = {}
     for field_dir in sorted({(ROOT / folder).parent for folder in folders}):
         rows = table_rows(field_dir / "README.md", 3)

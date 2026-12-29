@@ -1,6 +1,6 @@
 # Near-extremal degree laws in exchangeable online matching
 
-[Research notes](../) · [Random-order model](https://github.com/VictorLiwentao/proofatlas-research-notes/tree/main/problems/452)
+[Research notes](../) · [Random-order model · December 24, entry 452](https://github.com/VictorLiwentao/proofatlas-research-notes#december-24-edition)
 
 Wentao Li and ChatGPT (OpenAI) · Research draft · December 25, 2026
 

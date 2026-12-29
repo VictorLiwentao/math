@@ -1,5 +1,7 @@
 # Manuscripts
 
+**Earlier index.** [Current library A–Z](papers.md) · [Subject directory](research-notes/) · [All editions currently in the tree](library.csv)
+
 This index lists 325 catalogue papers, two expositions and 32 supplementary research notes. Select a title to read the current PDF. For revised catalogue papers, the date on the first page links to the original manuscript or the earliest archived copy.
 
 [209 papers scoring above 60](manuscripts-above-60.md) · [116 papers scoring 60 or below](#catalogue-papers-scoring-60-or-below) · [34 expositions and research notes](#expositions-and-research-notes) · [Browse by field](../README.md#results)
@@ -188,7 +190,7 @@ The expositions revisit known results. Each research note states its scope and c
 
 ## Reproducing the PDFs
 
-Verify the 352 PDFs in the December 8 snapshot with `sha256sum -c docs/manuscript-pdfs-2026-12-08.sha256` from the repository root. [December 8 PDF checksums](manuscript-pdfs-2026-12-08.sha256) · [December 7 PDF checksums](manuscript-pdfs-2026-12-07.sha256) · [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256)
+The dated manifests below record historical PDFs. Use the matching snapshot to verify them. For the current files, see [Reproducing the checks](verification.md#checking-the-library). [December 8 PDF checksums](manuscript-pdfs-2026-12-08.sha256) · [December 7 PDF checksums](manuscript-pdfs-2026-12-07.sha256) · [December 6 PDF checksums](manuscript-pdfs-2026-12-06.sha256)
 
 Run `python3 scripts/reproduce_release.py --all-manuscripts` with the Debian TeX toolchain pinned in the workflow. The command rebuilds each PDF twice, compares the resulting bytes with the committed PDF, checks citation keys and runs the companion programs. The manuscript tables link these programs to their respective papers. [Build workflow](../.github/workflows/research-release.yml) · [Lean setup and verification](../lean/README.md)
 
