@@ -6,6 +6,9 @@ on:
     paths: &release_paths
       - '.github/workflows/research-release.yml'
       - 'scripts/reproduce_release.py'
+      - 'scripts/build_library.py'
+      - 'docs/library.csv'
+      - 'docs/papers.md'
       - 'lean/**'
       - 'catalogue.json'
       - 'results/**/*.tex'
@@ -28,11 +31,12 @@ jobs:
       - name: Install the Debian 13 PDF toolchain
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends git ca-certificates python3 python3-sympy python3-scipy lmodern texlive-latex-base texlive-latex-recommended texlive-pictures texlive-fonts-recommended
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-sympy python3-scipy lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra poppler-utils texlive-pictures texlive-fonts-recommended
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: python3 scripts/build_catalogue.py --check
+      - run: python3 scripts/build_library.py --check
       - name: Reproduce every manuscript and run its companion checks
         run: python3 scripts/reproduce_release.py --all-manuscripts
 
