@@ -12,6 +12,12 @@ Original question, Sara Kališnik and Davorin Lešnik (2025), Section 3, questio
 
 ## Formal statement and verification
 
-The formal proof uses Bernoulli events and private atoms. The paper gives a different witness for the same limit using two grids of intervals. Both include the fixed nonempty finite-sample conclusion.
+**Theorem A** is proved in Lean with Bernoulli events and private atoms. It covers every prescribed limit above one and every fixed nonempty finite sample.
+
+**Theorem B** is a written refinement. A dyadic construction on two intervals gives the linear term in the small-scale expansion, with coefficient $1+\sqrt{L-1}$. Run `python3 verify.py` to check the four orthogonal tests in Lemma 3.1 using exact rational arithmetic.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L29) · [Reference theorem](../../../lean/Statements/CompactTractableMagnitudeGap.lean#L770) · [Lean proof](../../../lean/SolvedProblems/CompactTractableMagnitudeGap.lean) · [Comparator targets](../../../lean/submissions/compact-tractable-one-point-gap/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
+
+## Versions
+
+[Previous manuscript](https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf) · [December 29, 2026 revision](compact-tractable-one-point-gap.pdf)

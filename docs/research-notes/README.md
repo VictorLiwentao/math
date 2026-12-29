@@ -7,6 +7,7 @@ Browse the projects by subject below. A project may have several papers, a short
 | Reading guides | Contents |
 | :--- | :--- |
 | [Seven projects with Lean proofs](../../#selected-papers) | The precise theorem formalized in each project and links to the corresponding manuscript |
+| Extended manuscripts | [Small-scale magnitude](../../results/metric-geometry/compact-tractable-one-point-gap/) · Linear asymptotic for an explicit family, with the existence theorem in Lean |
 | Standalone preprints | [Coarse embeddings of Lₚ into ℓₚ](https://github.com/VictorLiwentao/lp-coarse-embeddings) · [Uniform mixing and interlaced correlation](https://github.com/VictorLiwentao/interlaced-mixing) · Written proofs and finite checks |
 | [Questions and results](problem-guide.md) | Original questions next to the claims, restrictions and evidence in the papers |
 | [December 14–26](research-archive.md) | Fourteen manuscripts, with earlier work and limitations identified beside each paper |
