@@ -362,3 +362,5 @@ public import SolvedProblems.CantorMagnitudeOscillation
 public import SolvedProblems.DecemberRelease
 public import SolvedProblems.SecondResearchRelease
 public import SolvedProblems.ThirdResearchRelease
+
+public import SolvedProblems.SharpRadialProfiles
