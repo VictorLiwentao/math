@@ -1,116 +1,362 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=24mm,top=22mm,bottom=22mm]{geometry}\usepackage{amsmath,amssymb,amsthm,microtype}\usepackage[T1]{fontenc}
-\usepackage{lmodern,xcolor,fancyhdr,tikz}
-\definecolor{inklink}{HTML}{154972}
-\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Halfspace depth does not characterize distributions with finite moments of any prescribed order},pdfdisplaydoctitle=true}
+\pdfinfoomitdate=1
 \pdftrailerid{}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape Finite moments and Tukey depth}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{15pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{secnumdepth}{1}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
-\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
-\newcommand{\gems}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{Nagy's 2019 GeMS problems}}
-\newcommand{\gemsnew}{\href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{2025 GeMS update}}
-\title{Halfspace depth does not characterize distributions with finite moments of any prescribed order}\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{November 29, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
-\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Halfspace depth does not characterize distributions with finite moments of any prescribed order},
+ pdfsubject={Mathematical statistics},pdfkeywords={Halfspace depth, Tukey depth, Radon transform, multivariate moments, identifiability}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\usepackage{booktabs}
+\usepackage{bookmark}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Halfspace depth and finite moments}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\Sph}{\mathbb S^1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean\#L#1}{\texttt{#2}}}
 \begin{document}
-\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
-\begin{abstract}For any fixed finite integer $k$, there are different everywhere positive smooth densities in the plane with the same Tukey depth at every point, and with matching finite moments through order $k$. In particular, neither a finite mean nor a finite covariance matrix ensures characterization.\end{abstract}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Halfspace depth does not characterize distributions\\[3pt]with finite moments of any prescribed order\par}
+\vspace{10pt}
+{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+\vspace{5pt}
+{\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/ced18e6848764779b1428f60bcaa662eb949ace4/results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf}{November 29, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+The entire halfspace depth function and all mixed moments through any
+prescribed finite order fail to determine a smooth positive probability
+density. In every dimension $d\ge2$, the set of laws sharing these data
+can contain an affine copy of the Hilbert cube, arbitrarily small in total
+variation. Even the probability of a halfspace fixed in advance can vary
+over an interval. We construct independent perturbations of projected
+densities in directions and offsets where neither side of a cut can
+minimize depth. Vanishing at the origin in Fourier space controls both
+the moments and the tails of the perturbations.
+\end{abstract}
 
-\section{Question and main result} Can a probability law with finite mean be recovered from its halfspace depth at every point? Nagy posed this question after constructing two laws with the same depth~\cite{gems,stable}. Both of those laws have infinite first moments. His scatter-depth construction~\cite{scatter} uses an exterior Radon null space to preserve a particular floating body. Here we localize changes of \emph{all} halfspace masses so they preserve the entire location depth. Kong and Zuo obtain characterization under smoothness assumptions on depth contours \cite{contours}; our smoothness hypothesis concerns the density. The order $k$ is prescribed before constructing the pair. The triangle below provides the geometry for perturbing a smooth density. Whether the uniform law on the triangle is itself determined by depth is a separate question in the \gemsnew{}.
+\section{Introduction}
+How much of a probability law is recorded by the least mass of a halfspace
+through each point? For a probability density $f$ on $\R^d$ put
+\begin{equation}\label{depth}
+ C_f(u,s)=\int_{u\cdot y\le s} f(y)\dd y,\qquad
+ D_f(x)=\inf_{u\in\mathbb S^{d-1}} C_f(u,u\cdot x).
+\end{equation}
+The function $D_f$ is the halfspace or Tukey depth. Knowing every
+$C_f(u,s)$ determines the law by uniqueness of its Fourier transform.
+The infimum in \eqref{depth} discards some of this information.
 
-\begin{theorem}For every finite $k\ge1$ there is a nonconstant interval of smooth strictly positive probability densities on $\R^2$ with identical Tukey depths and identical moments of orders zero through $k$.\end{theorem}
+Nagy \cite{stable} exhibited different laws with the same depth. Those
+examples lack a finite first moment. He asked whether the existence of
+the expectation restores uniqueness \cite[Problem~1]{gems,update}.
+Our first result answers this in the negative, even if the expectation
+itself and any prescribed finite list of higher moments are supplied.
 
-For a unit vector $u$, let $C_f(u,s)$ be the mass of the halfplane
-$\{y:u\cdot y\le s\}$. The depth $D_f(x)=\inf_u C_f(u,u\cdot x)$
-retains only the smallest mass among halfplanes through $x$. This loss of information
-gives room to change the law. Start with a density whose greatest depth is strictly below
-$1/2$. Halfplanes near a median cut carry nearly half the mass, on either side, so none
-can determine the depth of a point on its boundary. A small change confined to those
-cuts is invisible to the entire depth function. Figure~\ref{fig:triangle} shows the gap for the law from which we construct the smooth example.
+\begin{main}\label{interval}
+For each integer $k\ge0$ there is an open interval of parameters indexing
+pairwise distinct probability laws on $\R^2$ with strictly positive smooth
+densities. They have identical depth functions and identical, absolutely
+integrable mixed moments of every total degree at most $k$.
+\end{main}
 
+One can ask how many parameters the depth and moment data fail to
+detect. Let $Q=[-1,1]^{\N}$, with its product topology and indices
+starting at one. We give the densities the $L^1$ topology, equivalent to
+total variation on their laws.
+\begin{main}\label{cube}
+Fix $d\ge2$, $k\ge0$ integral, $\varepsilon>0$ and a halfspace
+$H=\{x:u_0\cdot x\le s_0\}$ with unit normal $u_0$. There is an affine
+topological embedding $z\mapsto f_z$ of $Q$ into the smooth strictly positive
+probability densities on $\R^d$ such that, for every $z\in Q$,
+\begin{align*}
+ D_{f_z}&=D_{f_0},\qquad |f_z-f_0|\le\varepsilon f_0,\\
+ \int x^\alpha f_z(x)\dd x&=\int x^\alpha f_0(x)\dd x
+                 && (|\alpha|\le k),\\
+ \int_H f_z(x)\dd x&=\tfrac12+\gamma z_1
+                 &&\text{for a constant }\gamma>0 .
+\end{align*}
+All the indicated moments are absolutely integrable.
+\end{main}
+
+In particular, the mass of a given halfspace need not be recoverable
+from the depth, another question in \cite[Problem~1]{update}.
+Taking $d=2$ and varying only the first coordinate gives
+Theorem~\ref{interval}. The densities depend on $k$. No single family
+with moments of every order is asserted.
+
+\paragraph{The geometric idea.}
+If the maximum possible depth is less than $1/2$, a cut dividing the mass
+in half cannot minimize at any point of its boundary. The same holds for
+its reverse and all nearby cuts. The gap is uniform, so a sufficiently
+small change confined to these cuts leaves every minimum unchanged.
+Figure~\ref{fig:triangle} illustrates the two masses for a simple baseline.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=2.65cm,y=2.65cm,font=\small]
 \begin{scope}
-\fill[inklink!19] (0,0)--(1,0)--(.5,.5)--cycle;
+\fill[ink!19] (0,0)--(1,0)--(.5,.5)--cycle;
 \draw[black!75] (0,0)--(1,0)--(0,1)--cycle;
-\draw[inklink,thick] (0,0)--(.52,.52);
+\draw[ink,thick] (0,0)--(.52,.52);
 \fill (1/3,1/3) circle[radius=1.5pt];
-\node[anchor=north] at (.49,-.06) {Median cut: mass $1/2$};
+\node[anchor=north] at (.49,-.06) {Median cut, mass $1/2$};
 \end{scope}
 \begin{scope}[xshift=4.4cm]
-\fill[inklink!19] (0,0)--(2/3,0)--(0,2/3)--cycle;
+\fill[ink!19] (0,0)--(2/3,0)--(0,2/3)--cycle;
 \draw[black!75] (0,0)--(1,0)--(0,1)--cycle;
-\draw[inklink,thick] (2/3,0)--(0,2/3);
+\draw[ink,thick] (2/3,0)--(0,2/3);
 \fill (1/3,1/3) circle[radius=1.5pt];
-\node[anchor=north] at (.49,-.06) {Vertex cut: mass $4/9$};
+\node[anchor=north] at (.49,-.06) {Vertex cut, mass $4/9$};
 \end{scope}
 \end{tikzpicture}
 \caption{Two cuts through the centroid of the uniform right triangle. Reflection across the median exchanges the two halves. The vertex cut encloses a similar triangle with side ratio $2/3$. Thus the median cannot give the infimum at this point.}\label{fig:triangle}
 \end{figure}
+\paragraph{From cuts to a probability law.}
+A change to a projection in one direction constrains all the other
+projections. In particular, their moments of order $j$ must be restrictions
+of homogeneous polynomials of degree $j$. Our perturbations set these
+polynomials to zero through a sufficiently high finite order. In Fourier
+space this allows us to splice together different angular profiles at
+the origin. Away from the origin the profiles have disjoint angular
+supports. A single halfspace probability can then read off a chosen
+coordinate of $Q$ without interference from any other coordinate.
 
-The difficulty is to realize such a change by a single density on the plane: halfplane
-masses in different directions cannot be assigned independently. Lemma~\ref{lem:local}
-builds the perturbation by prescribing the Fourier transform on radial lines. The angular
-support selects the directions that may change. Differentiating a bump in the offset
-variable keeps those changes close to the median and makes all moments up to order $k$
-vanish. A tail bound then lets us add the signed perturbation while preserving positivity.
+\paragraph{Related work.}
+Kong and Zuo \cite{contours} obtain characterization under regularity
+assumptions on depth contours. The smoothness in Theorem~\ref{cube}
+concerns the density. Nagy \cite[Theorem~4.1]{scatter} uses the null
+space of an exterior Radon transform to preserve a particular floating
+body. Here the choice of directions and offsets preserves all depth
+levels simultaneously. The uniform triangle will serve as a starting
+point for smoothing. Whether its own depth determines the uniform law
+is a separate question in \cite{update}.
 
-\section{Where halfplane masses may change}
-\begin{lemma}[Inactive cuts]\label{lem:inactive-cuts}
-Let \(f\) be a probability density on the plane and let \(M=\sup_x D_f(x)\). Suppose a signed integrable perturbation \(h\) has total mass zero. Assume its halfplane integrals vanish except on cuts of \(f\)-mass at least \(M+2\eta\), where \(\eta>0\). If \(f+\epsilon h\) is a probability density and \(|\epsilon|\|h\|_1<\eta\), then \(D_{f+\epsilon h}=D_f\) everywhere.
+\section{Cuts that cannot attain the minimum}
+Write $M_f=\sup_x D_f(x)$. For an integrable signed function $h$ we use
+$C_h$ with the same convention as in \eqref{depth}.
+
+\begin{lemma}\label{inactive}
+Suppose $f$ and $f+h$ are probability densities, $\norm h_1<\eta$ and
+$C_h(u,s)$ vanishes unless $C_f(u,s)>M_f+2\eta$, for some $\eta>0$.
+Then $D_{f+h}=D_f$ everywhere.
 \end{lemma}
 \begin{proof}
-For each \(x\), the halfplane mass through \(x\) is continuous in its unit normal since the boundary line has zero mass. A minimizing direction therefore exists. Its original mass is at most \(M\), so its mass is preserved. Every other unaffected cut has mass at least \(D_f(x)\), and every affected cut still has mass greater than \(M\). Taking the infimum gives equality.
+Fix $x$. The map $u\mapsto C_f(u,u\cdot x)$ is continuous by dominated
+convergence because hyperplanes are null. A minimizing direction exists
+by compactness and its mass is unchanged by hypothesis. Every changed
+cut still has mass greater than $M_f$ since $|C_h|\le\norm h_1$. The
+unchanged cuts through $x$ therefore have the same minimum as all cuts
+through $x$, for both laws.
 \end{proof}
-
-\paragraph{An inactive family of halfplanes.}
-First construct a smooth baseline with $\sup D_f<1/2$ and a polynomial lower tail. Start with the uniform law on the triangle with vertices $(0,0),(1,0),(0,1)$. Its maximum depth is at most $4/9$: outside the triangle the depth is zero; inside, the largest barycentric coordinate $\lambda_i$ is at least $1/3$, and the halfplane through the point parallel to the opposite edge and containing vertex $i$ has mass $(1-\lambda_i)^2\le4/9$. Convolve the density with a smooth compactly supported approximate identity and mix in a small positive multiple of the normalized density $(1+|x|^2)^{-s_0/2}$ with $s_0>k+2$. The resulting $f$ can be made arbitrarily close to the triangle law in total variation. This controls depth uniformly: each halfplane probability changes by at most the total variation distance, and the same bound survives taking the infimum. Choose the smoothing and mixing so the distance is less than \(1/36\). Then \(M\le4/9+1/36=17/36<1/2\), while $f(x)\ge c(1+|x|)^{-s_0}$.
-
-Choose $u_0$ and the median $m$ of its projection. Both orientations of its median line have mass $1/2$. Joint continuity of $C_f$ in $(u,s)$ follows by dominated convergence because lines are null. Thus there is a small directional arc $U$ disjoint from $-U$ and a bounded interval $J$ about $m$ such that all oriented cuts in $U\times J$ and its reflection $(-U)\times(-J)$ have mass greater than $M+2\eta$ for some $\eta>0$.
-
-\section{Realizing the change by a density}
-\begin{lemma}[Localized perturbation]\label{lem:local}
-Let $U$ be an open arc of the unit circle disjoint from $-U$, let $J$ be a nonempty
-bounded open interval, and fix $s_0>k+2$. There exists a nonzero real smooth function
-$h$ on $\R^2$ with the following properties. Its halfplane integrals vanish outside
-$(U\times J)\cup((-U)\times(-J))$. Its mixed moments through order $k$ vanish,
-and $|h(x)|\le C(1+|x|)^{-N}$ for some integer $N>s_0$.
+\begin{lemma}\label{base}
+Fix $p>d+k$. There is a smooth probability density $f$ satisfying
+\[
+ f(x)\ge c(1+|x|)^{-p},\quad \int |x|^k f(x)\dd x<\infty,\quad
+ M_f<17/36,\quad C_f(u_0,s_0)=1/2
+\]
+for some $c>0$. There are an open neighborhood $U$ of $u_0$ in the
+sphere disjoint from $-U$ and a bounded open interval $J$ about $s_0$
+such that
+\begin{equation}\label{patch}
+ C_f>M_f+2\eta\ \text{ on }\
+ (U\times J)\cup((-U)\times(-J)),\qquad \eta=1/108.
+\end{equation}
 \end{lemma}
 \begin{proof}
-Choose nonzero real bumps $a\in C_c^\infty(U)$ and $b\in C_c^\infty(J)$. Extend $a$ by zero. For an integer $L>s_0+4$ let $g=b^{(L)}$. Write $\widehat g(\tau)=\int e^{-i\tau s}g(s)\,ds$. For $\rho>0$ prescribe in polar frequency coordinates
+Start with the uniform density on a nondegenerate $d$-simplex. Outside
+the simplex the depth is zero by separation. Inside, choose a largest
+barycentric coordinate $\lambda_i(x)\ge1/(d+1)$. The region
+$\lambda_i(y)\ge\lambda_i(x)$ in the simplex is a copy scaled by
+$1-\lambda_i(x)$ about vertex $i$. Its relative volume satisfies
 \[
- H(\rho u)=a(u)\widehat g(\rho)+a(-u)\widehat g(-\rho),\qquad H(0)=0 .
+ (1-\lambda_i(x))^d\le (d/(d+1))^d\le4/9.
 \]
-This is Hermitian, nonzero, and rapidly decreasing with all derivatives away from zero at infinity. Since $\widehat g$ has a zero of order at least $L$ at zero, the Cartesian derivatives of $H$ of order $j<L$ off zero are $O(\rho^{L-j})$ there. They extend continuously by zero through order $L-1$, by induction using the difference quotient. For any integer $s_0<N<L-1$, $H$ and its derivatives through order $N$ are integrable. Its inverse Fourier transform $h$ is real and $C^\infty$ (all frequency moments are integrable). Integrating by parts $N$ times along a largest coordinate of $x$ gives $|h(x)|\le C(1+|x|)^{-N}$. Fourier inversion gives $\widehat h=H$; in particular all moments through order $k$ vanish, by differentiating at zero.
+For the last inequality expand $(1+1/d)^d$ through the quadratic term
+to get at least $2+(d-1)/(2d)\ge9/4$.
 
-The Fourier slice identity~\cite[Chapter I]{helgason} follows here by testing the pushforward against \(e^{-i\tau s}\): the projection of \(h(x)\,dx\) onto \(u\) has transform \(H(\tau u)\), hence has density $a(u)g(s)+a(-u)g(-s)$ by one-dimensional Fourier uniqueness. More explicitly, with \(B=b^{(L-1)}\), the signed mass of the oriented halfplane is
+Convolve with a compactly supported smooth approximate identity and mix
+in a small positive proportion of the normalized density
+$(1+|x|^2)^{-p/2}$. This gives the tail bound and moment integrability.
+We can keep the total variation distance to the uniform law below
+$1/36$ by $L^1$ convergence. This bounds the change of each halfspace
+mass, hence also of its infimum and the supremum of depth. It follows
+that $M_f<4/9+1/36=17/36$.
+
+Translate along $u_0$ so the median of this projection is $s_0$.
+Translation preserves the depth bound and the polynomial lower bound
+with an adjusted constant. Both orientations of the median cut have
+mass $1/2>17/36+2\eta$. Joint continuity in $(u,s)$, again by dominated
+convergence, gives \eqref{patch}.
+\end{proof}
+\section{A localized perturbation}
+Choose integers $N,L$ with $p<N<L-1$. For any nonempty open
+$V\subset U$ take real nonzero bumps $a\in C_c^\infty(V)$ and
+$b\in C_c^\infty(J)$, extending both by zero. We use the Fourier convention
+$\widehat h(\xi)=\int e^{-i\xi\cdot x}h(x)\dd x$.
+
+\begin{lemma}\label{local}
+There exists a real smooth function $h$ on $\R^d$ with all derivatives
+bounded and $|h(x)|\le C(1+|x|)^{-N}$, whose moments through degree $k$
+vanish and whose halfspace integrals are
+\begin{equation}\label{cdf}
+ C_h(u,s)=a(u)b^{(L-1)}(s)-a(-u)b^{(L-1)}(-s).
+\end{equation}
+In particular, $h$ is nonzero and its changed cuts lie in the two
+patches in \eqref{patch}.
+\end{lemma}
+\begin{proof}
+Set $g=b^{(L)}$. For $\rho>0$ and $u\in\mathbb S^{d-1}$ define
+\begin{equation}\label{radial}
+ F(\rho u)=a(u)\widehat g(\rho)+a(-u)\widehat g(-\rho),\qquad F(0)=0 .
+\end{equation}
+The two angular terms ensure $F(-\xi)=\overline{F(\xi)}$ and specify a
+consistent transform on each full line. We check regularity at their
+common intersection.
+
+Since $\widehat g(\tau)=(i\tau)^L\widehat b(\tau)$, its $j$th derivative
+is $O(|\tau|^{L-j})$ near zero for $j<L$. Each Cartesian derivative in
+polar coordinates is a sum of a smooth multiple of
+$\partial_\rho$ and $\rho^{-1}$ times a smooth tangential vector field.
+Thus $\partial^\beta F(\xi)=O(|\xi|^{L-|\beta|})$ for $|\beta|<L$
+near the origin off zero. Inductively the derivatives extend by
+zero there, since at order $j<L-1$ the difference quotient is
+$O(|\xi|^{L-j-1})$. At infinity every derivative decreases rapidly.
+Let $h$ be the inverse transform of $F$. Hermitian symmetry makes $h$ real.
+All polynomial multiples of $F$ are integrable, so $h$ has bounded
+derivatives of every order. To see the spatial decay, choose $i$ with
+$|x_i|\ge |x|/\sqrt d$. Integrating by parts $N$ times gives
 \[
-  \int_{u\cdot x\le s}h(x)\,dx=a(u)B(s)-a(-u)B(-s).
+ |x_i|^N|h(x)|\le (2\pi)^{-d}\norm{\partial_i^N F}_1 .
 \]
-The minus sign comes from integrating the reflected derivative starting at \(-\infty\). Both terms are supported in the inactive patches. Along a direction with \(a(u)\ne0\) the second term vanishes, since the angular supports are disjoint. The first is nonzero for some \(s\), since a nonzero compactly supported bump cannot have an identically zero derivative of finite order.
+Together with boundedness this proves the claimed decay. Since $N>d+k$,
+the moments through order $k$ are absolutely integrable. Fourier inversion
+gives $\widehat h=F$, and differentiation at zero now gives
+$\int x^\alpha h(x)\dd x=i^{|\alpha|}\partial^\alpha F(0)=0$
+for $|\alpha|\le k$, with $i$ here denoting the imaginary unit.
+
+For completeness, the Fourier slice identity \cite[Chapter~I]{helgason}
+in this setting follows by integrating $e^{-i\tau u\cdot x}$ against
+$h(x)\dd x$. The projected signed measure has transform $F(\tau u)$.
+By \eqref{radial} and uniqueness it has density
+\[
+ s\longmapsto a(u)g(s)+a(-u)g(-s).
+\]
+Integrating from $-\infty$ to $s$ gives the minus sign in
+\eqref{cdf}. If $a(u)\ne0$ then $a(-u)=0$. Since a nonzero compactly
+supported bump cannot have an identically zero derivative of finite
+order, \eqref{cdf} is nonzero somewhere.
 \end{proof}
 
-\begin{proof}[Proof of Theorem 1]
-Apply Lemma~\ref{lem:local} to the two patches selected above. The decay bound and the lower bound on \(f\) give \(0<C_h=\sup_x |h(x)|/f(x)<\infty\). Thus for \(|\epsilon|<(2C_h)^{-1}\) we have \(f+\epsilon h\ge f/2>0\). The vanished moments of \(h\) give mass one and equality of every mixed moment through order \(k\). Choose $|\epsilon|\|h\|_1<\eta$. Lemma~\ref{lem:inactive-cuts} applies to the two reflected patches, giving equality of the entire depth functions. Distinct $\epsilon$ give distinct laws since $H\ne0$.
+\section{Independently varying the projections}
+\begin{proof}[Proof of Theorem~\ref{cube}]
+Use Lemma~\ref{base} with any $p>d+k$. Within $U$ choose pairwise
+disjoint nonempty open sets $V_j$ for $j\ge1$, with $u_0\in V_1$.
+For instance, take a small spherical ball about $u_0$ and place a
+sequence of shrinking balls inside a second ball disjoint from the
+first. This uses $d\ge2$. In each $V_j$ choose $u_j$ and a bump $a_j$
+with $a_j(u_j)=1$, taking $u_1=u_0$. Use the same offset bump in all
+directions, chosen so $b^{(L-1)}(s_0)=1$. Multiply
+$(s-s_0)^{L-1}/(L-1)!$ by a smooth cutoff supported in $J$ and equal
+to one near $s_0$ to obtain such a bump.
+Write $h_j$ for the functions provided by Lemma~\ref{local}.
+The halfspace formula gives the exact separation
+\begin{equation}\label{coordinate}
+ C_{h_j}(u_m,s_0)=
+ \begin{cases}1& m=j,\\0&m\ne j,\end{cases}\qquad m,j\ge1.
+\end{equation}
+By the two tail bounds, $\norm{h_j/f}_\infty<\infty$ for each $j$,
+although the constants can grow with $j$. Set
+$\delta=\min(\varepsilon,\eta/2,1/2)$ and choose $r_j>0$ so small that
+\[
+ r_j\norm{h_j/f}_\infty\le\delta\,2^{-j},\qquad
+ r_j\max_{|\alpha|\le j}\norm{\partial^\alpha h_j}_\infty\le 2^{-j}.
+\]
+Define
+\[
+ f_z=f+\sum_{j=1}^\infty z_j r_j h_j .
+\]
+Each derivative series converges uniformly after finitely many initial
+terms, so $f_z$ is smooth. The absolute sum of perturbations is bounded
+by $\delta f$, giving positivity and allowing integration term by term
+against every monomial of degree at most $k$. All those moments are
+unchanged, including the total mass.
+The same domination gives $\norm{f_z-f}_1\le\delta<\eta$ and permits
+termwise integration over halfspaces. Every change is confined to
+\eqref{patch}, so Lemma~\ref{inactive} gives $D_{f_z}=D_f$.
+By \eqref{coordinate} we have
+\[
+ C_{f_z}(u_m,s_0)=C_f(u_m,s_0)+r_m z_m\qquad(m\ge1).
+\]
+The case $m=1$ gives the required formula for $H$ with $\gamma=r_1$.
+The full sequence recovers every parameter, proving injectivity. The
+partial sums are continuous in the product topology and the $L^1$ tail
+after $m$ terms is at most $\delta\,2^{-m}$ uniformly in $z$. Hence
+the affine map is continuous. Compactness of $Q$ and the Hausdorff
+property of $L^1$ make it a topological embedding.
 \end{proof}
-The construction produces a separate family for each requested order. It leaves open whether simultaneously imposing all finite moments can restore characterization in suitable classes.
-\section{Formal statement and verification}
-The reference theorem \texttt{finite\_moment\_nonuniqueness} uses real coordinate pairs for the plane and takes the infimum over normalized nonzero halfplane normals. For each $k$ it gives an injectively parametrized interval of probability laws with smooth positive densities. It compares the full depth functions and the integrals of every coordinate monomial $x^iy^j$ with $i+j\le k$, including integrability. Its baseline places mass $7/24$ in each of three smooth patches and $1/8$ in a positive tail. This replaces the smoothed uniform triangle above. The localized perturbation and the margin on inactive cuts have separate reference declarations.
 
-\href{https://github.com/VictorLiwentao/math/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L52}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/FiniteMomentDepthNonuniqueness.lean#L1487}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/FiniteMomentDepthNonuniqueness.lean#L1323}{Proof of \nolinkurl{smooth_baseline_exists}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/finite-moment-tukey-nonuniqueness/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/math/blob/main/docs/research-release.md}{Release record and reproduction commands}.
+\paragraph{Why the moment order is fixed.}
+There is an obstruction to simply running this proof at every order.
+If an integrable perturbation has all absolute moments finite, all
+moments zero and halfspace changes confined to a bounded interval of
+offsets, each projected signed measure is compactly supported. Every
+polynomial integrates to zero against it. Polynomial approximation then
+forces that projection to vanish. Fourier uniqueness forces the original
+perturbation to vanish as well. This argument applies to the bounded
+offset construction and leaves other forms of nonuniqueness open.
+\section{Formalization and checks}
+The Lean 4 theorem \decl{1487}{finite\_moment\_nonuniqueness} proves
+Theorem~\ref{interval}, including integrability, equality of the depth
+at every point, and injectivity at the level of laws. Its planar
+baseline \decl{1323}{smooth\_baseline\_exists} uses three smooth patches
+of mass $7/24$ and a positive tail of mass $1/8$. The declarations
+\decl{1414}{inactive\_rectangle} and \decl{831}{localized\_patch}
+give the margin and localized perturbation.
 
+Theorem~\ref{cube}, including simultaneous variation in countably many
+directions and the prescribed halfspace, is a written extension. The
+script \texttt{check\_geometry.py} checks the simplex volume ratios and
+the rational slack in Lemma~\ref{base}. The Fourier and convergence
+arguments are independent of these finite calculations.
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{gems} S. Nagy. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{GeMS project: Some open problems}. Problem 1, finite expectation (2019).
+\bibitem{update} S. Nagy. \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems_update.pdf}{PRIMUS GeMS: Some open problems}. Updated October 30, 2025, Problem 1, pp. 1--2.
 \bibitem{stable} Stanislav Nagy. Halfspace depth does not characterize probability distributions. \emph{Statistical Papers} 62 (2021), 1135--1139. \href{https://doi.org/10.1007/s00362-019-01130-x}{doi:\nolinkurl{10.1007/s00362-019-01130-x}}.
 \bibitem{scatter} S. Nagy. \href{https://dml.cz/handle/10338.dmlcz/148144}{Scatter halfspace depth: Geometric insights}. Applications of Mathematics 65 (2020), 287--298, Theorem 4.1.
 \bibitem{contours} L. Kong and Y. Zuo. \href{https://doi.org/10.1016/j.jmva.2010.06.007}{Smooth depth contours characterize the underlying distribution}. Journal of Multivariate Analysis 101 (2010), 2222--2226.
