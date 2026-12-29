@@ -16,7 +16,7 @@ The particularly sensitive steps are the absolute value in the Walsh comparison 
 * [Siyuan Li, Theorem 1 and Corollary 2](https://hexagonmath.org/2612.04560v1) address a two-sided power law. This answers [Naor and Schechtman, Question 1.9](https://arxiv.org/abs/1408.5819). We claim no new solution to that question. In Problem 24 the upper and lower controls can have different growth rates.
 * [Companion manuscript, Theorem B](https://github.com/VictorLiwentao/math/blob/415f0943db712f538914619116619e05c3237cab/docs/research-notes/uniform-rigidity/paper.pdf) also implies the qualitative answer. No step of the new proof depends on that theorem.
 
-Searches included primary sources, arXiv title and abstract searches, Hexagon and bibliographic records for coarse embeddings into sequence spaces, compression, separation ratios and nonlinear rigidity. I found no earlier external resolution of the exact question. Search coverage is incomplete and there is no claim to established priority.
+Searches included primary sources, arXiv title and abstract searches, Hexagon and bibliographic records for coarse embeddings into sequence spaces, compression, separation ratios and nonlinear rigidity. A later comparison in the [standalone edition](https://github.com/VictorLiwentao/lp-coarse-embeddings) addresses [Broadbent, Theorem 1](https://hexagonmath.org/2612.09355v1), which gives the same nonembeddability conclusion by a different argument. The comparison makes no priority claim.
 
 ## Reproduction
 

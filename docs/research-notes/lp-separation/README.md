@@ -1,5 +1,9 @@
 # Can Lₚ embed coarsely into ℓₚ above two?
 
+[**Revised standalone paper**](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/main/paper/paper.pdf) · [Proof guide](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/main/VERIFICATION.md) · [Reproducible checks](https://github.com/VictorLiwentao/lp-coarse-embeddings)
+
+The standalone edition compares [Broadbent’s factor-two bound](https://hexagonmath.org/2612.09355v1) with the sharp factor one here for the common source ℓₚ(ℓ₂). Both papers exclude coarse embeddings of Lₚ into ℓₚ for p > 2. The earlier files remain below.
+
 [Two related papers](snowflakes/) examine Johnson graphs and the uniqueness of the snowflake exponent.
 
 Wentao Li and ChatGPT (OpenAI) · Working drafts · December 25, 2026

@@ -17,7 +17,7 @@ Fourteen manuscripts from earlier investigations appear here in archive editions
 
 | Paper | Main step | Scope and supporting files |
 | --- | --- | --- |
-| [Interlaced mixing](interlaced-mixing/paper.pdf) | On a long arithmetic progression, small common biases dominate the noise even as dependence across a time cut decays. | [Bradley’s Question 2](interlaced-mixing/) for general stationary binary sequences. The Markov-chain case is separate. |
+| [Interlaced mixing](interlaced-mixing/paper.pdf) | On a long arithmetic progression, small common biases dominate the noise even as dependence across a time cut decays. | [Revised paper](https://github.com/VictorLiwentao/interlaced-mixing/blob/main/paper/paper.pdf) · [Bradley’s Question 2](interlaced-mixing/) for general stationary binary sequences. The Markov-chain case is separate. |
 | [Exchangeable online matching](exchangeable-matching/paper.pdf) | Characterize how closely the degree law must approach its limiting form near the worst ratio. | [Model and earlier work](exchangeable-matching/). The argument requires exchangeability and does not address arbitrary graphs arriving in random order. |
 | [Chvátal–Sankoff constant](packing-and-sequences/subsequences.pdf) | Group corrections by cycles before integrating the series for the longest common subsequence constant. | [Truncation and checks](packing-and-sequences/) for each finite alphabet. |
 | [Bridge polynomials](lattice-bridges/bridge-bounds.pdf) | Cut walks at parallel lines to bound the square-lattice connective constant from above and below. | [Finite bounds and conditional refinement](lattice-bridges/). The sharper rate uses an external subpath estimate requiring justification. |

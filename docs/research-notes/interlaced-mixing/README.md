@@ -1,5 +1,9 @@
 # A uniformly mixing binary sequence with maximal interlaced correlation
 
+[**Revised standalone paper**](https://github.com/VictorLiwentao/interlaced-mixing/blob/main/paper/paper.pdf) · [Proof guide](https://github.com/VictorLiwentao/interlaced-mixing/blob/main/VERIFICATION.md) · [Reproducible checks](https://github.com/VictorLiwentao/interlaced-mixing)
+
+The standalone edition expands the conditioning argument, quantifies the correlation estimate and discusses the Markov-chain literature. The earlier files remain below.
+
 [Research notes](../) · [Related binary random field](../cantor-actions-and-analysis/burton/)
 
 **Proposed counterexample.** The paper concerns general stationary sequences. Results for Markov chains address a different question.
