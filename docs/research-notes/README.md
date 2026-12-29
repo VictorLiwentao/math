@@ -6,9 +6,9 @@ Browse the projects by subject below. A project may have several papers, a short
 
 | Reading guides | Contents |
 | :--- | :--- |
-| [Seven projects with Lean proofs](../../#selected-papers) | The precise theorem formalized in each project and links to the corresponding manuscript |
+| [Nine standalone projects](../../#selected-papers) | The precise theorem formalized in each project and links to the corresponding manuscript |
 | Extended manuscripts | [Small-scale magnitude](../../results/metric-geometry/compact-tractable-one-point-gap/), [Tukey depth](../../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/), [noncentral sections](../../results/metric-geometry/sharp-radius-noncentral-sections/), [perpendicular rectangles](../../results/metric-geometry/madiman-magnitude-brunn-minkowski/) and [radial mixtures](../../results/mathematical-statistics/radial-mixtures-kneser-poulsen/) · The final section of each paper distinguishes its Lean theorems from the new written results. |
-| Standalone preprints | [Coarse embeddings of Lₚ into ℓₚ](https://github.com/VictorLiwentao/lp-coarse-embeddings) · [Uniform mixing and interlaced correlation](https://github.com/VictorLiwentao/interlaced-mixing) · Written proofs and finite checks |
+| Standalone preprints | [Coarse embeddings of Lₚ into ℓₚ](https://github.com/VictorLiwentao/lp-coarse-embeddings) · [Uniform mixing and interlaced correlation](https://github.com/VictorLiwentao/interlaced-mixing) · [Partial Lean proof](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/LEAN.md) and [full mixing theorem](https://github.com/VictorLiwentao/interlaced-mixing/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7/Interlaced.lean#L32), respectively |
 | [Questions and results](problem-guide.md) | Original questions next to the claims, restrictions and evidence in the papers |
 | [December 14–26](research-archive.md) | Fourteen manuscripts, with earlier work and limitations identified beside each paper |
 | [December 27–28](2026-12-27-28/) | 51 drafts, including 39 in Markdown and 12 in PDF, with [21 later preprints](2026-12-27-28/preprints/) linked to their drafts |

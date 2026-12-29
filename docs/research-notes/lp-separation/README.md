@@ -33,6 +33,6 @@ To contradict that bound, choose successively wider columns of signs. After each
 
 ## Status
 
-These are complete written arguments prepared for scrutiny. AI agents developed and checked the arguments in response to Wentao Li's research request. The accompanying [sign proof review](REVIEW.md) and [Gaussian proof review](alternative/REVIEW.md) are internal AI reviews. The code tests finite identities. Neither proof has been formalized in Lean or externally refereed as part of this work. The [source check](verification.md) explains the literature comparison and its limits.
+These are complete written arguments prepared for scrutiny. AI agents developed and checked the arguments in response to Wentao Li's research request. The accompanying [sign proof review](REVIEW.md) and [Gaussian proof review](alternative/REVIEW.md) are internal AI reviews. The code tests finite identities. The [Lean companion](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/LEAN.md) verifies sharpness and the sign-array estimates. The [main reduction](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/LpCoarse.lean) assumes a signed approximation, compatible center estimates and a source isometry. The Gaussian alternative is a written proof. The [source check](verification.md) explains the literature comparison and its limits.
 
 [Other research notes](../../../#other-research-notes)

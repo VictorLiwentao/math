@@ -14,6 +14,20 @@ These are the five highest-scoring manuscripts in the catalogue. Each paper give
 | [Radial mixtures under contractions (PDF)](../results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) | [Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera, 2022](https://arxiv.org/abs/2210.12842), Question 1 | Every planar contraction increases majorization for radial decreasing noise. In higher dimensions the result requires a contracting motion in two extra dimensions. The entropy and information inequalities are written corollaries. [Lean statement](../lean/Statements/DecemberRelease.lean#L102) |
 | [Sharp radius for noncentral sections (PDF)](../results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf) | [Yu, 2026](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf), §5.3.3, pp. 80–81 | Every even isotropic log-concave density has a specified lower bound on the closed ball of radius √3, using its upper semicontinuous representative. This gives section bounds in every codimension. The cube shows the radius is optimal. [Lean statement](../lean/Statements/DecemberRelease.lean#L67) |
 
+## December 29 revisions
+
+OpenAI Codex developed the additional written arguments and revised these manuscripts for Wentao Li. Each PDF retains the original byline, drafting credits and archive date. The table below distinguishes the statements in the Lean projects from further arguments in the revised papers. The [earlier versions](https://github.com/VictorLiwentao/math/tree/075ca8a0feea50698313596ca29d3b3053bc1b0a/results) remain available.
+
+| Paper | Checked in Lean | Additional written results | Finite checks |
+| :--- | :--- | :--- | :--- |
+| [Magnitude limits](../results/metric-geometry/compact-tractable-one-point-gap/) | Every prescribed finite limit above one, with limit one on fixed finite samples | First-order expansion and two-sided estimates for the dyadic family | [Four Gram tests](../results/metric-geometry/compact-tractable-one-point-gap/verify.py) |
+| [Halfspace depth](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/) | A planar interval of laws with equal depth and matching moments through a prescribed order | An affine Hilbert cube of laws in every dimension at least two, with one chosen halfspace probability varying | [Simplex bounds](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/check_geometry.py) |
+| [Noncentral sections](../results/metric-geometry/sharp-radius-noncentral-sections/) | Sharp radius and uniform density and section estimates | Exact ratios to the peak and the central section at each radius, including extremizers | [Variance integrals](../results/metric-geometry/sharp-radius-noncentral-sections/check_profiles.py) |
+| [Perpendicular rectangles](../results/metric-geometry/madiman-magnitude-brunn-minkowski/) | Rational Euclidean witness and existence for all $1<p\le2$ | Explicit scales as functions of $p$ and an extension to strictly convex normed planes | [Separation margin](../results/metric-geometry/madiman-magnitude-brunn-minkowski/verify.py) |
+| [Radial mixtures](../results/mathematical-statistics/radial-mixtures-kneser-poulsen/) | Majorization and the supermodular characterization | Sibson information for arbitrary planar input laws, including order one without entropy subtraction | [Wall and hinge identities](../results/mathematical-statistics/radial-mixtures-kneser-poulsen/verify.py) |
+
+The December 29 check rebuilt these five PDFs from the published sources with pdfLaTeX, compared their bytes, ran the companion checks, and replayed all 24 original solution declarations on Lean 4.35.0. The axiom reports contained only `propext`, `Classical.choice` and `Quot.sound`. The external kernel reports below apply to the earlier release.
+
 ## What the kernels checked
 
 GitHub Actions runs the PDF builds and the proof checks on a fresh runner when a release source, proof, or toolchain changes. The first run is public. [Workflow](../.github/workflows/research-release.yml) · [Run for this edition](https://github.com/VictorLiwentao/math/actions/runs/47230379572)
@@ -26,7 +40,7 @@ The written and formal arguments sometimes use different witnesses. The compact-
 
 ## Reproduce this edition
 
-Use a checkout of this edition, Python 3 and pdfLaTeX. The PDF builds used Debian 13 with texlive-binaries 2024.20240313.70630+ds-6, texlive-latex-base and texlive-latex-recommended 2024.20250309-1, texlive-pictures 2024.20250309-1, and lmodern 2.005-1. The script sets the timestamp, builds twice in an empty directory, and compares PDF bytes. It also runs the three finite checks supplied with the five papers.
+Use a checkout of this edition, Python 3 and pdfLaTeX. The PDF builds used Debian 13 with texlive-binaries 2024.20240313.70630+ds-6, texlive-latex-base and texlive-latex-recommended 2024.20250309-1, texlive-pictures 2024.20250309-1, and lmodern 2.005-1. The script fixes the timestamp, repeats compilation until references stabilize in an empty directory, and compares the PDF bytes. It also runs the five companion checks.
 
 ```sh
 python3 scripts/reproduce_release.py

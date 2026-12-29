@@ -297,6 +297,14 @@ def fetch_mathlib_cache(configs, reader):
     subprocess.run(["lake", "exe", "cache", "get", *sorted(mathlib)], cwd=LEAN, check=True)
 
 
+def companion_checks(folder):
+    """Keep the selected-paper and full-library checks in sync."""
+    verifier = folder / "verify.py"
+    if verifier.is_file():
+        yield verifier
+    yield from sorted(folder.glob("check_*.py"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("papers", nargs="*", metavar="SLUG", help="default: all papers in the selected edition")
@@ -336,10 +344,7 @@ def main():
             if not source.exists():
                 parser.error(f"missing manuscript source {source.relative_to(ROOT)}")
             rebuild(pdf.parent, args.write_pdfs, check_citations=True, source=source)
-            verifier = pdf.parent / "verify.py"
-            if verifier.is_file():
-                checks.add(verifier)
-            checks.update(pdf.parent.glob("check_*.py"))
+            checks.update(companion_checks(pdf.parent))
         for check in sorted(checks):
             subprocess.run([sys.executable, check.name], cwd=check.parent, check=True)
         print(f"{len(papers)} manuscripts and {len(checks)} companion checks.")
@@ -357,8 +362,8 @@ def main():
             slug = row["draft_url"].rsplit("/", 1)[-1]
             folder, = (ROOT / "results").glob("*/" + slug)
             rebuild(folder, args.write_pdfs, check_citations=True)
-            if (folder / "verify.py").is_file():
-                subprocess.run([sys.executable, "verify.py"], cwd=folder, check=True)
+            for check in companion_checks(folder):
+                subprocess.run([sys.executable, check.name], cwd=folder, check=True)
                 finite_checks += 1
         print(f"{len(selected)} manuscripts with a score above {args.score_above}, {finite_checks} companion checks.")
         return
@@ -370,8 +375,8 @@ def main():
         for slug in selected:
             folder, = (ROOT / "results").glob("*/" + slug)
             rebuild(folder, args.write_pdfs)
-            if (folder / "verify.py").exists():
-                subprocess.run([sys.executable, "verify.py"], cwd=folder, check=True)
+            for check in companion_checks(folder):
+                subprocess.run([sys.executable, check.name], cwd=folder, check=True)
         if args.all_pdfs:
             record = json.loads((LEAN / "verification/2026-12-03-research-release.json").read_text())
             for name in record["status_corrected_pdfs"]:

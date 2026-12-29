@@ -10,6 +10,8 @@ Open a title for the paper. The last column links to the Lean project and descri
 
 | Paper | Main idea | Lean 4 |
 | :--- | :--- | :--- |
+| [Interlaced mixing](https://github.com/VictorLiwentao/interlaced-mixing/blob/4c517403f6f3157f99fb8253e53f471f233ea0c0/paper/paper.pdf) | A stationary binary process forgets the distant past while alternating observers retain maximal correlation. [Construction](docs/research-notes/interlaced-mixing/) | [Full Theorem A](https://github.com/VictorLiwentao/interlaced-mixing/blob/17708d9dff00b9d605ce87a56c3554baf3bb57e7/Interlaced.lean#L32) |
+| [Coarse embeddings of Lₚ into ℓₚ](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/f66cc80f51582068fedbbd7e0cd3ae4e7691daf8/paper/paper.pdf) | Compare two changes to a sign array to obstruct embeddings for p > 2. The main theorem has three remaining formal inputs. [Guide](docs/research-notes/lp-separation/) | [Partial proof](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/LEAN.md) |
 | [Borel equidecomposition](docs/research-notes/borel-unified/paper.pdf) | Repair an almost-everywhere matching to move every point, including the null sets. [Five actions](docs/research-notes/borel-unified/) | [Euclidean case, d ≥ 3](https://github.com/VictorLiwentao/borel-equidecomposition/blob/main/BorelEquidecomposition/AllDimensions.lean) |
 | [Kalton’s embedding problem](docs/research-notes/kalton-stability/paper.pdf) | Put a stable metric on every separable reflexive Banach space with sharp distortion three. [Proof guide](docs/research-notes/kalton-stability/) | [Embedding and sharpness](https://github.com/VictorLiwentao/kalton-stable-embeddings) |
 | [Ballier–Stein conjecture](docs/research-notes/ballier-stein-domino/domino.pdf) | Construct a two-generator group whose domino problem is decidable although it is not virtually free. [Profinite corollary](docs/research-notes/ballier-stein-domino/) | [Counterexample](https://github.com/VictorLiwentao/ballier-stein-domino) |
@@ -19,6 +21,8 @@ Open a title for the paper. The last column links to the Lean project and descri
 | [Sharp Lieb–Oxford constant](docs/research-notes/lieb-oxford/lieb-oxford.pdf) | Express the constant by an absolutely convergent rational series. The bound is explicit but costly to evaluate. [Series](docs/research-notes/lieb-oxford/) | [Series and error bound](https://github.com/VictorLiwentao/lieb-oxford) |
 
 The domino paper’s profinite corollary and the Borel paper’s four additional actions have written proofs only. Check the linked Lean declarations for the exact hypotheses.
+
+[Five revised papers in geometry and statistics](docs/research-release.md#december-29-revisions) · New estimates, constructions and exact checks, with Lean coverage for each paper.
 
 ## Palomar registrations
 
