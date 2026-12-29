@@ -374,3 +374,4 @@ public import SolvedProblems.SharpJoinEquality
 public import SolvedProblems.FiniteMomentTheoremB
 public import SolvedProblems.CompactDyadicPositive
 public import SolvedProblems.MadimanStrict
+public import SolvedProblems.SibsonEntropy
