@@ -1,0 +1,487 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.18in,textheight=8.92in,headheight=13pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{154967}
+\definecolor{warm}{HTML}{A24117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A six-variable integral for the square-lattice connective constant},pdfauthor={ChatGPT (OpenAI), research notes for Wentao Li}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ord}{\mathcal O}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\title[An integral for the square-lattice connective constant]{A six-variable integral for the\\square-lattice connective constant}
+\author{Research notes for Wentao Li}
+\date{Draft December 21, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\begin{document}
+\begin{abstract}
+We express the growth constant of nearest-neighbor self-avoiding walks
+on the square lattice by a fixed composition of ordinary integrals.
+A single Fourier variable enforces agreement at every edge. A turn
+weight then cancels multiple loops. The resulting polygon sum, confined
+by a cubic potential of strength $s$, separates the two sides of the
+critical point as $s$ decreases to zero. The outer integral converges
+absolutely with an explicit truncation bound. The formula needs no
+walk counts as inputs, although its rapidly oscillating phases encode
+the lattice and make it poorly suited to numerical computation.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+Let $c_n$ count $n$-step nearest-neighbor walks from the origin in
+$\Z^2$ that visit each vertex at most once. Our target, as in \cite{JW}, is
+$\mu=\lim_{n\to\infty} c_n^{1/n}$. Cutting a walk at time $m$ gives
+$c_{m+n}\le c_mc_n$, so the limit equals the infimum. North-east
+walks and the nonbacktracking bound give $2\le\mu\le3$.
+
+\begin{theorem}\label{main}
+For the explicit function $P$ in \eqref{P} below,
+\begin{equation}\label{answer}
+\boxed{\displaystyle
+\mu=2+\int_0^\infty\!\int_2^3
+\frac{-2sP(s,t)-s^2 P_s(s,t)}{(1+s^2P(s,t))^2}\,\dd t\,\dd s .}
+\end{equation}
+The double integral converges absolutely. Keeping only
+$\epsilon\le s\le R$, where $0<\epsilon\le1\le R$, changes the value
+by at most $150\,\epsilon^{1/7}+3R e^{-14R}$.
+\end{theorem}
+
+\noindent\textbf{The idea.}
+For small $s$, the function
+\[
+ A(s,t)=\frac{s^2P(s,t)}{1+s^2P(s,t)}
+\]
+is nearly one below $\mu$ and nearly zero above it. A polygon estimate
+will put the transition in a band of width $O(s^{1/7})$ in integrated
+error. At large $s$ the entire function tends uniformly to zero.
+Integrating $-A_s$ therefore recovers the length of $[2,\mu)$.
+Most of the proof concerns two questions. How can a fixed integral
+extract a single polygon of arbitrary length? Why can the derivative
+be integrated absolutely even near the transition?
+
+\medskip
+\noindent\textbf{Scope.}
+Equation \eqref{answer} is an exact integral representation. It leaves
+the arithmetic nature of $\mu$ undetermined. It gives neither an
+algebraic evaluation like the honeycomb formula \cite{DS} nor an
+efficient approximation algorithm. The integration order is part of
+the formula.
+
+\clearpage
+\section{The six real variables}\label{recipe}
+The outer pair is $(s,t)\in(0,\infty)\times[2,3]$. Inside, use two
+angles $(u,\phi)\in(0,2\pi)^2$ and two coordinates
+$(x,y)\in[1/2,\infty)^2$. Set
+\[
+ \begin{split}
+ B(x,y)&=3^{\,2((x+y)^2+x)},\\
+ (f_0,f_1,f_2,f_3)&=(B(x,y),\,3B(x,y),\, B(x-1,y),\,3B(x,y-1)).
+ \end{split}
+\]
+The four slots run east, north, west, south. For $a\ne b$ let
+$\tau_{ab}$ be the representative of $b-a$ in $\{1,2,3\}$ minus
+two. A path arriving from side $a$ and leaving through $b$ turns
+by $\tau_{ab}$ quarter turns, positive to the left. Write
+\[
+ \begin{split}
+ S(x,y)&=\sum_{\substack{0\le a,b\le3\\a\ne b}}
+       \exp\big(\ii u(f_b-f_a)+\ii\theta\tau_{ab}\big),\\
+ z&=(1+e^{\ii\phi})/t,\qquad
+ g(x,y)=\operatorname{Log}\big(1+z e^{-s(x+y)^3}S(x,y)\big).
+ \end{split}
+\]
+Here $\theta$ is a parameter used only for differentiation. The logarithm
+is principal. The sum $S$ is real by reversal of each ordered pair.
+For $0<\phi<2\pi$, $z$ is nonreal or zero, so the logarithm is defined.
+
+Define the elementary periodic weight and the operator
+\[
+ W(v)=\frac{\arccos^2(-\cos(2\pi v))}{8\pi^2},\qquad
+ \mathcal Dg=g-W(x)g_{xx}-W(y)g_{yy}+W(x)W(y)g_{xxyy}.
+\]
+Only $g$ is differentiated. Put
+\[
+ \LL=\int_{1/2}^{\infty}\!\int_{1/2}^{\infty}
+        \mathcal Dg(x,y)\,\dd x\,\dd y,\qquad
+ \avg{F}=\frac1{4\pi^2}\int_0^{2\pi}\!\int_0^{2\pi}
+                 F\,\dd u\,\dd\phi .
+\]
+The function and its derivative in Theorem~\ref{main} are
+\begin{equation}\label{P}
+\begin{aligned}
+ P(s,t)&=-\tfrac18\avg{e^{\LL}\LL_\theta}\big|_{\theta=\pi/8},\\
+ P_s(s,t)&=-\tfrac18\avg{e^{\LL}
+                  (\LL_{s\theta}+\LL_s\LL_\theta)}\big|_{\theta=\pi/8}.
+\end{aligned}
+\end{equation}
+The subscripts on $\LL$ can be evaluated by putting the corresponding
+derivatives of $g$ into $\mathcal D$. Thus the recipe has a fixed
+number of elementary operations, derivatives of bounded order, and
+ordinary integrations. There is no parameter to fit.
+
+\medskip
+\noindent\textbf{Why two angles?} The angle $u$ checks edges. The angle
+$\phi$ moves the logarithm away from its cut, while averaging over it
+restores the desired real weight because
+$\avg{z^k}=t^{-k}$ for all nonnegative integers $k$.
+
+\clearpage
+\section{From the integral to the lattice}
+\begin{lemma}\label{sampling}
+For fixed $s,t,u,\phi$ in the stated ranges and real $\theta$,
+the coordinate integrals for $\LL,\LL_s,\LL_\theta,\LL_{s\theta}$
+converge absolutely and
+\begin{equation}\label{sample}
+ \LL=\sum_{m,n\ge1} g(m,n).
+\end{equation}
+The analogous identities hold with the indicated derivatives.
+\end{lemma}
+\begin{proof}
+On $[m-\tfrac12,m+\tfrac12]$, with integer $m$,
+$W(v)=\tfrac12(\abs{v-m}-\tfrac12)^2$.
+It and its first derivative vanish at the outer endpoints.
+Its second derivative is one on the two open halves, and its first
+derivative jumps from $1/2$ to $-1/2$ at $m$. Integration by parts
+on each half gives
+\[
+ \int_{m-1/2}^{m+1/2}\big(h(v)-W(v)h''(v)\big)\,\dd v=h(m).
+\]
+Applying this twice gives the claimed formula on each unit cell.
+
+For the sum over cells let $d=x+y$. Each frequency $f_a$ and each
+of its derivatives up to order four is bounded by $C e^{C d^2}$.
+The phases in $S$ have modulus one on real inputs. Their finitely
+many derivatives needed here are bounded by $C e^{C d^2}$ as well.
+For fixed $\phi$ the quantity $|1+zv|$, $v\in\mathbb R$, is bounded
+below by $\sin(\phi/2)>0$. For large $d$ the argument of the logarithm
+is within $12e^{-sd^3}$ of one. The chain rule therefore bounds $g$
+and its required derivatives by $C e^{-s d^3+C d^2}$ for large $d$,
+locally uniformly in $s>0$ and $\theta$. This is integrable. The
+estimates on bounded regions follow by continuity. They justify
+summation and differentiation.
+\end{proof}
+
+Exponentiating \eqref{sample} now gives
+\begin{equation}\label{product}
+ e^{\LL}=\prod_{m,n\ge1}
+        \big(1+z e^{-s(m+n)^3}S(m,n)\big).
+\end{equation}
+This identity also controls the angular integrals close to
+$\phi=0,2\pi$. The sum of the absolute values in the expansion of
+the product is at most
+\[
+ \exp\left(12\sum_{m,n\ge1} e^{-s(m+n)^3}\right).
+\]
+The corresponding bound after the derivatives in \eqref{P} is finite
+locally uniformly for $s>0$. For example a term with energy
+$E=\sum (m+n)^3$ over its occupied vertices acquires factors at most
+$E$ from either derivative. Absorb $E^2$ by replacing $s$ by $s/2$
+and multiplying by a constant depending on $s$. Hence the differentiated
+product can be expanded and averaged term by term. No interchange
+of the raw coordinate integrals with the angular averages is required.
+
+\clearpage
+\section{How a single polygon survives}
+Let $\mathcal P$ consist of the unoriented simple lattice polygons
+with all vertices in $\{1,2,\ldots\}^2$. Translates count separately,
+choices of starting point do not. Put
+$E(\gamma)=\sum_{(m,n)\in\gamma}(m+n)^3$ and let $|\gamma|$ denote
+perimeter.
+\begin{prop}\label{polygon}
+The real nonnegative function in \eqref{P} is exactly
+\begin{equation}\label{sum}
+ P(s,t)=\sum_{\gamma\in\mathcal P}e^{-s E(\gamma)}t^{-|\gamma|}.
+\end{equation}
+\end{prop}
+\begin{proof}
+At each occupied site in \eqref{product} choose one of twelve ordered
+pairs. The incoming edge contributes a negative frequency and the
+outgoing edge a positive one. A horizontal edge whose left endpoint
+is $(m,n)$ has frequency $3^{2((m+n)^2+m)}$ at either end. A vertical
+edge whose lower endpoint is $(m,n)$ has three times that frequency.
+These integers are distinct powers of three, including the outward
+edges at the boundary. Indeed $(m+n)^2+m$ determines $m+n$ by its
+integer square root, then $m$, and parity distinguishes the axes.
+
+The exponent of $e^{\ii u}$ is a finite sum $\sum_j d_j3^j$ with
+$d_j\in\{-2,-1,0,1,2\}$. Its highest nonzero term dominates all
+the others since $\sum_{j<k,\ j\ge0}2\cdot3^j=3^k-1$.
+Averaging in $u$ therefore forces every edge coefficient to vanish.
+Each used edge is outgoing at one endpoint and incoming at the other.
+A boundary edge cannot occur. Every occupied vertex has one incoming
+and one distinct outgoing edge, so we obtain vertex-disjoint simple
+directed cycles.
+
+\begin{center}
+\begin{tikzpicture}[scale=.47,baseline=(current bounding box.center),line cap=round,line join=round]
+\foreach \x in {0,11}{
+\draw[gray!30] (\x,0) grid (\x+4,3);
+\draw[ink,very thick,->] (\x,0)--(\x+4,0)--(\x+4,1)--(\x+2,1)--(\x+2,3)--(\x,3)--(\x,1.25);
+\draw[ink,very thick] (\x,1.25)--(\x,0);}
+\draw[warm,very thick,->] (16,1)--(16,3)--(18,3)--(18,1)--(17,1);
+\draw[warm,very thick] (17,1)--(16,1);
+\node[font=\footnotesize] at (2,-1.05){$2\cos(4\theta)$};
+\node[font=\footnotesize] at (14.5,-1.05){$(2\cos(4\theta))^2$};
+\end{tikzpicture}
+\end{center}
+
+A simple plane polygon turns through four signed quarter turns in
+one orientation and minus four in the other. Summing orientations
+thus gives $2\cos(4\theta)$ per cycle. The $\phi$ average supplies
+$t^{-1}$ per occupied vertex. Finally $-\tfrac18\partial_\theta$
+at $\pi/8$ sends the empty term to zero and the one-cycle factor to one.
+All higher powers have derivative zero there. This proves \eqref{sum}.
+\end{proof}
+\clearpage
+\section{Comparing polygons and unrestricted walks}
+Write $p_k$ for the number of unoriented polygons of perimeter $k$
+up to translation. We give the estimates needed below with constants
+to keep the error in Theorem~\ref{main} explicit. A vertical bridge
+of length $m$ starts at the origin and satisfies $0<y_i\le y_m$ for
+$i>0$. Let $b_m$ count these bridges.
+
+\begin{lemma}\label{polybound}
+For every even $k\ge4$, $p_k\ge\mu^k\exp(-16\sqrt k)$.
+\end{lemma}
+\begin{proof}
+First we recall the unfolding argument of Hammersley and Welsh
+\cite{HW}. Cut an $(m-1)$-step walk at its first lowest point.
+Reverse the prefix. Prepend an upward step to the suffix from just
+below the cut. After translation both arms stay strictly above their
+start after time zero. The reversed prefix may be empty.
+
+Split each arm at the last maximum, then the last minimum of what
+remains, alternating until finished. Reflect the descending pieces
+vertically and concatenate. This yields bridges with strictly decreasing
+positive spans within each arm. Indeed the next piece cannot return
+to the last extremum, and the initial lower boundary was strict.
+All pieces concatenate to one $m$-step bridge. Given the two span lists,
+the cuts are recovered at the last visits to the cumulative heights,
+since all later pieces lie strictly higher. Reversing the transformations
+recovers the initial walk.
+
+A decreasing list with sum at most $m$ has at most
+$e^{am}\prod_{j\ge1}(1+e^{-aj})\le e^{am+1/a}$ possibilities for
+$a>0$. Take $a=m^{-1/2}$. Thus
+\[
+ b_m\ge c_{m-1}e^{-4\sqrt m}\ge\mu^{m-1}e^{-4\sqrt m}.
+\]
+We include the periodic closing construction of Lu
+\cite[Section 5.2]{Lu}. Among pairs of bridges at least
+$b_m^2/(m(2m+1))$ ordered pairs have a common endpoint $(u,d)$.
+Extend each bridge periodically in both directions by translation
+by $(u,d)$. Each extension is simple by the strict lower boundary.
+Let $r(y)$ be the rightmost abscissa of the first path on row $y$
+and $l(y)$ the leftmost of the second. These extrema exist on every
+row. Translate the second path horizontally by
+$1+\max_{0\le y<d}(r(y)-l(y))$.
+By periodicity the extensions are now disjoint and have adjacent
+vertices on a maximizing row. From those vertices follow one period
+forward on both paths. Join the starting pair and the ending pair
+by horizontal edges. This gives a simple polygon of perimeter
+$k=2m+2$.
+
+Start at the first chosen vertex and traverse the polygon along the
+first arc. Record the start and direction. Read $m$ steps, skip a join,
+then read $m$ more steps and reverse the second arc. A cyclic shift of
+each arc recovers the original ordered pair. Hence
+\[
+ p_k\ge\frac{\mu^{2m-2} e^{-8\sqrt m}}
+                {2k m^3(2m+1)} .
+\]
+Use $\mu\le3$, $2km^3(2m+1)\le2k^5$ and
+$\log(162k^5)\le8\sqrt k$ to conclude.
+\end{proof}
+
+\clearpage
+\section{The transition estimate}
+\begin{lemma}\label{upper}
+For $s>0$ and $\mu\le t\le3$ we have $P(s,t)\le 3/(2s)$.
+For every $t\in[2,3]$ and $s\ge1$ we have $P(s,t)\le3e^{-14s}/s$.
+\end{lemma}
+\begin{proof}
+For each fixed horizontal span $h\ge1$, the total $\mu^{-1}$-weight
+of horizontal bridges of that span is at most one, where a length $j$
+walk has weight $\mu^{-j}$. Indeed for $0<z<1/\mu$ the total $z$-weight
+of these bridges is at most one. Otherwise concatenating arbitrarily
+many of them would contradict $\sum c_jz^j<\infty$, since the
+cuts are recovered by last visits to multiples of $h$. Pass to
+$z\uparrow 1/\mu$ by monotone convergence. See also \cite{Hutch}.
+
+For a polygon of horizontal span $h$, choose the lowest vertex on
+each of its extreme columns. Separate the two arcs between these
+vertices, reading both from left to right in a fixed order. Prepend
+one east step to each arc starting just outside the left column.
+This gives two bridges of span $h+1$. Together they determine the
+polygon up to translation. Consequently the sum of $\mu^{-k}$ over
+translation classes of span $h$ and all perimeters $k$ is at most
+$\mu^2\le9$.
+
+If the minimum coordinates of a placed polygon are $a,b\ge1$, then
+$E\ge(a+b+h)^3$ by looking on the rightmost column. Thus for
+$t\ge\mu$,
+\[
+ P(s,t)\le9\sum_{a,b,h\ge1} e^{-s(a+b+h)^3}
+ \le9\int_{[0,\infty)^3}e^{-s(x+y+v)^3}\,\dd x\,\dd y\,\dd v
+ =\frac{3}{2s}.
+\]
+For all $t\ge2$, the bound $E\ge8k$ gives
+$(\mu/t)^k\le(3/2)^k\le e^{E/16}$. For $s\ge1$ we can absorb this
+factor using $sE/16$. Since $E\ge32$, retaining $sE/2$ in
+the preceding comparison gives $P(s,t)\le(3/s)e^{-14s}$.
+\end{proof}
+
+\begin{lemma}\label{lone}
+For $0<s\le1$,
+$\int_2^3|A(s,t)-\mathbf1_{\{t<\mu\}}|\,\dd t\le150 s^{1/7}$.
+\end{lemma}
+\begin{proof}
+Write $r=s^{-2/7}$. For $r<4$ the result is immediate. Otherwise
+choose even $k\in[r,2r]$. Translate each perimeter-$k$ polygon so
+both minima are one. Its two coordinate spans sum to at most $k/2$,
+hence $E\le k^4$. For $2\le t<\mu$, Lemma~\ref{polybound} gives
+\[
+ \log(s^2P)\ge k\log(\mu/t)-16\sqrt k-sk^4-7\log r
+ \ge r(\mu-t)/3-46\sqrt r .
+\]
+Outside a band of width $144/\sqrt r$ below $\mu$ this gives
+$1-A\le e^{-2\sqrt r}$. Above $\mu$, $A\le3s/2$ by Lemma~\ref{upper}.
+Adding the three error bounds proves the claim.
+\end{proof}
+
+\clearpage
+\section{Recovering the constant}
+\begin{proof}[Proof of Theorem~\ref{main}]
+All differentiations on compact subintervals of $s>0$ are justified
+by the locally uniform bounds following \eqref{product}.
+Write $J(s)=\int_2^3 A(s,t)\,\dd t$. Lemmas~\ref{upper} and \ref{lone}
+give
+\begin{align*}
+ \abs{J(\epsilon)-(\mu-2)}&\le150\epsilon^{1/7}
+                  &&(0<\epsilon\le1),\\
+ 0\le J(R)&\le3R e^{-14R} &&(R\ge1).
+\end{align*}
+The integrand of \eqref{answer} is $-A_s$, so its integral over
+$[\epsilon,R]\times[2,3]$ equals $J(\epsilon)-J(R)$. This proves the
+stated identity and error estimate in the given order.
+
+To prove absolute convergence, use $P_s\le0$ from \eqref{sum}.
+The negative part of $-A_s$ satisfies
+\[
+ (-A_s)_-\le\frac{2sP}{(1+s^2P)^2}=\frac{2}{s}A(1-A).
+\]
+When $s\le1$, the product $A(1-A)$ is at most
+$\abs{A-\mathbf1_{\{t<\mu\}}}$ pointwise. Integrating the right side
+over $t$ therefore gives at most $300s^{-6/7}$. When $s\ge1$,
+$A(1-A)\le A$ gives at most $6e^{-14s}$. Both bounds are integrable
+on their respective ranges. The signed integral has a finite limit,
+so the positive part has finite integral too.
+\end{proof}
+
+\subsection*{What is encoded by the integral?}
+The coordinates $x,y$ implement lattice sampling by one-dimensional
+integration by parts. The base-three phases replace one edge variable
+per edge by one shared Fourier angle. The cubic field makes the spatial
+derivatives integrable despite their quadratic-exponential growth.
+These operations leave a prescribed expression in elementary functions
+and ordinary integrals with no cutoff, spectral root or lattice count
+as an input. In particular the unknown $\mu$ enters only the proof of
+the transition, never the recipe for $P$.
+
+There is a price for this fixed number of variables. Even a moderate
+coordinate sum produces frequencies of order $3^{2(x+y)^2}$.
+The average in $u$ extracts an exact integer Fourier coefficient.
+Floating-point quadrature with a modest number of points can alias
+the nonzero modes into the constant term. The theorem guarantees
+convergence for the indicated nested operations. It does not justify
+arbitrarily changing their order or imply a short numerical algorithm.
+
+\subsection*{Context}
+Functional integrals for self-avoiding walks, including strict
+self-avoidance, are classical \cite{BIS}. Oriented turn weights are
+familiar from planar loop models \cite{IC}. The local weights here
+implement incidence constraints and a single-loop projection. No
+Yang--Baxter identity or discrete holomorphicity is used. The distinction
+between unit weights and the integrable weighted model matters on the
+square lattice \cite[Section 1]{GM}.
+
+\clearpage
+\section*{Checks and sources}
+For a finite rectangular vertex set, one can test the angular projection
+before applying any growth estimates. The accompanying \texttt{verify.py}
+splits the sites into two groups and matches their integer frequency sums
+with opposite signs. It keeps separate the length, the integer energy
+and the total turn. The derivative at $\pi/8$ then uses exact integers,
+since the surviving turn counts are multiples of four. A second routine
+grows simple cycles directly. The two methods agree coefficient by
+coefficient in length and energy on the following rectangles.
+\begin{center}
+\small
+\begin{tabular}{crrr}
+\toprule
+Grid & Local assignments & Balanced assignments & Unoriented polygons\\
+\midrule
+$2\times2$ & 28\,561 &3&1\\
+$3\times2$ & 4\,826\,809 &7&3\\
+$3\times3$ & 10\,604\,499\,373 &27&13\\
+$4\times2$ & 815\,730\,721 &17&6\\
+$5\times2$ & 137\,858\,491\,849 &41&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first numeric column is $13^{\#\mathrm{sites}}$, the size of the
+space represented by the two partial expansions. The last two grids
+include configurations with two disjoint cycles. On the smallest grid,
+the output is $t^{-4}\exp[-s(8+27+27+64)]$. The code also checks
+the angular mean and its $s$ derivative numerically, the sampling rule
+on an exponential, and the closing construction on all 5\,087 ordered
+pairs of equal-endpoint bridges of common length one through seven.
+It also unfolds and recovers all 25\,573 walks of lengths zero through nine.
+
+\medskip
+\noindent\textit{Provenance.} Research draft prepared by ChatGPT (OpenAI)
+for Wentao Li. These calculations test finite steps of the argument.
+The proofs of convergence and the identity are mathematical arguments.
+No claim of priority or formal verification is made.
+
+\begin{thebibliography}{99}
+\bibitem{BIS} D. C. Brydges, J. Z. Imbrie and G. Slade.
+Functional integral representations for self-avoiding walk.
+\emph{Probab. Surv.} \textbf{6} (2009), 34--61. \arx{0906.0922}.
+\bibitem{DS} H. Duminil-Copin and S. Smirnov.
+The connective constant of the honeycomb lattice equals
+$\sqrt{2+\sqrt 2}$. \emph{Ann. of Math.} \textbf{175} (2012),
+1653--1665. \arx{1007.0575}.
+\bibitem{GM} A. Glazman and I. Manolescu.
+Self-avoiding walk on $\mathbb Z^2$ with Yang--Baxter weights:
+universality of critical fugacity and 2-point function.
+\arx{1708.00395v3} (2019).
+\bibitem{HW} J. M. Hammersley and D. J. A. Welsh.
+Further results on the rate of convergence to the connective constant
+of the hypercubical lattice. \emph{Quart. J. Math. Oxford Ser.}
+(2) \textbf{13} (1962), 108--110.
+\bibitem{Hutch} T. Hutchcroft. The Hammersley--Welsh bound for
+self-avoiding walk revisited. \emph{Electron. Commun. Probab.}
+\textbf{23} (2018), 1--8. \arx{1708.09460}.
+\bibitem{IC} Y. Ikhlef and J. Cardy. Discretely holomorphic parafermions
+and integrable loop models. \href{https://doi.org/10.1088/1751-8113/42/10/102001}
+{\emph{J. Phys. A} \textbf{42} (2009), 102001}.
+\bibitem{JW} E. J. Janse van Rensburg and S. G. Whittington.
+Exponential growth rate of lattice comb polymers.
+Introduction, equations (1)--(3). \arx{2407.21112v3} (2024).
+\bibitem{Lu} Z. Lu. Counting and displacement of square-lattice
+self-avoiding walks. Section 5.2, periodic closing of two bridges.
+\arx{2612.12470v2} (2026).
+\end{thebibliography}
+\end{document}

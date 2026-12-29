@@ -1,0 +1,142 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Johnson graphs and coarse embeddings]{A Johnson graph obstruction to coarse embeddings\\of nonatomic Lebesgue spaces}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Draft December 25, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\begin{document}
+\begin{abstract}
+Let $2<p\le q<\infty$. Suppose a subset $Y$ of $L_q$ contains a coarse copy of $L_p[0,1]$. For each large $k$ we construct a uniformly Lipschitz map of the $k$th Johnson graph to $Y$ which sends successive vertices at distance at least $c k^{(p-2)/(2q-4)}$. Thus $L_p[0,1]$ does not embed coarsely into $\ell_q$ if $p>4-4/q$. The proof uses Gaussian step functions and scalar Lipschitz minorants of distance functions.
+\end{abstract}
+\maketitle
+
+Write $L_p=L_p[0,1]$ for the real Lebesgue space. The Johnson graph $J_k$ has vertices the $k$-element subsets of $\N$, and graph metric $d(A,B)=|A\setminus B|$. Write $A<B$ if $\max A<\min B$. For $Y$ a metric space define
+\[
+ \mathcal J_Y(k)=\sup_{g:J_k\to Y,\;\mathrm{Lip}(g)>0}
+ \frac{\inf_{A<B}d_Y(g(A),g(B))}{\mathrm{Lip}(g)}
+\]
+using Lipschitz maps only. No rescaling of the target is assumed.
+
+\begin{theorem}\label{main}
+Fix $2<p\le q<\infty$. Suppose there are $D\ge1$ and $a>0$ and a map $T:Y\to L_q(\Omega)$ satisfying
+\[
+ a\,d_Y(x,y)\le \norm{Tx-Ty}_q\le aD\,d_Y(x,y).
+\]
+Let $F:L_p\to Y$ be any map, and set
+\[
+ \delta(F)=\inf_{r>0}\sup_{\norm{u-v}_p\le r}d_Y(Fu,Fv),
+ \qquad \kappa(F)=\sup_{t>0}\inf_{\norm{u-v}_p\ge t}d_Y(Fu,Fv).
+\]
+If $\kappa(F)>2D\delta(F)$, then for all sufficiently large $k$
+\[
+ \mathcal J_Y(k)\ge c\,k^{\alpha},\qquad
+ \alpha=\frac{p-2}{2(q-2)},
+\]
+where $c>0$ is independent of $k$.
+\end{theorem}
+
+We use the compression and expansion coefficients of \cite{Ros}. A coarse embedding has infinite compression and finite expansion. A uniform embedding has positive compression and zero expansion.
+
+\begin{corollary}\label{cor}
+If $Y$ has an equivalent reflexive $r$-asymptotically uniformly smooth norm and embeds bi-Lipschitzly in $L_q(\Omega)$, then there is no coarse or uniform embedding $L_p\to Y$ whenever $r>2(q-2)/(p-2)$. In particular, if $p>4-4/q$ and $2<p\le q$, every $F:L_p\to\ell_q$ satisfies $\kappa(F)\le2\delta(F)$.
+\end{corollary}
+\begin{proof}
+By the Johnson graph concentration theorem of Kalton and Randrianarivony, in the formulation of \cite[Corollary 9.2.4]{BL}, $\mathcal J_Y(k)=O(k^{1/r})$. Indeed, any infinite subset of $\N$ contains two successive $k$-sets. Take the usual norm on $\ell_q$, for which $r=q$ by the disjoint-tail estimate, and realize $\ell_q$ isometrically in $L_q$ on disjoint sets.
+\end{proof}
+For $q=p$ this answers \cite[Problem 24]{BL} in the negative. Baudier \cite[\S2.5.2, Corollary 2.24]{B} gives an upper bound $2/q$ on the compression exponent for the range $2<p\le q$. Our argument leaves open what occurs when $2<p\le4-4/q$.
+
+\section{Gaussian oscillation}
+
+Scale $T$ so that $a=1$. Choose $\eta,\lambda,\tau>0$ with $\kappa(F)>\lambda>2D\eta+10\tau$ and $\eta>\delta(F)$. Then
+\[
+ d_Y(Fx,Fy)\ge\lambda\quad\text{if }\norm{x-y}_p\ge t,\qquad
+ d_Y(Fx,Fy)\le L\norm{x-y}_p+\eta
+\]
+for some $t,L>0$. The second bound follows by subdivision. We use constants $c,C>0$ independent of $k$, the levels and the target center.
+
+Let $Z_n$ be the step function taking independent standard normal values on dyadic intervals of level $n$. For levels $n_1,\ldots,n_k$ let $X=\sum_i Z_{n_i}$, using independent fields. Write $g$ for the full Gaussian vector. For $z\in Y$ define a nonnegative $L$-Lipschitz function on $L_p$ by
+\[
+ h_z(x)=\inf_{w\in L_p}\big(d_Y(Fw,z)+L\norm{x-w}_p\big).
+\]
+It satisfies $h_z(x)\le d_Y(Fx,z)\le h_z(x)+\eta$, even for nonmeasurable $F$.
+
+\begin{lemma}\label{osc}
+For every large $k$ there is $n_0(k)$ such that whenever all $n_i\ge n_0(k)$ and $z\in Y$,
+\[
+ \E h_z(X)\ge c k^\alpha .
+\]
+\end{lemma}
+\begin{proof}
+Round each Gaussian coefficient individually to a lattice of step $\tau/(kDL)$, and write $\widehat X$ for the rounded sum. Thus $\norm{X-\widehat X}_p\le\tau/(DL)$. The map $f(g)=TF(\widehat X)$ is measurable with countable range and has all finite moments by the affine upper estimate.
+
+Put $\gamma=(\E|N(0,2)|^p)^{1/p}$. Choose a fixed $b$ with $\gamma b> t+2\tau/(DL)$ and partition $[0,1]$ into $d$ equal dyadic intervals, where $d$ is the largest power of two at most $(\sqrt{k}/b)^p$. The levels resolve this partition. For each cell $A$ resample all Gaussian coordinates on $A$ independently, denoting the resulting difference by $\Delta_A$. Then
+\[
+ \E\norm{\Delta_A X}_p^p=\gamma^p k^{p/2}/d,\qquad
+ \operatorname{Var}(\norm{\Delta_A X}_p^p)\le C k^p 2^{-\min_i n_i}.
+\]
+The variance bound follows by integrating covariances, which vanish for two points in different intervals of the coarsest mesh. Hence for all sufficiently high levels $\norm{\Delta_A f}_{L_q(g,g';L_q(\Omega))}\ge\lambda-\tau$, with $g'$ the independent copy.
+
+For $s=c_0/\sqrt{k}$, $\rho=\sqrt{1-s^2}$, put $P_s f(g)=\E_{g'}f(\rho g+sg')$. Choose $c_0$ sufficiently small that the unrounded input change has $L_q(g,g';L_p)$ norm at most $\tau/(DL)$. This follows by Minkowski from $q\ge p$ and the pointwise Gaussian standard deviation at most $2s\sqrt k$. Thus, using product $L_q$ norms,
+\[
+ \norm{P_s f-f}_q\le D\eta+3\tau,\qquad
+ \norm{|\nabla P_s f|}_q\le C\sqrt k .
+\]
+The Euclidean norm of the gradient is taken at each scalar output. Use the formula
+$\nabla P_s f=(\rho/s)\E_{g'}g'(f(\rho g+sg')-f(g))$ followed by Bessel's inequality in $g'$ and $L_2\le L_q$ on that probability space.
+
+Let $u=P_s(f-Tz)$. Each $\Delta_Au$ has $L_q$ norm at least $\lambda-2D\eta-7\tau>0$. For $v(w)=|w|^{q/2-1}w$ one has $|w-w'|^q\le C_q|v(w)-v(w')|^2$. Gaussian Poincar\'e on the coordinates over $A$ applied to $v(u)$ gives
+\[
+ c d\le\sum_A\norm{\Delta_A u}_q^q
+ \le C_q \E\int_\Omega |u|^{q-2}|\nabla u|^2
+ \le C k\norm{f-Tz}_q^{q-2}.
+\]
+The chain rule follows also by truncation, since H\"older bounds the displayed energy. Consequently $\norm{f-Tz}_q\ge c k^\alpha$. Pointwise $\norm{f-Tz}_{L_q(\Omega)}\le D(h_z(X)+\eta+\tau/(DL))$.
+
+Finally $g\mapsto X$ has Euclidean-to-$L_p$ operator norm at most $\sqrt k\,2^{-\min_i n_i/p}$, by $\ell_p\le\ell_2$ on each slot and Cauchy--Schwarz. Gaussian concentration therefore bounds $\norm{h_z(X)-\E h_z(X)}_{L_q(g)}$ by $C_q L\sqrt{k}\,2^{-\min_i n_i/p}$. Taking the levels high proves the lemma.
+\end{proof}
+
+\section{Selecting one infinite sequence}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $k$ and a free ultrafilter $\mathcal U$ on $\N$. For any specified center $z\in Y$ set $H^z_0=h_z$ and recursively define
+\[
+ H^z_{j+1}(x)=\lim_{n\to\mathcal U}\E H^z_j(x+Z_n),\qquad 0\le j< k.
+\]
+All these functions are $L$-Lipschitz. The limits exist because $\sup_n\E\norm{Z_n}_p<\infty$. The iterated limit equals the iterated limit of the expectations over all slots. Indeed, to exchange a limit with integration in earlier slots, approximate their sum by a simple random variable in mean $L_p$ distance. The error is controlled by $L$ times this distance uniformly in the remaining levels. Thus Lemma~\ref{osc} gives $H^z_k(0)\ge c k^\alpha$ for every $z$.
+
+Choose a sequence $x_i$ of realizations of fields at increasing levels such that $\norm{x_i}_p\le 2(\E|N(0,1)|^p)^{1/p}$. Whenever $A<B$ are finite subsets of the indices already chosen, $|A|=k$ and $0\le |B|<k$, put $z=F(\sum_{a\in A}x_a)$ and $x=\sum_{b\in B}x_b$, allowing $B=\varnothing$ after every $A$. Require the next term $x_i$ to satisfy
+\[
+ |H^z_{k-|B|-1}(x+x_i)-H^z_{k-|B|}(x)|\le1/k .
+\]
+At each stage there are only finitely many constraints. Choose a common arbitrarily large level $n$ where every corresponding Gaussian expectation differs from its ultralimit by at most $1/(2k)$. Each random value differs from its expectation by more than $1/(2k)$ with probability at most $4k^2L^2 2^{-2n/p}$ by Gaussian Poincar\'e. Their union can have probability less than $1/2$, whereas the norm condition has probability at least $1-2^{-p}$. This gives the required choice.
+
+The map $g(A)=F(\sum_{a\in A} x_a)$ on $J_k$ has bounded Lipschitz constant independent of $k$ by the norm bound and the affine upper estimate. When $A<B$ are $k$-sets, use the constraints successively on the initial segments of $B$ to obtain
+\[
+ d_Y(g(B),g(A))\ge h_{g(A)}\Big(\sum_{b\in B}x_b\Big)
+ \ge H^{g(A)}_k(0)-1\ge c k^\alpha-1 .
+\]
+This proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B} F.~Baudier, \emph{Quantitative nonlinear embeddings into Lebesgue sequence spaces}, \href{https://arxiv.org/abs/1210.0588}{arXiv:1210.0588}, 2013.
+\bibitem{BL} F.~P. Baudier and G.~Lancien, \emph{Asymptotic and nonlinear geometries of Banach spaces and their interactions}, \href{https://arxiv.org/abs/2512.00817}{arXiv:2512.00817}, 2025.
+\bibitem{Ros} C.~Rosendal, \emph{Separation ratios of maps between Banach spaces}, C. R. Math. Acad. Sci. Paris \textbf{361} (2023), 1663--1672, \href{https://doi.org/10.5802/crmath.522}{doi:10.5802/crmath.522}.
+\end{thebibliography}
+\end{document}

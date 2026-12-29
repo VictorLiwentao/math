@@ -1,0 +1,215 @@
+\clearpage
+\section{A prefix code for the square-lattice site threshold}\label{sec:cross}
+Let $G_4$ have the four nearest neighbors and add both diagonals in
+each square to get $G_8$. Write $\pc$ for the site threshold on $G_4$.
+For $n\ge1$, take a rectangle of $3n$ columns and $n$ rows of sites.
+Let $N=3n^2$ and let $c_{d,n,k}$ count its $k$-site subsets containing
+a $G_d$ path between the left and right columns. The following formula
+uses only these integers. It does not use any extrapolated exponent,
+numerical root or critical crossing prediction.
+
+\paragraph{A finite test.}
+At level $j=0,1,\ldots$ let $n=2^j$, $m=2^{j+7}$. For a binary word of
+length $j+7$ with integer value $i$ between $0$ and $m-1$, test
+\begin{equation}\label{win}
+ 25\sum_{k=0}^N c_{d,n,k}\,a^k(m-a)^{N-k}>24m^N .
+\end{equation}
+For black use $d=4,a=i$. For white use $d=8,a=m-1-i$.
+Take $W_j$ and $B_j$ to be the numbers of words passing respectively
+the white or black test for the first time, meaning that no proper prefix
+of length at least seven passes either test.
+
+\begin{theorem}\label{th:cross}
+The two sets of words together form a prefix code of total mass one, and
+\[
+ \boxed{\displaystyle \pc=\sum_{j=0}^\infty\frac{W_j}{2^{j+7}},
+ \qquad 1-\pc=\sum_{j=0}^\infty\frac{B_j}{2^{j+7}}.}
+\]
+The exact tail of the two sums combined after level $J$ is the fraction
+of length-$(J+7)$ words passing neither current test.
+\end{theorem}
+
+\begin{proof}
+Let $X_{d,n}(p)=\sum_k c_{d,n,k}p^k(1-p)^{N-k}$ and $f_{d,n}=1-X_{d,n}$.
+Two facts suffice. First, for either graph at every density,
+\begin{equation}\label{glue}
+             f_{d,2n}\le 25 f_{d,n}^2.
+\end{equation}
+Indeed split the larger rectangle into two disjoint horizontal strips
+of $n$ rows each. In a strip take long crossings on columns
+$[1,3n]$, $[2n+1,5n]$ and $[3n+1,6n]$.
+Connect the first pair by a vertical crossing of their $n$-column
+overlap. Connect the second pair by a vertical crossing of an
+$n$-column square in the overlap. Each required square fails with
+probability at most $f_{d,n}$ by restricting a rotated long crossing.
+Transverse crossings meet or connect. For $G_8$ crossing diagonal
+edges have adjacent ends. Thus a strip fails with probability at most
+$5 f_{d,n}$ and the two strips are independent.
+
+Second, for either graph the long-crossing probability tends to zero
+below its threshold and to one above. Below the threshold this follows
+from exponential decay of subcritical connection probabilities and a
+union bound over starting sites \cite{Sharp}. Above the threshold use
+the complementary short crossing in the matching graph, whose density
+is then subcritical by Russo's matching theorem \cite{Russo}. The
+complementary alternative follows by tracing the vacant boundary of
+the nearest-neighbor region reachable from a wired side. The boundary
+steps may be diagonal. A nearest-neighbor crossing prevents a transverse
+matching crossing, since their edges cannot pass through each other
+without meeting. The same alternative with the colors interchanged
+handles $G_8$.
+
+If a test passes at density $p$, then $25f_{d,n}(p)<1$.
+Iterating \eqref{glue} makes the failure tend to zero, so $p$ is at
+least the corresponding threshold. The open interval
+$(i/m,(i+1)/m)$ lies strictly above $\pc$ for a black pass and strictly
+below $\pc$ for a white pass, since $\pc(G_8)=1-\pc$. Moreover a pass
+persists in both children by \eqref{glue} and monotonicity. The two
+colors cannot both pass.
+
+Choose a point $p$ uniformly in $(0,1)$ and read its binary expansion.
+If $p>\pc$ then eventually the left endpoints are above a fixed
+$p'$ strictly between $\pc$ and $p$. The black test must eventually
+pass by the second fact at $p'$. If $p<\pc$ the white test eventually
+passes by the same argument at complementary density. The single
+threshold and the ambiguous binary expansions have measure zero.
+Counting cylinder lengths proves both formulas and persistence gives
+the tail statement.
+\end{proof}
+
+\subsection{A certificate without any threshold tests}
+There is also a direct factorial formula at each rectangle size. For
+$X=X_{d,n}$ let
+\[
+ L_{d,n}=
+ 25\sum_{k,l=0}^N\frac{c_{d,n,k}c_{d,n,l}}{(2N+1)\binom{2N}{k+l}}
+ -24\sum_{k=0}^N\frac{c_{d,n,k}}{(N+1)\binom Nk}.
+\]
+Then
+\[
+ L_{8,n}\le \pc\le 1-L_{4,n},
+ \qquad \lim_{n\to\infty}L_{8,n}=\lim_{n\to\infty}(1-L_{4,n})=\pc .
+\]
+Indeed the factorial formula integrates $X(25X-24)$ on $[0,1]$ by the
+beta integral. This polynomial is nonpositive below the threshold by
+\eqref{glue} and bounded above by one everywhere. Its integral is at
+most the length of the supercritical interval. Convergence follows by
+bounded convergence. The bounds can be poor at small sizes. The two
+methods use the same crossing data.
+
+\paragraph{Exact finite examples.}
+The crossing polynomials can be computed by tracking connectivity on
+the exposed column, as in the finite enumeration literature
+\cite{Mertens}. The code \texttt{crossings.py} also checks the smallest
+rectangles by independent enumeration. At $n=1,2,4$ the white first-pass
+counts are $1,19,66$ and the black counts $1,11,35$. Thus the third
+enclosure is $108/512\le\pc\le451/512$. It illustrates verification,
+with no claim to a useful numerical record. For comparison Hu
+\cite{Hu} reports $0.59041\le\pc\le0.59357$ by a different method. Unlike the earlier
+\repo{336}{rooted-animal formula}, all terms of the prefix series are
+nonnegative and its error certificate uses both colors at just one size.
+
+\subsection{A geometric tail before doing the enumerations}
+The two-color test certifies its own error at each step. One can also
+control the error as a function of the depth alone. The constants in the
+following argument are deliberately weak.
+
+\begin{prop}\label{tail}
+There are $c,C,\alpha>0$ for which at every $n$ and $d\in\{4,8\}$,
+with $p_d=\pc(G_d)$,
+\[
+ \left|X_{d,n}(p)-\mathbf1_{\{p>p_d\}}\right|
+ \le C\exp(-c n^\alpha |p-p_d|).
+\]
+In particular the unassigned mass of the prefix code after level $j$
+is $O(2^{-\alpha j})$ for some $\alpha>0$. The number of fair bits
+needed to sample the threshold by that code has a finite exponential
+moment. This counts random bits only.
+\end{prop}
+
+\begin{proof}
+We first obtain nondegenerate critical crossings for both colors,
+including the matching graph. At criticality no test can have
+$X_{d,n}>24/25$, since strict inequality persists at a slightly
+smaller density. The same upper bound holds for a long crossing of
+$3h-2$ columns and $h$ rows for odd $h\ge7$. Indeed three copies in
+a strip with overlaps at least $h$ can span $6h$ columns since
+$3(3h-2)-2h\ge6h$. Glue two strips as in \eqref{glue}. A violation
+would give a violation at height $2h$.
+
+Consequently for the odd rectangle both critical short crossings have
+probability at least $1/25$ by matching. Let $\psi$ be the increasing
+homeomorphism of the Russo--Seymour--Welsh theorem \cite[Theorem 1]{KST}
+for aspect ratio three. Apply it only to the square lattice bonds whose
+two endpoints are black. Their joint law is invariant and positively
+associated since it is an increasing function of independent site
+variables. The dimensions in edge units are exactly $6k$ by $2k$ for
+$h=2k+1$. The black long crossing has probability at least $\psi(1/25)$.
+The black short crossing has probability at most $\psi^{-1}(24/25)$.
+Taking complements thus gives the white long crossing bound as well.
+Write $a>0$ for the smaller of the two long crossing lower bounds.
+For even $n\ge8$ take $h=n-1$, and for odd $n\ge7$ take $h=n$.
+Two copies of the odd rectangle cover the width $3n$ with overlap
+at least $h$. Connect them by a transverse square crossing. Positive
+association gives $X_{d,n}(p_d)\ge a^3$.
+
+Consider an annulus in the maximum norm with radii $k,3k$ for $k=4^l$,
+$l\ge1$. On its four sides take rectangles of dimensions $6k$ by $2k$
+in edge units, for example $[-3k,3k]\times[k,3k]$ on top. If all four
+have long crossings of the opposite color, no path of the given color
+from the center reaches the outer boundary. In fact at the first outer
+side reached it would make a transverse crossing of that strip.
+For the given color at density at most $p_d$ the blocking probability
+is at least $a^4$ by matching, monotonicity and positive association.
+These annuli have disjoint site sets. Thus the probability of reaching
+distance $r$ from a specified site is at most $C_0 r^{-\gamma}$, with
+$\gamma=-\log(1-a^4)/\log 4>0$.
+
+Below $p_d$ decide the long crossing by choosing a uniform column and
+exploring all clusters of the given color that meet it, inside the
+rectangle. Above $p_d$ decide the complementary short crossing by a
+uniform row and the opposite color. In either case, for a site more than
+$\sqrt n+2$ from the starting line to be queried, one of its at most
+eight neighbors must connect to that line. Thus each query probability
+is at most $C_1 n^{-\alpha}$ for $\alpha=\min(1,\gamma)/2$.
+This algorithm decides the event since every crossing must visit the
+chosen line. The decision-tree inequality \cite[Theorem 1.1]{DRT}
+applied to the original crossing indicator gives, with $X=X_{d,n}$,
+\[
+ X(1-X)\le C_1 n^{-\alpha}\sum_z\operatorname{Cov}_p(\mathbf1_{\rm cross},\omega_z)
+ =C_1 n^{-\alpha}p(1-p)X'(p).
+\]
+Here $\omega_z$ is the site indicator for the given color. The last
+identity follows by differentiating the product measure. One may
+condition on the starting line and then average the inequality.
+Integrate the derivative of $\log(X/(1-X))$ from $p_d$ using the
+critical bounds. This proves the exponential estimate, increasing $C$
+to handle the finitely many small sizes.
+
+At distance more than $c^{-1}\log(50C)n^{-\alpha}$ above its threshold
+a color passes. Every unassigned dyadic interval therefore lies within
+this distance plus $1/m$ of $\pc$. This gives the claimed tail with
+$n=2^j$, and summing the geometric bound proves the moment assertion.
+\end{proof}
+
+\paragraph{Reading the finite certificates.}
+At a fixed depth let $l$ count the passing white words including
+descendants of earlier passes, and let $m-u$ count all black passes.
+Monotonicity puts the two families at opposite ends of the binary
+order. Thus the remaining words are consecutive and have mass
+$(u-l)/m$. The table gives the exact enclosure $[l/m,u/m]$ without
+using the small constants in the proof of Proposition~\ref{tail}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$m$&$l$&$u$&$W_j$&$B_j$\\
+\midrule
+1&128&1&127&1&1\\
+2&256&21&243&19&11\\
+4&512&108&451&66&35\\
+8&1024&350&822&134&80\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the fourth white count is $350-2\cdot108=134$.
+The doubled count removes every word settled on an earlier prefix.

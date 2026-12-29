@@ -1,5 +1,7 @@
 # Verification of the two-controller problem
 
+> These checks refer to the [previous manuscript](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf). The [current edition](witsenhausen.pdf) documents its formalization separately.
+
 [Revised paper](witsenhausen.pdf) · [Lean project](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Paper-to-Lean guide](https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/paper/verification.md)
 
 The paper here mirrors the December 13 version in the standalone project. The [original manuscript](https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) and [original notes](https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/verification.md) preserve the earlier running-time proposal.

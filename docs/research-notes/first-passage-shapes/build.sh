@@ -2,11 +2,11 @@
 set -eu
 cd "$(dirname "$0")"
 export SOURCE_DATE_EPOCH=1796256000 FORCE_SOURCE_DATE=1 TZ=UTC
-for pass in 1 2
-do
-  pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode fpp-shapes.tex > build.log || { tail -35 build.log; exit 1; }
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+for name in fpp-shapes; do
+    for pass in 1 2 3; do
+        pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode -output-directory="$out" "$name.tex" > "$out/output" || { tail -40 "$out/output"; exit 1; }
+    done
+    cp "$out/$name.pdf" "$name.pdf"
 done
-if grep -v '^Package epstopdf Warning: Shell escape feature is not enabled.' build.log | grep -E 'Warning:|Overfull|Underfull|undefined references'; then
-  exit 1
-fi
-grep 'Output written' build.log

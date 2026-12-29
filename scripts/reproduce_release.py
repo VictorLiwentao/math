@@ -203,6 +203,19 @@ READER_TARGETS = {
 }
 
 
+INLINE_REFERENCES = {
+    "docs/research-notes/lattice-bridges/similarity.pdf",
+    "results/graph-theory/book-ramsey-103-183/book-ramsey-constructions.pdf",
+    "docs/research-notes/expander-cutoff/paper.pdf",
+    "docs/research-notes/expander-cutoff/window.pdf",
+    "docs/research-notes/fourier-entropy/paper.pdf",
+    "docs/research-notes/fourier-entropy/addendum/potential.pdf",
+    "docs/research-notes/planar-transport/area.pdf",
+    "docs/research-notes/frankl-weighted-equivalence/frankl-weighted-equivalence.pdf",
+    "docs/research-notes/vaught-elementary-envelope/vaught-elementary-envelope.pdf",
+}
+
+
 def rebuild(folder, write, editorial=True, check_citations=False, source=None):
     if source is None:
         source = folder / (folder.name + ".tex")
@@ -215,11 +228,14 @@ def rebuild(folder, write, editorial=True, check_citations=False, source=None):
             for asset in folder.glob(pattern):
                 shutil.copy(asset, out)
         command = ["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode", source.name]
-        for _ in range(2):
+        for iteration in range(4):
             proc = subprocess.run(command, cwd=out, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             if proc.returncode:
                 raise SystemExit(proc.stdout.decode(errors="replace")[-5000:])
-        log = source.with_suffix(".log").name
+            log = source.with_suffix(".log").name
+            result = (out / log).read_text(errors="replace")
+            if iteration >= 1 and "Rerun to get" not in result and "Label(s) may have changed" not in result:
+                break
         warnings = [line for line in (out / log).read_text(errors="replace").splitlines()
                     if "undefined" in line.lower() or "Overfull " in line or "Rerun to get" in line]
         if editorial and warnings:
@@ -229,7 +245,14 @@ def rebuild(folder, write, editorial=True, check_citations=False, source=None):
             cited = {key for group in re.findall(r"\\citation\{([^}]+)\}", aux)
                      for key in group.split(",")}
             entries = set(re.findall(r"\\bibcite\{([^}]+)\}", aux))
-            if not entries or cited != entries:
+            # Some supplementary notes cite primary sources directly via
+            # hyperlinks. Never allow a missing bibliography in catalogue papers.
+            relative = str(committed.relative_to(ROOT))
+            if relative in INLINE_REFERENCES and not entries and not cited:
+                text = source.read_text()
+                if not re.search(r"\\(?:href|url)\{https?://", text):
+                    raise SystemExit(f"{relative} has no linked references")
+            elif not entries or cited != entries:
                 raise SystemExit(f"{source.name}: uncited entries {sorted(entries - cited)}, "
                                  f"missing entries {sorted(cited - entries)}")
         product = (out / committed.name).read_bytes()

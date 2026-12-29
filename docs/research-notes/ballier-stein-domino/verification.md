@@ -1,5 +1,7 @@
 # Verification notes on ProofAtlas #495
 
+> These checks refer to the [previous manuscript](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/ballier-stein-domino/domino.pdf). The [current edition](domino.pdf) documents its formalization separately.
+
 December 8, 2026. This is a second check by the assistant that drafted the manuscript. It records a direct argument for the negative branch and the extent of the finite computation. The complete research argument is in [domino.pdf](domino.pdf).
 
 ## What the conjecture quantifies over

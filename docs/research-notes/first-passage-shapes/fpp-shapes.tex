@@ -1,12 +1,35 @@
-\documentclass[11pt,reqno,oneside]{amsart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,xcolor}
-\usepackage[letterpaper,textwidth=6.12in,textheight=8.62in,headheight=14pt,headsep=.24in,centering]{geometry}
-\usepackage[expansion=false]{microtype}
-\definecolor{ink}{HTML}{134B70}
+\usepackage{lmodern,microtype}
+% Self-contained pdfLaTeX source.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[textwidth=6.05in,textheight=8.83in,top=1.09in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyhdr,mathtools}
+\usepackage{xcolor,tikz}
+\definecolor{link}{HTML}{174C70}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Radial tests and interpolation for planar first-passage shapes},
+ pdfauthor={Wentao Li},pdfsubject={First-passage percolation and convex geometry},
+ pdfkeywords={First-passage percolation, limit shapes, inverse problems, interpolation}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Radial tests and interpolation for planar first-passage shapes}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{leftmargin=2.15em,itemsep=2pt,topsep=5pt,parsep=0pt}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\definecolor{ink}{HTML}{174968}
 \definecolor{rust}{HTML}{A24825}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Radial tests and interpolation for planar first-passage shapes},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\newcommand{\src}{https://github.com/VictorLiwentao/fpp-limit-shapes/blob/7d0aec23c5ac20d7b8aaa4b8565d68dd92866f22}
+\newcommand{\reg}{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000192&version=1}
+\newcommand{\hexpaper}[1]{\href{https://hexagonmath.org/#1}{\mbox{Hexagon~\texttt{#1}}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,20 +45,19 @@
 \newcommand{\D}{\mathcal D}
 \newcommand{\PiN}{\mathcal P_n}
 \newcommand{\mc}{\mathfrak m}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\setlength{\emergencystretch}{1.3em}
-\allowdisplaybreaks[2]
-\raggedbottom
 \begin{document}
-\title[Radial tests and interpolation for first-passage shapes]{Radial tests and interpolation\\ for planar first-passage shapes}
-\author{Wentao Li}
-\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
-\date{Research draft, December 11, 2026. Second version}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Radial tests and interpolation\\[4pt]for planar first-passage shapes\par}
+\vspace{13pt}
+{\large Wentao Li\par}
+\vspace{7pt}
+{\small Original draft December 11, 2026 \enspace$\cdot$\enspace Revised December 25, 2026\par}
+\end{center}
+
 \begin{abstract}
-We characterize planar i.i.d.\ first-passage shapes by boundedness of a sequence of finite tests on their reciprocal radii. Each test is a minimum of maxima of rational linear forms, each involving at most two radii. The coefficients are computable without the proposed body. The supremum gives the least four-sample moment scale of a realizing law. We also show that laws on $k$ points can vary exactly $2k-1$ inequivalent radii independently over suitable intervals. The construction uses nested oriented percolation cones. With infinitely many levels we obtain a Hilbert cube of shapes and an effective example of a shape which no finitely supported law realizes.
+We characterize the compact convex sets that arise as limit shapes in planar first-passage percolation with independent, identically distributed edge times. For a body with the origin in its interior, realizability is equivalent to boundedness of a sequence of finite tests on reciprocal radii. Each linear form in a test uses at most two directions. The tests converge to the least possible root mean square of the minimum of four independent edge times. We also determine how many radii can vary independently. For laws supported on at most $k$ points, the data in $d$ inequivalent directions have Hausdorff dimension $\min(d,2k-1)$. Nested oriented percolation cones give a family of shapes homeomorphic to the Hilbert cube and a computable shape that requires infinitely many edge times.
 \end{abstract}
-\maketitle
 
 \section{Which bodies occur?}
 
@@ -43,9 +65,13 @@ Give the unoriented nearest-neighbour edges of $\Z^2$ independent times with com
 \[
  Y=\min(t_1,t_2,t_3,t_4),\qquad m(\nu)=(\E_\nu Y^2)^{1/2}.
 \]
-Assume $m(\nu)<\infty$ and $\nu(\{0\})<p_c(2)$, where $p_c(2)$ is the bond threshold. The time constant $\mu_\nu$ is then a norm and the limit shape is $B_\nu=\{x:\mu_\nu(x)\le1\}$.
+Assume $m(\nu)<\infty$ and $\nu(\{0\})<p_c(2)$, where $p_c(2)$ is the bond threshold. The time constant $\mu_\nu$ is then a norm and the limit shape is $B_\nu=\{x:\mu_\nu(x)\le1\}$. More precisely, let $W_t$ be the union of closed unit squares centered at vertices reached from the origin by time $t$. For each $0<\epsilon<1$, almost surely
+\[
+ (1-\epsilon)tB_\nu\subseteq W_t\subseteq(1+\epsilon)tB_\nu
+ \quad\text{for all sufficiently large }t.
+\]
 
-Auffinger, Damron and Hanson~\cite[question (2.12)]{ADH} ask which compact convex sets can occur. Let $K$ be compact and convex with $0$ in its interior. Put
+The inverse question is which bodies occur as the law varies~\cite[(2.12)]{ADH}. Let $K$ be compact and convex with $0$ in its interior. Put
 \[
  \Sph=\partial[-1,1]^2,\quad V_n=\Sph\cap n^{-1}\Z^2,\quad
  r_K(v)=\max\{a\ge0:av\in K\},\quad g_K(v)=1/r_K(v).
@@ -62,7 +88,7 @@ Then $K$ occurs as an i.i.d.\ limit shape if and only if
 \begin{equation}\label{test}
                          \boxed{\ \sup_{n\ge1}\Phi_n(K)<\infty.\ }
 \end{equation}
-Bodies with $0$ outside their interior never occur. More precisely, with $\inf\varnothing=+\infty$,
+More precisely, the tests recover the least admissible moment scale. With $\inf\varnothing=+\infty$,
 \begin{equation}\label{inverse}
  \lim_{n\to\infty}\Phi_n(K)=\sup_{n\ge1}\Phi_n(K)
  =\mc(K):=\inf\{m(\nu):B_\nu=K,\ \nu\text{ as above}\}.
@@ -70,7 +96,7 @@ Bodies with $0$ outside their interior never occur. More precisely, with $\inf\v
 When this number is finite, a law attaining it exists.
 \end{theorem}
 
-The test in \eqref{test} uses no unknown law or unknown time constant. For any fixed $c\ge0$, the condition $\Phi_n(K)\le c$ is a finite union of systems of closed linear inequalities on the reciprocal radii. If no realizing law has $m(\nu)\le c$, some finite system of tests rejects that bound. Without a prescribed bound the criterion is infinitary. In particular, it does not by itself decide whether the square occurs \cite[Question 5]{ADH} or prove a regularity description of all boundaries.
+A compact convex set without $0$ in its interior cannot occur. The coefficients of \eqref{phi} use no unknown law or unknown time constant. For any fixed $c\ge0$, the condition $\Phi_n(K)\le c$ is a finite union of systems of closed linear inequalities on the reciprocal radii. If no realizing law has $m(\nu)\le c$, some finite system of tests rejects that bound. The condition over all levels is infinitary. Section~\ref{examples} gives finite examples. We discuss the separate question of the square below.
 
 \subsection{How many radii can be prescribed?}
 Parametrize the portion of the first quadrant between the diagonal and the horizontal axis by
@@ -109,10 +135,24 @@ Subadditivity bounds the time constant from above using finite paths. A lower bo
 
 Normalize the laws by $m(\nu)\le1$. At each stage a finite list of rational boxes in direction space covers their gauge samples. Every box contains actual samples, and the worst width goes to zero. The crucial point is uniformity over that entire family, including laws approaching the zero-time percolation threshold and laws with infinite mean edge time. We will also obtain an effective approximation to the family of polar bodies in Hausdorff distance.
 
+\paragraph{Why the laws need not be consistent across levels.}
+At each level a single row of the table must fit all the sampled directions, up to a small error and a common scale. Rows at successive levels may come from unrelated laws. The bound on the tests keeps their scales bounded. After normalization the laws belong to a compact family, and the error tends to zero uniformly on that family. Consequently every convergent subsequence of row--scale pairs fits \emph{every} direction in the limit. This is the passage from finitely many observations to one realizing law in Section~\ref{tests}.
+
 \subsection{Earlier results}
 Cox and Durrett~\cite{CD} and Kesten~\cite{K} give the classical shape theorem and positivity criterion. Continuity of the time constant under weak convergence goes back to Cox and Kesten~\cite{CK}. See also Garet, Marchand, Procaccia and Th\'eret~\cite[Theorem 1.2]{GMPT} for uniformity in direction in a more general setting. Consequently compactness of suitable normalized families is already available. The construction below supplies rational upper and lower tests and a computable error bound for approximating the whole family. Corollary~\ref{mod} gives a computable uniform modulus. Bates~\cite[Theorem 2.1]{B} expresses the time constant in a fixed direction by a variational formula with a law-independent constraint set. Our inverse problem requires a single law to work in every direction. H\"aggstr\"om and Meester~\cite{HM} treat stationary ergodic environments. For earlier numerical bounds using a transition matrix see Alm and Parviainen~\cite{AP}.
 
-The geometric construction uses the exact description of the percolation cone due to Durrett and Liggett~\cite{DL} and Marchand~\cite{M}. Damron and Hochman~\cite[Section 3]{DH} moved successively smaller portions of an atom at one to nearby passage times to produce nonpolygonal shapes. They also obtained examples of infinite-order contact at the cone endpoint. We use the same source of flat edges. The new issue is independent prescription of exact radial values. We assign two directions to each jump of a quantile function and use its height and its location as separate variables. For countably many directions we use concavity to control every interaction simultaneously.
+The geometric construction uses the exact description of the percolation cone due to Durrett and Liggett~\cite{DL} and Marchand~\cite{M}. Damron and Hochman~\cite[Section 3]{DH} moved successively smaller portions of an atom at one to nearby passage times to produce nonpolygonal shapes. They also obtained examples of infinite-order contact at the cone endpoint. We use the same source of flat edges. We seek independent control of exact radial values. We assign two directions to each jump of a quantile function and use its height and its location as separate variables. For countably many directions we use concavity to control every interaction simultaneously.
+
+\subsection{Other characterizations}
+The proof by OpenAI Codex in Cinna Davis's collection~\cite{Davis} tests the support values $\max_{x\in K}u\cdot x$ of the proposed body. One class index must work at all precisions. At a given precision one polygon in a finite list must pass every directional comparison. Our data are the support values of the \emph{polar} body $K^\circ$, since $g_K(v)=\max_{q\in K^\circ}q\cdot v$. The common law and a common rescaling are eliminated by the finite optimization in Section~\ref{tests}.
+
+Yutong Zhang and Yaoran Yang~\cite[Theorem~1]{ZY} use a profile of boundary normals. Their minimum normalized moment $M(K)$ and our scale satisfy
+\[
+ M(K)=\frac{\mc(K)^2}{g_K(e_1)^2},\qquad e_1=(1,0).
+\]
+Indeed, for every realizing law the denominator in their definition is the same number $\mu_\nu(e_1)^2=g_K(e_1)^2$, and the numerator is $m(\nu)^2$. Taking the infimum gives the identity, including the empty case. Their regularity theorem excludes the axis-aligned square, answering \cite[Question~5]{ADH}. They construct strictly convex unrealizable bodies near prescribed normalized $C^1$ inputs and prove undecidability of realizability for such inputs~\cite[Theorems~10 and~11]{ZY}. We use none of these conclusions.
+
+The interpolation theorems address a different question about this range. They prescribe finitely or countably many measurements exactly. For example, Theorem~\ref{sharp} gives a common open box of data realized by both smooth and discrete laws on a prescribed finite list. By appending one direction and choosing different values there, we can ensure that the two shapes differ. OpenAI~\cite{OAI} proves strict convexity and differentiability for exponential weights. Shunia~\cite{Shunia} extends strict convexity to absolutely continuous laws with a finite exponential moment. Armstrong~\cite[Theorem~A]{Armstrong} studies curvature under the exponential moment and atom hypotheses of his condition (U). Local curvature restrictions are compatible with agreement on a finite list of radii.
 
 \section{Normalization and finite upper bounds}\label{upper}
 
@@ -195,7 +235,7 @@ If $\nu\in\D$ and $\Prob_\nu(C_0\text{ is bad})<\beta$, then $q\cdot v\le\mu_\nu
 \begin{proof}
 Consider sequences $i_0=0,i_1,\ldots,i_k$ of distinct cells with successive indices at sup distance at most $H+1$. There are at most $D^k$ sequences. Color cells by their indices modulo $2H+3$ in both coordinates. Within one color the enlarged boxes of distinct cells are disjoint, so their bad events are independent. If at least $\theta k$ of the first $k$ cells are bad, some color has at least $\theta k/D$ bad cells. Taking a union over subsets of the first $k$ positions all of one color bounds the probability for a fixed sequence by $2^k\beta^{\theta k/D}$. Summing over the sequences gives at most $2^{-k}$ by \eqref{scale}. Almost surely, by Borel--Cantelli, every sufficiently long such sequence has fewer than $\theta k$ bad starts.
 
-To apply this estimate to any path from $0$ to $z$, mark $x_0=0$ and then the first subsequent vertex at sup distance $R$ from the preceding mark. Continue up to the last mark $x_J$. The endpoint is at distance less than $R$ from $x_J$. Write $c_j$ for the cell index of $x_j$. The indices may repeat. Define
+To apply this estimate to any path from $0$ to $z$, mark $x_0=0$ and then the first subsequent vertex at sup distance $R$ from the preceding mark. Continue up to the last mark $x_J$. The endpoint is at distance less than $R$ from $x_J$. Write $c_j$ for the cell index of $x_j$. The indices may repeat. The preceding probability estimate requires distinct cells. A path could otherwise reuse a single bad crossing many times. We keep only selected exits, as in Figure~\ref{fig}. Define
 \[
  j_0=\max\{j:c_j=c_0\},\qquad
  j_{b+1}=\max\{j:c_j=c_{j_b+1}\}\quad(j_b<J).
@@ -204,7 +244,11 @@ Stop when $j_k=J$. The cells $i_b=c_{j_b}$ are distinct by the last-visit rule. 
 \begin{equation}\label{gap}
              \left\|z-\sum_{b<k}d_b\right\|_\infty\le(k+1)l+R .
 \end{equation}
-There is one initial gap in the origin cell, $k$ within-cell joins and a final remainder. Since $\nn{d_b}=R$, $k$ tends to infinity uniformly over paths as $\nn z$ tends to infinity.
+Indeed the exact error vector is
+\[
+ x_{j_0}+\sum_{b<k}(x_{j_{b+1}}-x_{j_b+1})+(z-x_J).
+\]
+The first term and each term in the sum join points of a single cell. Each has sup norm at most $l$, while the final remainder has sup norm less than $R$. We never charge for a path across one of these gaps. Since $\nn{d_b}=R$, $k$ tends to infinity uniformly over paths as $\nn z$ tends to infinity.
 
 Each retained segment stays within the enlarged starting cell. At a good start it costs at least $q\cdot d_b+\delta R$. At a bad start replacing this estimate by zero loses at most $(a+\delta)R$. Thus almost surely for all sufficiently distant $z$, every path costs at least
 \begin{align*}
@@ -284,7 +328,7 @@ Take any sequence of levels tending to infinity, any row at each level, and any 
 
 \emph{Lower bounds.} If $\mu_\nu$ vanishes, the zero vector suffices. Otherwise take a linear functional $q_0$ supporting the norm at $v$, so $q_0\cdot v=\mu_\nu(v)$ and $q_0\cdot u\le\mu_\nu(u)$ for all $u$. In particular $\|q_0\|_1\le A$. The minimum of $\mu_\nu$ on $\Sph$ is positive. Shrinking $q_0$ by a factor just below one and approximating by a rational vector therefore gives \eqref{slack} for some $\delta=1/j$, with $q\cdot v$ arbitrarily close to $\mu_\nu(v)$. Lemma~\ref{interior} supplies a fixed finite certificate. It is among the tests at all sufficiently large levels and succeeds for $\pi_n$. Thus $\liminf L_{n,\pi_n}(v_n)\ge q\cdot v$. This proves \eqref{semi}.
 
-The reverse ordering $L\le U$ holds at each level. If the maximum in \eqref{error} failed to tend to zero, the same argument applied to maximizing pairs along a subsequence would contradict \eqref{semi}.
+For each row the opposite comparison $L_{n,\pi}\le\mu_\pi\le U_{n,\pi}$ holds. In particular, when $\mu_\nu$ vanishes the upper half of \eqref{semi} and the default zero lower entry already force the gap to vanish. If the maximum in \eqref{error} failed to tend to zero, the same argument applied to maximizing pairs along a subsequence would contradict \eqref{semi}.
 \end{proof}
 
 The proof also shows that $\nu\mapsto\mu_\nu|_{\Sph}$ is continuous on $\D$. Indeed for any weakly convergent sequence in $\D$ one can use the same fixed finite upper and lower tests, with no rounding, and apply \eqref{sub} and Lemma~\ref{interior}. Equivalently, couple the $n$th law to its row by Lemma~\ref{round}. These rows have the same weak limit by \eqref{couple}. Equation~\eqref{bracket} and the proof of \eqref{semi} give uniform convergence in direction.
@@ -368,7 +412,12 @@ Conversely, suppose $r=\liminf_n\Phi_n(K)<\infty$. Along a subsequence tending t
  \max_{v\in V_n}|g_K(v)-c_n\mu_{\pi_n}(v)|
       \le \Phi_n(K)/n+c_n\eta_n .
 \end{equation}
-Indeed $\mu_{\pi_n}(v)$ lies in the unscaled interval. After a further subsequence $c_n\to c\le r$ and $\pi_n\Rightarrow\pi\in\D$. Theorem~\ref{uniformth}, continuity of the row norms, continuity of $g_K$ and the vanishing mesh of $V_n$ give
+Indeed $\mu_{\pi_n}(v)$ lies in the unscaled interval. After a further subsequence $c_n\to c\le r$ and $\pi_n\Rightarrow\pi\in\D$. For a fixed $v\in\Sph$ choose $v_n\in V_n$ at distance at most $1/n$. Adding and subtracting the two quantities in \eqref{approach} at $v_n$ bounds $|g_K(v)-c\mu_\pi(v)|$ by
+\[
+ |g_K(v)-g_K(v_n)|+\Phi_n(K)/n+c_n\eta_n
+       +|c_n\mu_{\pi_n}(v_n)-c\mu_\pi(v)|.
+\]
+The terms vanish by continuity of $g_K$, boundedness on the subsequence, Theorem~\ref{uniformth} and the joint convergence proved there. The subsequence was chosen before $v$, so
 \[
                          g_K(v)=c\mu_\pi(v)\quad(v\in\Sph).
 \]
@@ -439,6 +488,9 @@ For clarity, the upper endpoint follows by an elementary comparison. Fix $m\ge3$
 \caption{Contact with the unit diamond for the prefix ending at jump $i$, with $h=0$. The middle sample switches from outside the contact interval (open circle) to inside (filled circle). The right sample stays outside and can detect the height of the jump. Subsequent jumps have a smaller total effect than the strict margins in \eqref{faces}.}
 \label{drawcone}
 \end{figure}
+\paragraph{How two degrees of freedom survive.}
+Consider one jump in the quantile function. Its position determines the mass of the lowest atom. Moving the position can bring one sample into contact with the diamond. A second sample remains outside contact and can still respond to the jump height. The proof below orders the jumps so that all earlier ones are invisible at the pair of directions being adjusted, and all later ones have a combined effect smaller than the required margin.
+
 \subsection{Two coordinates from one jump}
 It suffices to prove the open box assertion for $d=2k-1$. A shorter list can be enlarged and then projected. For a longer list use a sublist of length $2k-1$ to obtain the lower dimension bound. Sort the entries as $s_1>\dots>s_{2k-1}$. Choose for $1\le i<k$ intervals $[P_i,Q_i]$ with
 \begin{equation}\label{interleave}
@@ -463,7 +515,7 @@ Figure~\ref{drawcone} illustrates the two roles of the jump. Both constants are 
 \end{equation}
 Indeed, all earlier jumps alone give contact at both directions by \eqref{interleave}. For $p_i=Q_i$ the prefix including jump $i$ still gives contact at $s_{2i}$. Adding weights bounded by $a$ to a prefix $Z\ge1$ raises it to at most $(1+a)Z$, giving the two upper bounds. For the lower bounds keep only the indicated jump and use monotonicity and concavity between jump heights zero and one. Finally $f_{2k-1}=h$ since dividing by $1+h$ gives contact in the last direction. This also covers $k=1$.
 
-Choose the parameters in increasing order of $i$. After choosing $u_i$, take $l_i<c_i u_i/4$ and reserve for all subsequent heights and $H$ a total less than $\min(c_i u_i/4,d_i l_i/2)$. Every reservation is positive, so this requires only finitely many strict choices. Each left bound in \eqref{faces} is now strictly smaller than the corresponding right bound. Take closed nondegenerate target intervals strictly between each pair of bounds and one strictly inside $(0,H)$ for $f_{2k-1}$.
+Choose the parameters in increasing order of $i$. After choosing $u_i$, take $l_i<c_i u_i/4$ and reserve for all subsequent heights and $H$ a total less than $\min(c_i u_i/4,d_i l_i/2)$. Every reservation is positive, so this requires only finitely many strict choices. In the first row of \eqref{faces}, $l_i+E_i<c_iu_i/2$. In the second, $E_i<d_i l_i/2$. These strict inequalities hold on the entire faces, even though individual outputs can depend on many parameters. Take closed nondegenerate target intervals strictly between each pair of bounds and one strictly inside $(0,H)$ for $f_{2k-1}$.
 
 For every target in their product, subtract the target from the vector $f$. It is continuous by weak continuity of the time constants. Each component has opposite strict signs on the two corresponding faces, using the reversed parameter $-p_i$ for even components. The Poincar\'e--Miranda theorem gives a common zero. Equivalently, subtract the residual vector from the parameter vector in these coordinates and project coordinatewise back onto the rectangle. Brouwer's fixed point theorem applies, and the signs exclude boundary fixed points.
 
@@ -534,7 +586,7 @@ For every $z\in[5/4,7/4]^{\mathbb N}$ the map $b\mapsto z-E(b)$ is a contraction
 \[
                        I_j=1+a_j^*[5/4,7/4].
 \]
-Product convergence of the $b_i$ gives uniform convergence of the edge variables by summability of the scales. Hence $H$ is product-continuous. By \eqref{contract} it is injective on the smaller cube. The cube is compact in the product topology, so the inverse on its image is product-continuous. The laws vary weakly continuously and the shapes vary continuously in Hausdorff distance, by the same multiplicative comparison. Distinct targets give distinct bodies. This proves the embedding, and \eqref{cone} with its critical case gives the exact contact set in Theorem~\ref{infty}.
+Product convergence of the $b_i$ gives uniform convergence of the edge variables by summability of the scales. Hence $H$ is product-continuous. By \eqref{contract} it is injective on the smaller cube. The cube is compact in the product topology, so the inverse on its image is product-continuous. This change of topology matters. Completeness in the sup norm gives the simultaneous solution, while compactness in the product topology gives continuity under coordinatewise changes of the data. The laws vary weakly continuously and the shapes vary continuously in Hausdorff distance, by the same multiplicative comparison. Distinct targets give distinct bodies. This proves the embedding, and \eqref{cone} with its critical case gives the exact contact set in Theorem~\ref{infty}.
 
 \begin{corollary}\label{oscillate}
 Two shapes with the same contact set on $x_1+x_2=1$ can have radial differences of arbitrarily prescribed signs, including zeros, at the successive $v(s_j)$. In particular there are two such shapes whose radial ordering reverses infinitely often on approach to the diagonal.
@@ -549,7 +601,6 @@ By Lemma~\ref{round} and continuity, shapes of finite laws are dense among admis
 
 \subsection{Exact agreement on a finite list}
 
-
 \begin{corollary}\label{separation}
 Fix $\epsilon>0$ and any finite set of directions. There exist two limit shapes with identical radii in those directions, one generated by a finite law and the other admitting no finite law. Both generating laws can be supported in $[1,1+\epsilon]$. In fact the second shape may be chosen from a homeomorphic copy of the Hilbert cube consisting entirely of such examples.
 \end{corollary}
@@ -563,7 +614,6 @@ For $k\ge1$ and any rational list $S$ of $2k$ distinct directions, let $A_k(S)$ 
 \[
                          \dim_{\rm H}A_k(S)\le 2k-1<2k .
 \]
-
 
 Dropping $S$ from the notation, sup distance to $A_k$ is computable at computable vectors. Indeed, approximate the scaled locations and probabilities by rational grids. Rounding each location within $t$ and coupling labels with mismatch probability at most $t$ gives the coupling of Corollary~\ref{mod}. For example, round the first $k-1$ probabilities down to a mesh of at most $t/k$ and put the remainder in the last category. Each scaled grid law is itself a row along a computable subsequence, so \eqref{bracket} approximates its time constants. Using \eqref{modbound} with the requested error divided by $k$ and rescaling gives finite approximations with certified error. In particular strictly positive distance can be certified whenever it holds.
 
@@ -581,7 +631,7 @@ Choose rational $0<b_k<b_{k-1}/4$ so that a change of at most $b_k$ in total var
 
 Finally, Corollary~\ref{mod} gives an effective uniform approximation to $\mu_\lambda$ by the gauges of the finite stages. For each such stage use \eqref{bracket} after rescaling to convert to rational polygons with uniform gauge error tending effectively to zero. More explicitly, if the support function $h$ of a computed rational polygon obeys $|h-\mu_\lambda|\le e<1/2$ on $\Sph$, then $h\ge1-e$ there since $\mu_\lambda\ge\|\cdot\|_1$. Its polar is a rational polygon whose radial factors differ from those of $B_\lambda$ by at most $e/(1-e)$, also bounding Hausdorff distance in the sup norm. This completes Theorem~\ref{avoid}.
 
-\clearpage\section{Examples and the scope of the criterion}\label{examples}
+\section{Examples and the scope of the criterion}\label{examples}
 \subsection{An explicit three-direction box}\label{box3}
 Here is one instance of Theorem~\ref{sharp} with no unknown speeds or time constants in the data. Put $m=2^{20}$. Choose one excess independently in each row of the following table. For each such triple there is a law on two points in $[1,2]$ realizing all three choices. There is also a law with a smooth density on $[1,2]$ realizing those same choices.
 \[
@@ -613,7 +663,6 @@ To check the two lower bounds, consider weights one and two with probability $q$
 Hence summing over $k\ge n$ gives a summable bound in $n$ along multiples clearing the denominators. By Borel--Cantelli the respective excesses are at least $2^{-72}$ and $2^{-20}$. Using concavity as in \eqref{faces}, the axis excess for $t=1/4$ is at least $2^{-74}$ and the middle excess at $p=P$ is at least $2^{-100}$. At $t=2^{-80}$ the axis excess is below $2^{-79}$. The three target intervals lie strictly between the corresponding face bounds. The fixed point argument applies. Even adding independent smooth noise supported in $(0,2^{-112})$ changes any sample by at most $2^{-111}$ and preserves all signs.
 
 The intervals were chosen for transparent arithmetic. For instance, in the first row of the entropy table one uses only $\log 2<1$ and $75<2^9$. The small targets are changes in the time constants themselves. No extrapolation of a simulated shape is involved. The argument locates a law for every triple by existence and gives no explicit choice of $p,t,h$ for a specified triple.
-\clearpage
 
 \subsection{A body that fails}
 For $K=[-1,1]\times[-2,2]$ the gauge takes values $1$ and $1/2$ on the positive coordinate axes. Every row norm takes equal values there. In \eqref{approach}, the left side is at least $1/4$. Consequently
@@ -665,11 +714,85 @@ At level one only the zero lower vector is eligible and no upper graph is availa
 
 Each level uses bounded loops determined by $n$. For example the lower graphs have at most $(3n)^2$ vertices, and the probability alphabet has $n^5+1$ letters. This makes the construction costly even at small levels. There is no claim that the infinite boundedness test terminates as a yes-or-no procedure for an arbitrary body. The terminating approximation assertion is \eqref{distance}, with its prescribed moment budget and distance tolerance.
 
+\section{Formalization and reproducibility}\label{formal}
+
+The \href{\reg}{Palomar registration} records the following results in
+\href{\src/Solution.lean}{\texttt{Solution.lean}} under the namespace \texttt{FirstPassageShapes}. Each link points to the registered revision \href{https://github.com/VictorLiwentao/fpp-limit-shapes/tree/7d0aec23c5ac20d7b8aaa4b8565d68dd92866f22}{\texttt{7d0aec2}}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Registered statement & Lean declaration\\
+\midrule
+Existence and uniqueness of the shape & \href{\src/Solution.lean\#L22}{\texttt{limitShape\_existsUnique}}\\
+Realizability by bounded tests & \href{\src/Solution.lean\#L28}{\texttt{radial\_criterion}}\\
+Minimum moment and divergence & \href{\src/Solution.lean\#L34}{\texttt{optimal\_moment}}\\
+At most two sampled directions per form & \href{\src/Solution.lean\#L42}{\texttt{tests\_sparse}}\\
+Dimension of finite observations & \href{\src/Solution.lean\#L49}{\texttt{radial\_dimension}}\\
+Common box for discrete and smooth laws & \href{\src/Solution.lean\#L57}{\texttt{radial\_box}}\\
+Countably many prescribed gauges & \href{\src/Solution.lean\#L70}{\texttt{infinite\_interpolation}}\\
+A shape with no finite realization & \href{\src/Solution.lean\#L84}{\texttt{infinite\_support}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{What the statements measure.}
+The definition of \href{\src/Challenge.lean\#L101}{\texttt{IsLimitShape}} uses the two inclusions for $W_t$ at real times, almost surely. The formal proof connects these sets to the ball of the deterministic time constant. It defines the percolation threshold by the infinite-cluster event. It does not need its numerical value. The shape theorem is classical. For another formal development see Armstrong and Bou-Rabee~\cite{AB}.
+
+\paragraph{From the tests to the geometry.}
+Lean index $j$ denotes paper level $j+1$. The proof library under \texttt{ProofAtlas.FPP} gives an executable generator and proves agreement with the analytic test. The following links locate the relevant arguments.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step in the argument & Lean declaration\\
+\midrule
+Displacement and discarded costs & \href{\src/ProofAtlas/FPP/LastVisits.lean\#L117}{\texttt{displacement}}, \href{\src/ProofAtlas/FPP/LastVisits.lean\#L105}{\texttt{cost\_le}}\\
+Local certificate and persistence & \href{\src/ProofAtlas/FPP/Certificate.lean\#L176}{\texttt{lower\_certificate}}, \href{\src/ProofAtlas/FPP/Interior.lean\#L84}{\texttt{interior\_certificate}}\\
+Uniform width and coverage & \href{\src/ProofAtlas/FPP/Uniform.lean\#L47}{\texttt{uniform\_gap}}, \href{\src/ProofAtlas/FPP/Tables.lean\#L110}{\texttt{table\_covers}}\\
+Testing and scale elimination & \href{\src/ProofAtlas/FPP/Generator.lean\#L80}{\texttt{test\_eq\_phi}}, \href{\src/ProofAtlas/FPP/Row.lean\#L135}{\texttt{rowValue\_isLeast}}\\
+Realization and moment identity & \href{\src/ProofAtlas/FPP/Occurrence.lean\#L37}{\texttt{occurrence\_criterion}}, \href{\src/ProofAtlas/FPP/ExtendedMoment.lean\#L62}{\texttt{extended\_moment}}\\
+First level below a tolerance & \href{\src/ProofAtlas/FPP/Computed.lean\#L90}{\texttt{firstLevel\_spec}}\\
+Contact and dimension & \href{\src/ProofAtlas/FPP/ContactCriterion.lean\#L29}{\texttt{diamond\_contact}}, \href{\src/ProofAtlas/FPP/SharpDimension.lean\#L31}{\texttt{dimH\_radialData}}\\
+Search for a rational box & \href{\src/ProofAtlas/FPP/BoxSearch.lean\#L94}{\texttt{rationalBox\_spec}}\\
+Continuous interpolation & \href{\src/ProofAtlas/FPP/InfiniteInterpolation.lean\#L120}{\texttt{infinite\_interpolation}}\\
+Computable example & \href{\src/ProofAtlas/FPP/InfiniteSupport.lean\#L72}{\texttt{computable\_infinite\_support}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Finiteness of a test.}
+In the registered statement, \href{\src/Challenge.lean\#L272}{\texttt{test}} is an infimum of suprema indexed by \href{\src/Challenge.lean\#L128}{\texttt{levelLaws}} and the choices of \href{\src/Challenge.lean\#L253}{\texttt{testForm}}. Both index sets are finite. The identity \href{\src/ProofAtlas/FPP/Bridge.lean\#L259}{\texttt{test\_eq}} identifies this expression with the value obtained from the generated rational vectors. Distinct laws can produce the same set of vectors. Removing duplicates leaves the minimum unchanged. Only the evaluation on an arbitrary body requires its real radii. In particular, the finite generation of coefficients does not decide boundedness over all levels.
+
+\paragraph{Further results.}
+The last sentence of Theorem~\ref{sharp} and the effective approximations in Theorem~\ref{avoid} are proved separately in the library. The eight registered statements include existence of the common box and of the infinite-support example. The finite checks enumerate the first full level and selected smaller graph calculations.
+\paragraph{Reproducing the checks.}
+The \href{\src/Challenge.lean}{statement file} imports only Mathlib.
+Its declarations are targets for comparison. The proofs use the separate
+library imported by \href{\src/Solution.lean}{the solution}.
+The project pins Lean 4.35.0 and \href{\src/lake-manifest.json}{Mathlib}.
+On Linux with bubblewrap, run \texttt{lake exe cache get} and
+\href{\src/verification/verify.sh}{\texttt{./verification/verify.sh}}.
+The \href{\src/docs/verification.md}{verification guide} describes the examples,
+axiom audit, comparison and fresh kernel replay. The
+\href{\src/verification/check_sources.sh}{finite checks} concern the archived article and its examples.
+
+\paragraph{Provenance.}
+Wentao Li initiated the investigation. The \href{https://github.com/VictorLiwentao/math/blob/79440269566d05e21277a94f66de845cb96eb3d5/docs/research-notes/first-passage-shapes/fpp-shapes.pdf}{original manuscript} credits Wentao Li and ChatGPT (OpenAI). ChatGPT developed the mathematical argument and drafted the manuscript. OpenAI Codex was used to develop the Lean proof library. Claude Code was used to prepare the \href{\src/formalization.yaml}{Palomar package} and connect its statements to the library. AI tools also helped revise the exposition and check references.
+
+\clearpage
 \begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
 \bibitem{AP} S. E. Alm and R. Parviainen.
 Lower and upper bounds for the time constant of first-passage percolation.
 \emph{Combin. Probab. Comput.} \textbf{11} (2002), 433--445.
 \doi{10.1017/S0963548302005266}.
+\bibitem{Armstrong} S. Armstrong.
+Fluctuations and curvature in planar first-passage percolation.\newline
+\hexpaper{2612.02098v1}, 2026.
+\bibitem{AB} S. Armstrong and A. Bou-Rabee.
+The limit shape in planar first-passage percolation.
+\href{https://github.com/LeanPool/lean-pool/blob/0bb22b9cdfa7ad511dd30d1141a1417b033e74a0/LeanPool/FPPLimitShape.lean}{LeanPool, revision \texttt{0bb22b9}}, 2026.
 \bibitem{ADH} A. Auffinger, M. Damron and J. Hanson.
 \emph{50 Years of First-Passage Percolation}.
 University Lecture Series \textbf{68}, American Mathematical Society, 2017.
@@ -685,6 +808,10 @@ Some limit theorems for percolation processes with necessary and sufficient cond
 On the continuity of the time constant of first-passage percolation.
 \emph{J. Appl. Probab.} \textbf{18} (1981), 809--819.
 \doi{10.2307/3213056}.
+\bibitem{Davis} OpenAI Codex, in the collection curated by C. Davis.
+Which planar bodies occur in i.i.d.\ first-passage percolation? A characterization by rational inequalities.
+\href{https://itsdavis.com/solved-conjectures/results/fpp-limit-shapes/}{Result and scope},
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/fpp-limit-shapes/PROOF.md}{proof by support inequalities}, December 2026.
 \bibitem{DH} M. Damron and M. Hochman.
 Examples of nonpolygonal limit shapes in i.i.d.\ first-passage percolation and infinite coexistence in spatial growth models.
 \emph{Ann. Appl. Probab.} \textbf{23} (2013), 1074--1085. \doi{10.1214/12-AAP864}. See \arx{1009.2523v3}.
@@ -710,5 +837,14 @@ In \emph{\'Ecole d'\'et\'e de probabilit\'es de Saint-Flour XIV}, Lecture Notes 
 Strict inequalities for the time constant in first passage percolation.
 \emph{Ann. Appl. Probab.} \textbf{12} (2002), 1001--1038.
 \doi{10.1214/aoap/1031863179}.
+\bibitem{OAI} OpenAI.
+Strict convexity and differentiability of the planar exponential first-passage limit shape.
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Strict-convexity-and-differentiability-of-the-planar-exponential-first-passage-limit-shape-September-24-2026/main.pdf}{Preprint}, September 24, 2026.
+\bibitem{Shunia} J. M. Shunia.
+Strict convexity of planar first-passage shapes for absolutely continuous laws.
+\hexpaper{2612.00567v1}, 2026.
+\bibitem{ZY} Y. Zhang and Y. Yang.
+Which planar first-passage shapes occur? A characterization by boundary normals.
+\hexpaper{2612.05026v1}, 2026. See (3) and Theorems~1, 10 and~11.
 \end{thebibliography}
 \end{document}

@@ -1,5 +1,7 @@
 # Identification in hierarchical causal models
 
+[Countable proof rules](countable-rules/) · [Fixed seven-node graph](../packing-and-sequences/identification.pdf) · [Notes on the models](../packing-and-sequences/AUDIT.md)
+
 Wentao Li and ChatGPT (OpenAI) · December 25, 2026
 
 Can two models agree on all observations and still predict different effects of an intervention? These drafts study when that question admits a terminating test.

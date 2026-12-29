@@ -1,8 +1,10 @@
 # Radial tests and interpolation for planar first-passage shapes
 
-**Wentao Li and ChatGPT (OpenAI)** · Research draft · Version 2 · December 11, 2026
+Wentao Li · First draft December 11, 2026 · Revised December 25, 2026
 
-[Read the paper (18 pages)](fpp-shapes.pdf) · [LaTeX](fpp-shapes.tex) · [Proof and verification notes](verification.md) · [BibTeX](citation.bib) · [Standalone repository](https://github.com/VictorLiwentao/fpp-limit-shapes)
+[Paper](fpp-shapes.pdf) · [LaTeX](fpp-shapes.tex) · [Citation](citation.bib) · [Lean project](https://github.com/VictorLiwentao/fpp-limit-shapes) · [Research notes](../)
+
+[Previous manuscript and original credits](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/first-passage-shapes/fpp-shapes.pdf) · [Original BibTeX](original.bib) · [Earlier verification notes](verification.md)
 
 Give every edge of the square lattice an independent travel time drawn from the same distribution. As the reachable region grows, its rescaled boundary approaches a deterministic shape. [Auffinger, Damron and Hanson, question (2.12)](https://arxiv.org/pdf/1511.03262v2#page=21) ask which shapes can occur.
 
@@ -12,10 +14,10 @@ The draft proposes a necessary and sufficient condition for the planar problem. 
 
 | Question | Where to look |
 | --- | --- |
-| Why does passing all tests give one distribution that realizes the entire shape? | [Theorem 1.1](fpp-shapes.pdf#page=1) and [the compactness argument](fpp-shapes.pdf#page=9) |
-| How many radii can vary independently when each edge takes one of $k$ values? | [Theorem 1.2](fpp-shapes.pdf#page=2) gives the sharp count $2k-1$. [Page 16](fpp-shapes.pdf#page=16) works out three directions for a two-point law. |
-| Can one prescribe measurements along infinitely many directions? | [Section 7](fpp-shapes.pdf#page=12) constructs intervals along a sequence of directions and solves for all the measurements simultaneously. |
-| Can finite observations tell whether the shape requires infinitely many edge times? | [Corollary 8.1](fpp-shapes.pdf#page=14) gives two shapes that agree on any preassigned finite list of directions but differ in whether a finite law can realize them. |
+| Why does passing all tests give one distribution that realizes the entire shape? | [Theorem 1.1](fpp-shapes.pdf#page=1) and [the compactness argument](fpp-shapes.pdf#page=10) |
+| How many radii can vary independently when each edge takes one of $k$ values? | [Theorem 1.2](fpp-shapes.pdf#page=2) gives the sharp count $2k-1$. [Page 18](fpp-shapes.pdf#page=18) works out three directions for a two-point law. |
+| Can one prescribe measurements along infinitely many directions? | [Section 7](fpp-shapes.pdf#page=14) constructs intervals along a sequence of directions and solves for all the measurements simultaneously. |
+| Can finite observations tell whether the shape requires infinitely many edge times? | [Theorem 1.4](fpp-shapes.pdf#page=2) gives two shapes that agree on any preassigned finite list of directions but differ in whether a finite law can realize them. |
 
 The characterization uses infinitely many tests. It leaves open the separate question of whether a square occurs. The Python checks cover finite calculations. See the [main theorem in Lean](https://github.com/VictorLiwentao/fpp-limit-shapes/blob/main/ProofAtlas/FPP/Occurrence.lean#L37) and the [paper-to-Lean guide](https://github.com/VictorLiwentao/fpp-limit-shapes/blob/main/docs/326.md) for the full radial criterion.
 
@@ -27,7 +29,7 @@ From this folder, run the following with Python 3.10 or newer. No third-party Py
 python3 -B verify.py
 ~~~
 
-The script runs [the radial tests](check.py) and [the geometric calculations](geometry.py) and compares their output with [the recorded run](check.txt). The [coefficient generator](radial.py) includes a complete first-level example.
+The examples accompany the December 11 paper. The script runs [the radial tests](check.py) and [the geometric calculations](geometry.py) and compares their output with [the recorded run](check.txt). The [coefficient generator](radial.py) includes a complete first-level example.
 
 To rebuild the PDF, use the [Debian 13 TeX environment](https://github.com/VictorLiwentao/math/blob/main/.github/workflows/research-release.yml) and run
 

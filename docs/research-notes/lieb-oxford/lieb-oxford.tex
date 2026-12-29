@@ -1,0 +1,612 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+% Self-contained pdfLaTeX source.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[textwidth=6.05in,textheight=8.83in,top=1.09in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyhdr,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C70}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={An effective series for the sharp Lieb-Oxford constant},
+ pdfauthor={Wentao Li},pdfsubject={Mathematical physics and optimal transport},
+ pdfkeywords={Lieb-Oxford inequality, Coulomb energy, optimal transport, localization}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape An effective series for the sharp Lieb--Oxford constant}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{leftmargin=2.15em,itemsep=2pt,topsep=5pt,parsep=0pt}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\CLO}{C_{\mathrm{LO}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vol}{\omega}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\newcommand{\src}{https://github.com/VictorLiwentao/lieb-oxford/blob/d2512c481841e8ebe75f406085d3b023eaf06854}
+\newcommand{\oldpaper}{https://github.com/VictorLiwentao/proofatlas-research-notes/blob/470946cee7a9cc968f03a8a13620734c734a8cea/problems/378/lieb-oxford.pdf}
+\newcommand{\reg}{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000047&version=1}
+\newcommand{\lean}[3]{\href{\src/ProofAtlas/LiebOxford/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\sol}[2]{\href{\src/Solution.lean\#L#1}{\texttt{#2}}}
+\newcommand{\hexpaper}[1]{\href{https://hexagonmath.org/#1}{\mbox{Hexagon~\texttt{#1}}}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries An effective series for the sharp\\[4pt]Lieb--Oxford constant\par}
+\vspace{13pt}
+{\large Wentao Li\par}
+\vspace{7pt}
+{\small Original draft December 11, 2026 \enspace$\cdot$\enspace Revised December 25, 2026\par}
+\end{center}
+
+\begin{abstract}
+We express the sharp three-dimensional Lieb--Oxford constant as an absolutely convergent series of rational numbers. The key estimate bounds the gap between the universal constant and the sharp constant for exactly $3M$ particles by $5M^{-1/3}$. We localize in balls of decreasing radii and use a truncated density integral to pay for each subdivision. A transfer between configurations converts a bound on the mean particle number into a bound on the actual count. Ratios of finite sums over integer arrays then give lower bounds with explicit witnesses and errors at most $12\cdot 2^{-n}$ at level $n$. The same construction approximates the fixed-particle constants uniformly. The sums are too large for practical numerical evaluation.
+\end{abstract}
+
+\section{The sharp constant}
+
+The Lieb--Oxford inequality bounds the decrease in Coulomb repulsion that correlations can produce at a fixed one-particle density. How many particles must one allow to approach the sharp constant within a prescribed error?
+
+Let $P$ be a symmetric Borel probability law on $(\R^3)^N$, $N\ge1$. Assume that its expected counting measure has Lebesgue density $\rho$, so that
+\[
+  \int \varphi(x)\rho(x)\dd x=\E_P\sum_{j=1}^N\varphi(X_j)
+\]
+for all bounded Borel $\varphi$. In particular $\int\rho=N$. Write
+\begin{align*}
+ D(\rho)&=\frac12\iint\frac{\rho(x)\rho(y)}{|x-y|}\dd x\dd y,
+ &W(P)&=\E_P\sum_{i<j}\frac1{|X_i-X_j|},\\
+ I(\rho)&=\int\rho^{4/3}, &F(P)&=D(\rho)-W(P).
+\end{align*}
+The kernel is infinite at coincidence. We assume $D,W,I$ finite throughout. The indirect energy is $E_{\rm ind}(P)=-F(P)$. Let $\Lambda_N$ be the least constant for $F(P)\le \Lambda_N I(\rho)$ at particle number $N$, and let $\CLO$ denote the least constant valid simultaneously for all $N\ge1$.
+
+\begin{theorem}[Effective formula]\label{main}
+For $n\ge1$, the rational numbers $b_n$ of \eqref{moment} satisfy
+\begin{equation}\label{sand}
+ b_n< \Lambda_{3\cdot 2^{3n}}\le \CLO\le b_n+12\cdot 2^{-n}.
+\end{equation}
+A finite prescription gives a symmetric law $P_n$ at the indicated particle number with $F(P_n)> b_n I(\rho_{P_n})$. In particular,
+\begin{equation}\label{series}
+ \boxed{\displaystyle \CLO=b_1+\sum_{n=1}^{\infty}(b_{n+1}-b_n).}
+\end{equation}
+The series converges absolutely. Truncating at $b_{p+4}$ gives error below $2^{-p}$ for every integer $p\ge0$.
+\end{theorem}
+
+In the usual energy convention, the sharp inequality and its level-$n$ approximation read
+\[
+ E_{\rm ind}(P)\ \ge\ -\CLO\int_{\R^3}\rho^{4/3}
+ \ \ge\ -(b_n+12\cdot2^{-n})\int_{\R^3}\rho^{4/3}.
+\]
+The difficulty is to control \emph{all} particle numbers at once. A list of trial laws alone gives no stopping criterion. The next estimate supplies one before we introduce any grid.
+
+\begin{theorem}[Particle reduction]\label{finite}
+For every integer $M\ge1$,
+\begin{equation}\label{rate}
+ 0\le\CLO-\Lambda_{3M}\le 5M^{-1/3}.
+\end{equation}
+\end{theorem}
+
+For $N\ge3$ one may take $M=\lfloor N/3\rfloor$ and pad with distant particles, as in Lemma~\ref{pad}. Thus the gap $\CLO-\Lambda_N$ is $O(N^{-1/3})$. In particular $3\lceil(5/\varepsilon)^3\rceil$ particles suffice for absolute error $\varepsilon>0$. This is a bound on the number of particles in the variational problem. Evaluating the finite sums is considerably more expensive.
+
+\subsection{How the uniform estimate works}
+At a single scale $r$, localization in balls costs $6m/(5r)$ for a piece of mean mass $m$. A small radius adequate for the densest part of a system would make this cost excessive in the diffuse part. Instead we split only pieces with $m>M$. Section~\ref{local} assigns a nonnegative quantity to each piece. Its decrease under a split pays for the full localization error. It is initially at most $5M^{-1/3}I(\rho)$, regardless of the size of the support.
+
+A bound on the mean still permits a large number of particles in a rare configuration. Section~\ref{count} pairs every configuration of maximal count with a configuration of low count. One can transfer a particle without increasing the combined repulsion and without changing the combined counting measure. Repeating the transfer and adding a distant dilute cloud gives Theorem~\ref{finite}.
+
+For the series we work directly with the pieces of mean at most $M$. Two estimates connect an array to the continuum. In Section~\ref{recover} the array specifies an actual probability law. In Section~\ref{upper} a law of bounded count and bounded support with mean count at most $M$ yields arrays with controlled total loss. The second estimate must survive summation over arbitrarily many cubes. This is the reason for the mass factor in \eqref{rou}.
+
+\subsection{Related results}
+Lieb and Oxford~\cite{LO} established the classical inequality. Lewin, Lieb and Seiringer~\cite{LLS22} obtained the numerical upper bound $1.58$. P\'alsson~\cite{P} reports a strict improvement below the ion-sphere value. See also the upper bounds of Patel~\cite{Patel}, Y.~Li~\cite{Li}, Petkov~\cite{Petkov} and Kolli~\cite{Kolli}. Our series gives an error bound for the value as a computable real. It leaves open equality with the energy per particle of the uniform electron gas in absolute value and the separate question of a body-centred cubic crystal.
+
+The localization argument is related to Graf and Schenker~\cite{GS} and its application to the indirect energy by Lewin, Lieb and Seiringer~\cite[Lemma~4.3]{LLS18}. The count reduction uses the transfer argument of Di Marino, Lewin and Nenna~\cite[Theorem~3.9]{DMLN}. Di Marino and Lelotte~\cite{DL} study compact support of fixed-particle optimizers. Rosenzweig~\cite[Theorem~1.1]{R} proves attainment and strict increase of the fixed-particle constants. Theorem~\ref{finite} controls their distance to the supremum and uses neither assertion.
+
+\newpage
+\subsection{Comparison with another rational series}
+Zhang and Yang~\cite[Theorem~1]{ZY} also give a rational series for $\CLO$. Their finite maxima have nonnegative increments along a sequence of nested grid sizes. They exclude close pairs before discretization. Here a row can repeat a cell. We regularize each particle independently and take a quotient of two finite moments. We make no monotonicity assertion for $b_n$.
+
+Their Corollary~4 gives $\CLO-\Lambda_N=O(N^{-2/9})$ from their grid construction. Our $O(N^{-1/3})$ estimate precedes the choice of grid. To distinguish the ingredients, their Proposition~3 already gives a mean-count error $12(2/M)^{1/3}$. One can restrict the states in their mean-count supremum to expanding balls. The two energies and the density integral converge separately. Thus their estimate combined with Section~\ref{count} would also give the exponent $1/3$. Our ball mixture and stopping estimate give the explicit coefficient $5$ in \eqref{rate}. The rates in particle number alone do not compare the work of evaluating the two formulas.
+
+\section{The finite expression}\label{formula}
+Here are all the ingredients for $b_n$. The powers are chosen for simple error estimates. In this section $p$ denotes a moment exponent. Set $t=2^n$ and
+\begin{equation}\label{parameters}
+ \begin{gathered}
+ M=t^3,\qquad K=3M,\qquad L=t^7,\qquad s=t^{-2},\qquad h=(32t^{11})^{-1},\\
+ \ell=L/h,\qquad d=\ell^3,\qquad Q=K(d+1)t^6,\qquad
+ p=16tKQ\lceil\log_2(d+1)\rceil .
+ \end{gathered}
+\end{equation}
+The alphabet is $\{\star\}\cup\mathcal G$, with $\mathcal G=\{0,\ldots,\ell-1\}^3$. Use all $Q$-by-$K$ arrays $w$ over this alphabet. A row represents one configuration, and $\star$ is an empty slot. The same letter may occur more than once.
+
+For $i,j\in\mathcal G$ use the Euclidean norm and put
+\begin{equation}\label{kernels}
+ r_{ij}=h\lfloor |i-j|\rfloor,\qquad
+ A_{ij}=\frac{1}{r_{ij}+3h+2s},\qquad
+ B_{ij}=\frac{1}{\max\{s/2,r_{ij}-2h\}}.
+\end{equation}
+Let $c_i$ count the occurrences of $i$ in the entire array and set $\mu_i=c_i/Q$. Define
+\begin{align}
+ G(w)&=\frac12\sum_{i,j}\mu_i\mu_j A_{ij}
+ -\frac1Q\sum_{a=1}^Q\ \sum_{\substack{1\le u<v\le K\\w_{au}\ne\star,\ w_{av}\ne\star}}
+ B_{w_{au},w_{av}},\label{score}\\
+ H(w)&=\frac1h\sum_i\mu_i^{4/3},\qquad
+ \widehat H(w)=\frac1{hQ^2}\sum_i c_i\left\lceil (Q^2c_i)^{1/3}\right\rceil .\label{density}
+\end{align}
+The first sum in \eqref{score} includes $i=j$. The second counts unordered pairs of occupied slots within a row, including repeated letters. Set $S(w)=\max\{G(w),0\}/\widehat H(w)$, with score zero for the empty array. The expression in Theorem~\ref{main} is
+\begin{equation}\label{moment}
+ \boxed{\displaystyle b_n=\frac{\sum_w S(w)^{p+1}}{\sum_w S(w)^p}.}
+\end{equation}
+One occupied slot per row at a common site gives positive score, so the denominator is nonzero. Integer square and cube roots with directed rounding suffice in \eqref{kernels} and \eqref{density}. Thus \eqref{moment} involves only finite arithmetic with explicitly bounded indices. $H$ is used in the proof and need not be evaluated.
+
+\subsection{Why moments?}
+Write $S_{\max}$ for the largest score. Weighting by $S^p$ makes the expression an average close to the largest score. In fact, if $\mathcal N=(d+1)^{KQ}$, the power-mean inequality gives
+\begin{equation}\label{power}
+ S_{\max}\ge b_n\ge
+ \left(\mathcal N^{-1}\sum_w S(w)^p\right)^{1/p}
+ \ge S_{\max}\mathcal N^{-1/p}.
+\end{equation}
+For the middle inequality, apply Jensen's inequality to $z\mapsto z^{1+1/p}$ with $z=S^p$ under the uniform distribution on arrays, then divide by the positive mean of $S^p$. Since $\log\mathcal N\le p/(16t)$ and $1-e^{-x}\le x$ for $x\ge0$, the loss is at most $S_{\max}/(16t)$. Using the maximum instead gives an interval with a weakly larger lower endpoint. Formula~\eqref{moment} is convenient because it gives a series with no extremum or continuous parameter in its terms.
+
+\section{Localization with a mass cutoff}\label{local}
+
+Allow a random finite configuration with a bounded number of points, possibly zero. Its density is still the expected counting measure, and $m=\int\rho$ is the mean count. Restriction to a Borel set $A$ means retaining precisely the points in $A$. Write $P_A$ for this law. Its density is $\rho\one_A$. In this section it suffices to take configurations supported in a bounded ball. The cap on the number of points can be arbitrarily large.
+
+\subsection{One step}
+Write $\vol=4\pi/3$, and let $\sigma_a$ be uniform probability on the ball of radius $a$ centered at the origin. For $r>0$ define
+\[
+ w(u)=12u^3(1-u^2),\quad 0<u<1,\qquad
+ d\nu_r(u,z)=w(u)\dd u\,\frac{\dd z}{|B(0,ru/2)|}.
+\]
+Here the mixing density $w$ integrates to one. The measure $\nu_r$ has infinite total mass, but a fixed point belongs to $B(z,ru/2)$ with integrated weight one.
+
+\begin{lemma}[Ball localization]\label{ball}
+For $P$ as above,
+\begin{equation}\label{onestep}
+ F(P)\le \int F(P_{B(z,ru/2)})\dd\nu_r(u,z)+\frac{6m}{5r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For points at distance $v$ the fraction of one ball of radius $a/2$ covered by the other is
+\[
+ H_a(v)=
+ \begin{cases}
+ 1-3v/(2a)+v^3/(2a^3), & 0\le v\le a,\\
+ 0,&v>a.
+ \end{cases}
+\]
+This follows by integrating two spherical caps of height $(a-v)/2$. With $k(x)=|x|^{-1}$, Newton's shell formula gives
+\[
+ \frac{1-H_a(|x|)}{|x|}=(k*\sigma_a)(x)\qquad (x\ne 0).
+\]
+Indeed inside the ball the right side is $3/(2a)-|x|^2/(2a^3)$ and outside it is $1/|x|$. The density of $\sigma_{r/2}*\sigma_{r/2}$ at $|x|=v\le r$ is $6H_r(v)/(\pi r^3)$. This is also
+\[
+ \int_{v/r}^1 \frac{12u^3(1-u^2)}{\vol(ru)^3}\dd u.
+\]
+Consequently the kernel omitted by the averaged restrictions is
+\begin{equation}\label{residual}
+ U_r(x)=k(x)\Big(1-\int_0^1 H_{ru}(|x|)w(u)\dd u\Big)
+       =(k*\sigma_{r/2}*\sigma_{r/2})(x).
+\end{equation}
+Its continuous value at zero is $\int_0^1 3w(u)/(2ru)\dd u=12/(5r)$.
+
+To check positivity we use the ball decomposition of Fefferman and de la Llave~\cite{FdL}, written in terms of the reciprocal diameter $\tau$. For $v>0$,
+\[
+ \int_0^\infty H_{1/\tau}(v)\dd\tau
+   =\frac1v\int_0^1(1-3q/2+q^3/2)\dd q=\frac{3}{8v}.
+\]
+For fixed $a$ the kernel $H_a(|x-y|)$ is positive definite. It is the integral over centers of the product of the two ball indicators, divided by the ball volume. Its quadratic form is therefore an integral of squares. The displayed identity expresses the Coulomb kernel as a positive mixture of these kernels. For a finite signed measure $\lambda$, the quadratic form of $U_r$ on $\lambda$ equals the Coulomb form on $\lambda*\sigma_{r/2}$. The latter has bounded integrable density. Its absolute energy is finite by splitting at distance one, so Fubini is legitimate even for signed measures. This proves positivity of $U_r$.
+
+Let $\eta=\sum_i\delta_{X_i}$ be the random counting measure. In measure integrals we identify $\rho$ with $\rho(x)\dd x$. For any bounded kernel $U$ let $F_U$ denote the same energy difference as $F$ with $U$ in place of $k$. Expanding the square gives
+\[
+ 0\le \frac12\E\iint U_r(x-y)\dd(\eta-\rho)(x)\dd(\eta-\rho)(y)
+     =\frac{m}{2}U_r(0)-F_{U_r}(P).
+\]
+Averaging restrictions multiplies both pair kernels by the overlap factor in \eqref{residual}. Tonelli applies separately to each nonnegative energy. Their omitted difference is precisely $F_{U_r}(P)$, which proves \eqref{onestep}.
+\end{proof}
+
+\subsection{The cost of every split}
+Let $C_M^{\rm av}$ be the supremum of $F(P)/I(\rho)$ for laws of bounded count, supported in a bounded ball, with $0<m\le M$. The bounds on the count and on the ball may depend on the law. This supremum is finite. In fact, for $a>0$, Young's convolution inequality with exponents $4/3,2,4$ gives
+\begin{equation}\label{young}
+ D(\rho)\le \sqrt{\pi a}\,I(\rho)^{3/2}+\frac{m^2}{2a}.
+\end{equation}
+Split the kernel at distance $a$ and use $\|\one_{|x|<a}/|x|\|_2=\sqrt{4\pi a}$. Taking $a=m^{4/3}/I(\rho)$ gives $D(\rho)\le 3m^{2/3}I(\rho)$.
+
+\begin{proposition}[Adaptive stopping]\label{stop}
+Every bounded-count law supported in a bounded ball satisfies
+\begin{equation}\label{adaptive}
+ F(P)\le\left(C_M^{\rm av}+5M^{-1/3}\right)I(\rho).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix the original density $\rho$. For a piece $A$ lying in a ball of radius $r$ define
+\begin{equation}\label{potential}
+ \mathcal E(A,r)=\frac53\int_A \rho(x)
+ \left[3\left(\frac{\rho(x)}{M}\right)^{1/3}-\frac1r\right]_+\dd x,
+ \qquad [q]_+=\max\{q,0\}.
+\end{equation}
+Any enclosing radius can be used. The budget in \eqref{potential} is at most $5M^{-1/3}\int_A\rho^{4/3}$. Its purpose is to pay for \eqref{onestep} whenever the mass $m_A=\int_A\rho$ exceeds $M$.
+
+Indeed, put $A'=A\cap B(z,ru/2)$ and use the common enclosing radius $r'=r/2$ for every child. Because $1/r'=2/r$ and the integrated weight of each point is one,
+\begin{equation}\label{drop}
+ \mathcal E(A,r)-\int\mathcal E(A',r')\dd\nu_r
+ \ =\ \frac{5}{3r}\int_A \rho(x) f\left(3r(\rho(x)/M)^{1/3}\right)\dd x ,
+\end{equation}
+where $f(y)=[y-1]_+-[y-2]_+$. The function $f$ equals one when $y\ge2$. Only the low-density part can reduce the payment, and its total contribution can be controlled by the volume of the parent ball. The key scalar inequality is
+\[
+ y^3(1-f(y))\le 27/16\qquad(y\ge0).
+\]
+On $[0,1]$ the left side is $y^3$, on $[1,2]$ it is $y^3(2-y)$ with maximum at $3/2$, and beyond $2$ it vanishes. Thus, for the argument $y$ in \eqref{drop},
+\[
+ \rho(x)(1-f(y))\le \frac{M}{16r^3}.
+\]
+As $|A|\le\vol r^3$, the right side of \eqref{drop} is at least
+\[
+ \frac5{3r}(m_A-\pi M/12)\ge\frac{6m_A}{5r}\quad\text{if }m_A>M .
+\]
+Here $\frac53(1-\pi/12)>6/5$. This covers the entire error from Lemma~\ref{ball}.
+
+Write $I_A=\int_A\rho^{4/3}$. We claim
+\begin{equation}\label{induction}
+ F(P_A)\le C_M^{\rm av}I_A+\mathcal E(A,r).
+\end{equation}
+For $m_A\le M$ this follows directly from the definition, including the empty case. Otherwise apply Lemma~\ref{ball} to $P_A$. If \eqref{induction} holds for its children, use $\int I_{A'}\dd\nu_r=I_A$ and the budget drop to obtain it for $A$. This is a finite induction. After $j$ splits the radius is at most $2^{-j}r$, and H\"older gives
+\[
+ m_{A_j}\le I(\rho)^{3/4}\big(\vol\,2^{-3j}r^3\big)^{1/4}.
+\]
+All branches therefore stop by a common finite depth for this input. The integrals in the induction are legitimate since the nonnegative direct and pair energies each average to at most their parent value. Taking $A$ to contain the support proves \eqref{adaptive}.
+\end{proof}
+
+For an arbitrary fixed-$N$ law, first restrict to an expanding ball. The resulting laws have bounded count, and $D,W,I$ converge separately by monotone convergence. Thus
+\begin{equation}\label{massreduction}
+ \CLO\le C_M^{\rm av}+5M^{-1/3}.
+\end{equation}
+In particular \eqref{young} with $M=1$ gives the crude bound $\CLO\le8$ that will suffice for rounding.
+
+\section{From an average count to an exact count}\label{count}
+
+\begin{lemma}[Support reduction]\label{cap}
+For integer $M\ge1$, every law in the definition of $C_M^{\rm av}$ can be replaced at the same density by a law with at most $3M$ points and no larger $W$.
+\end{lemma}
+\begin{proof}
+We use the point-transfer inequality of Di Marino, Lewin and Nenna~\cite[Theorem~3.9]{DMLN}. Here we can lower the count cap directly, without taking a minimizer.
+
+\smallskip\noindent\emph{Pairing the high and low counts.}
+Write $J$ for the random count and suppose $J\le a$ almost surely, where $a>3M$. Let $H=\{J=a\}$ and $L_0=\{J<M\}$. The pointwise bound
+\[
+ J\ge M(\one_H+\one_{L_0^c})
+ \quad\text{implies}\quad \Pr(H)\le\Pr(L_0).
+\]
+If $\Pr(H)=0$ we can decrease the cap immediately. Otherwise take the product of the two conditional laws on $H$ and $L_0$, with total weight $\Pr(H)$. Its first marginal exhausts the high-count part, and its second uses at most the available low-count part. Both intensities are absolutely continuous, so independent draws have no cross collisions almost surely. Internal collisions are excluded by finite pair cost.
+
+\smallskip\noindent\emph{Finding a particle to move.}
+Write the configurations as $x_1,\ldots,x_a$ and $y_1,\ldots,y_b$ with $b<M$. Moving $x_i$ to the second configuration removes its interactions in the first and adds its interactions in the second. If $b=0$ any move improves the cost. Otherwise, if no move improves it, for every $i$ we have
+\begin{equation}\label{transfer}
+ \sum_{j\ne i}|x_i-x_j|^{-1}\le V_i:=\sum_{k=1}^b|x_i-y_k|^{-1}.
+\end{equation}
+Put $p_{ik}=1/(V_i|x_i-y_k|)$, so $\sum_k p_{ik}=1$. By the triangle inequality,
+\[
+ \sum_k p_{ik}p_{jk}
+ \le \frac1{|x_i-x_j|V_iV_j}
+       \sum_k\left(\frac1{|x_i-y_k|}+\frac1{|x_j-y_k|}\right)
+ =\frac{V_i+V_j}{|x_i-x_j|V_iV_j}.
+\]
+Divide \eqref{transfer} by $V_i$ and sum over $i$. Grouping unordered pairs gives
+\[
+ a\ge\sum_{i<j}\frac{V_i+V_j}{|x_i-x_j|V_iV_j}
+ \ge\frac12\left(\sum_k\Big(\sum_i p_{ik}\Big)^2-\sum_{i,k}p_{ik}^2\right)
+ \ge\frac12\left(\frac{a^2}{b}-a\right).
+\]
+The last bound uses Cauchy--Schwarz on the column sums and $\sum_k p_{ik}^2\le1$. Thus $a\le3b$, which is impossible.
+
+\smallskip\noindent\emph{Updating the law.}
+Choose the least improving index in any fixed measurable labeling. This choice is measurable since only finitely many costs are compared. Replace the two matched submeasures by the marginals of the moved pair, keeping the unmatched law. Their combined counting measure is unchanged for every pair. Both new counts, $a-1$ and $b+1$, are at most $a-1$. The support remains in the same ball. A finite induction reduces the cap to $3M$.
+\end{proof}
+
+\begin{lemma}[Padding]\label{pad}
+A law supported in a bounded ball with at most $K$ particles has $F(P)\le\Lambda_K I(\rho)$. More precisely, for $T>0$ there is a law $P'$ on exactly $K$ particles with
+\begin{equation}\label{padloss}
+ F(P')\ge F(P)-2K^2/T,\qquad I(\rho_{P'})\le I(\rho)+K^2/T.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given the configuration, place the missing particles independently and uniformly in an auxiliary ball of radius $T$ at distance at least $T$ from the original support. Permute all labels uniformly. The density added is $(K-m)$ times the uniform probability density on the ball. Its contribution to $I$ is $(K-m)^{4/3}/(\vol^{1/3}T)$. The direct energy only increases. Each pair involving a new particle costs at most $3/(2T)$ in conditional expectation by the potential of a uniform ball and separation of the supports. This proves \eqref{padloss}. Apply the defining bound for $\Lambda_K$ and let $T\to\infty$. Here $\Lambda_K$ is finite by \eqref{young}, and nonnegative by testing independent points with a common bounded density of bounded support. The argument also yields $\Lambda_j\le\Lambda_K$ for $1\le j\le K$, by first restricting any $j$-particle law to expanding balls and then using monotone convergence on the three separate terms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Lemmas~\ref{cap} and~\ref{pad} give $C_M^{\rm av}\le\Lambda_{3M}$. Now use \eqref{massreduction}.
+\end{proof}
+
+\section{Realizing arrays as Coulomb systems}\label{recover}
+
+Identify $\mathcal G$ with the cells of side $h$ in a cube of side $L$. If $x,y$ belong to cells $i,j$, respectively, the distance between their cell centers is $h|i-j|$, so
+\begin{equation}\label{dist}
+ r_{ij}-2h\le |x-y|\le r_{ij}+3h .
+\end{equation}
+The spare $h$ on the right pays for the floor in \eqref{kernels}.
+
+\begin{lemma}[Realization]\label{real}
+Each array $w$ specifies a law of at most $K$ particles satisfying
+\[
+ F(P)\ge G(w),\qquad I(\rho)\le H(w)\le\widehat H(w).
+\]
+In particular $S(w)\le\CLO\le8$.
+\end{lemma}
+\begin{proof}
+Choose a row uniformly. For each occupied slot draw a point uniformly from its cell and then add an independent displacement of law $\sigma_s$. Make all draws independent conditional on the row. Before displacement the density equals $\mu_i/h^3$ on cell $i$, so its $I$ is $H(w)$. Convolution by a probability cannot increase this integral, by Jensen. The ceiling in \eqref{density} gives the last inequality.
+
+Distances after displacement are at most $r_{ij}+3h+2s$ for the indicated cells. This gives the lower bound $A_{ij}$ for the kernel in the direct term, also for two independent draws from one cell. For the pair term, condition on the points before displacement. The difference of their displacements has radial law $\sigma_s*\sigma_s$. Its potential at separation $v$ is at most $1/v$ by Newton's formula and at most $3/(2s)$ by the uniform-ball bound applied to one displacement. By \eqref{dist} the conditional pair cost is at most $B_{ij}$. This proves the energy estimate. For positive scores $G(w)\le F(P)\le\Lambda_K I(\rho)\le\CLO\widehat H(w)$ by Lemma~\ref{pad}. For zero scores the assertion follows from $\CLO\ge0$.
+\end{proof}
+
+\begin{proposition}[Fixed-particle witnesses]\label{witness}
+There is an explicit symmetric $K$-particle law with $F(P)> b_n I(\rho)$.
+\end{proposition}
+\begin{proof}
+The positive scores are not all equal. Occupy the first slot at the same site in each of the $Q$ rows, or in the first row alone. The first score is $hA_{ii}/2$ and the second is positive and at most $Q^{-2/3}$ times the first. Hence $b_n<S_{\max}$. Take the first array in lexicographic order with $S(w)>b_n$, ordering $\star$ first and triples lexicographically. Use Lemma~\ref{real} followed by Lemma~\ref{pad} with
+\[
+ T=1+\left\lceil\frac{(2+b_n)K^2}{(S(w)-b_n)\widehat H(w)}\right\rceil .
+\]
+The padded law has $F(P')-b_n I(\rho_{P'})\ge (S(w)-b_n)\widehat H(w)-(2+b_n)K^2/T>0$. For definiteness put the original cube at $[0,L)^3$ and the auxiliary center at $(L+s+2T,0,0)$.
+\end{proof}
+
+\section{Encoding arbitrary laws}\label{upper}
+
+We now prove $C_M^{\rm av}\le b_n+7/t$ for the parameters of \eqref{parameters}. Start with any law defining that supremum. By Lemma~\ref{cap} assume the count $N$ is at most $K$, with $\E N=m\le M$. Dilating all positions by a factor $a$ divides $D,W,I$ by $a$. Choose $a$ so that the rescaled density satisfies
+\begin{equation}\label{normalize}
+ I(\rho)=1 .
+\end{equation}
+
+\subsection{Separating distant particles}
+Partition space into half-open cubes of side $L$ with the same scalar shift uniform in $[0,L)$ in each coordinate. The union bound needs only the three marginal shift laws. The probability that $x,y$ lie in different cubes is bounded by
+\[
+ \sum_{\alpha=1}^3 |x_\alpha-y_\alpha|/L\le \sqrt3 |x-y|/L .
+\]
+Consequently the expected direct energy between different cubes is at most $\sqrt3 m^2/(2L)\le 1/t$. Fix a shift with loss at most $1/t$. Dropping inter-cube terms in $W$ only increases $F$. Writing $P_C$ for restriction to a cube $C$, we have
+\begin{equation}\label{cube}
+ F(P)\le\sum_C F(P_C)+1/t.
+\end{equation}
+Only finitely many cubes meet the support, but we require errors independent of their number.
+
+\subsection{Snapping positions to letters}
+In each cube replace the configuration by its list of cell labels, retaining multiplicities, and append empty slots to length $K$. Use the resulting probability law $\pi_C$ of one row. For any row law $\pi$ define $G(\pi)$ and $H(\pi)$ by the same formulas as \eqref{score}--\eqref{density}, taking $\mu_i$ to be the expected count in cell $i$ and averaging the pair sum with respect to $\pi$. Thus a uniform draw from the rows of $w$ recovers $G(w),H(w)$. Cell averaging and Jensen give
+\begin{equation}\label{discreteI}
+ \sum_C H(\pi_C)\le I(\rho)=1.
+\end{equation}
+
+\begin{lemma}[Energy loss]\label{loss}
+For the fixed shift,
+\begin{equation}\label{snap}
+ \sum_C F(P_C)\le\sum_C G(\pi_C)+4/t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a pair at distance $v>0$ in the same cube, \eqref{dist} implies $A_{ij}\ge1/(v+5h+2s)$. Put $a=5h+2s$. The sum of the direct-energy losses is at most
+\[
+ \frac12\iint\rho(x)\rho(y)
+ \left(\frac1{|x-y|}-\frac1{|x-y|+a}\right)\dd x\dd y
+ \le \sqrt{\pi a}\, I(\rho)^{3/2}<3/t .
+\]
+Indeed the squared $L^2(\R^3)$ norm of the difference kernel equals $4\pi a^2\int_0^\infty(v+a)^{-2}\dd v=4\pi a$. Apply Young as in \eqref{young}, and use $a=(2+5/(32t^9))t^{-2}$.
+
+For the pair energy the function $v\mapsto1/\max\{s/2,v\}$ is $4/s^2$-Lipschitz on the whole line. Since $r_{ij}-2h\ge v-5h$,
+\[
+ B_{ij}\le \frac{1}{v}+\frac{20h}{s^2}.
+\]
+This holds even for repeated letters. The sum of the expected numbers of within-cube pairs is at most $\E[N(N-1)]/2\le Km/2$. Their total excess is at most $10hKM/s^2=30/(32t)<1/t$. Combining the two estimates gives \eqref{snap}.
+\end{proof}
+
+\subsection{Equal weights with an error proportional to mass}
+We next replace the row law in each cube by an array of exactly $Q$ equally likely rows. A uniform additive error per cube would be inadequate because there is no bound on the diameter of the original support.
+
+Fix $C$ and keep its vector of expected counts $\mu$ fixed. Among the finitely many row types choose a probability distribution minimizing the expected $B$-pair sum subject to this constraint. There is an optimum supported on at most $d+1$ rows. Indeed the constraint columns consist of a $1$ followed by the $d$ cell counts. If the columns of the positive weights are dependent, perturb in both directions along a dependence. At a minimum the objective is constant along it, so a positive weight can be eliminated. The new distribution has $G$ at least $G(\pi_C)$.
+
+Round each of its weights down to a multiple of $1/Q$ and put the missing weight on the empty row. The result is an array $w_C$. If $\mu'$ is its mean vector and $m_C=\sum_i\mu_i$, then
+\[
+ 0\le\mu'_i\le\mu_i,\qquad
+ \sum_i(\mu_i-\mu'_i)\le K(d+1)/Q.
+\]
+The expected pair sum cannot increase. Since $A_{ij}\le1/(2s)$, the loss of the quadratic direct term is at most
+\[
+ \tfrac12(\mu-\mu')^{\mathsf T} A(\mu+\mu')
+ \le \frac{m_C K(d+1)}{2sQ}.
+\]
+Summing, using $\sum_C m_C=m\le M$ and $K=3M$, gives
+\begin{equation}\label{rou}
+ \sum_C G(\pi_C)\le \sum_C G(w_C)+\frac{MK(d+1)}{2sQ}.
+\end{equation}
+With $Q=K(d+1)t^6$ this costs at most $1/(2t)$. The decisive fact is that rounding the direct term costs a multiple of $m_C$. A bound independent of $m_C$ would leave a factor equal to the number of occupied cubes. We also have $\sum_C H(w_C)\le 1$ by \eqref{discreteI} and coordinatewise decrease.
+
+\subsection{Completing the upper bound}
+For each nonempty array,
+\[
+ H(w)\le\widehat H(w)\le(1+Q^{-2/3})H(w).
+\]
+Indeed $Q^2c_i\ge Q^2$ for each nonzero summand before taking the cube root. Therefore
+\[
+ \sum_C G(w_C)\le S_{\max}\sum_C\widehat H(w_C)
+ \le S_{\max}(1+Q^{-2/3})\le b_n+1/t.
+\]
+For the last inequality use \eqref{power}, $S_{\max}\le8$, and $Q\ge t^9$. Indeed $8/(16t)+8/t^6\le 1/t$ for $t\ge2$. Combining \eqref{cube}, \eqref{snap}, and \eqref{rou} proves
+\[
+ F(P)\le b_n+\frac{1+4+1/2+1}{t}\le b_n+7/t
+ \qquad\text{when } I(\rho)=1.
+\]
+Undoing the dilation gives the desired bound for $C_M^{\rm av}$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Equation~\eqref{massreduction} now gives $\CLO\le b_n+12/t$. Proposition~\ref{witness} gives the other side of \eqref{sand}. Both $b_n$ and $b_{n+1}$ belong to $[\CLO-12\cdot 2^{-n},\CLO]$, so their successive differences are absolutely summable. Their telescoping series gives \eqref{series}. The laws in Proposition~\ref{witness} exclude every smaller constant by taking $n$ sufficiently large.
+\end{proof}
+
+\section{Uniformity and size of the formula}\label{uniformsec}
+
+For finite-cell approximation in the two-particle problem see Yueer Yang~\cite{YY}. Here the same arrays approximate the entire sequence of fixed-particle constants. A single error bound applies even if the requested particle number exceeds the maximum row length.
+
+\begin{corollary}\label{uniform}
+For integers $n,N\ge1$, set $t=2^n$. Define $b_{n,N}$ by the following rule.
+\begin{enumerate}
+\item If $N\ge 3t^3$, use $b_n$.
+\item If $N<3t^3$, use the formula for $b_{n+1}$, summing only over arrays in which every row has at most $N$ occupied slots. Leave all other parameters unchanged.
+\end{enumerate}
+Then $0\le\Lambda_N-b_{n,N}\le12/t$ for every $N$.
+\end{corollary}
+
+\begin{proof}
+In the first case the witness of Proposition~\ref{witness} has bounded support. Lemma~\ref{pad} with target count $N$ gives $b_n\le\Lambda_N$, and Theorem~\ref{main} gives the upper bound. In the second case Lemma~\ref{real} produces laws with at most $N$ points. Padding to $N$ thus bounds every retained score by $\Lambda_N$. The power-mean estimate only improves when there are fewer arrays.
+
+For the reverse bound, restrict an arbitrary $N$-particle law to a large ball. Its count is at most $N$, and its mean count is at most $N<(2t)^3$. Apply Section~\ref{upper} at level $n+1$ directly, omitting Lemma~\ref{cap}. When minimizing the pair sum in each cube use only row types with at most $N$ occupied slots. The starting row law is feasible, the support bound $d+1$ is unchanged, and rounding only adds empty rows. Thus the error is at most $7/(2t)$ times $I$ for the restricted law. Let the radius tend to infinity.
+\end{proof}
+
+\subsection{Error accounting}
+The parameter sizes reflect three different approximations. The first is independent of any grid. The second replaces arbitrary laws by arrays. The third removes the finite maximum from the expression.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source of error & Bound in units of $1/t$\\
+\midrule
+Localization to mean count at most $t^3$ & $5$\\
+Discarding direct terms across cubes & $1$\\
+Direct kernel within cubes & $3$\\
+Pair kernel within cubes & $1$\\
+Rounding row probabilities & $1/2$\\
+Rounding cube roots and using moments & $1$\\
+\midrule
+Total & $11.5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Given any candidate constant $c<\CLO$, some $b_n$ exceeds $c$. Section~\ref{recover} then specifies a law violating the inequality with constant $c$. Conversely, $F(P)\le(b_n+12/t)I(\rho)$ holds simultaneously for every admissible law at each level. These are the two directions needed for sharpness. As for the size of the calculation, $d=32^3t^{54}$, $Q=3t^9(d+1)$ and each array has $KQ$ slots. Already at $n=1$ there are $2^{69}$ grid cells before one forms any array. The result gives a modulus of approximation to the exact constant. It does not test the predicted crystal value at useful precision.
+
+
+\subsection{An enumeration bound} One can compute the endpoints of a certified interval without summing the moments. Enumerate the arrays and retain the largest rational score. By the proof, $[S_{\max},S_{\max}+12/t]$ is also valid. In this implementation, for $p_0$ bits take $n=p_0+4$. A single array and all its pair and density sums use polynomial space in $t$. Indeed the score uses polynomially many rational summands of polynomial bit size, so even the product of their denominators has polynomial bit size. There are $(d+1)^{KQ}=\exp(O(t^{66}\log t))$ arrays. This elementary estimate is only an upper bound on the work of this prescription.
+
+\subsection{A check on the array normalization}
+Let every row have one occupied slot at the same letter $i$. Then $c_i=Q$, $G=A_{ii}/2$ and $\widehat H=1/h$. Thus $S=h/(2(3h+2s))$ regardless of $Q$. If there is just one occupied slot in the entire array, $G=A_{ii}/(2Q^2)$ and $\widehat H=\lceil Q^{2/3}\rceil/(hQ^2)$. These cases test the two different powers of $Q$ in the direct and density terms. For a row containing two identical letters the second term of \eqref{score} charges $2/(sQ)$ for that pair. Ignoring it would invalidate the realization argument.
+
+\newpage
+\section{Formalization and reproducibility}\label{sec:lean}
+
+The \href{\reg}{Palomar record (version 1)} links the six results below to the
+\href{\src/Solution.lean}{Lean 4 solution} at commit
+\href{\src/Solution.lean}{\texttt{d2512c4}}. In the following table, the names
+belong to the namespace \texttt{LiebOxfordConstant}. Every name links to its
+declaration at that revision.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical statement & Lean declaration\\
+\midrule
+Least constant and absolute convergence & \sol{22}{sharp\_constant}\\
+Strict lower and universal upper bounds & \sol{30}{two\_sided\_bound}\\
+Law violating the bound at $b_n$ & \sol{37}{symmetric\_witness}\\
+Error below $2^{-p}$ at level $p+4$ & \sol{44}{truncation\_error}\\
+Reduction to $3M$ particles & \sol{50}{particle\_reduction}\\
+Approximation for arbitrary fixed $N$ & \sol{57}{fixed\_particle\_number}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Conventions.}
+The \lean{Sharp}{21}{sharp\_lieb\_oxford} statement expands the problem in measures on $(\R^3)^N$. The one-body measure is a sum of coordinate pushforwards. Its Radon--Nikodym derivative therefore has integral $N$. The diagonal value of the Coulomb kernel is infinite. The \href{\src/ProofAtlas/LiebOxford/Statement.lean\#L53}{admissibility hypotheses} ensure that the three terms used in the comparison are finite before conversion to real numbers.
+
+\paragraph{Proof guide.}
+In the proof library the namespace is \texttt{ProofAtlas.LiebOxford}, with subnamespaces for grids, restrictions and particle transfers. The following links locate the steps where the constants or the direction of an inequality matter.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Selected library declarations\\
+\midrule
+Grid, rational quotient & \lean{Formula}{55}{level}, \lean{Formula}{157}{b}, \lean{Witness}{173}{b\_lower}\\
+Ball mixture and remainder & \lean{Mixture}{77}{mixture\_density}, \lean{Convolution}{144}{split\_coulomb}\\
+Positivity and localization & \lean{Layer}{100}{coulomb\_factor}, \lean{BallStep}{46}{ball\_localization}\\
+Accumulated error & \lean{Adaptive}{67}{averaged\_budget\_drop}, \lean{Stopping}{142}{local\_to\_global}\\
+Moving a particle & \lean{Transfer}{58}{exists\_improving\_move}, \lean{Transfer}{458}{support\_reduction}\\
+Completion and particle bound & \lean{FillLaw}{103}{exists\_padding}, \lean{ParticleReduction}{17}{theorem\_1\_2}\\
+Choice of witness & \lean{Prescription}{50}{firstWord}, \lean{Prescription}{67}{witnessLaw\_strict}\\
+Realization and optimality & \lean{Realization}{115}{realize\_bounds}, \lean{Truncation}{28}{prescribed\_violation}\\
+Compression and rounding & \lean{Compression}{101}{compress\_rows}, \lean{Rounding}{233}{round\_level\_family}\\
+Encoding and uniformity & \lean{Partition}{229}{encode\_bounded\_piece}, \lean{FixedUniform}{161}{uniform\_fixed}\\
+Enumeration & \lean{Enumerate}{158}{enumerate\_error}, \lean{Register}{11}{running\_size}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification.}
+The \href{\src/Challenge.lean}{statement file} imports only Mathlib. It contains the comparison targets without proofs. The solution imports the proved library through a \href{\src/ProofAtlas/LiebOxford/Bridge.lean}{bridge} that matches the definitions. The \href{\src/docs/verification.md}{verification guide} uses Lean 4.35.0 and a pinned Mathlib. On Linux with bubblewrap enabled, run \texttt{lake exe cache get} followed by \texttt{./verification/verify.sh} in the source tree. The script checks examples and intermediate statements, audits axiom dependencies, compares the six declarations and replays the solution from a fresh kernel.
+
+The library verifies the enumeration interval and bounds on the mathematical scan state. The implementation discussion in Section~\ref{uniformsec}, the comparison with other papers and the deduction for general $N$ following Theorem~\ref{finite} are written arguments. The separate \href{\src/check.py}{rational checks} enumerate all $6{,}561$ arrays of a small test grid. No full level of \eqref{moment} was evaluated.
+
+\newpage
+\paragraph{Provenance.}
+The \href{\oldpaper}{original manuscript}, posted on GitHub on December~12, 2026, credits Wentao Li and ChatGPT (OpenAI). ChatGPT developed the mathematical argument and drafted the manuscript. The Lean development used OpenAI Codex. Claude Code was used for the comparison statements and their connection to the proof library. AI assistance was also used to revise the exposition and check the references. This version retains the original formula, parameters and error estimates.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+\bibitem{DL} S. Di Marino and R. Lelotte.
+Absence of non-compactly supported minimisers for the Lieb--Oxford bound.
+Preprint, 2026. \arx{2607.11440v1}.
+\bibitem{DMLN} S. Di Marino, M. Lewin and L. Nenna.
+Grand-canonical optimal transport.
+\emph{Arch. Ration. Mech. Anal.} \textbf{249} (2025), article 12.
+\doi{10.1007/s00205-024-02080-x}. See also \arx{2201.06859v4}, Theorems 3.9 and 3.15.
+\bibitem{FdL} C. Fefferman and R. de la Llave.
+Relativistic stability of matter~I.
+\emph{Rev. Mat. Iberoam.} \textbf{2} (1986), 119--213.
+\doi{10.4171/RMI/30}.
+\bibitem{GS} G. M. Graf and D. Schenker.
+On the molecular limit of Coulomb gases.
+\emph{Commun. Math. Phys.} \textbf{174} (1995), 215--227.
+\doi{10.1007/BF02099471}.
+\bibitem{Kolli} M. Kolli.
+A Lean proof of Yong Li's Lieb--Oxford bound and a numerical refinement.
+\hexpaper{2612.05146v1}, 2026.
+\bibitem{LLS18} M. Lewin, E. H. Lieb and R. Seiringer.
+Statistical mechanics of the uniform electron gas.
+\emph{J. \'Ec. polytech. Math.} \textbf{5} (2018), 79--116.
+\doi{10.5802/jep.64}.
+\bibitem{LLS22} M. Lewin, E. H. Lieb and R. Seiringer.
+Improved Lieb--Oxford bound on the indirect and exchange energies.
+\emph{Lett. Math. Phys.} \textbf{112} (2022), article 92.
+\doi{10.1007/s11005-022-01584-5}.
+\bibitem{Li} Y. Li.
+A quantitative improvement of the ion-sphere gap in the three-dimensional Lieb--Oxford inequality.
+\hexpaper{2612.02335v1}, 2026.
+\bibitem{LO} E. H. Lieb and S. Oxford.
+Improved lower bound on the indirect Coulomb energy.
+\emph{Int. J. Quantum Chem.} \textbf{19} (1981), 427--439.
+\doi{10.1002/qua.560190306}.
+\bibitem{P} G. K. P\'alsson.
+The Lieb--Oxford constant lies below the ion-sphere value.
+Preprint, December 2026. \arx{2612.12980v1}.
+\bibitem{Patel} R. Patel.
+Capped thinning and weighted lenses for the Lieb--Oxford inequality.
+Zenodo, 2026. \doi{10.5281/zenodo.25140197}.
+\bibitem{Petkov} S. Petkov.
+Local charge fluctuations and a screening bound for the Lieb--Oxford constant.
+\hexpaper{2612.03324v1}, 2026.
+\bibitem{R} M. Rosenzweig.
+Fixed-particle-number optimizers for the Lieb--Oxford inequality.
+Preprint, August 2026. \arx{2608.17155v1}.
+\bibitem{YY} Y. Yang.
+Certified finite-cell approximations for the two-particle Lieb--Oxford problem.
+Zenodo, 2026. \doi{10.5281/zenodo.23990201}.
+\bibitem{ZY} Y. Zhang and Y. Yang.
+A rational series for the sharp Lieb--Oxford constant.\newline
+\hexpaper{2612.02153v1}, 2026. Theorem~1, Proposition~3 and Corollary~4.
+\end{thebibliography}
+\end{document}

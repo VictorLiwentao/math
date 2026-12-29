@@ -1,10 +1,12 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-export SOURCE_DATE_EPOCH=1798156800
-out=$(mktemp -d .build.XXXXXXXX)
+export SOURCE_DATE_EPOCH=1796256000 FORCE_SOURCE_DATE=1 TZ=UTC
+out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-pandoc paper.md -o "$out/paper.pdf" -V geometry:margin=1in -V fontsize=11pt -V colorlinks=true
-cp "$out/paper.pdf" paper.pdf
-pandoc window.md -o "$out/window.pdf" -V geometry:margin=1in -V fontsize=11pt -V colorlinks=true
-cp "$out/window.pdf" window.pdf
+for name in paper window; do
+    for pass in 1 2 3; do
+        pdflatex -halt-on-error -no-shell-escape -interaction=nonstopmode -output-directory="$out" "$name.tex" > "$out/output" || { tail -40 "$out/output"; exit 1; }
+    done
+    cp "$out/$name.pdf" "$name.pdf"
+done

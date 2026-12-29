@@ -1,8 +1,10 @@
-# Inverse thresholds for Witsenhausen’s counterexample
+# Inverse thresholds for Witsenhausen's counterexample
 
-**Wentao Li and ChatGPT (OpenAI)** · December 11, 2026 · Revised December 13, 2026
+Wentao Li · First draft December 11, 2026 · Revised December 25, 2026
 
-[Paper (PDF)](witsenhausen.pdf) · [LaTeX source](witsenhausen.tex) · [Verification notes](verification.md) · [Lean proof](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Original problem](https://doi.org/10.1137/0306011)
+[Paper](witsenhausen.pdf) · [LaTeX](witsenhausen.tex) · [Citation](citation.bib) · [Lean project](https://github.com/VictorLiwentao/witsenhausen-counterexample) · [Research notes](../)
+
+[Previous manuscript and original credits](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf) · [Original BibTeX](original.bib) · [Earlier verification notes](verification.md)
 
 The first controller sees a Gaussian state and pays to move it. The second sees the new state through Gaussian noise and tries to cancel it. How should the first controller balance the cost of moving the state against the benefit of making it easier to infer?
 
@@ -34,8 +36,10 @@ python verify.py
 
 The [checker](checks/check.py) compares moment, posterior and cost calculations, tests a rational integral and illustrates a delayed change in the selected path. The [recorded output](checks/check.txt) was produced with Python 3.12 and mpmath 1.3.0. These checks do not run the global optimization algorithm.
 
+[Section 7](witsenhausen.pdf#page=13) gives the paper-to-Lean correspondence. The paper discusses parallel work by other authors and credits the original investigation.
+
 ## Citation
 
-Wentao Li and ChatGPT (OpenAI), [*Inverse thresholds for Witsenhausen’s counterexample*](witsenhausen.pdf), December 11, 2026, revised December 13, 2026. [BibTeX](citation.bib)
+Wentao Li, [*Inverse thresholds for Witsenhausen’s counterexample*](witsenhausen.pdf), December 11, 2026, revised December 25, 2026. [BibTeX](citation.bib)
 
 [More manuscripts](../../manuscripts.md#expositions-and-research-notes)

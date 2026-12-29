@@ -1,0 +1,296 @@
+\clearpage
+\section{A positive series for the binary deletion channel}\label{sec:del}
+Let $q=1-d$ be the survival probability. Write $C(q)$ for the capacity
+per input bit with uniform messages and vanishing average error, and
+$r(q)=C(q)/q$ for $q>0$. We give an explicit series of nonnegative rational
+Bernstein terms. The channel parameter occurs only in the basis functions.
+The truncation error is bounded by a known multiple of $q$, even near
+total deletion. The same coefficients determine the limiting capacity per
+surviving bit. All logarithms in this section are base two.
+
+Zhang and Yang \cite{ZY} also give an explicit dyadic capacity series
+and a coin procedure for $C(q)$. Their Theorem 11 gives the stronger
+endpoint estimate $C(q)=q r(0)+O(q^2)$. Our focus is on lower sums for
+the \emph{ratio}, with a uniform error after division by $q$, and on
+controlling that ratio between any two survival probabilities.
+
+\subsection{An integer recipe}
+For $1\le k\le n$ set $D=\binom nk$ and $M=4^n$. For each ordered list
+of $M$ binary words $x_i$ of length $n$, allowing repetitions, write $a_{iy}$
+for the number of increasing embeddings of the length-$k$ word $y$ in
+$x_i$ and $t_y=\sum_i a_{iy}$. Compute
+\[
+ Z_{n,k}=2^{-nM}\sum_{(x_1,\ldots,x_M)}
+       \prod_{i,y:a_{iy}>0}\left(\frac{M a_{iy}}{t_y}\right)^{n a_{iy}},
+ \qquad
+ A_{n,k}=\frac{\lfloor\log Z_{n,k}\rfloor}{nMDk}.
+\]
+The floor uses binary lengths and a comparison of integers.
+No optimum, tolerance or smaller coefficient occurs in the recipe.
+The lists are prohibitively large.
+
+For $j\ge1$ put $m_j=4^j$, $e_j=(10j+11)2^{-j}$ and
+$s_j=2\sum_{l\ge j}e_l=(40j+84)2^{-j}$. Define
+\[
+ a_{j,i}=A_{m_j^2,\,m_j\max(1,i)},\qquad
+ b_{j,i}=a_{j,i}-s_j,\qquad 0\le i\le m_j.
+\]
+For an array $b$ of degree $m$, let $E b$ denote its degree elevation to
+$4m$, given by the hypergeometric average
+\[
+ (E b)_i=\sum_{h=0}^m
+ \frac{\binom ih\binom{4m-i}{m-h}}{\binom{4m}{m}}b_h.
+\]
+Impossible indices have zero weight. Set $j_0=22$, $c_{j_0}=b_{j_0}$,
+$c_j=b_j-E b_{j-1}$ for $j>j_0$, and $B_{mi}(q)=\binom mi q^i(1-q)^{m-i}$.
+
+\begin{theorem}\label{th:del}
+Every $c_{j,i}$ is nonnegative. For $0<q\le1$,
+\[
+ \boxed{\displaystyle C(q)=q\sum_{j\ge j_0}\sum_{i=0}^{m_j}
+                   c_{j,i} B_{m_j i}(q).}
+\]
+After level $J$ the omitted capacity is at most $q(s_J+e_J)$.
+The ratio $r$ extends continuously to zero with
+$r(0)=\sum_{j\ge j_0}c_{j,0}$ and tail at most $s_J+e_J$.
+\end{theorem}
+The high starting index buys coefficientwise positivity. The unshifted
+polynomials of $a_j$ approximate $r$ within $e_j$ from $j=1$.
+The proof does not use the uniqueness assertion in the earlier
+\repo{189}{input-process manuscript}.
+
+\subsection{Controlling the ratio near total deletion}
+Let $M_l(q)$ be the maximum mutual information over input laws for the
+ordinary length-$l$ channel. We use
+\begin{equation}\label{bl}
+ lC(q)\le M_l(q)\le lC(q)+\log(l+1).
+\end{equation}
+For the first inequality give the receiver the boundaries of all
+length-$l$ blocks and apply entropy subadditivity and Fano's inequality.
+For the second, draw each codeword as $b$ independent blocks from a fixed
+law. Accept the unique message with a split of the output having total
+information density above $b(I-\epsilon)$. The true split passes with
+probability tending to one by the law of large numbers. For a wrong
+message and a fixed split the likelihood ratio has mean one when the
+denominator is positive. Discard zero denominators. The union bound over
+at most $(l+1)^b$ splits and all wrong messages gives every positive rate
+below $(I-\log(l+1))/l$. Fixed padding at the end needs at most $l$
+extra guesses. This proves \eqref{bl} in the unframed operational model.
+See \cite{CR} for the classical formulation.
+
+\begin{lemma}\label{lem:modulus}
+For $0<a\le b\le1$, $\Delta=b-a\le1/2$, and binary entropy $h$,
+\[
+ 0\le r(b)-r(a)\le 2h(\Delta)+\Delta .
+\]
+\end{lemma}
+\begin{proof}
+Thin $n$ input bits with survival $a/b$ before a $b$ channel. The
+intermediate length $L$ is independent of the input, so
+$M_n(a)\le\E M_L(b)$ by revealing $L$ and applying data processing.
+Use \eqref{bl} and take limits for the known monotonicity \cite{CR}.
+
+For the reverse comparison, before an $a$ channel repeat each bit an
+independent random number $R$ of times, rounding $b/a=m+\theta$ to
+$m$ or $m+1$ with mean $b/a$. The trace $V$ contains
+$J\sim\operatorname{Bin}(R,a)$ copies of a given bit, independently
+between positions. Put $\delta=\E(J-1)_+$. Then
+\[
+ \E J=b,\qquad
+ \delta\le\tfrac12 a^2(m(m-1)+2m\theta)\le b(b-a).
+\]
+Indeed $(J-1)_+\le\binom J2$, and the slack in the second inequality,
+divided by $a^2$, is $m(m-1)/2+(m-1)\theta+\theta^2$.
+
+Make a trace $U$ by keeping one copy whenever $J>0$. When $J=0$,
+independently insert the original bit with probability
+$\delta/(1-b+\delta)$, using zero if the denominator vanishes.
+This is the ordinary $b$ channel since $\Prob(J>0)=b-\delta$.
+To reconstruct $U$ from $V$, flag surplus copies in $V$, flag inserted
+positions in $U$, and give the inserted bits. Both flags have expected
+weight $n\delta$ and expected length $nb$. The lengths and weights use
+$O_{a,b}(\log(n+1))$ bits. A flag of length $l$ and weight $w$ costs at
+most $l h(w/l)$ bits of conditional entropy. By concavity of this
+perspective, extended to zero at $(0,0)$,
+\[
+ H(U\mid V)\le 2nb h(\delta/b)+n\delta+O_{a,b}(\log(n+1)).
+\]
+Revealing the independent stretched length gives
+$I(X;V)\le \E M_{\sum R_i}(a)$. Apply \eqref{bl} and
+$I(X;U)\le I(X;V)+H(U\mid V)$ with a maximizing $b$ input, divide by
+$nb$ and take limits. Use $\delta/b\le\Delta\le1/2$.
+\end{proof}
+
+Revealing deletion locations gives $0\le r\le1$ and the modulus extends
+to zero. Repetition and channel composition have substantial precedent,
+including Aghajan and Duman \cite{AD}. Here the estimate depends on the
+absolute difference in survival probabilities after normalizing each
+capacity by its own survival probability.
+
+For a coarse lower bound put $A=\lceil100/q\rceil$, $B=\lceil200/q\rceil$.
+A fair bit selects $0^A1^B$ or $0^B1^A$. Use independent bits for successive blocks. Reveal a flag at each
+original run telling whether it disappeared, and give the survivor count
+of every run adjacent to a disappeared run. This suffices to reconstruct
+all counts. Indeed the flags determine the list of surviving colors,
+hence the grouping into visible runs. Every participant in a merger has
+an absent neighbor. A single surviving run outside a merger is read
+directly. Merely revealing the zero flags could leave a split ambiguous.
+
+Each absence has probability at most $z=\exp(-100)$.
+A count requested by an adjacent flag has conditional mean at most 201
+even given the identity of that flag and its value, by conditioning
+on the input first. More explicitly, send a separate entry for each
+ordered pair of adjacent runs whose first run vanished. The entropy
+of the second count conditioned on that event is at most
+$\log(e(201+1))<10$, by comparison with a geometric law.
+There are at most four ordered requests per block. Thus the overhead
+per block is at most $2h(z)+40z$. Thresholding the first count at 150
+errs with probability at most $201/49^2<0.1$ by Chebyshev, giving
+at least $1-h(0.1)$ information per block with the counts revealed.
+Apply \eqref{bl} at full length and take the number of blocks to infinity.
+Since $q(A+B)\le302$, this proves $r(q)\ge1/1000$ uniformly.
+
+\subsection{From embedding counts to the series}
+Let $L_{n,k}$ be the maximum mutual information for a uniformly chosen
+$k$-subset of retained positions. This maximum occurs only in the proof.
+For the empirical law on a list of $M$ words its mutual information is
+\[
+ I=\frac1{MD}\sum_{i,y:a_{iy}>0}a_{iy}\log(Ma_{iy}/t_y).
+\]
+The summand in $Z$ is $2^{nMDI}$. The average lies between its largest
+term and that term times $2^{-nM}$. Round a maximizing law to multiples
+of $1/M$, at total variation distance at most $2^n/M=2^{-n}$. Laws at
+distance $\epsilon$ are mixtures of a common part of mass $1-\epsilon$
+and two respective remainders. The mixture flag adds at most
+$h(\epsilon)$ information and each remainder has information at most $k$.
+Hence the loss is at most $k2^{-n}+1$. For $n\ge4$, including the
+averaging loss $1/D$ and the floor,
+\begin{equation}\label{ap}
+ 0\le L_{n,k}-k A_{n,k}\le3 .
+\end{equation}
+
+For each input law the information at length $l+1$ exceeds that at $l$
+by between zero and $\log(2n)$: remove a uniform bit, then give its
+value and location to reverse the removal. The ordinary channel at
+$q=k/n$ includes its independent binomial length. Comparing for
+\emph{each} input law and using the mean absolute deviation bound
+$\sqrt k$ gives
+\[
+ |M_n(k/n)-L_{n,k}|\le\sqrt k\log(2n).
+\]
+Thus at $n=m^2$ and $k\ge m$ the error
+$|A_{n,k}-r(k/n)|$ is at most
+$u_m=(3+\log(m^2+1))/m+\log(2m^2)/\sqrt m$.
+
+If $H$ has law $\operatorname{Bin}(m,q)$, or samples $m$ positions
+without replacement from $4m$ positions of which a fraction $q$ are
+marked, then $\E|\max(1,H)/m-q|\le1/(2\sqrt m)+1/m\le1/\sqrt m$
+for $m\ge4$. This also holds at a deterministic grid position $H=mq$.
+Extend $2h(t)+t$ constantly from $1/2$ to 1. This increasing concave
+majorant bounds the variation of $r$ everywhere by Lemma~\ref{lem:modulus}
+and $0\le r\le1$. Hence in all three experiments
+\[
+ |\E a_{j,H}-r(q)|\le u_m+2h(1/\sqrt m)+1/\sqrt m\le e_j,
+ \qquad m=4^j .
+\]
+Use $h(t)\le t\log(e/t)$ and $\log(m^2+1)\le4j+1$.
+
+In particular $|a_{j+1,i}-(E a_j)_i|\le e_{j+1}+e_j\le2e_j$.
+Since $s_j-s_{j+1}=2e_j$, all subsequent $c$ are nonnegative, and
+$e_{22}+s_{22}<1/1000$ handles the start. Conditional on $i$ successes
+among $4m$ independent trials, the first $m$ give exactly the
+hypergeometric average. Elevation leaves the polynomial unchanged. The
+sum through $J$ is the polynomial of $b_J$, within $s_J+e_J$ of $r$.
+This proves Theorem~\ref{th:del}, including the limit at zero.
+\hfill$\square$
+
+\subsection{An exact coin for the normalized capacity}
+\begin{theorem}\label{factory}
+Given independent fair coins and independent samples of a coin of
+unknown bias $q\in[0,1]$, one algorithm returns a bit of mean $r(q)$.
+Let $\tau$ count only the samples of the unknown coin. Uniformly in $q$,
+\[
+ \Prob_q(\tau>4^j)\le s_j+100(j+1)^2 2^{-j}\qquad (j\ge24).
+\]
+In particular $\sup_q\E_q\tau^\beta<\infty$ for every $0<\beta<1/2$.
+At $q=0$ the algorithm simulates the limiting ratio, using fair coins
+for its randomness. The bound says nothing about integer running time.
+\end{theorem}
+
+\begin{proof}
+A positive series alone does not imply this statement. We need two
+compatible lower arrays, for the chances of deciding one and zero.
+The second target vanishes at $q=1$. Simply clipping negative estimates
+of it to zero need not preserve compatibility under elevation.
+
+First, with $x=1-q$ set $f(x)=1-r(1-x)$. Then
+\begin{equation}\label{gap}
+ f(x)\ge x/32 .
+\end{equation}
+Indeed for three input bits conditioned on two surviving, let $\lambda$
+be the probability of a nonconstant input. If $\lambda\ge1/4$ the
+conditional output entropy given the input is at least $h(1/3)/4$.
+Otherwise the probability of a nonconstant output is below $1/4$,
+and its entropy is at most $1+h(1/4)$. In either case the information
+is at most $2-1/8$ bits. Bounding the other lengths by their lengths
+and using \eqref{bl} gives $1-r(q)\ge q(1-q)/8$ for $q>0$. For $q\ge1/2$
+this suffices, and for $q\le1/2$ use monotonicity at $1/2$.
+
+For $j\ge24$, let $m=4^j$, $\eta_j=(1-2^{-j})/64$,
+$D_j=100(j+1)^2 2^{-j}$. At $i$ successes out of $m$ set $x=1-i/m$
+and assign the two lower probabilities
+\[
+ b_{j,i}=a_{j,i}-s_j,\qquad
+ R_{j,i}=\max\{\eta_j x,\,1-a_{j,i}-D_j\}.
+\]
+The first is nonnegative and at most $r(i/m)$, and the second is
+nonnegative and at most $f(x)$ by \eqref{gap} and $D_j>e_j$. Their
+sum is between $1-s_j-D_j$ and one. Compatibility for $b$ was proved
+above. We prove $E R_j\le R_{j+1}$ entrywise.
+
+Fix $i$ at the new level, write $x=1-i/(4m)$, and let $Z=1-H/m$
+for the old hypergeometric count $H$ conditional on $i$. Thus
+$\E Z=x$. If $f(x)-\eta_j x\ge 3D_j/4$, the expectation of the maximum
+satisfies
+\[
+ \E R_{j,H}\le \max\{\eta_j x,f(x)-D_j\}+3e_j
+       \le f(x)-3D_j/4+3e_j
+       \le 1-a_{j+1,i}-D_{j+1}.
+\]
+For the first inequality bound the variation of the linear term by
+$\E|Z-x|$, the grid approximation by $e_j$ and the mean variation of
+$f$ by $e_j$ using Lemma~\ref{lem:modulus}. For the last use
+$D_{j+1}\le0.55D_j$ and $D_j\ge100e_j$.
+
+In the other case, on $|Z-x|\le t=(j+1)2^{-j}$ the first term in the
+maximum wins. Indeed
+\[
+ 1-a_{j,H}-D_j-\eta_jZ
+ \le -D_j/4+e_j+2h(t)+2t<0
+\]
+by $h(t)\le t\log(e/t)$. Off this event the excess is at most one.
+Hoeffding's inequality for sampling without replacement \cite{Hoeffding}
+gives, for $x>0$,
+\[
+ \E R_{j,H}\le \eta_j x+2\exp(-2(j+1)^2)
+ \le \eta_{j+1}x.
+\]
+Here $x\ge(4m)^{-1}$ and
+$(\eta_{j+1}-\eta_j)/(4m)=2^{-3j-9}$. At $x=0$ both sides vanish.
+This proves compatibility.
+
+For clarity, at the first level use $b$ and $R$ as the probabilities
+of deciding one and zero. At the next level, conditional on the new
+total, the probabilities already decided are $E b$ and $E R$ because
+given a total all placements are equiprobable. Among undecided paths
+allocate the two increases divided by $1-E b-E R$ with fresh fair coins.
+If the denominator is zero, this branch is never reached. The same
+conditional calculation works inductively by imagining all samples
+generated in advance. These rational choices are simulated exactly by
+comparing a uniform binary expansion with rational cut points. This
+is the nested polynomial principle of Nacu and Peres \cite{NP}.
+The bound on the undecided mass proves almost sure termination and
+summing the resulting geometric tails proves the moment estimate.
+The limiting probability of one is the limit of the polynomials of $b_j$,
+namely $r(q)$.
+\end{proof}

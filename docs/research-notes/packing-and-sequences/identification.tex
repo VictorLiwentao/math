@@ -1,0 +1,376 @@
+\input{style}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\title[Policy identification on a fixed hierarchical graph]{Undecidability of policy-specific identification\\on a fixed hierarchical causal graph}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cond}{\,|\,}
+\newcommand{\doop}{\operatorname{do}}
+\begin{document}
+\begin{abstract}
+Can a procedure decide exactly which specified stochastic interventions
+have identifiable effects in hierarchical causal models? With a countable
+observed variable and finitely described policies the answer is negative.
+On a fixed seven-node graph the effect is identifiable precisely when
+the policy has no interaction between its two inputs. For a fixed
+family of policies taking at most five values this condition is complete for the
+co-recursively enumerable sets. Only the policy index varies.
+One pair of models with a common observational law witnesses every
+negative instance. Every fully specified finite sample of the observed
+unit and subunit variables has computable rational probability. The obstruction concerns exact decisions, including
+decisions about the mean of a binary outcome. A second construction
+keeps the conditional policy fixed and varies only the masses of two
+atoms of a subunit intervention.
+\end{abstract}
+\maketitle
+
+\section{Which identification question?}
+Weinstein and Blei \cite[discussion, p.~36]{WB} ask for a complete
+identification method for hierarchical causal models. We take a
+specified intervention in the sense of their Definition~2 and a
+subunit mean as in their equation~(18). Identification means that any
+two compatible models with the same law of the observations give the
+same effect. A decision procedure must halt with the correct yes or
+no for each query. The policy is given by a finite exact expression.
+We allow a countable state space for one observed variable, as in
+the unrestricted nonparametric formulation.
+
+\begin{theorem}\label{main}
+On the graph in Figure~\ref{fig}, there is a fixed family of
+conditional policies $\pi_e$, indexed by a nonnegative integer $e$,
+for which the set of identifiable queries is co-r.e.-complete.
+The formula uses only rational arithmetic and integer equality tests.
+All probabilities returned by the policies belong to
+$\{j/8:2\le j\le6,\ j\in\Z\}$. Each policy depends on both observed inputs.
+The conclusion holds both for identification over the graph and
+for identification at one fixed computably presented observational law.
+\end{theorem}
+
+Thus a total effective method for the unrestricted policy-specific
+question would be impossible even if it used every deterministic
+constraint in the collapsed model. There are two important boundaries.
+A symbolic rule for the effect \emph{as a function of an arbitrary
+policy} need not decide every exceptional policy. And a requirement
+that all domains be finite with policies supplied as explicit tables
+changes the input class. Our undecidability result does not cover
+that restriction. We give a finite table test on the example graph.
+
+\section{A graph with an exact criterion}
+Let $U,V$ be independent hidden unit roots and $A$ an observed unit
+variable with parent $U$. The observed subunit variables are
+$X,Z,B,Y$. All variables are binary except $Z$, whose domain
+$\mathcal Z$ is finite or countable. The graph has no other arrows.
+Random unit-level mechanisms are permitted as in
+\cite[Definitions~1--4]{WB}. As in that model, the exogenous noises of
+distinct nodes are independent. No unit variable has subunit parents.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,thick,
+ box/.style={draw=ink,fill=white,minimum width=8mm,minimum height=6.5mm,rounded corners=2pt},
+ hid/.style={box,dashed,draw=accent},lab/.style={font=\small,text=ink}]
+\node[hid] (u) at (-2,1.5) {$U$};
+\node[box] (a) at (0,1.5) {$A$};
+\node[hid] (v) at (2,1.5) {$V$};
+\node[box] (x) at (-1.3,0) {$X$};
+\node[box] (z) at (1.3,0) {$Z$};
+\node[box] (b) at (0,-1.05) {$B$};
+\node[box] (y) at (2,-1.05) {$Y$};
+\draw[->] (u)--(a);\draw[->] (u)--(x);
+\draw[->] (v) to[bend right=8] (x);
+\draw[->] (a)--(z);\draw[->] (v)--(z);
+\draw[->] (x)--(b);\draw[->] (z)--(b);\draw[->] (b)--(y);
+\begin{scope}[on background layer]
+\node[draw=ink!55,fill=ink!4,rounded corners,inner sep=4mm,fit=(x)(z)(b)(y)] (plate) {};
+\end{scope}
+\node[anchor=west,lab] at (2.95,1.5) {unit};
+\node[anchor=west,lab] at (2.95,-.5) {subunit};
+\end{tikzpicture}
+\caption{The dashed roots are hidden. Intervention sets $A=1$
+and replaces the $B$ mechanism with a specified conditional coin.}
+\label{fig}
+\end{figure}
+
+A unit supplies $A$ and the joint within-unit probability law
+$Q$ of $(X,Z,B,Y)$. The population law of $(A,Q)$ is known.
+This is precisely the infinite-data observation, not just a few
+population marginals. Let $P$ denote the law of one unit with one
+random subunit, obtained by integrating $Q$. Require $P(A=1)>0$
+and $P(B=b)>0$ for $b=0,1$. Below, the nonidentification examples
+satisfy the stronger positivity assumptions of \cite{WB}.
+
+Our joint intervention sets $A=1$ and assigns $B$ afresh to each
+subunit with probability $\pi(x,z)$ of one. Here
+$0<\pi(x,z)<1$. The target $\theta_\pi$ is the post-intervention
+probability of $Y=1$, averaged over units and subunits. This
+determines the full marginal law of the binary outcome.
+
+\begin{theorem}\label{criterion}
+For this graph $\theta_\pi$ is identifiable if and only if
+\begin{equation}\label{add}
+       d(z)=\pi(1,z)-\pi(0,z)\quad\text{is constant on }\mathcal Z.
+\end{equation}
+When $d(z)=d$ and $y_b=P(Y=1\cond B=b)$, the identifying functional is
+\begin{equation}\label{functional}
+ \boxed{\theta_\pi=y_0+(y_1-y_0)
+  \left(\E_P[\pi(0,Z)\cond A=1]+d\,P(X=1)\right).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Sufficiency]
+Setting $A$ cannot change the marginal law of $X$. The root $V$
+is independent of $A$, so the marginal law of $Z$ after setting
+$A=1$ is its observed conditional law given $A=1$.
+Both statements follow directly by integrating the independent node
+noises, including the random unit mechanisms. The law of $(X,Z)$
+need not be identifiable. Nevertheless $\pi(X,Z)=\pi(0,Z)+dX$,
+so its mean depends only on these two marginals. The mechanism of
+$Y$ depends only on $B$ and its own independent noises. Its averaged
+probabilities under either regime are $y_b$. Conditioning on $B$
+now gives \eqref{functional}.
+\end{proof}
+
+\subsection{Two witnesses agreeing on the whole observed law}
+Let $U,V$ be independent with $P(U=1)=2/3$ and $P(V=1)=1/2$.
+Set
+\[
+ P(A=1\cond U=0)=3/4,\qquad P(A=1\cond U=1)=3/8 .
+\]
+Then $P(A=1)=1/2$ and $U$ is fair conditional on $A=1$.
+Let $\mu_0,\mu_1,\lambda$ be full-support probability measures on
+$\mathcal Z$. At $A=1$ the subunit law of $Z$ is $\mu_V$; at
+$A=0$ it is $\lambda$. Define the two models, denoted $+$ and $-$,
+by the following subunit success probabilities:
+\[
+ q_X^+=\tfrac14+\tfrac12(U\mathbin{\mathrm{xor}}V),\qquad
+ q_X^- = 1-q_X^+ .
+\]
+Independently draw the unit's $B$ kernel $K$ from a common distribution
+on strictly positive policies with positive mass at $\pi$.
+A point mass at $\pi$ suffices for now. Use
+$P(Y=1\cond B=b)=1/4+b/2$.
+
+For fixed unit variables and $K$, the observable subunit law is
+\[
+ \operatorname{Ber}(q_X^\pm)(x)\,
+ q_Z(z)\,\operatorname{Ber}(K(x,z))(b)\,
+ \operatorname{Ber}(1/4+b/2)(y).
+\]
+At $A=1$, conditional on each $V$, the fair $U$ makes the two
+$q_X$ values equiprobable in either model. At $A=0$, $q_Z$ is fixed
+and the independent fair $V$ makes $q_X$ equiprobable even conditional
+on $U$. Thus the laws of $(A,q_X,q_Z,K)$ agree. This proves equality
+of the distributions of $(A,Q)$, and of all finite observation arrays.
+
+After setting $A=1$, the biased $U$ retains its original law.
+Conditional on $V=0$ the difference of the two mean $q_X$ values
+is $1/6$, and at $V=1$ it is $-1/6$. Averaging the two strata and
+using $y_1-y_0=1/2$ yields
+\begin{equation}\label{difference}
+        \theta_\pi^+-\theta_\pi^-=
+          \frac1{24}\left(\int d\,d\mu_0-\int d\,d\mu_1\right).
+\end{equation}
+If $d$ is nonconstant, mix the same full-support measure equally
+with point masses at two arguments with distinct $d$ values to obtain
+$\mu_0,\mu_1$. Equation~\eqref{difference} proves necessity in
+Theorem~\ref{criterion}. On an explicit finite table the criterion
+uses just $|\mathcal Z|-1$ comparisons of row differences.
+
+\section{An undecidable family with a fixed observation law}
+Let $H$ be a recursively enumerable complete subset of $\N=\{0,1,\ldots\}$.
+By the Davis--Putnam--Robinson--Matiyasevich theorem \cite{DPR,M},
+there are a fixed integer polynomial $D$ and a fixed integer $k$
+such that
+\[
+                  e\in H\quad\Longleftrightarrow\quad
+       (\exists w\in\N^k)\ D(e,w)=0.
+\]
+Only the index $e$ will vary. The observed variable $Z$ has values
+$z=(t,i,w)\in\{0,1\}\times\N\times\N^k$. Define
+\begin{equation}\label{policy}
+ \pi_e(x,t,i,w)=
+ \frac{2+x+t+\one_{\{i=e\}}\big(1+xt\,\one_{\{D(i,w)=0\}}\big)}8 .
+\end{equation}
+Evaluation involves an integer polynomial of fixed degree and fixed
+arity, hence polynomial time in the bit length of the inputs.
+No undecidable operation occurs in policy evaluation. The two
+parents both matter, even if $D(e,\cdot)$ has no zero. We have
+\[
+ d_e(t,i,w)=\tfrac18(1+t\,\one_{\{i=e\}}\one_{\{D(i,w)=0\}}).
+\]
+It is constant precisely for $e\notin H$, proving the graph-level
+claim of Theorem~\ref{main} by Theorem~\ref{criterion}.
+
+\subsection{One observational distribution suffices}
+Use the same two models for every $e$. Write $\nu(j)=2^{-j-1}$ on
+$\N$. Under both $\mu_v$ let $(i,w)$ have law
+$\nu\otimes\nu^{\otimes k}$ independent of $t$, and take
+$\mu_0(t=1)=3/4$, $\mu_1(t=1)=1/4$. Set $\lambda$ equal to their
+average. For $K$, draw $J\sim\nu$ independently once per unit and
+use $K=\pi_J$. This is permitted unit noise at the subunit node $B$.
+The kernels are distinct by evaluating at $x=t=0$, and every one has
+positive probability. Substitution into \eqref{difference} gives
+\begin{equation}\label{diffD}
+ \boxed{\displaystyle
+ \theta_{\pi_e}^+-\theta_{\pi_e}^-=
+    \frac{2^{-e-1}}{384}
+       \sum_{w\in\N^k}\nu^{\otimes k}(w)\one_{\{D(e,w)=0\}} .}
+\end{equation}
+Every summand is nonnegative and every possible witness has positive
+weight. Thus these two particular models witness every failure of
+identification. For $e\notin H$, \eqref{functional} applies to
+\emph{all} models matching the observations with the stated graph.
+
+The common observational law can be specified without an oracle.
+It is a countable mixture over $U,V,A,J$ with computable weights
+and explicit subunit laws. The tail of the $J$ mixture is geometric.
+For any finite list of exact observed subunit tuples, only the finitely
+many displayed $i$ values need separate treatment as possible values
+of $J$; every other $J$ uses the same baseline probabilities there.
+Thus each fully specified finite sample has an exactly computable
+rational mass. For finitely many observed coordinates with some
+variables omitted, a marginal sum over missing $Z$ values need not
+be a rational number, but geometric truncation gives computable
+approximations. No oracle for equality of arbitrary real integrals is
+assumed. This proves the fixed-law claim with the usual effective
+description of the observation law.
+
+\subsection{Assumptions and implications}
+All finite subunit parent configurations have positive probability
+within each unit. Both values of $A$ have positive conditional mass
+given $U$; every intervention kernel occurs with positive mass
+independently of the other unit variables. Thus Assumptions~2 and~3
+of \cite{WB} hold. Assumption~1 supplies the very law matched above.
+There is no aggregation from subunits to units. Consequently the
+unit mechanisms are independent of sample size and the divergences
+in Definition~5 of \cite{WB} vanish. The witnesses can be realized
+by independent uniform noises and inverse distribution functions.
+In particular the proof does not rely on changing kernels at null
+parent configurations.
+
+The decision set for this family is exactly $\N\setminus H$, even
+when the observation law is fixed. There cannot even be a sound
+effectively enumerable proof calculus with a finite certificate for
+each identifiable instance of this family. Otherwise that complement
+would be recursively enumerable. This obstruction leaves open useful
+symbolic criteria, including \eqref{add} itself, and algorithms for
+restricted query languages. In particular it does not give an
+impossibility theorem for finite-domain, explicitly tabulated HCMs,
+or for a task that only asks whether one formula works uniformly
+for every possible conditional policy on a graph.
+
+\subsection{A direct check of the observable cancellation}
+The mixture weights in the example can also be checked without
+conditioning on a null event or on a limiting intervention. The
+observable pair $(q_X,q_Z)$ has the following conditional law in both
+models:
+\[
+\begin{array}{c|ccc}
+ & q_Z=\mu_0&q_Z=\mu_1&q_Z=\lambda\\ \hline
+ A=1,\ q_X=1/4 &1/4&1/4&0\\
+ A=1,\ q_X=3/4 &1/4&1/4&0\\
+ A=0,\ q_X=1/4 &0&0&1/2\\
+ A=0,\ q_X=3/4 &0&0&1/2
+\end{array}
+\]
+Each pair of rows is normalized conditional on the indicated $A$.
+The kernel $K$ is independent of this table. After intervention,
+the first two columns instead have probabilities $1/6,1/3$ in
+the top row of the plus model, and $1/3,1/6$ in the minus model.
+Their column totals and row totals still agree. This is exactly
+the ambiguity that the interaction term detects.
+
+\section{How much of the intervention has to vary?}
+The first reduction uses one family of expressions
+\eqref{policy}. One might attribute undecidability entirely to
+allowing the input to specify an arbitrary conditional policy.
+In fact even the policy containing the polynomial test can be fixed.
+
+\begin{cor}\label{fixed}
+There is a fixed graph with two countable observed variables and a
+fixed observation law such that identification remains co-r.e.-complete
+when the only change between queries is a transfer of rational mass
+between two specified atoms of a known subunit distribution.
+\end{cor}
+\begin{proof}
+Add an observed subunit root $S=(j,r)\in\N\times\{0,1\}$ with sole
+arrow $S\to B$. For every query set $A=1$ and use the \emph{same}
+conditional coin at $B$,
+\[
+ \pi_*(x,t,i,w,j,r)=
+ \frac{2+x+t+(2r-1)xt\,\one_{\{j=i\}}\one_{\{D(i,w)=0\}}}{8}.
+\]
+Independently assign $S$ to each subunit by the distribution $\rho_e$
+given by $j\sim\nu$ and
+\[
+     \rho_e(r=1\cond j)=\tfrac12+\tfrac14\one_{\{j=e\}} .
+\]
+Relative to the baseline fair coin, just $\nu(e)/4$ of mass moves
+from $(e,0)$ to $(e,1)$. Both atoms retain positive mass.
+Averaging out the intervened $S$ gives an effective coin with
+row difference
+\[
+ d'_e(t,i,w)=\tfrac18+
+     \frac{\nu(i)}{16}t\one_{\{i=e\}}\one_{\{D(i,w)=0\}}.
+\]
+When $e\notin H$ the identifying formula \eqref{functional} applies
+to this averaged coin since the intervention on the new root cannot
+change $X$ or $Z$. When $e\in H$ use the previous two models, replacing
+their $B$ kernel by the point mass at $\pi_*$ and independently
+drawing the observational $S$ kernel as $\rho_J$, $J\sim\nu$ per
+unit. The full observed laws still agree, and both intervention
+kernels occur with positive mass. Equation~\eqref{difference}
+now yields the strictly positive gap
+\[
+      \frac{\nu(e)^2}{768}
+         \sum_{w}\nu^{\otimes k}(w)\one_{\{D(e,w)=0\}}.
+\]
+Thus no variation of the conditional formula is necessary.
+\end{proof}
+
+\begin{cor}
+For \eqref{policy}, deciding whether identification holds for every
+finite truncation $\{0,1\}\times\{0,\ldots,m\}^{k+1}$, with $m$
+unbounded, is co-r.e.-complete.
+\end{cor}
+\begin{proof}
+When $D(e,\cdot)$ has no zero the row difference is constant on every
+truncation. If it has a zero, take $m$ at least $e$ and all coordinates
+of a witness. Both tag values occur in the truncation, giving different
+row differences. Apply Theorem~\ref{criterion} to that finite domain.
+\end{proof}
+
+This last quantifier is essential. For one specified truncation the
+test terminates by ordinary finite enumeration. In particular the
+theorem rules out a computable bound on how far one must truncate
+to detect every failure as a function of the policy index.
+
+\section{Context}
+The intervention syntax and target matter. A graph-only check
+cannot distinguish two different specified conditional coins on
+the same graph. Here the difference between identifiable and
+nonidentifiable policies is an interaction term multiplying a joint
+law that the observed population does not determine. Blaschke
+\cite{Blaschke} reports an undecidability result for a different
+problem, causal data fusion across unbounded finite category counts.
+Here a single joint observational law is available and one observed
+variable has a fixed countable domain. The reduction uses that
+domain essentially.
+
+\begin{thebibliography}{9}
+\bibitem{WB} E. N. Weinstein and D. M. Blei,
+\emph{Hierarchical causal models}, J. Mach. Learn. Res. \textbf{27}
+(2026), 1--73. Definitions 1--5, equation (18), Assumptions 1--3,
+and concluding discussion.
+\href{https://www.jmlr.org/papers/volume27/25-0899/25-0899.pdf}{Paper}.
+\bibitem{DPR} M. Davis, H. Putnam and J. Robinson,
+\emph{The decision problem for exponential Diophantine equations},
+Ann. of Math. \textbf{74} (1961), 425--436.
+\bibitem{M} Y. V. Matiyasevich, \emph{Hilbert's Tenth Problem},
+MIT Press, 1993. See also \emph{Enumerable sets are Diophantine},
+Soviet Math. Dokl. \textbf{11} (1970), 354--358.
+\bibitem{Blaschke} C. Blaschke, \emph{Undecidability of causal data fusion
+and bag determinacy}, Zenodo, version 1.0.1 (2026).
+\href{https://doi.org/10.5281/zenodo.25581234}{doi:10.5281/zenodo.25581234}.
+\end{thebibliography}
+\end{document}

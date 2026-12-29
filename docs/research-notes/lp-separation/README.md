@@ -1,5 +1,7 @@
 # Can Lₚ embed coarsely into ℓₚ above two?
 
+[Two related papers](snowflakes/) examine Johnson graphs and the uniqueness of the snowflake exponent.
+
 Wentao Li and ChatGPT (OpenAI) · Working drafts · December 25, 2026
 
 **Proposed answer — no for every 2 < p < ∞.** A coarse embedding must send pairs whose distances tend to infinity uniformly far apart. Theorem A finds pairs at any prescribed distance whose image distances approach or fall below the same small-scale bound. This rules out even an arbitrarily slow rate of escape.

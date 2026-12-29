@@ -1,5 +1,7 @@
 # Verification notes for radial tests and interpolation
 
+> These checks refer to the [previous manuscript](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/first-passage-shapes/fpp-shapes.pdf). The [current edition](fpp-shapes.pdf) documents its formalization separately.
+
 Wentao Li and ChatGPT (OpenAI) · December 11, 2026 · Version 2
 
 [Paper](fpp-shapes.pdf) · [TeX](fpp-shapes.tex) · [Coefficient generator](radial.py) · [Radial checks](check.py) · [Geometry checks](geometry.py) · [Run log](check.txt)

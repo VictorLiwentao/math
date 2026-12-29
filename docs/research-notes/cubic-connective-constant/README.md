@@ -1,5 +1,7 @@
 # Two convergent integrals for the cubic lattice connective constant
 
+[Planar case](../square-lattice-integral/) · [Bridge bounds](../lattice-bridges/)
+
 Wentao Li and ChatGPT (OpenAI) · Research draft · December 25, 2026
 
 [Paper](paper.pdf) · [Main source](paper.tex) · [Finite certificates](finite.tex) · [Checks](check.py) · [Verification and prior work](verification.md)

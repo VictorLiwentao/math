@@ -1,5 +1,7 @@
 # Borel equidecomposition for five geometric actions
 
+[Unified manuscript](../borel-unified/) · [Euclidean Lean proof](https://github.com/VictorLiwentao/borel-equidecomposition)
+
 Wentao Li and ChatGPT (OpenAI) · 26 December 2026 UTC
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Proof checks and prior work](CHECKS.md) · [Finite tests](check.py)

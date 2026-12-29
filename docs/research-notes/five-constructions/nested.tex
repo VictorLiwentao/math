@@ -1,0 +1,450 @@
+\clearpage
+\section{Nested labels for Kazhdan--Lusztig polynomials}\label{sec:kl}
+Fix a Coxeter system, a top element $v$ and a reduced word
+$\mathbf s=s_1\cdots s_n$ for it. Work in the parabolic on this finite
+support, which preserves the interval and the polynomials by the subword
+criterion and the bar characterization. A mask $a\in\{0,1\}^n$ has endpoint
+$w_n(a)$, where $w_i(a)=s_1^{a_1}\cdots s_i^{a_i}$. Set
+\[
+ D(a)=\{i:\ell(w_{i-1}(a)s_i)<\ell(w_{i-1}(a))\}.
+\]
+The bit at a down step can have either value. The labels below are sets
+of positions, so the same label can live at several endpoints.
+
+\begin{theorem}[Shunia {\cite[Theorem 1.1]{Shunia}}]\label{th:nested}
+The finite test below gives sets $\mathcal D_x\subseteq 2^{[n]}$ simultaneously
+for all $x\le v$. They satisfy
+\[
+ P_{x,v}(q)=\sum_{I\in\mathcal D_x}q^{|I|},
+ \qquad x\le y\le v\ \Longrightarrow\ \mathcal D_y\subseteq\mathcal D_x.
+\]
+Every selected $I$ equals $D(a)$ for exactly one mask ending at $x$.
+Thus for each fixed $I$ the endpoints carrying it form a lower order ideal.
+\end{theorem}
+
+The coefficient inequality is classical \cite{Plaza}. Shunia \cite{Shunia}
+gives the nested selection, including the common order and the generic
+endomorphism. We present a version using quotient maps along edges and
+study simultaneous images in Proposition~\ref{joint}. Independently ordering the
+masks at each endpoint would give no such implication. Brenti
+\cite[Problem 1.10 and Theorem 1.11]{Brenti} places the two questions
+together. Henriksson's earlier mask constructions \cite{Hen} and our
+\href{https://github.com/VictorLiwentao/math/blob/5418a7718612be6b737598053da923c18a9d4edf/docs/research-notes/kazhdan-lusztig-polynomials/masks.pdf}{matching paper}
+precede this argument.
+
+\subsection{One test for the whole interval}
+Use the realization of \cite[\S3.1]{EW}. The simple roots $X_s=\alpha_s$
+are independent, as are the coroots. Put
+$h_{st}=-\alpha_t(\alpha_s^\vee)=2\cos(\pi/m_{st})$ with $h_{ss}=-2$
+and $h_{st}=2$ for $m_{st}=\infty$. All computations in the rule use
+real algebraic coefficients and formal indeterminates. Form the free
+squarefree table on symbols $z_I=\prod_{i\in I}z_i$ over
+$R_0=\R[X_s]$, with product specified by
+\[
+ z_i^2=z_i\left(X_{s_i}+\sum_{j<i}h_{s_js_i}z_j\right),
+ \qquad Z_s=\sum_{i:s_i=s}z_i.
+\]
+Give each letter and variable degree one for this computation. Solve the
+linear equations for homogeneous $R_0$-linear maps $T$ of degree zero
+killing $1$ and commuting with multiplication by each $Z_s$.
+Use a generic linear combination of a basis of solutions, with independent
+indeterminates. There are finitely many slots since an entry $I\to J$
+has polynomial degree $|I|-|J|$. If the space vanishes take $T=0$.
+
+For a fixed endpoint $x$, write $E_x(f)$ for the column obtained by
+evaluating $f$ at every mask ending at $x$, by
+\[
+ X_s=1,\qquad z_i=a_i\big(w_{i-1}(a)\alpha_{s_i}\big)\big|_{X_s=1}.
+\]
+For each $d$, take the following ordered list of columns:
+\[
+ \big(E_x(z_J)\big)_{|J|<d}\quad\big|\quad
+ \big(E_x(Tz_J)\big)_{|J|=d}\quad\big|\quad
+ \big(E_x(z_I)\big)_{|I|=d}.
+\]
+In the last block put \emph{larger} $\sum_{i\in I}2^{i-1}$ first.
+Include $I$ precisely if its column increases the rank over the parameter
+field. The test uses no smaller polynomial or smaller selection set.
+For a finite matching implementation, take maximal minors of the
+commutator table and use Cramer's rule to clear a common denominator.
+Expand each new minor by bijections of rows with columns. Replace
+$h_{st}$ by $\zeta^{L/(2m_{st})}+\zeta^{-L/(2m_{st})}$ for finite labels,
+where $L$ is a common multiple of the $2m_{st}$ and $2$ and $\zeta$ is a
+primitive $L$th root. An odd bijection contributes a further phase $L/2$.
+For each parameter monomial reduce the phase polynomial modulo the
+cyclotomic polynomial $\Phi_L$. At least one nonzero remainder detects a
+nonzero minor. These are global tests which can involve cancellation.
+
+\subsection{A quotient for every Bruhat edge}
+We give a proof of compatibility and recall why the test
+computes the polynomial. Put $R=\operatorname{Sym}(\mathfrak h^*)$ and
+use the usual grading with linear forms of degree two. Write
+\[
+ B=(R\otimes_{R^{s_1}} R\otimes\cdots\otimes_{R^{s_n}}R)(n).
+\]
+The table above, extended to $R$, is the unshifted Bott--Samelson algebra.
+Indeed $z_i$ is half the difference of $\alpha_{s_i}$ in factors $i-1,i$.
+Moving $\lambda$ from factor $i-1$ to $i$ subtracts
+$\lambda(\alpha_{s_i}^\vee)z_i$. The invariant square gives the stated
+quadratic relation. Both presentations are free of rank $2^n$ and these
+formulas give a surjection. Commuting with the $Z_s$ means right linearity
+by independence of the coroots.
+
+For a summand $M$, let $F_x(M)$ be its image on the generic component at
+$x$, before setting any variables to constants. On $B$ this is restriction
+to the endpoint masks by the same evaluations with $X_s$ left formal,
+as follows by splitting each quadratic over the fraction field.
+Right multiplication by $\lambda$ there is multiplication by $x\lambda$.
+Write $V_x(M)=F_x(M)/R_+F_x(M)$ and use a subscript $d$ after a comma for
+degree $2d-n$. These functors preserve split sums.
+
+\begin{lemma}\label{lem:edge}
+If $x=ty<y$ with $t$ a reflection, then restriction of a common element
+induces a graded surjection $V_x(B)\to V_y(B)$ commuting with every
+bimodule endomorphism. Along different chains the composites agree.
+\end{lemma}
+\begin{proof}
+Let $\alpha$ cut out the reflecting hyperplane of $t$. Take $b$ vanishing
+at $x$. For each other endpoint $z\ne x,y$ choose $\lambda_z$ with
+$y\lambda_z-z\lambda_z$ not divisible by $\alpha$. Otherwise $zy^{-1}$
+would fix that hyperplane pointwise, forcing $z=y$ or $z=ty$ by reflection
+faithfulness. Indeed a nonidentity element fixing a hyperplane is a
+reflection, and two distinct reflections with this hyperplane would
+have a nonidentity product fixing it, of determinant $+1$.
+Apply to $b$ the product over $z$ of right multiplication by $\lambda_z$
+minus left multiplication by $z\lambda_z$. The result is supported on
+$y$ alone. Its value there is $p b_y$, for $p$ coprime to $\alpha$.
+
+By Soergel \cite[Proposition 6.4 and Satz 6.6]{Soergel}, $F_y(B)$ is free
+and the image at $y$ of the sections supported on $\{\ge y\}$ is
+$F_y(B)$ times the product of the root equations for the downward
+reflections at $y$. In the right-coordinate convention the factors are
+for $yr<y$. Moving them to the left gives the roots of $yry^{-1}$.
+In particular $p b_y\in\alpha F_y(B)$. Freeness implies
+$b_y\in\alpha F_y(B)$. Hence $b_x\mapsto b_y\bmod\alpha F_y(B)$ is
+well defined and onto. Reduction at the origin gives the claimed map.
+All maps use the same representative in $B$, which gives both
+naturality and chain independence.
+\end{proof}
+
+\subsection{Why the position order works}
+For any word, including a nonreduced prefix, the right descent of the
+prefix just \emph{before} a position is determined by that position's
+membership in $D$. Starting with the endpoint and reading backwards,
+the preceding endpoint is the longer of the two choices exactly at
+positions of $D$. Thus $D$ determines the mask when it exists.
+
+The restrictions of $z_{D(a)}$ at a fixed endpoint form a homogeneous
+basis of its free stalk. Here are details to justify using this fact
+also on prefixes. By the standard filtration formula
+\cite[\S6]{Soergel}, \cite[\S3.5]{EW}, the Hilbert series with degree $j$
+weighted by $t^{-j}$ of $V_x(M)$ is $t^{\ell(x)}$ times the coefficient of
+$H_x$ in the character of $M$. For the product of the $H_{s_i}+t$, each
+taken step has weight one, each skipped step has weight $t$ or $t^{-1}$
+according to ascent or descent. The resulting degrees are
+$2|D(a)|-n$. To see independence, replace each down factor by
+$z_i-(1-a_i)w_i' \alpha_{s_i}$, with $w_i'$ the shorter preceding choice.
+At the largest position where two down sets differ, the suffixes and
+the endpoint immediately after the position agree. A column having
+that down step vanishes on a row without it. Its own factor on the
+diagonal is $-w_i'\alpha_{s_i}$. The triangular determinant is nonzero,
+even at all ones by the sign property of real roots. Equality of Hilbert
+series gives a basis and reduction modulo $R_+$ removes the corrections.
+The original monomials therefore form a basis as well.
+
+In fact the greedy basis from \emph{all} squarefree monomials with our
+order gives precisely these sets before applying $T$. To see this, split
+the last step at $s_n$ into the two possible preceding endpoints $l,h$,
+shorter and longer. Missing endpoints give zero spaces. The value of
+$z_n$ on the shorter branch is a fixed linear form $c$, possibly zero.
+The difference $z_n-c$ vanishes there and equals $-l\alpha_{s_n}$ on the
+longer branch. Multiplying a lifted prefix element by $z_n-c$ thus embeds
+the longer stalk into the full stalk with the degree adjustment.
+Restriction to the shorter branch is onto. The basis just proved gives
+a basis for the middle module by combining these longer-branch basis
+lifts with the unaltered shorter-branch lifts: modulo $R_+$ these are
+exactly the two kinds of down monomials, so graded Nakayama and freeness
+apply. Thus the sequence is split over $R$ and remains exact on reduction.
+The monomials containing $n$ are examined first and span the longer
+branch. On the remaining quotient the others are precisely the shorter
+branch list. Induction from the empty word proves the greedy claim.
+This induction proves a property of the test and is unnecessary to run it.
+
+\subsection{The common projection}
+Write $B=U\oplus C$ with $U=B_v$. The degree $-n$ line lies in $U$
+by the character at $v$. The character and Hom theorems \cite{EW} give
+$\operatorname{End}^0(U)=\R$. Thus the generic map has block form
+$\left(\begin{smallmatrix}0&b\\c&D\end{smallmatrix}\right)$.
+The block $D$ is generically invertible. Indeed, starting with the
+projection onto $C$, set the extra left variables beyond the $X_s$ to
+zero in its matrix. The commutator equations survive, and the $C$ block
+still reduces to the identity modulo $R_+$. Hence the generic reduced
+block is invertible and graded Nakayama gives the assertion. The scalar
+endomorphism $bD^{-1}c$ kills the bottom line and vanishes. The image of
+$T$ is therefore the graph of $bD^{-1}$ over $C$ and is split, with a
+section on that graph given by $(bD^{-1}z,z)\mapsto(0,D^{-1}z)$.
+Consequently the quotient of $V_x(B)$ by $\im V_x(T)$ is $V_x(U)$.
+
+For completeness, evaluating at ones modulo the lower degrees computes
+the reduced degree-$d$ vectors: in the homogeneous basis, same-degree
+coefficients are constants and all lower-degree terms are removed by
+the first block. The basis stays independent at ones. The second block
+now spans precisely the image just described. By the character theorem
+its quotient in degree $2d-n$ has dimension $[q^d]P_{x,v}$.
+A column dependent on its predecessors before projection stays dependent,
+so all selected indices are down sets. Finally Lemma~\ref{lem:edge}
+gives a surjection of the quotients carrying each ordered monomial to
+the identically indexed monomial. A dependence downstairs at $x$ survives
+at $y$. Hence a selection at $y$ is a selection at $x$, as asserted.
+\hfill$\square$
+
+\paragraph{Example.}
+For $v=s_1s_2s_3s_2s_1$ in $S_4$ the empty label occurs at all 20
+endpoints and $\{5\}$ at four. The checker \texttt{nesting.py} tests all
+66 reduced words in $S_4$ and five other words, using the recurrence only
+as an independent comparison of dimensions.
+
+\subsection{A joint rank and an obstruction to simultaneous bases}
+Can one choose a basis at the identity so that the quotient to every
+other endpoint just erases some of its vectors? The inclusions in
+Theorem~\ref{th:nested} might suggest this. Even in type $A_4$ the
+answer is negative. We give a refinement which detects why.
+
+Fix the top $v$, degree $d$ and realization. Abbreviate $V_x(B_v)_d$ by
+$U_x$ and let $\pi_x:U_e\to U_x$ be the quotient of
+Lemma~\ref{lem:edge}. For a family $S$ of endpoints put
+\[
+ W_x=\im(\pi_x^*)\subseteq U_e^*,\qquad
+ W(S)=\sum_{x\in S}W_x,\qquad
+ \rho(S)=\dim W(S).
+\]
+These spaces use the actual maps of the indecomposable, without a
+choice of ordered basis.
+
+\begin{prop}\label{joint}
+The function $\rho$ is independent of the reduced word. It is an
+increasing submodular integer function on families, with
+$\rho(\{x\})=[q^d]P_{x,v}(q)$. It is unchanged by adding an endpoint
+above any member of the family. There is a simultaneous column test
+producing labels $\mathcal D_{S,d}$ of cardinality $\rho(S)$ with
+\[
+ \bigcup_{x\in S}\{I\in\mathcal D_x:|I|=d\}\subseteq
+ \mathcal D_{S,d}\subseteq \{I\in\mathcal D_e:|I|=d\}.
+\]
+The first inclusion can be strict. In general there is no basis
+of $U_e$ making all $W_x$ coordinate subspaces of the dual.
+\end{prop}
+
+\begin{proof}
+For any summand the maps use the same representative, so they are
+natural for bimodule isomorphisms. The uniqueness of the normalized
+indecomposable $B_v$ up to isomorphism proves invariance. The formula
+for singletons follows from the character. We have $W_y\subseteq W_x$
+if $x\le y$, and the submodularity difference for $S,T$ is
+\[
+ \rho(S)+\rho(T)-\rho(S\cup T)-\rho(S\cap T)
+ =\dim\big((W(S)\cap W(T))/W(S\cap T)\big).
+\]
+For the test use the first two blocks separately for each $x\in S$
+in block diagonal form, but stack the last blocks vertically, keeping
+one common column per position set. Use the same generic parameters.
+Modulo the first blocks the stacked columns span the image of
+$(\pi_x)_{x\in S}$, by the common projection argument. Its rank is
+$\rho(S)$ by duality. Greedy labels for a quotient are a subset of
+those for the original list, which gives both inclusions.
+
+Take the reduced word $234123$ in $S_5$, writing $i$ for $s_i$.
+Here the whole Bott--Samelson object equals $B_v$. To check this
+directly, only positions 5 and 6 can be down steps. The possible first
+five bits giving a down step are
+\[
+\begin{array}{c|l}
+ 5&10000,\ 10001,\ 10100,\ 10101\\
+ 6&01000,\ 01010,\ 11000,\ 11001,\ 11010 .
+\end{array}
+\]
+This list follows by swapping adjacent entries of $12345$ at the taken
+positions and comparing the two entries before the next swap.
+There is at most one down step, and a skipped down step comes with at
+least two skipped ascents. Thus every proper mask has more skipped
+ascents than skipped descents. The self-dual product of the simple
+generators $H_{s_i}+t$ therefore has only positive powers of $t$ below
+its leading term, so it is the Kazhdan--Lusztig basis element by
+uniqueness. The character theorem gives the assertion.
+
+In degree one, use columns $z_6,z_5,\ldots,z_1$ and write
+$u=(1,0,0,0,-1,0)$ and $w=(0,1,0,0,0,-1)$. Here are all masks at
+four endpoints and the resulting row spaces:
+\[
+\begin{array}{c|l|c}
+ x&\text{masks}&W_x\\ \hline
+ e&000000,\ 010001,\ 100010 &\langle u,w\rangle\\
+ 1&000100,\ 010101 &\langle u\rangle\\
+ 4&001000,\ 101010 &\langle w\rangle\\
+ 32&010010,\ 110011 &\langle u+w\rangle
+\end{array}
+\]
+Indeed the only lower column is constant, so subtract the first
+evaluation row from each later one. At $32$, in forward order, these
+rows are $(0,1,0,0,2,0)$ and $(1,2,0,0,1,-1)$.
+The difference in reverse order is $-u-w$.
+The three nonidentity lines give joint rank two for any pair, although
+$1$ and $32$ both choose the same first pivot $\{6\}$. This proves
+strict inclusion. Three distinct lines in a plane cannot all be
+coordinate lines. In particular the nested labels describe the
+dimensions and the associated ordered pivots, while the maps themselves
+retain additional information.
+\end{proof}
+
+\subsection{Two increasing rows and a complete graph}
+The three lines above are the first triangle of an entire family.
+In fact the endpoint maps in this family have a description in all
+degrees. The words belong to the setting of classical enumeration by
+all masks \cite{BW}. We study the simultaneous maps between their
+reduced stalks. For this subsection ignore the common grading shift
+and give linear elements degree one.
+
+In $S_N$, $N\ge4$, take the word
+\[
+ (s_2s_3\cdots s_{N-1})(s_1s_2\cdots s_{N-2}).
+\]
+Write $z_j^{\rm up},z_j^{\rm lo}$ for the two position variables with
+letter $j$ when present. For an endpoint permutation $x$ in one-line
+notation form the two-element sets
+\[
+ C_j=[j+1]\setminus\{x(1),\ldots,x(j-1)\},\qquad 1\le j\le N-1 .
+\]
+Take paths with $h_j\in C_j$, $h_1=2$, $h_{N-1}=x(N)$ and
+$h_j\in\{h_{j-1},j+1\}$ for $j>1$. Merge consecutive identical sets
+$C_j$ into maximal blocks of indices. On such a block the state must
+be constant. A block is \emph{active} if both states occur among the
+paths. Join two active blocks in a graph $H_x$ when all four pairs of
+states occur. A clique includes the possibility of the empty set.
+
+\begin{theorem}\label{tworows}
+Let $v$ be the product of the displayed word. The reduced stalk $U_x^{\rm all}=V_x(B_v)$
+at $x\le v$, with multiplication induced by the unshifted word algebra,
+has presentation
+\[
+ U_x^{\rm all}\cong
+ \R[t_I:I\text{ active}]\big/
+ (t_I^2,\ t_I t_J\text{ for distinct nonadjacent }I,J).
+\]
+The image of $z_j^{\rm up}$ is $t_I$ for $j\in I$ active and zero
+otherwise. The lower letter maps to its negative for a repeated letter,
+and an unpaired letter maps to zero. These assignments give all
+quotients from the identity and so determine all comparable endpoint
+maps. In particular
+\[
+                     P_{x,v}(q)=\sum_{S\text{ clique in }H_x}q^{|S|}.
+\]
+In degree one at the identity there are $N-3$ coordinates, indexed
+by $2,\dots,N-2$. The one-dimensional $W_x$ are precisely the lines
+through the indicator vectors of nonempty intervals in these coordinates.
+Under a linear isomorphism their dependence relations are those of
+the edges of the complete graph on $N-2$ vertices.
+\end{theorem}
+
+\begin{proof}
+\emph{Why no summand has to be removed.}
+Write the intermediate permutation after the upper row as $P$. Positions
+are swapped by right multiplication. An increasing row of swaps sends a
+position $j$ to at most $j+1$. There are no upper descents. For the
+lower letter $j$, if upper letter $j+1$ was taken, the value at $j+1$
+is $j+2$, while the value at $j$ comes from the first $j$ positions of
+$P$ and is at most $j+1$. Thus a skipped lower descent charges a distinct
+skipped upper ascent at $j+1$. If any lower letter is skipped, the
+first skipped one is itself an ascent: the value $P(1)=1$ has moved
+to that position. Otherwise any skip is an upper ascent. The whole
+word is reduced, and every proper mask has more skipped ascents than
+skipped descents. The self-duality argument used above shows that the
+word object is $B_v$.
+
+\emph{Paths are masks.}
+An increasing subword of $s_1\cdots s_{N-1}$ is characterized by its
+permutation $P$ satisfying $P(i)\le i+1$. Indeed at step $i$ the
+output at $i$ must be either the single unused value of $[i]$ or the
+new value $i+1$, determining the bit uniquely. Omitting the first
+letter forces $P(1)=1$, and omitting the last forces $P(N)=N$.
+In our factorization $x=P Q$, $P(1)=1$, $Q(N)=N$. Thus $x(i)\le i+2$,
+which also proves $|C_j|=2$.
+
+Let $h_j$ be the unused value of $[j+1]$ after the first $j$ outputs
+of $P$. Its choices are exactly the two stated transitions.
+The condition $Q(i)\le i+1$ is equivalent to
+$x([j-1])\subseteq P([j])$ for all $j$, or $h_j\in C_j$.
+The last boundary condition says $P(N)=x(N)$. Conversely a path
+specifies $P$ uniquely, and then $Q=P^{-1}x$ meets all its conditions.
+This proves the bijection. When a set changes it loses one value and
+gains a new one. The transition permits both old values to go to the
+new value, and permits the common value to stay. Its two-by-two
+matrix has three ones. At a fixed block the unique feasible state
+may be retained alone. The resulting transitions to or from a fixed
+block allow all pairs of retained states, by their feasibility.
+
+\emph{The algebra of the paths.}
+Evaluate at all simple roots equal to one. In type $A$ the value of a
+taken letter is the difference of the current right and left entries.
+Thus $z_j^{\rm up}=j+1-h_j$. The sum of the variables at a fixed
+letter is constant across paths, by applying the formula for moving
+a linear form across the word to a form dual to the corresponding
+simple coroot. It follows that the affine functions on paths coming
+from the letters are generated by one binary variable per active
+block. Here binary means that the variable takes two values, which
+need not be zero and one.
+
+Filter the functions on paths by polynomial degree in these variables.
+Their associated graded algebra is the reduced stalk. Indeed evaluation
+of homogeneous degree $d$ modulo evaluations of lower degrees kills
+$R_+$ times the lower-degree stalk. It is onto by homogenizing with a
+simple root, and is injective by the homogeneous basis that stays
+independent at ones. This identification preserves products. Thus
+two values for a variable force its square to vanish in the associated
+graded. A missing pair of values forces the product of the two variables
+to vanish, by multiplying the affine indicators of that missing pair.
+This leaves only clique monomials.
+
+For independence, each clique admits all its binary choices with the
+\emph{same} values on all the other blocks. To see this, between
+consecutive prescribed blocks each end has an option whose allowed
+neighbor set is contained in the other option's set, since the boundary
+transition has three ones or is full. Choose a connecting path for
+the two more restrictive options, possible by pairwise compatibility.
+It works for all four choices. Adjacent prescribed blocks already have
+a full transition. Use the same one-sided argument for the prefix
+and suffix and concatenate these fillings. On the resulting cube
+the iterated difference over the prescribed coordinates annihilates
+every monomial of lower degree and every other squarefree monomial
+of the same degree. It is nonzero on the clique monomial. This proves
+the presentation. The common-representative maps of
+Lemma~\ref{lem:edge} give the asserted quotient formulas.
+
+\emph{All interval lines occur.}
+At the identity $C_j=\{j,j+1\}$ and every interior index is active:
+one may use $h_j=j+1$ throughout or change just the desired interior
+state to $j$. The dual image of each active block is therefore its
+interval indicator. For $2\le a\le b\le N-2$ take the one-line
+permutation
+\[
+ x=(2,\ldots,a-1,\ 1,\ a+2,\ldots,b+1,\ a,\ a+1,\
+                         b+3,\ldots,N,\ b+2),
+\]
+omitting empty consecutive ranges. Up to $a-1$ the states are forced
+to $j+1$ since the other option is one. On $[a,b]$ the two choices
+are $a,a+1$, constant throughout. From $b+1$ onward the state is
+forced to $b+2$ by the final condition, since any later new value is
+larger. Both middle choices extend, so the path bijection puts this
+endpoint below $v$ and realizes precisely the desired line.
+Finally map the $j$th coordinate vector to $e_j-e_{j+1}$ in the
+zero-sum space on vertices $2,\dots,N-1$. The interval $[a,b]$ maps
+to $e_a-e_{b+1}$. These are all oriented edge vectors of the complete
+graph. Cycles give dependencies by telescoping, and forests are
+independent by removing leaves.
+\end{proof}
+
+For example, on any family of these line endpoints the joint rank
+in degree one is $N-2$ minus the number of connected components of
+the corresponding graph, isolated vertices included. Thus the
+obstruction to simultaneous coordinate projections includes circuits
+of unbounded size. The counting formula alone does not detect these
+dependencies.

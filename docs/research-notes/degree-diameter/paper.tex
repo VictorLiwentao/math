@@ -1,0 +1,296 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.29in,textheight=8.93in,centering,headheight=14pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163C55}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Walk moments and the degree-diameter problem},pdfauthor={Wentao Li and ChatGPT (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CT}{\operatorname{CT}}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\scshape Walk moments and the degree--diameter problem}
+\rhead{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Walk moments and the degree--diameter problem\par}
+\vspace{11pt}
+{\large Wentao Li \qquad ChatGPT (OpenAI)\par}
+\vspace{6pt}
+Draft December 26, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026
+\end{center}
+\begin{abstract}
+We give a finite expression for the maximum order at given degree and diameter, with the adjacency lists of an extremizer encoded in the same integer. It uses powers of a matrix of polynomials. A zero-variance test on three moments per available neighbor enforces consistency across independent routes.
+
+Our main quantitative result is a reconstruction theorem. For each fixed $k\ge2$ we can list \emph{all} labelled undirected extremizers in $\exp(O_k(d^{k+1-1/(60k^2)}))$ bit operations as the degree bound $d$ grows. The proof decodes a graph close to the Moore bound from a sparse sample by testing pairs of routes on opposite sides of a proposed edge. For digraphs a different compression argument saves half the leading logarithmic cost of storing all outgoing neighbor sets.
+\end{abstract}
+
+\section{The question and the results}
+For integers $d,k\ge0$ let $N(d,k)$ be the largest order of a simple graph with maximum degree at most $d$ and diameter at most $k$, as in Pineda-Villavicencio and Wood \cite[Section 1]{PW}. Write $N^+(d,k)$ for the corresponding directed problem with maximum outdegree at most $d$. Distances in the latter problem use directed paths for every ordered pair. We allow opposite arcs. Loops and multiple copies of an edge are unnecessary. A singleton has diameter zero.
+
+Breadth-first exploration gives the Moore bounds
+\[
+ M=1+d\sum_{i=0}^{k-1}(d-1)^i,\qquad M^+=\sum_{i=0}^k d^i.
+\]
+After the first edge, a shortest undirected path cannot immediately turn back. In the directed case we have at most $d$ choices at every step. Write $m$ for the applicable bound. If $d=0$ or $k=0$ the answer is 1.
+
+\begin{theorem}\label{thm:formula}
+For every $d,k\ge1$, form the polynomial $F$ in \eqref{eq:master}. Write $C=(m+1)^{md}$ and $h=\deg F$. Then
+\[
+ \boxed{\quad N=\left\lfloor h/C\right\rfloor,\qquad
+ \text{neighbor code}= h\bmod C.\quad}
+\]
+Here $N$ denotes $N(d,k)$ or $N^+(d,k)$ under the corresponding choice of matrix. Reading $Nd$ base-$(m+1)$ digits of the neighbor code from the right, in consecutive groups of $d$, gives the lists of an extremal graph. Delete zeros and repetitions. Equations \eqref{eq:integer}--\eqref{eq:degree} evaluate both outputs by integer arithmetic.
+\end{theorem}
+
+The formula sums over orders and multiplies route counts. It has no optimization over adjacency matrices. Its integers can be extremely large. Finite computability already follows from the Moore bound. For this reason we give separate bounds on bit complexity and on the number of possible labelled extremizers.
+
+\begin{theorem}\label{thm:main}
+Fix $k\ge2$. As $d\to\infty$, the following bit-operation bounds suffice to determine the maximum and list all labelled extremizers.
+\begin{align*}
+ \text{Undirected}\quad& \exp\!\left(O_k(d^{k+1-1/(60k^2)})\right),\\
+ \text{Directed}\quad& 2^{\,M^+d\left((k-1)\log_2 d/2+O_k(\log\log d)\right)} .
+\end{align*}
+\end{theorem}
+
+An unrestricted description by outneighbor sets on $n\sim d^k$ vertices uses $nd((k-1)\log_2 d+O_k(1))$ bits. In the undirected case our exponent is smaller even than the scale $nd$. Section~\ref{sec:sample} proves this reduction. Section~\ref{sec:directed} proves the directed bound. These are exact algorithmic results. The formula does not classify extremizers up to isomorphism, evaluate presently unknown large numerical entries here, or give a simple expression for the Moore defect. We make no claim that the classical structural questions discussed in \cite{MS,CK} have been settled.
+
+\section{One expression for the order and the edges}
+\subsection{A local test for global consistency}
+For order $1\le n\le m$ give vertex $u$ a set $P_u$ of $d$ numbered positions, called ports. Number the $nd$ ports consecutively from 0, vertex by vertex. Assign variables $X_a,Y_a,Z_a$ to port $a$. If a route uses neighbor $v$ at this port, record
+\[
+       W_a(v)=X_aY_a^v Z_a^{v^2}.
+\]
+Let $T$ have diagonal entries 1, representing a wait. At $u\ne v$, put
+\[
+ T_{uv}=
+ \begin{cases}
+ \displaystyle\bigg(\sum_{a\in P_u}W_a(v)\bigg)
+             \bigg(\sum_{b\in P_v}W_b(u)\bigg)&\text{undirected},\\[4pt]
+ \displaystyle\sum_{a\in P_u}W_a(v)&\text{directed}.
+ \end{cases}
+\]
+For $\mathcal P_n$ take the pairs $u<v$ in the first case and $u\ne v$ in the second. Define
+\[
+    A_n=\prod_{(u,v)\in\mathcal P_n}(T^k)_{uv},\qquad L=\max\{1,k|\mathcal P_n|\} .
+\]
+An expanded term makes one length-$k$ route, including waits, for each pair. It may provisionally use the same port for many different neighbors.
+
+\begin{lemma}\label{lem:var}
+In a monomial of $A_n$, let $(l_a,s_a,q_a)$ be the exponents at port $a$. The choices use at most one neighbor at every port exactly when $l_a q_a=s_a^2$ for all $a$.
+\end{lemma}
+\begin{proof}
+If the labels used at a port are $v_1,\ldots,v_l$ then
+\[
+ l\sum_{i=1}^l v_i^2-\left(\sum_{i=1}^l v_i\right)^2
+    =\sum_{1\le i<j\le l}(v_i-v_j)^2 .
+\]
+For a used port equality identifies its unique neighbor as $s_a/l_a$. The empty list gives three zero exponents.
+\end{proof}
+
+The following filter implements this test. Set $R=m+1$ and use a single output variable $z$. Put
+\[
+ H_a(z)=1+\sum_{v=1}^n z^{v R^a}
+                    \sum_{l=1}^{L} W_a(v)^{-l}.
+\]
+Let $\CT$ keep the constant term in all port variables, leaving $z$ untouched. The promised expression is
+\begin{equation}\label{eq:master}
+ \boxed{\displaystyle F(z)=\sum_{n=1}^{m} z^{nC}\,
+        \CT\!\left(A_n\prod_{a=0}^{nd-1} H_a(z)\right).}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:formula}, polynomial form]
+A port occurs at most once per route step, hence at most $L$ times. The filter matches a used port precisely when its triple is $(l,lv,lv^2)$ for a unique $l,v$. An unused port must take the constant choice. Thus all survivors describe consistent lists. In the undirected case every traversal writes both endpoints, so the lists are symmetric after repetitions are removed. Every chosen route survives on this graph, and deleting waits gives distances at most $k$. All coefficients are nonnegative.
+
+Conversely, give the distinct neighbors in any feasible graph distinct ports at each vertex. Choose a shortest route for every required pair, pad with waits and use these assignments. This contributes a term. The exponent contributed by all lists is between 0 and $R^{nd}-1<C$. The order blocks are disjoint, and the singleton contributes $z^C$. This proves both output assertions.
+\end{proof}
+
+For example, when $d=1,k=1$ in the undirected problem, $m=2$, $R=3$ and $C=9$. The two-vertex term uses labels $2,1$, contributing $2+3=5$ beyond its offset. Thus $F(z)=z^9+z^{23}$, which returns order 2 and neighbor code 5.
+
+\subsection{An integer form with explicit place values}
+The following gives an arithmetic formula for the coefficient selection. Use a common base
+\[
+  B=1+(1+md^2)^{km^2}(1+km^3)^{md}.
+\]
+For each order separately set $b=1+Ln^2$, $J(v)=1+bv+b^2v^2$, and
+$U_a=B^{C b^{3a}}$. Form $\widehat A_n$ by using $W_a(v)=U_a^{J(v)}$ in $A_n$.
+With $K_n=C b^{3nd}$ set
+\begin{align}
+ D_n&=B^{K_n}\widehat A_n
+       \prod_{a=0}^{nd-1}\left(1+\sum_{v=1}^n B^{vR^a}
+                          \sum_{l=1}^L U_a^{-lJ(v)}\right),
+       \nonumber\\
+ W&=\sum_{n=1}^m B^{nC}
+       \left(\left\lfloor D_n/B^{K_n}\right\rfloor\bmod B^C\right),
+         \label{eq:integer}\\
+ h&=\left\lfloor\log_B W\right\rfloor . \label{eq:degree}
+\end{align}
+Negative powers in $D_n$ can be cleared separately in each factor by assigning it the shift $U_a^{b^3-1}$. The remaining shift is $B^C$.
+\begin{proof}[Proof of the integer form]
+At each port each of the three exponents before filtering, and each magnitude in its filter, lies between 0 and $b-1$. Hence the two lists of triples have equal packed base-$b$ integers if and only if they agree at every port. Their difference times $C$ is added to $K_n$, together with a neighbor code in $[0,C)$. The interval $[K_n,K_n+C)$ therefore keeps exactly the constant terms. The total number of expanded terms before any cancellation is bounded by $B-1$ for each $n$, by the maximum row sum of $T$ at all ones and the number of choices per filter. Consequently no carry enters or leaves this interval. The surviving blocks are disjoint, so $W=F(B)$ and \eqref{eq:degree} holds. Integer comparisons with powers suffice to evaluate the last line.
+\end{proof}
+
+The same expression works with a prescribed subgraph $Q$ satisfying the degree bound. Give $u$ only its unused degree allowance in ports, number these consecutively, and replace entries for existing edges by 1. Restore the prescribed lists after decoding. The proof uses shortest paths in any completion, and no existing edge needs a port. To impose an indegree bound as well, use separate incoming ports and write $W_b(u)$ at the head of each arc, with the corresponding enlargement of $C$ and $B$. To bound total incident degree instead, share the ports and distinguish incoming from outgoing labels by disjoint ranges, using distinct ports at the two endpoints. The radix and the moment bound must then cover labels through $2m$.
+
+\subsection{Bit cost for a prescribed subgraph}\label{sec:ports}
+For fixed $k$ and $n\asymp d^k$, let $a$ be the number of unused ports. In the polynomial form the triples have at most $(1+kn^4)^{3a}$ possibilities. Straight multiplication of coefficient tables takes $\exp(O_k(a\log n))\operatorname{poly}_k(n)$ bit operations, since coefficient bit lengths are polynomial in $n$. All completions can be listed within this time bound. In a shortest route for the endpoints of an added edge one uses that very edge, so choosing shortest routes realizes every completion with all its edges. One may use a local output stride $(n+1)^a$ in the integer form, or keep the triples directly. This avoids paying for unused high places in a global output block.
+
+\section{Sparse reconstruction in the undirected case}\label{sec:sample}
+
+The difficulty is to identify edges without recording nearly the whole graph. Think first of diameter two. Suppose $x$ and $y$ are adjacent. Each neighbor $v$ of $y$ has a route $x,y,v$. If many such $v$ are also reached from $x$ without the edge $xy$, this consumes part of the small allowance for repeated destinations. If $x$ and $y$ are nonadjacent, every such $v$ has a route avoiding $xy$. A sample should see many of them, unless the routes share too many edges. For general $k$ we use both ends of the proposed edge. Splitting the length as evenly as possible is what makes the overlap estimate work.
+
+Throughout this section $D=d+1$, $\Delta=D^k-n$, and $\delta=\Delta/D^k$. These are padded walk counts. In particular $\Delta$ is generally larger than the conventional Moore defect. Give each vertex one waiting loop. Let $B_i(x)$ be the set of endpoints of $i$-step walks from $x$ with waits allowed. We have
+\begin{equation}\label{eq:ball}
+   (1-\delta)D^i\le |B_i(x)|\le D^i\qquad(0\le i\le k)
+\end{equation}
+because the $n$ endpoints reached in $k$ steps are covered by at most $|B_i(x)|D^{k-i}$ possibilities.
+
+\begin{lemma}\label{lem:overlap}
+If $2t\le k$ and $\eta>0$, mark $(x,u)$ when $u\in B_t(x)$ and for some $z\ne x$,
+\[
+ u\in B_t(z),\qquad |B_t(x)\cap B_t(z)|>\eta D^t.
+\]
+The number of marked pairs is at most $2n\delta D^t/\eta$.
+\end{lemma}
+\begin{proof}
+At length $i$, at most $2n\delta D^i$ walks have a second walk with the same ordered endpoints. For each start, subtract the number of distinct destinations from the total number of walks and use $a\le 2(a-1)$ for each multiplicity $a\ge2$, followed by \eqref{eq:ball}.
+
+For a marked pair fix one witness $z$. For every $u'$ of the intersection there are length-$2t$ walks from $u$ to $u'$ through $x$ and through $z$, using reversibility. They differ at time $t$. Charge one through $x$. The charged walk recovers the triple $(u,x,u')$ from its start, midpoint and end. Each marked pair therefore uses more than $\eta D^t$ distinct units of the $2n\delta D^{2t}$ allowance.
+\end{proof}
+
+\begin{proposition}\label{prop:short}
+Fix $k\ge2$ and $0<\alpha<1$. Uniformly for $n\le M$ with $0<\delta=O_k(d^{-\alpha})$, put $p=\delta^{1/(12k)}$. Every graph of the required order, degree and diameter can be recovered from
+\[
+       O_k(ndp\log n)
+\]
+bits. More precisely one can decode a subgraph with only $O_k(ndp)$ unused ports from this many bits, then list all its completions as in Section~\ref{sec:ports}.
+\end{proposition}
+\begin{proof}
+Set $r=\lfloor(k-1)/2\rfloor$, $s=k-1-r$, and $\eta=\sqrt{\delta}$. Both $2r$ and $2s$ are at most $k$. We work with sufficiently large $d$ so that $\delta\le1/4$. We also have $\eta\ge D^{-1}$ since $n\le M\le 1+d+\dots+d^k$ and $D^k-(1+d+\dots+d^k)\ge d^{k-1}$ for $k\ge2$, $d\ge1$.
+
+Call a vertex exceptional if for $t=r$ or $s$ more than $D^t/4$ endpoints are marked there. Lemma~\ref{lem:overlap} gives at most $16n\sqrt\delta$ exceptional vertices. Record these vertices and all incident edges. Separately, sample every edge with probability $p$ independently, obtaining $P$. Waits are always available. For ordinary vertices $x<y$ with $xy$ absent from $P$, count the distinct ordered pairs $(u,v)$ for which the following walks all exist in $P$,
+\begin{equation}\label{eq:test}
+    u\xrightarrow{r}x,\qquad y\xrightarrow{s}v,\qquad
+    u\xrightarrow{k}v .
+\end{equation}
+Reject the edge when the count is at least
+\[
+      T=p^{2k-1}D^{k-1}/16.
+\]
+
+\smallskip\noindent\textbf{True edges.}
+For each rejected true edge and each counted pair, concatenate the first walk, the true edge $xy$ and the second walk. This gives a length-$k$ walk different from the third, which avoids $xy$. Selecting one concatenation per charge is injective because the start, end and steps at times $r,r+1$ recover the pair and edge. The multiplicity estimate in Lemma~\ref{lem:overlap} bounds the number of rejected true edges by
+\begin{equation}\label{eq:true}
+             2n\Delta/T=32nD\delta p^{-(2k-1)} .
+\end{equation}
+This bound is deterministic.
+
+\smallskip\noindent\textbf{Nonedges.}
+For a nonedge $xy$ between ordinary vertices take unmarked endpoints $u\in B_r(x)$ and $v\in B_s(y)$. There are at least $D^{k-1}/4$ pairs by \eqref{eq:ball}. Fix one triple of walks in the full graph for each pair before sampling. A test succeeds if the sample keeps all nonloop edges of the triple. Its probability is at least $p^{2k-1}$.
+
+We count how many tests can use one fixed unoriented edge. For a fixed orientation at position $i$ of the first walk there are at most $D^{i-1}D^s\le D^{k-2}$ pairs. For the second walk use $D^r D^{s-i}\le D^{k-2}$. For position $i$ in the third walk the bound is
+\[
+    D^{\min(r,i-1)+\min(s,k-i)} .
+\]
+This is at most $D^{k-2}$ except at $i=r+1$. At that position let the oriented edge be $a b$. Either $a\ne x$ or $b\ne y$, since $xy$ is absent. In the former case all eligible $u$ lie in $B_r(a)\cap B_r(x)$ and are unmarked at $x$. If the intersection has size greater than $\eta D^r$ there are no such $u$, and otherwise there are at most $\eta D^r$. The latter case gives the same conclusion on the $v$ side. The central position therefore contributes at most $\eta D^{k-1}$ pairs per orientation.
+
+Each test shares a random edge with at most $q= \lceil 8k^2\eta D^{k-1}\rceil$ others. Greedily partition the $J\ge D^{k-1}/4$ tests into $q+1$ classes with no shared random edge inside a class. Classes of size at least $J/(2(q+1))$ contain at least half the tests. Chernoff's lower-tail bound in these classes gives at least $Jp^{2k-1}/4\ge T$ successes except with probability
+\[
+   (q+1)\exp\!\left(-\frac{Jp^{2k-1}}{16(q+1)}\right).
+\]
+The exponent in magnitude is at least a constant depending on $k$ times $p^{2k-1}/\eta\ge\delta^{-1/3}$. This dominates $\log n$ in the stated regime. A union bound over nonedges and Markov's inequality for sample size yield a single sample of at most $2pnd$ edges rejecting every ordinary nonedge.
+
+\smallskip\noindent\textbf{Decoding.}
+Start with stored exceptional and sampled edges. Add every ordinary pair absent from the sample that was not rejected. The resulting $Q$ is a subgraph of the original $G$. Every omitted true edge is charged in \eqref{eq:true}. By \eqref{eq:ball} with $i=1$, the sum of unused port counts of $Q$ is at most
+\[
+    nD\delta+64nD\delta p^{-(2k-1)}=O_k(ndp).
+\]
+Both the sample and the exceptional lists fit the asserted bit bound since $\sqrt\delta\le p$. Storing the missing edges also fits this bound. Alternatively enumerate possible samples and exceptional lists, discard decoded graphs exceeding the degree or unused-port bounds and apply the polynomial completion formula. This proves the proposition.
+\end{proof}
+
+\subsection{From reconstruction to the maximum}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $k\ge2$. For a prime $q$ the halved flag graph of Cames van Batenburg and Korsky \cite[Proposition 3.1]{CK} has diameter $k$, maximum degree at most $(q+1)^{2k}$ and order
+\[
+   L_q=\frac{\prod_{i=1}^{2k+1}(1+q+\dots+q^{i-1})}{(q+1)^k}
+      =q^{2k^2}(1+O_k(1/q)).
+\]
+Take the largest prime $q\le x=d^{1/(2k)}-1$. By Baker, Harman and Pintz \cite{BHP}, $x-q=O(x^{0.525})$ for sufficiently large $x$. Hence for every $L_q\le n\le M$,
+\[
+  \delta=1-\frac{n}{(d+1)^k}
+       =O_k(d^{-0.475/(2k)})=O_k(d^{-2/(9k)}).
+\]
+If $x$ is small we can always use Theorem~\ref{thm:formula} directly. The short interval result is used only to bound cost.
+
+For every relevant order enumerate the descriptions from Proposition~\ref{prop:short}, reconstruct the subgraph and list the completions. The probabilistic proof gives a deterministic algorithm. In particular it suffices to try all exceptional sets of size at most $16n\sqrt\delta$, all incident lists of length at most $d$ per exceptional vertex, and all samples of size at most $2pnd$. Test the unused-port bound displayed at the end of the proposition. The concentration guarantee can be checked in advance by requiring
+\[
+  n^2(q_0+1)\exp\big(-D^{k-1}p^{2k-1}/(64(q_0+1))\big)<1/2,
+\]
+where $q_0$ is the conflict bound in that proof. One may instead use the sufficient test $D^{k-1}p^{2k-1}\ge 64(q_0+1)\lceil\log_2(4n^2(q_0+1))\rceil$. If the test or the hypothesis $\delta\le1/4$ fails, use the full formula at that order.
+
+All sufficiently large $d$ pass these tests throughout the interval of orders. Real powers with fixed rational exponents in the tests can be compared by taking integer powers. Checking each output and removing duplicates by sorting preserve the bound. The total cost is
+\[
+ \exp\!\big(O_k(d^{k+1-1/(54k^2)}\log d)\big)
+     \le \exp\!\big(O_k(d^{k+1-1/(60k^2)})\big).
+\]
+Stopping at the first nonempty order in descending order gives exactly the extremizers.
+
+In the directed case the shift on length-$k$ words on $d$ symbols, appending any one symbol, has diameter at most $k$ even after loops are removed. Hence only orders at least $d^k$ are needed. Apply Theorem~\ref{thm:directed} below at each such order. The number of orders contributes only a polynomial factor.
+\end{proof}
+
+\input{directed}
+
+\section{Checks and scope}
+The accompanying Python implementation evaluates the route expression by sparse multiplication. A failed moment equality cannot be repaired by more visits, since a disagreeing pair of labels stays in the sum of squares. For feasibility only, one may also retain the sets of neighbors already used at each vertex. A union of local lists is realizable precisely when it uses at most $d$ distinct neighbors per vertex, since the accumulated routes can then be relabelled consistently. This second implementation discards multiplicities. At diameter two the program may also discard unions whose repeated destinations already exhaust more than the Moore defect. It counts walks of lengths zero to two, omitting immediate reversals only in the undirected case. Adding edges cannot decrease the excess of walk count over destination count.
+
+The integer test recovers both polynomials for $d=k=1$ using a power-of-two base above the carry bound. Eight degree checks compare the answers and verify the decoded lists. The support test compares entire sets of labelled graphs against direct enumeration for 76 inputs, 41 of them infeasible. It also checks the literal moment support in 66 cases and eight small coefficient totals. The projected computation gives $N(3,2)=10$ and $N^+(2,2)=6$. For example, the latter adjacency lists are
+\[
+ (2,3),\ (1,4),\ (5,6),\ (5,6),\ (2,3),\ (1,4).
+\]
+These are checks at familiar parameters. The general results are proved above. The small-instance program implements the formula and its support projection. It does not implement the asymptotic compression encoders.
+
+For context on the directed example, before loops are removed the case $k=2$ is a zero-one matrix satisfying $A^2=J$, a classical object studied in the literature on central digraphs \cite{central}. The example is used only to bound the cost of listing a whole range of orders.
+
+\paragraph{Contributions.}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the arguments, wrote this draft and implemented the finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{BHP}
+R. C. Baker, G. Harman and J. Pintz,
+\emph{The difference between consecutive primes, II},
+Proc. London Math. Soc. (3) \textbf{83} (2001), 532--562.
+\href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}.
+
+\bibitem{CK}
+W. Cames van Batenburg and S. Korsky,
+\emph{Asymptotically attaining the Moore bound},
+\href{https://arxiv.org/abs/2608.03965v1}{arXiv:2608.03965v1} (2026).
+See Proposition 3.1 and the proof of Theorem 1.1.
+
+\bibitem{central}
+F. Curtis, J. Drew, C.-K. Li and D. Pragel,
+\emph{Central groupoids, central digraphs, and zero-one matrices $A$ satisfying $A^2=J$},
+J. Combin. Theory Ser. A \textbf{105} (2004), 35--50.
+\href{https://doi.org/10.1016/j.jcta.2003.10.001}{doi:10.1016/j.jcta.2003.10.001}.
+
+\bibitem{MS}
+M. Miller and J. \v Sir\'a\v n,
+\emph{Moore graphs and beyond. A survey of the degree/diameter problem},
+Electron. J. Combin., Dynamic Survey DS14, second edition (2013).
+\href{https://doi.org/10.37236/35}{doi:10.37236/35}.
+
+\bibitem{PW}
+G. Pineda-Villavicencio and D. R. Wood,
+\emph{The degree-diameter problem for sparse graph classes},
+\href{https://arxiv.org/abs/1307.4456v3}{arXiv:1307.4456v3} (2014).
+See Section 1 for $N(\Delta,k)$ and the Moore bound.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,10 @@ The [commutator criterion](angular.md) also treats asymptotic symmetry. Neither 
 
 ## Rebuild
 
-Run `sh build.sh` in this folder with Pandoc and pdfLaTeX installed. To check the files as downloaded, run `sha256sum -c SHA256SUMS` before rebuilding. The checksums verify the files only.
+Run `sh build.sh` in this folder with pdfLaTeX installed. To check the files as downloaded, run `sha256sum -c SHA256SUMS` before rebuilding. The checksums verify the files only.
 
 [Other research notes](../../../#other-research-notes)
+
+## Typeset sources
+
+The Markdown files preserve the working text. The archive PDFs build directly from [paper.tex](paper.tex) and [window.tex](window.tex).

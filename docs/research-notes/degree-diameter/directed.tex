@@ -1,0 +1,284 @@
+\section{Digraphs near the directed Moore bound}
+\label{sec:directed}
+
+In a digraph, many vertices can have nearly identical sets of predecessors.
+The undirected argument using two walks through different midpoints
+then fails. We use these large intersections as information about
+the outgoing arcs. Keeping track of \emph{how many} nonarcs escape
+each column test gives two descriptions of the same graph. Their
+combined length is at most the leading cost of a single unrestricted
+adjacency list description.
+
+\begin{theorem}\label{thm:directed}
+Fix $k\ge2$. For $d^k\le n\le 1+d+\cdots+d^k$, all labelled simple
+digraphs on $n$ vertices of maximum outdegree at most $d$ and directed
+diameter at most $k$ can be listed in time
+\[
+  2^{\,nd((k-1)\log_2 d/2+O_k(\log\log d))}.
+\]
+No bound on the maximum indegree is assumed.
+\end{theorem}
+
+\subsection{Walk estimates and the sample}
+
+Set $D=d+1$, $\Delta=D^k-n=O_k(D^{k-1})$. Add one waiting loop at
+every vertex, always available at no cost. Write $A$ for this padded
+adjacency matrix, $R_i(x)$ for the endpoints of $i$-step walks from
+$x$, and $L_i(x)$ for their analogue with the arrows reversed. Thus
+$R_0(x)=L_0(x)=\{x\}$. Write $b_i=\mathbf1^{\mathsf T} A^i$ for the row
+of incoming walk counts.
+
+The matrix $E=A^k-J$, with $J$ all ones, is nonnegative with row sums
+at most $\Delta$. The identity $JA-AJ=AE-EA$ bounds the sum of
+absolute differences between $b_1$ and any constant row of value
+$|R_1(x)|$ by $2D\Delta$. Also $n\le |R_1(x)|D^{k-1}$.
+Telescoping the powers and using the row sum bound on $A$ gives
+\[
+ \|b_1-D\mathbf1^{\mathsf T}\|_1\le 3D\Delta,\qquad
+ \|b_i-D^i\mathbf1^{\mathsf T}\|_1\le 3iD^i\Delta
+ \quad(1\le i\le k).
+\]
+Indeed the difference for $i$ is the difference for 1 multiplied by
+$\sum_{h=0}^{i-1}D^{i-1-h}A^h$. Since $|R_i(x)|D^{k-i}\ge n$,
+the total excess of walk counts over distinct endpoints is at most
+$n\Delta/D^{k-i}$. Reversing the order of summation yields
+\[
+   \sum_x\big||L_i(x)|-D^i\big|\le (3i+1)D^i\Delta .
+\]
+
+Let $\ell=\lceil\log_2 D\rceil$, $p=\rho=1/\ell$,
+$\eta=\ell^{-4k}$, and $\lambda=\ell^{10k}$.
+A hub is a vertex $v$ with $b_i(v)>2D^i$ for some $1\le i\le k$.
+The set $H$ of hubs has size $O_k(\Delta)$. Call a vertex exceptional
+if it is a hub or if for some $0\le i\le k$ it satisfies
+\[
+ \big||L_i(x)|-D^i\big|>\rho D^i
+ \quad\text{or}\quad |R_i(x)\cap H|>\rho D^i .
+\]
+There are $O_k(\Delta/\rho)$ exceptional vertices since
+$\sum_x|R_i(x)\cap H|\le\sum_{v\in H} b_i(v)=O_k(D^i\Delta)$.
+Store the exceptional set and all arcs incident to it. By the estimate
+on $b_1$ these cost $O_k(D\Delta\ell^2)$ bits. A vertex outside the
+exceptional set will be called ordinary. Sample all remaining arcs
+independently with probability $p$ and store the sampled arcs. Call
+the resulting subgraph, including the waiting loops and stored
+exceptional arcs, $P$.
+
+Here is the concentration estimate used below. Suppose $N$ tests
+require at most $h$ sampled arcs each and each test shares a
+random arc with at most $q$ others. Except with probability at most
+\[
+ (q+1)\exp\big(-Np^h/(16(q+1))\big)
+\]
+at least $Np^h/4$ tests succeed. Indeed, greedily color the conflict
+graph with $q+1$ colors. Classes of size at least $N/(2(q+1))$
+contain at least half the tests, and within each such class the
+indicators are independent. Apply the lower-tail Chernoff bound
+at half the mean and sum over these classes.
+
+\subsection{Testing the columns}
+
+Consider an ordinary ordered pair $x,y$ of distinct vertices whose
+arc is absent from $P$. For each $1\le s\le k-1$ set $r=k-1-s$.
+Count distinct pairs $(u,v)$ for which $P$ contains all three walks
+\[
+      u\xrightarrow{r}x,\qquad y\xrightarrow{s}v,\qquad
+      u\xrightarrow{k}v.
+\]
+Exclude $x$ from column $y$ if the count for any split is at least
+$T=\rho p^{2k-1}D^{k-1}/4$. If $x\to y$ is a true arc, a counted
+pair has a second $k$-walk through $x\to y$. For a fixed split,
+choosing one such walk for each counted pair and true arc gives
+distinct walks, since the middle arc is in a prescribed position.
+At most $2n\Delta$ walks of length $k$ have a second such walk
+with the same ordered endpoints, by summing multiplicities at least
+two in $A^k$. Store all mistakenly excluded true arcs separately.
+There are at most $2kn\Delta/T=O_k(n\ell^{2k})$.
+
+For a nonarc $x\to y$ and a fixed split, choose one walk of each
+of the three kinds in the full graph for every
+$(u,v)\in L_r(x)\times R_s(y)$, before sampling. Call the arc
+$a\to b$ at position $r+1$ in the third walk its central arc.
+Call it heavy if it occurs in this position for more than
+$\eta D^{k-1}$ pairs. There are at most $2/\eta$ heavy arcs.
+Every one satisfies
+\begin{equation}\label{eq:dirheavy}
+     |L_r(a)\cap L_r(x)|>\eta D^r ,
+\end{equation}
+because there are at most $D^s$ choices for $v$.
+
+Use only the pairs with nonheavy central arc for the concentration
+estimate. An arc subject to random sampling has a nonhub tail.
+For an occurrence at position $i$ in the first walk there are at
+most $2D^{i-1} D^s$ choices of the pair. In the second walk there
+are at most $2D^r D^{s-i}$. Both bounds are at most $2D^{k-2}$.
+In the third walk the bound is
+\[
+  \min(2D^r,2D^{i-1})\min(D^s,D^{k-i}),
+\]
+which is at most $2D^{k-2}$ outside the central position. Thus the
+conflict degree is at most $(2k)^2(2D^{k-2}+\eta D^{k-1})$.
+If at least $\rho D^{k-1}$ pairs have nonheavy central arc, the
+test excludes $x$ with failure probability at most
+$O_k(D^k)\exp(-\Omega_k(\ell^{2k}))$. A union bound over pairs
+and splits, together with Markov's inequality for sample size,
+gives a choice of $P$ using at most $4pnd$ random arcs for which
+all such exclusions hold.
+
+Fix this sample. Let $F_y$ be the ordinary $x\ne y$ for which
+$x\to y$ is a nonarc and the test does not exclude $x$.
+For every $x\in F_y$ and every split, the union of $R_s(b)$ over
+the heavy arcs $a\to b$ above covers all but at most
+$\rho D^s/(1-\rho)$ elements of $R_s(y)$. Indeed, each uncovered
+$v$ accounts for $|L_r(x)|$ nonheavy pairs. These hidden sets
+$F_y$ are used by the encoder only.
+
+\subsection{From surviving nonarcs to short row lists}
+
+Give each ordinary $y$ the largest index $j\in\{1,\ldots,k-1\}$
+with $|F_y|\ge\lambda D^j$, or $j=0$ if none exists.
+For every index we have $|F_y|<\lambda D^{j+1}$. Store the indices.
+For each $j\ge1$ choose at most
+$\lceil 3n\log n/(\lambda D^j)\rceil$ vertices meeting all the sets
+$F_y$ of this index. This is possible by uniform independent draws
+and a union bound. Discard any exceptional vertices drawn, which belong to none of these sets. We use $\log$ here for the natural logarithm. Use
+$s=k-j$, $r=j-1$. For each chosen $x$, there are at most
+$2D^r/\eta$ vertices $a$ satisfying \eqref{eq:dirheavy}, since
+\[
+   \sum_a |L_r(a)\cap L_r(x)|
+      =\sum_{u\in L_r(x)} |R_r(u)|\le 2D^{2r}.
+\]
+For every such $a$ take all its outneighbors $b$, including itself.
+This makes at most $2D^j/\eta$ entries per chosen $x$.
+
+For each $y$ of index $j\ge1$, fix a chosen $x\in F_y$.
+Record pointers to the at most $2/\eta$ entries $b$ from its heavy
+arcs. Put $S_y=\bigcup_b (R_s(b)\setminus H)$ using just these
+pointers. The preceding coverage estimate, ordinariness of $y$,
+and the lower bound on $|R_s(y)|$ give
+\[
+   |S_y\cap R_s(y)|\ge (1-O_k(\rho))D^s .
+\]
+Consequently all but $O_k(\rho D)$ of the padded outneighbors $z$
+of $y$ satisfy
+\[
+   |S_y\cap R_{s-1}(z)|\ge D^{s-1}/2 .
+\]
+This follows by summing these intersection sizes over $z$, each
+summand being at most $D^{s-1}$.
+
+To avoid sending the full sets, choose a second independent sample
+$P'$ of arcs with probability $p$, again including all waits.
+For every $y,z$ satisfying the last display with $s\ge2$, choose
+one walk to each indicated target. Each random arc occurs on
+at most $(s-1)D^{s-2}$ of these walks, by counting the possible
+suffixes. The concentration estimate and a union bound give
+a choice of at most $4pnd$ sampled arcs preserving at least
+$p^{s-1}D^{s-1}/8$ distinct targets for every such pair.
+For $s=1$ the same conclusion is automatic.
+
+Independently for each $s$, retain nonhub targets in a set $V_s$
+with probability $\tau_s=\min(1,\ell^{2k}/D^{s-1})$ per target.
+By Chernoff bounds we can simultaneously arrange that each
+$R_s(b)\cap V_s$ has size at most $2\tau_s D^s$ and that at least
+$\tau_s p^{s-1} D^{s-1}/16$ of the preserved targets for every
+indicated pair are retained. Indeed when $\tau_s<1$ the latter
+expected counts are at least $\ell^{2k-s+1}/8$, and otherwise
+there is no thinning.
+
+Store $P'$ and for each dictionary entry store just
+$R_s(b)\cap V_s$. The decoder can form $S_y\cap V_s$ by union.
+Including pointers and delimiters, the dictionaries and their
+indices use at most
+\[
+ O_k\left(n\ell/\eta+
+  \sum_{j=1}^{k-1}
+  \left(1+\frac{n\ell}{\lambda D^j}\right)
+  \frac{D^j}{\eta}\,D\ell^{2k+1}\right)=o(nd)
+\]
+bits. Form the list of all $z$ reaching at least
+$\tau_s p^{s-1}D^{s-1}/16$ distinct elements of $S_y\cap V_s$
+in $s-1$ steps in $P'$. Its size is at most
+\[
+  \frac{2D^{s-1}|S_y\cap V_s|}{\tau_s p^{s-1}D^{s-1}/16}
+       =O_k(\eta^{-1}p^{1-s}D^s),
+\]
+since each retained target has incoming walk count at most
+$2D^{s-1}$. All but $O_k(\rho D)$ true outneighbors lie on the list.
+Store the exceptions explicitly. This completes the row construction.
+
+\subsection{Length and decoding}
+
+The common data cost $O_k(nd)$ bits. All exceptional arcs,
+samples, corrections and pointers can be stored as lists of
+integers of $O_k(\ell)$ bits each. There are two ways to finish.
+In a row of index $j$ the remaining arcs form a subset of at most
+$d$ elements of a list of size $D^{k-j}\ell^{O_k(1)}$,
+using the whole vertex set for index zero. In a column of the
+same index the sampled test leaves a list of size at most
+$\lambda D^{j+1}+d$ after we store any indegree beyond $d$
+separately. Such surplus arcs total at most $3D\Delta$ by the
+bound on $b_1$.
+
+Store the cardinality and lexicographic subset rank in each list.
+For a list of length $m$ this takes at most
+$d\log_2(e\max(m,d)/d)+O(\ell)$ bits by the binomial bound.
+Thus the two costs at a vertex, apart from common data, are at most
+\[
+ d\big((k-j-1)\log_2 d+O_k(\log\ell)\big),\qquad
+ d\big(j\log_2 d+O_k(\log\ell)\big).
+\]
+Choose the shorter \emph{whole} description, with a bit specifying
+rows or columns. Adding these bounds and dividing by two proves
+the claimed length. All lists can be reconstructed from the
+common data before decoding any subset rank. Parsing, unranking
+and testing the resulting graph take polynomial time for fixed $k$.
+Enumerating descriptions up to the length bound therefore proves
+Theorem~\ref{thm:directed}. Repeated outputs may be discarded by
+sorting. As throughout, the estimates hold for sufficiently large
+$d$ with effective thresholds, and the finitely many smaller degrees
+can use unrestricted enumeration.
+
+\subsection{Why a logarithmic factor remains}
+
+\begin{proposition}
+For each fixed $k\ge2$ there are $d^{\Omega_k(d^{k+1})}$ distinct
+labelled digraphs of order $d^k$, maximum outdegree at most $d$
+and diameter at most $k$.
+\end{proposition}
+
+\begin{proof}
+Use the words of length $k$ on a $d$-letter alphabet partitioned
+into $U,W$ with $|U|=\lfloor d/k\rfloor$. Normally a step appends
+a letter $b$ and drops the first letter. When $b\in U$ and
+$a_2,\ldots,a_k\in W$, replace the step from $a_1\cdots a_k$ by
+\[
+   (a_1,\ldots,a_k)\longmapsto
+    (\pi_{a_1,a_3,\ldots,a_k,b}(a_2),a_3,\ldots,a_k,b),
+\]
+where each indexed permutation of $W$ is chosen independently.
+
+In $k$ steps the special rule can apply at most once. Its appended
+letter remains in the last $k-1$ positions at the start of every
+subsequent step in this window. Membership in $U$ or $W$ is
+unchanged by a permutation. Thus prescribed initial and terminal
+words determine the membership pattern of the appended letters,
+and hence when the rule applies. If it does not apply at step $k$,
+the appended letters are exactly the terminal word, since a
+modified first letter disappears on the next step. If it applies
+at step $k$, the last $k-1$ appended letters are known from the
+terminal word. The first letter just before this last step is
+the last letter of the initial word. The permutation index is
+therefore known, and inversion uniquely determines the first
+appended letter. This gives a walk of length $k$ for every pair.
+
+Delete all loops. Distances do not increase, and no special arc
+was a loop since its input ends in $W$ and its output in $U$.
+The last letter of each output identifies the appended letter,
+so all permutation choices are recoverable. Their number is
+$(|W|!)^{d |W|^{k-2}|U|}=d^{\Omega_k(d^{k+1})}$.
+\end{proof}
+
+This example concerns the full range of orders in
+Theorem~\ref{thm:directed}. It gives no lower bound for listing only
+the digraphs whose order is largest possible.

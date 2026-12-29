@@ -1,0 +1,276 @@
+\input{style}
+\title[Transfer matrices for tetrahedron packing]{A transfer-matrix series for tetrahedron packing\\and a computable packing of optimal density}
+\newcommand{\del}{\delta_{\mathrm T}}
+\newcommand{\Ball}{\mathcal B}
+\begin{document}
+\begin{abstract}
+For freely rotating regular tetrahedra in three dimensions we give a
+nonnegative rational series for the supremal upper packing density.
+Each coefficient uses the leading degree of a polynomial matrix trace
+with explicit local tests. Truncation at side $L$ costs
+$\exp(O(L^2\log L))$ bit operations and loses at most $72/L$.
+We also construct a computable packing with rational vertices whose
+occupied volume in every ball of radius $R\ge1$ centered at the origin
+differs from the optimal density times the ball volume by $O(R^2)$.
+The construction treats arbitrary packings in the upper bound.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let $\del$ denote the supremum over packings by congruent regular
+tetrahedra with disjoint interiors of
+\[
+ \limsup_{R\to\infty}
+ \frac{\vol(\Ball_R\cap\bigcup P)}{\vol(\Ball_R)} ,
+ \qquad \Ball_R=\{x\in\R^3:\|x\|_2\le R\}.
+\]
+Here $P$ is the family of tetrahedra. See Bezdek and Kuperberg
+\cite[\S8.4]{BK}. We use the tetrahedron $K$ with vertices
+$(\pm2,\pm2,\pm2)$ of positive coordinate product. Its volume is
+$v=64/3$ by the determinant formula. Its inradius and circumradius
+are $2/\sqrt3$ and $2\sqrt3$ respectively. Reflections add no copies
+since a coordinate transposition preserves $K$.
+
+\begin{theorem}\label{series}
+For $L=2^j$, $j\ge5$, let $M_L(X)$ be the explicit polynomial matrix
+in Section~\ref{matrix}, and set
+\[
+   A_L=\frac{64}{3L^3}\deg_X\tr\big(M_L(X)^L\big).
+\]
+Then
+\[
+ \boxed{\displaystyle
+ \del=A_{32}+\sum_{j=5}^\infty (A_{2^{j+1}}-A_{2^j})},
+ \qquad
+ 0\le \del-A_L\le 1-\left(\frac{L-8}{L+16}\right)^3\le 72/L .
+\]
+All summands are nonnegative. The partial sum through $A_L$ is
+computable in $\exp(O(L^2\log L))$ bit operations.
+\end{theorem}
+
+\begin{theorem}\label{packing}
+There is an algorithm that, given any integer $R\ge1$, lists the
+rational vertices of all tetrahedra meeting $\Ball_R$ in a single
+fixed packing $P_*$ satisfying
+\[
+       \vol(\Ball_R\cap\bigcup P_*)=\del\,\vol(\Ball_R)+O(R^2).
+\]
+The estimate holds for every real $R\ge1$.
+\end{theorem}
+
+The first statement specifies a real number by integer operations
+with a modulus of convergence. At precision $2^{-p}$ it suffices to
+use $j=p+7$. This is an expensive representation. It does not establish
+the optimality of a proposed small cell or give a useful decimal record.
+For harmonic upper bounds see \cite{OV}. Existence of a density maximizer is classical \cite{Groemer}.
+The second statement concerns effective realization, with a boundary
+error. A sequence of dense periodic packings alone does not furnish
+such a realization.
+
+\section{A finite alphabet and a trace}\label{matrix}
+Use one symbol per half-open unit lattice cube in the torus of
+side $L$. A symbol is empty or a pair $(a,q)$, where
+\[
+ a\in\{0,\ldots,L-1\}^3,\qquad
+ q\in\{-L,\ldots,L\}^4,\quad \|q\|_\infty=L.
+\]
+In cube $i+[0,1)^3$ put the center at $i+a/L$. The solid may extend
+into other cubes.
+Its rotation sends an imaginary quaternion $x$ to
+$q x\bar q/\|q\|_2^2$. All vertices are rational. Distinct symbols
+can describe the same orientation. At most one center can belong
+to a given cube because distinct centers have distance at least
+$4/\sqrt3>\sqrt3$.
+
+Two occupied cells are compatible if the tetrahedra have disjoint
+interiors. To test this, seek a nonzero normal $b$ and scalar $c$ such
+that $b\cdot x\le c\le b\cdot y$ for every pair of vertices $x,y$ of
+the first and second tetrahedra. Try all six normalizations $b_i=\pm1$
+with the other components in $[-1,1]$. These rational linear tests
+are exact by separation of convex interiors and allow contact. Only
+cell differences of sup norm at most eight need checking, using all
+periodic translates within range. Indeed a difference of at least nine
+in one component forces center distance greater than eight, while
+$4\sqrt3<8$.
+
+A layer is an $L$-by-$L$ array of symbols with horizontal periodicity.
+A state is a sequence of eight layers passing every internal test,
+including those across horizontal seams. The entry from $(s_1,\ldots,s_8)$
+to $(s_2,\ldots,s_8,s_9)$ is $X^{w(s_9)}$ when all nine layers together
+pass the tests, where $w$ counts occupied symbols. Other entries are
+zero. Displacements between layers at this step use their ordinary
+heights in the stack.
+
+A closed walk of length $L$ gives a periodic array: the overlap
+condition forces each component of every state to be the corresponding
+past layer. Conversely an admissible array gives a closed walk, including
+across the last seam. Every interaction occurs inside a consecutive
+nine-layer stack of the periodic extension. The trace is nonzero
+because the empty walk of layers contributes $1$. Coefficients are
+nonnegative, and the exponent of each walk counts exactly one period's
+centers. Thus $A_L$ is the greatest density among these arrays.
+The alphabet for $2L$ includes a copy of that for $L$ by doubling
+$a$ and $q$. Repetition gives $A_L\le A_{2L}\le\del$.
+
+For a purely integer version of the formula let
+\[
+   S=1+L^3((2L+1)^4-(2L-1)^4),\qquad
+   d=1+L^3\lceil\log_2 S\rceil,\qquad W=\tr(M_L(2^d)^L).
+\]
+There are at most $S^{L^3}$ labeled arrays because the first layer
+index is fixed, and the array determines every state in the trace.
+Each coefficient is therefore strictly less than $2^d$.
+If $\ell(W)$ is the number of binary digits of $W$, the degree
+in Theorem~\ref{series} is exactly $\lfloor(\ell(W)-1)/d\rfloor$.
+This uses no optimization oracle. The empty configuration gives
+$W\ge1$.
+
+The alphabet has $O(L^6)$ symbols since the quaternion uses the
+boundary of a four-dimensional box. There are at most
+$(O(L^6))^{8L^2}$ states. Enumerating states and pairs, applying
+the fixed-dimensional rational tests, and multiplying the matrices
+$L$ times meet the asserted bit bound. Degrees never exceed $L^3$
+and coefficient bit lengths are $O(L^3\log L)$ by counting walks.
+A maximizing array can be recovered deterministically by taking the
+first contributing walk in a fixed order, using coefficient tests on
+the remaining powers to extend one state at a time.
+
+\section{The error bound for unrestricted packings}
+We first justify a local count used below. For a packing $P$ let
+$n_P(E)$ count centers in $E$. Since the circumradius is less than
+four and the unit balls at centers have disjoint interiors,
+\begin{equation}\label{boundary}
+   |v n_P(\Ball_R)-\vol(\Ball_R\cap\bigcup P)|=O(R^2)
+   \qquad (R\ge1)
+\end{equation}
+uniformly in $P$. Indeed all contributing discrepancies are within
+four of the boundary and their unit balls lie in a shell of thickness
+ten. Thus for any fixed $s>0$ and $\eta>0$ a translate of a half-open
+cube of side $s$ contains centers of some packing having total mass
+$v n_P\ge(\del-\eta)s^3$. To see this, use a near-extremal packing
+along its high-density subsequence, partition space into such cubes
+and average over cubes meeting the ball. Their total volume is at
+most $\vol(\Ball_{R+\sqrt3s})$.
+
+\begin{lemma}\label{rounding}
+Scale only the centers of an arbitrary packing about the origin by
+$\lambda=1+16/L$. Round each new center down to the mesh $1/L$
+coordinatewise. Its orientation can be rounded to the quaternion
+alphabet so that the resulting tetrahedra still pack.
+\end{lemma}
+\begin{proof}
+Represent a rotation by a unit quaternion $u$, rescale $u$ to
+sup norm one, multiply by $L$, and round to nearest integers.
+One component has absolute value $L$. Before normalization the
+error after division by $L$ is at most $1/L$ in Euclidean norm.
+Normalizing changes the estimate to $2/L$ relative to $u$ by the
+triangle inequality. The error of the induced rotation in operator
+norm is at most $4/L$ by subtracting the two unit-quaternion products.
+Hence the total displacement relative to the unrounded, translated
+but unscaled solid is bounded by
+\[
+                 (\sqrt3+8\sqrt3)/L<16/L .
+\]
+Since $K$ contains the centered unit ball, $K+(16/L)\Ball_1
+\subseteq\lambda K$. Each rounded copy therefore lies inside the
+corresponding fully dilated original copy. The latter have disjoint
+interiors.
+\end{proof}
+
+Take $s=(L-8)/\lambda$, translate the selected center cube to
+$[0,s)^3$, and apply Lemma~\ref{rounding}. The new centers lie in
+$[0,L-8)^3$. Repeating with period $L$ is safe because different
+copies of the center cube have a gap of at least eight along one
+axis. The array realizes density at least $(\del-\eta)(s/L)^3$.
+Letting $\eta\downarrow0$ proves the first error bound of
+Theorem~\ref{series}. Use $1-(1-x)^3\le3x$ for the second.
+The series now follows by telescoping.
+
+\section{A single computable extremizer}
+To join different periods we need control of portions of a period.
+A bound on a whole cell does not by itself give this.
+
+\begin{lemma}[Local replacement]\label{local}
+For every packing $P$ and bounded Borel center region $E$,
+\[
+                 v n_P(E)\le\del\,\vol(E+\Ball_8).
+\]
+One may replace the expanded set on the right by any bounded Borel
+set containing it.
+\end{lemma}
+\begin{proof}
+Choose a positive integer $h$ large enough that translates of the
+expanded region by $h\Z^3$ are disjoint and the copied patches are
+mutually separated. Use the maximizing array at side $L$ as background,
+shifted uniformly over one period. Remove all background centers in
+the periodic copies of the expanded region and insert the centers of
+$P$ in $E$ with their original orientations at each site. The
+separation margin ensures a packing. Its period can be taken to be
+$\operatorname{lcm}(h,L)$ in each coordinate. In expectation the mass
+removed per site is $A_L\vol(E+\Ball_8)$, by integration of the shifted
+center measure over a period. The expected density is at most $\del$,
+giving
+\[
+  v n_P(E)\le A_L\vol(E+\Ball_8)+(\del-A_L)h^3.
+\]
+The integer $h$ stays fixed as $L\to\infty$. The argument works
+verbatim with a bounded Borel superset and $h$ large enough for it.
+For general Borel $E$ the expanded set is Lebesgue measurable as
+an analytic set, or one may take Borel supersets and use outer regularity.
+\end{proof}
+
+Let $P_L$ be the deterministically selected $L$-periodic array.
+For every spherical shell $E=\{a\le\|x\|<b\}$ with
+$L\le a\le b\le2L$,
+\begin{equation}\label{shell}
+               v n_{P_L}(E)=\del\,\vol(E)+O(L^2)
+\end{equation}
+uniformly in the two radii. The upper bound follows from
+Lemma~\ref{local}. Apply that lemma also to $C\setminus E$ where
+$C=[-3L,3L)^3$. Enlarging either region by eight adds $O(L^2)$
+volume, by the areas of the cube and the two spherical boundaries,
+even for thin shells. Subtract the resulting upper bound for the
+complement from $v n_{P_L}(C)=A_L\vol(C)$ and use
+Theorem~\ref{series}. This proves the lower bound.
+
+For each dyadic $L\ge32$ keep just the centers of $P_L$ in
+$L+4\le\|x\|<2L-4$. Adjacent retained shells have radial gap eight,
+so their union defines a packing $P_*$. Up to any radius $R$,
+\eqref{shell} applies to each retained portion, including a final
+partial shell. The omitted collars cost $O(L^2)$ at each scale.
+The sum of the squared dyadic scales up to $R$ is $O(R^2)$, which
+proves Theorem~\ref{packing} by \eqref{boundary}. Whether to include
+a center is decided by comparing rational squared norms. Only scales
+up to $R+4$ can contribute. Intersection of a rational tetrahedron
+with the closed ball is decidable by minimizing squared distance
+over each face, edge, vertex and the interior, using exact rational
+projections. This finishes the effective construction.
+
+\section{What is effective}
+For a requested precision one needs only the finite integer trace.
+For the infinite packing one also needs the configurations. Choose
+the same ordering of symbols at every call. A query at a larger
+radius then returns exactly the earlier tetrahedra where the regions
+overlap. The local replacement argument is essential for the surface
+error: an arbitrary fraction of a periodic cell could otherwise have
+density appreciably lower than the cell average.
+
+The constants $8$ and $16$ are chosen for simple rational indexing
+and rounding. The construction trades speed for a guaranteed modulus.
+For example $L=32$ already gives a horizontal layer with $1024$
+individual cells. The companion script tests the rotation bound on
+rational examples and verifies the periodic seam calculation in a
+one-dimensional analogue. It does not evaluate a full three-dimensional
+trace at this size.
+
+\begin{thebibliography}{9}
+\bibitem{BK} A. Bezdek and W. Kuperberg,
+\emph{Dense packing of space with various convex solids}, \S8.4,
+\arx{1008.2398}, 2010.
+\bibitem{Groemer} H. Groemer, \emph{Some basic properties of packing and
+covering constants}, Discrete Comput. Geom. \textbf{1} (1986), 183--193.
+\bibitem{OV} F. M. de Oliveira Filho and F. Vallentin,
+\emph{Computing upper bounds for the packing density of congruent copies
+of a convex body}, \arx{1308.4893}, v3, 2016.
+\end{thebibliography}
+\end{document}

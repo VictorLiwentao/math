@@ -1,0 +1,306 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.92in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={A uniformly mixing binary sequence with maximal interlaced correlation}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\TV}{\mathrm{TV}}
+\title[Uniform mixing and interlaced correlation]{A uniformly mixing binary sequence with\\ maximal interlaced correlation}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Draft December 26, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\begin{document}
+\begin{abstract}
+A strictly stationary sequence of fair signs can have both
+$\phi(n)=O((\log n)^{-1/4})$ and $\rho^*(n)=1$ for every $n$.
+This disproves a conjecture of Bradley. At every fixed separation,
+ordinary sums on two arithmetic progressions have correlation
+tending to one. The construction uses independent randomization
+with means given by clipped moving averages at dyadic scales.
+Across a single time cut the squared effects of the scales are
+summable. In sums over long progressions the same scales contribute
+coherently to a common random variable.
+\end{abstract}
+\maketitle
+
+\section{The question and the example}
+
+For a sequence $X=(X_t)_{t\in\Z}$ put $\F_S=\sigma(X_t:t\in S)$
+for $S\subseteq\Z$. The one-sided uniform mixing coefficient is
+\[
+ \phi(n)=\sup_{k\in\Z}\ \sup_{A,B}
+            |\PP(B\mid A)-\PP(B)|,
+ \quad A\in\F_{(-\infty,k]},\ \PP(A)>0,\quad
+ B\in\F_{[k+n,\infty)}.
+\]
+The interlaced maximal correlation coefficient is
+\[
+      \rho^*(n)=\sup_{\operatorname{dist}(S,T)\ge n}
+         \sup_{F,G}|\Corr(F,G)| ,
+\]
+where $S,T$ are nonempty index sets and $F,G$ are nonconstant
+square-integrable variables measurable with respect to $\F_S,\F_T$,
+respectively. The sets may alternate arbitrarily often.
+
+Bradley \cite[p.~226]{B97} conjectured that $\phi(n)\to0$
+implies $\rho^*(n)\to0$. In \cite[Question~2, p.~114]{B05} he
+recorded Walter Philipp's contrary prediction. We prove the negative
+answer even with two states.
+
+\begin{main}\label{main}
+There exists a strictly stationary sequence of fair signs for which
+\[
+       \phi(n)=O\big((\log n)^{-1/4}\big),\qquad
+                   \rho^*(n)=1\quad(n\ge1).
+\]
+For each fixed $h\ge1$, as $N\to\infty$,
+\[
+  \Corr\left(\sum_{\substack{1\le t\le N\\ t\equiv0\bmod 2h}}X_t,
+             \sum_{\substack{1\le t\le N\\ t\equiv h\bmod 2h}}X_t\right)
+                \longrightarrow 1 .
+\]
+\end{main}
+
+The corresponding implication for Markov chains is a separate
+question \cite[Question~5]{B05}. Shmalo \cite{S} gives
+$\rho^*(n)\le 2\sqrt{2\phi(n)}$ for Markov chains on standard
+Borel spaces, including nonhomogeneous chains. See also He \cite{He}
+and Liu \cite{L}. Those proofs exploit the Markov property to bound
+the effect of each additional alternation. In the example here, an
+input that predates the observed interval by a long time can affect
+many later outputs, even after conditioning on the intervening
+observations.
+
+\subsection*{Definition of the process}
+Let $(A_i)_{i\in\Z}$ be independent fair signs, and
+$(U_i)_{i\in\Z}$ independent uniform variables on $[0,1]$,
+independent of the signs. Set
+\[
+ q_j=2^j,\qquad K_j=j^{1/4},\qquad
+ Z_{j,t}=q_j^{-1/2}\sum_{i=t-q_j}^{t-1} A_i,
+ \qquad [x]_K=\max(-K,\min(x,K)).
+\]
+Define
+\begin{equation}\label{definition}
+ M_t=c\sum_{j\ge1}\frac{[Z_{j,t}]_{K_j}}{j\sqrt{q_j}},
+ \qquad
+ X_t=2\mathbf1_{\{U_t\le (1+M_t)/2\}}-1,\qquad c=\tfrac18.
+\end{equation}
+The series converges uniformly and
+$|M_t|\le c\sum_{j\ge1}2^{-j/2}<1/2$.
+The definition commutes with time shifts. Each $M_t$ is symmetric
+in law by negating all signs, hence $X_t$ is fair. Conditional on
+the entire sign sequence, the outputs are independent with means
+$M_t$. In particular every finite output string has positive
+probability.
+
+\section{Forgetting the past at a single cut}
+
+By stationarity cut at time zero. Compare two arbitrary past inputs
+$(A_i)_{i\le0}$ and $(A_i')_{i\le0}$, using the same fixed future inputs
+$(A_i)_{i>0}$. For $t\ge1$ a scale $j$ with $q_j<t$ reads no past
+signs. At every other scale clipping gives a deterministic bound,
+so
+\begin{equation}\label{det}
+              |M_t-M'_t|\le 2c\sum_{j:q_j\ge t}j^{-3/4}2^{-j/2}.
+\end{equation}
+For $2^{\ell-1}<t\le2^\ell$ the right side is at most
+$C\ell^{-3/4}2^{-\ell/2}$. Consequently, for $n\ge2$,
+\begin{equation}\label{energy}
+      \sum_{t\ge n}|M_t-M_t'|^2
+         \le C\sum_{\ell\ge\lceil\log_2 n\rceil}\ell^{-3/2}
+         \le C'(\log n)^{-1/2}.
+\end{equation}
+
+Here is the comparison that converts this energy estimate into
+uniform mixing. Two Bernoulli laws with parameters
+$p,p'\in[1/4,3/4]$ have squared Hellinger distance
+$\sum_x(\sqrt{P(x)}-\sqrt{P'(x)})^2\le2(p-p')^2$.
+This squared distance equals $2-2\sum_x\sqrt{P(x)P'(x)}$.
+The affinity $\sum_x\sqrt{P(x)P'(x)}$ multiplies for independent
+products, so the squared distance for a finite product is at most
+the sum of the individual squared distances. Total variation
+$\sup_B|P(B)-P'(B)|$ is at most the Hellinger distance by
+Cauchy--Schwarz applied to the difference of squares.
+
+Apply this comparison to the outputs at times $n,\ldots,L$,
+given all the signs. Equations \eqref{det}--\eqref{energy} show
+that for any two past inputs the distance is bounded by
+$C(\log n)^{-1/4}$ uniformly in the common future input and $L$.
+Integrating over that common input preserves the bound.
+Cylinder approximation for the sum of the two laws extends the
+bound to the entire future.
+
+The past outputs are measurable with respect to
+$\sigma(A_i,U_i:i\le0)$. Given these inputs the output future
+from time $n$ has precisely the integrated law just considered.
+Conditioning on any positive-probability past event only changes
+the mixture over past inputs. Two mixtures of a family of laws
+at pairwise distance at most $b$ have distance at most $b$,
+by integrating the pairwise bounds. This proves the assertion
+about $\phi$.
+
+
+\section{A common leading term on every progression}
+
+Write $S_N=\sum_{i=1}^N A_i$, $J=\lfloor\log_2 N\rfloor$,
+$H_J=\sum_{j=1}^J j^{-1}$. For $b\ge1$ and $a\in\Z$ put
+$D=\{t:1\le t\le N,\ t\equiv a\bmod b\}$.
+
+\begin{lemma}\label{common}
+There is an absolute $C<\infty$ such that for $N\ge2$,
+\[
+       \left\|\sum_{t\in D}X_t-\frac{cH_J}{b}\,S_N\right\|_2
+                    \le C\sqrt N .
+\]
+\end{lemma}
+
+\begin{proof}
+First, $\|\sum_{t\in D}(X_t-M_t)\|_2\le\sqrt N$ by conditional
+independence, conditional centring and the bound one on each
+conditional variance. We analyze the sum of the conditional means.
+For each $j$ set
+\[
+          V_j=\frac{1}{\sqrt{q_j}}
+                        \sum_{t\in D}[Z_{j,t}]_{K_j}.
+\]
+Since $\|Z_{j,t}\|_2=1$, the part beyond the size of the sample
+satisfies
+\begin{equation}\label{late}
+   \sum_{j>J}\frac{\|V_j\|_2}{j}
+           \le \sum_{j>J}\frac{N}{j\sqrt{q_j}}\le C\sqrt N .
+\end{equation}
+
+For $j\le J$ write $q=q_j$ and
+$E_t=[Z_{j,t}]_{K_j}-Z_{j,t}$. Symmetry centres $E_t$, and the
+fourth moment of the normalized sum of $q$ independent fair signs
+is $3-2/q$. Therefore
+\[
+             \E E_t^2\le \E Z_{j,t}^4/K_j^2\le 3j^{-1/2}.
+\]
+For $|s-t|\ge q$ the windows are disjoint and $E_s,E_t$ are
+independent. Each $t$ has at most $2q-1$ terms with potentially
+nonzero covariance, each bounded by $3j^{-1/2}$ in absolute value.
+Consequently
+\begin{equation}\label{clipping}
+     \left\|V_j-\frac1q\sum_{t\in D}\sum_{i=t-q}^{t-1}A_i\right\|_2
+                       \le\sqrt{6N}\,j^{-1/4}.
+\end{equation}
+The loss from clipping is thus summable after multiplication by
+$1/j$. This step uses the distribution of typical windows. The
+single-cut bound \eqref{det} needed control even of the most
+atypical ones.
+
+In the linear term on the left of \eqref{clipping}, the coefficient
+of $A_i$ is $q^{-1}|D\cap[i+1,i+q]|$. For $1\le i\le N-q$
+this differs from $1/b$ by at most $1/q$, since every $b$
+consecutive integers include exactly one in the chosen residue
+class. For the remaining indices of the two sums only the intervals
+$[1-q,0]$ and $[N-q+1,N]$ matter, each of size $q$ and with
+coefficient differences at most one. Orthogonality gives
+\begin{equation}\label{boundary}
+    \left\|\frac1q\sum_{t\in D}\sum_{i=t-q}^{t-1} A_i
+              -\frac1b S_N\right\|_2
+            \le \frac{\sqrt N}{q}+\sqrt{2q}.
+\end{equation}
+Summing \eqref{clipping} and \eqref{boundary} over $j\le J$ with
+weights $c/j$ costs $O(\sqrt N)$, since
+$\sum_{j\ge1}j^{-5/4}<\infty$ and
+$\sum_{j\le J}2^{j/2}\le C\sqrt N$. Combining with \eqref{late}
+and the conditional noise bound proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For each fixed $b$, divide the sum in Lemma~\ref{common} by
+$cH_J\sqrt{N}/b$. The resulting centred random variable differs
+from $S_N/\sqrt N$ in $L^2$ by at most $Cb/(cH_J)\to0$.
+The common comparison variable has norm one for each $N$.
+Thus any two residue sums for the same fixed $b$ have correlation
+tending to one. Taking $b=2h$ and residues $0,h$ gives two
+sets at distance at least $h$. The sums are functions of the
+observed $X$ alone. Hence $\rho^*(h)=1$ for every $h\ge1$.
+\end{proof}
+
+
+\newpage
+\section{Event dependence and variance}
+
+The correlation in Theorem~\ref{main} can also be detected by signs
+of the sums. Define the interlaced strong mixing coefficient
+\[
+ \alpha^*(h)=\sup_{\operatorname{dist}(S,T)\ge h}
+        \sup_{A\in\F_S,\ B\in\F_T}|\PP(A\cap B)-\PP(A)\PP(B)|.
+\]
+For every fixed $h$, take $A_N,B_N$ to be the events that the two
+respective sums in Theorem~\ref{main} are positive. By
+Lemma~\ref{common} and the independent-sign central limit theorem,
+after division by $cH_J\sqrt N/(2h)$ the pair of sums converges
+jointly in distribution to $(Z,Z)$ for a standard normal $Z$.
+The coordinate axes have zero probability under the limiting law,
+so
+\[
+       \PP(A_N),\ \PP(B_N),\ \PP(A_N\cap B_N)
+                           \longrightarrow \tfrac12.
+\]
+It follows that $\alpha^*(h)=1/4$, the maximum possible value
+by Cauchy--Schwarz for indicators.
+
+Taking $b=1$ in Lemma~\ref{common} also gives
+\[
+       \Var\left(\sum_{t=1}^N X_t\right)
+                    \sim c^2 N(\log\log N)^2 .
+\]
+This example itself satisfies a central limit theorem after
+normalization by its standard deviation, by Lemma~\ref{common}
+and the independent-sign central limit theorem. The general central
+limit questions discussed after Question~2 in \cite{B05} are separate
+from the implication resolved here.
+
+\section*{Provenance}
+Wentao Li initiated this investigation. ChatGPT (OpenAI) developed
+the construction and prepared the manuscript.
+
+
+\begin{thebibliography}{B97}
+\raggedright
+\bibitem[B97]{B97}
+R. C. Bradley. Every lower psi-mixing Markov chain is interlaced rho-mixing.
+\emph{Stochastic Process. Appl.} \textbf{72} (1997), 221--239.
+\href{https://doi.org/10.1016/S0304-4149(97)00090-2}{doi:10.1016/S0304-4149(97)00090-2}.
+
+\bibitem[B05]{B05}
+R. C. Bradley. Basic properties of strong mixing conditions. A survey
+and some open questions. \emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{doi:10.1214/154957805100000104}.
+\href{https://arxiv.org/pdf/math/0511078\#page=8}{arXiv:math/0511078}, Question~2.
+
+\bibitem[He]{He}
+Z. He. One-sided phi mixing controls interlaced maximal correlation
+in Markov chains. Preprint, December 2026.
+\href{https://doi.org/10.5281/zenodo.24701087}{doi:10.5281/zenodo.24701087}.
+
+\bibitem[L]{L}
+Z. Liu. Interlaced maximal correlation of uniformly mixing Markov chains.
+\href{https://github.com/ffxrqyzby954-create/bradley-interlaced-mixing}{Preliminary
+research draft}, 25 December 2026.
+
+\bibitem[S]{S}
+Y. Shmalo. Phi-mixing implies interlaced rho-mixing for Markov chains.
+\href{https://github.com/yspennstate/phi-mixing-interlaced-rho-mixing-markov}{Preprint},
+18 September 2026.
+\href{https://doi.org/10.13140/RG.2.2.14986.84169}{doi:10.13140/RG.2.2.14986.84169}.
+\end{thebibliography}
+\end{document}

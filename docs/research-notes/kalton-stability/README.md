@@ -1,10 +1,16 @@
-# Stable metrics on separable reflexive Banach spaces
+# Stable metrics on separable reflexive Banach spaces with sharp distortion three
 
-[Paper (PDF)](paper.pdf) · [Source](paper.tex) · [Lean project](lean/README.md) · [Axiom report](lean/audit.log) · [Nanoda report](lean/nanoda.log) · [Original question](target.json) · [BibTeX](citation.bib)
+Wentao Li · First draft December 25, 2026 · Revised December 27, 2026
+
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Citation](citation.bib) · [Lean project](https://github.com/VictorLiwentao/kalton-stable-embeddings) · [Research notes](../)
+
+[Previous manuscript and original credits](https://github.com/VictorLiwentao/math/blob/c6773c12f64c4e964566fd458f604cbb0d9e7ad8/docs/research-notes/kalton-stability/paper.pdf) · [Original BibTeX](original.bib)
+
+[Local formalization](lean/README.md) · [Axiom report](lean/audit.log) · [Nanoda report](lean/nanoda.log)
 
 **Theorem A verified in Lean, December 25, 2026.** Theorem A constructs a stable metric D on every separable reflexive Banach space X, with norm distance divided by three ≤ D ≤ norm distance on all of X. The distortion three is best possible. The identity is a simultaneous coarse and uniform embedding, including on the unit ball.
 
-The paper answers the full [ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) question ranked 418 in that edition. The number is edition-dependent. Use the mathematical title or the permanent problem ID in target.json. Kalton posed the question in [Problems 6.1 and 6.2, p. 412](https://kaltonmemorial.missouri.edu/assets/docs/qjm2007.pdf#page=20). His Theorem 2.1 goes in the reverse direction. See Section 6 and the [proof map](lean/README.md#proof-map) for the alternate implementation of the same theorem. The two corollaries citing prior literature have written proofs only.
+Kalton’s Problem 6.2 is covered in full. For Problem 6.1 the theorem assumes separability. The paper answers the [ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) question ranked 418 in that edition. The number is edition-dependent. Use the mathematical title or the permanent problem ID in target.json. Kalton posed the question in [Problems 6.1 and 6.2, p. 412](https://kaltonmemorial.missouri.edu/assets/docs/qjm2007.pdf#page=20). His Theorem 2.1 goes in the reverse direction. See Section 6 and the [proof map](lean/README.md#proof-map) for the alternate implementation of the same theorem. The two corollaries citing prior literature have written proofs only.
 
 ## The two formal statements
 

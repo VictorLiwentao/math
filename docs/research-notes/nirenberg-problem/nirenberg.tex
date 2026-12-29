@@ -1,0 +1,635 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+% Self-contained pdfLaTeX source.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[textwidth=6.05in,textheight=8.83in,top=1.09in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyhdr,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174C70}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A spectral criterion for prescribed Gauss curvature on the two-sphere},
+ pdfauthor={Wentao Li},pdfsubject={Geometric analysis and differential geometry},
+ pdfkeywords={Nirenberg problem, prescribed curvature, spherical harmonics, spectral approximation}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape A spectral criterion for prescribed Gauss curvature on the two-sphere}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{leftmargin=2.15em,itemsep=2pt,topsep=5pt,parsep=0pt}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
+\definecolor{ink}{HTML}{174968}
+\definecolor{rust}{HTML}{A24825}
+\newcommand{\src}{https://github.com/VictorLiwentao/nirenberg-problem/blob/c682eb806fbb29182489f14d73d5bf422000a5e3}
+\newcommand{\reg}{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000033&version=1}
+\newcommand{\hexpaper}[1]{\href{https://hexagonmath.org/#1}{\mbox{Hexagon~\texttt{#1}}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\id}{\mathrm I}
+\newcommand{\M}{\mathsf M}
+\newcommand{\X}{\mathsf X}
+\newcommand{\A}{\mathsf a}
+\newcommand{\U}{\mathsf V}
+\newcommand{\T}{\mathsf R}
+\newcommand{\hs}[2]{\lVert #1\rVert_{H^{#2}}}
+\newcommand{\lp}[2]{\lVert #1\rVert_{L^{#2}}}
+\newcommand{\dd}{\,d\sigma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A spectral criterion for prescribed\\[4pt]Gauss curvature on the two-sphere\par}
+\vspace{13pt}
+{\large Wentao Li\par}
+\vspace{7pt}
+{\small Original draft December 12, 2026 \enspace$\cdot$\enspace Revised December 25, 2026\par}
+\end{center}
+
+\begin{abstract}
+We characterize the smooth functions that occur as Gauss curvatures of metrics conformal to the round two-sphere, with its points fixed. From the spherical harmonic coefficients of a target curvature we form a sequence of finite symmetric matrices. Their shifted largest eigenvalues, truncated below at zero, converge to a limit that is positive exactly for realizable targets. Its reciprocal then gives the least possible maximum length dilation, and a metric attains it. The proof combines compactness in $H^{-1}$ with a polynomial approximation of translated Gaussian densities. We also quantify a limitation of finite data. Under a fixed dilation bound any finite list of low harmonics can be matched, but for a target infeasible under that bound the least $L^2$ norm of a matching curvature grows linearly in the cutoff degree.
+\end{abstract}
+
+\section{The question and the criterion}
+
+The Nirenberg problem asks which smooth functions $K$ on $\Sph$ arise as the Gauss curvature of $e^{2u}g_0$, where $g_0$ is the standard metric of radius one and $u$ is smooth. The identification of the sphere is fixed. Write $\Delta=\operatorname{div}\nabla$ and use $d\sigma=dA_0/(4\pi)$ throughout. In terms of $v=e^{-u}>0$ the curvature equation takes the polynomial form
+\begin{equation}\label{eq:curv}
+ K=e^{-2u}(1-\Delta u)=Q(v),\qquad
+ Q(v)=v^2+v\Delta v-|\nabla v|^2.
+\end{equation}
+We will recover the geometric quantity
+\begin{equation}\label{eq:beta}
+ \beta(K)=\sup\big(\{0\}\cup\{\min_{\Sph}v:v\in C^\infty(\Sph),\ v>0,\ Q(v)=K\}\big).
+\end{equation}
+Since lengths scale by $e^u=1/v$, a lower bound $v\ge b>0$ is the same as a maximum length dilation of at most $1/b$. We call $b$ a floor. When $\beta(K)>0$ the optimal dilation is $1/\beta(K)$.
+
+Let $P_L$ denote orthogonal projection onto the real spherical harmonics of degrees at most $L$. Write $Y_i$ for an orthonormal harmonic basis, $Y_0=1$, $-\Delta Y_i=\lambda_i Y_i$, $\lambda_i=\ell_i(\ell_i+1)$. Put $I_L=\{i:\ell_i\le L\}$, $K_i=\int K Y_i\dd$, and $\hs{f}{s}^2=\sum_i(1+\lambda_i)^s f_i^2$. The matrices $\M_n$ below use only the numbers $K_i$ with $i\in I_{4n}$.
+
+\begin{theorem}[Spectral characterization]\label{thm:main}
+For every smooth real $K$ on $\Sph$,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+  \beta(K)=\lim_{n\to\infty}
+  \left[\lambda_{\max}\big(\M_n(K)\big)-
+  n\sum_{i\in I_{4n}}\frac{K_i^2}{1+\lambda_i}\right]_+.}
+\end{equation}
+Here $[r]_+=\max(r,0)$. The limit always exists. The prescribed curvature is realizable if and only if the limit is strictly positive. In that case the supremum in \eqref{eq:beta} is attained.
+\end{theorem}
+
+\paragraph{Why an eigenvalue can detect a metric.}
+Write $v=a^2+w^2$, so that $a^2$ is a guaranteed floor when $a\ne0$. The expression we want to make large is
+\[
+ a^2-n\big\|Q(a^2+w^2)-P_{4n}K\big\|_{H^{-1}}^2 .
+\]
+It rewards a large floor and penalizes failure of the curvature equation. The matrix averages this polynomial against squares of test polynomials. Two facts make the averaging exact in the limit. A positive score forces the curvature error to vanish, without letting the floor escape to infinity. Conversely a solution with room above a chosen floor can be approximated by a test polynomial of the allowed degree. Sections~\ref{sec:matrix} and~\ref{sec:quant} prove these two implications.
+
+\subsection{The matrices}
+These instructions require only harmonic triple integrals, integer indices and matrix operations. In particular there is no input metric, choice of approximate solution or nonlinear equation to be solved at any level.
+
+Let $G_{ipq}=\int Y_iY_pY_q\dd$. For $n\ge1$, use one index $*$ and the indices in $I_n$. On the basis $e_\alpha$ of finitely supported sequences indexed by nonnegative multi-indices in these $d=1+(n+1)^2$ coordinates put
+\[
+ \X_j e_\alpha=\sqrt{\alpha_j+1}\,e_{\alpha+\mathbf e_j}
+                  +\sqrt{\alpha_j}\,e_{\alpha-\mathbf e_j}.
+\]
+A term with zero coefficient is omitted. The $\X_j$ commute. Set
+\begin{align}
+ \A&=\X_*/n,\qquad \mathsf c_i=\X_i/\big(n(1+\lambda_i)\big),\notag\\
+ \U_i&=\mathbf 1_{i=0}\A^2+\sum_{p,q\in I_n}G_{ipq}\mathsf c_p\mathsf c_q
+                      &&(i\in I_{2n}),\label{eq:vcoeff}\\
+ \T_i&=\sum_{p,q\in I_{2n}}
+ (1+\lambda_i/2-\lambda_p-\lambda_q)G_{ipq}\U_p\U_q
+                      &&(i\in I_{4n}).\label{eq:rcoeff}
+\end{align}
+Write $\Pi_m$ for orthogonal projection onto $|\alpha|\le m$. The symmetric matrix, restricted to that subspace, is
+\begin{equation}\label{eq:M}
+ \M_n(K)=\Pi_m
+ \left(\A^2+n\sum_{i\in I_{4n}}\frac{2K_i\T_i-\T_i^2}{1+\lambda_i}\right)
+ \Pi_m,\qquad m=n^3.
+\end{equation}
+Perform the compression \emph{after} all products. For example, in one coordinate the path from degree $m$ to $m+1$ and back contributes $m+1$ to the diagonal entry of $\Pi_m\X_j^2\Pi_m$ at the pure degree-$m$ vector. Squaring the compressed shift would lose that term. Indices through $m+8$ suffice, since every path in a product of eight shifts has length at most eight. The final size is $\binom{m+d}{d}$. The $G_{ipq}$ can be precomputed by orthonormalizing harmonic polynomials with rational coefficients. Odd monomials in any coordinate integrate to zero. A monomial $x_1^{2a}x_2^{2b}x_3^{2c}$ has integral $(2a-1)!!(2b-1)!!(2c-1)!!/(2a+2b+2c+1)!!$, with $(-1)!!=1$. All constants can then be taken real algebraic. Section~\ref{sec:matrix} explains invariance of the spectrum under orthogonal changes of harmonic basis within each degree.
+
+Denote the expression inside the limit in \eqref{eq:main} by $s_n(K)$. For instance the limit for $K\equiv k$ is $\sqrt{k}$ if $k>0$, and zero otherwise. For $k>0$ the constant metric attains the bound, and $1=\int K v^{-2}\dd$ proves optimality. For $K=1+\varepsilon x_3$, $\varepsilon\ne0$, the limit is zero. Indeed the Kazdan--Warner identity~\cite{KW} applied to the height function would require
+\[
+ 0=\int e^{2u}\nabla K\cdot\nabla x_3\dd
+   =\varepsilon\int e^{2u}(1-x_3^2)\dd ,
+\]
+whose right side has the sign of $\varepsilon$.
+
+\subsection{How much information is needed?}
+The criterion also has a version in terms of a countable family of finite inequalities. Given $B\ge\max(1,\lp K2)$ and a floor $b>0$, Theorem~\ref{thm:cap} gives an explicit countable list of finite matrix inequalities equivalent to $\beta(K)\ge b$. If the bound on the metric is impossible, one strict failure suffices. Each individual test uses only finitely many coefficients in addition to $B$.
+
+The size bound matters. Define the cost of matching the first $L$ degrees at floor $b$ by
+\[
+ C_L(K,b)=\inf\{\lp{Q(v)}2:\ v\in C^\infty(\Sph),\ v\ge b,\ P_LQ(v)=P_LK\}.
+\]
+\begin{theorem}[Cost of exact interpolation]\label{thm:cost}
+For every smooth $K$, $b>0$ and integer $L\ge0$, the constraint set defining $C_L(K,b)$ is nonempty. As $L\to\infty$,
+\[
+ \begin{cases}
+ C_L(K,b)\longrightarrow\lp K2,&\beta(K)\ge b,\\
+ C_L(K,b)\asymp_{K,b} L,&\beta(K)<b .
+ \end{cases}
+\]
+In the second line both bounds hold for all sufficiently large $L$.
+\end{theorem}
+
+In particular even the low harmonics of a strictly negative constant can be matched to every finite order at any fixed floor. The compensating curvature must then appear in the high modes. The proof constructs smooth metrics with reciprocal factors converging uniformly to a prescribed sufficiently large constant.
+
+\subsection{Context and scope}
+For the classical problem and its obstructions see Kazdan and Warner \cite{KW}, Chang and Yang \cite{CY}, Anderson \cite{And} and Struwe \cite[\S4]{Str}. For rotationally symmetric data with additional nondegeneracy hypotheses, see Xu and Yang~\cite{XY} and Chen and Li~\cite{CL}. Anderson studies properness on regions of the target, and Platt \cite{Platt} verifies individual solutions by quantitative inversion. Here $K$ may change sign, vanish to infinite order or have degenerate critical points. We do not assume a trivial kernel for the linearization.
+
+The proof has two distinct steps. First we show that metrics of bounded maximum length dilation are closed under strong $H^{-1}$ convergence of their curvatures to a smooth function. Next, a translated Gaussian concentrates on any given smooth solution in a norm strong enough to detect its curvature in $H^{-1}$. A square of a polynomial of prescribed degree can replace the translated Gaussian. This is what turns the existence question into a matrix formula.
+
+The criterion is spectral and infinite. It supplies no finite stopping test for arbitrary smooth input without a prescribed metric bound, and the matrix dimensions preclude a claim of practical efficiency. Its purpose is to express the entire range and an extremal metric size using the data of $K$ alone. The use of squares of polynomials as densities is related to the moment bounds of Lasserre~\cite[\S4]{Las}. For optimization on Sobolev balls see Henrion and Rudi~\cite{HR}. In our application the number of modes, the Gaussian scales, the polynomial degree and the penalty change together. Convergence at a fixed dimension would not justify \eqref{eq:main}.
+
+\subsection{Comparison with spherical moment tests}
+Yutong Zhang and Yaoran Yang~\cite[Theorem~1.1]{ZY} characterize the same curvature image by rational polynomial tests on spherical moments. One integer bound must work at every degree. In our criterion the input coordinates encode the same finite information at each cutoff, since restrictions of polynomials of degree at most $L$ span the harmonics through degree $L$. The limit in \eqref{eq:main} additionally gives the extremal length dilation.
+
+Their Corollary~5.2 allows exact interpolation against any finite family of smooth tests. In particular it implies nonemptiness in Theorem~\ref{thm:cost}. Choose a constant $c>b$ with $c^2>\max K$, take the test functions to be the first harmonics through degree $L$, and require the reciprocal factor to lie within $c-b$ of $c$. The question here is quantitative. How large must the curvature outside this observed band be? For $\beta(K)<b$, strong $H^{-1}$ closure gives a positive gap, which forces a cost of order at least $L$. Section~\ref{sec:interp} constructs exact matches at the same order by using two separated frequencies.
+
+\section{Compactness at one negative derivative}\label{sec:compact}
+
+We use the dual norm of $H^1$ for the pairing with the round measure, even when the quantity paired is the curvature of another metric. The following estimate removes a possible loss of compactness at very small length dilation.
+
+\begin{lemma}\label{lem:bound}
+If $F=Q(v)$ and $v>0$ is smooth, then
+\begin{equation}\label{eq:apriori}
+ (\min v)^2\le \sqrt 3\,\hs F{-1},\qquad
+ \hs{v^{-2}}1\le 3(\min v)^{-4}\hs F{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $u=-\log v$, $p=e^{2u}$ and $b=\min v$. Test $1-\Delta u=Fp$ against $p^2$. Since $\nabla p=2p\nabla u$, this gives
+\[
+ \hs p1^2=\int Fp^3\dd
+ \le\hs F{-1}\hs{p^3}1
+ \le 3b^{-4}\hs F{-1}\hs p1.
+\]
+The factor $3b^{-4}$ bounds both $p^2$ and $3p^2$, which multiply $p$ and $\nabla p$ in the value and derivative of $p^3$. Cancel $\hs p1>0$ to obtain the second bound. Substitution in $1=\int Fp\dd\le\hs F{-1}\hs p1$ gives $b^4\le3\hs F{-1}^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:compact}
+Suppose $v_j\ge b>0$ are smooth and $Q(v_j)\to K$ strongly in $H^{-1}$ for smooth $K$. There is a smooth $v\ge b$ with $Q(v)=K$. Along a subsequence $-\log v_j$ converges strongly in $H^1$ to $-\log v$.
+\end{proposition}
+\begin{proof}
+Put $u_j=-\log v_j$, $p_j=e^{2u_j}$ and $F_j=Q(v_j)$. The $p_j$ are bounded in $H^1$ by Lemma~\ref{lem:bound}. In particular
+\[
+ 1=\int F_jp_j\dd=\int Kp_j\dd+o(1).
+\]
+In particular $K$ cannot vanish identically, and $\int p_j\dd\ge\alpha=1/(2\lp K\infty)$ for all large $j$. The complement of $\{p_j\ge\alpha/2\}$ contributes at most $\alpha/2$ to this integral. Since $p_j\le b^{-2}$, the set has measure at least $c=\alpha b^2/2$. There $u_j\ge-D$ for $D=\tfrac12|\log(\alpha/2)|$. By the Poincar\'e inequality, with $\bar u_j=\int u_j\dd$,
+\[
+ -\bar u_j\le D+c^{-1/2}\lp{u_j-\bar u_j}2
+             \le D+C\lp{\nabla u_j}2.
+\]
+Testing the equation against $u_j$ gives
+\[
+ \lp{\nabla u_j}2^2=\int F_j u_j p_j\dd-\bar u_j
+                  \le C(1+\lp{\nabla u_j}2).
+\]
+Indeed $t e^{2t}$ and its derivative are bounded for $t\le-\log b$. This gives an $H^1$ bound on $u_j$, including its mean.
+
+After taking a subsequence, $u_j\rightharpoonup u$ in $H^1$, with strong $L^2$ and almost everywhere convergence. We have $u\le-\log b$. For a smooth test $\phi$, $\phi p_j$ stays bounded in $H^1$ and converges in $L^2$ to $\phi e^{2u}$. Thus
+$1-\Delta u=K e^{2u}$ in distributions. The right side is bounded. Interior elliptic regularity in charts~\cite[Chapter~9]{GT} gives $W^{2,p}$ for every finite $p>1$. Taking $p>2$ yields a H\"older continuous first derivative. The equation then gives smoothness by bootstrapping. The energy identity just used passes to the limit as well, since $u_jp_j$ is bounded in $H^1$ and converges in $L^2$ to $ue^{2u}$. Indeed
+\[
+ \left|\int(F_j-K)u_jp_j\dd\right|
+ \le \hs{F_j-K}{-1}\hs{u_jp_j}1\longrightarrow0 .
+\]
+The remaining term pairs the fixed smooth $K$ with an $L^2$-convergent sequence. Thus $\lp{\nabla u_j}2^2\to\int Kue^{2u}\dd-\int u\dd=\lp{\nabla u}2^2$. Equality of the limiting norms upgrades weak convergence to strong convergence. Taking $v=e^{-u}$ proves the assertion.
+\end{proof}
+
+It follows that $\beta$ is finite, and attained whenever positive, by applying the proposition to a maximizing sequence with any common positive floor below its limiting minimum. More explicitly, almost everywhere convergence preserves each strict lower bound below that limit. The same argument proves upper semicontinuity of $\beta$ on smooth data with the $H^{-1}$ topology.
+
+\section{What the matrix measures}\label{sec:matrix}
+
+For $x=(a,w)$ with $a\in\R$ and a smooth real function $w$ define
+\[
+ \mathcal R(x)=Q(a^2+w^2),\qquad |x|_s=(a^2+\hs w{s}^2)^{1/2}.
+\]
+The square in $w$ implements a lower bound. Whenever $\min v>t>0$, the choice $a=\sqrt t$, $w=\sqrt{v-t}$ represents $v$ exactly. No square root at a zero will be needed.
+
+Let $Z=(Z_*,(Z_i)_{i\in I_n})$ have independent standard real Gaussian coordinates and define
+\[
+ X_n(Z)=\left(\frac{Z_*}{n},\sum_{i\in I_n}\frac{Z_iY_i}{n(1+\lambda_i)}\right),
+ \qquad
+ F_n(a,w)=a^2-n\hs{\mathcal R(a,w)-P_{4n}K}{-1}^2 .
+\]
+Write $\rho_n=\lambda_{\max}(\M_n(K))-n\hs{P_{4n}K}{-1}^2$, so $s_n=[\rho_n]_+$.
+
+\begin{lemma}\label{lem:rayleigh}
+For the standard Gaussian expectation in these $d$ variables,
+\begin{equation}\label{eq:rayleigh}
+ \rho_n=\max_{\substack{p\ne0\\\deg p\le n^3}}
+ \frac{\E\big[F_n(X_n(Z))p(Z)^2\big]}{\E[p(Z)^2]}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The normalized probabilists' Hermite polynomials $h_k$ satisfy
+$z h_k(z)=\sqrt{k+1}\,h_{k+1}(z)+\sqrt{k}\,h_{k-1}(z)$. Thus $\X_j$ acts as multiplication by $Z_j$ in the orthonormal product basis. The coefficients of $a^2+w^2$ for $X_n$ give \eqref{eq:vcoeff}. For a spherical polynomial $v$,
+\begin{equation}\label{eq:div}
+ Q(v)=(1+\tfrac12\Delta)v^2-2|\nabla v|^2,\qquad
+ \int Y_i\nabla Y_p\cdot\nabla Y_q\dd
+ =\tfrac12(\lambda_p+\lambda_q-\lambda_i)G_{ipq}.
+\end{equation}
+These identities give \eqref{eq:rcoeff}. Products of spherical polynomials add at most their degrees, so no frequency of $\mathcal R(X_n)$ above $4n$ is missing. Expanding the square in $F_n$ now yields \eqref{eq:rayleigh} by the Rayleigh principle. An orthogonal basis change in each harmonic space induces an orthogonal substitution of the Gaussian variables preserving total degree. This proves the stated spectral invariance, including invariance under rotation of $K$.
+\end{proof}
+
+\paragraph{The corresponding finite calculation.}
+There is a useful second way to read \eqref{eq:rayleigh}. Enlarge each one-dimensional shift to degrees $0,\ldots,m+8$ and diagonalize it. In one dimension the eigenvalues are the Gaussian quadrature nodes~\cite{GW}. In the tensor product the coordinate shifts commute, so a unit vector from the compressed space gives nonnegative weights summing to one on tuples of nodes. Its Rayleigh quotient after the scalar shift is a weighted average of $F_n$ at these tuples, with the scaling $X_n$. The eight extra degrees ensure that the products are unchanged on compression. In particular some node scores at least $\rho_n$. This explains the finite point selection used in the formal proof.
+\begin{proposition}\label{prop:upper}
+For smooth $K$, $\limsup s_n(K)\le\beta(K)$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:rayleigh} the eigenvalue $\rho_n$ is bounded above by the supremum of $F_n$ on $\R\oplus P_n L^2$. Along any sequence with $F_n(a_n,w_n)>0$ put $v_n=a_n^2+w_n^2$ and $d_n=\hs{Q(v_n)-P_{4n}K}{-1}$. Then $a_n\ne0$ and
+\begin{equation}\label{eq:escape}
+ n d_n^2<a_n^2\le\min v_n
+ \le 3^{1/4}(\hs K{-1}+d_n)^{1/2}.
+\end{equation}
+Consequently $d_n$ is bounded and then $d_n=O(n^{-1/2})$. In particular the positive parts of the suprema are uniformly bounded. If $\limsup s_n=\ell>0$, choose a subsequence tending to $\ell$ and points with $F_n\ge s_n-1/n$ on it. The curvatures converge to $K$ in $H^{-1}$, and any $b<\ell$, $b>0$, is eventually a lower bound for $v_n$. Proposition~\ref{prop:compact} gives $\beta(K)\ge b$. Let $b$ increase to $\ell$.
+\end{proof}
+
+\section{Approximating a translated Gaussian by polynomial squares}\label{sec:quant}
+
+We give quantitative details because the dimension of the Hermite space grows along with the frequency cutoff. Write $h(n)=1+\sum_{j=1}^n 1/j$. The relatively large constants below allow a finite obstruction test using only a bound for $\lp K2$.
+
+\begin{lemma}\label{lem:product}
+For smooth pairs $x,y$ one has
+\[
+ \hs{\mathcal R(x)-\mathcal R(y)}{-1}
+ \le 10^4(|x|_2+|y|_2)^3|x-y|_1 .
+\]
+\end{lemma}
+\begin{proof}
+The addition formula in our normalization is $\sum_{\ell_i=l}Y_i(z)^2=2l+1$. Cauchy--Schwarz and
+$\sum_{l\ge1}(2l+1)/(l^2(l+1)^2)=1$
+give $\lp f\infty\le2\hs f2$. Also $\lp f4\le3\hs f1$. Indeed the block $f_j$ of degrees $2^j\le l<2^{j+1}$ satisfies $\lp{f_j}\infty\le2^{j+1}\lp{f_j}2$ and hence
+$\lp{f_j}4\le 2^{(j+1)/2}\lp{f_j}2$. Summing by Cauchy--Schwarz gives at most $2\hs f1$ for the nonconstant part. The three infinitesimal rotations $D_i$ satisfy $\sum_i|D_i f|^2=|\nabla f|^2$ and commute with $\Delta$. Thus
+$\lp{\nabla f}4^2\le9\sum_i\hs{D_i f}1^2\le9\hs f2^2$.
+
+By the product rule these estimates imply
+\[
+ \hs{fg}1\le12\hs f2\hs g1,\qquad
+ \hs{fg}2\le24\hs f2\hs g2 .
+\]
+For the first bound the pair $(fg,f\nabla g)$ costs at most $2\hs f2\hs g1$ and $g\nabla f$ at most $9\hs f2\hs g1$. For the second, expand $(1-\Delta)(fg)$, bounding the two Laplacian terms and the undifferentiated term by $6\hs f2\hs g2$ in total and the gradient product by $18\hs f2\hs g2$.
+
+For $v,u$ smooth, \eqref{eq:div} and duality give
+\[
+ \hs{Q(v)-Q(u)}{-1}
+ \le 30\hs{v+u}2\hs{v-u}1 .
+\]
+Indeed $1+\Delta/2$ has norm at most one from $H^1$ to $H^{-1}$. For the remaining term pair $2\nabla(v+u)\cdot\nabla(v-u)$ with a unit $H^1$ test, using exponents $4,2,4$. Finally $v=a^2+w^2$ satisfies $\hs v2\le24|x|_2^2$ and its difference from the corresponding expression for $y$ has $H^1$ norm at most $12(|x|_2+|y|_2)|x-y|_1$. The product of the three constants is $8640$.
+\end{proof}
+
+\begin{lemma}[A polynomial density]\label{lem:translate}
+Let $\mu\in\R^d$, $R=|\mu|$ and $m\ge 64R^2$, $m\ge1$ an integer. For standard Gaussian measure put $\psi(Z)=\exp(\mu\cdot Z/2-R^2/4)$. There exists a nonzero polynomial $p$ of degree at most $m$ with
+\[
+ \E p^2\le1,\qquad \lp{p^2-\psi^2}{2}\le3\cdot 2^{-m}.
+\]
+Here the norms in this lemma refer to Gaussian measure. Weighting by $\psi^2$ translates the Gaussian by $\mu$.
+\end{lemma}
+\begin{proof}
+If $R=0$ take $p=1$. Otherwise let $z=\mu\cdot Z/R$ and use the Hermite expansion
+\[
+ \psi=e^{-R^2/8}\sum_{j\ge0}\frac{(R/2)^j}{\sqrt{j!}}h_j(z).
+\]
+Take its truncation through $m$. Orthogonality gives the bound for $\E p^2$. For clarity, the product formula obtained by multiplying two Hermite generating functions gives
+\[
+ h_j^2=\sum_{k=0}^j\binom jk\binom{2k}k^{1/2}h_{2k},
+ \qquad \lp{h_j}4^2\le3^j .
+\]
+Using $j!\ge(j/e)^j$ the $L^4$ norm of each term with $j>m$ is at most
+$(\sqrt{3e}\,R/(2\sqrt j))^j\le4^{-j}$.
+Summing the tail gives $\lp{p-\psi}4\le4^{-m}$. Since $\lp\psi4=e^{R^2/4}$, H\"older's inequality yields
+\[
+ \lp{p^2-\psi^2}2\le 4^{-m}\big(2e^{R^2/4}+4^{-m}\big)
+ \le 3\cdot2^{-m}.
+\]
+The estimate depends on the length of the translation alone. The reduction to the one coordinate $z$ prevents any loss proportional to the number of harmonics.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+If $x=(\sqrt t,w)$ with $t>0$, $\mathcal R(x)=K$ and $C\ge\max(1,|x|_2,\lp K2)$, then
+\begin{equation}\label{eq:rate}
+ s_n(K)\ge t-10^{21}C^8\,h(n)/n \qquad (n\ge64C^2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $x_n=(\sqrt t,P_n w)$. The translation $\mu$ satisfying $X_n(\mu)=x_n$ has $|\mu|=n|x_n|_2\le nC$, so Lemma~\ref{lem:translate} applies with $m=n^3$. Let $\xi=X_n(Z)$. For a Hilbert-valued centered Gaussian $Y$ the $L^{16}$ norm of its length is at most $\sqrt{15}(\E|Y|^2)^{1/2}$ by the scalar Gaussian moments and the triangle inequality in $L^8$ applied to the sum of squares. Consequently
+\[
+ \lp{|\xi|_2}{16}\le10,\qquad
+ \lp{|\xi|_1}{16}\le 10\sqrt{h(n)}/n .
+\]
+Indeed the respective second moments are
+\[
+ \frac{1+(n+1)^2}{n^2},\qquad
+ \frac{1+\sum_{l=0}^n(2l+1)/(1+l(l+1))}{n^2}.
+\]
+The second numerator is at most $2h(n)$. Here outer norms refer to $Z$. Thus the unshifted noise stays bounded in mean square in $H^2$ and vanishes in $H^1$. The use of different norms in Lemma~\ref{lem:product} exploits precisely this difference.
+
+Since $|x-x_n|_1\le C/n$, the product estimate and H\"older's inequality give
+\begin{align*}
+ \left(\E\hs{\mathcal R(x_n+\xi)-P_{4n}K}{-1}^2\right)^{1/2}
+ &\le 10^4(2C+10)^3(C+10\sqrt{h(n)})/n\\
+ &\le 10^9 C^4\sqrt{h(n)}/n .
+\end{align*}
+We used $\mathcal R(x_n+\xi)=P_{4n}\mathcal R(x_n+\xi)$ and contractivity of the projection. In particular, multiplying the squared residual by $n$ still leaves a term of order $h(n)/n$. This is the reason for measuring the error one derivative below $L^2$. The translated expectation of the reward $a^2$ is $t+n^{-2}$. It follows that
+\[
+ \E[\psi^2 F_n(\xi)]\ge t-10^{18}C^8 h(n)/n .
+\]
+For the unshifted vector Lemma~\ref{lem:product} with $y=0$ gives
+\[
+ \lp{F_n(\xi)}2\le 100+n(10^4\cdot 10^4+C)^2\le 10^{18}n C^2 .
+\]
+Replacing $\psi^2$ by $p^2$ therefore costs at most $3\cdot 10^{18}n C^2 2^{-n^3}$ by Cauchy--Schwarz. When the resulting lower bound is positive, division by $\E p^2\le1$ only improves it. Otherwise the positive part in $s_n$ suffices. Equation~\eqref{eq:rayleigh} proves \eqref{eq:rate}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $0<t<\beta(K)$, take a smooth realizing $v$ with $\min v>t$. The smooth $w=\sqrt{v-t}$ supplies the input of Proposition~\ref{prop:lower}, so $\liminf s_n(K)\ge t$. Let $t$ increase to $\beta(K)$. If $\beta(K)=0$ nonnegativity suffices. Proposition~\ref{prop:upper} gives the reverse bound, and attainment was proved after Proposition~\ref{prop:compact}.
+\end{proof}
+
+\section{A family of finite obstructions}\label{sec:cap}
+
+The lower bound in Proposition~\ref{prop:lower} used an unknown solution size. We remove it using only the specified floor and an $L^2$ bound on $K$.
+
+\begin{theorem}\label{thm:cap}
+Fix $b>0$ and $B\ge\max(1,\lp K2)$. For each rational $0<t<b$ set
+\[
+ D=B/b^2,\quad E=B\,4^{\lceil 2D\rceil},\quad
+ C=200\big(1+B+b+E+D+(b-t)^{-1}\big)^6.
+\]
+Then $\beta(K)\ge b$ if and only if
+\begin{equation}\label{eq:cert}
+ s_n(K)\ \ge\ t-10^{21} C^8 h(n)/n
+ \quad\text{for every such }t\text{ and every integer } n\ge64C^2.
+\end{equation}
+If $\beta(K)<b$, at least one test fails strictly. For rational $b,B$ and algebraic harmonic inputs each individual comparison is an exact algebraic test.
+\end{theorem}
+
+\begin{proof}
+Assume $\beta(K)\ge b$ and take a realizing $v=e^{-u}\ge b$. Since $\int K e^{2u}\dd=1$, we have $\max u\ge-\tfrac12\log B$ and
+$\lp{\Delta u}2\le D$ by subtracting the mean from $Ke^{2u}$. The addition formula and the telescoping sum used in Lemma~\ref{lem:product} give $\lp{u-\bar u}\infty\le D$. Thus $v\le\sqrt B e^{2D}\le E$. Also $\hs{u-\bar u}2\le 2D$, so $\lp{\nabla u}4\le6D$.
+
+For $d=b-t$ and $w=(e^{-u}-t)^{1/2}$ the chain rule gives
+\[
+ \hs w2
+ \le \sqrt E+\frac{ED}{2\sqrt d}
+ +36D^2\left(\frac E{2\sqrt d}+\frac{E^2}{4d^{3/2}}\right).
+\]
+Indeed the coefficients of $\Delta u$ and $|\nabla u|^2$ in $\Delta w$ are the first and second derivatives of $(e^{-u}-t)^{1/2}$ with respect to $u$. The displayed bound plus $\sqrt t$ is at most $C$. Apply Proposition~\ref{prop:lower}. Conversely, \eqref{eq:cert} implies $\beta(K)\ge t$ by Theorem~\ref{thm:main} for each fixed rational $t<b$. Taking the supremum proves the equivalence.
+\end{proof}
+
+For example, once the right side $r$ of \eqref{eq:cert} is positive, a failure means precisely that
+\[
+ \left(r+n\sum_{i\in I_{4n}}\frac{K_i^2}{1+\lambda_i}\right)\id-\M_n(K)
+\]
+is positive definite. Here $\id$ denotes the identity matrix. This is a finite list of strict determinant inequalities. It rules out \emph{every} smooth function with those same coefficients through degree $4n$ and $L^2$ norm at most $B$ at the stated floor. Nonexistence without a floor requires excluding all $b=1/j$, $j\ge1$. The theorem gives no uniform bound on the first failed test.
+
+\section{Exact interpolation at linear cost}\label{sec:interp}
+
+\subsection{Lower bound}
+If $\beta(K)\ge b$, take the realizing metric and note that
+$\lp{P_LK}2\le C_L(K,b)\le\lp K2$. Otherwise Proposition~\ref{prop:compact} implies
+\[
+ \delta=\inf_{v\in C^\infty,\ v\ge b}\hs{Q(v)-K}{-1}>0.
+\]
+For a match through degree $L$ the difference has no frequencies below $L+1$. Therefore
+\[
+ \lp{Q(v)}2\ \ge\ \delta\sqrt{1+(L+1)(L+2)}-\lp K2.
+\]
+It remains to prove a matching upper bound. The main point is that oscillations of size $L^{-1}$ can produce a prescribed change in low curvature through the gradient square in \eqref{eq:div}. Their gradients have order one and their Laplacians have order $L$. The former correct the low modes, while the latter account for the cost. We use two axes so that each cutoff eliminates the singular poles of its own angular coordinate. The frequencies are separated so that the cross terms cannot return to the observed band.
+
+\subsection{Two separated frequencies}
+Fix $c>b$ with $c^2>\max K$ and $F=(c^2-K)^{1/2}$. Choose two perpendicular unit vectors $p_1,p_2$ in $\R^3$. Let $\theta_j(x)=\arccos(p_j\cdot x)$. Take smooth real $\chi_1,\chi_2$ with $\chi_1^2+\chi_2^2=1$ and each $\chi_j$ zero near both poles of its own axis. Such functions are obtained by normalizing a pair of cutoffs whose squared sum is everywhere positive. On the support of $\chi_j$, $|\nabla\theta_j|=1$.
+
+For an integer $L\ge1$ let $h\in P_LL^2$ satisfy $\lp h2\le L^{-2}$. Define
+\begin{equation}\label{eq:osc}
+ A_j=\chi_j\left(F+\frac{h}{2F}\right),\quad
+ N_1=ML,\quad N_2=4ML,\quad
+ z_j=\frac{A_j}{N_j}\cos(N_j\theta_j).
+\end{equation}
+Put $z=z_1+z_2$ and $v=c+z$. Here $M\ge10$ is an integer to be fixed independently of $L$. All expressions are smooth. We have uniform bounds, independent of $h,L,M$,
+\begin{align}
+ \lp h\infty&\le(L+1)L^{-2},\qquad
+ \hs h2\le 3,\qquad \lp{\nabla h}\infty\le C_0,\label{eq:bern}\\
+ \hs{A_j}2+\lp{A_j}\infty+\lp{\nabla A_j}\infty&\le C_1 .\notag
+\end{align}
+The gradient estimate follows by Cauchy--Schwarz from
+$\sum_{\ell_i=l}|\nabla Y_i|^2=l(l+1)(2l+1)$, obtained by applying $\Delta$ to the addition formula. Constants in this section may depend on the fixed smooth data. In particular $v\ge b$ for large $L$,
+$\lp{v-c}\infty=O(L^{-1})$, $\lp{\nabla v}\infty=O(1)$ and $\lp{\Delta v}2=O_M(L)$, by differentiating \eqref{eq:osc}. Hence $\lp{Q(v)}2=O_M(L)$.
+
+\begin{lemma}[Low modes of the oscillations]\label{lem:osc}
+Uniformly on the indicated ball of $h$,
+\begin{align}
+ P_LQ(c+z)
+ &= P_L\left(c^2-\sum_{j=1}^2 A_j^2+
+ \sum_{j=1}^2\frac{(1+\Delta/2) A_j^2/2-|\nabla A_j|^2}{N_j^2}\right)
+ +E_L,\label{eq:ave}\\
+ \lp{E_L}2&\le C_{M,r}L^{-r}\qquad\text{for every fixed }r>0.\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:div} and test against $\phi\in P_LL^2$ of unit $L^2$ norm. Move $\Delta$ in the first term onto $\phi$. In $z_j^2$ the constant part of the squared cosine gives $A_j^2/(2N_j^2)$. For the gradient use
+\[
+ \nabla z_j=N_j^{-1}\cos(N_j\theta_j)\nabla A_j
+              -A_j\sin(N_j\theta_j)\nabla\theta_j.
+\]
+The constant part of $|\nabla z_j|^2$ is $|\nabla A_j|^2/(2N_j^2)+A_j^2/2$. This explains all displayed terms. We justify discarding the rest even when $h$ and $\phi$ vary with $L$.
+
+For each remaining term use polar coordinates $(\theta,\varphi)$ about the axis of the highest oscillation present. After splitting sines and cosines it is a sum of integrals of
+\[
+  e^{i k\theta}\,a(\theta,\varphi)\,T(\theta,\varphi),
+\]
+where $|k|=N_j$ or $2N_j$ on the chosen axis. The smooth factors $a$ come from a fixed finite list of functions, with the area element included. They vanish near $\theta=0,\pi$. The remaining factors form a trigonometric polynomial $T$ in $\theta$ for fixed $\varphi$, with the following bandwidth bounds.
+
+Every spherical polynomial of degree $l$ restricts to a trigonometric polynomial of degree at most $l$ on a meridian. Ambient components of its spherical gradient have degree at most $l+1$, by tangential projection. Each $A_j$ is a fixed smooth function plus another times $h$. Accordingly the factors from $h,\phi$ and their derivatives cost at most $3L+2$ in bandwidth. For a cross term the lower oscillation is the spherical polynomial $\cos(N_1\theta_1)=T_{N_1}(p_1\cdot x)$, where $T_{N_1}$ is the Chebyshev polynomial. Its gradient costs at most $N_1+1$. Thus the bandwidth is at most $3L+2$ in a single-axis term and $N_1+3L+3$ in a cross term, strictly below $|k|$ by at least a fixed multiple of $L$.
+
+For completeness, the suprema of $T$ are polynomially bounded in $L$ for fixed $M$. This follows from \eqref{eq:bern}, $\lp\phi\infty\le L+1$, $\lp{\Delta\phi}\infty\le L(L+1)^2$ and the bound $N_1$ on the length of the gradient of the lower cosine. These bounds also hold along the extended great circle for the polynomial factors. Each of the $O_M(L)$ Fourier coefficients is bounded by that supremum. For each coefficient integrate by parts in $\theta$ arbitrarily many times on the fixed smooth factor $a$, with no boundary terms. The frequency gap gives $O_{M,r}(L^{-r})$ after summation, uniformly in $\varphi,h,\phi$. Taking the supremum over tests proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cost}]
+We have $\sum_j A_j^2=F^2+h+h^2/(4F^2)$. Since $\lp{h^2}2\le (L+1)L^{-4}$, Lemma~\ref{lem:osc} gives
+\[
+ P_L\big(Q(c+z)-K\big)=-h+\mathcal E_L(h),\qquad
+ \lp{\mathcal E_L(h)}2\le C_2 M^{-2}L^{-2}+O_M(L^{-3}).
+\]
+Here $C_2$ is independent of $M$ by \eqref{eq:bern} and the product estimates, which bound the numerators in \eqref{eq:ave} in $L^2$. Fix $M$ large enough that $C_2/M^2<1/2$. For all sufficiently large $L$ the continuous map $\mathcal E_L$ carries the closed radius-$L^{-2}$ ball of $P_LL^2$ into itself. Brouwer's theorem gives a fixed point $h_L=\mathcal E_L(h_L)$, so the entire projection of the discrepancy is zero. A small residual alone would not prove the interpolation statement. The estimates following \eqref{eq:bern} give the claimed cost. Matching a larger cutoff also handles each of the remaining finitely many $L$. The lower bounds proved above complete the proof.
+\end{proof}
+
+\begin{corollary}[Sharpness of the topology]\label{cor:sharp}
+For fixed $b>0$ the smooth elements of the strong $H^{-1}$ closure of $\{Q(v):v\in C^\infty,\ v\ge b\}$ are precisely the realizable curvatures at that floor. For every $s>1$ the strong $H^{-s}$ closure is all of $H^{-s}$.
+\end{corollary}
+\begin{proof}
+The first claim is Proposition~\ref{prop:compact}. For any smooth $K$, the interpolants in Theorem~\ref{thm:cost} have
+$\hs{Q(v)-K}{-s}=O_{K,b,s}(L^{1-s})$
+by their common low coefficients and linear $L^2$ bound. Smooth data are dense in $H^{-s}$.
+\end{proof}
+
+\section{Checks and interpretation}
+
+The difference between exact interpolation and prescription already appears in degree one. Let $y=x_3$, $P_2^{\rm Leg}(y)=(3y^2-1)/2$ and
+\[
+ v=2+\frac{5}{\sqrt{11}}P_2^{\rm Leg}(y).
+\]
+Then $\min v>1$ and $Q(v)$ has the same constant and first harmonic coefficients as $K\equiv-1$. Indeed $Q(v)$ is even, and integration by parts gives
+\[
+ \int Q(v)\dd=\int(v^2-2|\nabla v|^2)\dd
+ =4+(1-12)\frac{25}{11}\frac15=-1.
+\]
+The constant $-1$ itself cannot occur by Gauss--Bonnet. Theorem~\ref{thm:cost} extends this phenomenon to all smooth targets and every finite degree.
+
+For a separate check on the matrix normalization, at $n=1$ order the six Hermite vectors as the constant followed by the scalar coordinate, the constant harmonic coordinate and the three degree-one coordinates. Then $\M_1(0)$ is diagonal, with entries
+\[
+ -\frac{1}{154791}
+ \big(51543048,\ 280717266,\ 209029776,\ 60413776,\ 60413776,\ 60413776\big).
+\]
+The \href{\src/verify.py}{exact arithmetic script} computes the curvature coefficients both by \eqref{eq:rcoeff} and by differentiating the polynomial profile. It compares Hermite paths with Gaussian moments for each block. In particular $s_1$ vanishes for both $K=1$ and $K=1+x_3/2$, whose limiting answers are different. Nothing in the argument infers nonexistence from a small uncalibrated finite value.
+
+\subsection{A positive finite value without forming the matrix}
+One can also check directly that $s_{64}(1)>7/10$. This illustrates the use of a test vector in a matrix much too large to form. Set $n=64$ and translate the scalar Gaussian coordinate by $n$, leaving the other coordinates unchanged. Thus $a=1+Z_*/n$ and $w$ is the independent centered field of Section~\ref{sec:matrix}. Put $q=1/n^2$ and
+\[
+ S_j=q\sum_{l=0}^n\frac{(2l+1)[l(l+1)]^j}{(1+l(l+1))^2}
+ \quad (j=0,1,2),
+\]
+where the zeroth power is one. By rotation invariance these are the pointwise second moments of $w$, $|\nabla w|$ and $\Delta w$, respectively. Expand
+\[
+ Q(a^2+w^2)-1=(a^4-1)+a^2(2+\Delta)w^2
+     +\big(w^4+2w^3\Delta w-2w^2|\nabla w|^2\big).
+\]
+The three terms have root mean square $H^{-1}$ norms bounded, in order, by
+\begin{align*}
+ &(16q+204q^2+420q^3+105q^4)^{1/2} &&<0.063,\\
+ &2\big((1+6q+3q^2)(3S_0^2+4S_0 S_1)\big)^{1/2} &&<0.0036,\\
+ &\sqrt{105}\big(S_0^2+2S_0^{3/2}S_2^{1/2}+2S_0 S_1\big) &&<0.0002.
+\end{align*}
+The first line is a scalar Gaussian moment. For the second use $\hs{(2+\Delta)f}{-1}\le2\hs f1$ and independence of $w$ and its gradient at a point, since the pointwise variance is constant. For the last, bound $H^{-1}$ by $L^2$ and apply H\"older to the eighth moments. A centered Gaussian vector of second moment $S$ has eighth moment of its length at most $105S^4$ by the triangle inequality for the squared length in $L^4$. The displayed numerical inequalities reduce to rational comparisons.
+
+The translated reward has expectation $1+q$. Here $n^3=64|\mu|^2$, so the replacement by a polynomial square in Lemma~\ref{lem:translate} costs at most $3\cdot10^{18}n\,2^{-n^3}<10^{-4}$ by the unshifted estimate in Proposition~\ref{prop:lower} with $C=1$. Consequently $s_{64}(1)\ge1+q-64(0.0668)^2-10^{-4}>7/10$. This calculation checks the formula. Prescription still depends on the limit.
+
+\clearpage
+\section{Formalization and reproducibility}\label{formal}
+
+The \href{\reg}{Palomar registration} records the following results in
+\href{\src/Solution.lean}{\texttt{Solution.lean}} under the namespace \texttt{NirenbergProblem}. Each link points to the registered revision \href{https://github.com/VictorLiwentao/nirenberg-problem/tree/c682eb806fbb29182489f14d73d5bf422000a5e3}{\texttt{c682eb8}}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Registered statement & Lean declaration\\
+\midrule
+Orthonormal harmonic basis & \href{\src/Solution.lean\#L20}{\texttt{harmonics\_orthonormal}}\\
+Laplacian eigenfunctions & \href{\src/Solution.lean\#L26}{\texttt{harmonics\_eigenfunction}}\\
+Symmetry after compression & \href{\src/Solution.lean\#L34}{\texttt{testMatrix\_symmetric}}\\
+Spectral characterization & \href{\src/Solution.lean\#L41}{\texttt{nirenberg\_criterion}}\\
+Optimal dilation and attainment & \href{\src/Solution.lean\#L48}{\texttt{least\_dilation}}\\
+Finite obstructions at a fixed floor & \href{\src/Solution.lean\#L56}{\texttt{finite\_obstructions}}\\
+Exact interpolation and its cost & \href{\src/Solution.lean\#L66}{\texttt{interpolation\_cost}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Geometric conventions.}
+Two stereographic charts define smoothness and the metric. The comparison starts from the curvature computed in coordinates and identifies it with \eqref{eq:curv}. The library uses a specific real harmonic basis. Its \href{\src/ProofAtlas/Nirenberg/TableInvariance.lean}{change-of-basis argument} justifies the freedom in Section~1.
+
+\paragraph{Where the proofs differ.}
+The \href{\src/docs/spectral.md}{spectral development} uses tensor quadrature in place of the Gaussian proof in Sections~3--4. It obtains the same lower estimate for $s_n$. The interpolation proof uses powers of $1-(p_j\cdot x)^2$ to control the poles. It needs a fixed inverse-power error bound. The arbitrary-order decay in Lemma~\ref{lem:osc} is part of the smooth-cutoff proof given here.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step in the argument & Lean declaration\\
+\midrule
+Curvature and reciprocal factors & \href{\src/ProofAtlas/Nirenberg/Geometry.lean\#L207}{\texttt{gauss\_eq}}, \href{\src/ProofAtlas/Nirenberg/Reciprocal.lean\#L171}{\texttt{gauss\_eq\_Q}}\\
+Compactness and attainment & \href{\src/ProofAtlas/Nirenberg/Closure.lean\#L76}{\texttt{metric\_compactness}}, \href{\src/ProofAtlas/Nirenberg/Closure.lean\#L98}{\texttt{beta\_attained}}\\
+Quadrature and point selection & \href{\src/ProofAtlas/Nirenberg/Spectral.lean\#L320}{\texttt{rho\_rayleigh}}, \href{\src/ProofAtlas/Nirenberg/Spectral.lean\#L341}{\texttt{exists\_node\_ge\_rho}}\\
+Lower estimate at a prescribed floor & \href{\src/ProofAtlas/Nirenberg/ProfileRate.lean\#L143}{\texttt{profile\_rate}}\\
+Limit and geometric criterion & \href{\src/ProofAtlas/Nirenberg/Main.lean\#L47}{\texttt{score\_tendsto}}, \href{\src/ProofAtlas/Nirenberg/Original.lean\#L33}{\texttt{nirenberg}}\\
+Invariance under rotations & \href{\src/ProofAtlas/Nirenberg/SpatialInvariance.lean\#L81}{\texttt{spectralScore\_rotate}}\\
+Finite exclusion and minors & \href{\src/ProofAtlas/Nirenberg/Obstructions.lean\#L86}{\texttt{obstruction\_of\_failure}}, \href{\src/ProofAtlas/Nirenberg/Determinants.lean\#L90}{\texttt{failed\_iff\_minors}}\\
+Cost and Sobolev closure & \href{\src/ProofAtlas/Nirenberg/LinearCost.lean\#L77}{\texttt{linear\_cost}}, \href{\src/ProofAtlas/Nirenberg/SharpTopology.lean\#L24}{\texttt{sharp\_topology}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{\src/docs/259.md}{library guide} also covers the geometric interpretation of the metric and the distinction between the spectral criterion and a separate finite-system criterion. The closure statement in Corollary~\ref{cor:sharp} is a library result outside the seven registered statements.
+\paragraph{Reproducing the checks.}
+The \href{\src/Challenge.lean}{statement file} imports only Mathlib.
+Its declarations are targets for comparison. The proofs use the separate
+library imported by \href{\src/Solution.lean}{the solution}.
+The project pins Lean 4.35.0 and \href{\src/lake-manifest.json}{Mathlib}.
+On Linux with bubblewrap, run \texttt{lake exe cache get} and
+\href{\src/verification/verify.sh}{\texttt{./verification/verify.sh}}.
+The \href{\src/docs/verification.md}{verification guide} describes the examples,
+axiom audit, comparison and fresh kernel replay. The
+\href{\src/verification/check_sources.sh}{finite checks} concern the archived article and its examples.
+
+\clearpage
+\paragraph{Provenance.}
+Wentao Li initiated the investigation. The \href{https://github.com/VictorLiwentao/proofatlas-research-notes/blob/470946cee7a9cc968f03a8a13620734c734a8cea/problems/259/nirenberg.pdf}{original manuscript} credits Wentao Li and ChatGPT (OpenAI). ChatGPT developed the mathematical argument and drafted the manuscript. OpenAI Codex was used to develop the Lean proof library. Claude Code was used to prepare the \href{\src/formalization.yaml}{Palomar package} and connect its statements to the library. AI tools also helped revise the exposition and check references.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+\bibitem{And}
+M. T. Anderson,
+\emph{The Nirenberg problem of prescribed Gauss curvature on $S^2$},
+Comment. Math. Helv. \textbf{96} (2021), 215--274. \doi{10.4171/cmh/512}. \arx{1707.02938}.
+\bibitem{CY}
+S.-Y. A. Chang and P. C. Yang,
+\emph{Prescribing Gaussian curvature on $S^2$},
+Acta Math. \textbf{159} (1987), 215--259. \doi{10.1007/BF02392560}.
+\bibitem{CL}
+W. Chen and C. Li,
+\emph{A necessary and sufficient condition for the Nirenberg problem},
+Comm. Pure Appl. Math. \textbf{48} (1995), 657--667.
+\doi{10.1002/cpa.3160480606}.
+\bibitem{GT} D. Gilbarg and N. S. Trudinger,
+\emph{Elliptic Partial Differential Equations of Second Order},
+Springer, 2001. \doi{10.1007/978-3-642-61798-0}.
+\bibitem{GW} G. H. Golub and J. H. Welsch,
+\emph{Calculation of Gauss quadrature rules},
+Math. Comp. \textbf{23} (1969), 221--230.
+\doi{10.1090/S0025-5718-69-99647-1}.
+\bibitem{HR} D. Henrion and A. Rudi,
+\emph{Solving moment and polynomial optimization problems on Sobolev spaces},
+SIAM J. Optim. \textbf{35} (2025), 989--1003.
+\doi{10.1137/24M163133X}.
+\bibitem{KW}
+J. L. Kazdan and F. W. Warner,
+\emph{Curvature functions for compact $2$-manifolds},
+Ann. of Math. (2) \textbf{99} (1974), 14--47.
+\doi{10.2307/1971012}.
+\bibitem{Las}
+J. B. Lasserre,
+\emph{A new look at nonnegativity on closed sets and polynomial optimization},
+SIAM J. Optim. \textbf{21} (2011), 864--885.
+\doi{10.1137/100806990}. \arx{1009.0125}.
+\bibitem{Platt}
+D. Platt,
+\emph{Non-uniqueness and symmetries for the Nirenberg problem using computer assistance},
+preprint (2026). \arx{2603.29544}.
+\bibitem{Str}
+M. Struwe,
+\emph{\textquotedblleft Bubbling\textquotedblright\ and topological degeneration in the calculus of variations},
+Milan J. Math. \textbf{91} (2023), 47--58.
+\doi{10.1007/s00032-022-00370-1}.
+\bibitem{XY} X. Xu and P. C. Yang,
+\emph{Remarks on prescribing Gauss curvature},
+Trans. Amer. Math. Soc. \textbf{336} (1993), 831--840.
+\doi{10.1090/S0002-9947-1993-1087058-5}.
+\bibitem{ZY} Y. Zhang and Y. Yang,
+\emph{Spherical moments and the Nirenberg problem on the two-sphere},
+\hexpaper{2612.02305v1}, 2026. See Theorems~1.1 and 5.1 and Corollary~5.2.
+\end{thebibliography}
+\end{document}

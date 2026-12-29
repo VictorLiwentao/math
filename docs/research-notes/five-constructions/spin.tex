@@ -1,0 +1,219 @@
+\clearpage
+\section{A finite sign ensemble for the real Grothendieck constant}\label{sec:spin}
+
+For a rectangular matrix $A$ write $h(A)$ for the maximum of
+$\sum A_{ij}\epsilon_i\delta_j$ over two sign lists, and $v(A)$ for the
+analogous quantity with inner products of unit vectors. Both include
+absolute values by symmetry. Our target is the sharp constant $\KG$ for
+$v(A)\le\KG h(A)$ in all sizes. We give a rational sequence with an
+explicit error and a prescribed sequence of matrices proving sharpness.
+In contrast with the
+\repo{241}{earlier moment formula}, its input at each level is a ball
+of lattice points. The two sides of
+the inequality come from the same average over binary arrays.
+
+\subsection{The formula}
+For $n\ge 8$ set $r=\lceil\sqrt n\rceil$, $D=(n+1)r$ and take the $m$
+points of
+\[
+      \mathcal X_n=\{z/D:z\in\Z^n,\ \|z\|_2\le D\}.
+\]
+Let $C$ be their Gram matrix in lexicographic order. With the Frobenius
+inner product put $c=\ip CC$, $\ell(B)=\ip CB/c$, $P B=B-\ell(B) C$.
+For each binary choice of $N$ pairs of sign vectors
+$f_i,g_i\in\{\pm1\}^m$ form
+\[
+ N=4n^2m^2,\quad \tau=2nN(2m+1),\quad
+ B=N^{-1}\sum_{i=1}^N f_i g_i^{\mathsf T},\qquad
+ w=2^{\lfloor\tau(\ell(B)-n\|P B\|_{\rm F}^2/2)\rfloor}.
+\]
+All weights are positive dyadic rationals. Use the ordinary finite sums
+over these $2^{2mN}$ choices:
+\[
+ B_*=\frac{\sum wB}{\sum w},\qquad t_n=\ell(B_*),\qquad
+ A_n=C/c-nP B_* .
+\]
+\begin{theorem}\label{th:kg}
+Put $\xi_n=(n/(n+1))^2(n-1)/(n+1)$. Then $t_n>0$ and
+\[
+ \boxed{\displaystyle
+ \frac1{t_n+1/n}\le \frac{v(A_n)}{h(A_n)}
+ \le \KG\le \frac{1+2/n}{\xi_n t_n}.}
+\]
+In particular, for $L_n=1/(t_n+1/n)$,
+\[
+ \KG=L_8+\sum_{j=3}^\infty(L_{2^{j+1}}-L_{2^j}).
+\]
+The series converges absolutely with error at most
+$(1+2/n)/(\xi_n t_n)-L_n=O(1/n)$ through $n=2^j$.
+\end{theorem}
+
+\subsection{A general certificate from one resampling}
+Let $\gamma(C)$ be the gauge of the convex hull of sign matrices
+$b=fg^{\mathsf T}$. This is a norm. Indeed the set is centrally
+symmetric and for uniform independent signs one has
+\[
+ X=\E[\ip Xb b],\qquad \E\ip Xb^2=\|X\|_{\rm F}^2.
+\]
+Thus $\gamma(X)\le\|X\|_{\rm F}$ by Cauchy--Schwarz, absorbing negative
+weights into signs. For the present Gram matrix $\gamma(C)\ge1$ by
+a unit diagonal entry. Put $\alpha=1/\gamma(C)$. For every $A$ with
+$\ip AC=1$ one has $h(A)\ge\alpha$.
+
+\begin{lemma}\label{lem:swap}
+With $t=t_n$ and $u=\|P B_*\|_{\rm F}$,
+\[
+    \alpha\le h(A_n)\le t-nu^2+1/n,\qquad t\le\alpha+u.
+\]
+\end{lemma}
+\begin{proof}
+Use the probability law proportional to $w$ and write
+$F(B)=\ell(B)-n\|P B\|_{\rm F}^2/2$. Condition on all pairs except
+one. Let $b$ be the sign matrix at this position and let $b'$ be any
+fixed replacement. For the conditional probabilities $p_i$ of the
+$2^{2m}$ possible sign pairs, the conditional mean of $\log_2 w$
+is $\log_2\sum w-H_2(p)$. A fixed replacement has log weight at most
+$\log_2\sum w$. Rounding the exponent therefore costs at most one
+extra bit and gives
+\[
+ \E[F(B+(b'-b)/N)-F(B)]\le (2m+1)/\tau.
+\]
+Expanding the quadratic and using $\|b'-b\|_{\rm F}\le2m$ yields
+\[
+ \E\ip{C/c-nP B}{b'-b}
+      \le N(2m+1)/\tau+2nm^2/N=1/n.
+\]
+Average over the replaced position. The left side becomes
+$\ip{A_n}{b'}-t+n\E\|P B\|_{\rm F}^2$. Maximize over $b'$ and use
+Jensen's inequality. Also $\ip{A_n}C=1$. On the other hand,
+$t C=B_*-P B_*$, so $|t|\gamma(C)\le 1+u$.
+Since $\alpha\le1$, this implies the last bound.
+\end{proof}
+
+The lemma gives $nu^2\le u+1/n$ and therefore $u\le2/n$. It follows
+that $t\ge\alpha-1/n$ and $|t|\gamma(C)\le1+2/n$. For the witness, the
+left and right lists of points of $\mathcal X_n$ can be made unit
+vectors without affecting any cross inner product, by padding in two
+mutually orthogonal new directions. Thus $v(A_n)\ge1$.
+
+\subsection{Why the grid covers every finite matrix}
+Let $K(n)$ be the optimal constant for vectors in dimension $n$.
+The ball of radius $n/(n+1)$ lies in the convex hull of $\mathcal X_n$:
+round each coordinate of $nr x$ independently to neighboring integers
+with its prescribed mean for $\|x\|\le1$. Each rounded point has norm
+at most $nr+\sqrt n\le D$. Independent rounding on the two sides of
+a bilinear objective, followed by a sign decomposition of $C$, gives
+\[
+ (n/(n+1))^2 K(n)\le\gamma(C)\le\KG,
+\]
+where the last inequality follows by finite-dimensional separation
+and the unit padding just described.
+
+For clarity we include the dimension estimate. Normalize the projection
+of each input vector by a common matrix of $n$ independent standard
+Gaussian rows. For vectors at inner product $s$, the expected projected
+correlation is $\sum_{l\ge0}p_l s^l$, where the nonnegative $p_l$ are
+the degree-$l$ squared Hermite masses of $z\mapsto z/\|z\|$.
+Indeed, orthonormal Hermite polynomials of correlated Gaussian vectors
+have diagonal cross expectation $s^{|\beta|}$ on multi-index $\beta$,
+by comparing coefficients of the exponential generating function.
+Parseval gives $\sum p_l=1$ and absolute convergence also at the endpoints.
+By symmetry $p_1=(\E R)^2/n$ for $R$ the Gaussian length. Radial integration
+gives $\E R^3=(n+1)\E R$ and Cauchy--Schwarz gives
+$n^2=(\E R^2)^2\le\E R\,\E R^3$. Hence $p_1\ge n/(n+1)$.
+Test on maximizing vectors for $A$. The $l$th powers of their inner
+products are themselves inner products of tensor powers, so each other
+degree contributes at least $-p_l v(A)$. Thus
+$K(n)\ge(n-1)\KG/(n+1)$. In dimension one the same argument with
+$p_1=2/\pi$ gives $\KG\le(4/\pi-1)^{-1}<4$.
+
+Consequently $\gamma(C)\ge\xi_n\KG$ and $\alpha>1/4$. In particular
+$t>1/8$ for $n\ge8$. Combining this with Lemma~\ref{lem:swap} proves
+the bounds of Theorem~\ref{th:kg}. The displayed width is $O(1/n)$
+because $1/\xi_n=1+O(1/n)$ and $t>1/8$. Dyadic summation proves
+absolute convergence and shows that $A_n$ witnesses sharpness.
+\hfill$\square$
+
+The construction uses an explicit finite sum with no optimization in
+the coefficients. It gives a two-sided formula even though the ensemble
+size makes it unsuitable for finding new digits. Computability is
+classical \cite{RS}. Gaussian dimension reduction and the search for
+matching upper and lower witnesses have extensive precedents
+\cite{NR,HJM}. Here the essential step is the single replacement in
+Lemma~\ref{lem:swap}, which turns the residual of the average sign
+matrix into a witness for the other side of the inequality.
+
+\subsection{Exact rounding by a random finite tensor power}
+The upper estimate can be realized by signs on the input vectors.
+Instead of inverting a projection function on an infinite direct sum,
+we sample one tensor degree. It is one with high probability.
+
+\begin{prop}\label{rounding}
+For each $n\ge8$ there is a randomized rule on any finite lists of unit
+vectors, independent of the objective matrix, such that simultaneously
+for all cross pairs
+\[
+ \E[\epsilon_i\delta_j]=
+ \frac{\xi_n t_n}{1+2/n}\ip{x_i}{y_j}.
+\]
+It uses one common Gaussian projection of the tensor powers of an
+almost surely finite random degree $D_*$, with
+\[
+ \Prob(D_*>1)\le 1/n,\qquad
+ \E D_*\le 1+\frac{1}{(n-2)(2n/(n+1)-(n-1)/(n-2))}.
+\]
+This bounds the expected degree, not the cost of constructing the sign
+table or the tensor.
+\end{prop}
+\begin{proof}
+First realize the matrix $t_n C/(1+2/n)$ by signs. Allocate mass one
+to the distribution with mean $B_*$, obtained by drawing the ensemble
+and then a uniform position. Write $U=P B_*$. Under uniform sign pairs
+$b$ the signed mean $\E[-\ip Ub b]$ equals $-U$. Use the absolute
+weights and implement the sign by flipping one list. Their total mass
+is at most $\|U\|_{\rm F}\le 2/n$. Fill any missing mass to $1+2/n$
+with independent signs of mean zero and normalize. This is a finite
+rational law. Independent grid rounding for every left and right
+vector in dimension $n$ now gives mean product $a s$ at cross inner
+product $s$, where $a=(n/(n+1))^2 t_n/(1+2/n)$.
+
+Let $F(s)=\sum_{l\ge1}p_l s^l$ be the normalized Gaussian projection
+correlation above. Its constant term is zero by oddness. Set
+$\theta=(1-p_1)/p_1\le1/n$. Start at degree one with positive sign.
+Stop with probability $1-\theta$. Otherwise choose $l\ge2$ with
+probabilities $p_l/(1-p_1)$, multiply the degree by $l$, reverse the
+sign, and repeat with independent choices. Use the common final degree
+$D_*$ on all vectors and project their tensor powers by $n$ fresh
+Gaussian rows, normalizing each output. Apply the dimension-$n$ rule
+and flip the right signs if the final sign is negative.
+
+Dividing the resulting expected product by $a$ gives the bounded
+function $G$ satisfying
+\[
+ G(s)=(1-\theta)F(s)-\sum_{l\ge2}(p_l/p_1) G(s^l).
+\]
+The right side is a contraction of factor $\theta$ in uniform norm.
+Direct substitution gives $G(s)=(2p_1-1)s$. A final independent sign
+of mean $(n-1)/((n+1)(2p_1-1))\le1$ on the right gives the rational
+coefficient in the statement.
+
+Gaussian integration by parts and Parseval give $\sum_l l p_l=\E\|\nabla(z/\|z\|)\|_{\rm F}^2$ for standard
+Gaussian $z$. Indeed the derivative in coordinate $i$ has normalized
+Hermite coefficient at $\beta$ equal to $\sqrt{\beta_i+1}$ times the
+original coefficient at $\beta+e_i$. Integration away from a ball of
+radius $\epsilon$ suffices since the boundary contribution is
+$O(\epsilon^{n-1})$ for each polynomial and the derivatives are square
+integrable. The derivative matrix is the tangent projector divided
+by the radius. Radial integration gives the sum
+$M=(n-1)\E\|z\|^{-2}=(n-1)/(n-2)$. The contribution for exactly $k$
+continuations to the mean degree is
+$(1-\theta)((M-p_1)/p_1)^k$. Since $2p_1>M$, the sum is
+\[
+ \E D_*=\frac{2p_1-1}{2p_1-M}
+       =1+\frac{M-1}{2p_1-M}.
+\]
+Using $p_1\ge n/(n+1)$ proves the bounds.
+\end{proof}
+
+For finite lists one can instead sample Gaussian rows with covariance
+the entrywise $D_*$th power of the input Gram matrix.

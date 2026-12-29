@@ -1,0 +1,316 @@
+\input{style}
+\title[Exact algebraic optimization for spherical packing]{The Tammes problem in singly exponential time}
+\begin{document}
+\begin{abstract}
+We give a finite rule in the number $N$ of points for the optimal angular
+separation on the unit sphere in $\R^3$. It returns the cosine and a realizing
+configuration by integer matrix operations and univariate real root isolation.
+The coordinates of one optimum lie together in a real field of degree
+at most $3^{3N-4}$. The bit bound is $2^{O(N)}$. Two ingredients keep the
+exponent linear. A grid reduces the unordered problem to linearly many
+local comparisons per placement. A signed trace calculation selects a
+limiting configuration without a genericity assumption on its contact graph.
+\end{abstract}
+\maketitle
+
+\section{The result}
+For $N\ge2$, let $d_N$ be the largest possible minimum angular separation
+of $N$ points on $S^2$. This is the classical Tammes problem
+\cite[\S1.1]{Musin}. Write $D_N=2-2\cos d_N$ for the corresponding
+squared chord length. The distinction between an optimum known to
+numerical tolerance and an exact algebraic output matters here.
+
+\begin{theorem}\label{th:tam}
+The finite rule in Sections~\ref{grid}--\ref{select} returns a real
+algebraic number $b_N$ and $N$ real algebraic unit vectors attaining
+\[
+                    \boxed{d_N=\arccos b_N.}
+\]
+It uses $2^{O(N)}$ bit operations, including the construction of the
+vectors. The field generated over $\Q$ by $b_N$ and all their coordinates
+has degree at most $3^{3N-4}$.
+\end{theorem}
+
+Each coordinate is specified by an integer polynomial and an isolating
+rational interval. The rule uses no table of optimal codes or conjecture
+about rigidity. It is a uniform algorithmic determination. It gives
+neither a short classification of the extremizers nor a practical way to
+improve on small cases handled by specialized methods.
+
+Quantifier elimination already implies computability. Indeed one can ask
+for unit vectors with all pairwise distances above a given threshold.
+Classical algorithms for the existential theory of the reals and
+critical-point sampling are described in \cite{BPR}. Directly inserting
+$\binom N2$ comparisons into a bound of the form $(sd)^{O(k)}$ for $s$
+polynomials of degree at most $d$ in $k$ variables gives
+$2^{O(N\log N)}$. We give the linear-exponent construction explicitly.
+For geometric branch and bound see \cite{KS}. The general algebraic
+degree analysis of \cite{NR} motivates keeping track of one common field.
+Our argument allows singular optimizers and positive-dimensional
+families of optimal codes.
+
+\section{A linear number of local tests}\label{grid}
+The cap of chord radius $a\le2$ on $S^2$ has area $\pi a^2$.
+Successively avoiding fewer than $N$ caps of radius $2/\sqrt N$
+gives the lower bound in
+\begin{equation}\label{window}
+          4/N\le D_N\le U=\min(4,16/N).
+\end{equation}
+For the upper bound use disjoint open caps of chord radius
+$\sqrt{D_N}/2$ and the Euclidean triangle inequality. Compactness
+gives attainment. Label a closest pair first, rotating it to
+$x_1=(0,0,1)$ and $x_2=(u,0,v)$. Put $t=2-2v$.
+There remain $m=3N-4$ scalar coordinates $z$.
+
+\begin{lemma}\label{cells}
+One can list at most $2^{O(N)}$ systems, each of $O(N)$ degree-at-most-two
+equalities and weak inequalities, with the following properties.
+Every feasible list of coordinates gives an $N$-point code of squared
+minimum chord $t$. At least one system contains an optimum.
+\end{lemma}
+\begin{proof}
+Tile $[-1,1]^3$ with closed cubes of side $h=1/\lceil\sqrt N\rceil$,
+allowing common faces. Keep cubes meeting the sphere, a rational test
+using the minimum and maximum squared norms on a box.
+Their disjoint interiors lie in the shell of radii $1\pm\sqrt3h$,
+so there are $O(h^{-2})=O(N)$ cubes. Each has diameter
+$\sqrt3 h<2/\sqrt N$.
+
+Choose a subset of $N-1$ cubes, distinguish one for $x_2$, and assign
+the remaining vectors in lexicographic cube order. The number of choices
+is bounded by the number of subsets times the number of cubes.
+Every optimum can be assigned this way, relabeling $x_3,\ldots,x_N$.
+Impose box membership, the unit equations, the two bounds on $t$ in
+\eqref{window}, and $\|x_i-x_j\|^2\ge t$ for all pairs involving $x_1$.
+For the other pairs impose this last inequality only when the squared
+distance between their boxes is at most $16/N$. Each box has only a
+bounded number of such neighbors since $4/(h\sqrt N)\le8$.
+Omitted inequalities are automatic and the pair $(1,2)$ attains $t$.
+\end{proof}
+
+\section{Finite matrices for a singular maximum}\label{matrix}
+In a fixed system let $f_i=0$ be its equalities and $g_j\ge0$ its
+inequalities. Set
+\[
+ P(z)=\sum_i f_i^2+\sum_j\min(g_j,0)^2,\qquad
+ F_e=P-e t+e^2\sum_{a=1}^m (z_a^4/4-z_a^2/2),\qquad e>0.
+\]
+For each subset $J$ of inequality indices let $F_{e,J}$ be the
+polynomial obtained by using $g_j^2$ exactly for $j\in J$.
+Use the following tests at real critical points of $F_{e,J}$:
+\begin{equation}\label{keep}
+ F_{e,J}<0,\qquad g_j\le0\ (j\in J),\qquad g_j\ge0\ (j\notin J).
+\end{equation}
+We call a point passing these tests retained. Several branches can
+retain the same point.
+
+\begin{lemma}\label{limit}
+All retained points for $0<e\le1$ lie in a fixed bounded set. Every
+accumulation point as $e\downarrow0$ is feasible in its system.
+The largest $t$ among retained points over all systems tends to $D_N$.
+\end{lemma}
+\begin{proof}
+The inequalities give $P<e t+me^2/4$. The squared unit residuals in $P$
+grow quartically in the coordinates, whereas $t$ is affine.
+Thus the retained points are bounded, and $P$ tends uniformly to zero
+on them. For a system containing an optimum $z^*$, take a global
+minimum $z_e$ of the coercive $C^1$ function $F_e$. Since
+$F_e(z^*)=-eD_N+O(e^2)<0$ for small $e$, this minimum is retained:
+both polynomial choices have the same derivative on $g_j=0$.
+The minimizing inequality gives $t(z_e)\ge D_N-O(e)$.
+Compactness and feasibility of all limits give the reverse limiting
+inequality. There are finitely many systems for fixed $N$.
+\end{proof}
+
+\subsection{Constructing multiplication matrices}
+All calculations that follow use $e$ as an indeterminate.
+For each branch use the $m$ cubics
+\begin{equation}\label{cubics}
+             H_a=e^{-2}\partial_{z_a} F_{e,J}
+               =z_a^3-z_a+O(e^{-1}) \quad(e\to\infty).
+\end{equation}
+Here the asymptotic notation applies coefficient by coefficient.
+Write $B=\{z^\alpha:0\le\alpha_i\le2\}$, of size $b=3^m$.
+For each degree $k\le 2m+1$, and each monomial $w$ of degree $k$
+outside $B$, choose its first exponent at least three, say $a$.
+Use the equation $(w/z_a^3)H_a=0$. The square block of coefficients on
+the degree-$k$ monomials outside $B$ tends to the identity as
+$e\to\infty$. Invert it over $\Q(e)$, reducing lower degrees first.
+This gives a matrix $M_a$ on $B$ by reducing all $z_a w$ for $w\in B$.
+
+\begin{lemma}\label{alg}
+For every sufficiently small positive $e$, these are the multiplication
+matrices of the quotient by the cubics, with basis $B$. The quotient
+over $\mathbb C$ has $b$ distinct points.
+\end{lemma}
+\begin{proof}
+Apart from finitely many exceptions the reductions work, and their
+span is closed under multiplication by all variables, hence spans the
+quotient. For all sufficiently large real $e$, the implicit function
+theorem applied at $e^{-1}=0$ continues each of the $3^m$ simple real
+roots in $\{-1,0,1\}^m$. Evaluation at these distinct points is
+surjective by interpolation, so $B$ is a basis for such $e$.
+
+Consequently the matrices commute, satisfy $H_a(M)=0$, and satisfy
+$w(M)\mathbf 1=\mathbf e_w$ for each $w\in B$, where $\mathbf 1$ is
+the basis vector of the constant. These rational-function identities
+hold identically since they hold for all large $e$. Thus evaluation
+on $\mathbf 1$ gives a map from the quotient onto the full vector
+space whenever the reductions are defined. This proves independence.
+Finally the ordinary trace form in \eqref{trace} below with $p=1$ has
+nonzero determinant for large $e$ by the same interpolation argument.
+It is nonsingular except at finitely many specializations. A nonzero
+nilpotent would be in its radical, since its product with any element
+is nilpotent and has trace zero. The finite complex algebra is therefore
+reduced and is a product of copies of $\mathbb C$.
+\end{proof}
+
+\subsection{Testing a box with rational arithmetic}
+For a polynomial $p$, form the real symmetric matrix
+\begin{equation}\label{trace}
+         T_p=\big(\tr(p(M)w(M)w'(M))\big)_{w,w'\in B}.
+\end{equation}
+For small positive $e$ its signature is the sum of $\sgn p$ over
+the real critical points. Indeed, evaluation decomposes the real algebra
+into real factors, contributing those signs, and conjugate pairs.
+A conjugate pair has form $2\operatorname{Re}(p\,u v)$ on $\mathbb C$
+and contributes signature zero. This is the Hermite trace method
+\cite[Ch.~4]{BPR}.
+
+To count retained points subject also to any chosen open rational
+coordinate intervals, multiply indicator polynomials in signs. For
+$s=\sgn p$ use
+\[
+        \mathbf1_{p>0}=(s^2+s)/2,\qquad
+        \mathbf1_{p\ge0}=1-(s^2-s)/2 .
+\]
+Replace each product of signs in the expansion by the signature for
+the corresponding product of polynomials, including $p=1$ for the
+constant term. The answer is the desired count, including equality
+cases. For each characteristic polynomial $\det(XI-T_p)$ the signs
+of its nonzero coefficients at $0^+$ come from the lowest powers of
+$e$ in the rational numerators and denominators. Remove zero roots.
+Descartes' rule of signs for this real-rooted polynomial and its
+reflection counts positive and negative roots exactly. Indeed the two
+variation counts together are at most the degree and each bounds its
+respective root count from above. Thus the test returns the eventual
+count for all sufficiently small positive $e$, without choosing $e$.
+
+\section{The selection rule}\label{select}
+For each branch and coordinate $a$, clear denominators in
+$\det(XI-M_a)$ and take the first nonzero coefficient in ascending
+powers of $e$, a nonzero polynomial $L_a(X)$. Every finite limit of
+that coordinate on the branch is a root of $L_a$: divide by the lowest
+power and pass to the limit. Form a sorted list of the distinct real
+roots across all branches and systems for each coordinate separately,
+using the square-free part of the product. Choose disjoint bounded
+open rational intervals isolating these roots with each root in the
+interior. No interval is needed for a branch with no real root.
+
+\begin{enumerate}
+\item Process $v$ first. In increasing root order keep the first interval
+for which the sum of the eventual retained counts over all branches and
+systems is positive. Set $b_N$ equal to the unique root in this interval.
+\item Process the other coordinates one at a time in any fixed order.
+At each step keep the first interval with positive total count
+\emph{subject to all intervals already kept}. Output the associated
+root in each coordinate.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{th:tam}]
+For all sufficiently small $e$, every retained point lies in the union
+of the chosen intervals for each coordinate. Otherwise a subsequence
+on a single branch would have a bounded limit outside those intervals,
+contrary to Lemma~\ref{limit} and the construction of $L_a$. This
+also shows that an interval selected at one step always has a
+continuation. Every retained limiting vector attaining a given coordinate
+root eventually lies in its interval along a realizing subsequence.
+The test for that interval stabilizes, so any such subsequence implies
+a positive eventual count. Lemma~\ref{limit} now identifies the smallest
+limiting $v$ with $1-D_N/2$. After the last step, compactness gives
+a joint limiting vector, using one fixed branch along a subsequence.
+No endpoint is a candidate root, hence its coordinates are exactly the
+selected roots. Its feasibility proves attainment.
+
+For the field bound fix that branch and use $\sum c_aM_a$ for any
+rational linear form. Its leading-in-$e$ characteristic polynomial
+after clearing denominators proves that the corresponding linear
+combination of the limiting coordinates has degree at most $b$.
+A rational linear combination generates the full field: avoid the
+finitely many hyperplanes on which two different embeddings agree.
+Thus the common field has degree at most $b$.
+
+For the bit bound there are $2^{O(N)}$ placements and branches.
+All reduction blocks use at most $\binom{3m+1}{m}$ monomials per
+degree. After multiplying the equations by $e^2$ and clearing rational
+constants, their entries have bounded degree in $e$ and $O(\log N)$
+bits. At each degree use one common block determinant, multiplied by
+the common denominator from preceding degrees. The adjugate formula
+then bounds degrees and coefficient bit lengths by $2^{O(N)}$:
+a determinant of order $s$ on polynomials of degree $d$ and height
+at most $2^h$ has degree at most $sd$ and coefficient bit length
+$O(s(h+\log(s+1)+\log(d+1)))$. Across degrees the cost in degree
+and bit length of multiplying by an adjugate is additive, with one
+additional logarithmic summation cost per matrix product.
+
+The trace tests involve $O(N)$ signs per query, hence $2^{O(N)}$
+products, each of degree $O(N)$. Powers of the common matrix
+denominator suffice throughout. The same determinant estimate applies
+to both kinds of characteristic polynomials and to the products for
+root isolation. Dense univariate arithmetic, determinants by evaluation
+and interpolation, and univariate integer real-root isolation with
+rational endpoints have polynomial bit cost in the matrix orders,
+degrees and input bit lengths \cite{BPR}. Endpoints have at most
+$2^{O(N)}$ bits. There are at most $2^{O(N)}$ interval queries
+because only one prefix is extended at each step. All these fixed
+products of singly exponential bounds stay singly exponential.
+\end{proof}
+
+\section{A small calculation and checks}
+For a one-coordinate illustration of the limiting step, take
+$P(v)=(v^2-2)^2$ and $t=2+v$. The stationarity equation is
+\[
+ (4+e^2)v^3-(8+e^2)v-e=0.
+\]
+Its monic form is already the characteristic polynomial of multiplication
+by $v$. Thus the first nonzero coefficient after clearing denominators
+has roots $-\sqrt2,0,\sqrt2$. The middle root cannot be a limit of
+retained points, since its penalty is $4$. Both outer roots survive
+the negative-value test because both have $t>0$, and the larger
+maximizes $t$ in this example. In the sphere calculation $t=2-2v$
+instead, so the smaller surviving $v$ wins. This calculation explains
+why simply taking one extreme real root of a critical polynomial
+without testing its branch would be unjustified.
+
+A second check uses the genuine two-point sphere equation with the
+redundant boxes removed. Set $P=(u^2+v^2-1)^2$ and $e=1/8$ in the
+perturbation. The two cubic equations give a nine-dimensional quotient.
+There are three real critical points. Two give a negative value of
+the perturbed polynomial, but only one also has $t>2$. The distinction
+is useful when testing the product of sign indicators. This fixed
+specialization is a regression test, not a choice of infinitesimal
+for the algorithm.
+
+For $N=2$ the vector $(0,0,-1)$ yields $v=-1$. For $N=3,4$,
+expanding $\|\sum_i x_i\|^2\ge0$ gives
+$\max_{i<j}\langle x_i,x_j\rangle\ge-1/(N-1)$, attained by a regular
+simplex. The accompanying tests check these geometries separately
+from small instances of the matrix rule. The tests do not implement
+the large search over all boxes. In particular the asymptotic bound
+does not imply that the construction is competitive for modest $N$.
+
+\begin{thebibliography}{9}
+\bibitem{BPR} S. Basu, R. Pollack and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}.
+\bibitem{KS} A. Kuznetsov and N. V. Sahinidis,
+\emph{A deterministic global optimization algorithm for the Thomson and
+Tammes problems}, Discrete Applied Mathematics (2026).
+\href{https://doi.org/10.1016/j.dam.2026.05.015}{doi:10.1016/j.dam.2026.05.015}.
+\bibitem{Musin} O. R. Musin, \emph{Five essays on the geometry of
+L\'aszl\'o Fejes T\'oth}, \arx{1604.02776}, v6, 2017.
+\bibitem{NR} J. Nie and K. Ranestad, \emph{Algebraic degree of polynomial
+optimization}, SIAM J. Optim. \textbf{20} (2009), 485--502.
+\arx{0802.1233}.
+\end{thebibliography}
+\end{document}

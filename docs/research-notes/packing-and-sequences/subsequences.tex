@@ -1,0 +1,329 @@
+\input{style}
+\title[Cycle corrections for random subsequences]{A cycle expansion for the Chv\'atal--Sankoff constant}
+\newcommand{\gam}{\gamma_\sigma}
+\newcommand{\Ct}{C}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\begin{abstract}
+We express the mean length constant for two independent uniform random
+words as the independent Bernoulli matching constant plus an absolutely
+convergent integral. The integrand is entire after removal of its
+singularity at the origin. Its coefficients use only ordered bipartite
+graphs containing cycles. The grouping by vertex count is essential.
+We give an explicit error bound for truncating both the integral and
+the power series, uniform in the alphabet size. The same analysis
+gives a continuity estimate in cut distance for symmetric matching kernels.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+For two independent length-$n$ words of independent uniform letters
+from $[\sigma]$, let $L_n$ denote their longest common subsequence
+length and let $\gam=\lim_n \E L_n/n$ \cite{CS,Bun}. We take $\sigma\ge1$ integral
+and put $p=1/\sigma$. A pair of positions gives a match with probability
+$p$. Replacing the match indicators by independent bits gives a different
+model \cite{MN}. A rectangle makes the difference visible: matching at
+three corners forces a match at the fourth. Boutet de Monvel
+\cite[\S IV]{BdM} emphasized this obstruction in a mean-field expansion.
+
+Here is a coefficient rule independent of random words. For each
+$a,b\ge1$, take all simple bipartite graphs $G$ on ordered parts
+$[a]$ and $[b]$, without isolated vertices. Draw an edge $(i,j)$ at
+cell $(i,j)$. A chain of length $r$ consists of $r$ cells strictly
+increasing in both coordinates. Define the integer
+\[
+ u(G)=\sum_{r=1}^{\min(a,b)}
+    \ \sum_{\substack{\mathcal C\ne\varnothing\text{ a set of length-}r
+                      \text{ chains in }G\\
+                       \bigcup_{C\in\mathcal C} C=E(G)}}
+                      (-1)^{|\mathcal C|+1}.
+\]
+Write $c(G)$ for the number of connected components. For $k\ge4$ set
+\begin{equation}\label{defC}
+ C_k(p)=\sum_{\substack{a+b=k\\a,b\ge1}}\binom{k}{a}
+ \sum_{G\ \mathrm{with\ a\ cycle}}u(G)
+            \bigl(p^{k-c(G)}-p^{|E(G)|}\bigr),
+ \qquad
+ \Phi_p(z)=\sum_{k\ge4} C_k(p)\frac{z^k}{k!}.
+\end{equation}
+The inner sum uses the ordered parts and no-isolate convention above.
+For $k=4$ only the four-cycle occurs. Its singleton-chain cover
+contributes $-1$ and its length-two chains cannot cover it, so
+$C_4(p)=-6p^3(1-p)$.
+
+\begin{theorem}\label{gamma}
+The function $\Phi_p$ is entire and
+\begin{equation}\label{eqgamma}
+ \boxed{\displaystyle
+ \gam=\frac{2}{1+\sqrt{\sigma}}+
+ \frac1{2\log 2}\int_0^\infty
+       \frac{\Phi_p(2t)-2\Phi_p(t)}{t^2}\,dt .}
+\end{equation}
+The integral converges absolutely. For $T\ge4$, put
+$h=\lfloor T/2\rfloor$ and
+\[
+ B(T)=\frac1h+\sqrt{\frac{\log(2h+1)}h}+\frac{2}{\sqrt T}+\frac2T.
+\]
+Truncating at $T$ and using terms through $K\ge16\mathrm e T$
+in \eqref{defC} gives the finite expression
+\begin{equation}\label{finite}
+ \frac2{1+\sqrt{\sigma}}+
+ \frac1{2\log 2}\sum_{k=4}^K
+       C_k(p)\frac{(2^k-2)T^{k-1}}{(k-1)k!}
+\end{equation}
+with absolute error at most $2B(T)+2^{-K}/(T\log 2)$.
+\end{theorem}
+
+The grouping in \eqref{defC} precedes integration. Integrating a single
+monomial to infinity would diverge. The formula supplies a uniform
+analytic representation with a finite error certificate. Its severe
+cancellation and coefficient cost make it unsuitable for competition
+with dedicated numerical bounds such as \cite{Frazier}. We do not
+derive an elementary value or even a sign for the full correction.
+
+\section{Why only cycles survive}
+Write $H(A)$ for the maximum length of a chain of occupied cells in
+a finite zero-one array $A$. The event $H\ge r$ is the union of
+the events that all cells of a particular length-$r$ chain are present.
+Inclusion-exclusion and summation over $r$ give the multilinear identity
+\begin{equation}\label{mobius}
+ H(A)=\sum_{\varnothing\ne E\subseteq [m]\times[n]}
+                u(G_E)\prod_{(i,j)\in E} A_{ij}.
+\end{equation}
+Here $G_E$ drops unused vertices, preserving the relative orders.
+In the word model a chain is exactly an alignment of a common subsequence.
+All edges of $G_E$ are matches precisely when each component is
+monochromatic. This gives expectation $p^{a+b-c(G_E)}$ for the
+product, compared with $p^{|E|}$ for independent cells. The two agree
+on every forest.
+
+Let $A(m,n)$ and $I(m,n)$ be the two expectations of $H$, respectively.
+If $w_{ab}$ denotes the inner sum in \eqref{defC}, with empty sums
+zero, then
+\[
+ A(m,n)-I(m,n)=\sum_{a\le m,\,b\le n}\binom ma\binom nb w_{ab}.
+\]
+Binomial inversion bounds $|w_{ab}|\le \min(a,b)2^{a+b}$, since the
+absolute difference of the two means is at most $\min(m,n)$.
+Thus $|C_k|\le k4^k$. This cancellation estimate permits grouping
+by the two support sizes and then by total size. For independent
+Poisson variables $M,N$ of mean $t$, the factorial moments give
+\begin{equation}\label{poiss}
+     \Phi_p(t)=F_A(t)-F_I(t),\qquad
+     F_D(t)=\E D(M,N),\quad D\in\{A,I\}.
+\end{equation}
+Indeed the sum of the expected absolute values after grouping by
+$(a,b)$ is finite for every $t$. This proves entireness as well.
+
+\section{Quantitative shape estimates}\label{bounds}
+The following argument works for either model. More generally it works
+for a symmetric measurable kernel $W:[0,1]^2\to[0,1]$: sample independent
+uniform row and column labels, and conditional on them sample independent
+cells with success probabilities $W(X_i,Y_j)$. Constant $W=p$ gives
+the independent model. The indicator of equality of equal-length
+alphabet blocks gives the word model.
+
+Let $D(m,n)$ denote the expected height. Concatenating diagonal
+rectangles proves superadditivity, so $g_D=\lim_nD(n,n)/n$ exists
+and is the supremum. Changing one row or one column changes height by
+at most one, by deleting at most one cell of a chain. Assign all
+independent uniform cell seeds to their rows. The $m$ augmented row
+variables and $n$ column labels are independent inputs.
+
+\begin{lemma}\label{alex}
+For every $k\ge1$,
+\[
+ 0\le g_D-D(2k,2k)/(2k)
+ \le \frac1k+\sqrt{\frac{\log(2k+1)}k}.
+\]
+\end{lemma}
+\begin{proof}
+Use the block argument underlying the finite-size estimates of
+Alexander \cite{Alexander}. In a square of side $n=mk$, represent
+an optimal chain by a monotone lattice path using diagonals for matches
+and unit axis steps otherwise. Cut it at the lines $i+j=2k\ell$.
+If a diagonal skips such a line, replace it by two axis steps, losing
+at most one match. There are at most $m-1$ losses. A fixed sequence
+of cut points gives $m$ successive rectangles whose side lengths
+$a,b$ sum to $2k$. Their expected heights satisfy
+$2D(a,b)=D(a,b)+D(b,a)\le D(2k,2k)$ by transposition and concatenation.
+
+There are at most $(2k+1)^m$ possible sequences. For a fixed one, the
+sum of the rectangle heights has bounded differences one in each of
+$2n$ independent inputs, since the respective row and column sets
+are disjoint. Its centered exponential moment at $\theta>0$ is at
+most $\exp(n\theta^2/4)$ by the martingale bounded-difference
+inequality. Bounding the exponential of the maximum by the sum and
+optimizing $\theta$ gives
+\[
+ D(n,n)\le m-1+\tfrac m2 D(2k,2k)+\sqrt{nm\log(2k+1)} .
+\]
+Divide by $n$ and let $m$ tend to infinity.
+\end{proof}
+
+Couple Poisson and deterministic rectangles in a common infinite array.
+Adding or deleting one line costs at most one. Taking $k=\lfloor
+t/2\rfloor$, the expected number of changes to reach a square of side
+$2k$ is at most $2\sqrt{t}+4$, so $F_D(t)/t\to g_D$. More precisely,
+\begin{equation}\label{poissrate}
+ 0\le g_D-F_D(t)/t\le B(t)\qquad (t\ge4).
+\end{equation}
+For clarity, the lower comparison for $F_D$ uses only deletions:
+$F_D(t)\ge D(2k,2k)-2\E(2k-M)_+
+\ge D(2k,2k)-2\sqrt t$. The upper comparison
+$F_D(t)/t\le g_D$ follows from superadditivity of $F_D$ by Poisson
+addition, since $F_D(t)/t\to g_D$ by the preceding coupling.
+
+\section{The independent term and the integral}
+We include the independent-cell computation \cite{MN} to specify the
+normalization. The case $p=1$ is immediate. For $0<p<1$, propagate
+heights from the axes by
+\[
+ H_{ij}=\max(H_{i-1,j},H_{i,j-1},H_{i-1,j-1}+\xi_{ij}),
+\]
+with independent Bernoulli-$p$ cells. With zero axes this gives the chain
+height. Instead give the horizontal and vertical axes independent
+Bernoulli increments of parameters $\alpha,\beta$ satisfying
+$\alpha\beta=p(1-\alpha)(1-\beta)$. At a cell, the bottom and left
+increments $(x,y)$ become top and right increments
+$(\max(x,y,\xi)-y,\max(x,y,\xi)-x)$. Mixed pairs are unchanged,
+$11$ becomes $00$, and $00$ becomes $11$ with probability $p$.
+This preserves the product law. Sweeping the rectangle from the
+southwest, each replacement of two incoming edges uses a fresh cell
+and preserves independence along the separator. The expected terminal
+height is therefore $m\alpha+n\beta$. This bounds $I(m,n)$ from above.
+
+Put $r=\sqrt p/(1+\sqrt p)$. We have $g_I\le2r$. If
+$g_I<2r$, choose $0<\eta<2r-g_I$. In the model with both axis
+parameters $r$ the height at $(n,n)$ is the maximum over the last
+axis vertex of an axis prefix plus a zero-axis rectangle height.
+Indeed after an axis prefix the ordinary paths are available, and any
+further boundary edges in the actual model have nonnegative increments.
+For prefix length $i\le\eta n$ the sum has mean at most
+$(g_I+\eta)n$. For $i\ge\eta n$ on the horizontal axis use the
+rectangle bound with $\alpha=r+s$ and the corresponding
+$\beta=p(1-\alpha)/(\alpha+p(1-\alpha))$. Since
+$\beta'(r)=-1$, this gives
+\[
+ ir+(n-i)\alpha+n\beta \le n(2r-\eta s+O(s^2)).
+\]
+Take a fixed sufficiently small $s>0$, and interchange the axes for
+vertical prefixes. All means are now below $(2r-c)n$ for a fixed $c>0$.
+The same bounded-difference estimate as above on at most $3n$ inputs
+per prefix makes the expected maximum exceed the largest mean by at
+most $O(\sqrt{n\log n})$, contradicting mean $2rn$.
+Thus $g_I=2/(1+\sqrt{\sigma})$.
+
+\begin{proof}[Proof of Theorem~\ref{gamma}]
+Write $f_D(t)=F_D(t)/t$. We have $f_D(0^+)=0$ since
+$H\le MN$ and $\E(MN)=t^2$. Superadditivity makes the integrand
+on the left of
+\[
+ \int_0^T\big(f_D(2t)-f_D(t)\big)\frac{dt}{t}
+                 =\int_T^{2T} f_D(u)\frac{du}{u}
+\]
+nonnegative. The identity follows by cancellation. The right side
+tends to $g_D\log 2$, and the missing mass divided by $\log 2$
+is at most $B(T)$ by \eqref{poissrate}. Subtract the independent
+identity from the word identity and use \eqref{poiss}. This also
+proves absolute integrability by domination by the sum of the two
+nonnegative integrands. On $[0,T]$ termwise integration is allowed.
+For $k>K$ the absolute contribution is at most
+$(8T)^k/(T k!\log2)$ since $|C_k|\le k4^k$. Use
+$k!\ge(k/\mathrm e)^k$ and sum the geometric tail.
+\end{proof}
+\section{Dependence on the matching kernel}
+As an application we give a continuity bound for the extension in
+Section~\ref{bounds}. For kernels $W,U$ write
+$\delta=\sup_{S,T}|\int_{S\times T}(W-U)|$, over measurable sets.
+This cut norm can be much smaller than the mean absolute difference.
+
+\begin{cor}
+For symmetric kernels and every $k\ge1$,
+\[
+ |g_W-g_U|\le \frac1k+\sqrt{\frac{\log(2k+1)}k}
+                         +2k\,2^{2k-1}\delta .
+\]
+The same estimate holds with the infimum of the cut norm over
+measure-preserving relabelings.
+\end{cor}
+\begin{proof}
+Change a square of side $n=2k$ from $W$ to $U$ one cell at a time.
+For a cell $(i,j)$ condition on all labels except $X_i=x,Y_j=y$
+and on the entries outside its row and column. Conditional on $x,y$,
+the rest of the row has a pattern $A$ with probability $f_A(x)$
+and the rest of the column has an independent pattern $B$ with
+probability $h_B(y)$. Toggling the central cell increases the height
+by $d(A,B)\in\{0,1\}$. Thus the conditional change in expectation
+up to sign is
+\[
+ \sum_A\int(W-U)(x,y)f_A(x)\Big(\sum_B d(A,B)h_B(y)\Big)\,dx\,dy .
+\]
+Both factors multiplying the kernel difference are in $[0,1]$,
+so each integral is bounded in magnitude by $\delta$ by layer cake.
+There are $2^{n-1}$ choices for $A$. Sum over cells and divide by $n$.
+The two one-sided errors from Lemma~\ref{alex} differ by at most
+one copy of its bound. Relabeling preserves the sampled law.
+\end{proof}
+
+\section{Computing the polynomial coefficients}
+Directly enumerating sets of chains is unnecessary. Here is an
+alternative implementation for computing all the polynomials through
+order $K$ with $\exp(O(K\log K))$ bit operations. This bound is
+independent of the alphabet size because the output consists of
+symbolic polynomials.
+
+For each $a+b\le K$ enumerate the set partitions of $a+b$ positions,
+keeping the first $a$ in row order and the last $b$ in column order.
+A partition with $j$ blocks has probability
+\[
+                  p^{a+b-j}\prod_{i=0}^{j-1}(1-ip).
+\]
+Indeed different blocks must receive different letters. Compute the
+height of its agreement array by the recurrence of Section~4 with
+zero axes. This gives $A(a,b)$ after weighting. For $I(a,b)$
+propagate the distribution of one row of heights. The row starts
+at zero and successive increments are bits, so there are at most
+$2^b$ states. From each state apply all $2^b$ new rows of independent
+matches with polynomial weights $p^s(1-p)^{b-s}$ for $s$ ones.
+The terminal mean is $I(a,b)$.
+
+Binomial inversion now gives the $w_{ab}$ and \eqref{defC} the $C_k$.
+There are at most $K^K$ partitions in a call. Polynomial degrees are
+at most $K^2$, and coefficient bit lengths are polynomial in $K$
+by expanding the products and bounding absolute sums by the number
+of histories times their expanded weights. The identities hold as
+polynomial identities since they hold for infinitely many $1/\sigma$.
+For example the first two polynomials are
+\[
+   C_4=-6p^3(1-p),\qquad C_5=100p^4-120p^5+20p^6.
+\]
+The companion check derives them by chain covers and independently
+compares the resulting corrections with exhaustive word and bit-array
+averages through total length eight. This is a check of finite
+coefficients only.
+
+\begin{thebibliography}{9}
+\bibitem{Alexander} K. S. Alexander,
+\emph{The rate of convergence of the mean length of the longest
+common subsequence}, Ann. Appl. Probab. \textbf{4} (1994), 1074--1082,
+\href{https://doi.org/10.1214/aoap/1177004903}{original} and
+\href{https://doi.org/10.1214/aoap/1177004844}{1995 correction}.
+\bibitem{BdM} J. Boutet de Monvel,
+\emph{Mean-field approximations to the longest common subsequence problem},
+\arx{cond-mat/9810119}, v4, 2000.
+\bibitem{Bun} R. Bundschuh, \emph{High precision simulations of
+the longest common subsequence problem}, \arx{cond-mat/0106326}, 2001.
+\bibitem{CS} V. Chv\'atal and D. Sankoff, \emph{Longest common subsequences
+of two random sequences}, J. Appl. Probab. \textbf{12} (1975), 306--315.
+\href{https://doi.org/10.2307/3212444}{doi:10.2307/3212444}.
+\bibitem{Frazier} Z. Frazier,
+\emph{Certified lower bounds above 0.8 for the Chv\'atal--Sankoff constant
+via a symmetric dynamic-programming automaton},
+\href{https://hexagonmath.org/pdf/2612.00653v1}{Hexagon 2612.00653v1}, 2026.
+\bibitem{MN} S. N. Majumdar and S. Nechaev, \emph{Exact asymptotic
+results for the Bernoulli matching model of sequence alignment},
+Phys. Rev. E \textbf{72}, 020901 (2005).
+\href{https://doi.org/10.1103/PhysRevE.72.020901}{doi:10.1103/PhysRevE.72.020901}.
+\end{thebibliography}
+\end{document}

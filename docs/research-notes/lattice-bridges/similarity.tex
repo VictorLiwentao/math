@@ -1,0 +1,139 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,xcolor}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.85in,headheight=13pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124A63}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Simultaneous recurrence and periodic tests in the Erdos similarity problem},pdfauthor={ChatGPT (OpenAI), research notes for Wentao Li}}
+\newtheorem{prop}{Proposition}
+\newcommand{\dist}[1]{\left\lVert #1\right\rVert_{\mathbb R/\mathbb Z}}
+\setlength{\emergencystretch}{1em}\raggedbottom
+\title[Simultaneous recurrence and periodic tests]{Simultaneous recurrence and periodic tests\\in the Erd\H os similarity problem}
+\author{Research notes for Wentao Li}
+\date{Draft December 21, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\begin{document}
+\maketitle
+The Erd\H os similarity conjecture asks whether every infinite set
+$A\subset\mathbb R$ admits a positive-measure measurable set containing
+no $x+tA$ with $t>0$. In trying to extend the geometric case to
+$b_i\downarrow0$ with $b_{i+1}/b_i\to0$, we encountered an obstruction
+to one particular synchronization rule. Write $\|u\|$ for distance to
+the nearest integer.
+
+Consider the phase $cy/(b_i b_j)\pmod1$ at a point $y$. Moving by
+$t b_i$ changes this phase by $ct/b_j$, independently of $i$. This
+makes it attractive for coupling tests across many branches. But
+moving by $t b_j$ changes the phase by $ct/b_i$. How often can \emph{all}
+such latter changes be small?
+
+\begin{prop}
+Let $b_i>0$ and $q_i=b_{i-1}/b_i\to\infty$. For every countable
+$C\subset\mathbb R$, the set
+\[
+ \{t\in[1,2]: \|ct/b_i\|\longrightarrow0
+                  \text{ for each }c\in C\}
+\]
+has Hausdorff dimension one.
+\end{prop}
+\begin{proof}
+Enumerate $C$ as $c_1,c_2,\dots$, repeating entries in the finite
+nonempty case. An empty set of constraints is trivial. For every $k$
+choose $R_k\ge2$ and $0<\eta_k\le1/2$ such that every interval of
+length $R_k$ contains a closed interval of length $\eta_k$ on which
+$\max_{j\le k}\|c_j u\|\le1/k$. Indeed the closure of
+$u\mapsto u(c_1,\ldots,c_k)\bmod1$ is compact. Finitely many orbit
+points at times in $[-T,T]$ form a $1/(3k)$-net in this closure in
+the maximum metric. Approximate the orbit point at the midpoint of
+the given interval by one of these and subtract the corresponding
+time. This gives a return within $T$ of the midpoint. Uniform
+continuity supplies the subinterval if $R_k=2T+2$.
+
+Choose integers $k_i\to\infty$ so slowly that
+\[
+ \log(R_{k_i}+1)+\log(1/\eta_{k_i})
+       =o(\min(\log q_{i-1},\log q_i)).
+\]
+This is possible since the minimum diverges. For instance, for large $i$
+take the largest $k\le i$ for which the left side is at most the square
+root of that minimum. Write $R_i'=R_{k_i}$ and $\eta_i'=\eta_{k_i}$.
+
+Start at a sufficiently large index $i_0$ with one closed interval of
+length $\eta_{i_0}'b_{i_0}$ in $[1,2]$. At step $i>i_0$, divide each
+parent into
+\[
+ m_i=\left\lfloor\frac{\eta_{i-1}'q_i}{R_i'+1}\right\rfloor
+\]
+consecutive blocks of length $(R_i'+1)b_i$, discarding any remainder.
+In the first $R_i'b_i$ of each block retain one good subinterval of
+length $\eta_i'b_i$, using $u=t/b_i$. These children are separated by
+at least $b_i$, including across distinct parents.
+
+\clearpage
+Let $M_i=\prod_{i_0<j\le i}m_j$. We have
+$\log m_i=(1-o(1))\log q_i$ and
+$\log M_i=(1+o(1))\log(1/b_i)$ by summation. The use of \emph{both}
+neighboring scale ratios in choosing $k_i$ also gives
+\[
+ \log\frac{b_{i-1}}{m_i b_i}
+ \le\log2+\log(R_i'+1)+\log(1/\eta_{i-1}')
+ =o(\log(1/b_{i-1})).
+\]
+Indeed $\log q_{i-1}\le\log(1/b_{i-1})$ eventually.
+This controls intermediate scales even for extremely large jumps.
+
+Give each level-$i$ interval mass $1/M_i$ by uniform branching.
+An interval of length $b_i\le r<b_{i-1}$ meets at most $1+r/b_i$
+such intervals. For any $0<s<1$ its mass divided by $r^s$ is at most
+\[
+ \frac{2 b_{i-1}^{1-s}}{M_i b_i}=b_{i-1}^{1-s-o(1)}\longrightarrow0 .
+\]
+Thus every sufficiently fine interval cover has sum of $s$th powers of
+lengths at least one. The limit set has dimension one and satisfies
+the required convergence by construction.
+\end{proof}
+
+\begin{prop}
+There is an explicit sequence for which the same obstruction holds
+simultaneously for products of unbounded depth. Let
+$d_i=2^{2^i}$ and $b_i=2^{-d_i}/i!$ for $i\ge1$. There is a common
+set of $t\in[1,2]$ of Hausdorff dimension one such that for every
+$c\in\mathbb Q$,
+\[
+ \max_{\substack{F\subset\{1,\ldots,i\}\\i\in F}}
+ \left\|ct\prod_{j\in F} b_j^{-1}\right\| \longrightarrow 0.
+\]
+\end{prop}
+\begin{proof}
+In the binary digits of $t-1$ prescribe zeros at positions
+$d_i+1$ through $d_i+\sum_{j<i}d_j+i^4$, for all $i$. These positions
+have density zero since $d_{i+1}=d_i^2$ and
+$i^5+i^2 d_{i-1}=o(d_i)$. Giving free digits independent fair bits,
+every level-$n$ dyadic interval has mass at most $2^{-n+o(n)}$.
+An interval of length at most $2^{-n}$ meets at most two such intervals
+up to endpoints of zero mass, giving dimension one as above.
+
+Write $D=\sum_{j\in F}d_j$. The fractional part of $2^Dt$ is at most
+$2^{-i^4}$. For fixed rational $c$, the multiplier
+$c\prod_{j\in F}j!$ is integral eventually since $i\in F$. Its size
+is at most $|c|(i!)^i=2^{O_c(i^2\log i)}$ for nonzero $c$.
+The claimed uniform convergence follows.
+\end{proof}
+
+\noindent\textbf{Limit of the argument.} Small phase shifts can cross
+cell boundaries. The propositions only rule out a uniform positive phase
+separation of the specified kind. They do not prove universality of any
+sequence. A rule with frequencies adapted to each level is outside
+Proposition 1.
+
+\medskip
+\noindent\footnotesize
+\textit{Sources.} See \href{https://arxiv.org/abs/2412.11062}{Jung, Lai and Mooroogen}
+for the conjecture, \href{https://arxiv.org/abs/2611.02454}{Iosevich and Yavicoli}
+for the OpenAI geometric construction and
+\href{https://hexagonmath.org/pdf/2610.00176}{Kova\v c} for extensions.
+The nested intervals follow the classical super-lacunary return method
+discussed in \href{https://arxiv.org/abs/1203.2257}{Aaronson, Hosseini and
+Lema\'nczyk, Section 3}. Research draft prepared by ChatGPT (OpenAI).
+\end{document}

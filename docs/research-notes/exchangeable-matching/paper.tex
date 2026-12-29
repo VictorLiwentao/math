@@ -1,0 +1,383 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.13in,textheight=8.98in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Near-extremal degree laws in exchangeable online matching}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ii}{\mathrm{iid}}
+\newcommand{\pp}{\mathrm{Pois}}
+\newcommand{\dd}{\,dx}
+\newcommand{\bset}{\mathcal S}
+\newcommand{\dt}{\,dt}
+\setlength{\emergencystretch}{1.8em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[Near-extremal degree laws in online matching]{Near-extremal degree laws and the finite-size correction in exchangeable online matching}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Draft December 25, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\subjclass[2020]{Primary 68W27. Secondary 05C70, 60F17}
+\keywords{Online bipartite matching, irregular cuckoo hashing, exchangeability, order statistics}
+\begin{document}
+\begin{abstract}
+The sharp competitive ratio for unweighted online matching with a known i.i.d.\ arrival law is $c=1-\exp(1-e)$. We study instances invariant under relabeling the $n$ offline vertices. We characterize all sequences attaining $c$ in the limit. Their expected numbers of degree-$d$ arrivals per vertex must converge in $\ell^1$ to $1/[d(d-1)]$ for $d\ge2$, with zero mass at degree one. The optimal modulus in terms of the excess ratio $\delta$ is of order $1/\log(1/\delta)$. We also show that the worst ratio at size $n$ is $c+\kappa/\sqrt n+o(n^{-1/2})$. The coefficient is a positive Gaussian variational constant. The coefficient is strictly smaller for fixed counts than for Poisson counts. The formulas use a Brownian bridge and Brownian motion, respectively. These results apply both to uniformly sampled distinct neighbors and to lists sampled with replacement.
+\end{abstract}
+\maketitle
+
+\section{The model and results}
+
+There are $n$ offline vertices, called bins. Each arrival independently offers a random set of bins. We may match it immediately to one free bin in the set, or let it go. All matches are final. The number of arrivals is either a fixed positive integer $m$ or an independent Poisson variable of mean $m>0$. We consider two ways of specifying the common law.
+\begin{itemize}
+\item Draw a nonnegative integer $D$, then draw $D$ independent uniform bins with replacement. Repetitions do not change the set. This is irregular cuckoo hashing in the terminology of \cite[Definition 1]{CGPV}.
+\item Draw $D\in\{0,\ldots,n\}$, then choose a uniform $D$-subset. This gives every set law invariant under permutations of the bins.
+\end{itemize}
+In the first model $D$ counts draws, including repetitions. Set
+\[
+ \beta_d=\frac mn\Prob(D=d)\quad(d\ge1),\qquad
+ b=\sum_{d\ge1}\beta_d,\qquad
+ p_1=0,\quad p_d=\frac1{d(d-1)}\quad(d\ge2).
+\]
+Thus $b$ is the mean number of nonempty arrivals per bin. Throughout $b>0$.
+Let $g$ and $q$ be the expected greedy and offline maximum matching sizes divided by $n$. Our ratio is $R=g/q$. Greedy always matches if possible. It is optimal online even when the law is known. Indeed, if two policies have so far matched equally many bins, their next match probabilities are bounded by the same probability of seeing a free neighbor, attained by greedy. Coupling these increments at a tie preserves greedy's lead, since an increment is at most one. This works conditional on any arrival count and allows arbitrary greedy tie breaking.
+
+Write
+\begin{equation}\label{eq:q}
+ Q(x)=x+(1-x)\log(1-x)=\sum_{d\ge2}p_dx^d,\quad
+ f(x)=1-Q(x),\quad c=1-\exp(1-e).
+\end{equation}
+Use continuous endpoint values. The solution of $h'=f(h)$, $h(0)=0$, is
+$h(t)=1-\exp(1-\exp t)$, so $h(1)=c$.
+
+\begin{main}[Stability]\label{th:stability}
+Allow the load and the law to vary with $n$. In either sampling model and either arrival model,
+\[
+ R\longrightarrow c\qquad\Longleftrightarrow\qquad
+ \|\beta-p\|_1\longrightarrow0\qquad(n\to\infty).
+\]
+There are absolute constants $C,\delta_0>0$ such that for all sufficiently large $n$ and $\delta=R-c\le\delta_0$,
+\[
+ 1-q\le C\delta,\qquad
+ \|\beta-p\|_1\le\frac{C}{\log(1/\delta)} .
+\]
+Here $\delta>0$ for large $n$ by Theorem~\ref{th:finite}. The logarithmic order cannot be improved in any of the four models.
+\end{main}
+
+For $s\in[0,1]$ let $W_s$ be a centered continuous Gaussian process with covariance $\min(x,y)-sxy$ on $[0,1]$. Define
+\[
+ (Ta)(x)=(1-x)\int_0^x\frac{a(u)}{(1-u)^2}\,du\quad(x<1),\qquad
+ (Ta)(1)=a(1),\qquad Z_s=TW_s .
+\]
+This operator maps continuous functions to continuous functions and has norm one. Indeed its kernel has mass $x$ and concentrates at 1 as $x\to1$. Put $\bset=[0,c]\cup\{1\}$ and $w(x)=f(c)/f(x)^2$ for $0\le x\le c$. The constant in our second result is
+\begin{equation}\label{eq:kappa}
+ K_s=\inf_{v\in C(\bset),\ v(1)=0}
+ \left\{\int_0^c w(x)v(x)\dd-c\,\E\min_{x\in\bset}\big(v(x)+Z_s(x)\big)\right\}.
+\end{equation}
+
+\begin{main}[Finite-size correction]\label{th:finite}
+Fix a sampling model. For $n$ bins take the infimum of $R$ over all $m$ and degree laws in the indicated arrival model. Then
+\[
+ \inf_{\ii} R=c+\frac{K_1}{\sqrt n}+o(n^{-1/2}),\qquad
+ \inf_{\pp} R=c+\frac{K_0}{\sqrt n}+o(n^{-1/2}),
+ \qquad 0<K_1<K_0<\infty.
+\]
+\end{main}
+
+\subsection*{Prior work and scope}
+Chierichetti, Giacchini, Panconesi and Vattani \cite[Definition 8, Theorems 9 and 14]{CGPV} introduced the matching example $m=n$, $D\sim p$ with replacement. They proved the upper bound $c$ and asymptotic full offline matching. The sequence $p$ also occurs as the limit of Luby's ideal soliton distributions \cite[Definition 9]{Luby}. Theorem 21 of \cite{CGPV} restricts increases of a degree mass when all smaller masses are fixed and one requires almost complete offline matching. Their Theorem 27 treats a specific family of truncated laws. Theorem~\ref{th:stability} instead starts from near equality of the competitive ratio and allows every mass to vary.
+
+D\"utting, Feldman and Molina \cite[Theorem 1.1]{DFM} already proved $R\ge c$ for our models, via a guarantee for arbitrary known set laws and the optimality of greedy under symmetry. This answers the tightness question in \cite[Section 8(i)]{CGPV}. We study the structure and rate of approach to that value. Our proof uses their offline Poisson identity and adapts their coefficient comparison for fixed counts. Feldman and Molina \cite[Sections 1 and 4, Appendices A and E]{FM} derive the unweighted upper example by rank allocations. For exchangeable \emph{weighted} matching they prove a correction of order $n^{-1/2}$ to a different limiting constant, using fluctuations of two offline cuts. Here the entire interval $[0,c]$ contributes to the first-order correction.
+
+For an arbitrary fixed bipartite graph in random order, as in \cite[Section 8(iv)]{CGPV}, the successive offers can be dependent and their law need not be invariant under relabeling the offline vertices. The optimal ratio in that setting is outside our conclusions.
+
+\section{An exact formula for the offline benchmark}
+
+Define $F$ at the mesh points by
+\[
+ F(k/n)=\frac mn\Prob(\text{an offer hits the complement of a fixed $k$-set}).
+\]
+Extend linearly between consecutive points. For sampling with replacement, the mesh values agree with $P(x)=\sum_{d\ge1}\beta_d(1-x^d)$. For distinct sampling replace $(k/n)^d$ by $\binom{k}{d}/\binom{n}{d}$. In both cases $F$ is nonincreasing and concave, with $F(0)=b$ and $F(1)=0$. For the binomial coefficients this follows by taking successive finite differences.
+
+Let $L=n$ in the Poisson model and $L=\min(n,m-1)$ in the fixed-count model. Use independent unit exponential spacings $G_j$ for Poisson arrivals. For a fixed count, let $G_1,\ldots,G_m$ be the consecutive spacings of $m-1$ independent uniform points on $[0,m]$, including the endpoint gaps.
+\begin{prop}\label{prop:cuts}
+In either model,
+\begin{equation}\label{eq:cut}
+ q=\E\min_{0\le k\le L}\left(F(k/n)+
+  \frac1n\sum_{j=1}^k \frac{k-j+1}{n-j+1} G_j\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+For the Poisson model, \cite[Theorem 3.1]{DFM} identifies the expected matching size with the expected maximum flow from the deterministic type supplies (their Poisson means) to bins of independent unit exponential capacities. By the minimum cut formula, each choice of $k$ bins costs their capacities plus the supplies of types hitting the other bins. Minimize by taking the $k$ smallest capacities. The ordered capacities have the joint law of $z_i=\sum_{j\le i}G_j/(n-j+1)$ by exponential memorylessness. Summing the first $k$ gives \eqref{eq:cut}.
+
+For a fixed count, keep $m$ and the set law fixed. Let the $G_j$ be the gaps of a Poisson process of rate $a/m$ on $[0,\infty)$ and write
+\[
+ C_k=nF(k/n)+\sum_{i=1}^k z_i,\qquad U=\min_{0\le k\le n}C_k .
+\]
+If exactly $r<n$ points occur before $m$, then the minimum only needs $k\le r$. Indeed
+\[
+ \sum_{i=1}^r z_i+(n-r)z_{r+1}=\sum_{j=1}^{r+1}G_j>m .
+\]
+For $k>r$, put $\theta=(k-r)/(n-r)$. By concavity of $F$ and monotonicity of $z_i$,
+$C_k\ge(1-\theta)C_r+\theta m$, while $C_0\le m$.
+Thus conditional on the point count $r$, the expected value $u_r$ of $U$ does not depend on $a$. Only the interior uniform points are needed, even if $r\ge n$.
+
+Scaling all capacities and rates by $a/m$ reduces to the Poisson formula with mean $a$. If $M_j$ is the expected offline size with exactly $j$ arrivals, then
+\[
+ \frac am\sum_{r\ge0}u_r\frac{a^r}{r!}
+    =\sum_{j\ge0}M_j\frac{a^j}{j!}.
+\]
+Both series are entire since $0\le u_r\le m$ and $M_j\le n$. The coefficient of $a^m$ gives $M_m=u_{m-1}$. This is the coefficient argument of \cite[Proposition 5.1]{DFM} specialized to ordered capacities.
+\end{proof}
+
+The mean of each $G_j$ is one. With $x=k/n$ the normalized mean capacity term
+\begin{equation}\label{eq:Ak}
+ A_{n,k}=\frac1n\sum_{j=1}^k \frac{k-j+1}{n-j+1}
+ \quad\text{satisfies}\quad 0\le A_{n,k}-Q(x)\le 1/n
+\end{equation}
+by left Riemann sums for $\int_0^x(x-u)/(1-u)\,du$, taking value 1 for the integrand at $x=1$. In particular
+\begin{equation}\label{eq:basic}
+ q\le F(k/n)+Q(k/n)+1/n\qquad (0\le k\le L).
+\end{equation}
+
+\subsection*{A direct bound for hashing}
+For Poisson arrivals sampled with replacement, the following elementary argument gives $q\le P(x)+Q(x)$ for every $x\in[0,1]$ without the offline identity.
+Call a bin essential if every maximum matching covers it. An additional offer increases the rank exactly when it contains a nonessential bin, by inserting or deleting the new matched edge. If the essential fraction is $z$, the conditional mean increase for a fresh offer is therefore $nP(z)/m$.
+
+Fix $x<1$ and $\lambda=-P'(x)$. Take independent Poisson counts of ordinary offers and uniform singleton offers of means $tm$ and $(1-t)n\lambda$, respectively. Differentiating their Poisson series, the derivative of the expected rank divided by $n$ is
+\[
+ \E[P(z)-\lambda(1-z)]\le P(x)-\lambda(1-x)
+\]
+by concavity. The initial normalized rank is $1-e^{-\lambda}$. Integration and maximizing $1-e^{-\lambda}-\lambda(1-x)$ over nonnegative $\lambda$ give the claim, including $x=1$ by continuity. We use the full formula \eqref{eq:cut} to retain the fluctuations lost in a deterministic bound.
+
+\section{The greedy curve and near equality}
+
+Let $y(0)=0$ and $y'=F(y)$ on $[0,1]$. The piecewise affine function $F$ is Lipschitz for fixed $n$ and the solution stays in $[0,1]$.
+All constants in the next estimates are uniform when $1/4\le b\le 2$.
+
+\begin{lem}\label{lem:fluid}
+We have $g=y(1)+O(n^{-1/2})$. If $y(1)\le0.90$, then $g=y(1)+O(n^{-1})$.
+\end{lem}
+\begin{proof}
+Let $X$ be the occupied fraction. For Poisson arrivals this is a birth process with jump $1/n$ at rate $nF(X)$. Thus
+\[
+ \frac{d}{dt}\E(X-y)^2
+ =2\E[(X-y)(F(X)-F(y))]+\E F(X)/n\le 2/n .
+\]
+For $m$ fixed write $X_j$ for the fraction after $j$ arrivals and $y_j=y(j/m)$. Given $X_j$, the next increment has mean $F(X_j)/m$ and lies in $[0,1/n]$. Also $y_{j+1}-y_j\in[0,b/m]\subseteq[0,1/n]$. Writing $d_j=F(y_j)/m-(y_{j+1}-y_j)$ gives $d_j\ge0$ and $\sum d_j\le b/m\le1/n$ by monotonicity. Expanding the square, using $|X_j-y_j|\le1$, we obtain
+\[
+ \E (X_{j+1}-y_{j+1})^2\le \E (X_j-y_j)^2+2d_j
+ +\frac{2}{n}\E[X_{j+1}-X_j+y_{j+1}-y_j].
+\]
+Summing gives the same $O(1/n)$ bound for the mean square at every step.
+
+For any fixed $a<1$, on $[0,a]$ we have
+\begin{equation}\label{eq:kernel}
+ \|F-P\|_\infty=O_a(n^{-1}),\qquad
+ \|P'\|_\infty+\|P''\|_\infty=O_a(1).
+\end{equation}
+Indeed the derivative estimates follow by bounding $d^2a^{d-2}$ for $d\ge2$. For distinct sampling, at $x=k/n\le a$ the miss probability is a product of $d$ factors $(k-j)_+/(n-j)$, $0\le j<d$. When $d\le n/2$ each factor lies between $x-2d/n$ and $x$, giving error at most $2d^2x^{d-1}/n$. For larger $d$ use $a^d$. Linear interpolation on a slightly larger compact interval proves \eqref{eq:kernel}.
+
+When $y\le0.90$, Taylor expansion on $[0,0.95]$ gives
+\[
+ \E[F(X)-F(y)]=P'(y)\E(X-y)+O(1/n).
+\]
+The same remainder estimate holds for $X>0.95$ because all quantities are bounded and $(X-y)^2\ge0.05^2$ there. Thus the mean error in the Poisson model satisfies a linear differential equation with bounded coefficient and forcing $O(1/n)$. In the fixed-count model its recursion has multiplier $1+P'(y_j)/m$ and error $O(1/(mn))+d_j$. Integration or iteration gives $O(1/n)$ in either case.
+\end{proof}
+
+\begin{lem}\label{lem:near}
+Suppose $R\to c$. Put $\eta=R-c+n^{-1}$. Then
+\begin{equation}\label{eq:near}
+ 1-q=O(\eta),\qquad \int_0^c |F(x)-f(x)|\dd=O(\eta),
+ \qquad\sup_{[0,c]}|F-f|=O(\sqrt\eta).
+\end{equation}
+\end{lem}
+\begin{proof}
+Greedy has probability at least $\Prob(D>0)(1-X)$ of success on a fresh offer. Hence $g\ge1-e^{-b}$ by iteration or integration, and $q\le\min(1,b)$. Consequently $1/4\le b\le2$ and $q\ge 1-e^{-1/4}$ eventually, since outside that range the ratio is bounded away from $c$ on the high side. By Lemma~\ref{lem:fluid}, $y(1)<0.90$ and $y(1)\le q-0.02$ eventually. Thus $[0,y(1)]$ lies within the grid range of \eqref{eq:basic}, even when $m\le n$, since $m/n\ge q$. Interpolating gives
+\[
+ S(x):=F(x)+Q(x)-q\ge -O(n^{-1})\qquad(0\le x\le y(1)).
+\]
+Put $e(t)=y(t)-qh(t)$. Subtract the two differential equations to get
+\[
+ e'+D(t)e=S(y)+qQ(h)-Q(qh),
+\]
+where $D$ is the divided difference of $Q$ between $y$ and $qh$, so $0\le D\le3$. Since $Q''\ge1$, the last difference is at least $q(1-q)h^2/2$. Also $e(1)=q(R-c)+O(n^{-1})$ by the improved estimate of Lemma~\ref{lem:fluid}. Integrating with the positive bounded integrating factor gives
+\[
+ (1-q)+\int_0^1|S(y(t))|\dt=O(\eta).
+\]
+Here $R\ge c$ follows from \cite[Theorem 1.1]{DFM}. Since $y'\le2$ and $|y(1)-c|=O(\eta)$, changing variables gives the area bound in \eqref{eq:near}. The supremum bound follows from the area bound and uniform Lipschitz continuity there. For $F$ this follows directly from concavity, boundedness and the distance to 1.
+\end{proof}
+
+\section{Fluctuations of the cuts}
+
+Let
+\[
+ B_{n,k}=\frac1{\sqrt n}\sum_{j=1}^k
+    \frac{k-j+1}{n-j+1}(G_j-1)\qquad(0\le k\le L).
+\]
+The next convergence permits minima against deterministic functions which may themselves vary with $n$.
+\begin{lem}\label{lem:process}
+For Poisson counts take $s=0$. For fixed counts suppose $n/m\to s\in[0,1]$. There is a coupling with $Z_s$ such that
+\[
+ \E\max_{0\le k\le L}|B_{n,k}-Z_s(k/n)|\longrightarrow0.
+\]
+\end{lem}
+\begin{proof}
+Start with independent unit exponentials $E_j$ and partial sums $S_k=\sum_{j\le k}E_j$. Use $G_j=E_j$ in the Poisson case and $G_j=mE_j/S_m$ otherwise. The latter representation follows from the constant density of normalized spacings on the simplex. Form the partial sum process $V_n$ with values $n^{-1/2}\sum_{j\le k}(G_j-1)$ at $k/n$, up to $k=n$ or $k=\min(m,n)$ respectively. Extend by zero beyond $m/n$ if $m<n$. This is continuous at that endpoint under linear interpolation.
+
+The linearly interpolated processes converge weakly in $C[0,1]$ to $W_s$. For independent gaps this is the functional central limit theorem. For fixed counts define $U_n(k/n)=(S_k-k)/\sqrt n$ with linear interpolation. Before the zero extension,
+\[
+ V_n(t)=\frac m{S_m}\left(U_n(t)-t\frac nm U_n(m/n)\right).
+\]
+If $s>0$, apply the same theorem on a fixed interval containing $[0,m/n]$ for all large $n$. The limit is $W(t)-stW(1/s)$ for a Brownian motion $W$, with the required covariance. When $m<n$ along a subsequence, $s=1$ and the shrinking zero extension preserves convergence since the limit vanishes at 1. For $s=0$ the second term inside parentheses tends to zero in mean square, having variance $t^2n/m$. In each case $m/S_m\to1$ in probability.
+
+The suprema of $|V_n|$ are uniformly bounded in second moment. For $U_n$ on $[0,1]$ use the fourth-moment martingale maximal inequality and $\E(S_n-n)^4=O(n^2)$. For the second term use the same fourth moment at $m$, noting that $n/m$ is bounded. Finally $\E(m/S_m)^4=m^4/\prod_{j=1}^4(m-j)$ for $m>4$. Cauchy--Schwarz yields the assertion.
+
+By the Skorokhod representation theorem, take versions converging uniformly almost surely. Uniform integrability gives convergence in expected supremum norm. Replacing linear interpolation by the right endpoint value on each interval $((j-1)/n,j/n]$ preserves this convergence by continuity of the limit. Call the resulting step function $V_n^+$. Summation by parts gives
+\[
+ (TV_n^+)(k/n)=B_{n,k}.
+\]
+Indeed, for $k<n$ the kernel mass on the $j$th interval is the decrease of $(k/n-u)/(1-u)$ across that interval. For $k=n$ the sum telescopes to $V_n(1)$. The operator norm bound proves the result.
+\end{proof}
+
+\begin{lem}\label{lem:const}
+The constants in \eqref{eq:kappa} are finite, positive and strictly decreasing in $s$.
+\end{lem}
+\begin{proof}
+Write $M=\int_0^c w(x)\dd$. Integrating the derivative of $x/f(x)$ and using $xQ'(x)-Q(x)>0$ for $x>0$ gives
+\[
+ c=\int_0^c w(x)(1+xQ'(x)-Q(x))\dd>M .
+\]
+For $H=v+Z_s$ and $a=\min_{\bset}H$ the objective is the expectation of
+\[
+ \int_0^c w(x)(H(x)-a)\dd+(c-M)(H(1)-a),
+\]
+since $\E H(1)=0$. This bounds below
+$\min(1,(c-M)/M)\int_0^c w(x)\E|H(x)-H(1)|\dd$
+after taking expectations. For $s=1$, $Z_1(1)=0$ and $Z_1(x)$ is nondegenerate for $0<x\le c$ by positivity of the bridge covariance on $(0,1)^2$. Adding a constant cannot decrease the mean absolute value of a centered Gaussian, so this lower bound is uniformly positive. Finiteness follows by taking $v=0$. Finally, if $r<s$, one may add $\sqrt{s-r}\,t\xi$ to $W_s(t)$, with $\xi$ an independent standard normal, to obtain $W_r$ in law. Conditional Jensen for the concave minimum proves $K_r\ge K_s$.
+
+For strictness, the additional noise after applying $T$ is $\sqrt{s-r}\,Q(x)\xi$. Fix any finite $B>K_r$ and consider all $v$ for which the objective at $r$ is at most $B$. The objective at $s$ is at most $B$ as well. With probability at least $1/2$ the nonnegative expression above for $H=v+Z_s$ is at most $2B$. On this event the endpoint 1 and some $x\in[0,c]$ both have heights within $D=2B/\min(M,c-M)$ of $a$. Fix a minimizer of $H$. If it lies in $[0,c]$, then whenever
+\[
+ \sqrt{s-r}\,(1-Q(c))\xi\le -(D+1)
+\]
+the endpoint beats that minimizer by at least one after perturbation. If the minimizer is the endpoint, the same holds with the other candidate and the opposite tail of $\xi$. In either case the perturbed minimum is always bounded by the perturbed height at the old minimizer, whose conditional mean is $a$. The conditional decrease is therefore at least a fixed positive Gaussian tail probability on an event of probability at least $1/2$. This gap is uniform over the chosen $v$. Taking an infimizing sequence at $r$ proves $K_r>K_s$.
+\end{proof}
+
+\section{The first-order term}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+\emph{Lower bound.}
+It suffices to consider a sequence with $R-c=O(n^{-1/2})$. By Lemma~\ref{lem:near} we have $q\to1$ and $y(1)=c+O(n^{-1/2})$. For fixed counts pass to any subsequence with $n/m\to s$ in $[0,1]$, possible since $m/n\ge q$. For Poisson counts use $s=0$.
+
+Set $v_n=\sqrt n(F-f)$, so $v_n(1)=0$. We claim
+\begin{equation}\label{eq:greedyfirst}
+ \sqrt n(g-c)=\int_0^c w(x)v_n(x)\dd+o(1).
+\end{equation}
+Indeed $\int_0^{y(1)}1/F(x)\dd=\int_0^c1/f(x)\dd=1$. The denominators are bounded away from zero on these intervals by Lemma~\ref{lem:near} and the uniform Lipschitz bound near $c$. On $[0,c]$ the integral of the quadratic remainder in expanding $1/F$ is
+$O(\|F-f\|_\infty\int_0^c |F-f|)=o(n^{-1/2})$. The signed integral from $c$ to $y(1)$ equals $(y(1)-c)/f(c)+o(n^{-1/2})$. Lemma~\ref{lem:fluid} gives \eqref{eq:greedyfirst}.
+
+Using only cuts at $x\in\bset$ in \eqref{eq:cut}, we have
+\begin{equation}\label{eq:offlinefirst}
+ \sqrt n(q-1)\le \E\min_{x\in\bset}(v_n(x)+Z_s(x))+o(1).
+\end{equation}
+To verify this, use \eqref{eq:Ak} and Lemma~\ref{lem:process}. For $x\in[0,c]$ take the nearest mesh point from below. This changes $v_n$ by $O(1/\sqrt n)$ there and the noise by $o(1)$ in expected supremum norm. If $L=n$ include $k=n$. If $L<n$ we have $m\le n$, so the cut $k=0$ costs $b\le1$ and we may include the deterministic bound 1 inside the minimum. Along any such subsequence $s=1$ and $Z_s(1)=0$, as required.
+
+Subtract $c$ times \eqref{eq:offlinefirst} from \eqref{eq:greedyfirst}. The result is $\sqrt n(g-cq)\ge K_s-o(1)$. The desired lower bounds follow by Lemma~\ref{lem:const} and $q\to1$.
+
+\emph{Upper bound.}
+We construct offers by sampling with replacement, so the same laws of sets are allowed under distinct sampling. Choose any fixed polynomial of the form
+\[
+ v(x)=\sum_{d=2}^{D_0} a_d(1-x^d).
+\]
+Use intensities $\beta_d=p_d+a_d/\sqrt n$, with $a_d=0$ off the displayed range. All are nonnegative for large $n$. Set $m=n+\lceil n^{3/4}\rceil$ and assign the remaining probability to degree zero. This works because $b=1+O(n^{-1/2})$. In particular $L=n$, and in the fixed-count case $s=1$.
+
+Now $F=f+v/\sqrt n$ at the mesh points. On the full interval the interpolation error is $O((1+\log n)/n)$ by the modulus of $Q$. Lemma~\ref{lem:process} therefore gives the exact limit
+\[
+ \sqrt n(q-1)\longrightarrow \E\min_{0\le x\le1}(v(x)+Z_s(x)).
+\]
+Uniform proximity to $f$ gives $\|y-h\|_\infty=O(n^{-1/2})$ by monotonicity of $f$ in the differential equations. Thus the same expansion as in \eqref{eq:greedyfirst} gives
+\[
+ \sqrt n(R-c)\longrightarrow
+ \int_0^c w(x)v(x)\dd-c\E\min_{[0,1]}(v+Z_s).
+\]
+
+It remains to take the infimum. These polynomials are uniformly dense in continuous functions on $[0,1]$ vanishing at 1. Approximate $u\mapsto v(\sqrt u)$ by polynomials, substitute $u=x^2$ and subtract the value at 1. The objective is Lipschitz in the uniform norm. Any continuous function on $\bset$ vanishing at 1 can be extended linearly across $(c,1)$. Add $A(x-c)_+(1-x)$ to this extension. As $A\to\infty$, the minima on $[0,1]$ increase to the minimum on $\bset$ by compactness. Their absolute values are bounded by the norm of the original extension plus $\|Z_s\|_\infty$. Dominated convergence recovers \eqref{eq:kappa}. This proves the matching upper bounds for the infima.
+\end{proof}
+
+\section{Recovering the degree law}
+
+\begin{lem}\label{lem:invert}
+Suppose $b\le2$ and $\sup_{[0,1/64]}|P-f|\le u$ for sufficiently small $u>0$. Then $\|\beta-p\|_1=O(1/\log(1/u))$.
+\end{lem}
+\begin{proof}
+Let $a=1/64$, $l=\lfloor\log(1/u)/\log64\rfloor$ and $k=\lfloor l/4\rfloor$. The truncation of $P(az)-f(az)$ at degree $l$ is bounded on $[0,1]$ by $u+3a^{l+1}\le4a^l$. For a polynomial of degree at most $l$ the sum of absolute coefficients is at most $(4e)^l$ times its supremum on this interval. Indeed, interpolate at $j/l$, $0\le j\le l$. Each Lagrange numerator has sum of absolute coefficients at most $2^l$, and the reciprocal denominators sum to $l^l2^l/l!$.
+Consequently
+\[
+ \sum_{d=1}^k|\beta_d-p_d|\le 4(4e)^l a^{l-k}
+ \le 4(4e\,64^{-3/4})^l .
+\]
+The base on the right is less than one. Since $|b-1|\le u$ by the value at zero, the tail discrepancy is at most $2\sum_{d>k}p_d=2/k$ plus $u$ and the discrepancy up to $k$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:stability}]
+For $R\to c$, Theorem~\ref{th:finite} gives $n^{-1/2}=O(\delta)$, so Lemma~\ref{lem:near} proves $1-q=O(\delta)$. By \eqref{eq:kernel} and the same lemma, apply Lemma~\ref{lem:invert} with $u=C'\sqrt\delta$ for an absolute $C'$. The estimates are uniform for sufficiently small $\delta$ and large $n$. Equivalently, failure of such uniform constants would give a contradicting sequence with $n\to\infty$ and $\delta\downarrow0$.
+
+Conversely, let $\|\beta-p\|_1\to0$. Then $b\to1$ and $F\to f$ uniformly. For replacement this follows directly at mesh points. For distinct sampling first fix a cutoff $d_0$. The probability of a repeat in $d\le d_0$ independent draws is at most $d_0^2/(2n)$, and conditional on no repeat the set is uniform. The discarded tail is bounded by $1/d_0+o(1)$. Interpolation preserves convergence by uniform continuity of $f$.
+The greedy equation and Lemma~\ref{lem:fluid} give $g\to c$. For fixed counts $m/n\ge b$, so on any subsequence we can pass to one where $n/m\to s\in[0,1]$. By \eqref{eq:cut}, \eqref{eq:Ak} and Lemma~\ref{lem:process}, the expected minimum tends to 1, since $f+Q=1$. The same argument uses $s=0$ for Poisson counts. Thus $q\to1$ in both cases.
+
+\emph{Sharpness.} Fix $k\ge2$. In the distribution $p$ move each mass at $d>k$ to $2d$, obtaining $p^{(k)}$. Its discrepancy on degrees $k+1,\dots,2k$ alone is $1/(2k)$. Use $m=n$ and sampling with replacement. The power series $P_k$ for this law satisfies
+\[
+ 0\le P_k(x)-f(x)=\sum_{d>k}p_d(x^d-x^{2d})\le x^{k+1}/k.
+\]
+For fixed $k$ and $n\to\infty$ formula \eqref{eq:cut} gives $q\to1$ since $P_k+Q\ge1$ with equality at zero. The greedy curve converges to the solution $y_k$ driven by $P_k$ (or to its continuation by 1 after reaching 1). Uniform approximation of the drift implies uniform approximation of the solution because the drift is nonincreasing. Comparing at $h(t)$ gives
+\[
+ 0\le y_k(1)-c\le c^{k+1}/k.
+\]
+Indeed when $y_k\ge h$, the derivative difference is at most $P_k(h)-f(h)$.
+
+For distinct sampling use the law of the number of distinct names in these same offers. For fixed $k$ this law tends to $p^{(k)}$ in $\ell^1$ by truncation and the repeat bound above. Taking $n$ sufficiently large at each $k$ therefore gives examples in each model with $0<\delta\le2c^{k+1}/k$ and discrepancy at least $1/(3k)$. These satisfy $\|\beta-p\|_1\log(1/\delta)$ bounded away from zero, proving sharpness.
+\end{proof}
+
+\subsection*{A specified load}
+There is a simple modification if one requires $m=n$ exactly. In both formulas of Theorem~\ref{th:finite} impose $v(0)\le0$ in \eqref{eq:kappa}. If empty offers are forbidden as well, impose $v(0)=0$. Indeed the lower bound already has $v_n(0)=\sqrt n(b-1)$ with the indicated constraint. In the upper bound adjust the polynomial approximants by multiples of $1-x^2$ tending to zero to preserve the prescribed value at 0. Then $m=n$ suffices. In the fixed-count model the last cut is now at $(n-1)/n$, which still gives convergence of the minimum over the mesh by continuity. This argument specifies the constrained constants without assuming they coincide with the unrestricted ones.
+
+\section{Finite approximations to the constants}
+For completeness we give an error bound for replacing \eqref{eq:kappa} by a finite linear program. Take nodes $0=x_0<\dots<x_l=c$ with maximum spacing $h$ and append $x_{l+1}=1$. Let $\phi_i$ for $i\le l$ be the piecewise linear interpolation functions on $[0,c]$ with values $\phi_i(x_j)=\mathbf1_{i=j}$. Set $\lambda_i=\int_0^c w\phi_i$ for $i\le l$, $\lambda_{l+1}=c-M$, and $Z_i=Z_s(x_i)$. Clip the $Z_i$ to $[-B,B]$ and round inside that interval with error at most $r$, obtaining a finite random vector $\widehat Z$. Then
+\[
+ \left| K_s-\inf_a\left(\sum_i\lambda_i a_i-c\E\min_i(a_i+\widehat Z_i)\right)\right|
+ \le c\left(\frac{6h}{1-c}+r+\frac{l+2}{B}\right).
+\]
+Indeed, for the exact nodal variables the error is at most $c$ times the expected modulus of continuity of $Z_s$ at scale $h$ on $[0,c]$. In one direction interpolate the $a_i$ linearly. In the other take $a_i$ to be the average of $v$ under density $w\phi_i/\lambda_i$, with the endpoint treated separately. The minimum is at most each such average of $v+Z_s$. Translation does not affect the objective because $\sum_i\lambda_i=c$. To bound the modulus, $Z_s'=(W_s-Z_s)/(1-x)$ on $[0,c]$, and $\E\|W_s\|_\infty\le3$ by writing $W_s(t)=W(t)-(1-\sqrt{1-s})tW(1)$ and using the $L^2$ martingale maximal inequality. Every $Z_i$ has variance at most one by the kernel mass bound. Hence the expected largest rounding and clipping error is at most $r+\sum_i\E Z_i^2/B$.
+
+For the finite objective one may restrict to $0\le a_i\le2B$ by subtracting the smallest $a_i$ and capping the rest at $2B$. Capping leaves the minimum unchanged and cannot increase the linear term. Use one auxiliary variable per outcome, bounded above by each of the corresponding $a_i+\widehat Z_i$, to obtain a linear program. Its coefficients use only one-dimensional integrals and finite-dimensional Gaussian probabilities specified by the covariance in Section~1.
+
+\begin{thebibliography}{9}
+\bibitem{CGPV}
+F.~Chierichetti, M.~Giacchini, A.~Panconesi and A.~Vattani,
+\emph{A new impossibility result for online bipartite matching problems},
+ICALP 2025, LIPIcs \textbf{334} (2025), 58:1--58:20.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.58}{doi:10.4230/LIPIcs.ICALP.2025.58}.
+\bibitem{DFM}
+P.~D\"utting, M.~Feldman and M.~Molina,
+\emph{Optimal online stochastic matching}, \arx{2610.19866v2}, December 17, 2026.
+\bibitem{FM}
+M.~Feldman and M.~Molina,
+\emph{Online weighted stochastic matching: Nearly tight bounds and separations},
+\arx{2612.37654v1}, December 22, 2026.
+\bibitem{Luby}
+M.~Luby, \emph{LT codes}, FOCS 2002, 271--280.
+\href{https://doi.org/10.1109/SFCS.2002.1181950}{doi:10.1109/SFCS.2002.1181950}.
+\end{thebibliography}
+\end{document}

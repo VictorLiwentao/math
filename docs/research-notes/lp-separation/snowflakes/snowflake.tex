@@ -1,0 +1,137 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.03in,textheight=8.9in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\nrm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title[Uniqueness of Lebesgue snowflakes]{Uniqueness of the snowflake exponent\\between Lebesgue spaces above two}
+\author{Wentao Li}
+\author{ChatGPT (OpenAI)}
+\date{Draft December 25, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\begin{document}
+\begin{abstract}
+For $2<p\le q<\infty$, a bi-Lipschitz embedding of $(L_p,\norm{\cdot}_p^\theta)$ into $L_q$ requires $\theta=p/q$. The upper bound is due to Naor. We prove the lower bound by measuring the effect of independent coordinate replacements on the Ornstein--Uhlenbeck decomposition of the embedding. This yields polynomial distortion bounds in finite dimensions, sharp up to constants for $0<\theta<p/q$ except at $\theta=2/q$, where the bounds differ by a logarithmic factor.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+
+Write $L_r=L_r[0,1]$ over the reals. A $\theta$-snowflake of a metric space $(M,d)$ is $(M,d^\theta)$, where $0<\theta\le1$. A bi-Lipschitz embedding has distortion at most $D$ if its distances lie between $a d^\theta$ and $Da d^\theta$ for some $a>0$.
+
+\begin{theorem}\label{main}
+If $2<p\le q<\infty$, the $\theta$-snowflake of $L_p$ embeds bi-Lipschitzly into $L_q$ exactly when $\theta=p/q$.
+\end{theorem}
+
+Naor and Schechtman posed this question in \cite[Question 1.9]{NS}, with the letters $p$ and $q$ interchanged. In particular, a Lebesgue space above two cannot contain a bi-Lipschitz copy of a proper snowflake of itself. The exponent $p/q$ is attained by Mendel and Naor \cite[Remark 5.10]{MN}. Naor \cite[Theorem 3]{N} proved that it is maximal for $2<p<q$ by sharp metric $X_q$ inequalities. The missing direction in this argument is to rule out every smaller exponent.
+
+S.~Li \cite{SL} also treats uniqueness of the exponent.
+We include the argument for its quantitative estimates in finite dimensions.
+
+For $0<\theta<p/q$ let $D_n$ be the infimal distortion into $L_q$ of the $\theta$-snowflake of $\ell_p^n$. Throughout, constants may depend on $p,q,\theta$ only.
+
+\begin{theorem}\label{quant}
+Put
+\[
+ \sigma=\min\left\{\theta\left(\frac12-\frac1p\right),\frac1q-\frac{\theta}{p}\right\}.
+\]
+For all $n\ge2$,
+\[
+ \frac{c n^\sigma}{1+\one_{\{q\theta=2\}}\log n}\le D_n\le C n^\sigma .
+\]
+\end{theorem}
+
+The lower bound tends to infinity. Since $L_p$ contains every $\ell_p^n$ isometrically on disjoint sets, this proves Theorem~\ref{main} together with the results just cited. The proof of the lower bound tests one Gaussian vector and its $n$ single-coordinate replacements. An embedding must move a definite amount under each replacement. On a smooth piece of the map, the sum of the $q$th powers of these movements is bounded by the square of a gradient norm, weighted by the size of that piece to the power $q-2$. Decomposing by smoothing scale keeps the two factors at comparable frequencies.
+
+\section{Two Gaussian estimates}
+
+Let $g,h$ be independent standard Gaussian vectors in $\R^n$, and let $g^{(i)}$ be $g$ with $g_i$ replaced by $h_i$. For $u:\R^n\to L_q$ write $\norm u$ for its $L_q$ norm on the product of Gaussian probability and $[0,1]$. We use the same convention for an additional independent Gaussian argument. Define
+\[
+ \mathcal D(u)=\left(\sum_{i=1}^n \norm{u(g^{(i)})-u(g)}^q\right)^{1/q}.
+\]
+This seminorm always satisfies $\mathcal D(u)\le2n^{1/q}\norm u$.
+
+\begin{lemma}\label{replacement}
+For smooth $u$ with finite norms on the right,
+\[
+ \mathcal D(u)^q\le C_q\norm u^{q-2}\,\nrm{|\nabla u|}^2 ,
+\]
+where $|\nabla u|$ takes the Euclidean norm in the Gaussian coordinates at each output point.
+\end{lemma}
+
+\begin{proof}
+Put $v(a)=\sgn(a)|a|^{q/2}$. For real $a,b$,
+$|a-b|^q\le2^{q-2}|v(a)-v(b)|^2$, by superadditivity of powers on the positive axis and convexity for opposite signs. Gaussian Poincar\'e in coordinate $i$ bounds the expected squared replacement difference of $v(u)$ by twice the expected square of $\partial_i v(u)$. Summing and integrating over the output gives
+\[
+ \mathcal D(u)^q\le C_q\E\int_0^1 |u(g,x)|^{q-2}|\nabla u(g,x)|^2\,dx.
+\]
+H\"older gives the claim. The same proof works for weak Gaussian derivatives by truncating the power map and passing to the limit.
+\end{proof}
+
+Scale a putative embedding $f:\R^n\to L_q$ of distortion $D$ so that
+\[
+ \norm{x-y}_p^\theta\le\norm{f(x)-f(y)}_q\le D\norm{x-y}_p^\theta .
+\]
+For $0<s\le1$ let $P_s f(g)=\E_h f(\sqrt{1-s^2}\,g+sh)$. In this convention $P_1 f$ is constant.
+
+\begin{lemma}\label{smooth}
+For $0<s\le1$,
+\[
+ \norm{f-P_s f}\le C D\, n^{\theta/p}s^\theta,\qquad
+ \nrm{|\nabla P_s f|}\le C D\, n^{\theta/p}s^{\theta-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\rho=\sqrt{1-s^2}$. The change $(\rho-1)g+sh$ has independent coordinates of variance $2(1-\rho)\le2s^2$. Its $\ell_p$ norm has moment of order $q\theta$ bounded by $C n^{q\theta/p}s^{q\theta}$ by Jensen if $q\theta\le p$ and Minkowski otherwise. Apply the upper estimate on $f$ and Jensen. For the derivative, differentiation of the Gaussian kernel gives
+\[
+ \nabla P_s f(g)=\frac{\rho}{s}\E_h h\big(f(\rho g+sh)-f(g)\big).
+\]
+Bessel's inequality for the orthonormal functions $h_i$ in $L_2(h)$ bounds the pointwise Euclidean norm by $\rho/s$ times the $L_2(h)$ norm of the difference. Increase this to $L_q(h)$ and integrate as above. The formulas hold for $L_q$-valued functions by polynomial growth and integration against the Gaussian density, or first for finite-dimensional conditional expectations on the output and then by convergence in $L_q$.
+\end{proof}
+
+\section{Summation and matching examples}
+
+\begin{proof}[Proof of Theorem~\ref{quant}]
+For $0<s\le1/2$ put $u_s=P_s f-P_{2s}f$. The two lemmas and the triangle inequality give
+\[
+ \mathcal D(u_s)\le C D\,n^{\theta/p}s^{\theta-2/q}.
+\]
+Choose an integer $m$ with $n^{-1/2}/2<2^{-m}\le n^{-1/2}$. The rough remainder satisfies
+\[
+ \mathcal D(f-P_{2^{-m}} f)\le C D\, n^{\theta/p}n^{1/q-\theta/2}.
+\]
+On the other hand, every replacement changes the input by $|g_i-h_i|$ in $\ell_p^n$, so $\mathcal D(f)\ge c n^{1/q}$. Telescoping down from the constant $P_1 f$ gives
+\[
+ c n^{1/q}\le C D\, n^{\theta/p}
+ \left(n^{1/q-\theta/2}+\sum_{j=1}^m2^{j(2/q-\theta)}\right).
+\]
+The parentheses are bounded by a constant times $n^{1/q-\theta/2}$ for $\theta<2/q$, by a constant for $\theta>2/q$, and by $1+\log n$ up to constants at equality. This proves the lower estimate.
+
+For $\theta\le2/q$, the identity from $\ell_p^n$ to Euclidean space distorts distances by at most $n^{1/2-1/p}$. Its $\theta$-snowflake therefore costs $n^{\theta(1/2-1/p)}$. A Hilbert snowflake isometrically embeds in Hilbert space by Schoenberg's theorem \cite{S}, and separable Hilbert space embeds linearly isometrically in $L_q$ by normalized Gaussians.
+
+For $\theta\ge2/q$ put $r=q\theta\in[2,p)$. The identity into $\ell_r^n$ costs $n^{1/r-1/p}$ before snowflaking. The $r/q$-snowflake of $\ell_r^n$ embeds isometrically in $L_q$ by \cite{MN}. Explicitly, use the map $a\mapsto(\cos(ta)-1,\sin(ta))$ on $t>0$ with measure $t^{-1-r}\,dt$ and Hilbert norm on each pair. The $q$th power of a difference integrates to a constant times $|a-b|^r$, finite since $0<r<q$. Sum over the $n$ coordinates and use the Gaussian realization of each Euclidean pair. A positive probability density and its inverse $q$th root transfer a $\sigma$-finite measure to a probability space without changing the norms. This gives distortion at most $n^{\theta(1/r-1/p)}=n^{1/q-\theta/p}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MN} M. Mendel and A. Naor, \emph{Euclidean quotients of finite metric spaces}, Adv. Math. 189 (2004), 451--494.
+\bibitem{N} A. Naor, \emph{Discrete Riesz transforms and sharp metric $X_p$ inequalities}, \href{https://arxiv.org/abs/1601.03332}{arXiv:1601.03332}.
+\bibitem{NS} A. Naor and G. Schechtman, \emph{Metric $X_p$ inequalities}, \href{https://arxiv.org/abs/1408.5819}{arXiv:1408.5819}.
+\bibitem{S} I. J. Schoenberg, \emph{Metric spaces and positive definite functions}, Trans. Amer. Math. Soc. 44 (1938), 522--536.
+\bibitem{SL} S.~Li, \emph{Uniqueness of snowflake exponents for embeddings between $L_p$ spaces},
+\href{https://hexagonmath.org/2612.04560v1}{Hexagon 2612.04560v1}, 2026.
+\end{thebibliography}
+\end{document}

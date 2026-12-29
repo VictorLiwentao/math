@@ -1,24 +1,40 @@
-\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
-\ifdefined\pdftrailerid\pdftrailerid{}\fi
-\documentclass[11pt,reqno,oneside]{amsart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
-\usepackage[letterpaper,textwidth=6.12in,textheight=8.59in,headheight=14pt,headsep=.24in,centering]{geometry}
-\usepackage{tikz}
+\usepackage{lmodern,microtype}
+% Self-contained pdfLaTeX source.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[textwidth=6.05in,textheight=8.83in,top=1.09in,headheight=14pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,fancyhdr,mathtools}
+\usepackage{xcolor,tikz}
+\definecolor{link}{HTML}{174C70}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Inverse thresholds for Witsenhausen's counterexample},
+ pdfauthor={Wentao Li},pdfsubject={Stochastic control and Gaussian estimation},
+ pdfkeywords={Witsenhausen counterexample, decentralized control, Gaussian estimation, optimal transport}}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Inverse thresholds for Witsenhausen's counterexample}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{leftmargin=2.15em,itemsep=2pt,topsep=5pt,parsep=0pt}
+\widowpenalty=9000 \clubpenalty=9000
+\raggedbottom
 \definecolor{ink}{HTML}{174968}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
-\hypersetup{pdftitle={Inverse thresholds for Witsenhausen's counterexample},pdfauthor={Wentao Li and ChatGPT (OpenAI)}}
+\definecolor{rust}{HTML}{A24825}
+\newcommand{\src}{https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/f9d61caa5e6c3e0edd9830ac9f03cc2c88253e7b}
+\newcommand{\reg}{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000061&version=1}
+\newcommand{\hexpaper}[1]{\href{https://hexagonmath.org/#1}{\mbox{Hexagon~\texttt{#1}}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\allowdisplaybreaks[2]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\setlength{\emergencystretch}{1.3em}
-\allowdisplaybreaks[2]
-\raggedbottom
-\renewcommand{\paragraph}[1]{\subsubsection*{#1}}
-\widowpenalty=10000
-\clubpenalty=10000
 \newcommand{\R}{\mathbb R}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prb}{\mathbb P}
@@ -28,18 +44,19 @@
 \newcommand{\dd}{\,\mathrm d}
 \newcommand{\eps}{\varepsilon}
 \DeclareMathOperator{\mmse}{mmse}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
-\newcommand{\leanref}[3]{\href{https://github.com/VictorLiwentao/math/blob/d5aed056e3a666b7eca6dfe95c570138e0aa367b/lean/SolvedProblems/Witsenhausen#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
-\title[Inverse thresholds for two controllers]{Inverse thresholds for Witsenhausen's counterexample}
-\author{Wentao Li}
-\author[ChatGPT (OpenAI)]{ChatGPT (OpenAI)}
-\date{Original draft December 11, 2026 \enspace$\cdot$\enspace Revised December 13, 2026}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Inverse thresholds for\\[4pt]Witsenhausen's counterexample\par}
+\vspace{13pt}
+{\large Wentao Li\par}
+\vspace{7pt}
+{\small Original draft December 11, 2026 \enspace$\cdot$\enspace Revised December 25, 2026\par}
+\end{center}
+
 \begin{abstract}
-For every positive cost coefficient and initial variance in Witsenhausen's scalar Gaussian problem, we express the minimum cost as a limit of rational numbers with an explicit error bound. A second limit selects a globally optimal pair of controllers even when several pairs tie. The construction uses the inverse of the first controller's output map. On a window of radius $R$ this threshold follows a single analytic function interspersed with constant intervals, with $O(1+R^2)$ pieces in total. A finite list of rounded thresholds covers every optimum. Near-minimal cost alone cannot select a policy at a tie, so we require agreement across successive windows. We formalize the value estimates, selection and characterization of all minimizers in Lean.
+We give a finite description of Witsenhausen's scalar Gaussian control problem at each prescribed cost accuracy. For every positive control weight and initial variance, the least rational score at each level gives explicit upper and lower bounds on the minimum cost. A sequence of finite path searches selects an optimal pair even at ties, and infinite paths describe all optimal pairs up to null sets. The construction works in the action variable. On an interval of radius $R$, the inverse threshold of any optimal encoder follows one analytic function interspersed with constant pieces. A uniform bound of order $R^2$ on the number of pieces yields a description of the encoder using $O(p^2)$ bits at excess cost $2^{-p}$ for parameters in a fixed compact box. This is a storage estimate. The search can be very large. We formalize the value bounds, selection and characterization of all minimizers in Lean 4.
 \end{abstract}
-\maketitle
 
 \section{Introduction}
 
@@ -66,7 +83,7 @@ Our search is over nondecreasing piecewise-polynomial functions $a$ on finite in
 \[
           f_a(s)=-R+\int_{-R}^R \ind_{\{a(t)<s\}}\dd t .
 \]
-Thus the search uses only bounded encoders at finite stages. The radius tends to infinity.
+Thus the search uses only bounded encoders at finite stages. The radius tends to infinity. The point of inverting is that moving the input of a jump by an arbitrarily small amount can change an encoder by the full height of that jump in uniform norm. In the inverse graph the same perturbation merely translates a constant segment vertically.
 
 \begin{theorem}[Value and selection]\label{main}
 Fix $\lambda,\sigma>0$ and any box $B$ as above. At each level $n\ge 1$ put $\tau_n=2^{-(n+B+10)^2}$. Fix any ordering of the complete finite list in Section~\ref{list} and any allowed rational approximations in Section~\ref{scoring}.
@@ -100,7 +117,13 @@ Wu and Verd\'u~\cite{WV} developed the transport formulation and proved that the
 
 Gnecco and Sanguineti~\cite{GS} studied errors of suboptimal strategies. Saldi, Y\"uksel and Linder~\cite[Theorem 12]{SYL} established convergence in cost via finite models. Zhu~\cite[Proposition 4.1 and Remark 5.2]{Zhu} proves that the optimal costs for laws with at most $n$ atoms decrease to $V$ and that weak limit points of exact finite-level minimizers are optimal. Such a limit-point statement leaves a choice of subsequence if there is a tie.
 
-For the benchmark $\sigma=5$, $\lambda=1/25$, Zixuan He~\cite{He1,He2} gives both an effective enclosure of the value and a prescribed attaining pair. In particular, \cite[Theorems 1 and 2]{He2} selects a weak limit of laws on finite grids by retaining subsequences, then uses quantile transport and posterior means. Our selection uses the last entry of a finite path at each depth. Agreement between successive windows yields convergence of the entire sequence of thresholds. This gives a choice at ties and a description of all optimal pairs for every $\lambda,\sigma>0$. Lu and Li~\cite[Theorem 1]{LL} report a characterization of the regime of linear optimality. The construction here uses no assumption about which regime contains the parameters.
+\paragraph{The benchmark.}
+For $\sigma=5$ and $\lambda=1/25$, the records of He~\cite{He1,He2} describe effective cost bounds and an attaining pair. Quartz, Shevchenko, De Sterck and Liu~\cite{QSDL} derive global lower bounds and analyze how changing the encoder affects the refitted decoder. Valafar~\cite{Valafar} reports uniqueness up to null sets at those parameters. We use none of these conclusions. Lu and Li~\cite[Theorem~1]{LL} study the parameter regime of linear optimality.
+
+\paragraph{Global constructions.}
+Shunia~\cite{Shunia} gives a construction by rational menus. Zhang~\cite{Zhang} obtains whole-sequence mean-square convergence without assuming uniqueness and characterizes all optimal pairs. Ganz~\cite{Ganz} also describes every optimal pair by a tree and gives an executable solver for positive rational parameters. Thus global selection at ties is shared with other constructions.
+
+Here the vertices of the tree are inverse thresholds. Its edges compare two functions directly on the smaller action window. The piece count in Lemma~\ref{count} lets us use the same polynomial on all nonconstant pieces of the approximation, apart from a small monotonicity correction. This is where the quadratic storage estimate in Theorem~\ref{main} enters. Section~\ref{formal} distinguishes the verified score computation from the mathematical enumeration of candidates.
 
 \section{The inverse of an optimal encoder}
 
@@ -112,7 +135,11 @@ For fixed $z$ the minimum is continuous under weak convergence of $Q$. Indeed it
 
 An optimizer exists. For each law of $Y$ we may take the increasing quantile coupling with $S$, since it maximizes $\E SY$ by the rearrangement inequality. This inequality follows for bounded variables by maximizing each joint upper-tail probability, then for $L^2$ variables by truncation. A minimizing sequence of these nondecreasing encoders is bounded in $L^2$ by the first cost. On compact input intervals monotonicity and the two Gaussian tails give uniform pointwise bounds. Diagonal selection on rational inputs and monotonicity give convergence at every continuity point of a nondecreasing limit. Fatou's lemma for the first cost and the lower semicontinuity just proved give attainment.
 
-Take \emph{any} optimal pair $(f,g)$, using \eqref{bayes} everywhere for its decoder. This changes no cost even against a different encoder because every observation law has positive density. Comparison with $Y=0$ gives $\|Y\|_2\le2\sigma$. If $q(z)=\E e^{-(Y-z)^2/2}$, positivity of the relative entropy of the posterior with respect to $Q$, followed by Jensen's inequality, gives
+Take \emph{any} optimal pair $(f,g)$, using \eqref{bayes} everywhere for its decoder. This changes no cost even against a different encoder because every observation law has positive density. Comparison with $Y=0$ gives $\|Y\|_2\le2\sigma$. If $q(z)=\E e^{-(Y-z)^2/2}$, the posterior $Q_z$ has density $e^{-(t-z)^2/2}/q(z)$ with respect to $Q$. Hence
+\[
+ 0\le D(Q_z\Vert Q)=-\tfrac12\E[(Y-z)^2\mid Z=z]-\log q(z).
+\]
+Combining this with Jensen's inequality for the exponential gives
 \[
  \E[(Y-z)^2\mid Z=z]\le -2\log q(z)\le \E(Y-z)^2.
 \]
@@ -141,7 +168,7 @@ On the contact set $F=H$ we have $b=H'$. On every component of $F<H$, $b$ is con
 \begin{proof}
 Continuity of $H$ and differentiation under the integral follow from the linear growth of $g$ and Gaussian decay, uniformly on compact $t$-sets. The bound $H(t)\ge t^2/(2\sigma)$ also holds for $F$. For each slope $s$ the minimizers of $H(t)-st$ form a nonempty compact set. The best line of that slope below $H$ touches $F$ at each minimizer, hence on the interval they span by convexity. To see the reverse inclusion, the right and left derivatives of $\sup_t(st-H(t))$ in $s$ are the largest and smallest maximizing $t$, respectively. This follows by taking difference quotients and using compactness of the maximizers for nearby slopes. In detail, put $G(s)=\sup_t(st-H(t))$. For any $r$ one has $F(t)\ge rt-G(r)$. If $F(t)=st-G(s)$, then $G(r)\ge G(s)+t(r-s)$ for every $r$. Thus $t$ is a subgradient of $G$ at $s$ and lies between the two extrema.
 
-At a point where $F=H$, every supporting slope equals $H'$ by differentiability of $H$. At every other point choose any supporting line. By the preceding argument the point is interior to a linear segment between two contacts. Thus $F$ is differentiable everywhere, and its monotone derivative is continuous. Its derivative tends to $\pm\infty$ at the two ends by quadratic growth. The largest minimizing action is the right endpoint of $\{b=s\}$. Multiple minimizers require an interval of positive length, possible at only countably many slopes. This proves \eqref{inverse}, since the event $S=b(t)$ is null for each fixed $t$.
+At a point where $F=H$, every supporting slope equals $H'$ by differentiability of $H$. At every other point choose any supporting line. By the preceding argument the point is interior to a linear segment between two contacts. Thus $F$ is differentiable everywhere, and its monotone derivative is continuous. Its derivative tends to $\pm\infty$ at the two ends by quadratic growth. The largest minimizing action is the right endpoint of $\{b=s\}$. Multiple minimizers require an interval of positive length, possible at only countably many slopes. This exceptional set is Gaussian null. For a fixed $t$, an input strictly below $b(t)$ selects an action at most $t$, and one strictly above $b(t)$ selects an action greater than $t$. Since $\Prb(S=b(t))=0$, the second identity in \eqref{inverse} follows.
 \end{proof}
 
 \begin{figure}[tb]
@@ -189,7 +216,11 @@ Equation \eqref{H} extends to an entire function by domination on compact sets. 
 \end{equation}
 Convex secants to $\pm 2R$ and $F\ge0$ give the first inequality in \eqref{bgrowth}. The supporting line evaluated at zero gives the second.
 
-By $H(0)\le (2+2\sigma)^2/(2\lambda\sigma)\le 8B^2$ we have $H(R)+H(-R)-2H(0)\ge R^2/(2\sigma)$. Hence there exists $t_0\in[-R,R]$ with $H''(t_0)\ge1/(2\sigma)$. On $|w-t_0|\le4R$, the unit-circle Cauchy estimate and \eqref{complexbound} give $|H''(w)|\le 2^{64R^2}$. Jensen's zero count on concentric disks of radii $2R$ and $4R$ bounds the number of zeros of $H''$ on $[-R,R]$ by $64R^2+\log_2(2B)$. Indeed, writing $N_0$ for the number of those zeros with multiplicities, Jensen's formula gives
+To apply Jensen's formula uniformly over all optimizers we need a point where $H''$ is bounded away from zero. Since $(1+\sigma)^2/\sigma=2+\sigma+\sigma^{-1}\le4B$, we have $H(0)\le (2+2\sigma)^2/(2\lambda\sigma)\le 8B^2$. The lower bound $H(t)\ge t^2/(2\sigma)$ therefore gives
+\[
+ \int_{-R}^R(R-|t|)H''(t)\dd t=H(R)+H(-R)-2H(0)\ge R^2/(2\sigma).
+\]
+The weight integrates to $R^2$, so some $t_0\in[-R,R]$ satisfies $H''(t_0)\ge1/(2\sigma)$. On $|w-t_0|\le4R$, the unit-circle Cauchy estimate and \eqref{complexbound} give $|H''(w)|\le 2^{64R^2}$. Jensen's zero count on concentric disks of radii $2R$ and $4R$ bounds the number of zeros of $H''$ on $[-R,R]$ by $64R^2+\log_2(2B)$. Indeed, writing $N_0$ for the number of those zeros with multiplicities, Jensen's formula gives
 \[
    N_0\log 2\le \log\frac{\max_{|w-t_0|=4R}|H''(w)|}{|H''(t_0)|}.
 \]
@@ -289,7 +320,7 @@ Write $Y=f_a(S)$. For any continuously differentiable $u$ on the action window, 
  \E u(Y)&=u(-R)+\int_{-R}^R u'(t)(1-\Phi(a(t)))\dd t,\label{mom}\\
  \E SY&=\int_{-R}^R\phi(a(t))\dd t .\label{cross}
 \end{align}
-The second identity uses $\int_c^\infty s\phi(s)\dd s=\phi(c)$. The first cost follows by combining these identities for $u(t)=t^2$ with $\E S^2=1$. Put
+Indeed, at a continuity point $t$ of $a$ in the interior, $Y>t$ is equivalent to $S>a(t)$ except possibly at equality. The omitted endpoints have zero measure in the $t$ integral. Applying Fubini directly to $S$ times \eqref{encoded} gives the second identity using $\int_c^\infty s\phi(s)\dd s=\phi(c)$. The first cost follows by combining these identities for $u(t)=t^2$ with $\E S^2=1$. Put
 \[
  p(z)=\E e^{-(z-Y)^2/2},\qquad m(z)=\E[Y e^{-(z-Y)^2/2}],\qquad c=(2\pi)^{-1/2}.
 \]
@@ -357,7 +388,7 @@ Indeed $q_n(a)\ge V-\tau_n^{16}$ for every word, whereas a covering word has sco
 \end{equation}
 Truncating at $v_n$ costs at most $2\tau_n^{16}$ in error. For $p$ bits take $n=\lceil\sqrt{p}\rceil$. The storage bound follows from Section~\ref{list} since $h^4=O_B(p^2)$. The lower endpoint in \eqref{costcert} uses coverage of a true optimum. A good score found in just a subset of the list supplies no such lower bound.
 
-\paragraph{A finite pair of controllers}
+\paragraph{A finite pair of controllers.}
 Let $a$ be any word with $q_n(a)=v_n$. With the same two polynomials as in Lemma~\ref{score}, use the decoder
 \begin{equation}\label{finite-decoder}
  \widetilde g_a(z)=
@@ -390,7 +421,7 @@ For any fixed $j$, the possible prefixes of length $j$ reaching depth $m\ge j$ f
 \begin{equation}\label{mod}
  \sum_{i=j}^\infty\tau_i^{48}<2\tau_j^{48}.
 \end{equation}
-This proves local uniform convergence of $\widehat b_m$ to the same limit as $(a_j^*)$. Every infinite path has the same convergence property for its own limit.
+In particular, two sufficiently deep searches have the same first $j$ choices. Their \emph{last} words can differ by at most $4\tau_j^{48}$ on $[-R_j,R_j]$, even if neither last word survives one more level. Taking $j$ large enough to cover a given compact set and then increasing $m$ proves local uniform convergence of $\widehat b_m$ to the same limit as $(a_j^*)$. Every infinite path has the same convergence property for its own limit.
 
 For any such sequence write $b_\infty$ for its limit. It is nondecreasing and \eqref{test} forces divergence to opposite infinities at the two ends. Apart from at most countably many $s$, the level set $\{b_\infty=s\}$ has zero length. For such $s$, \eqref{encoded} converges to \eqref{selection} with $b_\infty$ in place of $b_*$. Indeed outside a fixed bounded interval the sign of $a(t)-s$ is forced by \eqref{test}, and inside that interval the indicators converge almost everywhere. The bound \eqref{common} gives $L^2$ convergence. The numerator and denominator of \eqref{bayes} converge locally uniformly by dominated convergence applied to the supremum of the integrand differences on each compact set. For almost every $S$ that supremum tends to zero by continuity on compact sets, and the differences are bounded by $2+2L(S)$. The limiting denominator is positive on compact sets. Thus the decoders converge there as well.
 
@@ -402,38 +433,9 @@ For each fixed $j$ and $m\ge j$ keep all level-$j$ words on paths from level 1 t
 
 With multiple distinct optima the selection rule is still a convergent sequence of finite computations. Equation \eqref{mod} controls continuation of a fixed prefix. It does \emph{not} bound the depth at which the first surviving prefix becomes permanent. Nor does the value bound provide this missing control. These are limitations of the representation.
 
-\section{Scope of the formalization}\label{formal}
-
-The Lean theorem \leanref{}{195}{positive\_parameters} takes only $\lambda>0$ and $\sigma>0$ as hypotheses. It supplies a parameter box, rational inputs of the prescribed accuracy, a finite listing at every level and the conclusions of \leanref{}{147}{ValueSelection}. The theorem \leanref{}{184}{value\_selection} proves those conclusions for \emph{every} such choice. Lean level $j$ is level $j+1$ here.
-
-\begin{center}
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Mathematical step & Linked Lean declaration\\
-\midrule
-Infimum over Borel policies & \leanref{Cost}{19}{value}\\
-Structure of optimal thresholds & \leanref{Partition}{41}{counting\_skipped\_intervals}\\
-Coverage at every level & \leanref{Coverage}{95}{Grid.uniform\_approximation}\\
-Rational score and accuracy & \leanref{Inputs}{64}{Score.scores\_accurate}\\
-Minimum score and finite decoder & \leanref{Output}{41}{Score.certified\_minimum}\\
-Stabilization of finite choices & \leanref{Tree}{108}{Tree.stabilizes}\\
-Search on a complete rational list & \leanref{Exact}{45}{Score.Exact.rational\_output}\\
-Limit and exact attainment & \leanref{Paths}{18}{Converges}\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The companion file \href{https://github.com/VictorLiwentao/witsenhausen-counterexample/blob/main/verification/Controls.lean}{\texttt{verification/Controls.lean}} checks the passage back to the original state and actions. It integrates over $X\sim N(0,\sigma^2)$ and independent standard normal noise. Its theorem \texttt{optimum\_eq} proves equality of the two infima and \texttt{selected\_controls} proves that the policies in \eqref{controls} from the selected limit attain the original infimum.
-
-Lean proves finiteness before converting the extended value to a real number. The fields \texttt{selected}, \texttt{paths} and \texttt{complete} cover the selected limit, arbitrary paths and all optimizers, respectively. Only \texttt{termination} requires uniqueness.
-
-Each threshold has a representation by rational cuts and polynomials. For every permitted rounding, \leanref{ExactScore}{57}{Score.Exact.listed} equates its executable score with the one in the path theorem. For rational $\lambda,\sigma$ the code also rounds the density constant and minimizes over a supplied complete list. Lean proves that such a list exists and that every such input yields the certificate. On rational arguments it verifies exact evaluation of the finite decoder and encoder error at most $R\,2^{-k}$ after $k$ bisections.
-
-Listing the words and deciding the edge tests remain noncomputable in Lean. The storage bound gives no time guarantee. The faster search proposed in the December 11 draft lies outside this revision.
-
-\appendix
+\clearpage
 \section{Two checks on the cost identities}
+The next two encoders have quite different output laws. They provide checks on the normalization of \eqref{reduced} and the sign of the action in \eqref{controls}. Neither calculation uses optimality.
 
 \subsection*{A linear input}
 If $f(s)=as$ with $a>0$, then $g_f(z)=a^2z/(1+a^2)$ and
@@ -442,7 +444,7 @@ If $f(s)=as$ with $a>0$, then $g_f(z)=a^2z/(1+a^2)$ and
 \]
 For this decoder $H'(t)=(\lambda+(1+a^2)^{-2})t/(\lambda\sigma)$. The inverse $t/a$ agrees with $H'$ exactly when
 $\lambda(a-\sigma)+a/(1+a^2)^2=0$.
-This is the stationary equation of the linear family. Its satisfaction alone cannot justify selecting that family globally.
+This is the stationary equation of the linear family. Stationarity within the linear family alone gives no comparison with nonlinear encoders.
 
 \subsection*{A discontinuous input}
 For $f(s)=r\,\mathrm{sign}(s)$ with $r>0$ the inverse on $(-r,r)$ is zero. Substitution into \eqref{mom} and \eqref{cross} gives $\E Y^2=r^2$ and $\E SY=r\sqrt{2/\pi}$. The quotient in \eqref{bayes} gives $r\tanh(rz)$. In the cost integral the residual for the law $Q$ of $Y$ is
@@ -451,7 +453,78 @@ For $f(s)=r\,\mathrm{sign}(s)$ with $r>0$ the inverse on $(-r,r)$ is zero. Subst
 \]
 Indeed, the density of $Z$ is $\phi(z)e^{-r^2/2}\cosh(rz)$ and the posterior variance is $r^2/\cosh^2(rz)$. Their product integrates to the displayed expression. The example illustrates how a constant threshold enters \eqref{mom} without any density assumption on $Y$.
 
-\begin{thebibliography}{9}
+\subsection*{What a jump can and cannot do}
+The sign encoder skips the whole interval $(-r,r)$ and assigns probability $1/2$ to each endpoint. For an optimal encoder, Lemma~\ref{structure} makes the distinction between a gap and an atom precise. For any $u<v$,
+\[
+ \Prb(u<Y\le v)=\Phi(b(v))-\Phi(b(u)).
+\]
+A flat portion of $b$ makes this probability zero across the gap. On the other hand, letting $u\uparrow v$ shows that every single action has probability zero, since $b$ is continuous. This recovers the absence of atoms in the optimal law, also proved in \cite[Proposition~3.5]{Zhu}. In particular, a two-point output can test the cost identities but cannot attain the optimum for positive parameters. The finite object in Theorem~\ref{main} is a description of a function. Its range need not be finite.
+
+The same observation explains how the path limit recovers the optimizer without a convention at a jump. On an open interval omitted by the optimal output law, $b$ is constant. Only the single input at that constant level can distinguish the two endpoints as inverse values. Changing the encoder on all such inputs leaves the observation law and hence the posterior mean unchanged.
+
+\clearpage
+\section{Formalization and reproducibility}\label{formal}
+
+The \href{\reg}{Palomar registration} records the following results in
+\href{\src/Solution.lean}{\texttt{Solution.lean}} under the namespace \texttt{WitsenhausenProblem}. Each link points to the registered revision \href{https://github.com/VictorLiwentao/witsenhausen-counterexample/tree/f9d61caa5e6c3e0edd9830ac9f03cc2c88253e7b}{\texttt{f9d61ca}}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Registered statement & Lean declaration\\
+\midrule
+Existence for all positive parameters & \href{\src/Solution.lean\#L23}{\texttt{construction\_exists}}\\
+Finite infimum and two-sided bounds & \href{\src/Solution.lean\#L30}{\texttt{minimum\_cost}}\\
+Controls with an excess-cost bound & \href{\src/Solution.lean\#L42}{\texttt{near\_optimal\_controls}}\\
+Optimal controls at the selected limit & \href{\src/Solution.lean\#L56}{\texttt{selected\_controls\_optimal}}\\
+Optimality of every path limit & \href{\src/Solution.lean\#L68}{\texttt{infinite\_path\_optimal}}\\
+All optimal Borel controls up to null sets & \href{\src/Solution.lean\#L80}{\texttt{optimal\_controls\_iff}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Parameters and quantifiers.}
+Lean index $j$ corresponds to level $n=j+1$. The first statement constructs a parameter box and proves existence of rational \href{\src/Challenge.lean\#L180}{\texttt{Inputs}} and a complete \href{\src/Challenge.lean\#L132}{\texttt{Catalogue}}. The other statements apply to every allowed choice of the data they use. In particular, the input to the selection theorem contains no optimizer or bound on the minimum. The final equivalence uses the initial Gaussian law for the first control and Lebesgue measure for the second.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step in the argument & Lean declaration\\
+\midrule
+Normalization of the controls & \href{\src/SolvedProblems/WitsenhausenControls.lean\#L42}{\texttt{optimum\_eq}}, \href{\src/SolvedProblems/WitsenhausenControls.lean\#L58}{\texttt{selected\_controls}}\\
+Number of pieces & \href{\src/SolvedProblems/WitsenhausenPartition.lean\#L41}{\texttt{counting\_skipped\_intervals}}\\
+Uniform coverage & \href{\src/SolvedProblems/WitsenhausenCoverage.lean\#L95}{\texttt{uniform\_approximation}}\\
+Rational score and cost bounds & \href{\src/SolvedProblems/WitsenhausenInputs.lean\#L64}{\texttt{scores\_accurate}}, \href{\src/SolvedProblems/WitsenhausenOutput.lean\#L41}{\texttt{certified\_minimum}}\\
+Storage at fixed accuracy & \href{\src/SolvedProblems/WitsenhausenBits.lean\#L66}{\texttt{description\_bits}}\\
+Exact rational computations & \href{\src/SolvedProblems/WitsenhausenExactScore.lean\#L57}{\texttt{listed}}, \href{\src/SolvedProblems/WitsenhausenExact.lean\#L45}{\texttt{rational\_output}}\\
+Stable prefixes and limits & \href{\src/SolvedProblems/WitsenhausenTree.lean\#L108}{\texttt{stabilizes}}, \href{\src/SolvedProblems/WitsenhausenPaths.lean\#L18}{\texttt{Converges}}\\
+Combined theorem & \href{\src/SolvedProblems/Witsenhausen.lean\#L195}{\texttt{positive\_parameters}}, \href{\src/SolvedProblems/Witsenhausen.lean\#L184}{\texttt{value\_selection}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification scope.}
+The library structure \href{\src/SolvedProblems/Witsenhausen.lean\#L147}{\texttt{ValueSelection}} packages additional estimates, including the description length. Its stopping test is conditional on uniqueness. The rational score and finite decoder can be evaluated exactly on rational data, and the library checks minimization given a complete rational list. Constructing that list and deciding the edge comparisons remain noncomputable in Lean. The storage bound gives no running-time guarantee. The faster search discussed in the December 11 draft is outside the scope of this paper and the registered statements.
+
+For existence, \href{\src/SolvedProblems/WitsenhausenExistence.lean\#L38}{\texttt{exists\_optimal}} uses pointwise action minimization to obtain monotone policies in a minimizing sequence. Section~2 uses increasing rearrangement. Both arguments then exploit compactness on bounded input intervals and lower semicontinuity.
+
+\paragraph{Reproducing the checks.}
+The \href{\src/Challenge.lean}{statement file} imports only Mathlib.
+Its declarations are targets for comparison. The proofs use the separate
+library imported by \href{\src/Solution.lean}{the solution}.
+The project pins Lean 4.35.0 and \href{\src/lake-manifest.json}{Mathlib}.
+The \href{\src/paper/verification.md}{verification guide} gives build, audit and
+replay commands. On Linux with bubblewrap, run \texttt{lake exe cache get},
+\texttt{lake build} and \texttt{lake comparator}, then
+\texttt{lake env leanchecker --fresh Solution}. The \href{\src/verification/Witsenhausen.lean}{axiom audit}
+and \href{\src/verification/check.py}{numerical examples} are separate checks.
+
+\clearpage
+\paragraph{Provenance.}
+Wentao Li initiated the investigation. The \href{https://github.com/VictorLiwentao/math/blob/73dcbc6daecd66bd8026f3d012ab3719b6b17dee/docs/research-notes/witsenhausen-counterexample/witsenhausen.pdf}{original manuscript} credits Wentao Li and ChatGPT (OpenAI). ChatGPT developed the mathematical argument and drafted the manuscript. ChatGPT was also used to develop the Lean proofs. Claude Code was used to prepare the \href{\src/formalization.yaml}{Palomar package} and connect its statements to the library. AI tools also helped revise the exposition and check references.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
 \bibitem{W} H. S. Witsenhausen. A counterexample in stochastic optimum control.
 \emph{SIAM Journal on Control} 6(1), 131--147, 1968. \doi{10.1137/0306011}.
 \bibitem{WV} Y. Wu and S. Verd\'u. Witsenhausen's counterexample: A view from optimal transport theory.
@@ -461,10 +534,20 @@ In \emph{Proc. IEEE CDC--ECC}, 5732--5737, 2011. \doi{10.1109/CDC.2011.6160829}.
 \bibitem{SYL} N. Saldi, S. Y\"uksel and T. Linder. Finite model approximations and asymptotic optimality of quantized policies in decentralized stochastic control.
 \emph{IEEE Transactions on Automatic Control} 62(5), 2360--2373, 2017. \doi{10.1109/TAC.2016.2613902}.
 \bibitem{Zhu} Q. Zhu. From optimal transport to optimal quantization: A variational study of the Witsenhausen counterexample. Preprint, 2026. \arx{2609.18992v2}.
-\bibitem{He1} Z. He. Effective two-sided bounds and an attaining pair for the scalar Witsenhausen benchmark. Preprint, December 4, 2026. \doi{10.5281/zenodo.24803503}.
-\bibitem{He2} Z. He. Certified value approximation for the scalar Witsenhausen problem. Preprint, December 10, 2026. \doi{10.5281/zenodo.25040082}.
+\bibitem{He1} Z. He. Effective two-sided bounds and an attaining pair for the scalar Witsenhausen benchmark. Preprint, December 4, 2026. \href{https://api.datacite.org/dois/10.5281/zenodo.24803502}{DataCite record 24803502}.
+\bibitem{He2} Z. He. Certified value approximation for the scalar Witsenhausen problem. Preprint, December 10, 2026. \href{https://api.datacite.org/dois/10.5281/zenodo.25040081}{DataCite record 25040081}.
 \bibitem{LL} Y. Lu and T. Li. Linear optimality in the Witsenhausen's counterexample.
 Preprint, 2026. \arx{2610.25853v2}.
+\bibitem{QSDL} T. Quartz, I. O. Shevchenko, H. De Sterck and J. Liu.
+Optimal transport, signaling structure and global bounds for Witsenhausen's counterexample. Preprint, 2026. \arx{2612.29310v1}.
+\bibitem{Valafar} A. Valafar. Global optimality in Witsenhausen's counterexample at the canonical benchmark. \href{https://github.com/Aram-Valafar/witsenhausen-counterexample}{Manuscript and Lean project}, 2026.
+\bibitem{Shunia} J. M. Shunia. Rational menus and optimal policies for Witsenhausen's counterexample.
+\href{https://github.com/jshunia/autoresearch/tree/c4969fb7e2e380accc2d96b811c434cf1d479c56/ProofAtlas-422/lean}{Research note and Lean project}, December 12, 2026.
+\bibitem{Zhang} K. Zhang. A constructive solution to Witsenhausen's counterexample.
+Preprint, 2026. \doi{10.5281/zenodo.25402366}.
+\href{https://github.com/kzhang66/kzhang66.github.io/tree/f0e003c66effc42237cb3acd7bde676f989f5a29/assets/Lean}{Lean project}.
+\bibitem{Ganz} D. Ganz. Optimal strategies and exact costs in Witsenhausen's counterexample. Preprint, 2026. \hexpaper{2612.02440v1}.
+\href{https://github.com/dgaz52/witsenhausen/tree/60eb0222cbd3e7b4060e82d9401a6507988034ff}{Lean project and solver}.
 \bibitem{BPR} S. Basu, R. Pollack and M.-F. Roy. \emph{Algorithms in Real Algebraic Geometry}. Second edition, Algorithms and Computation in Mathematics 10, Springer, 2006. \doi{10.1007/3-540-33099-2}.
 \end{thebibliography}
 \end{document}

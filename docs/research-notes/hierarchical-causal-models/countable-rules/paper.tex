@@ -1,0 +1,511 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,xcolor,tikz}
+\usepackage[letterpaper,textwidth=6.15in,textheight=8.95in,headheight=14pt,headsep=.22in,centering]{geometry}
+\definecolor{ink}{HTML}{124A63}
+\definecolor{accent}{HTML}{A54117}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={ChatGPT (OpenAI), research notes for Wentao Li}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.7em}\raggedbottom
+\author{ChatGPT (OpenAI), for Wentao Li}
+\date{Draft December 25, 2026 \enspace$\cdot$\enspace Archive edition December 29, 2026}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Id}{\mathsf{ID}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Do}{\operatorname{do}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\N^{<\N}}
+\newcommand{\coA}{\boldsymbol{\Pi}^{1}_{1}}
+\newcommand{\coE}{\Pi^1_1}
+\hypersetup{pdftitle={Complete identification in hierarchical causal models and the limits of decision procedures}}
+\title[Identification in hierarchical causal models]{Complete identification in hierarchical causal models\\ and the limits of decision procedures}
+\begin{document}
+\begin{abstract}
+Can a single method recover every identifiable interventional effect in a hierarchical causal model? We give a countable proof rule. It produces a Borel functional of the observed distribution in every identifiable case. In every other case an infinite branch gives two actual models agreeing on the full observable joint. Checking which case holds is as hard as deciding well-foundedness of trees. For identification over a graph, one fixed conditional policy suffices, with only two rational masses in a second policy changing. For identification at a given population, all five variables can be binary and the sole intervention sets one unit variable to one. The latter result uses unobserved variation across units in the bias of a binary subunit variable. With a sixth binary variable the population can be fixed and only a rational coin bias varies. The reductions separate the causal answers by constant gaps.
+\end{abstract}
+\maketitle
+
+\section{The question and the distinction that matters}
+
+A school can be represented by the distribution of its students' attributes. An outcome of the school may use just one marginal of that distribution. Treating all of the student mechanisms as unrestricted direct inputs to the school outcome discards this restriction. Weinstein and Blei \cite[pp.~16, 26--27, 36]{WB} ask for a complete identification method that retains such restrictions. Here we distinguish a rule that yields an observable formula from a terminating test for whether such a formula exists.
+
+Fix a finite hierarchical DAG, its observed vertices, the state spaces, a specified intervention $\Delta$ of \cite[Definition~2]{WB}, and a causal target. We use the infinite-data experiment of \cite[Assumption~1]{WB}. Write
+\[
+ O(M)=\Law_M(X^{U_{\rm obs}},Q(X^{S_{\rm obs}})),\qquad
+ F(M)=\text{target under $\Delta$ in model $M$}.
+\]
+Here $U$ and $S$ denote unit and subunit vertices. The random measure $Q$ describes one unit's subunit population. Targets include intervened laws, probabilities of events in $Q$, and bounded means. The letters $O,F$ take values in standard Borel spaces. We use Borel targets of the intervened law. All state spaces are nonempty standard Borel spaces. Section~\ref{coding} specifies admissibility and gives the coding argument.
+
+\smallskip
+\noindent\textbf{Uniform identification} asks whether $O(M)=O(M')$ implies $F(M)=F(M')$ for every admissible pair on the graph. \textbf{Identification at $o$} restricts both models to a given attainable population $O=o$. The latter question can have a positive answer even when the former has a negative one. Existence of a compatible model is a separate question if $o$ is not promised attainable.
+
+\newpage
+\begin{theorem}[A complete infinitary rule]\label{upper}
+From the graph, mechanisms allowed by the HCM definition, and query, construct a countable tree $D$ and a formula tree using only observable cylinder tests, countable unions and countable intersections.
+\begin{enumerate}
+\item A branch of $D$ supplies two admissible models with the same $O$ and different $F$. Every such pair gives a branch.
+\item If $D$ is well founded, the formula tree evaluates to a Borel map $f$ with $F=f\circ O$ on the entire model class. Its tests use no unknown mechanism or optimization over models.
+\end{enumerate}
+The same construction works with $O=o$ imposed, or jointly over a Borel family of query parameters. For effective presentations of the Borel operations the trees have recursive descriptions. Countable transfinite pruning distinguishes the cases.
+\end{theorem}
+
+The test in this theorem is infinitary. In particular, constructing a recursive tree for a formula need not tell us that it is a valid Borel formula. The next theorem makes that limitation sharp.
+
+\begin{theorem}[Sharp obstruction]\label{lower}
+In Borel families, uniform identification and identification at an attainable population are coanalytic, and each is $\coA$-hard already on a fixed graph. In effective families there are $\coE$-complete index sets in both cases.
+\begin{enumerate}
+\item \textbf{Uniform.} One binary hidden unit root, a binary treatment and four observed subunit variables suffice. The question concerns one fixed atom of the distribution of a subunit marginal after intervention. In the effective family only a rational mass transfer between two atoms of a subunit assignment changes. The conditional policy is fixed. In positive cases the answer is an explicit observable event probability. In negative cases two answers differ by $1/3$.
+\item \textbf{At a population.} All five endogenous variables are binary. The only intervention sets a binary unit treatment to one. The target is the ordinary success probability of a binary subunit. Only the observed population varies. In negative cases two answers differ by at least $1/32$. Corollary~\ref{fixedcor} keeps even the observed population fixed with a sixth binary vertex.
+\end{enumerate}
+\end{theorem}
+
+Here coanalytic means that a negative instance has a witness in Baire space $\N^\N$ checked by a Borel condition. The hardness statement for populations is on promised inputs. No Borel decision rule on the ambient space can be right on all of them. For integer inputs the lightface symbol $\coE$ denotes the effective counterpart. Even deciding between exact identification and the indicated fixed gaps is impossible by any total algorithm.
+
+\paragraph{Plan.}
+We first build tests on distributions that turn a branch into ambiguity. We use the tests in two different causal constructions. Then we prove Theorem~\ref{upper}, including how to compile a formula without access to a model. The constructions for the two parts of Theorem~\ref{lower} are independent apart from the tests.
+
+\section{A family of subset sums that detects infinite branches}\label{tests}
+
+A tree $T\subseteq\NN$ contains the empty word and is closed under prefixes. It is well founded if it has no infinite branch. Write $sn$ for concatenation. The set $\WF$ of well-founded trees is complete coanalytic. There is a uniformly computable enumeration $(T_e)$ of primitive recursive trees with $\{e:T_e\in\WF\}$ complete $\coE$ \cite{Kechris,Sacks}. To recall why, the complement of a coanalytic set is the projection of a closed set of pairs. Fixing the first coordinate leaves a tree of possible prefixes of the second, with an infinite branch exactly on that complement. In the effective version, at depth $m$ reject if one of the first $m$ steps of the enumeration of forbidden cylinders has already excluded the prefix. This bounded test is primitive recursive, and every violation is eventually detected. Equivalently one may take the prefix closure condition by checking every shorter prefix too.
+
+\begin{lemma}[The reserve construction]\label{reserve}
+There is a fixed countable set $I$, a fully supported rational-mass distribution $p$ on $I$, and subsets $S_z(T)\subset I$ indexed by $z\in\N$ with the following properties.
+\begin{enumerate}
+\item Membership and $p(S_z(T))$ are computable from $z$ and at most one membership bit of $T$. These masses are rational.
+\item If $T\in\WF$, the only distribution $\mu$ with
+\begin{equation}\label{testsEq}
+             \mu(S_z(T))=p(S_z(T))\qquad(z\in\N)
+\end{equation}
+is $p$.
+\item Otherwise a fully supported solution increases a distinguished coordinate $i_0$ by $1/16$. It moves total mass $1/4$ from reserve coordinates to node coordinates.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At level $\ell$ take two slots $s^1,s^2$ for every word $s$ of length $\ell$ and two reserves $r_\ell^1,r_\ell^2$. Put
+\[
+ a_\ell=2^{-\ell-3},\quad w_s=\prod_{j=1}^{\ell}2^{-s_j-1},
+ \qquad p(s^k)=a_\ell w_s,\quad p(r_\ell^k)=a_\ell .
+\]
+The empty product is one. The total mass of level $\ell$ is $4a_\ell$. Put $i_0=\varnothing^1$, the first copy of the root. Set $L_\ell=\{s^1:|s|=\ell\}$ and $B_\ell^k=L_\ell\cup\{r_\ell^k\}$. Enumerate the following rows by any fixed effective coding. Every word is included, even those outside $T$.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Row for $|s|=\ell$ & Mass under $p$\\ \midrule
+$B_\ell^k$, $k=1,2$ & $2a_\ell$\\[2pt]
+$(B_\ell^1\setminus\{s^1\})\cup\{s^2\}$ & $2a_\ell$\\[2pt]
+$(B_\ell^1\setminus\{s^1\})\cup\{(sn)^1,(sn)^2:n\in\N\}$ & $2a_\ell$\\[2pt]
+$\{s^1\}$ if $s\notin T$, otherwise $\emptyset$ & $a_\ell w_s\1_{\{s\notin T\}}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third mass uses $2a_{\ell+1}=a_\ell$. Write $d=\mu-p$. Subtracting the base row at level $\ell$ from the next two types gives
+\begin{equation}\label{flow}
+ d(s^1)=d(s^2)=:d_s,\qquad d_s=2\sum_{n\in\N}d_{sn},\qquad
+ d_s=0\quad(s\notin T).
+\end{equation}
+All sums converge absolutely. Each reserve difference is $-\sum_{|s|=\ell} d_s$. A nonzero node has a nonzero child. Thus any nonzero difference gives an infinite branch, by prepending the finite path to the first nonzero node if necessary.
+
+Conversely, along a branch put $d_s=2^{-\ell}/16$ on each prefix, zero elsewhere, and put $d(r_\ell^k)=-2^{-\ell}/16$ on each reserve. Both copies receive the prefix mass. The two reserves pay for it exactly and keep half their original mass. All equations hold. The total transferred is $2\sum_{\ell\ge0}2^{-\ell}/16=1/4$.
+\end{proof}
+
+Reserving mass by level is important. A fixed negative allowance at each individual word could become arbitrarily small on a branch whose successive entries grow very quickly. The two level reserves work for every branch, including noncomputable ones.
+\section{Uniform identification on a fixed graph}\label{uniform}
+
+The left graph of Figure~\ref{fig} has binary unit variables $U,A$ with $U$ hidden. Its observed subunit variables are $X\in I$, a binary $R$, an auxiliary $S$, and $Y\in\N\times\{0,1\}$. The sole unit arrow is $U\to A$. The parents of $R$ are $U,A$. The parents of $Y$ are $X,R,S$. Both $X$ and $S$ are roots. There are no other edges. Unit-specific random kernels are allowed everywhere. Let $\nu(z)=2^{-z-1}$ and
+\[
+        q_*(z,b)=\nu(z)/2,\qquad
+        \theta=\Pr_{\Delta}\{Q_Y=q_*\}.
+\]
+Here $Q_Y$ denotes the within-unit \emph{marginal}, obtained by integrating the conditional kernel of $Y$. This is an atom probability for the type of interventional law in \cite[eqs.~(22), (26)]{WB}. It is a more expressive target than an individual subunit mean.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,thick,
+ v/.style={draw=ink,fill=white,minimum width=8mm,minimum height=6.3mm,rounded corners=2pt},
+ h/.style={v,dashed,draw=accent},font=\small]
+\node[h] (u) at (-.75,1.55) {$U$};
+\node[v] (a) at (.75,1.55) {$A$};
+\node[v] (x) at (-1.55,0) {$X$};
+\node[v] (r) at (0,0) {$R$};
+\node[v] (s) at (1.55,0) {$S$};
+\node[v] (y) at (0,-1.07) {$Y$};
+\draw[->] (u)--(a);\draw[->] (u)--(r);\draw[->] (a)--(r);
+\foreach \n in {x,r,s}{\draw[->] (\n)--(y);}
+\node[v] (aa) at (5.05,1.55) {$A$};
+\node[v] (ww) at (7.25,1.55) {$W$};
+\node[v] (xx) at (4.6,0) {$X$};
+\node[h] (hh) at (6.15,0) {$H$};
+\node[v] (zz) at (7.7,0) {$Z$};
+\draw[->] (hh)--(xx);\draw[->] (hh)--(aa);\draw[->] (aa)--(xx);
+\draw[->] (hh)--(ww);\draw[->] (zz)--(ww);
+\begin{scope}[on background layer]
+\node[draw=ink!55,fill=ink!4,rounded corners,inner sep=3mm,fit=(x)(r)(s)(y)] {};
+\node[draw=ink!55,fill=ink!4,rounded corners,inner sep=3mm,fit=(xx)(hh)(zz)] {};
+\end{scope}
+\node at (6.15,-1.07) {All five variables are binary.};
+\end{tikzpicture}
+\caption{The two reductions. Shading marks the subunit plate. Dashed vertices are hidden. A subunit arrow into a unit carries information through the marginal of the subunit parents.}\label{fig}
+\end{figure}
+
+\subsection{One extra row couples the test to confounding}
+
+For $x\in I$ and $r\in\{0,1\}$ define rational functions
+\begin{align}
+ g_{T,0}(x,r)&=(\1_{\{x=i_0\}}-p(i_0))(2r-1),\label{interaction}\\
+ g_{T,z+1}(x,r)&=\1_{\{x\in S_z(T)\}}-p(S_z(T)).
+ \label{other}
+\end{align}
+All have absolute value at most one. First set $A=1$, assign $S$ independently by any fixed full-support law, and replace the kernel at $Y$ by
+\begin{equation}\label{simpleK}
+ K_T(z,b\mid x,r,s)=\nu(z)\left[\tfrac12+
+                   \tfrac{2b-1}{4}g_{T,z}(x,r)\right].
+\end{equation}
+Its row sums are one, and every entry is strictly positive. Conditional on the realized unit mechanisms after intervention, the marginal law of $(X,R)$ is a product $\mu\otimes\Ber(t)$. This is a within-unit assertion following from the subunit factorization. It requires no independence assumption on population-level mixtures. Therefore
+\begin{equation}\label{key}
+ Q_Y=q_*\quad\Longleftrightarrow\quad
+ \begin{cases}
+ \mu(S_z(T))=p(S_z(T))&\text{for every }z,\\
+ (\mu(i_0)-p(i_0))(2t-1)=0.&
+ \end{cases}
+\end{equation}
+
+If $T$ is well founded, Lemma~\ref{reserve} makes the first line equivalent to $\mu=p$, which also implies the second. As $X$ is an untouched root, the identifying functional over \emph{all} admissible models is
+\begin{equation}\label{pos}
+                    \theta=\Pr_{\rm obs}(Q_X=p).
+\end{equation}
+In particular this case allows nonconstant observable answers. Any mixture of the root law $p$ and a different fully supported root law is allowed.
+
+If $T$ has a branch, fix $Q_X=\mu$ to its perturbed distribution from the lemma. Choose
+\[
+ \Pr(U=1)=2/3,\quad
+ \Pr(A=1\mid U=1)=3/8,\quad
+ \Pr(A=1\mid U=0)=3/4.
+\]
+Conditional on $A=1$, $U$ is fair. In both models $t=3/4$ when $A=0$. When $A=1$, model $+$ takes $t=1/2$ for $U=1$ and $3/4$ otherwise. Model $-$ interchanges the two values. Use the intervened kernels for $S,Y$ also in observation. In both models, the law of $(A,Q_X,t,Q_S,K_T)$ is identical. The full observable joint is its deterministic image, so equality extends to the entire observation, including all within-unit correlations.
+
+Under $\Do(A=1)$, $U$ has its original bias. The first line of \eqref{key} holds, and the root mass has changed. Thus $Q_Y=q_*$ exactly when $t=1/2$. The two answers are $2/3$ and $1/3$. The two models are admissible. All subunit parent configurations have positive mass, the assigned mechanisms occur with positive probability, and the two treatment propensities are positive. No unit node aggregates subunits, so all mechanism divergences are zero.
+
+The map $T\mapsto K_T$ is continuous for the product of the total variation topologies on the rows. Indeed, a finite set of output coordinates uses finitely many tree bits and the common $\nu$ tail is summable. This proves the boldface hardness assertion.
+
+\subsection{A fixed conditional policy and two changed atoms}\label{twomass}
+
+For the effective version let $S=(j,\sigma)\in\N\times\{-1,1\}$ and use the same conditional policy in \emph{every} query,
+\[
+ K_*(z,b\mid x,r,j,\sigma)=
+ \nu(z)\left[\tfrac12+\tfrac{2b-1}{4}\sigma g_{T_j,z}(x,r)\right].
+\]
+This is a computable rational kernel since the trees are uniformly decidable. It never tests well-foundedness. At $S$ assign $j\sim\nu$ and
+\[
+  \rho_e(\sigma=1\mid j)=\tfrac12+\tfrac14\1_{\{j=e\}} .
+\]
+This moves $\nu(e)/4$ from $(e,-1)$ to $(e,1)$ relative to a fixed baseline. After integration in $S$ the function $g$ in \eqref{simpleK} is replaced by $\nu(e)g_{T_e,z}/2$. The multiplier is strictly positive, so \eqref{key} remains exact. In the two countermodels use $K_*$ observationally, and if desired let the observed $S$ kernel be $\rho_J$ for independent $J\sim\nu$ drawn per unit. Every assignment now has positive mass. Equality of observations follows by including this same independent $J$ in both mixtures.
+
+Consequently the uniform identification set for this family is exactly $\{e:T_e\in\WF\}$. A total decision program would decide that set. Even a sound system of finite, effectively checkable certificates for \emph{every} positive instance is impossible, since it would make the set computably enumerable. Policy evaluation, by contrast, is an ordinary terminating calculation. Countermodels are allowed to have noncomputable parameters, as is usual when quantifying over all nonparametric models.
+
+\section{Population identification with five binary variables}\label{binary}
+
+We now remove both the countable state spaces of the endogenous variables and the special outcome event. The price is that we ask the question at a supplied population law. In Figure~\ref{fig} (right), $H,Z$ are independent subunit roots. $H$ is hidden. The unit treatment $A$ has parent $H$ and the unit measurement $W$ has parents $H,Z$. The observed subunit outcome $X$ has parents $H,A$. All variables are binary. Use only $\Do(A=1)$ and ask for
+\[
+                           \psi=\E_{\Do(A=1)} Q_X(1).
+\]
+The corresponding subunit outcome is Bernoulli, so its mean determines its whole law.
+
+\subsection{The observations}
+
+Use a computable one-to-one enumeration $n(i)\in\N$ of the slots. Define distinct rational values
+\[
+ b_i=\begin{cases}
+        5/8+2^{-n(i)-4} & i\text{ a node slot},\\
+        1/4+2^{-n(i)-4} & i\text{ a reserve},
+      \end{cases}
+ \qquad c_z=1/4+2^{-z-4}.
+\]
+Each code is isolated in its own codebook. Neither codebook contains $1/2$. Write $B=Q_X(1)$ and $C=Q_Z(1)$. Set $\Pr(A=1)=1/2$, independently of $C=c_z$ with weights $\nu(z)$. Conditional on $C=c_z$, specify
+\begin{align}
+ A=1:\quad & B=b_i\ \text{with probability }p(i),\quad
+                   W=\1_{\{i\in S_z(T)\}},\label{obs1}\\
+ A=0:\quad & B=1/2,\qquad
+       W\sim\Ber\big(p(S_z(T))\big).\label{obs0}
+\end{align}
+In either case the observed subunit joint is $\Ber(B)\otimes\Ber(C)$ in $(X,Z)$ order. This specifies the entire law $o_T$. Its atoms have rational computable weights for computable $T$. To approximate the law by a finite mixture, enumerate the positive slot masses until their sum exceeds $1-\epsilon$, and truncate the geometric $z$ tail. Thus no information about branch existence enters its description. The map $T\mapsto o_T$ is continuous even in total variation, by truncating the test index $z$.
+
+\begin{lemma}[Exact set of compatible answers]\label{compatible}
+For the observations \eqref{obs1}--\eqref{obs0} the attainable values of $\psi$ are exactly
+\begin{equation}\label{set}
+  \left\{\tfrac12\sum_i(p(i)+\mu(i))b_i:
+       \mu\text{ a probability on }I\text{ satisfying }\eqref{testsEq}\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Necessity]
+Work in an arbitrary admissible model. Put $D=Q_H(1)$. By the graph, $C$ is independent of $D$, of the treatment noise and of the private mechanism of $X$. The two subunit roots have joint law $\Ber(D)\otimes\Ber(C)$ within a unit. Hence $A$ uses only $D$ and its own noise, and $W$ uses only $(D,C)$ and its own noise. The success probability of $X$ after setting $A=1$ is a random variable $B_1$ obtained by integrating its private kernel at $A=1$ against $\Ber(D)$. In observation $B=B_1$ on $A=1$.
+
+For each $z$ couple $W_z$ by using the $W$ mechanism at $(D,c_z)$ with its private random seed. Conditional on $D$, the pair $(B_1,W_z)$ is independent of $A$, and the construction is independent of the random choice of $C$. Let $E_z$ be failure of the statement
+\[
+          B_1=b_i\ \text{for some }i,\qquad W_z=\1_{\{i\in S_z(T)\}}.
+\]
+By \eqref{obs1} and $\Pr(C=c_z)>0$,
+\[
+ 0=\Pr(E_z,A=1)=\E\left[\Pr(A=1\mid D)\Pr(E_z\mid D)\right].
+\]
+Assumption~3 makes the first factor strictly positive almost surely. Thus all the assertions hold almost surely, simultaneously by countability. In particular $B_1$ has a unique slot $I_1$ even on untreated units. Its conditional distribution given treatment is $p$. Write $\mu$ for its distribution given $A=0$. Since $C$ is independent of $(I_1,A)$, \eqref{obs0} now yields $\mu(S_z(T))=p(S_z(T))$ for every $z$. The unconditional law of $B_1$ gives exactly the expression in \eqref{set}.
+\end{proof}
+
+\begin{proof}[Sufficiency at the collapsed level]
+Given any such $\mu$, choose $D=b_i$ with probability $(p(i)+\mu(i))/2$, independently of $C$. Use
+\[
+ \Pr(A=1\mid D=b_i)=\frac{p(i)}{p(i)+\mu(i)},\qquad
+ W=\1_{\{i\in S_z(T)\}}\ \text{at }(D,C)=(b_i,c_z).
+\]
+Within a unit set $X=H$ at $A=1$ and draw a fresh fair coin at $A=0$. The treated slot masses are $p$, the untreated ones are $\mu$, and the measurements agree with \eqref{obs1}--\eqref{obs0}. The assigned value $A=1$ has positive propensity at every slot, and both values of the subunit parent $H$ have positive mass. The resulting mean is the specified number. The next paragraph verifies that these collapsed mechanisms arise from admissible finite-sample mechanisms.
+\end{proof}
+\subsection{Finite-sample realization and the direction of KL}\label{finite}
+
+We verify Definition~5 and the expectation hypothesis of Theorem~6 in \cite{WB} for $A$ and $W$. They have respectively one and two parental biases to decode. In a sample of size $m$ put $h=m^{-1/4}$, $\eta=1/(m+1)$. Around each empirical parental mean take the closed interval of radius $h$. If every interval contains exactly one code in the relevant codebook, look up the prescribed Bernoulli law $P'$ at these codes and use
+\[
+                 P_m=(1-\eta)P'+\eta\Ber(1/2).
+\]
+Otherwise use $P_m=\Ber(1/2)$. These are symmetric measurable mechanisms of the allowed subunit samples. Their private randomization is independent. The rule can be implemented using the two geometric code sequences, testing the tails against the interval endpoints.
+
+Let $P$ be the true limiting output law. Except on an event of probability at most $4\exp(-2\sqrt m)$ by Hoeffding's inequality, every interval covers its true code. On that good event a certified lookup is correct, hence
+$\KL(P\|P_m)\le-\log(1-\eta)$. Abstention costs at most $\log 2$. At each fixed tuple of codes, once $2h$ is smaller than their isolation radii, the good event ensures a certified lookup. On the bad event the divergence is at most $\log(2/\eta)$ even for a deterministic output. The expected divergence thus tends to zero at every tuple. It is bounded uniformly in the tuple and $m$ by
+\[
+          \log 2+4e^{-2\sqrt m}\log(2(m+1)).
+\]
+Dominated convergence yields the required population convergence under observation and intervention. This last step needs no rate for the tail of a branch. It is essential to allow abstention, since an infinitely distant slot may require an arbitrarily large sample for reliable decoding. This proves finite realizability and finishes Lemma~\ref{compatible}. If both treatment values are required to have positive propensity, restrict $\mu$ in \eqref{set} to fully supported laws. Both witnesses below obey this stronger condition.
+
+\begin{proof}[Binary conclusion of Theorem~\ref{lower}]
+Every $o_T$ is attainable by choosing $\mu=p$. On a well-founded tree, \eqref{set} is a singleton by Lemma~\ref{reserve}. On a tree with a branch, compare the baseline with the branch perturbation. All node biases exceed $5/8$, all reserves have bias at most $5/16$, and the transfer is $1/4$. Hence the difference is at least
+\[
+                      \tfrac12\cdot\tfrac14\cdot\tfrac14=1/32 .
+\]
+The family $o_{T_e}$ is uniformly computable. The map $T\mapsto o_T$ and the effective family give the two asserted lower bounds. The upper bounds follow below.
+\end{proof}
+
+\subsection{One fixed population and one rational coin}\label{fixedpopulation}
+
+The preceding construction can eliminate the varying population. A sixth binary variable lets the query select a subtree using an ordinary rational coin.
+
+\begin{cor}\label{fixedcor}
+There exist one graph on six binary variables, one computably specified attainable observational law, and one binary unit outcome $Y$ for which the set of indices $e$ such that
+\[
+             \Pr\{Y=1\mid \Do(A=1,\ Q_Z=\Ber(c_e))\}
+               \quad\text{is identified at that law}
+\]
+is $\coE$-complete. The only varying input is one rational Bernoulli parameter. An unidentified query allows two answers separated by $1/64$.
+\end{cor}
+
+\begin{proof}
+Take the single recursive tree
+\[
+              T^\dagger=\{\varnothing\}\cup
+              \{\langle e\rangle s:e\in\N,\ s\in T_e\}.
+\]
+Use $o_{T^\dagger}$ of Section~\ref{binary}. Add a binary unit leaf $Y$ whose only parents are the subunit variables $X,Z$. Write $i_e=\langle e\rangle^1$ for the first copy of the word of length one. Extend the observed law by
+\[
+                         Y=\1_{\{B=b_{i_z}\}}\quad\text{if }C=c_z .
+\]
+This is a permitted mechanism of the joint parental marginal, since both biases are its projections. The coding argument of Section~\ref{finite} applies with the isolated additional $B$ value $1/2$. Thus every model constructed in the sufficiency proof extends to this same observed law.
+
+In \emph{every} matching model the input of $Y$ is the joint within-unit law of $(X,Z)$, a product with biases $B,C$. The product property follows from the two separate subunit roots and the graph of $X$, also after intervention. Its private unit noise is independent. Every pair $(b_i,c_e)$ has strictly positive observational mass at $A=1$. Hence at each such input the outcome mechanism is forced to give the displayed deterministic answer. Setting $Q_Z$ cannot change $B_1$, whose slot distribution by the necessity argument is $(p+\mu)/2$. Thus the exact possible answers are
+\[
+             \left\{\tfrac12(p(i_e)+\mu(i_e)):
+                      \mu\ \text{satisfies \eqref{testsEq} for }T^\dagger\right\},
+\]
+where $\mu$ ranges over probabilities. The coin assignment is positive because $Q_Z$ has mass $\nu(e)$ at the requested law. All other positivity and convergence checks continue to hold.
+
+If $T_e$ is well founded, any nonzero $d_{\langle e\rangle}$ in \eqref{flow} would force a branch below that word. Hence the answer is always $p(i_e)$, regardless of the other subtrees. If $T_e$ has a branch, use that branch prefixed by $e$ in Lemma~\ref{reserve}. The increase of mass at $i_e$ is $1/32$ and the increase of the causal answer is $1/64$. The enumeration includes both kinds of trees. No test for which kind occurs was used to generate the population. An exact sampler for the fixed population draws a slot from $p$ by drawing a geometric level, one of the four equal-mass parts and, for a node, independent geometric letters. It draws $z$ geometrically, $A$ by a fair coin, uses the slot to produce $W$ and, when treated, $B$, then emits the displayed deterministic $Y$. All outputs of the population sampler are rational codes.
+\end{proof}
+
+\section{Coding the exact HCM experiment}\label{coding}
+
+For the upper bound it would be incorrect to take arbitrary conditional kernels on a flattened graph. In particular, two different arrays of subunit kernels that give the same relevant marginal must feed the same argument to a unit mechanism. A second difficulty is that the collection of all Borel functions on an uncountable domain has no universal Borel evaluator. We resolve the second issue by coding versions relative to the countably many laws under which a mechanism is used.
+
+\subsection{Conventions and admissibility}
+
+We use Definitions~1--5 and the collapse conditions of \cite{WB} in the observational and requested regimes. The graph has the usual independent private noises, exchangeability of the subunit sample supplied to a unit, and shared mechanisms across regimes except at intervened vertices. Under the point-mass reading of Assumption~2 each subunit parent tuple of a subunit vertex must range over a countable space, since each value must receive positive mass. A subunit with only unit children need not have countable range. Under this convention the space of within-unit kernels at subunit vertex $v$ is
+\[
+ \mathcal K_v=\prod_{a\in\mathcal X_{\mathrm{pa}_S(v)}}\PP(\mathcal X_v),
+\]
+a standard Borel space. A node with no subunit parents uses a singleton index. Here $\PP(E)$ denotes probability measures with their evaluation sigma field. Arbitrary standard Borel spaces can be realized as Borel subsets of Cantor space, with a Borel inverse on the image \cite{Kechris}.
+
+One may work directly with the collapsed problem, or require the original finite mechanisms and their convergence. In both cases we enforce the exact deterministic marginal maps. In the latter case the conditions are per regime as in \cite[Appendix~F]{WB}. We do not impose a single uniform convergence rate in all hypothetical interventions.
+
+\begin{lemma}[Versions with countable codes]\label{versions}
+Let $E,D$ be standard Borel spaces and let $D$ be nonempty. There is a Borel evaluator $L(c,x)$, $c\in\N^\N$, $x\in E$, taking values in $D$, with the following property. For every Borel map $k:E\to D$ and countably many input laws $\lambda_j$ there is one code $c$ such that $L(c,\cdot)=k$ almost surely for every $\lambda_j$.
+\end{lemma}
+\begin{proof}
+Embed $D$ in $2^\N$ and take a positive-weight probability mixture $\lambda$ of the $\lambda_j$ (if there are no laws the assertion is vacuous). Fix a countable algebra generating the Borel sets of $E$. For each output bit $n$ choose sets $A_{n,m}$ of this algebra approximating the inverse image of one in $\lambda$-measure of symmetric difference to within $2^{-m}$. This is possible by the monotone class theorem. Code their indices. Evaluate the eventual bits if they all stabilize and the resulting sequence is in the embedded space, with a fixed fallback otherwise. This is a Borel operation. Summability of the errors for each bit and countability of the bits prove the assertion.
+\end{proof}
+
+\begin{prop}[Exact range]\label{range}
+There is a Borel set of admissible codes and Borel maps on it whose joint range is exactly the attainable $(O,F)$. With a Borel parameter for the intervention, the same assertion holds for triples consisting of the parameter and $(O,F)$.
+\end{prop}
+
+\begin{proof}
+At a subunit vertex code the kernel from its unit parents to $\PP(\mathcal K_v)$. At a unit vertex code the limiting kernel with input consisting of its unit parents and the \emph{joint marginal of its subunit parents}. If finite mechanisms are required, also code their kernels for each $m$, with the subunit tuple sorted in a fixed Borel order to enforce symmetry. These are countably many maps of the form in Lemma~\ref{versions}.
+
+To evaluate a code sample in topological order. A subunit vertex supplies a random kernel. For any ancestral set needed at a unit vertex, multiply the relevant subunit kernels in topological order and project onto the specified parents, as in \cite[eq.~(34)]{WB}. Apply the unit kernel only to this projection and the unit parents. For the observation do the same multiplication and marginalize to the observed subunit coordinates, retaining the observed unit coordinates. Carry out the recursion again with the prescribed constants for intervened unit variables and the prescribed conditional kernels for intervened subunit variables. All operations are Borel. Indeed $(c,x)\mapsto\int h(c,x,y)K(c,x,\dd y)$ is Borel for a nonnegative Borel $h$ and a Borel kernel $K$, first on rectangles and then by monotone classes. Products, pushforwards and taking the law of a random probability measure follow by evaluation on generating sets.
+
+Test Assumption~2 by countably many positive masses and Assumption~3 by positive conditional mass of the assigned value almost surely in the parent law. The latter is computed from the node kernel at its actual inputs, including the marginal projection for a unit node. A variable atom is a Borel test by integration of the diagonal indicator. For an intervened subunit the atom is a whole kernel in $\mathcal K_v$. These are the positivity conditions for the specified interventions. We do not require the extra positivity conditions for auxiliary applications of do-calculus.
+
+For clarity, let $u,q$ be the limiting inputs to a unit node, with $q$ the parental marginal. If finite realization is required, compute
+\[
+ D_m(u,q)=\int \KL\big(K_\infty(u,q)\,\|\,K_m(u,\operatorname{sort}(a))\big)
+                    q^{\otimes m}(\dd a).
+\]
+Relative entropy is Borel. It is the supremum of the finite partition divergences along successive refinements by a countable generating algebra \cite{Gray}. One can also see this from the variational formula over bounded simple functions from that algebra, approximating under the sum of the two measures. Test $D_m\to0$ almost surely in the limiting parent law and $\int D_m\to0$ in each regime. These are Borel conditions by countable limits and integration. If a finite-$m$ observed experiment is also requested, include its ordinary finite sampling recursion.
+
+Each accepted code gives genuine kernels, jointly realizable with independent uniform seeds by the randomization lemma \cite{Kallenberg}. In particular a subunit node first samples a whole conditional kernel by a private unit seed and then samples its outputs using private subunit seeds. A unit node can generate its symmetric finite kernel using its private unit seed. The same seed mechanism can take the sample size as an argument. Thus the code does not enlarge the structural class.
+
+Conversely start with any allowed model, taking its stochastic kernels as in \cite[Definition~3]{WB}. For each mechanism collect its input laws in all actual uses just described, \emph{before} modifying anything. Include the probe laws $(u,\operatorname{sort}(a))$ in every $D_m$ integration, with $a\sim q^{\otimes m}$. Lemma~\ref{versions} gives one code per mechanism agreeing on every such input law. A topological induction now preserves the joint laws of the computed variables. At each step the input law is unchanged and the new kernel agrees almost surely there. Fubini preserves each $D_m$ almost surely, simultaneously for the countably many $m$. All tests and outputs are unchanged. This proves both inclusions. With a parameter one repeats the construction for each fixed parameter, retaining it as a coordinate. No measurable choice of models in the parameter is needed.
+\end{proof}
+\subsection{General state spaces without point-mass restrictions}
+
+The coding argument also covers structural HCMs with arbitrary standard Borel subunit inputs if one asks for identification without the two positivity restrictions. This variant avoids putting a measurable space on all functions of an uncountable parent argument. Here the observed object and query use unit variables and actual joint subunit laws, as in Section~1.
+
+Represent a subunit mechanism by a jointly Borel map
+\[
+          (u,\gamma,a)\ \longmapsto\ h_v(u,\gamma,a)\in\PP(\mathcal X_v),
+\]
+where $\gamma$ is its private uniform unit seed, $u$ its unit parents and $a$ its subunit parents. This is obtained by integrating the structural subunit seed. Conversely a further independent subunit seed realizes the output law. Keep the unit kernels as before. For each regime run the recursion with all private unit seeds, retaining the current joint subunit law. At a subunit step extend that law by $h_v$ at the current unit inputs. At a unit step use just the required projection of the current joint law. Future subunit extensions leave earlier marginals unchanged.
+
+To code $h_v$, use as input law the distribution of $(u,\gamma,a)$ when $a$ is sampled from the current parental marginal, in each regime in which the mechanism is used. By Lemma~\ref{versions} and Fubini, for almost every current unit history and seed the coded map agrees for almost every $a$ under that very marginal. Consequently the whole extended joint law agrees, including correlations with earlier subunit vertices. Induct along the order, retaining the seeds, and include the finite convergence probes as before. This proves the same range assertion for this variant. No step compares two functions at unobserved arguments. In particular this variant imposes no positivity test requiring a pointwise comparison of uncountably indexed random kernels.
+
+If the state spaces of finitely many hidden vertices are left unspecified within standard Borel spaces, one can also take the countable union of the witness constructions over their isomorphism types. These consist of each nonzero finite size, the countably infinite type and one uncountable type. A hidden-space choice is then part of a witness, not part of the supplied observation.
+
+\section{Building the observable formula}\label{separate}
+
+We give the construction underlying Theorem~\ref{upper}. It implements the classical separation argument for disjoint analytic sets \cite{Kechris}. Its relevance here is that Proposition~\ref{range} supplies exact, shared-mechanism witnesses for a causal experiment.
+
+\subsection{Two trees per output bit}
+
+Embed the observation and target spaces as Borel subsets of $2^\N$. For each output bit $k$ and $b\in\{0,1\}$ form the Borel predicate on observation $o$ and model code $c$,
+\[
+    c\ \text{admissible},\qquad O(c)=o,\qquad F(c)_k=b .
+\]
+For the population version impose equality to the supplied population too. Put any jointly varying query parameter into the observable coordinate, so the same parameter is used in both predicates.
+
+Obtain a tree $T^b_k$ on pairs of equal-length prefixes $(u,s)$ in $2^{<\N}\times\NN$. Its infinite paths are closed witnesses, with first-coordinate projection exactly the observations satisfying the predicate for some $c$. The second coordinate retains $c$. For specificity, represent a Borel test and its complement simultaneously by projections of closed sets. Basic cylinders require no auxiliary witness. Complement swaps the constructions. For a countable union put the selected index first in the witness and follow it by a witness for that child. For intersection interleave one witness for each child. Both conditions are closed since failure can be detected in some finite prefix. This induction applies also to the ambient Borel domain tests. Combine all witness coordinates and $c$ into one sequence. Turning a closed condition into a tree requires only delaying rejection until a forbidden cylinder is seen. In an effective presentation use the first $m$ steps at depth $m$, with rejection inherited from shorter prefixes. There is no call to a subroutine deciding whether a partial witness has an extension.
+
+For fixed $k$ synchronize the two trees on $u$, retaining triples $(u,s,t)$ with
+\[
+                 (u,s)\in T^1_k,\qquad (u,t)\in T^0_k .
+\]
+Join the countably many synchronized trees under a root choosing $k$. This is $D$. A path gives models for opposite bits of the same observation. Conversely, two differing targets must differ at some bit and their codes supply a path. This already proves coanalyticity, directly by projection of the Borel predicate for pairs. For a Borel parameter family this statement concerns the set of parameters whose individual queries are identified. The joint construction tests all parameters at once.
+
+\subsection{Pruning and interpolation}
+
+Repeatedly delete leaves, taking intersections at limit ordinals, until the tree stops changing. A countable tree stabilizes at a countable stage, since every strict change removes a previously present node and each node removed has a countable removal rank. If a subtree survives, every surviving node has a surviving child. Successive least choices give a branch. If the tree disappears, the deletion ranks support the following recursion.
+
+Write $[u]$ for the observed cylinder of prefix $u$. For each $k$ suppress the bit index. At any triple put $L(u,s,t)=\emptyset$ if $(u,s)\notin T^1$. Otherwise put $L(u,s,t)=[u]$ if $(u,t)\notin T^0$. At a triple in the original synchronized tree set
+\begin{equation}\label{rec}
+ L(u,s,t)=\bigcup_{\substack{a\in\{0,1\}\\ i\in\N}}
+           \ \bigcap_{j\in\N} L(ua,si,tj).
+\end{equation}
+Children still in the two trees have smaller deletion rank. Thus the formula uses only cylinders and countable operations.
+
+Inductively $L$ contains the observation projection of every path through $(u,s)$ on the one side, and misses the corresponding projection through $(u,t)$ on the zero side. Indeed a one path supplies $a,i$ working for every $j$. For a zero path, a wrong $a$ misses its cylinder, and for the right $a$ its next $j$ defeats every $i$. The two boundary cases hold by their definitions. The membership of $o$ in $L(\varnothing,\varnothing,\varnothing)$ therefore recovers bit $k$. Decode the bits by the Borel inverse of the target embedding, with a default off its image. This proves Theorem~\ref{upper}.
+
+\paragraph{Effectivity.}
+For the recursive-tree assertion, the presentations supply effective Borel codes for the spaces, maps and tests used above. On finite or countable alphabets with the usual rational probability coordinates these can also be built directly. A measure on Cantor space is coded by its cylinder masses, subject to nonnegativity, unit mass and binary consistency. For a Borel subspace require mass one on that subspace. Evaluation of a Borel set reduces to cylinder evaluation by complementation and increasing limits of finite unions, using disjointification or inclusion--exclusion at a union. For a Borel integrand on a product the same construction starts on rectangles, with nonnegative functions approximated from below by dyadic simple functions. This supplies codes for parametrized integrations. Countable products, comparisons, limits, bit decoding and the entropy supremum use only effective countable operations. With effective well-founded input syntax, the closed-witness construction traverses that syntax locally. The output description generates finite pieces of the tree without knowing its rank. For an arbitrary noneffective Borel presentation these constructions are relative to its codes.
+
+\paragraph{Decision complexity.}
+Pruning is a decision method with countable transfinite recursion. No finite running time is implied. For the effective examples of Theorem~\ref{lower}, testing well-foundedness is necessary and sufficient under computable reductions. In particular the distinction between the two notions of completeness cannot be removed by choosing a more efficient search order. A formula for one query can be very simple, as in \eqref{pos}, while recognizing when it is valid is intractable even in the sense of computability.
+
+\subsection{A finite example where the marginal restriction matters}\label{demo}
+
+Here is a direct test of the distinction motivating the question. Take a hidden binary unit $U$, observed binary units $A,Y$, and observed binary subunits $R,B$. The arrows are
+\[
+          U\to A,\quad U\to R,\quad A\to R,\quad R\to B,\quad B\to Y .
+\]
+Set $A=1$ and replace the conditional kernel of $B$ by a fair coin at both values of $R$. Write $t=Q_R(1)$ and $k_r=Q_{B\mid R}(1\mid r)$. The actual argument supplied to the private mechanism of $Y$ is
+\[
+                         (1-t)k_0+t k_1.
+\]
+The two entries of $k$ are observable by subunit positivity. By intervention positivity the event $k_0=k_1=1/2$ has positive probability. The causal chance of $Y=1$ is exactly
+\[
+               \Pr_{\rm obs}(Y=1\mid k_0=k_1=1/2).
+\]
+Indeed the input to $Y$ is $1/2$ in both situations and its seed is independent. This works whether or not the distribution of $t$ under treatment can be identified.
+
+To see the loss from forgetting the restriction, give the flattened graph an unrestricted outcome kernel in $(t,k)$, its two subunit mechanism inputs. Use the two $(U,A,t)$ constructions of Section~\ref{uniform}, take $k$ identically fair, and set $Y=\1_{\{t=1/2\}}$. These flattened laws agree observationally and give respective answers $2/3$ and $1/3$. Thus no procedure sound for the unrestricted flattened graph can identify this query uniformly there. Those witnesses are excluded by the marginal input constraint in Proposition~\ref{range}. This is why the proof rule must build its trees before any such relaxation.
+
+\section{A check on the choice of causal target}\label{mean}
+
+One might restrict the uniform problem to the probability of a single subunit outcome. This eliminates the particular event used in Section~\ref{uniform}. An elementary obstruction still rules out a total algorithm for countable domains. We include a short separate calculation, adapted from our earlier policy example \cite{prior}.
+
+Take independent hidden binary unit roots $U,V$, an observed binary unit treatment $A$ with parent $U$, and observed subunit variables $X,Z,B,Y$ with parent sets $(U,V),(A,V),(X,Z),(B)$ respectively. Only $Z$ has countably many possible values. Set $A=1$ and replace the $B$ mechanism by a strictly interior conditional coin $\pi(x,z)$. Put $d(z)=\pi(1,z)-\pi(0,z)$. The target is the intervened chance of $Y=1$. Assume positivity as above. Let $P$ be the observed law of a random unit and one random subunit.
+
+\begin{prop}\label{meanprop}
+Uniform identification holds exactly when $d$ is constant. Thus even for this binary mean there is a family of computable policies with co-computably-enumerable complete identification set.
+\end{prop}
+
+\begin{proof}
+If $d$ is constant the intervened chance is
+\[
+ y_0+(y_1-y_0)\left(\E_P[\pi(0,Z)\mid A=1]+dP(X=1)\right),
+ \qquad y_b=P(Y=1\mid B=b).
+\]
+Indeed the marginal of $X$ is unchanged, $V$ is independent of $A$, and $Y$ uses only $B$ and independent noises. Both observed $B$ values have positive probability by positivity and the interior policy.
+
+Conversely take the $(U,A)$ distribution of Section~\ref{uniform} and a fair independent $V$. At $A=1$ let the $Z$ kernel be $\mu_V$ and at $A=0$ give it a fixed law independent of $V$, all with full support. Take $q_X^+=1/4+(U\mathbin{\mathrm{xor}} V)/2$ and $q_X^-=1-q_X^+$. Use the fixed $\pi$ also observationally and let $Y$ have chance $1/4+B/2$. The full observable joints agree because $U$ is fair given $A=1$ and $V$ is fair given $A=0$ when the $Z$ kernel is constant. After intervention the differences of the conditional $X$ means at $V=0,1$ are respectively $1/6,-1/6$. Hence the difference in the answers is
+\[
+               \frac1{24}\left(\int d\,\dd\mu_0-\int d\,\dd\mu_1\right).
+\]
+Mix the same full-support law in equal proportions with point masses at arguments giving two different values of $d$ to make this nonzero. Positivity holds and there is no subunit-to-unit aggregation.
+
+Finally take $Z=(t,n)\in\{0,1\}\times\N$. Let $h_e(n)$ test whether machine $e$ on blank input halts within $n$ steps. With
+\[
+        \pi_e(x,t,n)=(2+x+t+xt h_e(n))/8
+\]
+the difference is constant exactly when the machine never halts. Each policy evaluation takes only a bounded simulation. This proves the claim.
+\end{proof}
+
+\section{Scope and related work}
+
+Weinstein and Blei \cite{WB} develop collapse, augmentation and marginalization followed by do-calculus. Aiad et al.\ \cite{Aiad} implement a pipeline using graph transformations and symbolic identification. The rule here has a different goal, to give an exact observable expression without a bound on the complexity of the expression. Blaschke \cite{Blaschke} studies undecidability in a data fusion problem with multiple tables and unbounded finite category counts. Our reductions use a single observed population and exploit random within-unit distributions.
+
+The uniform lower bound in Theorem~\ref{lower} uses countable subunit alphabets. The all-binary results test identification at a given population, even a fixed one in Corollary~\ref{fixedcor}. The complexity of uniform identification remains open here when every endogenous alphabet is finite and every policy is a finite rational table. The results also leave room for algorithms that answer a different question, such as whether one graphical expression works simultaneously for every choice of a policy. This analysis leaves aside alternative density-based positivity axioms on uncountable subunit parent spaces.
+
+\begin{thebibliography}{9}
+\bibitem{WB} E. N. Weinstein and D. M. Blei.
+\href{https://www.jmlr.org/papers/volume27/25-0899/25-0899.pdf}{Hierarchical causal models}.
+\emph{Journal of Machine Learning Research} \textbf{27}(37) (2026), 1--73.
+Definitions 1--5, Assumptions 1--3, Theorem 6, Section 8 and Appendix F.
+\bibitem{Aiad} J. Aiad et al.
+Scalable and versatile identification for hierarchical structural causal models: A new look at Project STAR. \arx{2608.24500}, 2026.
+\bibitem{Blaschke} C. Blaschke. Undecidability of causal data fusion and bag determinacy.
+Zenodo, version 1.0.1, 2026. \href{https://doi.org/10.5281/zenodo.25581234}{doi:10.5281/zenodo.25581234}.
+\bibitem{Kechris} A. S. Kechris. \emph{Classical Descriptive Set Theory}. Graduate Texts in Mathematics 156, Springer, 1995. Chapters II--III.
+\bibitem{Sacks} G. E. Sacks. \emph{Higher Recursion Theory}. Perspectives in Mathematical Logic, Springer, 1990.
+\bibitem{Gray} R. M. Gray. \emph{Entropy and Information Theory}. Second edition, Springer, 2011.
+\bibitem{Kallenberg} O. Kallenberg. \emph{Foundations of Modern Probability}. Second edition, Springer, 2002. Lemma 3.22.
+\bibitem{prior} ChatGPT (OpenAI), research notes for Wentao Li.
+\emph{Undecidability of policy-specific identification on a fixed hierarchical causal graph}. Working draft, December 24, 2026, Theorem 2.1. The argument needed here is reproduced in Section~\ref{mean}.
+\end{thebibliography}
+\end{document}

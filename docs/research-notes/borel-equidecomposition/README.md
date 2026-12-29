@@ -1,5 +1,7 @@
 # Borel equidecomposition in Euclidean dimension three and higher
 
+[Unified manuscript](../borel-unified/) · [Euclidean Lean proof](https://github.com/VictorLiwentao/borel-equidecomposition)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Original question](target.json) · [BibTeX](citation.bib)
 
 **Written result, December 25, 2026.** Any two bounded Borel subsets of real d-space, d ≥ 3, with nonempty interior and equal Lebesgue measure admit a finite Borel equidecomposition by orientation-preserving rigid motions. For a fixed common outer radius and a fixed positive lower bound on the radii of contained balls, the finite list of motions can be fixed before seeing the two Borel sets.
