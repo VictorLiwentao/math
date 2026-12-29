@@ -48,7 +48,7 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/e3779399bea640d211de37ccaac903b89b086f40}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/31e56122bc99975c3bee8dfd77500ac52ad75b3d}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/MadimanAllExponents.lean\#L#1}{\texttt{#2}}}
 \newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
@@ -349,9 +349,64 @@ Since $c=0$ for the Euclidean norm, pushing the measures forward gives
 $\lambda_p\ge(p-1)\lambda_2$. Applying \eqref{explicitloss} proves
 Theorem~\ref{lp}. At $p=1$ the coordinate representation uses just two
 axes, on which $h^2$ agrees with a quadratic form.
+\subsection{Four slopes suffice for the qualitative result}
+There is a finite proof of the last assertion of Theorem~\ref{lp}
+that gives a lower bound on the gap using twelve values of the norm.
+This also explains how strict convexity enters when the representing
+measure is singular.
+
+Use the coordinates of two independent unit vectors and put
+$H(r)=\norm{(1,r)}$, $h=10^{-4}$ and $S=\{-1,1,2,3\}$. Define
+\[
+ \Delta_s H=H(s-h)+H(s+h)-2H(s),\qquad
+ \delta=10^{-8}\min_{s\in S}\Delta_s H .
+\]
+Every pair $(1,s-h),(1,s+h)$ is linearly independent. Thus strict
+convexity gives $\delta>0$. We claim $E(\nu)\le 2-\delta$ for every
+finitely supported signed measure of mass one on $Q$.
+
+\paragraph{Locating a projection with a deficit.}
+Write $P(v)=\int(y-vx)^2\dd\nu(x,y)=A+Bv+Cv^2$,
+$R(v)=P(v)-(1+|v|)^2$ and $M=1+|A|+|B|+|C|$.
+There is $s\in S$ with $|R(s)|\ge M/100$.
+Indeed, if all four errors were less than $b=M/100$, interpolating
+$P(v)-(1+v)^2$ at $1,2,3$ and evaluating at $-1$ gives
+$4<(1+6+8+3)b$. The constant and quadratic coefficients of this
+interpolant have absolute values at most $7b$ and $2b$. Taking the
+difference of the errors at $1$ and $-1$ gives $|B|\le b$. Together
+these imply $M\le 3+10b<100b$, a contradiction.
+
+For $|v-s|\le h$ we have
+\[
+ |R(v)-R(s)|\le h(|B|+7|C|+9)\le 9hM,
+\]
+so $|R(v)|\ge1/200$. The projected interval has radius $1+|v|\le5$.
+Apply the one-dimensional estimate of Section~3 after dividing
+the projection by five. On returning to the original scale the deficit
+is at least $R(v)^2/500$. In particular, if $E_v$ denotes the
+distance energy of the projection $y-vx$, then for \emph{all} $v$
+\[
+ E_v+10^{-8}\Delta_s\bigl(r\mapsto|r-v|\bigr)\le1+|v|.
+\]
+Indeed the second difference vanishes off $[s-h,s+h]$ and is at
+most $2h$ inside it.
+
+\paragraph{Summing only the required projections.}
+Interpolate $H$ linearly at $0,s,s\pm h$, all finite slopes of
+differences of support points, and two enclosing endpoints $\pm R_0$.
+Extend the interpolant with slopes $\pm1$ outside those endpoints.
+Convexity and the Lipschitz bound give the representation
+$c+\sum_j b_j|r-v_j|$, where $b_j$ is half the slope jump at $v_j$,
+$\sum b_j=1$ and $c=(H(R_0)+H(-R_0))/2-R_0\ge0$.
+It agrees with the norm on all required differences after homogenizing.
+Vertical differences are covered by $\sum b_j=1$.
+Sum the last inequality with coefficients $b_j$ and add the horizontal
+projection with weight $c$. The right side is $1+H(0)=2$, while the
+second differences sum to $\Delta_s H$. This proves the claim. The
+slope $s$ may depend on the weighting, but $\delta$ does not.
+
 \section{Formal verification}
-The Lean proofs establish Theorem~\ref{eucl} and the full
-$\ell_p$ assertion of Theorem~\ref{lp} with the displayed parameters.
+The Lean proofs establish Theorem~\ref{eucl} and both parts of Theorem~\ref{lp}, including the explicit parameters in $\ell_p^2$.
 They compare the square with \emph{each} rectangle. This is stronger
 than the strict geometric-mean comparison needed in \eqref{question}.
 
@@ -366,10 +421,15 @@ Theorem~\ref{eucl}, rational bounds & \formalref{MadimanExplicit}{14}{euclidean\
 Profile curvature with coefficient $p-1$ & \formalref{MadimanProfiles}{45}{curvature\_gap}\\
 Signed energy in $\ell_p^2$ & \formalref{MadimanLpEnergy}{72}{lp\_gap}\\
 $\ell_p$ scales in Theorem~\ref{lp} & \formalref{MadimanExplicit}{65}{explicit\_lp}\\
+Four-slope obstruction & \formalref{MadimanSlope}{74}{priced}\\
+Finite projection formula & \formalref{MadimanFiniteProjection}{96}{finite\_projection}\\
+Uniform gap for the chosen axes & \formalref{MadimanStrict}{51}{norm\_gap}\\
+Strictly convex planes & \formalref{MadimanStrict}{98}{strictly\_convex\_rectangles}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\Needspace{26\baselineskip}
 \paragraph{A finite substitute for the interval.}
 Lean uses four equally weighted corners in the Euclidean case.
 At general $p$ it uses only the two endpoints of a long axis.
@@ -383,12 +443,13 @@ $(1+e^{-2at})/2$. Since $2atM\le 8\beta/1000<a-M$,
 Taking reciprocals proves the strict bound against the square.
 This route avoids discretizing a continuous interval measure.
 
-The proof for arbitrary strictly convex norms uses the distributional
-representation in Section~5 and remains a written argument.
+For arbitrary strictly convex norms Lean uses the finite argument
+of Section~5.1 and proves the comparison on the actual images of the
+rectangles in the ambient normed space.
 The script \texttt{verify.py} checks the rational margin in
 Theorem~\ref{eucl}. To check the formal statements in
 \href{\arch/lean/lean-toolchain}{Lean~4.35.0}, run
-\texttt{lake build SolvedProblems.MadimanExplicit} in the Lean project.
+\texttt{lake build SolvedProblems.MadimanStrict} in the Lean project.
 
 \medskip\noindent\textbf{Contributions and provenance.}
 Wentao Li initiated the investigation. The

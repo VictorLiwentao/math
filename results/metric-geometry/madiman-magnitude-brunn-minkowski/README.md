@@ -14,9 +14,9 @@ Original question, Mokshay Madiman (2021), public statement on p. 12, posed in M
 
 ## Formal statement and verification
 
-[Theorem A](../../../lean/SolvedProblems/MadimanExplicit.lean#L14) gives the two Euclidean rational bounds. [Theorem B for ℓₚ](../../../lean/SolvedProblems/MadimanExplicit.lean#L65) uses the exact printed width and scale for each real 1 < p ≤ 2. Each comparison is against the smaller of the two rectangle values, for both magnitude and maximum diversity. The formal argument uses a four-corner probability in the Euclidean case and two endpoints in the general ℓₚ case. The proof for all strictly convex normed planes remains a written extension. [Check the rational separation](verify.py).
+[Theorem A](../../../lean/SolvedProblems/MadimanExplicit.lean#L14) gives both Euclidean rational bounds. [Theorem B for ℓₚ](../../../lean/SolvedProblems/MadimanExplicit.lean#L65) uses the printed width and scale. The [general strictly convex case](../../../lean/SolvedProblems/MadimanStrict.lean#L98) treats the actual rectangles in any pair of independent unit directions. Section 5.1 explains how four slopes give a positive uniform gap for all signed tests, even when the representing measure of the norm is singular.
 
-From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.MadimanExplicit`. [Lean source](../../../lean/SolvedProblems/MadimanExplicit.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
+From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.MadimanStrict`. [Lean source](../../../lean/SolvedProblems/MadimanStrict.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L90) · [Reference theorem](../../../lean/Statements/MadimanAllExponents.lean#L816) · [Lean proof](../../../lean/SolvedProblems/MadimanAllExponents.lean) · [Comparator targets](../../../lean/submissions/madiman-all-exponents/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
 
