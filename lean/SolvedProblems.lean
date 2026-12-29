@@ -366,3 +366,4 @@ public import SolvedProblems.ThirdResearchRelease
 public import SolvedProblems.SharpRadialProfiles
 public import SolvedProblems.MadimanExplicit
 public import SolvedProblems.FiniteMomentTransport
+public import SolvedProblems.CompactDyadicMagnitude
