@@ -9,7 +9,7 @@
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The sharp radius for noncentral sections in arbitrary codimension},
+\hypersetup{pdfauthor={Wentao Li},pdftitle={The sharp radius for noncentral sections in arbitrary codimension},
  pdfsubject={Convex geometry},pdfkeywords={Log-concavity, section volumes, isotropic convex bodies, sharp radius}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
@@ -46,14 +46,15 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/31e88c1124296a946713ad218bba4bb728a32908}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/SharpRadiusSections.lean\#L#1}{\texttt{#2}}}
+\newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries The sharp radius for noncentral sections\\[3pt]in arbitrary codimension\par}
 \vspace{10pt}
-{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+{\large Wentao Li\par}
 \vspace{5pt}
 {\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{December 1, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
 \end{center}
@@ -133,6 +134,19 @@ The key step is to translate this average control into a lower bound on
 the width of a \emph{single} level, the same in every direction. The
 root mean square of the random level is exactly the parameter for which
 a supporting line gives this transfer.
+\subsection{Why section volumes have a different profile}
+There are two ways to apply the argument to a section.
+If we remember only that the section density is log-concave,
+Theorem~\ref{density} already gives
+$v(y)/v(0)\ge\exp(-a_d r/\sqrt3)$. This loses the dimension of
+the moving section. To retain it we measure the drop in
+$v^{1/m}$ instead of the drop in $\log v$. For a cone this
+first quantity is affine along a ray. The corresponding level
+parameter lies in a bounded interval, and a beta distribution
+takes the place of the gamma distribution. The difference between
+their second moments accounts for the factor $a_n$ in
+\eqref{sec}. Section~4 gives a body on which all three comparisons
+become equalities along the same ray.
 \section{From variance to an inscribed ball}
 For a symmetric convex body $C\subset\R^d$ define
 $h_C(u)=\max_{x\in C}\ip{x}{u}$ for unit $u$.
@@ -169,7 +183,7 @@ ball of radius $\sqrt3$ about zero.
 \end{lemma}
 \begin{proof}
 Fix $u$. The function $h(s)=h_{C_s}(u)$ is nonnegative, nondecreasing
-and concave. A supporting line from above at $a$ has the form $A+Bs$.
+and concave. Since $a$ is interior, a supporting line from above at $a$ exists. Write it as $A+Bs$.
 Monotonicity forces $B\ge0$, and $h(s)\ge0$ as $s\downarrow0$ forces
 $A\ge0$. Thus
 \[
@@ -231,9 +245,19 @@ nonnegative before a crossing point and nonpositive after it, unless
 they agree almost everywhere. Hence $\Pr(S>t)\le\Pr(G>t)$ for all $t$,
 which gives the moment inequality by tail integration. The comparison
 law is $\mathrm{Gamma}(d+1,1)$ or $\mathrm{Beta}(d+1,m)$, respectively.
-Taking the ratio of the integrals of $s^{d+2}(-w'(s))$ and
-$s^d(-w'(s))$ gives the displayed values.
+For clarity, in the power case the ratio of the two integrals is
+\[
+ \frac{\int_0^1s^{d+2}(1-s)^{m-1}\dd s}
+      {\int_0^1s^d(1-s)^{m-1}\dd s}
+ =\frac{d+1}{d+m+1}\frac{d+2}{d+m+2}.
+\]
+Indeed, integrate the derivative of $s^{j+1}(1-s)^m$ for
+$j=d,d+1$. Both endpoint terms vanish even when $0<m<1$.
+Replacing $(1-s)^m$ by $e^{-s}$ and the upper limit by infinity
+gives the two factors $d+1$ and $d+2$ in the logarithmic case.
+
 \end{proof}
+\subsection{Two ways to select the level}
 \begin{proof}[Proof of the estimates in Theorem~\ref{density}]
 In the logarithmic case take $a=a_d$ in Lemma~\ref{random}.
 For $\norm x=r\le\sqrt3$, convexity along the segment from zero to
@@ -341,22 +365,48 @@ Theorem~\ref{density} to $L^d f(Lx)$. This gives the radius $\sqrt3 L$
 for the upper semicontinuous representative and any smaller radius
 under either convention.
 
-\section{Formalization and checks}
-The Lean 4 proof of
-\href{\arch/lean/SolvedProblems/SharpRadiusDensity.lean\#L12}{\texttt{density\_theorem}}
-gives the uniform estimates $e^{-a_d} f(0)$ and $c_*^d$ on the closed
-ball. In product coordinates, \decl{40}{section\_density} and
-\decl{89}{section\_lower} give the marginal and the absolute section
-bound, also allowing a zero-dimensional fiber.
-The cube arguments for the optimal radius are
-\href{\arch/lean/SolvedProblems/SharpIsotropicCube.lean\#L130}{\texttt{sharpness}}
-and \href{\arch/lean/SolvedProblems/SharpIsotropicCube.lean\#L154}{\texttt{section\_sharpness}}.
+\section{Formal verification}
+For an even probability density the second-moment identity
+$\int\ip{u}{x}^2 f(x)\dd x=\norm u^2$ is equivalent to isotropy.
+This is the hypothesis used in Lean. Upper semicontinuity lets
+the proof separate a point outside a \emph{closed} superlevel
+set, so the value at the boundary is part of the theorem.
 
-The radius-dependent profiles, the beta comparison and the equality
-examples for the ratios are written arguments. The companion
-\texttt{check\_profiles.py} independently integrates polynomial weights
-in selected dimensions to check the covariance normalization in both
-blocks of \eqref{join}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Uniform bound at $\sqrt3$ & \formalref{SharpRadiusDensity}{12}{density\_theorem}\\
+Exponential profile in \eqref{log} & \formalref{SharpRadialProfiles}{14}{radial\_profile}\\
+Density of the projection & \decl{40}{section\_density}\\
+Absolute section bound in \eqref{sec} & \decl{89}{section\_lower}\\
+Exponential bound for sections & \formalref{SharpRadialProfiles}{47}{relative\_section}\\
+Failure outside the ball & \formalref{SharpIsotropicCube}{130}{sharpness}, \formalref{SharpIsotropicCube}{154}{section\_sharpness}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the product coordinates of the formal proof, a section is
+the actual fiber $\{z:(y,z)\in K\}$. Applying the density profile
+to $x=y/L_K$ cancels $L_K^d$ between the two marginal densities.
+This gives the exponential comparison from Section~1. The stronger
+finite-dimensional power comparison in \eqref{sec} and attainment
+of the two ratios are proved here on paper.
+The script \texttt{check\_profiles.py} checks the covariance integrals
+of \eqref{join} in selected dimensions.
+
+From the \href{\arch/lean/lean-toolchain}{pinned Lean~4.35.0 project}
+run the following command.
+\begin{center}\small\texttt{lake build SolvedProblems.SharpRadialProfiles}\end{center}
+This builds the section and density proofs together.
+
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. The
+\href{https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{earlier edition} credits Wentao Li and
+GPT-6.2 Astra (OpenAI). OpenAI Codex developed the additional
+arguments, extended the Lean verification and revised the manuscript.
+
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{yu} S. Yu. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Volume, entropy, and concentration in convex geometry and high-dimensional probability}. Ph.D. dissertation, University of Delaware (2026), Section 5.3.3, pp.~80--81.
