@@ -9,16 +9,16 @@ These are the five highest-scoring manuscripts in the catalogue. Each paper give
 | Paper | Original question | What the result establishes |
 | :--- | :--- | :--- |
 | [Compact magnitude limits (PDF)](../results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf) | [Kališnik and Lešnik, 2025](https://arxiv.org/abs/2506.21128v2), after Corollary 3.11 | Any prescribed finite limit greater than one occurs on one compact tractable L¹ space with a single accumulation point. Each fixed nonempty finite sample has limit one. [Lean statement](../lean/Statements/DecemberRelease.lean#L29) |
-| [Halfspace depth and finite moments (PDF)](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf) | [Nagy, 2019](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf), finite-expectation part of Problem 1 | For every prescribed finite order, a continuum of distinct smooth positive planar laws share all depths and all moments through that order. The family can depend on the order. [Lean statement](../lean/Statements/DecemberRelease.lean#L52) |
-| [Perpendicular rectangles and magnitude (PDF)](../results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf) | [Madiman, May 2015, recorded by Aishwarya in 2021](https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487), pp. 12 and 102 | Two rectangles reverse the proposed inequality. In the Euclidean example the rational bounds differ by **6619/958100000**. The proof also gives a reversal for each real exponent strictly above one and at most two. [Lean statement](../lean/Statements/DecemberRelease.lean#L90) |
-| [Radial mixtures under contractions (PDF)](../results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) | [Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera, 2022](https://arxiv.org/abs/2210.12842), Question 1 | Every planar contraction increases majorization for radial decreasing noise. In higher dimensions the result requires a contracting motion in two extra dimensions. The entropy and information inequalities are written corollaries. [Lean statement](../lean/Statements/DecemberRelease.lean#L102) |
-| [Sharp radius for noncentral sections (PDF)](../results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf) | [Yu, 2026](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf), §5.3.3, pp. 80–81 | Every even isotropic log-concave density has a specified lower bound on the closed ball of radius √3, using its upper semicontinuous representative. This gives section bounds in every codimension. The cube shows the radius is optimal. [Lean statement](../lean/Statements/DecemberRelease.lean#L67) |
+| [Halfspace depth and finite moments (PDF)](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/finite-moment-tukey-nonuniqueness.pdf) | [Nagy, 2019](https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf), finite-expectation part of Problem 1 | In each dimension at least two, a Hilbert cube of smooth positive laws shares every depth and all moments through any one prescribed finite order. One chosen halfspace probability varies. [Lean statement](../lean/Statements/DecemberRelease.lean#L52) |
+| [Perpendicular rectangles and magnitude (PDF)](../results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf) | [Madiman, May 2015, recorded by Aishwarya in 2021](https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487), pp. 12 and 102 | Two rectangles reverse the proposed inequality. In the Euclidean example the rational bounds differ by **6619/958100000**. A strict reversal also holds for every pair of independent unit directions in a strictly convex normed plane. [Lean statement](../lean/Statements/DecemberRelease.lean#L90) |
+| [Radial mixtures under contractions (PDF)](../results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) | [Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera, 2022](https://arxiv.org/abs/2210.12842), Question 1 | Every planar contraction increases majorization for radial decreasing noise. In higher dimensions the result requires a contracting motion in two extra dimensions. Lean also checks the conditional-density formulation of Sibson information, finite capacity and the entropy comparisons. [Lean statement](../lean/Statements/DecemberRelease.lean#L102) |
+| [Sharp radius for noncentral sections (PDF)](../results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf) | [Yu, 2026](https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf), §5.3.3, pp. 80–81 | Every even isotropic log-concave density has a specified lower bound on the closed ball of radius √3, using its upper semicontinuous representative. The sharp density and section ratios are attained throughout the interval. The cube shows the radius is optimal. [Lean statement](../lean/Statements/DecemberRelease.lean#L67) |
 
 ## December 29 revisions
 
-OpenAI Codex developed the additional written arguments and revised these manuscripts for Wentao Li. The revised editions preserve drafting credits in the provenance statements. The [earlier bylines and manuscripts](https://github.com/VictorLiwentao/math/tree/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results) remain available. The table below distinguishes the statements in the Lean projects from further arguments in the revised papers. The [earlier versions](https://github.com/VictorLiwentao/math/tree/075ca8a0feea50698313596ca29d3b3053bc1b0a/results) remain available.
+OpenAI Codex developed the additional written arguments and revised these manuscripts for Wentao Li. The revised editions preserve drafting credits in the provenance statements. The [earlier bylines and manuscripts](https://github.com/VictorLiwentao/math/tree/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results) remain available. The last column links to small reproducible calculations. The general arguments are in the papers and Lean sources.
 
-| Paper | Checked in Lean | Additional written results | Finite checks |
+| Paper | Checked in Lean | Other arguments in the paper | Finite checks |
 | :--- | :--- | :--- | :--- |
 | [Magnitude limits](../results/metric-geometry/compact-tractable-one-point-gap/) | Theorems A and B, including [the bounds in interval L¹ and the quadratic error](../lean/SolvedProblems/CompactDyadicMagnitude.lean#L50) | The alternate marker construction in Sections 2–4 | [Four Gram tests](../results/metric-geometry/compact-tractable-one-point-gap/verify.py) |
 | [Halfspace depth](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/) | Theorems A and B, [all dimensions and every prescribed halfspace](../lean/SolvedProblems/FiniteMomentTheoremB.lean#L58) | Direct higher-dimensional Fourier construction | [Simplex bounds](../results/mathematical-statistics/finite-moment-tukey-nonuniqueness/check_geometry.py) |
@@ -28,7 +28,26 @@ OpenAI Codex developed the additional written arguments and revised these manusc
 
 The December 29 check rebuilt these five PDFs from the published sources with pdfLaTeX, compared their bytes, ran the companion checks, and replayed all 24 original solution declarations on Lean 4.35.0. The axiom reports contained only `propext`, `Classical.choice` and `Quot.sound`. The external kernel reports below apply to the earlier release.
 
-## What the kernels checked
+### Replaying the extended proofs
+
+The [December 29 audit](../lean/verification/December29.lean) prints the main types and checks the axiom dependencies of 40 declarations. The eight imported modules were rebuilt under the pinned Lean 4.35.0 toolchain and replayed using Lean's `leanchecker`. The reported dependencies were confined to `propext`, `Classical.choice` and `Quot.sound`.
+
+From [`lean/`](../lean/), run
+
+```sh
+lake exe cache get
+modules=$(awk '/^import / {print $2}' verification/December29.lean)
+lake build $modules
+lake env lean verification/December29.lean
+for module in $modules
+do
+  lake env leanchecker "$module" || exit 1
+done
+```
+
+Each PDF links to the source revision of its proof. The separate [interlaced mixing](https://github.com/VictorLiwentao/interlaced-mixing/blob/b907a444a4661f1ee00d88b9e63a5b29342c79e0/LEAN.md) and [coarse embedding](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/38f1003549b3883831eeba0a592b0e44eda61ae4/LEAN.md) papers have their own pinned projects and audit files.
+
+## Earlier comparator checks
 
 GitHub Actions runs the PDF builds and the proof checks on a fresh runner when a release source, proof, or toolchain changes. The first run is public. [Workflow](../.github/workflows/research-release.yml) · [Run for this edition](https://github.com/VictorLiwentao/math/actions/runs/47230379572)
 
