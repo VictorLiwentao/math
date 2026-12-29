@@ -9,7 +9,7 @@
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Every small-scale magnitude limit occurs on a compact L1 space},
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Every small-scale magnitude limit occurs on a compact L1 space},
  pdfsubject={Metric geometry},pdfkeywords={Magnitude, one-point property, compact metric spaces, signed measures, positive definite kernels}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
@@ -47,14 +47,15 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\D}{\mathcal D}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/662008f466d397e7a57d041e4c8a304d0961a107}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/CompactTractableMagnitudeGap.lean\#L#1}{\texttt{#2}}}
+\newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries Every small-scale magnitude limit\\[3pt]occurs on a compact $L_1$ space\par}
 \vspace{10pt}
-{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+{\large Wentao Li\par}
 \vspace{5pt}
 {\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/91a2d138de3190d30359ddf5a63f543013925ad0/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{December 1, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
 \end{center}
@@ -134,6 +135,14 @@ intervals on each level. Instead a \emph{single} product of the two
 marker lengths reproduces their leading contribution on every level.
 We pay separately only for the residual. Keeping dyadic levels makes
 the squared cost of these residuals summable.
+
+The choice of $n$ copies is dictated by two opposite estimates.
+With $m$ copies per pair, the extra squared norm in the lower test
+is of order $1/m$ at fixed $t$, while the interpolation error costs
+$O_{t,c}(m/n^2)$ at level $n$. We need $m$ to grow and the latter
+costs to be summable. Taking $m=n$ along dyadic levels satisfies both
+conditions. Section~5 gives a different proof using two successive
+levels in place of the two marker families.
 
 \paragraph{Related results.}
 Roff and Yoshinaga obtain prescribed small-scale limits already for
@@ -344,21 +353,75 @@ using $\sum_{n\in\D}1/n=2$. Lemma~\ref{cost} proves \eqref{bounds}.
 The two bounds agree through the linear term at zero. Taking
 $c=2\sqrt{L-1}$ and using Lemma~\ref{sample} proves Theorem~\ref{exist}.
 \end{proof}
-\section{Formalization and reproducibility}
-The Lean 4 theorem \decl{770}{small\_scale\_gap} proves
-Theorem~\ref{exist}. Its sites are Bernoulli events with private atoms.
-For that construction the parameter $c$ gives limit $1+c^2/2$.
-The proof computes the distances in \decl{298}{site\_dist}, establishes
-bounds in \decl{646}{full\_upper} and \decl{651}{full\_lower}, and passes
-to the limit in \decl{673}{full\_limit}.
+\section{A second construction and formal verification}
+The two existence theorems admit another proof. We describe it to
+explain why the formal construction has the same constants as the
+marker construction, although the finite distance matrices differ.
 
-Theorem~\ref{quant} is a written result for a different family. The
-factor $1/4$ comes from the two independent marker blocks. The companion
-script \texttt{verify.py} checks all entries of the Gram matrix and the
-four values of $\Lambda$ in Lemma~\ref{orth} directly from intersections
-of indicators, using rational values of $e^{t/n^2}$. Those checks cover
-finite levels. The summability estimate in Section~4 is needed for the
-infinite set.
+Put $q=c/2$. Make two copies of the following family on disjoint
+measure spaces, identifying their zero functions. For each
+$p=2^{-j-1}$, use $p^{-4}$ independent Bernoulli events of probability
+$p$, independent also across levels. Enlarge each event by its own
+atom of mass $qp^2$. A site now has mass $p+qp^2$ and two distinct
+sites in one copy have intersection of mass $pp'$. Discard finitely
+many initial levels so that $q\sum_i p_i^5\le1$, possible since
+each level contributes just $p$. The countable membership coordinates
+encode the family on a standard Borel space. Replacing its $\sigma$-finite
+measure by an equivalent probability, with a compensating density in
+the functions, gives an isometric realization on $[0,1]$.
+
+\paragraph{Why two copies?}
+In the rescaled Gram matrix the off-diagonal block consists entirely
+of ones. Thus the constant coordinate is shared, and a one-copy upper
+bound $U$ gives $2U-1$ after gluing. In one copy the common kernel is
+$e^{2tpp'}$ plus a diagonal correction. Replacing the quadratic
+coefficient of $e^{tp}$ by $t^2/2+tq$ costs $qt/2+q^2/2$.
+The remaining error is bounded by $q(1+q)e^{t(1+q)}t^2p^3$,
+and the diagonal correction is at least $tp$ since $p\le1/2$.
+Consequently we may take
+\[
+ U=e^{t/2}+qt/2+q^2/2+q(1+q)^2e^{2t(1+q)}t^3.
+\]
+Now $2e^{t/2}-1\le e^t$, and $2U-1$ gives the required upper bound.
+
+For the reverse estimate use two successive levels $p,p/2$ in each
+copy. Distribute total weights $(\lambda+p/2)/p^2$ and
+$-2\lambda/p^2$ uniformly over those levels in Gram coordinates,
+placing the balance at zero so each copy has mass $1/2$. The linear
+functional and the squared norm in one copy tend respectively to
+\[
+ V=\tfrac12+\tfrac t2+(tq+t^2/2)\lambda/2,\qquad
+ D=\tfrac14+\tfrac t2+t^2\lambda^2/2.
+\]
+Indeed the first two moments tend to $1/2$ and $\lambda/2$, and
+the diagonal error is $O_{t,q,\lambda}(p)$ after averaging.
+The cross term in the squared norm is $1/2$. The lower bound
+$4V-(2D+1/2)$ at $\lambda=(c+t)/(2t)$ is precisely the left
+side of \eqref{bounds}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{exist}, one copy & \decl{770}{small\_scale\_gap}\\
+Realization in $L_1[0,1]$ & \formalref{CompactDyadicInterval}{115}{placement}\\
+Gluing at the common zero & \formalref{CompactDyadicWedge}{123}{double\_upper}\\
+Two-level tests & \formalref{CompactDyadicBounds}{43}{lower\_ratios}\\
+Theorem~\ref{quant}, including the remainder & \formalref{CompactDyadicMagnitude}{50}{quantitative\_gap}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{lake build SolvedProblems.CompactDyadicMagnitude}
+in the \href{\arch/lean/lean-toolchain}{Lean project}. The independent
+script \texttt{verify.py} checks the finite identities of
+Lemma~\ref{orth} for the marker construction of Sections~2--4.
+
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. The
+\href{https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/metric-geometry/compact-tractable-one-point-gap/compact-tractable-one-point-gap.pdf}{earlier edition} credits Wentao Li and
+GPT-6.2 Astra (OpenAI). OpenAI Codex developed the additional
+arguments, extended the Lean verification and revised the manuscript.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{4pt}
