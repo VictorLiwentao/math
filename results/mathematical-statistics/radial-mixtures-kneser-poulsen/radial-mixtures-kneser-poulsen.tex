@@ -9,7 +9,7 @@
 \usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
 \usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Radial mixtures under contractions of their centers},
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Radial mixtures under contractions of their centers},
  pdfsubject={Geometric probability},pdfkeywords={Majorization, entropy, radial noise, contractions, convexity}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
@@ -48,14 +48,15 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/87dee72ec8224aab6c1cc1401d62945eb2739641}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/RadialMixtureMajorization.lean\#L#1}{\texttt{#2}}}
+\newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries Radial mixtures under contractions\\[3pt]of their centers\par}
 \vspace{10pt}
-{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+{\large Wentao Li\par}
 \vspace{5pt}
 {\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
 \end{center}
@@ -129,6 +130,17 @@ $H(S)=(\sum_{i\in S}a_i-b)_+$ with $a_i\ge0$. Even for this simple
 choice some coefficients of intersections of three balls can be negative.
 The key to the proof is to group intersections that move across the
 same wall. Their combined coefficient is a mixed difference of $H$.
+
+\paragraph{The sign of a wall.}
+For three unit weights and threshold one, the hinge equals zero on
+singletons, one on pairs and two on the triple. Its intersection
+expansion therefore assigns $+1$ to every pair and $-1$ to the
+triple. On a wall of the first two balls the negative term contributes
+only where the third ball is present. The net coefficient there is
+zero, and on the rest of the wall it is one. Section~2 carries out
+this cancellation for an arbitrary set function. Section~3 explains
+why comparison in two extra dimensions survives differentiation in
+the squared radii.
 
 \begin{main}\label{info}
 Under the planar noise assumptions of Theorem~\ref{profiles}, for every
@@ -331,8 +343,13 @@ For $0<\alpha<\infty$, $\alpha\ne1$, the Sibson information
  \frac{\alpha}{\alpha-1}\log\int
        \left(\int w_U(x,z)^\alpha\dd\mu(x)\right)^{1/\alpha}\dd z .
 \end{equation}
-The input can equivalently be indexed by its original location, since
-the conditional density depends only on $U(x)$.
+For a fixed $z$ the inner integral is unchanged if we replace $\mu$
+by $U_\#\mu$ and use the identity map on locations. This change of
+variables also preserves the essential supremum, since the inverse
+image of each strict superlevel set has the same probability. At
+order one the same observation applies to the nonnegative integrand
+below. Thus two labels that merge under $T$ introduce no extra
+information.
 
 \paragraph{Power orders.}
 The density $g$ need not have an integrable $\alpha$th power. For
@@ -351,6 +368,9 @@ $L^\alpha(\mu)$ norms increase to this essential supremum pointwise
 in $z$, so monotone convergence gives the comparison as well.
 
 \paragraph{Order one.}
+At this order the formula \eqref{sib} becomes singular. We compare
+a nonnegative quantity separately at each threshold before integrating
+over thresholds.
 For fixed $z$ write $w=w_U(\cdot,z)$ and $m=\E_\mu w=f_U(z)$.
 For almost every $z$, $m<\infty$. If $m=0$ set the next expression to
 zero. Otherwise
@@ -390,22 +410,50 @@ locations, and take the supremum. For the last assertion take right
 limits before optimizing.
 \end{proof}
 
-\section{Formalization and checks}
-The Lean 4 declarations \decl{1289}{profile\_contraction},
-\decl{1294}{planar\_profiles} and \decl{1300}{planar\_independent}
-prove Theorem~\ref{profiles}. The last identifies both output laws
-with their densities. The formal definition of radial profiles requires
-monotonicity at strictly positive radii and permits integrable
-singularities near zero. Theorem~\ref{geom} is
-\decl{1444}{analytic\_supermodular\_iff}. Its formal proof differentiates
-smooth approximations to intersection indicators and passes to the
-limit. Section~2 uses the classical wall formula.
+\section{Formal verification}
+The formal argument uses the complex plane for $\R^2$ and Euclidean
+inner product spaces of positive dimension for the lifted comparison.
+The ball theorem is proved by smoothing the intersection indicators,
+differentiating and passing to the limit. The wall formula in
+Section~2 gives a geometric proof of the same sign.
 
-Theorem~\ref{info} and the entropy and capacity deductions are written
-results. The script \texttt{verify.py} checks mixed differences under
-M\"obius inversion and the piecewise linear hinge calculation on finite
-examples. These checks are independent of the proof for general input
-laws.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Finite profiles in Theorem~\ref{profiles} & \decl{1289}{profile\_contraction}\\
+Planar mixtures and independent noise & \decl{1294}{planar\_profiles}, \decl{1300}{planar\_independent}\\
+Both directions of Theorem~\ref{geom} & \decl{1444}{analytic\_supermodular\_iff}\\
+Scalar divergence in \eqref{gap} & \formalref{SibsonGap}{72}{scalar\_gap}\\
+Order one as relative entropy & \formalref{SibsonKL}{81}{mutual\_kl}\\
+Theorem~\ref{info}, plane and finite signals & \formalref{Sibson}{44}{planar\_sibson}, \formalref{Sibson}{50}{finite\_sibson}\\
+Capacity and fixed-prior limit & \formalref{Sibson}{60}{finite\_capacity}, \formalref{Sibson}{70}{order\_zero}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is encoded.}
+For Theorem~\ref{info} the input label has law $\mu$, and the channel is
+specified by $w_U(x,z)$ relative to Lebesgue measure. At order one
+the formal proof identifies the integral of the scalar divergence
+with Mathlib's relative entropy of the joint law with respect to the
+product of the output law and $\mu$. The remaining positive orders
+use \eqref{sib} and the essential supremum directly. Information may be
+infinite. The zero-order assertion assumes the two right limits exist.
+The interpretation via a change of input labels and the differential
+entropy consequences are explained in Sections~4--5.
+
+Run \texttt{lake build SolvedProblems.SibsonKL} in the
+\href{\arch/lean/lean-toolchain}{Lean project} to build all three
+theorems. The separate script \texttt{verify.py} checks finite
+M\"obius and hinge identities.
+
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. The
+\href{https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{earlier edition} credits Wentao Li and
+GPT-6.2 Astra (OpenAI). OpenAI Codex developed the additional
+arguments, extended the Lean verification and revised the manuscript.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}

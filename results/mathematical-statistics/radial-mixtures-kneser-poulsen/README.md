@@ -1,6 +1,6 @@
 # Radial mixtures under contractions of their centers
 
-Wentao Li and GPT-6.2 Astra (OpenAI) · November 2026
+Wentao Li · November 2026
 
 Every planar contraction makes a mixture of decreasing radial profiles more concentrated in the majorization order. In any dimension the same holds for configurations joined by a contraction in two extra dimensions. The proof characterizes the set functions for which weighted ball coverage increases.
 
@@ -14,10 +14,14 @@ Original question, Gautam Aishwarya, Irfan Alam, Dongbin Li, Sergii Myroshnychen
 
 ## Formal statement and verification
 
-Four Lean targets cover Theorems A and B on majorization and supermodular coverage. Theorem C is a written extension to arbitrary planar input laws and every positive order of Sibson information, including ordinary mutual information even when differential entropies are infinite. Higher-dimensional finite configurations require the stated lifted motion.
+**Theorems A–C** cover majorization, supermodular ball coverage and the [Sibson comparison](../../../lean/SolvedProblems/Sibson.lean#L44) for every positive order. The proof uses conditional densities indexed by the original input law. At order one [the proof identifies the integral with Mathlib’s KL divergence](../../../lean/SolvedProblems/SibsonKL.lean#L81). The finite-alphabet capacity inequality allows zero prior weights. The zero-order claim assumes both right limits exist. The higher-dimensional finite comparison requires a lifted motion.
+
+From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.SibsonKL`. [Lean source](../../../lean/SolvedProblems/SibsonKL.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L102) · [Reference theorem](../../../lean/Statements/RadialMixtureMajorization.lean#L1289) · [Lean proof](../../../lean/SolvedProblems/RadialMixtureMajorization.lean) · [Comparator targets](../../../lean/submissions/radial-mixtures-kneser-poulsen/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
 
-## Versions
+## Versions and credits
 
-[Previous manuscript](https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) · [December 29, 2026 revision](radial-mixtures-kneser-poulsen.pdf)
+[Previous manuscript](https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) · [Earlier December 29 edition](https://github.com/VictorLiwentao/math/blob/4e6608cbd4f0a90cd57a7095874674aeab5c6bf9/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) · [Revised paper with proof map](radial-mixtures-kneser-poulsen.pdf)
+
+The earlier edition credits Wentao Li and GPT-6.2 Astra (OpenAI). OpenAI Codex developed the extra arguments, extended the Lean proof and edited this version.
