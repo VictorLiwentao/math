@@ -46,7 +46,7 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/31e88c1124296a946713ad218bba4bb728a32908}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/f9f7537eb2598797d102b3f4c58186d1ddca4d6c}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/SharpRadiusSections.lean\#L#1}{\texttt{#2}}}
 \newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
@@ -382,24 +382,35 @@ Exponential profile in \eqref{log} & \formalref{SharpRadialProfiles}{14}{radial\
 Density of the projection & \decl{40}{section\_density}\\
 Absolute section bound in \eqref{sec} & \decl{89}{section\_lower}\\
 Exponential bound for sections & \formalref{SharpRadialProfiles}{47}{relative\_section}\\
+Beta moment and supporting line & \formalref{SharpBeta}{93}{moment\_sq}, \formalref{SharpBeta}{143}{affine}\\
+Power bound in \eqref{sec} & \formalref{SharpPower}{230}{power\_section}\\
+Attainment of \eqref{log} & \formalref{SharpExpEquality}{68}{exponential\_equality}\\
+Attainment of \eqref{sec} & \formalref{SharpJoinEquality}{44}{section\_equality}\\
 Failure outside the ball & \formalref{SharpIsotropicCube}{130}{sharpness}, \formalref{SharpIsotropicCube}{154}{section\_sharpness}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\Needspace{14\baselineskip}
 In the product coordinates of the formal proof, a section is
 the actual fiber $\{z:(y,z)\in K\}$. Applying the density profile
 to $x=y/L_K$ cancels $L_K^d$ between the two marginal densities.
-This gives the exponential comparison from Section~1. The stronger
-finite-dimensional power comparison in \eqref{sec} and attainment
-of the two ratios are proved here on paper.
+For the sharper bound the proof keeps the logarithmic parameter
+$s$ in the integration and changes the width variable to
+$u=1-e^{-s/m}$. Then $e^{-s}=(1-u)^m$, and integration against
+$e^{-s}\dd s$ becomes integration against $m(1-u)^{m-1}\dd u$.
+This accounts for the beta moment in Section~3. The two equality
+theorems each fix the example and its direction before quantifying
+over the radius. They therefore prove simultaneous attainment.
 The script \texttt{check\_profiles.py} checks the covariance integrals
 of \eqref{join} in selected dimensions.
 
-From the \href{\arch/lean/lean-toolchain}{pinned Lean~4.35.0 project}
-run the following command.
-\begin{center}\small\texttt{lake build SolvedProblems.SharpRadialProfiles}\end{center}
-This builds the section and density proofs together.
+The proof modules in the \href{\arch/lean/lean-toolchain}{pinned Lean project}
+can be checked together.
+\begin{verbatim}
+lake build SolvedProblems.SharpPower SolvedProblems.SharpExpEquality \
+  SolvedProblems.SharpJoinEquality
+\end{verbatim}
 
 \medskip\noindent\textbf{Contributions and provenance.}
 Wentao Li initiated the investigation. The

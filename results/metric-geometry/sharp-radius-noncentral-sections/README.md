@@ -12,9 +12,9 @@ Original question, Shuya Yu (2026), Section 5.3.3, level-set inclusion (5.3.3). 
 
 ## Formal statement and verification
 
-[The density profile](../../../lean/SolvedProblems/SharpRadialProfiles.lean#L14) holds at every distance up to and including √3. Applying it to the normalized marginal gives the [exponential section estimate](../../../lean/SolvedProblems/SharpRadialProfiles.lean#L47). The formal proof also gives the [absolute section bound](../../../lean/SolvedProblems/SharpRadiusSections.lean#L89) and sharpness of the radius. The stronger power profile at fixed dimensions and attainment of both ratios are written results. [Exact covariance checks](check_profiles.py)
+The formal proof covers **both main theorems** in product coordinates. It verifies the [exponential density bound](../../../lean/SolvedProblems/SharpRadialProfiles.lean#L14), the [power bound on section ratios](../../../lean/SolvedProblems/SharpPower.lean#L230), the absolute estimates and failure outside the radius. The [density](../../../lean/SolvedProblems/SharpExpEquality.lean#L68) and [body](../../../lean/SolvedProblems/SharpJoinEquality.lean#L44) each attain the relevant ratio along one fixed direction for the entire interval. To include those examples run `lake build SolvedProblems.SharpExpEquality SolvedProblems.SharpJoinEquality`. [Exact covariance checks](check_profiles.py)
 
-From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.SharpRadialProfiles`. [Lean source](../../../lean/SolvedProblems/SharpRadialProfiles.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
+From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.SharpPower`. [Lean source](../../../lean/SolvedProblems/SharpPower.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L67) · [Reference theorem](../../../lean/Statements/SharpRadiusSections.lean#L1040) · [Lean proof](../../../lean/SolvedProblems/SharpRadiusSections.lean) · [Comparator targets](../../../lean/submissions/sharp-radius-all-sections/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
 
