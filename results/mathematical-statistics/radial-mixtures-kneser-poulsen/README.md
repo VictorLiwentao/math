@@ -14,6 +14,10 @@ Original question, Gautam Aishwarya, Irfan Alam, Dongbin Li, Sergii Myroshnychen
 
 ## Formal statement and verification
 
-Four Lean targets cover majorization and the supermodular characterization. The entropy, Sibson information, and capacity deductions are written corollaries. Higher-dimensional majorization requires the stated lifted motion.
+Four Lean targets cover Theorems A and B on majorization and supermodular coverage. Theorem C is a written extension to arbitrary planar input laws and every positive order of Sibson information, including ordinary mutual information even when differential entropies are infinite. Higher-dimensional finite configurations require the stated lifted motion.
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L102) · [Reference theorem](../../../lean/Statements/RadialMixtureMajorization.lean#L1289) · [Lean proof](../../../lean/SolvedProblems/RadialMixtureMajorization.lean) · [Comparator targets](../../../lean/submissions/radial-mixtures-kneser-poulsen/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
+
+## Versions
+
+[Previous manuscript](https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf) · [December 29, 2026 revision](radial-mixtures-kneser-poulsen.pdf)

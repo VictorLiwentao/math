@@ -1,123 +1,419 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=28mm,top=26mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,xcolor,fancyhdr}
-\definecolor{inklink}{HTML}{154972}
-\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Radial mixtures under contractions of their centers},pdfdisplaydoctitle=true}
+\pdfinfoomitdate=1
 \pdftrailerid{}
-\pagestyle{fancy}
-\fancyhf{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Radial mixtures under contractions of their centers},
+ pdfsubject={Geometric probability},pdfkeywords={Majorization, entropy, radial noise, contractions, convexity}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\usepackage{booktabs}
+\usepackage{bookmark}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Radial mixtures under contractions}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{15pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{secnumdepth}{1}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\EE}{\mathbb E}
-\DeclareMathOperator{\conv}{conv}
-\DeclareMathOperator{\relint}{relint}
-\title{Radial mixtures under contractions of their centers}
-\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
-\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\Mag}{\operatorname{Mag}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/RadialMixtureMajorization.lean\#L#1}{\texttt{#2}}}
 \begin{document}
-\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
-\begin{abstract}Contracting the centers of a planar mixture of integrable decreasing radial profiles increases every excess-mass integral and preserves total mass. For common independent noise this holds for arbitrary planar signal laws under a $1$-Lipschitz map. In higher dimensions we require a contracting motion in two extra dimensions. The geometric step characterizes the set functions whose integrals over ball coverage increase along every such motion. Entropy inequalities follow by testing the resulting majorization order.\end{abstract}
-\section{Question and main result} Can moving possible signals closer increase the entropy observed after adding radial noise? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera asked which hypotheses on the noise, such as radial symmetry or unconditionality, give an entropy comparison~\cite{problem}. We address the radial setting. The Gaussian comparison for arbitrary contractions in every dimension is due to Aishwarya and Li. We give a geometric criterion valid for arbitrary radial nonincreasing noise, even for different noise profiles at different signals.
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Radial mixtures under contractions\\[3pt]of their centers\par}
+\vspace{10pt}
+{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+\vspace{5pt}
+{\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/mathematical-statistics/radial-mixtures-kneser-poulsen/radial-mixtures-kneser-poulsen.pdf}{November 30, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
+\end{center}
+\vspace{3pt}
 
-\begin{theorem}
-Suppose two finite configurations $(x_i),(y_i)$ in $\RR^d$ are joined, after the standard embedding into $\RR^{d+2}$, by a piecewise analytic motion with all pairwise distances nonincreasing. For integrable nonnegative radial nonincreasing profiles $g_i$, define
+\begin{abstract}
+Moving the centers of a planar mixture closer together makes the
+mixture more concentrated in the majorization order. The components
+may have different integrable radial nonincreasing profiles. We
+characterize the functions of ball coverage that increase under
+contraction by a supermodularity condition. The proof groups
+intersection-volume derivatives on each moving wall before recovering
+the original dimension by slicing. For an arbitrary planar input law
+and independent radial nonincreasing noise, the comparison implies
+monotonicity of Sibson information at every positive order. At order
+one we use nonnegative hinge differences, avoiding subtraction of
+possibly infinite differential entropies.
+\end{abstract}
+
+\section{Introduction}
+Suppose a transmitter maps possible signal locations closer together,
+leaving the noise law fixed. How does the distribution of the received
+signal change? Aishwarya, Alam, Li, Myroshnychenko and Zatarain-Vera
+\cite[Question~1]{problem} ask for conditions under which contraction
+decreases R\'enyi entropy after adding independent noise.
+In the plane we obtain a comparison of the entire distributions for
+radial nonincreasing noise. It allows unbounded densities and arbitrary
+input laws. We also give an exact geometric criterion for the underlying
+ball inequalities.
+
+For nonnegative integrable functions of the same mass, write
+$F\preceq G$ if
 \[
- F_x(z)=\sum_i g_i(|z-x_i|),\qquad F_y(z)=\sum_i g_i(|z-y_i|).
+ \int(F-b)_+\le\int(G-b)_+\qquad\text{for every } b\ge0 .
 \]
-Then $F_y$ majorizes $F_x$: their masses agree and $\int(F_y-b)_+\ge\int(F_x-b)_+$ for every $b\ge0$. In the plane \emph{every} pairwise contraction satisfies the motion hypothesis. For common independent noise, the planar assertion holds for arbitrary signal laws and every 1-Lipschitz map.
-\end{theorem}
+Thus $G$ majorizes $F$. A finite configuration $y$ is a contraction of
+$x$ if $|y_i-y_j|\le|x_i-x_j|$ for every pair. A \emph{lifted motion}
+joins $(x_i,0,0)$ to $(y_i,0,0)$ in $\R^{d+2}$ by continuous piecewise
+analytic paths with all pair distances nonincreasing.
 
-\noindent\textit{Proof idea.} At each point record the labels of the balls that cover it. When two centers move, the change in the integral across their common wall is weighted by the gain from having both labels rather than either one separately. Supermodularity fixes the sign of this gain. The passage back to the stated dimension matters: the motion may exist only after lifting the centers, so one needs to recover the original endpoint integrals before applying the comparison to radial densities.
-
-We prove the more general characterization below. A set function $H$ on subsets of $[N]$ with $H(\varnothing)=0$ is supermodular if
+\begin{main}\label{profiles}
+Let $g_i(|\cdot|)$ be nonnegative integrable functions on $\R^d$,
+nonincreasing in positive radius. If $x,y$ admit a lifted motion, then
 \[
- \Delta_i\Delta_j H(A)=H(A\cup\{i,j\})-H(A\cup\{i\})-H(A\cup\{j\})+H(A)\ge0
+ F_x(z)=\sum_i g_i(|z-x_i|),\qquad
+ F_y(z)=\sum_i g_i(|z-y_i|)\qquad\text{satisfy }F_x\preceq F_y .
 \]
-for $i\ne j$ outside $A$. Write $J(p)=\int H(\{i:z\in B(p_i,r_i)\})\,dz$. For fixed dimension $d\ge1$, exactly the supermodular functions have $J(y)\ge J(x)$ for every choice of radii and every such contraction. Here $J$ uses $d$-dimensional volume at the endpoints.
+In the plane every contraction qualifies. Moreover, for any planar
+random vector $X$, independent noise $W$ of radial nonincreasing
+density and $1$-Lipschitz map $T$, the density of $T(X)+W$ majorizes
+that of $X+W$.
+\end{main}
 
-\section{Supermodularity and the moving walls}
-Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion. Thus $J$ is the linear combination, with coefficients $c_T$, of the volumes of the intersections indexed by nonempty $T$. Work first in dimension $D=d+2$ and add a common offset $s\ge0$ to all squared radii. Denote the resulting functional at motion time $t$ by $J_D(t,s)$. Put $\pi_i(z)=|z-p_i(t)|^2-r_i^2$. On the hyperplane $L_{ij}=\{\pi_i=\pi_j\}$ put $A(z)=\{k\notin\{i,j\}:\pi_k(z)\le\pi_i(z)\}$. Write \(d_{ij}=|p_i-p_j|\). We first record the wall calculation at a time with distinct centers and no three collinear. On \(L_{ij}\) a third power then equals \(\pi_i\) only on a set of \((D-1)\)-dimensional measure zero. For the intersection indexed by \(T\supseteq\{i,j\}\), the common farthest-point wall consists of the points where \(\pi_i\le s\) and \(T\setminus\{i,j\}\subseteq A(z)\). Thus its coefficient after summation over \(T\) is \(\sum_{U\subseteq A(z)} c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z))\). The intersection form of Csikós's volume formula, as given by Bezdek and Connelly~\cite[Theorem~2]{walls} gives
+\begin{main}\label{geom}
+Fix $d\ge1$ and $H:2^{[N]}\to\R$ with $H(\varnothing)=0$. Define
+\[
+ J(p)=\int_{\R^d} H\big(\{i:z\in B(p_i,r_i)\}\big)\dd z
+\]
+using closed balls. Then $J(y)\ge J(x)$ for all nonnegative radii
+and all lifted motions if and only if $H$ is supermodular, that is,
+\[
+ \Delta_i\Delta_j H(A)=H(A\cup\{i,j\})-H(A\cup\{i\})
+                     -H(A\cup\{j\})+H(A)\ge0
+\]
+for every $A$ and distinct $i,j$ outside $A$.
+\end{main}
+
+The choice $H(S)=-\mathbf 1_{\{S\ne\varnothing\}}$ gives the
+Kneser--Poulsen volume comparison for unions. For majorization use
+$H(S)=(\sum_{i\in S}a_i-b)_+$ with $a_i\ge0$. Even for this simple
+choice some coefficients of intersections of three balls can be negative.
+The key to the proof is to group intersections that move across the
+same wall. Their combined coefficient is a mixed difference of $H$.
+
+\begin{main}\label{info}
+Under the planar noise assumptions of Theorem~\ref{profiles}, for every
+$0<\alpha\le\infty$ the Sibson mutual information satisfies
+\[
+ I_\alpha(T(X);T(X)+W)\le I_\alpha(X;X+W).
+\]
+This includes ordinary mutual information at $\alpha=1$, with extended
+values allowed. The same conclusion holds for finite signals in any
+dimension when the locations admit a lifted motion.
+\end{main}
+
+\paragraph{Scope and prior work.}
+Bezdek and Connelly \cite{walls,weights} use power cells and a lift
+by two dimensions to compare ball volumes. We retain the label set on
+each wall. This yields the necessity as well as the sufficiency in
+Theorem~\ref{geom}. For Gaussian noise, Aishwarya and Li \cite{gauss}
+obtain comparisons in every dimension without requiring a lifted motion.
+Our higher-dimensional conclusion for general profiles retains that
+hypothesis. For the connection to channel information see also
+Li \cite[Conjecture~10]{dong}.
+
+\section{The coefficient on a moving wall}
+Take a motion $p(t)$ in dimension $D=d+2$, parametrized by $0\le t\le1$.
+For $s\ge0$ add $s$ to all squared radii. Denote the resulting functional
+in that dimension by $J_D(t,s)$. Write
+\[
+ \pi_i(z)=|z-p_i(t)|^2-r_i^2,\qquad d_{ij}(t)=|p_i(t)-p_j(t)|.
+\]
+First work at a smooth time with distinct centers and no three collinear.
+On the plane $L_{ij}=\{z:\pi_i(z)=\pi_j(z)\}$ record the set
+\[
+ A(z)=\{k\notin\{i,j\}:\pi_k(z)\le\pi_i(z)\}.
+\]
+Ties with a third label are null on this plane by noncollinearity.
+
+Write $H(S)=\sum_{T\subseteq S}c_T$ by finite M\"obius inversion.
+Then $J_D$ is a linear combination of intersection volumes indexed by
+nonempty $T$. For $T\supseteq\{i,j\}$ the common wall of the two
+farthest power cells in that intersection consists of those $z\in L_{ij}$
+with $\pi_i(z)\le s$ and $T\setminus\{i,j\}\subseteq A(z)$.
+Indeed the largest power among labels in $T$ must be attained by
+both $i$ and $j$, and all powers must be at most $s$. Summing over
+$T$ at this point gives
+\[
+ \sum_{U\subseteq A(z)} c_{U\cup\{i,j\}}=\Delta_i\Delta_j H(A(z)).
+\]
+The intersection form of Csik\'os's volume formula
+\cite[Theorem~2]{walls} therefore yields
 \begin{equation}\label{eq:motion}
  \frac{\partial J_D}{\partial t}(t,s)
  =-\sum_{i<j} d'_{ij}(t)
- \int_{L_{ij}}\mathbf1_{\{\pi_i\le s\}}\,
-                  \Delta_i\Delta_j H(A(z))\,d\mathcal H^{D-1}(z).
+ \int_{L_{ij}}\mathbf1_{\{\pi_i\le s\}}
+      \Delta_i\Delta_j H(A(z))\dd\mathcal H^{D-1}(z).
 \end{equation}
-Although the domain cut out by \(\pi_i\le s\) grows with \(s\), the plane \(L_{ij}\) and all the mixed differences are independent of \(s\).
+Only the indicator varies with $s$. When $H$ is supermodular, the
+increase of each wall integral with $s$ has a fixed sign. We need this
+stronger observation because recovering the original dimension will
+require a derivative in $s$.
 
 \begin{lemma}[Passing through coincident centers]\label{lem:collision}
-Let \(H\) be supermodular and \(p\) a motion as in the theorem. For \(0<s_1<s_2\), the increment \(J_D(1,s)-J_D(0,s)\) is at least as large at \(s_2\) as at \(s_1\), including when labeled centers travel together or radii coincide.
+Let \(H\) be supermodular and \(p\) a lifted motion. For \(0<s_1<s_2\), the increment \(J_D(1,s)-J_D(0,s)\) is at least as large at \(s_2\) as at \(s_1\), including when labeled centers travel together or radii coincide.
 \end{lemma}
 \begin{proof}
 A constant translation of each individual path makes the wall formula applicable. It may destroy contraction, so we bound the resulting error. Work first on a compact smooth piece of the motion. Choose offsets \(v_i^{(k)}\to0\) and write \(p_i^{(k)}(t)=p_i(t)+v_i^{(k)}\). They can be chosen so the perturbed centers are pairwise distinct throughout the piece and no three are collinear for almost every \(t\). Indeed, for a collision the difference of two offsets must lie on the image of one Lipschitz curve in \(\mathbb R^D\), a Lebesgue null set. At each fixed time collinearity of any given triple is a null condition on the offsets. Fubini and the finiteness of the labels give both assertions in every neighborhood of zero.
 
-Apply~\eqref{eq:motion} to the translated paths and subtract the formula at \(s_1\) from that at \(s_2\). Each resulting wall integral is nonnegative. It is bounded by a constant \(C\) independent of \(k,t\): the integration region lies inside a hyperplane section of a ball of radius at most \(\sqrt{\max_i r_i^2+s_2}\), and the mixed differences take finitely many values. Write \(d_{ij}^{(k)}=|p_i^{(k)}-p_j^{(k)}|\). The derivative of \(J_D^{(k)}(t,s_2)-J_D^{(k)}(t,s_1)\) is therefore bounded below by
+Apply~\eqref{eq:motion} to the translated paths and subtract the formula at \(s_1\) from that at \(s_2\). Each resulting wall integral is nonnegative. It is bounded by a constant \(C\) independent of \(k,t\): the integration region lies inside a hyperplane section of a ball of radius at most \(\sqrt{\max_i r_i^2+s_2}\), and the mixed differences take finitely many values. Write \(d_{ij}^{(k)}=|p_i^{(k)}-p_j^{(k)}|\). The derivative of \(J_D^{(k)}(t,s_2)-J_D^{(k)}(t,s_1)\) is bounded below by
 \[
  -C\sum_{i<j}\big((d_{ij}^{(k)})'(t)\big)_+ .
 \]
 At times when \(p_i\ne p_j\), the distance derivatives tend to \(d'_{ij}\le0\) by differentiating the norm away from zero. Once two centers coincide along the original contraction their distance stays zero. Their velocities thus agree on the interior of that remaining interval and the perturbed distance there is constant. The positive parts tend to zero almost everywhere and are dominated by \(|p_i'|+|p_j'|\).
 
-Each intersection volume is absolutely continuous on a smooth piece: changing the centers alters its indicator only in the union of the symmetric differences of the individual balls, whose volumes are bounded by constants times the center displacements. Thus we may integrate the derivative bound. Dominated convergence makes its integrated error tend to zero; continuity under translation gives the original volumes at both endpoints. Summing over pieces proves the claim. If a parametrization is only smooth on the open pieces, take the two endpoints by continuity after proving the comparison on compact subintervals.
+Each intersection volume is absolutely continuous on a smooth piece. Changing the centers alters its indicator only in the union of the symmetric differences of the individual balls, whose volumes are bounded by constants times the center displacements. Thus we may integrate the derivative bound. Dominated convergence makes its integrated error tend to zero; continuity under translation gives the original volumes at both endpoints. Summing over pieces proves the claim. If a parametrization is only smooth on the open pieces, take the two endpoints by continuity after proving the comparison on compact subintervals.
 \end{proof}
 
-\section{Recovering endpoint volumes}
-To see why the sign of an individual intersection coefficient would give the wrong test, take three balls. On the \(i,j\) wall the coefficient is \(c_{\{i,j\}}\) when the third power is greater, and \(c_{\{i,j\}}+c_{\{1,2,3\}}\) when it is smaller. Supermodularity requires both wall coefficients to be nonnegative; the three-way coefficient may itself be negative. This cancellation explains why the same derivative argument covers hinge functions.
-
-Lemma~\ref{lem:collision} gives monotonicity of the endpoint difference, including at \(s=0\) by continuity. At an endpoint the centers all lie in $\RR^d$. Slice in the two extra coordinates and use polar area $\pi\,du$ at squared radius $u$. If $J_d(q,v)$ uses squared radii $r_i^2+v$ and an empty ball when this is negative, then
+\section{Returning to the original dimension}
+\begin{proof}[Proof of Theorem~\ref{geom}]
+For either endpoint $q=x,y$ let $J_d(q,v)$ use squared radii $r_i^2+v$,
+interpreting a ball as empty if that number is negative. At the endpoint
+in $\R^{d+2}$, a slice through extra coordinates $w\in\R^2$ gives
+exactly the label set in dimension $d$ at $v=s-|w|^2$. Integrating
+in polar coordinates gives
 \[
- J_D(q,s)=\pi\int_{-\infty}^{s} J_d(q,v)\,dv .
+ J_D(q,s)=\pi\int_{-\infty}^s J_d(q,v)\dd v ,
 \]
-The integrand is continuous at $v=0$ by dominated convergence, as boundaries have $d$-volume zero. Differentiating the nondecreasing endpoint difference on the right at zero gives $J_d(y,0)\ge J_d(x,0)$. This is the two-extra-dimension argument of Bezdek and Connelly with the mixed differences retained on each wall.
-For necessity isolate any pair $i,j$ and set $A$. Move two equal small balls from disjoint positions symmetrically toward the origin until they overlap. Fix large balls indexed by $A$ at the origin containing the entire swept small balls. Give the remaining balls radius zero and center zero. This is a continuous contraction even in the original space. Writing \(v\) for their overlap volume, and suppressing all fixed terms, the integral is
+where $J_D(q,s)$ denotes the corresponding endpoint value. The
+integrand vanishes far enough to the left. It is continuous at $v=0$
+by dominated convergence because ball boundaries have zero $d$-volume,
+including at radius zero. Subtract the identity for $x$ from that for
+$y$. By Lemma~\ref{lem:collision} and continuity the difference is
+nondecreasing for $s\ge0$. Its right derivative at zero is
+$\pi(J(y)-J(x))$, proving sufficiency.
+
+For necessity fix $A$ and distinct $i,j$ outside it. Let two unit balls
+start at $\pm 2e_1$ and move linearly to zero. Keep the centers of all
+other balls at zero, giving the labels in $A$ radius four and the rest
+radius zero. All distances are nonincreasing. The moving balls stay
+inside each of the large balls, so their whole swept region has fixed
+background label set $A$ almost everywhere. If the overlap grows from
+zero to $v$, the volumes covered by each of the two labels alone both
+decrease by $v$, and the volume covered by neither increases by $v$.
+The net increase in $J$ is therefore $v\,\Delta_i\Delta_j H(A)$.
+The final overlap has positive volume, so monotonicity forces the
+mixed difference to be nonnegative.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,scale=.89]
+\foreach \x/\r in {0/1.3,6.9/.67}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[ink!55] (-2.73,-1.28) rectangle (2.73,1.28);
+ \fill[ink!12] (-\r,0) circle (1);
+ \fill[ink!12] (\r,0) circle (1);
+ \begin{scope}\clip (-\r,0) circle (1);
+ \fill[ink!52] (\r,0) circle (1);\end{scope}
+ \draw[ink] (-\r,0) circle (1) (\r,0) circle (1);
+ \node at (-.85-.25*\r,0) {\scriptsize $A\cup\{i\}$};
+ \node at (.85+.25*\r,0) {\scriptsize $A\cup\{j\}$};
+ \node at (-2.44,1) {$A$};
+ \end{scope}
+}
+\draw[->,ink,thick] (2.94,0)--(3.97,0);
+\end{tikzpicture}
+\caption{The two-label test. A dark overlap of volume $v$ adds $v$
+to the region carrying both labels and $v$ to the background. Each
+single-label region loses $v$. The boxes show a portion of the fixed
+background.}
+\end{figure}
+
+\section{From balls to radial mixtures}
+\begin{proof}[Proof of Theorem~\ref{profiles}]
+First let each component be a finite sum of nonnegative multiples of
+ball indicators. Give each term its own label, letting repeated centers
+travel together. If the weights are $a_i$, set
+$H(S)=(\sum_{i\in S}a_i-b)_+$. For $b\ge0$ it vanishes at the empty
+set and is supermodular, since $(r+a_i-b)_+-(r-b)_+$ is nondecreasing
+in $r$. Theorem~\ref{geom} gives the desired hinge comparison, and
+translation preserves the total mass.
+
+Truncate each profile in height and round down on successively finer
+dyadic grids. The positive superlevel sets are bounded balls up to
+null sets by integrability and radial monotonicity. Changes at radius
+zero or at sphere boundaries do not affect the integrals. Monotone
+convergence gives the finite mixture comparison.
+
+In the plane use the explicit lift in $\R^2\oplus\R^2$ from
+\cite{walls}. For $0\le\theta\le\pi$ put
 \[
- v\,[H(A\cup\{i,j\})-H(A\cup\{i\})-H(A\cup\{j\})+H(A)].
+ p_i(\theta)=\left(\tfrac{x_i+y_i}{2}
+    +\cos\theta\,\tfrac{x_i-y_i}{2},\
+       \sin\theta\,\tfrac{x_i-y_i}{2}\right).
 \]
-This follows by partitioning the swept region into points covered by neither, one, or both of the two small balls. Their individual volumes stay fixed while \(v\) increases from zero. If the mixed difference were negative, this contraction would strictly decrease the integral. This proves necessity.
-For the planar statement an explicit motion in $\RR^2\oplus\RR^2$ is
+The squared distance between two moving centers is the convex combination
+of their initial and final squared distances with weights
+$(1+\cos\theta)/2$ and $(1-\cos\theta)/2$. It decreases weakly.
+The number of extra coordinates here is two because the original
+configuration is planar.
+
+Finally let $g$ be the density of $W$ and approximate $X$ almost surely
+by finitely valued $X_j$. Independence gives output density
+$\E g(\cdot-X)$. By translation continuity in $L^1$,
 \[
- p_i(\theta)=\left(\tfrac{x_i+y_i}{2}+
-    \cos\theta\,\tfrac{x_i-y_i}{2},\ \sin\theta\,\tfrac{x_i-y_i}{2}\right),
- \quad 0\le\theta\le\pi .
+ \norm{\E g(\cdot-X_j)-\E g(\cdot-X)}_1
+ \le\E\norm{g(\cdot-X_j)-g(\cdot-X)}_1\longrightarrow0
 \]
-Each squared pair distance is the convex combination of the endpoint squared distances with weights $(1+\cos\theta)/2,(1-\cos\theta)/2$. The same assertion applies in any dimension when a motion in two extra dimensions exists.
+by domination by two. The same holds after applying $T$. The hinge
+is $1$-Lipschitz, so each comparison passes to the limit.
+\end{proof}
 
-\section{From balls to noise distributions}
-Use nonnegative finite sums of weighted ball indicators at each center and take $H(S)=(\sum_{i\in S}a_i-b)_+$, which is supermodular for $a_i\ge0$. Duplicated centers travel together. Approximate arbitrary radial nonincreasing integrable profiles from below by such sums; monotone convergence proves the claim. For a common noise density $g$ and an arbitrary signal $X$, approximate $X$ almost surely by finitely valued $X_m$. The densities $\EE g(\cdot-X_m)$ converge in $L^1$ by continuity of translation in $L^1$ and dominated convergence, also after a Lipschitz map. The hinge integrals are $L^1$-continuous.
-Equal mass and the hinge inequalities imply the usual convex integral comparisons (represent a convex test by affine functions and positive mixtures of hinges, truncating at both ends). Thus all finite positive R\'enyi orders, including Shannon when finite, decrease on contraction. The order-infinity result follows from the largest threshold of positive hinge integral, and order zero from $\int\min(F,b)/b\uparrow |\{F>0\}|$ as $b\downarrow0$. For concave powers $0<p<1$ one can integrate $\min(F,b)$ against $b^{p-2}db$; for convex powers $p>1$ use the hinges against that weight.
-
-\subsection*{Information and capacity for a finite signal alphabet}
-For signal probabilities $a_i$ and bounded radial log-concave noise density $f$, the Sibson information of order $\alpha>0$, $\alpha\ne1$, is
+\paragraph{Entropy.}
+If $F\preceq G$ are probability densities then
+$\int\min(F,b)\ge\int\min(G,b)$ by equality of masses. For $p>1$
+integrate the hinge comparison against $b^{p-2}\dd b$. For $0<p<1$
+integrate the minimum comparison against the same weight. In either
+case the scalar integral at a value $r$ equals $r^p/(p|p-1|)$.
+Thus R\'enyi entropies decrease. Order zero follows by sending $b$
+down to zero in $\int\min(F,b)/b$, and order infinity by testing where
+the hinge integral first vanishes. For Shannon entropy, whenever both
+entropies are finite, use
 \[
- \frac{\alpha}{\alpha-1}\log\int\left(\sum_i a_i f(z-x_i)^\alpha\right)^{1/\alpha}dz .
+ r\log r=\int_0^1\frac{(r-b)_+-r}{b}\dd b
+       +\int_1^\infty\frac{(r-b)_+}{b}\dd b+r
 \]
-Apply the conclusion to profiles $a_i f^\alpha$ with exponent $1/\alpha$; the prefactor has the correct sign in both ranges. At $\alpha=1$ subtract the unchanged conditional noise entropy. At $\alpha=\infty$ integrate the superlevel unions of $\max_{i:a_i>0} f(z-x_i)$; the union inequality follows from the supermodular test $H(S)=-\mathbf1_{S\ne\varnothing}$. Optimizing over priors gives the same comparison for capacity. A fixed-prior order-zero defined by the right limit inherits the inequality as well. These statements do not presume the unresolved geometric conjecture for arbitrary higher-dimensional contractions.
+and apply the two comparisons separately. The identity holds at zero
+with $0\log 0=0$.
 
-\section{Relation to previous work}
-Question~1 in \cite{problem} asks for sufficient hypotheses. The plane needs no assumption on the signal beyond independence from a common radial noise. Gaussian noise in arbitrary dimension is treated in \cite{gauss}. For general dimensions our proof uses a contracting motion in two extra dimensions. The weighted-wall identity draws on \cite{walls,weights}. For the information-theoretic formulation see also \cite[Conjecture~10]{dong}.
+\section{Information without entropy subtraction}
+\begin{proof}[Proof of Theorem~\ref{info}]
+Let $\mu$ denote the input law and $g$ the radial nonincreasing noise
+density. Use $U(x)=x$ before contraction and $U(x)=T(x)$ afterwards.
+For finite inputs the notation means the corresponding labeled
+locations. Write
+\[
+ w_U(x,z)=g(z-U(x)),\qquad f_U(z)=\int w_U(x,z)\dd\mu(x).
+\]
+For $0<\alpha<\infty$, $\alpha\ne1$, the Sibson information
+\cite{sibson} is
+\begin{equation}\label{sib}
+ \frac{\alpha}{\alpha-1}\log\int
+       \left(\int w_U(x,z)^\alpha\dd\mu(x)\right)^{1/\alpha}\dd z .
+\end{equation}
+The input can equivalently be indexed by its original location, since
+the conditional density depends only on $U(x)$.
 
-\section{Formal statement and verification}
-The targets \texttt{planar\_profiles} and \texttt{planar\_independent} assert majorization for finite configurations and for arbitrary planar signals with a common independent radial noise law. In the latter, the radial noise integrates to one and the two pushforward laws are identified with their densities. The formal profile is antitone on strictly positive radii, so integrable singularities near zero are allowed. The two other targets cover the lifted-motion theorem and the supermodularity characterization. The formal argument differentiates smooth approximations to intersection indicators and passes to the limit. The written proof uses the classical wall formula. The information and capacity inequalities in the preceding section are written corollaries. The four comparator targets end at majorization and the geometric characterization.
+\paragraph{Power orders.}
+The density $g$ need not have an integrable $\alpha$th power. For
+$R>0$ use $g_R(z)=\min(g(z),R)\mathbf 1_{\{|z|\le R\}}$.
+Now $g_R^\alpha$ is an integrable radial nonincreasing profile.
+Normalizing it and then scaling back gives the majorization comparison
+of Theorem~\ref{profiles} for
+$\int g_R(z-U(x))^\alpha\dd\mu(x)$.
+Apply the power comparison with $p=1/\alpha$. The outer integral in
+\eqref{sib} decreases for $\alpha>1$ and increases for $\alpha<1$.
+Monotone convergence as $R\to\infty$ preserves both inequalities.
+The logarithmic prefactor gives the asserted direction in either case.
+For $\alpha=\infty$ the integral inside the logarithm is
+$\int\operatorname*{ess\,sup}_{x\sim\mu} w_U(x,z)\dd z$. The
+$L^\alpha(\mu)$ norms increase to this essential supremum pointwise
+in $z$, so monotone convergence gives the comparison as well.
 
-\href{https://github.com/VictorLiwentao/math/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L102}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/RadialMixtureMajorization.lean#L1289}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/SolvedProblems/RadialMixtureMajorization.lean}{Lean proof} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/radial-mixtures-kneser-poulsen/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/math/blob/main/docs/research-release.md}{Release record and reproduction commands}.
+\paragraph{Order one.}
+For fixed $z$ write $w=w_U(\cdot,z)$ and $m=\E_\mu w=f_U(z)$.
+For almost every $z$, $m<\infty$. If $m=0$ set the next expression to
+zero. Otherwise
+\begin{equation}\label{gap}
+ \E_\mu[w\log(w/m)]
+ =\int_0^\infty
+ \big(\E_\mu(w-b)_+-(m-b)_+\big)\,\frac{\dd b}{b}.
+\end{equation}
+To verify this even for infinite expectations, first integrate
+\[
+ (r-b)_+-(m-b)_+-(r-m)\mathbf1_{\{b<m\}}
+\]
+against $\dd b/b$ for a fixed $r\ge0$. This function is nonnegative
+by convexity. The integral is $r\log(r/m)-r+m$, by splitting at $r$
+and $m$. Set $r=w$ and use Tonelli to obtain \eqref{gap}.
+
+Integrating the left side of \eqref{gap} over $z$ gives mutual
+information by its relative entropy definition. On the right the
+integrand is nonnegative. At each $b>0$ its first term integrated over
+$z$ is $\int(g-b)_+$ by translation invariance, independent of $U$.
+The second term integrated over $z$ is $\int(f_U-b)_+$, which increases
+under contraction by Theorem~\ref{profiles}. Both terms are at most one.
+Subtracting at each threshold and only then integrating with
+$\dd b/b$ proves the comparison without any finiteness hypothesis on
+the two differential entropies.
+\end{proof}
+
+\begin{cor}
+For a finite signal alphabet the supremum of $I_\alpha$ over priors
+cannot increase under the same contraction, for every $0<\alpha\le\infty$.
+A fixed-prior order zero defined by the right limit inherits the comparison
+when the limits exist.
+\end{cor}
+\begin{proof}
+Use the comparison for every prior on the labels, allowing repeated
+locations, and take the supremum. For the last assertion take right
+limits before optimizing.
+\end{proof}
+
+\section{Formalization and checks}
+The Lean 4 declarations \decl{1289}{profile\_contraction},
+\decl{1294}{planar\_profiles} and \decl{1300}{planar\_independent}
+prove Theorem~\ref{profiles}. The last identifies both output laws
+with their densities. The formal definition of radial profiles requires
+monotonicity at strictly positive radii and permits integrable
+singularities near zero. Theorem~\ref{geom} is
+\decl{1444}{analytic\_supermodular\_iff}. Its formal proof differentiates
+smooth approximations to intersection indicators and passes to the
+limit. Section~2 uses the classical wall formula.
+
+Theorem~\ref{info} and the entropy and capacity deductions are written
+results. The script \texttt{verify.py} checks mixed differences under
+M\"obius inversion and the piecewise linear hinge calculation on finite
+examples. These checks are independent of the proof for general input
+laws.
 
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
-\bibitem{problem} G. Aishwarya, I. Alam, D. Li, S. Myroshnychenko and O. Zatarain-Vera. \href{https://doi.org/10.1112/mtk.12210}{Entropic exercises around the Kneser--Poulsen conjecture}. Mathematika (2023), Question 1; first posted in 2022.
+\bibitem{problem} G. Aishwarya, I. Alam, D. Li, S. Myroshnychenko and O. Zatarain-Vera. \href{https://doi.org/10.1112/mtk.12210}{Entropic exercises around the Kneser--Poulsen conjecture}. Mathematika (2023), Question 1. First posted in 2022.
 \bibitem{walls} K. Bezdek and R. Connelly. \href{https://arxiv.org/abs/math/0108098}{Pushing disks apart: The Kneser--Poulsen conjecture in the plane}. Discrete and Computational Geometry 28 (2002), 239--255, Theorem 2.
 \bibitem{weights} Károly Bezdek and Robert Connelly. On the weighted Kneser-Poulsen conjecture. \emph{Periodica Mathematica Hungarica} 57 (2008), 121--129. \href{https://doi.org/10.1007/s10998-008-8121-4}{doi:\nolinkurl{10.1007/s10998-008-8121-4}}.
 \bibitem{gauss} G. Aishwarya and D. Li. \href{https://arxiv.org/abs/2409.03664}{The Kneser--Poulsen phenomena for entropy}. arXiv:2409.03664 (2024).
 \bibitem{dong} D. Li. \href{https://udspace.udel.edu/items/4670511b-479e-454b-8953-b277f0af7b69}{A study of information content in linear and metric spaces}. Ph.D. dissertation, University of Delaware (2023), Conjecture 10.
+\bibitem{sibson} R. Sibson. Information radius. \emph{Z. Wahrscheinlichkeitstheorie verw. Geb.} \textbf{14} (1969), 149--160. \doi{10.1007/BF00537520}.
 \end{thebibliography}
 \end{document}
