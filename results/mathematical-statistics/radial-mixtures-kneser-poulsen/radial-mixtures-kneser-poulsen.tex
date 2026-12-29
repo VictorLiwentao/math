@@ -48,7 +48,7 @@
 \newcommand{\vol}{\operatorname{vol}}
 \newcommand{\dd}{\,\mathrm d}
 
-\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/87dee72ec8224aab6c1cc1401d62945eb2739641}
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/1397935d8517b68296d36b30856b3d2d31428e4e}
 \newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/RadialMixtureMajorization.lean\#L#1}{\texttt{#2}}}
 \newcommand{\formalref}[3]{\href{\arch/lean/SolvedProblems/#1.lean\#L#2}{\texttt{#3}}}
 \begin{document}
@@ -429,10 +429,13 @@ Scalar divergence in \eqref{gap} & \formalref{SibsonGap}{72}{scalar\_gap}\\
 Order one as relative entropy & \formalref{SibsonKL}{81}{mutual\_kl}\\
 Theorem~\ref{info}, plane and finite signals & \formalref{Sibson}{44}{planar\_sibson}, \formalref{Sibson}{50}{finite\_sibson}\\
 Capacity and fixed-prior limit & \formalref{Sibson}{60}{finite\_capacity}, \formalref{Sibson}{70}{order\_zero}\\
+Power integrals and Shannon entropy & \formalref{SibsonPower}{180}{major\_power\_gt}, \formalref{SibsonPower}{200}{major\_power\_lt}, \formalref{SibsonEntropy}{207}{shannon}\\
+Support and peak density & \formalref{SibsonEntropy}{226}{support\_order}, \formalref{SibsonEntropy}{270}{peak\_order}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
+\Needspace{16\baselineskip}
 \paragraph{What is encoded.}
 For Theorem~\ref{info} the input label has law $\mu$, and the channel is
 specified by $w_U(x,z)$ relative to Lebesgue measure. At order one
@@ -441,10 +444,14 @@ with Mathlib's relative entropy of the joint law with respect to the
 product of the output law and $\mu$. The remaining positive orders
 use \eqref{sib} and the essential supremum directly. Information may be
 infinite. The zero-order assertion assumes the two right limits exist.
-The interpretation via a change of input labels and the differential
-entropy consequences are explained in Sections~4--5.
+The entropy statements compare the power integrals, the measure of
+the positive set, and all almost-everywhere upper bounds. For Shannon
+entropy, Lean integrates the two sides of the threshold $b=1$
+separately and assumes both $f\log f$ terms are integrable. The
+conversion from power integrals to R\'enyi entropy uses the sign of
+$1/(1-p)$, as in Section~4.
 
-Run \texttt{lake build SolvedProblems.SibsonKL} in the
+Run \texttt{lake build SolvedProblems.SibsonEntropy} in the
 \href{\arch/lean/lean-toolchain}{Lean project} to build all three
 theorems. The separate script \texttt{verify.py} checks finite
 M\"obius and hinge identities.

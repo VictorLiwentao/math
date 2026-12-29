@@ -14,9 +14,9 @@ Original question, Gautam Aishwarya, Irfan Alam, Dongbin Li, Sergii Myroshnychen
 
 ## Formal statement and verification
 
-**Theorems A–C** cover majorization, supermodular ball coverage and the [Sibson comparison](../../../lean/SolvedProblems/Sibson.lean#L44) for every positive order. The proof uses conditional densities indexed by the original input law. At order one [the proof identifies the integral with Mathlib’s KL divergence](../../../lean/SolvedProblems/SibsonKL.lean#L81). The finite-alphabet capacity inequality allows zero prior weights. The zero-order claim assumes both right limits exist. The higher-dimensional finite comparison requires a lifted motion.
+**Theorems A–C** cover majorization, supermodular ball coverage and the [Sibson comparison](../../../lean/SolvedProblems/Sibson.lean#L44) for every positive order. The proof uses conditional densities indexed by the original input law. At order one [the proof identifies the integral with Mathlib’s KL divergence](../../../lean/SolvedProblems/SibsonKL.lean#L81). The finite-alphabet capacity inequality allows zero prior weights. The zero-order claim assumes both right limits exist. The higher-dimensional finite comparison requires a lifted motion. [Shannon entropy](../../../lean/SolvedProblems/SibsonEntropy.lean#L207) requires integrability of both logarithmic moments.
 
-From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.SibsonKL`. [Lean source](../../../lean/SolvedProblems/SibsonKL.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
+From [the Lean project](../../../lean/), run `lake exe cache get` and `lake build SolvedProblems.SibsonEntropy`. [Lean source](../../../lean/SolvedProblems/SibsonEntropy.lean) · [Scope across all five papers](../../../docs/research-release.md#december-29-revisions)
 
 [Short mathlib statement](../../../lean/Statements/DecemberRelease.lean#L102) · [Reference theorem](../../../lean/Statements/RadialMixtureMajorization.lean#L1289) · [Lean proof](../../../lean/SolvedProblems/RadialMixtureMajorization.lean) · [Comparator targets](../../../lean/submissions/radial-mixtures-kneser-poulsen/comparator.json) · [Release record and reproduction](../../../docs/research-release.md)
 
