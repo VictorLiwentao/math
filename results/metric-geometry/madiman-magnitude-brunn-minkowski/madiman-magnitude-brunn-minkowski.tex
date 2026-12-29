@@ -1,118 +1,350 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=22mm,top=19mm,bottom=19mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,xcolor,fancyhdr,tikz}
-\definecolor{inklink}{HTML}{154972}
-\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Perpendicular rectangles disprove the magnitude Brunn--Minkowski conjecture},pdfdisplaydoctitle=true}
+\pdfinfoomitdate=1
 \pdftrailerid{}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape A rectangle counterexample for magnitude}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{15pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{secnumdepth}{1}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\EE}{\mathbb E}
-\DeclareMathOperator{\conv}{conv}
-\DeclareMathOperator{\relint}{relint}
-\title{Perpendicular rectangles disprove the magnitude Brunn–Minkowski conjecture}
-\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{November 30, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
-\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={Perpendicular rectangles disprove the magnitude Brunn--Minkowski conjecture},
+ pdfsubject={Metric geometry},pdfkeywords={Magnitude, diversity, convex bodies, projections, normed planes}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\usepackage{booktabs}
+\usepackage{bookmark}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Magnitude of perpendicular rectangles}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\Mag}{\operatorname{Mag}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/MadimanAllExponents.lean\#L#1}{\texttt{#2}}}
 \begin{document}
-\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
-\begin{abstract}Two perpendicular rectangles have a square as their Minkowski midpoint. At scale $1/1000$ the magnitude of this square is strictly smaller than the geometric mean of the two rectangle magnitudes, reversing Madiman's proposed inequality. We separate the values by rational bounds. The same obstruction gives counterexamples for every $1<p\le2$ and for maximum diversity. A mismatch between the support function of a square and a quadratic form gives the strict gap.\end{abstract}
-\section{Question and main result} Mokshay Madiman proposed that magnitude is log-concave under Minkowski combinations of convex bodies in $\ell_p^n$, $1\le p\le2$~\cite{aish}. We give a concrete pair of full-dimensional rectangles and then treat the entire remaining interval $1<p\le2$.
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Perpendicular rectangles disprove the\\[3pt]magnitude Brunn--Minkowski conjecture\par}
+\vspace{10pt}
+{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+\vspace{5pt}
+{\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/5f02e78c3915a1718dfc26abe40a2882eb5ca55a/results/metric-geometry/madiman-magnitude-brunn-minkowski/madiman-magnitude-brunn-minkowski.pdf}{November 30, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+The Minkowski midpoint of two perpendicular rectangles can have smaller
+magnitude than either rectangle. In the Euclidean plane we separate the
+values by rational bounds at scale $1/1000$. For $1<p\le2$ we give
+widths and a scale proportional to $p-1$ that work in $\ell_p^2$.
+More generally the same construction works in every strictly convex
+normed plane, and also for maximum diversity. The obstruction is a
+constraint on projections of signed measures. Their projected second
+moments are quadratic in the direction, whereas the squared support
+function of the midpoint square has corners.
+\end{abstract}
 
-\begin{theorem}
-In the Euclidean plane let $t=1/1000$, $\epsilon=1/100$, $Q=[-1,1]^2$,
+\section{Introduction}
+Madiman proposed the following analogue of the Brunn--Minkowski
+inequality for the magnitude of convex bodies in $\ell_p^n$
+\cite[pp.~12, 102]{aish}.
+\begin{equation}\label{question}
+ \Mag_p(\lambda A+(1-\lambda)B)
+ \ \ge\ \Mag_p(A)^\lambda\Mag_p(B)^{1-\lambda}
+ \qquad(1\le p\le2,\ 0\le\lambda\le1).
+\end{equation}
+For the taxicab norm $p=1$ the inequality holds \cite[Theorem~3.2.38]{aish}. We disprove
+\eqref{question} for every other exponent in its range, already at the
+midpoint in dimension two.
+Write $R(a,b)=[-a,a]\times[-b,b]$. For $0<\varepsilon<1$ put
 \[
- A=[-(2-\epsilon),2-\epsilon]\times[-\epsilon,\epsilon],\qquad
- B=[-\epsilon,\epsilon]\times[-(2-\epsilon),2-\epsilon].
+ A=R(2-\varepsilon,\varepsilon),\qquad
+ B=R(\varepsilon,2-\varepsilon),\qquad Q=R(1,1).
 \]
-Then $(A+B)/2=Q$ and
+The identity $(A+B)/2=Q$ follows by adding coordinate intervals.
+Dilation by $t$ multiplies all distances by $t$.
+
+\begin{main}\label{eucl}
+In the Euclidean plane take $\varepsilon=1/100$ and $t=1/1000$.
+For either magnitude or maximum diversity, denoted by $F$,
 \[
- \operatorname{Mag}(tQ)\le \frac{48000}{47905}
- <\frac{100199}{100000}
- \le\sqrt{\operatorname{Mag}(tA)\operatorname{Mag}(tB)} .
+ F(tQ)\le\frac{48000}{47905}<\frac{100199}{100000}
+ \le\min\{F(tA),F(tB)\}.
 \]
-For every $1<p\le2$ there are widths and scales giving the strict reverse inequality in $\ell_p^2$. The same counterexamples reverse the proposed maximum-diversity inequality.
-\end{theorem}
+\end{main}
 
-\noindent\textit{Proof idea.} Each rectangle contains a long interval, which supplies its lower bound regardless of how thin the rectangle is. The real issue is an upper bound for the square that holds for every finite sample and every signed weighting. Project onto lines: the square has squared support function \(1+|\sin(2\theta)|\), whereas second moments of a weighting give a quadratic form in the direction. The corners in the former force a positive error even for the best quadratic approximation. The distance-energy estimate carries that error into the exponential kernel defining magnitude.
-
+\begin{main}\label{lp}
+For $1<p\le2$ in $\ell_p^2$, take
+$\varepsilon=(p-1)/100$ and $t=(p-1)/1000$. For either functional,
+\[
+ F(tQ)<\min\{F(tA),F(tB)\}.
+\]
+More generally, in any strictly convex normed plane, use coordinates
+given by two independent unit vectors. Some $0<\varepsilon<1$ and
+$t>0$ give the same strict inequalities for both functionals.
+\end{main}
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.90cm,y=0.90cm,font=\small]
+\begin{tikzpicture}[x=0.80cm,y=0.80cm,font=\small]
   \foreach \x/\a/\b/\name in {0/1.99/.01/A,5/.01/1.99/B,10/1/1/Q}{
     \begin{scope}[shift={(\x,0)}]
       \draw[gray!35,thin] (-2.04,0)--(2.04,0) (0,-2.04)--(0,2.04);
-      \filldraw[fill=inklink!14,draw=inklink,line width=.45pt] (-\a,-\b) rectangle (\a,\b);
+      \filldraw[fill=ink!14,draw=ink,line width=.45pt] (-\a,-\b) rectangle (\a,\b);
       \node at (0,-2.38) {$\name$};
     \end{scope}}
 \end{tikzpicture}
 \caption{The rectangles and their Minkowski midpoint at the same scale, before dilation by $t$. Each long half-width is $1.99$ and each short half-width is $0.01$. The square has half-width one.}
 \end{figure}
-Here $tA$ means ordinary dilation; it equivalently multiplies all distances by $t$. We use the finite signed weight definition of magnitude, taking the supremum over finite subsets for compact sets. All the norms used below have negative type, as also follows from the projection formulas.
+\paragraph{Where the strict inequality enters.}
+Both rectangles contain a long segment. Lower bounds from these segments
+are immediate once one knows the energy of an interval. The difficult
+part is the upper bound on the square. We must control every signed
+weighting, including ones with arbitrarily large total variation.
+A projection onto a line would have to resemble a pair of equal endpoint
+masses for its distance energy to be nearly maximal. We quantify the
+failure of these requirements to hold in all directions at once. This
+step uses the second-moment obstruction in \cite{li}. A positive
+semidefinite comparison then transports the deficit to the exponential
+kernel at a specified scale, as in the distance-energy estimate of
+\cite{pend}.
 
-\section{Why the square loses distance energy}
-The midpoint operation averages the two half-widths coordinate by coordinate. Thus both half-widths of $(A+B)/2$ are one. We now quantify the loss in the projected distance energy of the square.
-
-For any finite signed mass $\nu$ of total one on $Q$, put $E(\nu)=\iint|x-y|_2\,d\nu(x)d\nu(y)$. Write $\sigma$ for uniform probability on the circle. For $u=(\cos\theta,\sin\theta)$ set $h=|u_1|+|u_2|$, the square's support function. The projected mass is supported on $[-h,h]$. Its cumulative signed mass function $F(r)$ obeys
+\section{Two energy comparisons}\label{comparison}
+For a compact set $K$ let $\nu$ range over finitely supported signed
+measures on $K$ of mass one. With distance $D(x,y)=\norm{x-y}$ put
 \[
- \iint|s-r|\,d\nu_u(s)d\nu_u(r)=2\int_{-h}^h F(r)(1-F(r))\,dr
- =h-2\int_{-h}^h(F(r)-1/2)^2\,dr .
+ E(\nu)=\iint D(x,y)\dd\nu(x)\dd\nu(y),\qquad
+ I_t(\nu)=\iint e^{-tD(x,y)}\dd\nu(x)\dd\nu(y).
 \]
-The first equality counts the signed products on either side of each cut. The projected second moment $q(u)=\int\langle u,x\rangle^2d\nu(x)$ is a quadratic form in $u$. Integration by parts against the difference from half mass at each endpoint gives $q(u)-h^2=-2\int_{-h}^h r(F(r)-1/2)\,dr$. Cauchy--Schwarz bounds its square by $(8h^3/3)\int(F-1/2)^2$. Since $|z|_2=(\pi/2)\int|\langle u,z\rangle|d\sigma$, and $(\pi/2)\int h\,d\sigma=2$, we get
+Magnitude is the supremum of $1/I_t(\nu)$ over these measures, and
+maximum diversity uses only probabilities \cite{aish}. We will bound
+the denominator away from zero on the sets in question.
+
+\begin{lemma}\label{exponential}
+If $E(\nu)\le M$ for every such signed measure, then
+$\Mag(tK)\le e^{tM}$ for every $t>0$.
+\end{lemma}
+\begin{proof}
+Fix a sample with distance matrix $D$ and let $J$ be the all-ones
+matrix. Then $C=MJ-D$ is positive semidefinite. Indeed, normalize a
+weight vector by its sum to obtain the inequality when that sum is
+nonzero. For vectors of sum zero use continuity. The Schur product
+theorem \cite{schur} gives
 \[
- 2-E(\nu)\ge\frac{3\pi}{16\sqrt2}\int(h^2-q)^2\,d\sigma .
+ (e^{-tD_{ij}})_{ij}-e^{-tM}J
+   =e^{-tM}\sum_{k\ge1}\frac{t^k}{k!}C^{\circ k}\succeq0 ,
 \]
-Every such $q$ lies in the span of $1,\cos(2\theta),\sin(2\theta)$, while $h^2=1+|\sin(2\theta)|$. The nonconstant part of $|\sin(2\theta)|$ is orthogonal to that span by its period $\pi/2$. Its orthogonal projection onto that span is its mean \(2/\pi\); its mean square is \(1/2\). Thus
+where the powers are entrywise. Testing against mass-one vectors
+proves $I_t(\nu)\ge e^{-tM}$ independently of the sample.
+\end{proof}
+\begin{lemma}\label{interval}
+For either functional and each $t>0$,
+$\min\{F(tA),F(tB)\}\ge 1+(2-\varepsilon)t$.
+\end{lemma}
+\begin{proof}
+In each scaled rectangle a coordinate segment has length
+$\ell=2(2-\varepsilon)t$. On $[0,\ell]$ let
+$\mu=(\delta_0+\delta_\ell+\dd x)/2$. At every $x$ in this interval,
 \[
- 2-E(\nu)\ge \frac{3\pi}{16\sqrt2}\left(\frac12-\frac4{\pi^2}\right)
- > \frac38\left(\frac12-\frac49\right)=\frac1{48}.
+ 2\int e^{-|x-y|}\dd\mu(y)
+ =e^{-x}+e^{-(\ell-x)}+(1-e^{-x})+(1-e^{-(\ell-x)})=2.
 \]
-This lower bound uses only \(\pi>3\) and \(\sqrt2<3/2\) and holds for every normalized signed weight, however large its total variation. In particular $E(\nu)\le95/48$.
+Dividing by its mass $1+\ell/2$ gives a probability of energy
+$1/(1+\ell/2)$. Approximating the continuous part by point masses
+on partitions of vanishing mesh preserves the limiting energy by
+uniform continuity. Each test is admissible for both functionals.
+\end{proof}
 
-\section{A rational certificate at one scale}
-\paragraph{From a signed distance bound to an exponential kernel bound.}
-Suppose a finite set has distance matrix \(D\) and every normalized signed vector has distance energy at most \(M\). Put \(A=M\mathbf1\mathbf1^T-D\). For \(w\) of nonzero total mass the assumed inequality after normalization says \(w^TAw\ge0\). Vectors of zero sum follow by continuity. The Schur product theorem~\cite{schur} then gives
+\section{A common obstruction across projections}
+Consider a finite positive measure $\lambda$ on the Euclidean unit
+circle such that
+\begin{equation}\label{proj}
+ \norm z=\int|\ip{u}{z}|\dd\lambda(u).
+\end{equation}
+The two basis vectors have norm one, so for $h(u)=|u_1|+|u_2|$
+we have $\int h\dd\lambda=2$. Given $\nu$ on $Q$, put
+$q(u)=\int\ip{u}{x}^2\dd\nu(x)$. It is the restriction of a single
+quadratic form.
+
+\begin{lemma}\label{deficit}
+For every finitely supported signed mass $\nu$ of total one on $Q$,
+\begin{equation}\label{delta}
+ 2-E(\nu)\ \ge\ \frac{3}{8\sqrt2}
+        \int \big(h(u)^2-q(u)\big)^2\dd\lambda(u).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $u$. The projected measure $\nu_u$ is supported on $[-h,h]$.
+Write $P(r)=\nu_u((-\infty,r])$. Counting ordered pairs separated by
+a cut at $r$ and integrating the cut position gives
+\begin{align*}
+ E_u&=\iint |v-w|\dd\nu_u(v)\dd\nu_u(w)\\
+    &=2\int_{-h}^h P(r)(1-P(r))\dd r
+      =h-2\int_{-h}^h(P(r)-1/2)^2\dd r .
+\end{align*}
+This uses only finite sums and holds even if $P$ leaves $[0,1]$.
+Integrating $v^2=h^2-\int_v^h 2r\dd r$ against $\nu_u$ gives
 \[
- (e^{-tD_{ij}})_{ij}-e^{-tM}\mathbf1\mathbf1^T
- =e^{-tM}\sum_{k\ge1}\frac{t^k}{k!} A^{\circ k}\succeq0.
+ q(u)-h^2=-2\int_{-h}^h r(P(r)-1/2)\dd r .
 \]
-Here \(A^{\circ k}\) is the entrywise power. The series converges entrywise in a fixed finite dimension; the cone of positive semidefinite matrices is closed. Testing real weights of total mass one and taking the supremum over finite samples gives \(\operatorname{Mag}(tQ)\le e^{tM}\) whenever the distance bound is uniform over samples.
+Cauchy--Schwarz yields $(q(u)-h^2)^2\le(4h^3/3)(h-E_u)$.
+Use $h\le\sqrt2$ and integrate in \eqref{proj}.
+\end{proof}
 
-For the square the previous section gives \(M=95/48\). With \(tM<1\), the exponential series yields \(e^{tM}\le(1-tM)^{-1}\). Each long rectangle contains a segment of length $2(2-\epsilon)t$ after scaling. On an interval \([0,\ell]\) the measure \(\mu=(\delta_0+\delta_\ell+dx)/2\) satisfies
+The same cut formula bounds distance energy on $R(a,b)$ by
+$\int(a|u_1|+b|u_2|)\dd\lambda=a+b$. Thus all the kernel energies
+in Section~\ref{comparison} are positive, and both suprema finite.
+If $\lambda$ has full support then the right side of \eqref{delta}
+is bounded below by a positive constant independent of $\nu$.
+Indeed quadratic forms restrict to a finite-dimensional closed
+subspace in $L^2(\lambda)$. Membership of $h^2$ would imply equality
+everywhere with such a restriction by continuity and full support.
+This is impossible since for $u=(\cos\theta,\sin\theta)$,
 \[
- 2\int e^{-|x-y|}\,d\mu(y)
- =e^{-x}+e^{-(\ell-x)}+(1-e^{-x})+(1-e^{-(\ell-x)})=2 .
+ h(u)^2=1+|\sin(2\theta)|
 \]
-Its mass is \(1+\ell/2\). For the lower bound it is enough to approximate the normalized measure by atomic probabilities on interval partitions of mesh tending to zero: continuity of the kernel gives energy tending to \(1/(1+\ell/2)\). This proves the lower bound for both magnitude and maximum diversity from their finite-sample definitions. Inclusion gives the claimed lower bounds. The strict rational comparison is $4{,}800{,}000{,}000<4{,}800{,}033{,}095$ after cross multiplication. The gap between the displayed rational bounds is $6619/958100000$. Maximum diversity increases under inclusion and is bounded by magnitude; the positive interval test therefore gives the same reversal.
+has corners.
 
-\section{The remaining exponents}
-Let $H(r)=(1+|r|^p)^{1/p}$. For $p>1$ its derivative is continuous across zero and its a.e.\ second derivative
+\section{Explicit widths and scales}\label{explicit}
+Let $\sigma$ be uniform probability on the circle. The Euclidean
+representation is $\lambda_2=(\pi/2)\sigma$ by integrating
+$|\cos\theta|$. Suppose more generally that
+$\lambda\ge\beta\lambda_2$ for $0<\beta\le1$.
+The restriction of any quadratic form belongs to the span of
+$1,\cos(2\theta),\sin(2\theta)$. The last two are orthogonal to
+$|\sin(2\theta)|$ by a shift of $\pi/2$. That absolute sine has mean
+$2/\pi$ and mean square $1/2$. It follows from \eqref{delta} that
+\begin{equation}\label{explicitloss}
+ 2-E(\nu)\ge\beta\frac{3\pi}{16\sqrt2}
+      \left(\frac12-\frac4{\pi^2}\right)>\frac{\beta}{48},
+\end{equation}
+where the last step uses only $\pi>3$ and $\sqrt2<3/2$.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=1.55cm,font=\small]
+\draw[->] (0,.85)--(0,2.25);
+\draw[->] (0,1)--(6.58,1) node[right] {$\theta$};
+\foreach \x/\lab in {0/0,1.5708/{\pi/2},3.14159/{\pi},4.71239/{3\pi/2},6.28318/{2\pi}}{
+ \draw (\x,1)--++(0,-.05) node[below] {$\lab$};
+}
+\node[left] at (0,1) {$1$};
+\node[left] at (0,2) {$2$};
+\draw[ink,dashed] (0,1.63662)--(6.28318,1.63662);
+\draw[ink,very thick,domain=0:6.2831853,samples=181] plot (\x,{1+abs(sin(2*\x r))});
+\end{tikzpicture}
+\caption{The squared support function $1+|\sin(2\theta)|$ and the
+closest quadratic restriction $1+2/\pi$ in the uniform $L^2$ norm.
+The squared error $1/2-4/\pi^2$ sets a minimum loss in every signed test.}
+\end{figure}
+
+Take $M=2-\beta/48$, $\varepsilon=\beta/100$ and $t=\beta/1000$.
+The following comparison is uniform down to arbitrarily small $\beta$.
 \[
- H''(r)=(p-1)|r|^{p-2}(1+|r|^p)^{1/p-2}
+ (2-\varepsilon)-M-tM(2-\varepsilon)
+ \ \ge\ \beta\left(\frac1{48}-\frac1{100}-\frac4{1000}\right)>0 .
 \]
-is positive off zero, integrable, and has finite first absolute moment. Since $H'(\pm\infty)=\pm1$, $H(r)=\tfrac12\int|r-v|H''(v)\,dv$: the slopes agree and the additive constant is fixed by $H(r)-r\to0$ at positive infinity and evenness of $H''$. Homogenizing gives $\|(x_1,x_2)\|_p=\tfrac12\int |x_2-vx_1|H''(v)\,dv$, also when $x_1=0$. Normalize the directions $(-v,1)$ to unit length, absorb their lengths in the finite measure, and symmetrize antipodally. This gives $\|x\|_p=\int|\langle x,u\rangle|d\lambda_p(u)$ for a measure with full support on the circle. In particular $\int h\,d\lambda_p=\|e_1\|_p+\|e_2\|_p=2$.
+Hence by Lemmas~\ref{exponential} and~\ref{interval},
+\[
+ F(tQ)\le e^{tM}\le(1-tM)^{-1}<1+(2-\varepsilon)t
+ \le\min\{F(tA),F(tB)\}.
+\]
+At $\beta=1$ the middle rational bounds are those of Theorem~\ref{eucl},
+with difference $6619/958100000$.
+\section{The representing measure of a normed plane}
+We prove the representation needed in \eqref{proj}, including the case
+of nonsmooth strictly convex norms. Use coordinates in any unit basis.
+The convex function $H(v)=\norm{(1,v)}$ has slopes tending to $\pm1$
+at the corresponding infinities, since $|H(v)-|v||\le1$. Let
+$\mu=\tfrac12 H''$ in the distributional sense, equivalently half the
+Lebesgue--Stieltjes measure of the right derivative of $H$. It is a
+probability. For $R>0$, integration of the triangular function against
+the second derivative gives
+\[
+ \frac{H(R)+H(-R)}2=H(0)+\int(R-|v|)_+\dd\mu(v).
+\]
+The left side is at least $R$ by the triangle inequality. Consequently
+$\int\min(R,|v|)\dd\mu(v)\le H(0)$ and $\mu$ has finite first absolute
+moment. The function $\int|r-v|\dd\mu(v)$ has the same second derivative
+and limiting slopes as $H$. Their difference is therefore the constant
+$c=H(0)-\int|v|\dd\mu(v)\ge0$.
+Homogeneity now gives, including at $x=0$,
+\begin{equation}\label{real}
+ \norm{(x,y)}=c|x|+\int |y-vx|\dd\mu(v).
+\end{equation}
+To obtain $\lambda$, put mass $c$ at the first basis direction, push
+$\sqrt{1+v^2}\,\dd\mu(v)$ to $(-v,1)/\sqrt{1+v^2}$ and symmetrize the
+result antipodally. Strict convexity prevents $H$ from being affine
+on any open interval, so the resulting finite measure has full support.
+The argument after Lemma~\ref{deficit} gives $E(\nu)\le 2-\delta$ with
+some $\delta>0$. Reducing $\delta$ to at most $1/48$ and using the
+comparison in Section~\ref{explicit} with $\beta=48\delta$ proves the
+general claim. Only the energy bound is needed at this step.
 
-The same one-dimensional deficit gives $2-E_p(\nu)\ge c\int(h^2-q)^2d\lambda_p$ for an absolute $c>0$, since $h\le\sqrt2$. Restrictions of quadratic forms form a closed finite-dimensional subspace of $L^2(\lambda_p)$. It does not contain $h^2$: full support and continuity would imply equality everywhere, whereas $h^2=1+|\sin(2\theta)|$ has corners. Its squared distance to that subspace is strictly positive, independently of $\nu$. Thus $\sup_\nu E_p(\nu)\le2-\delta_p$ for some $\delta_p>0$. Choose $0<\epsilon<\min(1,\delta_p)$ and then $t>0$ so small that $\exp((2-\delta_p)t)<1+(2-\epsilon)t$. The same square, rectangle and interval comparisons complete the disproof.
-\section{Relation to previous work}
-Aishwarya records both the conjecture and the positive $p=1$ result \cite[Theorem~3.2.38]{aish}. We use the projection-moment obstruction from an earlier first-variation argument \cite{li}. For the exponential magnitude bound and the scalar first variation, see also Pendyala \cite{pend}. Here the strict inequality holds at a specified positive scale.
+\paragraph{A uniform estimate in the exponent.}
+For $1<p\le2$ the profile is $H_p(v)=(1+|v|^p)^{1/p}$. Its derivative
+is continuous at zero and its second derivative off zero is locally
+integrable. Thus there is no atom at zero and the density ratio for the
+measures in \eqref{real} is
+\[
+ \frac{H_p''(v)}{H_2''(v)}
+ =(p-1)|v|^{p-2}(1+|v|^p)^{1/p-2}(1+v^2)^{3/2}.
+\]
+Put $a=|v|/\sqrt{1+v^2}$, $b=1/\sqrt{1+v^2}$. Dividing the ratio
+by $p-1$ gives
+\[
+ (ab)^{p-2}(a^p+b^p)^{1/p-2}
+ \ \ge\ 2^{2-p}(2^{1-p/2})^{1/p-2}
+ =2^{1/p-1/2}\ge1 .
+\]
+Indeed $ab\le1/2$ and concavity gives $a^p+b^p\le2^{1-p/2}$.
+Since $c=0$ for the Euclidean norm, pushing the measures forward gives
+$\lambda_p\ge(p-1)\lambda_2$. Applying \eqref{explicitloss} proves
+Theorem~\ref{lp}. At $p=1$ the coordinate representation uses just two
+axes, on which $h^2$ agrees with a quadratic form.
+\section{Formalization and checks}
+The Lean 4 theorem
+\href{\arch/lean/SolvedProblems/MadimanEuclidean.lean\#L124}{\texttt{euclidean\_counterexample}}
+gives the midpoint identity and rational separation from the geometric
+mean for both functionals. Its lower bound uses positive corner weights.
+The signed energy estimate is
+\href{\arch/lean/SolvedProblems/MadimanSquare.lean\#L109}{\texttt{square\_energy}}.
+The declaration \decl{65}{all\_exponents} proves the existence of
+counterexamples for each real $1<p\le2$, using
+\href{\arch/lean/SolvedProblems/MadimanLpEnergy.lean\#L72}{\texttt{lp\_gap}}.
 
-\section{Formal statement and verification}
-The target \texttt{euclidean\_counterexample} asserts midpoint equality and the three rational inequalities for both magnitude and maximum diversity. Lean represents planar points by complex numbers. For the lower estimate its proof assigns equal positive mass to the four corners of each rectangle. The written argument uses an inscribed interval instead. The target \texttt{all\_exponents} quantifies over real $1<p\le2$ and permits the width and scale to depend on $p$. The bundled Python calculation checks only the final rational comparison.
-
-\href{https://github.com/VictorLiwentao/math/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L90}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/MadimanAllExponents.lean#L816}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/MadimanAllExponents.lean#L65}{Proof of \nolinkurl{all_exponents}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/madiman-all-exponents/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/math/blob/main/docs/research-release.md}{Release record and reproduction commands}.
-
+The comparison with each rectangle separately, the particular scale
+rule in Theorem~\ref{lp} and the extension to all strictly convex normed
+planes are written arguments. The script \texttt{verify.py} checks the
+rational constants and the positive margin in Section~\ref{explicit}.
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{aish} G. Aishwarya. \href{https://udspace.udel.edu/items/22f69de5-f2b9-427d-8f4d-de814cbab487}{Some information-theoretic notions of size in the metric setting}. Ph.D. dissertation, University of Delaware (2021), pp.~12, 83, 102 and reference 38, crediting M. Madiman (May 2015).
