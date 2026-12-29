@@ -1,81 +1,362 @@
-\documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=32mm,top=28mm,bottom=27mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,microtype}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,xcolor,fancyhdr}
-\definecolor{inklink}{HTML}{154972}
-\usepackage[colorlinks=true,linkcolor=inklink,urlcolor=inklink,citecolor=inklink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The sharp radius for noncentral sections in arbitrary codimension},pdfdisplaydoctitle=true}
+\pdfinfoomitdate=1
 \pdftrailerid{}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape The radius for noncentral sections}
-\fancyhead[R]{}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{15pt}
-\setlength{\emergencystretch}{2em}
-\setcounter{secnumdepth}{1}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\newcommand{\RR}{\mathbb R}
-\newcommand{\PP}{\mathbb P}
-\newcommand{\EE}{\mathbb E}
-\DeclareMathOperator{\conv}{conv}
-\DeclareMathOperator{\relint}{relint}
-\title{The sharp radius for noncentral sections in arbitrary codimension}
-\author{Wentao Li and GPT-6.2 Astra (OpenAI)}
-\date{Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{December 1, 2026}\enspace\textperiodcentered\enspace Last revised December 8, 2026}
-\hypersetup{pdfdisplaydoctitle=true, colorlinks=true, linkcolor=[rgb]{.08,.24,.38}, citecolor=[rgb]{.08,.24,.38}, urlcolor=[rgb]{.08,.24,.38}}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
+\definecolor{ink}{HTML}{114765}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li and GPT-6.2 Astra (OpenAI)},pdftitle={The sharp radius for noncentral sections in arbitrary codimension},
+ pdfsubject={Convex geometry},pdfkeywords={Log-concavity, section volumes, isotropic convex bodies, sharp radius}}
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\usepackage{booktabs}
+\usepackage{bookmark}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Noncentral sections in arbitrary codimension}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.35em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\arch}{https://github.com/VictorLiwentao/math/blob/075ca8a0feea50698313596ca29d3b3053bc1b0a}
+\newcommand{\decl}[2]{\href{\arch/lean/SolvedProblems/SharpRadiusSections.lean\#L#1}{\texttt{#2}}}
 \begin{document}
-\vspace*{-2.3em}\begingroup\let\newpage\relax\maketitle\endgroup\thispagestyle{plain}
-\begin{abstract}For every dimension $d\ge1$, the closed Euclidean ball of radius $\sqrt3$ lies in a specified superlevel set of every upper semicontinuous even isotropic log-concave density. An isotropic cube shows that the radius is optimal. Applying the density estimate to a marginal gives a lower bound for translated sections of symmetric convex bodies in every codimension. The proof uses the directional variance of a uniform convex body and a single level chosen independently of direction.\end{abstract}
-\section{Question and main result} How far from the origin does an even isotropic log-concave density retain a uniform lower bound? Yu asked whether the one-dimensional radius persists in higher dimensions~\cite{yu}. This controls noncentral sections in arbitrary codimension. The one-dimensional endpoint is $\sqrt3$. The upper semicontinuous density has that same closed radius in every dimension.
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The sharp radius for noncentral sections\\[3pt]in arbitrary codimension\par}
+\vspace{10pt}
+{\large Wentao Li \enspace and \enspace GPT-6.2 Astra (OpenAI)\par}
+\vspace{5pt}
+{\small Original PDF archived \href{https://github.com/VictorLiwentao/math/blob/56d36aafa0ea9c7e8c5f2eb4b61738dafcabf70d/results/metric-geometry/sharp-radius-noncentral-sections/sharp-radius-noncentral-sections.pdf}{December 1, 2026} \enspace$\cdot$\enspace Revised December 29, 2026\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+An even isotropic log-concave density on $\R^d$ stays above
+$\exp(-\sqrt{(d+1)(d+2)})$ times its peak on the closed ball of radius
+$\sqrt3$, using its upper semicontinuous representative. Both the radius
+and the relative lower bound are sharp. We determine the minimum ratio
+to the peak at every intermediate radius. For parallel sections of a
+symmetric isotropic convex body we obtain the corresponding exact ratio
+to the central section with the ambient dimension and codimension fixed.
+The two estimates follow by comparing a random level of the density
+with a gamma or beta variable, respectively. Cubical level sets attain
+the bounds.
+\end{abstract}
 
-\begin{theorem}
-Let $f$ be the upper semicontinuous representative of an even log-concave probability density of covariance $I$ on $\RR^d$. Put $a_d=\sqrt{(d+1)(d+2)}$. Then
+\section{Introduction}
+Moving a central section of a symmetric convex body a short distance
+can decrease its volume. How far can one move while retaining a fixed
+fraction of that volume? In isotropic coordinates, this asks for a
+lower bound on a marginal density in a Euclidean ball. Yu
+\cite[\S5.3.3]{yu} asks whether the radius can exceed one in every
+codimension. The one-dimensional endpoint is $\sqrt3$
+\cite{mtw}. We obtain the same endpoint in all dimensions and compute
+the optimal relative bound up to that endpoint.
+
+We use the Euclidean norm unless a subscript specifies otherwise.
+A density is isotropic if it has mean zero and covariance $I_d$.
+Throughout, densities are upper semicontinuous. For $j\ge1$ set
 \[
-  f(x)\ge e^{-a_d} f(0)\quad(\|x\|_2\le\sqrt3).
+ a_j=\sqrt{(j+1)(j+2)},\qquad c_*=\frac{e^{-\sqrt6}}{\sqrt{2\pi e}} .
 \]
-In particular $f(x)^{1/d}\ge e^{-\sqrt6}/\sqrt{2\pi e}$ throughout this ball. The radius cannot be enlarged, even allowing the lower bound to depend on dimension.
-\end{theorem}
-
-\noindent\textit{Proof idea.} To put a ball inside a convex level set it suffices to bound the support function from below in every direction. Isotropy supplies a variance bound in each direction, but choosing a different density level for each bound would give no ball at the asserted level. Comparing the random levels in the layer decomposition with a single deterministic level is what makes the directional estimates simultaneous.
-
-\section{A deterministic level for every direction}
-Evenness gives mean zero, so isotropy means $\mathbb E\langle X,u\rangle^2=1$ for every unit vector $u$. The upper semicontinuous representative specifies the boundary values in the closed-ball conclusion.
-\paragraph{Comparison of the random level.}
-Set $V=-\log(f/f(0))$ and $K_s=\{V\le s\}$ for $s>0$. These are symmetric compact convex bodies. By layer cake one can sample $X\sim f$ by first drawing $S$ with density $f(0)e^{-s}|K_s|$ and then sampling uniformly in $K_S$. Indeed the joint density of \((X,S)\) in this construction is \(f(0)e^{-s}\mathbf1_{x\in K_s}\); integration from \(V(x)\) to infinity recovers \(f(x)\). The ratio of the density of $S$ to that of $G\sim\mathrm{Gamma}(d+1,1)$ is proportional to $|K_s|/s^d$. It is nonincreasing: $K_s/s\subseteq K_r/r$ for $s\ge r>0$, by convexity and $V(0)=0$. Thus $S$ is stochastically dominated by $G$ (the two densities cross at most once, from above to below). In particular $\|S\|_2\le a_d$.
-\paragraph{Bounding all directions at one deterministic level.}
-Fix a unit vector $u$ and write $h(s)=\max_{x\in K_s}\langle x,u\rangle$. It is nonnegative, nondecreasing and concave, by Minkowski interpolation of convex sublevel sets. A supporting line from above at $s=a_d$ has the form $A+Bs$ with $A,B\ge0$: monotonicity gives the slope sign and letting $s\downarrow0$ gives the intercept sign. It follows that
-\[
- \|h(S)\|_2\le A+B\|S\|_2\le A+Ba_d=h(a_d).
-\]
-\paragraph{The one-dimensional constant.}
-For a symmetric unimodal density \(p\) on \([-h,h]\), almost every positive superlevel set is a symmetric interval \([-r(a),r(a)]\) up to endpoints. Layer cake gives
-\begin{equation}\label{eq:uniform-section-moment}
- \int x^2p(x)\,dx=\int_0^\infty \frac{2r(a)^3}{3}\,da
- \le \frac{h^2}{3}\int_0^\infty 2r(a)\,da=\frac{h^2}{3}.
+\begin{main}\label{density}
+Let $f$ be an even isotropic log-concave probability density on $\R^d$,
+$d\ge1$. For $0\le r=\norm x\le\sqrt3$,
+\begin{equation}\label{log}
+ \frac{f(x)}{f(0)}\ge\exp\!\left(-a_d\frac r{\sqrt3}\right),
+ \qquad f(x)^{1/d}\ge c_* .
 \end{equation}
-The uniform density on the entire interval gives equality. This is the step that fixes the numerical radius independently of the dimension.
-
-Conditional on $S=s$, $\langle X,u\rangle$ is symmetric unimodal on $[-h(s),h(s)]$. In dimension \(d\ge2\), the \((d-1)\)-st root of the slice volume is concave on the interior of its support by the Brunn--Minkowski inequality~\cite{gardner}. Symmetry therefore makes the slice volume nonincreasing on the positive half-axis. In dimension one the conditional law is uniform on an interval. Applying~\eqref{eq:uniform-section-moment} with $h=h(s)$ bounds its conditional second moment. Therefore
+The first bound is attained at every such $r$. At any larger distance
+the infimum of $f(x)$ is zero.
+\end{main}
+For a symmetric convex body $K=-K$ in $\R^n$ of volume one we use the
+usual isotropic position $\operatorname{Cov}(\mathrm{Unif}(K))=L_K^2 I_n$.
+Given a $d$-dimensional linear subspace $F$, put
 \[
- 1=\EE\langle X,u\rangle^2\le \tfrac13\EE h(S)^2\le h(a_d)^2/3.
+ m=n-d,\qquad v(y)=\vol_m\big(K\cap(y+F^\perp)\big)\quad(y\in F).
 \]
-Every supporting halfspace of $K_{a_d}$ contains the closed radius-$\sqrt3$ ball. This proves the density bound. Finally $-\log f(0)\le h(X)\le(d/2)\log(2\pi e)$ by maximum entropy at fixed covariance, and $a_d/d\le\sqrt6$.
-\section{Noncentral sections and optimality}
-For a volume-one symmetric isotropic body $K\subset\RR^n$ with covariance $L_K^2 I$, the projection of the uniform law on $K/L_K$ onto a $d$-plane $F$ has density $f(y)=L_K^d\,\operatorname{vol}_{n-d}(K\cap(F^\perp+L_K y))$ with its natural section values. To check the closed-ball assertion for actual sections, write \(v(z)=\int_{F^\perp}\mathbf1_K(z+w)\,dw\). Compactness supplies one integrable bound on the fibers for \(z\) in a bounded neighborhood. Closedness gives \(\limsup_j\mathbf1_K(z_j+w)\le\mathbf1_K(z+w)\) when \(z_j\to z\), so reverse Fatou gives upper semicontinuity of \(v\). Brunn--Minkowski gives log-concavity on the projection, and Fubini gives the displayed marginal normalization. When the fiber has dimension zero the same formula uses counting measure on the singleton \(F^\perp\). The theorem bounds the $d$th root of this section volume below by $e^{-\sqrt6}/(L_K\sqrt{2\pi e})$ at all translations of norm at most $\sqrt3L_K$. The cube uniform on $[-\sqrt3,\sqrt3]^d$ is isotropic and gives zero density just past $\sqrt3 e_1$. Products with further cubes give the same obstruction for actual positive-dimensional sections. The absolute density constant above need not be sharp.
-The endpoint also distinguishes representatives of a density. The uniform density that is positive on the \emph{open} isotropic cube and zero on its boundary is still even and log-concave; it vanishes at \(\sqrt3 e_1\). For any radius strictly below \(\sqrt3\), the ball lies in the interior of the support by the inclusion above. Every log-concave representative is continuous there and agrees with its upper semicontinuous version. Thus Yu's request for some radius greater than one holds for either convention, while the closed sharp endpoint uses the representative specified in the theorem.
+The next result uses the extra concavity of $v^{1/m}$ on the projection
+of $K$ when $m\ge1$.
 
-\section{Relation to previous work}
-Yu asks for $\delta_d>1$ in the level-set inclusion \cite[Section~5.3.3]{yu}. If the covariance is $L^2I_d$, the change of variables $g(x)=L^d f(Lx)$ takes the unit-covariance bound back to a ball of radius $\sqrt3 L$. Melbourne, Tkocz and Wyczesany obtain the sharp hyperplane endpoint \cite{mtw}; Jakimiuk, Murawski and Nayar investigate noncentral hyperplane constants \cite{jmn}. The cube fixes the radius even when the density constant may depend on $d$.
+\begin{main}\label{sections}
+Let $1\le d<n$. For $r=\norm y/L_K\le\sqrt3$,
+\begin{equation}\label{sec}
+ \frac{v(y)}{v(0)}
+ \ge\left(1-\frac{a_d}{a_n}\frac r{\sqrt3}\right)^{m},
+ \qquad v(y)^{1/d}\ge\frac{c_*}{L_K}.
+\end{equation}
+For each $n,d$ a single body and direction attain the ratio bound for
+all these radii. At any larger radius there are empty sections.
+\end{main}
 
-\section{Formal statement and verification}
-The target \texttt{density\_theorem} gives both inequalities of Theorem~1 in positive integer dimension. The target \texttt{section\_lower} writes the body in orthogonal product coordinates and bounds the fiber over a vector $y$ with $\|y\|\le\sqrt3 L_K$. An orthonormal change of coordinates identifies an arbitrary slicing plane with a coordinate plane and preserves the induced Lebesgue measures. The package also compares the directional moment bound, the section density, and the cube sharpness statements.
+At fixed $d$, the first expression on the right of \eqref{sec}
+converges to the exponential in \eqref{log} as $m\to\infty$.
+The sharp constants here concern ratios. Optimizing the absolute
+lower bounds entails controlling the peak at the same time. For
+hyperplanes, Jakimiuk, Murawski and Nayar \cite{jmn} study sharp
+absolute bounds in the limit of high ambient dimension.
 
-\href{https://github.com/VictorLiwentao/math/blob/ca036a4aa22232b56845bf8b577406947fb991a5/lean/Statements/DecemberRelease.lean#L67}{Short mathlib statement} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/Statements/SharpRadiusSections.lean#L1040}{reference theorem} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/2baec69d54970e25224c39268b54c09e53cf9876/lean/SolvedProblems/SharpRadiusDensity.lean#L12}{Proof of \nolinkurl{density_theorem}} \(\cdot\) \href{https://github.com/VictorLiwentao/math/blob/b356f15a0ffc2fb25f4f4843e60e53e0c64d797f/lean/submissions/sharp-radius-all-sections/comparator.json}{comparator targets}. \href{https://github.com/VictorLiwentao/math/blob/main/docs/research-release.md}{Release record and reproduction commands}.
+\paragraph{Why one level suffices.}
+The marginal in a direction $u$ integrates $f$ over hyperplanes.
+A lower bound on these integrals does not supply a lower bound on
+$f$ at a given point. Instead we disintegrate $f$ into uniform laws on
+nested convex sets. Their widths control the variance of each marginal.
+The key step is to translate this average control into a lower bound on
+the width of a \emph{single} level, the same in every direction. The
+root mean square of the random level is exactly the parameter for which
+a supporting line gives this transfer.
+\section{From variance to an inscribed ball}
+For a symmetric convex body $C\subset\R^d$ define
+$h_C(u)=\max_{x\in C}\ip{x}{u}$ for unit $u$.
 
-\filbreak
+\begin{lemma}\label{uniform}
+If $Y$ is uniform on $C$, then
+$\E\ip{Y}{u}^2\le h_C(u)^2/3$.
+\end{lemma}
+\begin{proof}
+Write $h=h_C(u)$. The projection has a symmetric unimodal density $p$
+on $[-h,h]$. For $d=1$ it is uniform. For $d>1$ the Brunn--Minkowski
+inequality \cite{gardner} applied to parallel fibers makes
+$p^{1/(d-1)}$ concave in the interior of its support, so $p$ is
+nonincreasing on the positive half-axis. Its positive superlevel sets
+are intervals of radii $r(b)\le h$ up to endpoints, taking radius zero
+for empty levels. Layer integration yields
+\[
+ \int t^2p(t)\dd t=\int_0^\infty\frac{2r(b)^3}{3}\dd b
+ \le\frac{h^2}{3}\int_0^\infty 2r(b)\dd b=\frac{h^2}{3}.
+\]
+Equality holds when the projection is uniform on the full interval.
+\end{proof}
+
+\begin{lemma}\label{random}
+Suppose $X$ is isotropic and, conditionally on $S=s$, uniform on a
+symmetric convex body $C_s$. Assume $S$ takes values in $(0,b)$, where
+$b$ may be infinite, the bodies are nested increasingly, and
+\[
+ (1-\lambda)C_s+\lambda C_t\subseteq C_{(1-\lambda)s+\lambda t}
+ \qquad(0\le\lambda\le1).
+\]
+If $\sqrt{\E S^2}\le a<b$, then $C_a$ contains the closed Euclidean
+ball of radius $\sqrt3$ about zero.
+\end{lemma}
+\begin{proof}
+Fix $u$. The function $h(s)=h_{C_s}(u)$ is nonnegative, nondecreasing
+and concave. A supporting line from above at $a$ has the form $A+Bs$.
+Monotonicity forces $B\ge0$, and $h(s)\ge0$ as $s\downarrow0$ forces
+$A\ge0$. Thus
+\[
+ \sqrt{\E h(S)^2}\le \norm{A+BS}_{L_2}
+ \le A+B\sqrt{\E S^2}\le A+Ba=h(a).
+\]
+By conditional expectation and Lemma~\ref{uniform},
+$1=\E\ip{X}{u}^2\le\E h(S)^2/3$. Hence $h_{C_a}(u)\ge\sqrt3$ for
+every unit $u$. Intersecting the closed supporting halfspaces proves
+the inclusion.
+\end{proof}
+
+\section{The level distribution}
+We give a common argument for log-concave densities and densities for
+which $f^{1/m}$ is concave on the positive set, for $m>0$. In both
+cases $f$ is even, isotropic and upper semicontinuous. In the second
+case we require the positive set to be convex. Put $f_*=f(0)$ and
+write $f(x)=f_*\,w(V(x))$ with the following conventions on that set.
+\[
+\begin{array}{lccc}
+\toprule
+ &V(x)&w(s)&0<s<b\\ \midrule
+\text{logarithmic} &-\log(f(x)/f_*)&e^{-s}&0<s<\infty\\
+\text{power} &1-(f(x)/f_*)^{1/m}&(1-s)^m&0<s<1\\
+\bottomrule
+\end{array}
+\]
+Set $V=+\infty$ off the positive set and $w(+\infty)=0$.
+Both potentials are convex with $V(0)=0$. In each case
+$C_s=\{V\le s\}$ is a symmetric convex body for $0<s<b$. Indeed zero
+is interior to the positive set by symmetry and full dimension, and
+continuity there supplies an interior ball. The levels are closed by
+upper semicontinuity and have finite volume by integrability. A convex
+set with interior and finite volume is bounded.
+Consider the joint density of $(X,S)$ given by
+\[
+ f_*\,(-w'(s))\,\mathbf 1_{\{x\in C_s\}},\qquad 0<s<b.
+\]
+Integration over $s$ gives $f(x)$, including on its zero set.
+Conditional on $S=s$ the law is uniform on $C_s$, and convexity of
+$V$ gives the nesting and interpolation in Lemma~\ref{random}.
+The density of $S$ is $f_*\,(-w'(s))\vol_d(C_s)$.
+
+\begin{lemma}\label{compare}
+Let $G$ have density proportional to $s^d(-w'(s))$ on $(0,b)$. Then
+\[
+ \E S^2\le \E G^2=
+ \begin{cases}
+ a_d^2&\text{in the logarithmic case},\\
+ a_d^2/((d+m+1)(d+m+2))&\text{in the power case}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For $s\ge r>0$ in the level interval, convexity and $V(0)=0$ give
+$C_s/s\subseteq C_r/r$. Thus the ratio of the two densities, proportional
+to $\vol_d(C_s)/s^d$, is nonincreasing. The difference of densities is
+nonnegative before a crossing point and nonpositive after it, unless
+they agree almost everywhere. Hence $\Pr(S>t)\le\Pr(G>t)$ for all $t$,
+which gives the moment inequality by tail integration. The comparison
+law is $\mathrm{Gamma}(d+1,1)$ or $\mathrm{Beta}(d+1,m)$, respectively.
+Taking the ratio of the integrals of $s^{d+2}(-w'(s))$ and
+$s^d(-w'(s))$ gives the displayed values.
+\end{proof}
+\begin{proof}[Proof of the estimates in Theorem~\ref{density}]
+In the logarithmic case take $a=a_d$ in Lemma~\ref{random}.
+For $\norm x=r\le\sqrt3$, convexity along the segment from zero to
+$\sqrt3\,x/r$ gives $V(x)\le a_d r/\sqrt3$ when $r>0$, and the same
+holds at zero. This proves the ratio bound.
+
+For the absolute estimate let $\varphi$ be the standard Gaussian
+density. Jensen's inequality and $\E\norm X^2=d$ give
+\[
+ \log f_*\ge \E\log\varphi(X)
+       =-\tfrac d2\log(2\pi e).
+\]
+Indeed $\E\varphi(X)=\int\varphi f\le f_*$. Now apply $a_d/d\le\sqrt6$
+in \eqref{log}.
+\end{proof}
+
+\begin{proof}[Proof of the estimates in Theorem~\ref{sections}]
+The orthogonal projection of a uniform point of $K$, divided by $L_K$,
+has even isotropic density $f(x)=L_K^d v(L_K x)$ on $F$, by Fubini.
+For $y_j\to y$, closedness gives
+$\limsup_j\mathbf 1_K(y_j+w)\le\mathbf 1_K(y+w)$ for every $w\in F^\perp$.
+The indicators are dominated by that of a fixed bounded ball in
+$F^\perp$. Reverse Fatou gives upper semicontinuity of $v$. This
+ensures that our conclusion holds for the actual sections, including
+boundary fibers.
+
+Convexity of $K$ and Brunn--Minkowski in $F^\perp$ give concavity of
+$v^{1/m}$ on the projection. In particular $f$ is log-concave, so the
+absolute estimate follows from Theorem~\ref{density}. Using the power
+case of Lemma~\ref{compare} in Lemma~\ref{random} gives the smaller level
+$a=a_d/a_n$. As before, evaluate the potential on the segment from
+zero to the sphere of radius $\sqrt3$. This yields
+$1-(f(x)/f(0))^{1/m}\le a_d\norm x/(a_n\sqrt3)$, giving \eqref{sec}
+at $x=y/L_K$.
+\end{proof}
+\section{Sharpness of both profiles}
+For equality in the proof we want homothetic level sets, so that the
+level comparison is exact, and uniform one-dimensional projections,
+so that Lemma~\ref{uniform} is exact. Cubes have both properties along
+their coordinate axes.
+
+\paragraph{The density profile.}
+Take the probability density proportional to
+$\exp(-\norm{x}_\infty/R)$ with $R=\sqrt3/a_d$. Its level sets $C_s$
+are cubes of half-side $Rs$. Thus $S$ has the comparison gamma law.
+Each coordinate has variance $R^2\E S^2/3=1$ and cross-covariances
+vanish by reflection. At $x=r e_1$ the ratio to the peak is precisely
+$\exp(-a_d r/\sqrt3)$.
+
+\paragraph{The section profile.}
+For $n=d+m$ write $R_j=\sqrt3\,a_n/a_j$ for $j=d,m$. Consider the
+convex body
+\begin{equation}\label{join}
+ K_0=\left\{(x,z)\in\R^d\times\R^m:
+ \frac{\norm{x}_\infty}{R_d}+\frac{\norm{z}_\infty}{R_m}\le1\right\}.
+\end{equation}
+Above $x$ with $\norm{x}_\infty<R_d$, the fiber is a cube of half-side
+$R_m(1-\norm{x}_\infty/R_d)$. The first marginal density is therefore
+proportional to $(1-\norm{x}_\infty/R_d)_+^m$. In the power
+representation its level sets are cubes of half-side $R_ds$.
+The level variable has exactly the $\mathrm{Beta}(d+1,m)$ law, so each
+first-block coordinate has variance
+\[
+ \frac{R_d^2}3\frac{a_d^2}{a_n^2}=1 .
+\]
+Interchanging $d,m$ proves the same for the other block. Sign symmetries
+kill every cross-covariance. Thus the uniform law on $K_0$ has covariance
+$I_n$.
+Set $\lambda=\vol_n(K_0)^{-1/n}$ and $K=\lambda K_0$. Then
+$\vol_n(K)=1$ and $L_K=\lambda$. At $y=\lambda r e_1$ in the first
+block, all scale factors cancel from the ratio of fiber volumes, leaving
+$(1-r/R_d)^m$. This proves attainment in \eqref{sec} at every indicated
+radius. Rotations allow any prescribed translation direction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.06,font=\small]
+\fill[ink!8] (-2.7,0)--(0,1.45)--(2.7,0)--(0,-1.45)--cycle;
+\draw[ink,thick] (-2.7,0)--(0,1.45)--(2.7,0)--(0,-1.45)--cycle;
+\draw[->] (-3.1,0)--(3.1,0) node[right] {$x$};
+\draw[ink,line width=1.6pt] (0,-1.45)--(0,1.45);
+\draw[ink,line width=1.6pt] (1.35,-.725)--(1.35,.725);
+\node[above] at (0,1.45) {central};
+\node[above right] at (1.35,.725) {translated};
+\node[below] at (1.35,-.725) {$r$};
+\node[below right] at (2.7,0) {$R_d$};
+\end{tikzpicture}
+\caption{A coordinate plane of \eqref{join}. Each of the $m$ fiber
+coordinates has the same length ratio $1-r/R_d$, so the volume ratio
+is its $m$th power. The axes are drawn at different scales.}
+\end{figure}
+
+\paragraph{The endpoint.}
+The uniform law on $[-\sqrt3,\sqrt3]^d$ is isotropic and its density
+vanishes at $r e_1$ for $r>\sqrt3$. Similarly the volume-one cube
+$[-1/2,1/2]^n$ has $L_K=1/\sqrt{12}$. Its coordinate sections are
+empty as soon as the translation along the first coordinate exceeds
+$\sqrt3 L_K$. These examples prove the sharp radius in both theorems.
+For a general density the representative matters at the endpoint.
+Taking the uniform density on the open cube and setting it to zero on
+the boundary preserves log-concavity but gives zero at $\sqrt3\, e_1$.
+Every smaller ball lies in the interior of the support, where log-concave
+representatives agree by continuity. For covariance $L^2I_d$ apply
+Theorem~\ref{density} to $L^d f(Lx)$. This gives the radius $\sqrt3 L$
+for the upper semicontinuous representative and any smaller radius
+under either convention.
+
+\section{Formalization and checks}
+The Lean 4 proof of
+\href{\arch/lean/SolvedProblems/SharpRadiusDensity.lean\#L12}{\texttt{density\_theorem}}
+gives the uniform estimates $e^{-a_d} f(0)$ and $c_*^d$ on the closed
+ball. In product coordinates, \decl{40}{section\_density} and
+\decl{89}{section\_lower} give the marginal and the absolute section
+bound, also allowing a zero-dimensional fiber.
+The cube arguments for the optimal radius are
+\href{\arch/lean/SolvedProblems/SharpIsotropicCube.lean\#L130}{\texttt{sharpness}}
+and \href{\arch/lean/SolvedProblems/SharpIsotropicCube.lean\#L154}{\texttt{section\_sharpness}}.
+
+The radius-dependent profiles, the beta comparison and the equality
+examples for the ratios are written arguments. The companion
+\texttt{check\_profiles.py} independently integrates polynomial weights
+in selected dimensions to check the covariance normalization in both
+blocks of \eqref{join}.
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{2pt}
 \bibitem{yu} S. Yu. \href{https://udspace.udel.edu/items/649f5f61-d04e-44cd-99f7-62f57e7f7cbf}{Volume, entropy, and concentration in convex geometry and high-dimensional probability}. Ph.D. dissertation, University of Delaware (2026), Section 5.3.3, pp.~80--81.
