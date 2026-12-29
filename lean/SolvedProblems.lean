@@ -368,3 +368,6 @@ public import SolvedProblems.MadimanExplicit
 public import SolvedProblems.FiniteMomentTransport
 public import SolvedProblems.CompactDyadicMagnitude
 public import SolvedProblems.SibsonKL
+public import SolvedProblems.SharpPower
+public import SolvedProblems.SharpExpEquality
+public import SolvedProblems.SharpJoinEquality
