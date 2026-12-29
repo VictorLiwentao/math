@@ -371,3 +371,5 @@ public import SolvedProblems.SibsonKL
 public import SolvedProblems.SharpPower
 public import SolvedProblems.SharpExpEquality
 public import SolvedProblems.SharpJoinEquality
+public import SolvedProblems.FiniteMomentTheoremB
+public import SolvedProblems.CompactDyadicPositive

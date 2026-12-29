@@ -112,6 +112,32 @@ lemma Silent.integrable {k : ℕ} {g : Plane → ℝ} (h : Silent k g) : Integra
 lemma Silent.zero {k : ℕ} {g : Plane → ℝ} (h : Silent k g) : ∫ x, g x = 0 := by
   simpa [monomial] using (h.moments 0 0 (by omega)).2
 
+/-- Quantitative support of planar halfspace perturbations. -/
+def Controlled (r : ℝ) (g : Plane → ℝ) :=
+  ∀ a b s : ℝ, |a| ≤ 1 → (∫ p in {p : Plane | a*p.1+b*p.2 ≤ s}, g p) ≠ 0 →
+    |a+b| ≤ r ∧ |s| ≤ r
+
+lemma controlled {g : Plane → ℝ} {r : ℝ}
+    (vert : ∀ S : Set ℝ, MeasurableSet S → (∫ p in {p : Plane | p.2∈S},g p)=0)
+    (active : ∀ t s : ℝ, ((∫ p in {p : Plane | p.1+t*p.2≤s},g p)≠0 ∨
+      (∫ p in {p : Plane | s≤p.1+t*p.2},g p)≠0) → |t+1|<r ∧ |s|<r) :
+    Controlled r g := by
+  intro a b s ha nz
+  by_cases h : a = 0
+  · apply False.elim; apply nz
+    simpa [h] using vert {y : ℝ | b*y ≤ s} (measurableSet_le (by fun_prop) measurable_const)
+  have e (p : Plane) : a*p.1+b*p.2 = a*(p.1+b/a*p.2) := by field_simp
+  have hh : |b/a+1| < r ∧ |s/a| < r := by
+    apply active
+    rcases lt_or_gt_of_ne h with hn | hp
+    · right; simp_rw [div_le_iff_of_neg hn, mul_comm (_+_) a, ←e]; exact nz
+    · left; simp_rw [le_div_iff₀ hp,mul_comm (_+_) a,←e]; exact nz
+  have q (x : ℝ) (hx : |x| < r) : |x*a| ≤ r := by
+    rw [abs_mul]
+    exact (mul_le_of_le_one_right (abs_nonneg _) ha).trans hx.le
+  simpa only [add_mul,div_mul_cancel₀ _ h,one_mul,add_comm b a] using
+    And.intro (q _ hh.1) (q _ hh.2)
+
 /-- One prescribed angular profile. Retain the exact cumulative formula
 when taking the real component of the complex ridge. -/
 lemma prescribed_profile (k : ℕ) {δ : ℝ}
@@ -124,7 +150,7 @@ lemma prescribed_profile (k : ℕ) {δ : ℝ}
     (hb : ∀ s, iteratedDeriv m (b : ℝ → ℂ) s ≠ 0 → |s| < δ)
     (L : ℂ →L[ℝ] ℝ) (l1 : ‖L‖ = 1) :
     ∃ (g : Plane → ℝ) (R : ℝ), 0 < R ∧ (∀ p, |g p| ≤ R * baseline k p) ∧
-      Silent k g ∧ ∀ t s, ∫ p in lowerCut (t,s), g p =
+      Silent k g ∧ Controlled δ g ∧ ∀ t s, ∫ p in lowerCut (t,s), g p =
         L (a t * iteratedDeriv m (b : ℝ → ℂ) s) := by
   obtain ⟨h,sh,ih,⟨C,bnd⟩,proj,vert⟩ := ridge_witness a b ca (fun t h => (ha t h).2) n (by omega)
   have ms (i j : ℕ) (q : i+j≤k) := decay_moment sh.continuous bnd i j (by omega)
@@ -142,7 +168,7 @@ lemma prescribed_profile (k : ℕ) {δ : ℝ}
     simp_rw [proj, integral_const_mul]
     rw [diffmap_coe, hm, (cumulative_derivative b cb m s).2]
   obtain ⟨c,cp,low⟩ := baseline_lower k
-  refine ⟨g, (|C|+1)/c, by positivity, ?_, ⟨L.contDiff.comp sh, ?_, ?_⟩, lower⟩
+  refine ⟨g, (|C|+1)/c, by positivity, ?_, ⟨L.contDiff.comp sh, ?_, ?_⟩, ?_, lower⟩
   · intro p
     have hL := L.le_opNorm (h p)
     rw [l1, one_mul, Real.norm_eq_abs] at hL
@@ -172,11 +198,23 @@ lemma prescribed_profile (k : ℕ) {δ : ℝ}
       rw [lower, upper] at nz
       exact ⟨(ha t (by intro e; simp [e] at nz)).1, hb s (by intro e; simp [e] at nz)⟩
 
-lemma separating_profiles (k : ℕ) :
+  · apply controlled
+    · intro S hS
+      change (∫ p in _, L (h p)) = _
+      rw [L.integral_comp_comm ih.integrableOn, vertical_cutIntegral h ih S hS vert, map_zero]
+    · intro t s nz
+      change (∫ p in lowerCut (t,s), g p) ≠ 0 ∨ (∫ p in upperCut (t,s), g p) ≠ 0 at nz
+      rw [lower, upper] at nz
+      exact ⟨(ha t (by intro e; simp [e] at nz)).1, hb s (by intro e; simp [e] at nz)⟩
+
+lemma separating_profiles (k : ℕ) {r : ℝ} (hr : 0 < r) :
     ∃ (t : ℕ → ℝ) (g : ℕ → Plane → ℝ) (R : ℕ → ℝ) (c : ℝ),
       t 0 = -1 ∧ 0 < c ∧ ∀ i, 0 < R i ∧ (∀ p, |g i p| ≤ R i * baseline k p) ∧
-        Silent k (g i) ∧ ∀ j, (∫ p in lowerCut (t j,0), g i p) = if i = j then c else 0 := by
-  obtain ⟨δ,d,margin⟩ := inactive_rectangle k
+        Silent k (g i) ∧ Controlled r (g i) ∧ ∀ j, (∫ p in lowerCut (t j,0), g i p) = if i = j then c else 0 := by
+  obtain ⟨δ,d0,mar⟩ := inactive_rectangle k
+  have d : 0 < min δ r := lt_min d0 hr
+  have margin := fun t s (ht : |t+1| < min δ r) (hs : |s| < min δ r) =>
+    mar t s (lt_min_iff.mp ht).1 (lt_min_iff.mp hs).1
   obtain ⟨t,a,ht,h⟩ := angular_tests d
   let n := 4*(k+2)
   let m := 2*n-1
@@ -184,9 +222,12 @@ lemma separating_profiles (k : ℕ) :
   obtain ⟨L,hL,hc⟩ := positive_component h0
   choose g R hg using fun i => prescribed_profile k margin (a i) b (h i).1 cb (h i).2.1
     n m rfl (by unfold m n; omega) hb L hL
-  refine ⟨t,g,R,_,ht,hc,fun i => ⟨(hg i).1,(hg i).2.1,(hg i).2.2.1,?_⟩⟩
+  refine ⟨t,g,R,_,ht,hc,fun i => ⟨(hg i).1,(hg i).2.1,(hg i).2.2.1,?_,?_⟩⟩
+  · intro a b s ha nz
+    have hh := (hg i).2.2.2.1 a b s ha nz
+    exact ⟨hh.1.trans (min_le_right _ _),hh.2.trans (min_le_right _ _)⟩
   intro j
-  rw [(hg i).2.2.2]
+  rw [(hg i).2.2.2.2]
   by_cases hij : i = j
   · subst j
     simp [(h i).2.2.1]
@@ -236,6 +277,9 @@ lemma scale_window (n : ℕ) (g : Plane → ℝ) (h : ContDiff ℝ ∞ g)
     Real.norm_of_nonneg (by positivity)]
   exact (mul_le_mul_of_nonneg_left ((hB i x).trans (hbound i hi)) (by positivity)).trans_eq small
 
+/-- Cut off on expanding balls. On a neighborhood of any fixed point, only
+finitely many terms differ from their cutoffs. This gives local smoothness
+without needing uniform global bounds on derivatives of the ridge witnesses. -/
 lemma smooth_series {e : ℝ} (g : ℕ → Plane → ℝ) (r : ℕ → ℝ)
     (hg : ∀ n, ContDiff ℝ ∞ (g n))
     (h : ∀ n, ∀ i ≤ n, ∀ x,
@@ -313,8 +357,11 @@ structure Profiles (k : ℕ) (e : ℝ) where
   cut : ∀ i j, (∫ x in lowerCut (slope j, 0), g i x) = if i = j then gain i else 0
   smooth : ∀ z : Parameter, ContDiff ℝ ∞ (fun x => ∑' n, (z n : ℝ) * g n x)
 
-lemma profiles_exist (k : ℕ) {e : ℝ} (he : 0 < e) : Nonempty (Profiles k e) := by
-  obtain ⟨t,g,R,c,ht,hc,h⟩ := separating_profiles k
+/-- The angular profile and offset test can be confined to an arbitrarily small
+rectangle. This freedom is used again when introducing additional coordinates. -/
+lemma profiles_controlled (k : ℕ) {e ρ : ℝ} (he : 0 < e) (hρ : 0 < ρ) :
+    ∃ P : Profiles k e, ∀ i, Controlled ρ (P.g i) := by
+  obtain ⟨t,g,R,c,ht,hc,h⟩ := separating_profiles k hρ
   choose r hr using fun n => scale_window n (g n) (h n).2.2.1.smooth (h n).1 (allowance_pos he n)
   have bound (i x) : |r i * g i x| ≤ allowance e i * baseline k x := by
     rw [abs_mul, abs_of_pos (hr i).1]
@@ -325,9 +372,9 @@ lemma profiles_exist (k : ℕ) {e : ℝ} (he : 0 < e) : Nonempty (Profiles k e) 
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right (hr i).2.1 (positive_baseline k x).le
   refine ⟨⟨t,ht,fun i x => r i * g i x,fun i => (h i).2.2.1.scale (r i),
-    bound, fun i => r i*c, fun i => mul_pos (hr i).1 hc, ?_, ?_⟩⟩
+    bound, fun i => r i*c, fun i => mul_pos (hr i).1 hc, ?_, ?_⟩,?_⟩
   · intro i j
-    rw [integral_const_mul, (h i).2.2.2]
+    rw [integral_const_mul, (h i).2.2.2.2]
     split <;> simp
   · intro z
     simp_rw [← mul_assoc]
@@ -336,6 +383,15 @@ lemma profiles_exist (k : ℕ) {e : ℝ} (he : 0 < e) : Nonempty (Profiles k e) 
     refine ((allowance_sum e).summable.mul_right (baseline k x)).of_norm_bounded fun i => ?_
     rw [Real.norm_eq_abs, mul_assoc, abs_mul]
     exact (mul_le_of_le_one_left (abs_nonneg _) (param_bound z i)).trans (bound i x)
+
+  · intro i a b s ha nz
+    change (∫ p in {p : Plane | a*p.1+b*p.2 ≤ s}, r i*g i p) ≠ 0 at nz
+    rw [integral_const_mul] at nz
+    exact (h i).2.2.2.1 a b s ha (right_ne_zero_of_mul nz)
+
+lemma profiles_exist (k : ℕ) {e : ℝ} (he : 0 < e) : Nonempty (Profiles k e) := by
+  obtain ⟨P,_⟩ := profiles_controlled k he (by norm_num : (0:ℝ)<1)
+  exact ⟨P⟩
 
 namespace Profiles
 variable {k : ℕ} {e : ℝ} (P : Profiles k e)
