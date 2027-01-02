@@ -17,34 +17,34 @@ The script builds `DMM`, runs `lake env lean Audit.lean`, checks the printed axi
 
 ## Paper to Lean
 
-All declarations below are in the `DMM` namespace. File links open the corresponding source.
+The project uses homogeneous coordinates and the induced maps on projective points. Density is tested against polynomials on nonzero representatives. All declarations are in the `DMM` namespace.
 
-| Paper | Lean | Inputs and scope |
+| Statement | Lean declaration | What the proof establishes |
 | --- | --- | --- |
-| §§2, 6, 7 | [`normal`](DMM/Quintic.lean#L94), [`normal_iterate`, `factor_family`](DMM/Family.lean#L37) | Exact integral quintics and octic, the one-parameter perturbation, the product identity and factorization through a single conic on the cone. |
-| §§2, 6 | [`segre_restriction`](DMM/Segre.lean#L42), [`lattes_base`, `lattes_add`](DMM/Lattes.lean#L10) | Restriction in scaled Segre coordinates and addition formula in the generic affine chart. Identifying the map as a global elliptic quotient is a written step. |
-| §§2, 7 | [`projective_factor`](DMM/Projective.lean#L68) | The map on `Projectivization K (Fin 4 → K)` and agreement of positive iterates after the first step. Assumes the maps have no common projective zero. |
-| §§2–3 | [`ambient`](DMM/Orbit.lean#L120), [`periodic_carrier`](DMM/Correspondence.lean#L22) | Finite-component recurrence, the containment argument and finite-fiber orbit lifting. Uses incidence and dimension hypotheses. The construction of the correspondence, Raynaud's theorem and étaleness remain external. |
-| §§2–4 | [`rho_not_torsion`](DMM/Directions.lean#L29), [`branch_index`](DMM/Directions.lean#L85), [`three_directions`](DMM/Directions.lean#L106) | Infinite order for the actual complex ratio, finite branch-set separation and the scalar test on a two-by-two matrix. |
-| §5 | [`leading_order`](DMM/Leading.lean#L72) | Cancels the normal power and derives (5.3) coefficient by coefficient in integral domains, given the substitution laws, nonvanishing conditions and multiplicative orders. |
-| §§4–5 | [`support_contradiction`](DMM/Divisors.lean#L58), [`divisor_obstruction`](DMM/Divisors.lean#L120) | The first uses (5.4), disjointness and forward injectivity. The second derives the contradiction from two pre-subtraction identities, rotations and covering degrees. The geometric objects and pullback formulas are inputs. |
-| §6 | [`transfer_minor`, `exclude_zero`](DMM/Certificate.lean) | Characteristic-zero transfer and the monomial evaluation argument. No numerical matrix rank or branch-line test is asserted as a Lean theorem. |
-| §7 | [`normal_first_order`, `spectrum_escape`](DMM/Family.lean), [`family_density`](DMM/Orbit.lean#L47) | Infinitesimal response, escape from a finite spectrum and density from fiberwise data. Finiteness and invariance of the fixed-point spectrum and actual algebraic density are written inputs. |
-| §7 | [`uniform_potential`](DMM/Potential.lean#L97), [`escape_rate`](DMM/Rate.lean#L78) | Uniform convergence of normalized Euclidean log norms on all nonzero lifts above compact base-free parameter sets, continuity, scaling and functional equation. `basefree_open` gives openness in the complex topology. |
-| §7 | [`family_density_zero`](DMM/Conic.lean#L71), [`family_derivative`](DMM/Mixed.lean#L35), [`mixed_zero`](DMM/Mixed.lean#L24) | Conic charts and the common covector giving zero mixed wedge density. Uses differentiable chart data. Here “density” refers to a differential form. |
-| §7 | [`stage_limit` and `square_test`](DMM/Mixed.lean#L55), [`first_pairing`](DMM/Green.lean#L74) | Convergence on compact lifted patches and the limit argument with continuous test functionals. The integration identities, realization of these functionals by currents, fiber mass 40 and first weak limit are inputs. |
+| Construction | [`basefree_zero`](DMM/BaseFree.lean#L164) · [`projective_factor`](DMM/Projective.lean#L68) | No common projective zero of the four displayed quintics over any field of characteristic zero. Positive iterates on the curve factor through the same conic. |
+| Theorem 1.1(1) | [`rational_curve_dense`](DMM/TorsionResult.lean#L59) | Density over every algebraically closed field of characteristic zero, in particular over the algebraic closure of ℚ. |
+| Theorem 1.1(2) | [`rational_periodic_support`](DMM/AmbientResult.lean#L65) | For every positive iterate, a projective zero set over ℂ containing the curve and mapped onto itself is the whole space. |
+| Theorem 1.1(3) | [`collision_transfers`](DMM/NormalTransfer.lean#L73) · [`CM.no_collision`](DMM/ObstructionResult.lean#L80) | A collision forces two normal pullback identities. The ensuing impossibility proof still takes geometric hypotheses described below. |
+| Elliptic quotient | [`CM.lattes_semiconjugate`](DMM/EllipticLattes.lean#L35) · [`CM.eta_range`](DMM/EllipticSegre.lean#L35) · [`CM.eta_fibre_bound`](DMM/EllipticFibres.lean#L67) | The elliptic action on actual Weierstrass points induces the rational maps on the two factors. The product quotient maps onto the quadric with fibers of size at most four. |
+| Theorem 7.1, density | [`cofinite_family_dense`](DMM/TorsionResult.lean#L67) · [`total_preperiodic_dense`](DMM/TorsionFamily.lean#L45) | Fiberwise and total-space density on the base-point-free locus. The generic-fiber argument works at a transcendental parameter. |
+| Theorem 7.1, variation | [`varying_moduli`](DMM/AnalyticModuli.lean#L63) | Only finitely many complex parameters yield maps projectively conjugate to a fixed finite list from the family. |
+| Theorem 7.1, containment | [`surface_preperiodic`](DMM/SurfaceImage.lean#L99) | The octic contains the curve, maps onto the quadric and is distinct from it. The quadric maps onto itself. |
+| Theorem 7.1, Green potential | [`family_rank_tests`](DMM/AnalyticNonzero.lean) · [`residual_distributional_test`](DMM/AnalyticFirst.lean#L20) · [`green_square_pairing`](DMM/AnalyticRank.lean#L58) | Local uniform convergence and vanishing of mixed products for the approximants on moving patches. A genuine holomorphic arc in each base-free complex fiber admits a nonzero Laplacian pairing with arbitrarily small support. The limiting square calculation has explicit integration hypotheses. |
 
-## How to read the conditional statements
+## Proof routes
 
-In `divisor_obstruction`, the two arrays are coefficients of effective divisors on the periodic surface. The map `T` takes a prime curve to its image under the return map. The two arrays of residual orders have finite support. The theorem derives the obstruction without assuming disjointness. [The audit](../verification.md) explains its version of the forward-orbit argument.
+**Arithmetic density.** Start with the two commuting maps of the projective line. Each inverse level above zero is finite. The union is infinite and the other map preserves each level, so these points have finite joint orbits. A tangent line singles out an individual point of the conic. The height theorem and the Nullstellensatz lift the conic points to the intersection. On a component through a chosen representative, the pencil meets every nonempty principal open for all but finitely many parameter values. This proves density directly, without presupposing irreducibility of the intersection.
 
-For `square_test`, fix a smooth test function supported inside a compact chart. The functional `P i` pairs multiplication by a continuous function with the smooth form at stage $i+1$ wedged with the complex Hessian of the test function. The functional `L` is the analogous pairing with the limiting current. The hypotheses `swap` and `stokes` are the two integrations by parts in §7. Neither hypothesis assumes the square of the limit vanishes. Establishing those identities for actual currents and connecting every chart to the geometric family remain outside this project.
+**Periodic support.** The [tangent calculation](DMM/TangentCone.lean) and [distinct slopes](DMM/DiagonalSlopes.lean) force a polynomial vanishing along the indicated iterates to vanish on the quadric. [Noetherian stabilization](DMM/AmbientResult.lean) then rules out a proper periodic support. The argument uses equality of the image with the support.
 
-## Remaining work for a full theorem
+**Commuting maps.** The Lean argument uses translation periods in place of several of the paper’s geometric tools. The [finite-fiber argument](DMM/ObstructionFibers.lean) bounds the number of partners in a correspondence. Translating by points killed by a common iterate and applying the pigeonhole principle produces periods. The [dominance argument](DMM/ObstructionDominance.lean) extends these periods by closure. [Cancellation](DMM/NormalTransfer.lean) takes place in the polynomial ring before restricting to the quadric. The two multiplicities need not be one.
 
-1. Realize the family and its smooth curve and divisor as algebraic varieties. Establish the required open conditions and connect the explicit rank certificates to their homogeneous ideals.
-2. Construct the elliptic quotient and periodic correspondence, its torsion translate, its two projections and the Gauss branch and degree data. Instantiate the divisor calculation with those maps.
-3. Formalize specialness over the geometric generic field, polarization, conjugacy invariants and the minimal relative dimension.
-4. Construct the currents, the chart pairings and the global integration on the family, including the first-power test. Combine these with the algebraic results in the two theorem statements.
+## What remains
 
-Section 8 is an independent written observation.
+- The project needs the geometric conclusions for the smooth complete intersections and their pullbacks.
+- [`CM.no_collision`](DMM/ObstructionResult.lean#L80) quantifies over projective maps presented by homogeneous forms of degree greater than one, arbitrary exponents and arbitrary positive commuting iterates. Its [remaining inputs](DMM/ObstructionReduction.lean) include a compact Hausdorff topological group structure on the complex elliptic points, density of the growing kernels, divisibility, the geometry of the periodic incidence and its period maps, and intersection and pullback facts for curves. Those inputs still need proofs for this example.
+- For Theorem 7.1 the calculation of minimal relative special dimension needs the geometric obstruction over the generic field. For Green rank, the local analytic tests must be identified with the global currents. The two integrations by parts in `green_square_pairing` are hypotheses. Neither the first-power pairing on an arc nor convergence of the mixed forms alone proves the assertion about the global wedge product.
+
+## Certificate recovery
+
+The optional [recovery program](recover_certificates.py) reconstructs the four base-point certificates and the four certificates used to exclude points on the quadric above the specified diagonal point. Install the [paper dependencies](../requirements.txt) and run `python3 recover_certificates.py` from here. It compares recovered data with the committed Lean constants. Lean reduces the polynomial identities independently of Python.

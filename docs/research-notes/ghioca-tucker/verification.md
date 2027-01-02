@@ -26,7 +26,10 @@ For the explicit member, [the computation](check.py) checks the conjugate additi
 
 **5. Normal orders.** The common image hypersurface may be singular. Compare homogeneous equations at the generic point of the smooth quadric before restricting. Dominance makes the three residual factors nonzero there. Both orders of the witness are allowed to be greater than one. The return order of the hypersurface is forced to be one. The last terms agree after pullback because the two maps to the hypersurface agree as morphisms. Equality of divisor classes alone would lose the prime-by-prime contradiction. One prime outside a fixed finite residual support would have every sufficiently late return in that support. Its projected images are all different by Lemma 4.2.
 
-### Relation to the Lean divisor proof
+### Two formal routes to the obstruction
+
+The [current reduction](lean/DMM/ObstructionResult.lean#L80) works with actual Weierstrass points and homogeneous presentations of the commuting maps. It deduces a contradiction from the [listed geometric inputs](lean/DMM/ObstructionReduction.lean). The calculation below describes the earlier abstract divisor argument. The [coverage table](lean/README.md#paper-to-lean) separates these reductions from unconditional statements.
+
 
 In [`divisor_obstruction`](lean/DMM/Divisors.lean#L120), let the index set consist of prime curves on the periodic surface and let the map `T` on indices be direct image by the return map. For a prime $J$ in one of the two lists, set $H=2g(C)-2$, $\chi(J)=2g(J)-2$, $A=\int_C\omega$ and $M(J)=\int_J u^*\omega$. The two scale factors are 1 and $|\lambda|^2$. The `Sheet` identities express Riemann–Hurwitz for an étale cover of degree $d$ and integration of the same area form.
 

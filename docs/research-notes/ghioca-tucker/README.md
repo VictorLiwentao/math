@@ -10,7 +10,7 @@ A quintic endomorphism of projective three-space sends a smooth curve onto a con
 
 **Theorem 7.1** varies a coefficient of the quintic. The resulting family varies in moduli and has dense preperiodic points even on the geometric generic curve. Its Green rank is one and its relative special dimension is two, with the definition of [DeMarco and Mavraki](https://arxiv.org/abs/2407.10894v2).
 
-Both theorems have written proofs. The [Lean project](lean/) verifies selected arguments, including the polynomial identities, the obstruction from divisor data, uniform convergence of log norms and a mixed-form calculation. It does not formally establish either theorem in full.
+Both theorems have written proofs. The [Lean project](lean/) proves the density and periodic-support assertions of Theorem 1.1, geometric generic and total-space density for the family, and variation in projective conjugacy classes. It also proves the normal pullback identities and analytic tests on the Green potential. It does not formally establish either theorem in full.
 
 ## Relation to other work
 

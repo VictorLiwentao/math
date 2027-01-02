@@ -1,0 +1,11 @@
+import DMM.ChartData
+
+namespace DMM.Bezout
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 10000
+
+theorem identity1 : merge (padGrid 6) (total lhs c1X c1Y c1Z c1W) =
+    merge (padGrid 6) (merge (constGrid n1) (total rhs c1X c1Y c1Z c1W)) := by
+  rfl
+
+end DMM.Bezout
