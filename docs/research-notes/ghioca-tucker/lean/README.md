@@ -2,7 +2,7 @@
 
 [Paper](../dmm.pdf) · [Proof audit](../verification.md) · [Module imports](DMM.lean) · [Axiom audit](Audit.lean) · [Recorded output](axioms.txt)
 
-**Partial formalization.** Theorems 1.1 and 7.1 are written proofs. This project has no Lean declaration establishing either theorem in full. The table identifies the strongest conclusions and the inputs that remain mathematical arguments.
+**Partial formalization.** Theorems 1.1 and 7.1 are written proofs. This project has no Lean declaration establishing either theorem in full. [Theorem statements](DMM/Theorems.lean) collect the conclusions. [`open_family`](DMM/Theorems.lean#L42) is unconditional. [`rational_of_geometry`](DMM/Theorems.lean#L68) and [`varying_of_geometry`](DMM/Theorems.lean#L87) require the explicit elliptic hypotheses in [`CM.Geometry`](DMM/GeometricReduction.lean).
 
 ## Replay
 
@@ -41,6 +41,7 @@ The project uses homogeneous coordinates and the induced maps on projective poin
 | Theorem 7.1, variation | [`varying_moduli`](DMM/AnalyticModuli.lean#L63) | Only finitely many complex parameters yield maps projectively conjugate to a fixed finite list from the family. |
 | Theorem 7.1, containment | [`surface_preperiodic`](DMM/SurfaceImage.lean#L99) | The octic contains the curve, maps onto the quadric and is distinct from it. The quadric maps onto itself. |
 | Theorem 7.1, generic fiber | [`geometric_generic_fiber`](DMM/FiberResults.lean#L27) · [`CM.generic_minimum`](DMM/GeometricReduction.lean) | Density, full periodic support and the dimension-two witness hold over the algebraic closure of ℂ(T). Minimality uses the geometric input below. |
+| Theorem 7.1, rank tests | [`BT.detected_rank_one`](DMM/AnalyticPowers.lean#L59) · [`BT.green_current_descent`](DMM/AnalyticProjective.lean) | Among the powers on two-dimensional holomorphic test domains, the largest with a nonzero germ is one. Two projective lifts on the same domain give the same current on overlap, including for continuous weights. |
 | Theorem 7.1, Green potential | [`BT.local_rank_tests`](DMM/AnalyticCriterion.lean#L33) · [`BT.local_green_square`](DMM/AnalyticBedford.lean#L80) | On a holomorphic disk in each good fiber, a compactly supported Laplacian test detects the first power. In every moving surface parametrization, the local Hessian current exists and its Bedford–Taylor square vanishes. |
 
 ## Proof routes
@@ -59,11 +60,13 @@ The project uses homogeneous coordinates and the induced maps on projective poin
 
 **Local current calculation.** The [integration by parts](DMM/AnalyticAdjoint.lean) identifies the distributional limit of the smooth Hessians. [Positivity and cutoff estimates](DMM/AnalyticMass.lean) bound each entry in total variation on a smaller neighborhood. [Weak limits](DMM/AnalyticWeak.lean) act on continuous weights, and [uniqueness](DMM/LineWeakUnique.lean) allows any such realization on tests supported there. The [mixed integral](DMM/AnalyticMixedTest.lean) vanishes before passing to the limit by the conic factorization. The [local square theorem](DMM/AnalyticBedford.lean) combines these steps without hypotheses about the integration identities or existence of the limiting actions.
 
+**Comparing the two powers.** A first-power test on a disk can be made into a test on a surface domain by adjoining a free second variable. The map ignores that variable. A [product test function](DMM/AnalyticTensor.lean) has a first diagonal complex Hessian entry equal to the Laplacian of the disk test times the second bump. Its integral factors and [remains nonzero](DMM/AnalyticSurfaceTest.lean). A nonzero germ can be detected inside any neighborhood, so the choice of cutoff is immaterial. In the other direction, every surface parametrization permits a smaller neighborhood where all square tests vanish. [Comparison on intersections](DMM/AnalyticPowers.lean) rules out a nonzero square germ for any other realization. For a change of lift, the difference of potentials is [locally the real part of a holomorphic logarithm](DMM/AnalyticOverlap.lean). [Distributional descent](DMM/AnalyticDescent.lean) gives equality on the overlap.
+
 ## What remains
 
 - The [geometric reduction](DMM/GeometricReduction.lean) quantifies over arbitrary homogeneous presentations of degree greater than one and arbitrary positive commuting iterates. The missing input is a realization of `CM.Geometry` on the actual elliptic product. This includes its compact Hausdorff group topology, density of the expanding kernels, the algebraic closed families and their dimension and projection properties, the local branch condition on the inverse curves, and complex multiplication for entries of period homomorphisms. [Divisibility follows from density](DMM/EllipticDivision.lean). The [inverse sheet proof](DMM/SheetConclusion.lean) derives global irreducibility from the stated inputs.
 - The [relative dimension model](DMM/RelativeSpecial.lean) uses homogeneous presentations on the ambient projective space and commutation on a closed support. The paper explains why the full-support result permits this presentation for a putative witness to specialness of the curve. Lean provides the dimension-two candidate unconditionally. The lower bound still uses the complex geometric reduction after [transporting the generic fiber](DMM/TransportResult.lean).
-- The Green tests are local statements in analytic coordinates. The step identifying them with the global current on the smooth total space, including the restriction argument for the disk, remains in the paper. No theorem in this project asserts the global rank equality in a framework of currents on projective families.
+- The Green tests are local statements in analytic coordinates. The step identifying them with the global current on the smooth total space, including the comparison of powers with the pushforward under the inclusion, remains in the paper. The [written comparison](../verification.md#comparison-with-the-global-rank) explains the implication from the parametrized version to the formulation in the paper.
 
 ## Certificate recovery
 

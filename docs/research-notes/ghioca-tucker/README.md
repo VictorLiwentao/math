@@ -10,7 +10,7 @@ A quintic endomorphism of projective three-space sends a smooth curve onto a con
 
 **Theorem 7.1** varies a coefficient of the quintic. The resulting family varies in moduli and has dense preperiodic points even on the geometric generic curve. Its Green rank is one and its relative special dimension is two, with the definition of [DeMarco and Mavraki](https://arxiv.org/abs/2407.10894v2).
 
-Both theorems have written proofs. The [Lean project](lean/) proves the [rational and generic fiber results](lean/DMM/FiberResults.lean), including primeness, density and periodic support. It proves variation in moduli and the [local Green current tests](lean/DMM/AnalyticCriterion.lean). The [commuting-map obstruction](lean/DMM/GeometricReduction.lean) still requires elliptic geometry, and the comparison with the global current remains a written step. Neither theorem is fully formalized.
+Both theorems have written proofs. The [Lean project](lean/) proves the [rational and generic fiber results](lean/DMM/FiberResults.lean), including primeness, density and periodic support. The [common-open theorem](lean/DMM/Theorems.lean#L42) includes variation in moduli and [rank one on parametrized test domains](lean/DMM/AnalyticPowers.lean#L59). The [commuting-map obstruction](lean/DMM/GeometricReduction.lean) still requires elliptic geometry, and the comparison with the global current remains a written step. Neither theorem is fully formalized.
 
 ## Relation to other work
 

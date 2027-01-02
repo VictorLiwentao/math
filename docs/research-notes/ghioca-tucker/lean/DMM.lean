@@ -11,6 +11,8 @@ import DMM.AnalyticConvolution
 import DMM.AnalyticCriterion
 import DMM.AnalyticCurl
 import DMM.AnalyticCurrent
+import DMM.AnalyticDescent
+import DMM.AnalyticDiskPatch
 import DMM.AnalyticDistribution
 import DMM.AnalyticFactor
 import DMM.AnalyticFiber
@@ -31,15 +33,20 @@ import DMM.AnalyticModuliSpectrum
 import DMM.AnalyticMollify
 import DMM.AnalyticNonzero
 import DMM.AnalyticOrder
+import DMM.AnalyticOverlap
 import DMM.AnalyticPair
 import DMM.AnalyticParts
 import DMM.AnalyticPerfect
 import DMM.AnalyticPoint
+import DMM.AnalyticPowers
+import DMM.AnalyticProjective
 import DMM.AnalyticRank
 import DMM.AnalyticRoot
 import DMM.AnalyticRow
 import DMM.AnalyticSegre
 import DMM.AnalyticSquare
+import DMM.AnalyticSurfaceTest
+import DMM.AnalyticTensor
 import DMM.AnalyticTest
 import DMM.AnalyticTranscendental
 import DMM.AnalyticWeak
@@ -242,6 +249,7 @@ import DMM.Specialize
 import DMM.StableDeep
 import DMM.SurfaceImage
 import DMM.TangentCone
+import DMM.Theorems
 import DMM.Torsion
 import DMM.TorsionComponent
 import DMM.TorsionCurve
