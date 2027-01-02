@@ -35,7 +35,7 @@ Browse the projects by subject below. A project may have several papers, a short
 
 ### Logic and dynamics
 
-- **Arithmetic dynamics** · [Ghioca–Tucker over the rationals and a varying family](ghioca-tucker/) · [Proof checks](ghioca-tucker/verification.md) · [Lean proofs of density, periodic support and variation](ghioca-tucker/lean/)
+- **Arithmetic dynamics** · [Ghioca–Tucker over the rationals and a varying family](ghioca-tucker/) · [Proof checks](ghioca-tucker/verification.md) · [Lean proofs of primeness, density, periodic support and local Green tests](ghioca-tucker/lean/)
 - **Equidecomposition** · [Unified paper](borel-unified/) · [Earlier Euclidean proof](borel-equidecomposition/) · [Five geometric actions](borel-five-actions/) · [Cantor actions and analysis](cantor-actions-and-analysis/) · [Hyperfinite unions](hyperfinite-unions/)
 - **Models and computation** · [Domino problems on groups](ballier-stein-domino/) · [Profinite groups and effective dimension](profinite-groups-and-effective-dimension/) · [Vaught’s conjecture](vaught-elementary-envelope/) · [Ulm theory](ulm-test-problems/) · [Kreisel’s conjecture](kreisel-induction/)
 - **Sets and topology** · [Descriptive set theory](descriptive-set-theory-december-1/) · [Small Dowker spaces](dowker-spaces/) · [Density and ideals](set-theory-density-and-ideals/) · [Weak choice and limits](hindman-rainbow-ideal-limits/) · [Ramsey principles and density](choice-rainbow-relative-density/)

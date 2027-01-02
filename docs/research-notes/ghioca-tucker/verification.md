@@ -2,7 +2,7 @@
 
 [Revised manuscript](dmm.pdf) · [Exact checks](checks.log) · [Lean coverage](lean/) · [December audit](https://github.com/VictorLiwentao/proofatlas-research-notes/blob/31cb3c800aca62a8eb99bc660984aa2422ae33ee/problems/372/verification.md)
 
-The January 2 review found no remaining mathematical gap in the written arguments for Theorems 1.1 and 7.1. This is a review of the derivation and explicit computation. Several geometric and analytic steps still need formalization.
+The January 2 review found no remaining mathematical gap in the written arguments for Theorems 1.1 and 7.1. This is a review of the derivation and explicit computation. The [formal proof map](lean/README.md) records which conclusions now compile without extra mathematical inputs. The [algebraic assertions](lean/DMM/FiberResults.lean) and [local current tests](lean/DMM/AnalyticCriterion.lean) have direct proofs. The [obstruction](lean/DMM/GeometricReduction.lean) has explicit geometric hypotheses. Neither main theorem has a complete Lean proof.
 
 ## Question and editions
 
@@ -42,6 +42,12 @@ The paper deduces forward injectivity using translations of $C$. The Lean argume
 **7. Minimality and density.** The preperiodic octic surface is geometrically integral. Otherwise its restriction pulled up to the elliptic product would split as a sum of nonzero effective divisors. A containing irreducible family of the same dimension as the given curve family would be equal to it. This gives relative special dimension exactly two. The images of diagonal torsion points are independent of the parameter. Their inverse images on every geometric curve are preperiodic. This proves density on the geometric generic curve directly, which does not follow merely from density in the total space.
 
 **8. Rank.** A fiberwise derivative bound would miss horizontal directions. All positive iterates on the total surface factor through the same map to a fixed conic. Hence even mixed products of two normalized pullbacks vanish. The normalized potentials converge locally uniformly by the sphere bound. The paper now gives two ways to pass to the square, using [Demailly, Chapter III, Corollary 3.6(b)](https://www-fourier.ujf-grenoble.fr/~demailly/manuscripts/agbook.pdf) or integration by parts against a fixed smooth test. The first power is nonzero by a compactly supported base test of integral one. Properness gives compact support upstairs and its normalized pairing is 40 at every stage. This proves the failed direction in DeMarco–Mavraki Conjectures 1.1 and 2.3. It makes no assertion about their separate moduli-dominance question.
+
+### Formal checks on the family
+
+- [The chart certificates](lean/DMM/JComplete.lean) prove the required exclusions directly. The full matrix ranks in Table 1 are separate computations. [Square-zero lifting](lean/DMM/LiftSmooth.lean) holds over every test algebra with the base polynomial invertible, even with nilpotents.
+- [Primeness](lean/DMM/ReducedResult.lean) concerns the equation ideals themselves. The [total-space result](lean/DMM/FamilyPrime.lean) concerns the vanishing ideal of nonzero representatives over any infinite set of regular parameters. [The generic field](lean/DMM/GenericField.lean) is the algebraic closure of ℂ(T). Its comparison isomorphism with ℂ preserves rational coefficients and need not preserve all complex constants.
+- [The local square theorem](lean/DMM/AnalyticBedford.lean) builds the order-zero action on compactly supported weights. Its integration-by-parts and mass bounds are proved internally. The [first-power witness](lean/DMM/AnalyticFirst.lean) is an actual disk in the curve. Using the restriction of a continuous potential to this disk and identifying local squares with the restriction to the smooth total space are still steps in the written comparison.
 
 ## Earlier and overlapping work
 
