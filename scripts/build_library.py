@@ -157,6 +157,8 @@ def build():
             if str(rel.parent) in PROJECTS:
                 coverage, project = PROJECTS[str(rel.parent)]
                 lean = "https://github.com/VictorLiwentao/" + project
+            elif str(rel.parent) == "ghioca-tucker":
+                coverage, lean = "Selected lemmas only", f"{WEB}/tree/main/{pdf.parent}/lean"
             elif str(rel.parent) == "regular-languages/tightness":
                 coverage, lean = "Section 4", f"{WEB}/tree/main/{pdf.parent}/lean"
         else:
